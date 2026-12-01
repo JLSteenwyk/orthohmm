@@ -37,14 +37,22 @@ compatible machines other than the build host.
 Usage
 -----
 
+The default is sequence-only inference. ``--accuracy_profile high_sensitivity``
+adds family-profile HMM recruitment but does not enable phylogenetics.
+Both sequence-only profiles perform search, clustering, and refinement to
+produce orthogroups, without requiring MAFFT, FastTree, or a species tree.
+Select ``--phylogeny reconcile`` separately to add phylogenetic refinement.
+The additional tree stage has dataset-dependent runtime and does not guarantee
+an accuracy improvement.
+
 Place one protein FASTA file per species in an input directory and create the
 output directories before running.
 
 .. code-block:: shell
 
    mkdir results sensitive_results
-   orthohmm proteomes/ -o results/ -c 8
-   orthohmm proteomes/ -o sensitive_results/ -c 8 --accuracy_profile high_sensitivity
+   orthohmm proteomes/ -o results/ -c 8 --accuracy_profile standard --phylogeny off
+   orthohmm proteomes/ -o sensitive_results/ -c 8 --accuracy_profile high_sensitivity --phylogeny off
 
 See :doc:`advanced/index` for options and output files.
 

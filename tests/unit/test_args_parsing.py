@@ -3,6 +3,7 @@ import pytest
 from pathlib import Path
 
 from orthohmm.args_processing import process_args
+from orthohmm.parser import create_parser
 from orthohmm.helpers import (
     StartStep,
     StopStep,
@@ -11,6 +12,20 @@ from orthohmm.helpers import (
 
 
 here = Path(__file__)
+
+
+@pytest.mark.parametrize("profile", ["standard", "high_sensitivity"])
+def test_sequence_only_arguments_need_no_external_executables(tmp_path, monkeypatch, profile):
+    monkeypatch.setattr("orthohmm.args_processing.find_executable", lambda command: None)
+    monkeypatch.setattr("orthohmm.args_processing.shutil.which", lambda command: None)
+    parsed = create_parser().parse_args([str(tmp_path), "--accuracy_profile", profile,
+                                        "--phylogeny", "off", "-c", "1"])
+    result = process_args(parsed)
+    assert result["accuracy_profile"] == profile
+    assert result["phylogeny"] == "off"
+    assert result["species_tree"] is None
+    assert result["search_mode"] == "builtin"
+    assert result["clustering"] == "leiden"
 
 
 @pytest.fixture

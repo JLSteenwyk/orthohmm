@@ -107,8 +107,13 @@ def create_parser() -> ArgumentParser:
                                                     completed all-vs-all
                                                     search results
 
+        --accuracy_profile <standard, high_sensitivity>
+                                                    sequence inference profile
+                                                    (default: standard)
+
         --phylogeny <off, reconcile>                optional gene-tree/species-tree
-                                                    reconciliation (default: off)
+                                                    reconciliation; off keeps inference
+                                                    sequence-only (default: off)
 
         --species_tree <path>                       rooted Newick species tree
 
@@ -154,6 +159,19 @@ def create_parser() -> ArgumentParser:
             Output directory name to store OrthoHMM results. This directory
             should already exist. By default, results files will be written
             to the same directory as the input directory of FASTA files.
+
+        Accuracy Profile (--accuracy_profile)
+            standard uses built-in HMM-based sequence search, clustering,
+            and refinement. high_sensitivity adds family-profile HMM
+            recruitment at additional computational cost. Both profiles
+            remain sequence-only unless --phylogeny reconcile is selected.
+
+        Phylogeny (--phylogeny)
+            off skips gene-tree inference and species-tree reconciliation;
+            MAFFT, FastTree, and a species tree are not required.
+            reconcile adds phylogenetic refinement with a supplied species
+            tree or one inferred using --species_tree_mode infer. This stage
+            requires the optional phylogeny dependencies and tree tools.
 
         Phmmer (-p, --phmmer) 
             Path to phmmer executable from HMMER suite. By default, phmmer

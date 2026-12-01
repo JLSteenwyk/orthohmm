@@ -42,22 +42,37 @@ Built wheels remain platform-specific. CUDA compilation is optional when
 
 ## Run
 
+Choose sequence-only inference or optional phylogenetic refinement in the same
+application. Phylogenetics is never enabled automatically.
+
+| Configuration | Accuracy profile | Phylogeny | Family-profile recruitment | External tree tools |
+| --- | --- | --- | --- | --- |
+| Standard sequence-only (default) | `standard` | `off` | No | None |
+| High-sensitivity sequence-only | `high_sensitivity` | `off` | Yes | None |
+| High sensitivity with phylogenetics | `high_sensitivity` | `reconcile` | Yes | MAFFT and FastTree |
+
+Sequence-only inference still produces orthogroups: HMM-based sequence search,
+clustering, and refinement are retained. It omits gene-tree inference and
+species-tree reconciliation, not clustering. The standard profile also omits
+the additional family-profile recruitment used by high sensitivity.
+
 Place one protein FASTA file per species in a directory. Accepted extensions
 are `.fa`, `.faa`, `.fas`, `.fasta`, `.pep`, and `.prot`. Sequence identifiers
 must be unique within each file. Create the output directory before running.
 
 ```sh
 mkdir results
-orthohmm proteomes/ -o results/ -c 8
+orthohmm proteomes/ -o results/ -c 8 --accuracy_profile standard --phylogeny off
 ```
 
 Outputs include `orthohmm_orthogroups.txt`, per-group FASTA files, gene counts,
-and working files. Input FASTA files are not modified. To increase search
-sensitivity at additional computational cost:
+and working files. Input FASTA files are not modified. The command above uses
+the defaults; both flags can be omitted. To increase search sensitivity without
+building trees:
 
 ```sh
 mkdir results-sensitive
-orthohmm proteomes/ -o results-sensitive/ -c 8 --accuracy_profile high_sensitivity
+orthohmm proteomes/ -o results-sensitive/ -c 8 --accuracy_profile high_sensitivity --phylogeny off
 ```
 
 MCL clustering and legacy sequence search remain available when their external
@@ -86,6 +101,15 @@ orthohmm proteomes/ -o results-phylogeny/ -c 8 \
 To infer the species tree instead, use `--species_tree_mode infer` and omit
 `--species_tree`. Supplied and inferred trees use different information and
 should be reported separately. Phylogenetic inference is not enabled by default.
+
+Runtime depends on dataset size, family composition, and resources. In the
+archived three-proteome comparison (6432 proteins, three repeats per
+configuration), median elapsed time was 20.6 seconds for high-sensitivity
+sequence-only inference and 41.4 seconds with inferred phylogenetic refinement.
+These shared-host observations are not an isolated speedup or an equal-accuracy
+comparison, and do not measure the standard profile. The exact configurations,
+timing boundaries, and all attempts are preserved in the
+[timing protocol](https://github.com/JLSteenwyk/orthohmm/blob/research-archive-20261029/manuscript/hmm_frontier_20261020/assets_speed/PROTOCOL.md).
 
 Optional HMMER profile-control Python helpers require
 `python -m pip install '.[hmmer]'` and the corresponding HMMER executables.

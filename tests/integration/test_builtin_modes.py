@@ -58,6 +58,17 @@ def native_alignment():
         pytest.skip("Native pair_align kernel required; run make kernels")
 
 
+@pytest.mark.parametrize("profile", ["standard", "high_sensitivity"])
+def test_sequence_only_cli_does_not_run_tree_tools(tmp_path, native_alignment, profile):
+    output, report = run_fixture(tmp_path, dict(accuracy_profile=profile, phylogeny="off",
+                                               aligner="missing-mafft-for-sequence-only-test",
+                                               tree_builder="missing-fasttree-for-sequence-only-test"))
+    assert report["metadata"]["accuracy_profile"] == profile
+    assert "phylogeny" not in report["stages"]
+    assert "phylogeny_candidates" not in report["stages"]
+    assert not (output / "orthohmm_phylogeny").exists()
+
+
 @pytest.mark.parametrize("options", [
     {},
     {"profile_sequence_weighting": "henikoff"},
