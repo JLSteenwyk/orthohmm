@@ -106,11 +106,18 @@ compatible machines other than the build host.</p>
 </section>
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
+<p>The default is sequence-only inference. <code class="docutils literal notranslate"><span class="pre">--accuracy_profile</span> <span class="pre">high_sensitivity</span></code>
+adds family-profile HMM recruitment but does not enable phylogenetics.
+Both sequence-only profiles perform search, clustering, and refinement to
+produce orthogroups, without requiring MAFFT, FastTree, or a species tree.
+Select <code class="docutils literal notranslate"><span class="pre">--phylogeny</span> <span class="pre">reconcile</span></code> separately to add phylogenetic refinement.
+The additional tree stage has dataset-dependent runtime and does not guarantee
+an accuracy improvement.</p>
 <p>Place one protein FASTA file per species in an input directory and create the
 output directories before running.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>results<span class="w"> </span>sensitive_results
-orthohmm<span class="w"> </span>proteomes/<span class="w"> </span>-o<span class="w"> </span>results/<span class="w"> </span>-c<span class="w"> </span><span class="m">8</span>
-orthohmm<span class="w"> </span>proteomes/<span class="w"> </span>-o<span class="w"> </span>sensitive_results/<span class="w"> </span>-c<span class="w"> </span><span class="m">8</span><span class="w"> </span>--accuracy_profile<span class="w"> </span>high_sensitivity
+orthohmm<span class="w"> </span>proteomes/<span class="w"> </span>-o<span class="w"> </span>results/<span class="w"> </span>-c<span class="w"> </span><span class="m">8</span><span class="w"> </span>--accuracy_profile<span class="w"> </span>standard<span class="w"> </span>--phylogeny<span class="w"> </span>off
+orthohmm<span class="w"> </span>proteomes/<span class="w"> </span>-o<span class="w"> </span>sensitive_results/<span class="w"> </span>-c<span class="w"> </span><span class="m">8</span><span class="w"> </span>--accuracy_profile<span class="w"> </span>high_sensitivity<span class="w"> </span>--phylogeny<span class="w"> </span>off
 </pre></div>
 </div>
 <p>See <a class="reference internal" href="advanced/index.html"><span class="doc">Advanced Usage</span></a> for options and output files.</p>
