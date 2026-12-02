@@ -12,10 +12,18 @@ RUNS = (
     ("broccoli", "OrthoBench", 24580, None, "broccoli-orthobench-ob12/scored-overlap-v2.json"),
     ("broccoli", "QfO", 24599, 24600, "assessment-broccoli-qfo2020-r2/scores.json"),
     ("broccoli", "ThreeKingdoms", 24583, 24594, "scores-broccoli-ThreeKingdoms.json"),
-    ("hieranoid", "OrthoBench", 24590, 24595, "scores-hieranoid-OrthoBench.json"),
+    ("hieranoid", "OrthoBench", 24601, 24602, "scores-hieranoid-OrthoBench-r2.json"),
     ("hieranoid", "QfO", 24592, 24598, "assessment-hieranoid-qfo2020/scores.json"),
     ("hieranoid", "ThreeKingdoms", 24591, 24596, "scores-hieranoid-ThreeKingdoms.json"),
 )
+RETRIES = {
+    24599: (24584, 24597, "broccoli-qfo2020",
+            "Four step-3 workers hit the 96 GiB cgroup limit, leaving the process pool stalled.",
+            ("native.log", "slurm-job-24584-oom.log")),
+    24601: (24590, 24595, "hieranoid-orthobench",
+            "A consensus worker exited when BioPerl rejected the legacy MUSCLE alignment of a long group.",
+            ("native.log", "native/mkad/log/mkad.hieranoid.log.job2", "tmp/Qj71_1nK2r")),
+}
 
 
 def accounting(jobs):
@@ -40,7 +48,7 @@ def completed(row):
 
 def snapshot(root):
     jobs = {i for row in RUNS for i in row[2:4] if i}
-    observed = accounting(jobs | {24584, 24597})
+    observed = accounting(jobs | {job for previous in RETRIES.values() for job in previous[:2]})
     runs = []
     for method, dataset, job, score, relative in RUNS:
         result = root / relative
@@ -49,13 +57,11 @@ def snapshot(root):
         row = dict(method=method, dataset=dataset, job=job, scoring_job=score,
                    inference_accounting=native, scoring_accounting=scoring)
         inferred = completed(native)
-        if job == 24599:
-            original = root / "broccoli-qfo2020"
+        if job in RETRIES:
+            previous, previous_score, original, reason, names = RETRIES[job]
             row["previous_attempts"] = [{
-                "inference_accounting": observed[24584], "scoring_accounting": observed[24597],
-                "reason": "Four step-3 workers hit the 96 GiB cgroup limit, leaving the process pool stalled.",
-                "evidence": [record(original / name) for name in
-                             ("native.log", "slurm-job-24584-oom.log")],
+                "inference_accounting": observed[previous], "scoring_accounting": observed[previous_score],
+                "reason": reason, "evidence": [record(root / original / name) for name in names],
             }]
         if job == 24580:
             # Exit 3 was the post-inference partition-only overlap gate.

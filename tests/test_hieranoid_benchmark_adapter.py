@@ -1,8 +1,12 @@
 from hashlib import sha256
+from io import StringIO
+from subprocess import CompletedProcess
 
 import pytest
 
 from benchmark_tools.hieranoid_benchmark_outputs import convert, group_rows
+from benchmark_tools import hieranoid_long_alignment
+from benchmark_tools.resume_hieranoid_benchmark import plan
 from benchmark_tools.stage_hieranoid_benchmark import stage
 
 
@@ -37,3 +41,42 @@ def test_reject_bad_node_members(tmp_path, row):
     groups.write_text(row + "\n")
     with pytest.raises(ValueError):
         list(group_rows(groups, {"H1": ("A", "A1"), "H2": ("B", "B1")}, {"A"}))
+
+
+@pytest.mark.parametrize("result", [">H1\nac-d\n>H2\n-ccd\n", ">H1\nac-d\n>H2\n-ccx\n"])
+def test_long_alignment_preserves_ids_and_residues(tmp_path, monkeypatch, result):
+    source, dest = tmp_path / "input.fa", tmp_path / "aligned.fa"
+    source.write_text(">H1\nACD\n>H2\nCCD\n")
+    monkeypatch.setattr(hieranoid_long_alignment.subprocess, "run",
+                        lambda args, **kwargs: CompletedProcess(args, 0, stdout=result))
+    if "ccx" in result:
+        with pytest.raises(ValueError, match="changed a sequence"):
+            hieranoid_long_alignment.align(source, dest, "mafft")
+        assert not dest.exists()
+    else:
+        hieranoid_long_alignment.align(source, dest, "mafft")
+        assert dest.read_text() == ">H1\nAC-D\n>H2\n-CCD\n"
+
+
+def test_resume_reuses_only_verified_complete_nodes(tmp_path):
+    work, previous = tmp_path / "work", tmp_path / "previous"
+    for directory in (work, previous):
+        (directory / "native/mkad").mkdir(parents=True)
+        (directory / "guide.nwk").write_text("((A,B)Node1,C)Root;\n")
+        (directory / "protein_ids.tsv").write_text(
+            "staged_id\tspecies\toriginal_id\nH1\tA\ta\nH2\tB\tb\nH3\tC\tc\n")
+        for name in ("input.sha256", "source.commit", "runtime.lock", "runtime-extra.sha256"):
+            (directory / name).write_text("pinned\n")
+    complete = previous / "native/mkad/nodes/Node1"
+    complete.mkdir(parents=True)
+    (complete / "Node1.expandedGroups.txt").write_text("Node11:H1,H2\n")
+    for name in ("Node1.groups.txt", "Node1.mappings.txt", "Node1.OGTree.txt", "sqltable.Node1"):
+        (complete / name).write_text("native output\n")
+    partial = previous / "native/mkad/nodes/Root"
+    partial.mkdir()
+    (partial / "partial.fa").write_text("unverified\n")
+    report = StringIO()
+    assert plan(work, previous, report) == ["Root"]
+    assert "nodes/Node1/Node1.expandedGroups.txt" in report.getvalue()
+    assert (work / "native/mkad/nodes/Node1/Node1.expandedGroups.txt").read_text() == "Node11:H1,H2\n"
+    assert not (work / "native/mkad/nodes/Root").exists()

@@ -21,13 +21,13 @@ The catalogue below documents coverage, not a queue of additional runs.
 
 | Dataset | Pinned input set | Broccoli Slurm job | Hieranoid 2 Slurm job and guide source |
 | --- | --- | --- | --- |
-| OrthoBench | Reacquired Open OrthoBench, 12 FASTAs byte-identical to the retained OrthoFinder comparison | 24580, steps 1-3 | 24590, retained rooted OrthoFinder 3.1.5 tree |
+| OrthoBench | Reacquired Open OrthoBench, 12 FASTAs byte-identical to the retained OrthoFinder comparison | 24580, steps 1-3 | 24590, four completed nodes; retry 24601, same rooted OrthoFinder 3.1.5 tree |
 | QfO | Corrected 2020_04 staging manifest, 78 FASTAs and 984,137 proteins | 24584, completed steps 1-2; 24599, steps 3-4 and native cross-species pairs | 24592, tree supplied to corrected QfO FastOMA (from OrthoFinder) |
 | Three Kingdoms | All 12 FASTAs verified against the retained Three Kingdoms OrthoFinder receipt | 24583, steps 1-3 | 24591, tree supplied to the matched Three Kingdoms FastOMA run |
 
 | Dataset | Broccoli scoring | Hieranoid 2 scoring |
 | --- | --- | --- |
-| OrthoBench | `broccoli-orthobench-ob12/scored-overlap-v2.json` | 24595 |
+| OrthoBench | `broccoli-orthobench-ob12/scored-overlap-v2.json` | 24602 (replaces 24595) |
 | QfO | 24600 (replaces 24597) | 24598 |
 | Three Kingdoms | 24594 | 24596 |
 
@@ -99,6 +99,22 @@ is `assessment-broccoli-qfo2020-r2/scores.json`.
 The local preview with all three Broccoli datasets leaves the primary
 three-objective frontier unchanged among the nine configurations with
 complete scores. This is not the final expanded panel; Hieranoid 2 is pending.
+
+Hieranoid 2 OrthoBench job 24590 completed Node1, Node7, Node9, and Node8,
+then stopped advancing at Node6 after an alignment was rejected by BioPerl.
+The saved legacy MUSCLE 3.8.31 alignment contains binary bytes, but all
+three input proteins contain standard residues (27,097, 34,270, and 35,991
+residues). Neither a live worker nor an OOM event was present at diagnosis.
+MAFFT 7.525 in memory-saving mode realigned this group into 36,020 columns
+without changing any unaligned sequence or ID. The launcher now uses this
+fallback only for groups with a sequence longer than 32,767 residues and
+checks residue and ID preservation before consensus. Other groups still use
+MUSCLE. The patched worker reports hard summarization failures to the master.
+Retry 24601 restages the same FASTAs and tree and uses the validated,
+hash-verified outputs of the four complete nodes only. Node6 and all
+remaining nodes are computed in a separate directory; 24602 scores the
+complete result. Jobs 24590 and 24595 were canceled and their logs retained.
+The queued Hieranoid 2 runs use the same long-group fallback.
 
 To prepare the expanded figure and table inputs, run from the research root:
 

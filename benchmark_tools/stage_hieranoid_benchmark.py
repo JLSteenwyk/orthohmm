@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import os
 from pathlib import Path
 import re
 
@@ -91,6 +92,41 @@ def configure(work):
     config.write_text(text)
 
 
+def configure_long_alignment(work):
+    def replace(path, old, new):
+        text = path.read_text()
+        if text.count(old) != 1:
+            raise ValueError(f"Unexpected Hieranoid source in {path}")
+        path.write_text(text.replace(old, new, 1))
+
+    base = work / "native/lib/Hieranoid"
+    replace(base / "Comparison/Summarizer.pm", "my $alignment_ret = system($alignment_call);", r'''my $alignment_ret;
+    # MUSCLE 3.8.31 produced invalid output on a group above 32767 residues.
+    if (grep { !/^>/ && length($_) > 32767 } split(/\n/, $current_sequences)) {
+        $alignment_ret = system($ENV{HIERANOID_PYTHON}, $ENV{HIERANOID_LONG_ALIGNER},
+                                $seq_in_file, $alignment_tmp_file);
+        die "Long-group alignment failed: $alignment_ret\n" if $alignment_ret != 0;
+    } else {
+        $alignment_ret = system($alignment_call);
+    }''')
+    replace(base / "Comparison.pm", "$self->summarizer->summarizeInformation($self->nodeObject,$jobNumber);",
+            r'''eval { $self->summarizer->summarizeInformation($self->nodeObject,$jobNumber); 1 } or do {
+                my $error = $@ || "Unknown summarization error";
+                if ($jobNumber && $type_of_analysis eq 'summarize') {
+                    my $failed = $self->nodeObject->fileInformation->outputDirectory
+                               . "/process_prepareAnalysis_failed.$jobNumber";
+                    open(my $fh, '>', $failed) or die "Cannot record worker failure: $!";
+                    print {$fh} $error;
+                    close($fh);
+                }
+                die $error;
+        };''')
+    replace(base / "Comparison/Summarizer.pm", "my $currentFile = $jobFinished_files[$i];",
+            r'''my $currentFile = $jobFinished_files[$i];
+                (my $failed = $currentFile) =~ s/process_prepareAnalysis_finished\./process_prepareAnalysis_failed./;
+                die "Consensus worker failed: $failed\n" if -e $failed;''')
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
@@ -100,3 +136,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     stage(args.input, args.hashes, args.tree, args.work)
     configure(args.work)
+    if os.environ.get("HIERANOID_MAFFT"):
+        configure_long_alignment(args.work)
