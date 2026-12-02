@@ -1,0 +1,137 @@
+# Nature Methods Comparator Panel
+
+Reference: [Emms et al., Nature Methods 23, 1327-1333 (2026)](https://doi.org/10.1038/s41592-026-03126-6),
+including the [Figure 2 correction](https://doi.org/10.1038/s41592-026-03238-z).
+The publisher's Supplementary Information and Supplementary Data 1 are staged
+under `benchmarks/work/nature_methods_panel_20261201/oriented-sources/`.
+The workbook SHA-256 is
+`0493e077312cb333aa1de13646a9792128fbe40f7d0c70a448e058d1ea5e20c2`.
+
+## Manuscript Scope
+
+Add Broccoli and Hieranoid 2 to the eight existing configurations. Prioritize
+OrthoBench and QfO; Three Kingdoms remains supplementary. Keep
+OrthoFinder-Seq (the v3.1.5 pre-phylogeny MCL checkpoint) and
+OrthoFinder-Phy (the full v3.1.5 pipeline) as the only local OrthoFinder
+configurations. Do not run the original OrthoHMM on full benchmark datasets;
+retain its existing small-dataset runtime comparison in Supplementary Figure S2.
+The catalogue below documents coverage, not a queue of additional runs.
+
+## Matched Runs
+
+| Dataset | Pinned input set | Broccoli Slurm job | Hieranoid 2 Slurm job and guide source |
+| --- | --- | --- | --- |
+| OrthoBench | Reacquired Open OrthoBench, 12 FASTAs byte-identical to the retained OrthoFinder comparison | 24580, steps 1-3 | 24590, retained rooted OrthoFinder 3.1.5 tree |
+| QfO | Corrected 2020_04 staging manifest, 78 FASTAs and 984,137 proteins | 24584, steps 1-4 and native cross-species pairs | 24592, tree supplied to corrected QfO FastOMA (from OrthoFinder) |
+| Three Kingdoms | All 12 FASTAs verified against the retained Three Kingdoms OrthoFinder receipt | 24583, steps 1-3 | 24591, tree supplied to the matched Three Kingdoms FastOMA run |
+
+| Dataset | Broccoli scoring | Hieranoid 2 scoring |
+| --- | --- | --- |
+| OrthoBench | `broccoli-orthobench-ob12/scored-overlap-v2.json` | 24595 |
+| QfO | 24597 | 24598 |
+| Three Kingdoms | 24594 | 24596 |
+
+Group assessments use [the distinct co-membership scorer](score_matched_comparator_groups.py).
+It reproduces all eight retained rows for F1, precision and recall on each
+group benchmark. At OrthoBench's weighted RefOG scale it counts a direct
+pair at most once per eligible reference family and retains the same
+family-specific low-certainty exclusions. For Three Kingdoms it counts each
+pair at most once in the fixed BUSCO reference universe. Neither scoring rule
+takes a transitive closure of the predicted groups.
+
+Broccoli OrthoBench job 24580 completed native inference (GNU time exit 0),
+but its original partition-only scoring gate returned exit 3 on 385 proteins
+with overlapping memberships. The native groups were retained and rescored
+without disambiguating memberships: F1 0.6732203746100561, precision
+0.6563361122639265, recall 0.6909962703606697. No inference retry was needed.
+The scoring receipt binds the inputs, source, predictions and baseline readback.
+
+The QfO jobs use [the matched-pair assessor](assess_matched_comparator_qfo.py),
+which checks the native input manifest, records duplicate-pair accounting,
+requires zero mapping loss, and checks the six frozen assessments and their
+aggregations. Newly scored rows are not yet in the manuscript draft.
+
+[Broccoli's additional dataset launcher](run_broccoli_benchmark.sh) verifies
+input copies against the existing benchmark receipts. The two new jobs run
+after the OrthoBench attempt, without changing its files. The
+[Hieranoid launcher](run_hieranoid_benchmark.sh) uses the upstream 2.0 source
+at `a4e2066`, local workers, MUSCLE 3.8.31 and legacy BLAST 2.2.18. All
+three benchmark jobs are gated on the successful three-species native smoke
+job 24593. The launcher records the environment, both guide versions and the
+reversible ID map. Staging gives
+tree internals unique labels but preserves topology, and rewrites only FASTA
+headers so sequence bytes remain unchanged. The guides are supplied inputs,
+not independent Hieranoid tree inferences.
+
+Keep predictions unpublished until scored with the same references and
+metrics. Broccoli can report overlapping groups for chimeric proteins;
+validate overlap before applying a partition-only scorer. QfO must use
+Broccoli's native pair output and Hieranoid pairs resolved at the species'
+guide-tree LCA, not the transitive closure of root groups. Match all QfO
+accessions to the retained mapping before scoring.
+
+## OrthoBench
+
+The corrected figure and workbook contain 14 configurations. Every workbook
+sheet names 15 species, including Mnemiopsis leidyi, Nematostella vectensis and
+Trichoplax adhaerens, none of which are in our 12-proteome scoring inputs.
+Treat the published runs as a distinct panel. Projection to the shared species
+would not undo the effects of adding those species during inference. Also do
+not mix the paper's reported scores with the existing Open OrthoBench scorer.
+
+| Paper configuration | Status for the matched 12-proteome comparison |
+| --- | --- |
+| OF3_Align_ST | Not in scope. Our OrthoFinder-Phy does not use a supplied species tree. |
+| OF3_DB | Not in scope. DendroBLAST infers gene trees and is distinct from OrthoFinder-Seq. |
+| OF3_Linear | Not in scope. Relevant to a separate incremental species-addition comparison. |
+| OF2_Align_ST | Not in scope. |
+| OF2_DB | Not in scope. The queued v2.5.5 job (Slurm 24581) was canceled. |
+| Broccoli | Upstream v1.2 tag (`f5667d7`, banner v1.1) passed the bundled example; OrthoBench submitted, Slurm 24580. |
+| OrthoHMM | No full accuracy run. The existing small-dataset timing comparison is retained. |
+| Hieranoid | Hieranoid 2 (`a4e2066`), native legacy-BLAST configuration with supplied guide; job 24590 gated on runtime test. |
+| OrthoMCL | Tool family represented by v1.4; reconcile version and workflow before asserting exact parity. |
+| FastOMA | Tool family represented by v0.3.5; reconcile version, database and workflow. |
+| ProteinOrtho | Tool family represented by v6.3.6; reconcile version and input sanitization. |
+| SP_def | Default mode represented by SonicParanoid2 v2.0.9. |
+| SP_fast | Not required for this expansion. |
+| SP_sens | Not required for this expansion. |
+
+Use our exact pinned inputs and the same scorer for the expanded local
+comparison, preserving OrthoHMM2-Seq, OrthoHMM2-Phy, and both existing v3.1.5
+outputs. Use the paper's 15-species inputs and seven metrics as a separately
+labeled reproduction only after verifying FASTA and reference identities.
+The settings above are the known method configurations, not inferred exact
+versions or commands for the paper's runs.
+
+The Broccoli pilot uses [the runner](run_nature_methods_orthobench.sh),
+a separate output directory, 16 CPUs and 64 GiB on the Threadripper.
+The runner records inputs, source and arguments. Broccoli
+stops after orthogroup generation; its pair stage will be needed for QfO.
+Native chimeric group overlap is checked before the partition-based scorer;
+do not silently discard or merge memberships. Shared-host times are
+diagnostic, not isolated runtime comparisons.
+
+## QfO
+
+Use our existing QfO 2020_04 inputs for the expanded manuscript comparison.
+Figure 5 in the reference paper uses QfO 2022_02. The
+[published 2022 FASTA archive with the updated zebrafish proteome](https://pmc.ncbi.nlm.nih.gov/articles/PMC11632614/#sec11)
+is staging separately (download job 24582); it does not change the
+manuscript's benchmark release or authorize extra OrthoFinder runs. A
+separate 2022 comparison could use retained predictions from the
+[QfO 2022 projects](https://orthology.benchmarkservice.org/proxy/projects/2022/).
+Use official pairwise calls where provided, not all cross-species pairs from
+phylogenetic orthogroups. Retain data identifiers and run the same assessments
+on all methods; compare native elapsed time only for locally timed runs.
+
+In addition to the two v3 arms, Figure 5 shows OrthoFinder2 (the QfO project
+describes v2.5.5 MSA with BLAST), BBH, Domainoid+, FastOMA, Hieranoid 2,
+InParanoid5, OMA HOGs, OrthoInspector, PANTHER all and LDO, PhylomeDB, RSD,
+and SonicParanoid2 sensitive with and without the published graph-mode
+variant. This is not the same set as the OrthoBench panel. Broccoli can be
+added to the QfO comparison as an extra, not as a Figure 5 reproduction row.
+
+Three Kingdoms remains a supplemental extension using the runnable local
+configurations. It was not one of the paper's accuracy comparisons. The
+paper's Ensembl scalability panel is a separate experiment; do not combine
+its historical timings with our local timing series.

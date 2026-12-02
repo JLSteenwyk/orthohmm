@@ -1,0 +1,102 @@
+"""Stage verified proteomes and a guide tree for a local Hieranoid 2 run."""
+
+import argparse
+import csv
+import hashlib
+from pathlib import Path
+import re
+
+from Bio import Phylo
+
+
+def stage(inputs, hashes, tree_path, work):
+    expected = {}
+    for line in hashes.read_text().splitlines():
+        digest, name = line.split()
+        if Path(name).name != name or name in expected:
+            raise ValueError(f"Invalid or duplicate proteome filename: {name}")
+        expected[name] = digest
+    files = sorted(p for p in inputs.iterdir() if p.suffix in (".fa", ".fasta"))
+    if {p.name for p in files} != expected.keys():
+        raise ValueError("FASTA filenames differ from the input manifest")
+    taxa = {p.stem for p in files}
+    tree = Phylo.read(tree_path, "newick")
+    leaves = [node.name for node in tree.get_terminals()]
+    if len(leaves) != len(taxa) or set(leaves) != taxa:
+        raise ValueError("Guide-tree leaves and proteome names differ")
+    for index, node in enumerate(tree.get_nonterminals(order="preorder")):
+        if len(node.clades) != 2:
+            raise ValueError("Hieranoid requires a bifurcating guide tree")
+        node.name = "Root" if index == 0 else f"Node{index}"
+        if node.name in taxa:
+            raise ValueError(f"Guide-tree node label collides with a taxon: {node.name}")
+        node.confidence = None
+    Phylo.write(tree, work / "guide.nwk", "newick", format_branch_length="%1.12g")
+
+    # Use reversible IDs for legacy BLAST and Newick; copy residue lines verbatim.
+    target = work / "input"
+    target.mkdir()
+    seen = set()
+    index = 0
+    with (work / "protein_ids.tsv").open("x", newline="") as mapping:
+        writer = csv.writer(mapping, delimiter="\t", lineterminator="\n")
+        writer.writerow(("staged_id", "species", "original_id"))
+        for path in files:
+            digest = hashlib.sha256()
+            with path.open("rb") as source, (target / (path.stem + ".fa")).open("xb") as dest:
+                for line in source:
+                    digest.update(line)
+                    if line.startswith(b">"):
+                        identifier = line[1:].split()[0].decode("ascii")
+                        key = (path.stem, identifier)
+                        if key in seen:
+                            raise ValueError(f"Duplicate protein ID in {path.name}: {identifier}")
+                        seen.add(key)
+                        index += 1
+                        short = f"H{index:09d}"
+                        writer.writerow((short, *key))
+                        dest.write(f">{short}\n".encode("ascii"))
+                    else:
+                        dest.write(line)
+            if digest.hexdigest() != expected[path.name]:
+                raise ValueError(f"FASTA content differs from the input manifest: {path.name}")
+    print(f"Verified {len(files)} proteomes and staged {index:,} sequences")
+
+
+def configure(work):
+    config = work / "native/lib/Configurations/Configuration.pm"
+    text = config.read_text()
+    replacements = {
+        "rootDirectory": '$ENV{HIERANOID_WORK} . "/native/"',
+        "available_nodes": '$ENV{SLURM_CPUS_PER_TASK} // 1',
+        "computationMode": '"multi"',
+        "sshCluster": '["localhost"]',
+        "pathCluster": '$rootDirectory',
+        "libCluster": '$rootDirectory . "lib/"',
+        "speciesFilesDirectory": '$ENV{HIERANOID_WORK} . "/input/"',
+        "treeFile": '$ENV{HIERANOID_WORK} . "/guide.nwk"',
+        "muscle": '$ENV{HIERANOID_ENV} . "/bin/muscle"',
+        "perl": '$ENV{HIERANOID_ENV} . "/bin/perl"',
+        "blast": '$ENV{HIERANOID_BLAST} . "/blastall"',
+        "formatdb": '$ENV{HIERANOID_BLAST} . "/formatdb"',
+        "similaritySearchTool": '"blast"',
+        "tempDir": '$ENV{HIERANOID_WORK} . "/tmp/"',
+        "tmpDir": '$ENV{HIERANOID_WORK} . "/tmp/"',
+    }
+    for key, value in replacements.items():
+        pattern = rf"(?m)^([ \t]*\${key}[ \t]*=[ \t]*)([^;]+);"
+        text, count = re.subn(pattern, lambda match: match[1] + value + ";", text, count=1)
+        if count != 1:
+            raise ValueError(f"Cannot set Hieranoid configuration variable {key}")
+    config.write_text(text)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path)
+    parser.add_argument("hashes", type=Path)
+    parser.add_argument("tree", type=Path)
+    parser.add_argument("work", type=Path)
+    args = parser.parse_args()
+    stage(args.input, args.hashes, args.tree, args.work)
+    configure(args.work)
