@@ -60,6 +60,14 @@ records per-proteome and species-pair coverage after deduplication, requires
 zero mapping loss, and checks the six frozen assessments and their
 aggregations. Newly scored rows are not yet in the manuscript draft.
 
+Broccoli QfO job 24584 passed all 78 pinned FASTAs to its first step, which
+collapsed within-proteome k-mer components to 930,271 representatives. The
+step-1 representative FASTAs and saved original-ID mapping account for
+all 984,137 input proteins exactly once, including 53,866 nonrepresentatives
+assigned to another protein from the same proteome. Step 4 expands these
+IDs when exporting native cross-species pairs. Representative count is not
+the submission's ortholog coverage; the pair assessor measures that separately.
+
 To prepare the expanded figure and table inputs, run from the research root:
 
 ```sh
