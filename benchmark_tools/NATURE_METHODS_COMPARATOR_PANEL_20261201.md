@@ -22,13 +22,13 @@ The catalogue below documents coverage, not a queue of additional runs.
 | Dataset | Pinned input set | Broccoli Slurm job | Hieranoid 2 Slurm job and guide source |
 | --- | --- | --- | --- |
 | OrthoBench | Reacquired Open OrthoBench, 12 FASTAs byte-identical to the retained OrthoFinder comparison | 24580, steps 1-3 | 24590, retained rooted OrthoFinder 3.1.5 tree |
-| QfO | Corrected 2020_04 staging manifest, 78 FASTAs and 984,137 proteins | 24584, steps 1-4 and native cross-species pairs | 24592, tree supplied to corrected QfO FastOMA (from OrthoFinder) |
+| QfO | Corrected 2020_04 staging manifest, 78 FASTAs and 984,137 proteins | 24584, completed steps 1-2; 24599, steps 3-4 and native cross-species pairs | 24592, tree supplied to corrected QfO FastOMA (from OrthoFinder) |
 | Three Kingdoms | All 12 FASTAs verified against the retained Three Kingdoms OrthoFinder receipt | 24583, steps 1-3 | 24591, tree supplied to the matched Three Kingdoms FastOMA run |
 
 | Dataset | Broccoli scoring | Hieranoid 2 scoring |
 | --- | --- | --- |
 | OrthoBench | `broccoli-orthobench-ob12/scored-overlap-v2.json` | 24595 |
-| QfO | 24597 | 24598 |
+| QfO | 24600 (replaces 24597) | 24598 |
 | Three Kingdoms | 24594 | 24596 |
 
 Group assessments use [the distinct co-membership scorer](score_matched_comparator_groups.py).
@@ -67,6 +67,18 @@ all 984,137 input proteins exactly once, including 53,866 nonrepresentatives
 assigned to another protein from the same proteome. Step 4 expands these
 IDs when exporting native cross-species pairs. Representative count is not
 the submission's ortholog coverage; the pair assessor measures that separately.
+
+During step 3, the kernel killed four Python workers under job 24584's
+96 GiB cgroup limit. Only 74 of 78 paralog extract files appeared, and the
+pool waited without making progress. The original kernel records were saved
+as `broccoli-qfo2020/slurm-job-24584-oom.log`. Job 24584 and its unstarted scorer
+24597 were canceled. Retry 24599 starts at step 3 with eight workers and a
+144 GiB limit, using the same source, dependencies, verified inputs and
+biological parameters. It verifies all expected phylome batches and hashes
+the copied completed stage 1-2 outputs in `broccoli-qfo2020-r2`; it does not
+reuse any partial network output. Assessment 24600 depends on retry success.
+Hieranoid 2 QfO waits for the retry and its own Three Kingdoms predecessor.
+These recovery resources are not part of the matched timing panel.
 
 To prepare the expanded figure and table inputs, run from the research root:
 

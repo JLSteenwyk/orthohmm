@@ -10,7 +10,7 @@ from benchmark_tools.prepare_ob_candidate_neighborhood import record
 
 RUNS = (
     ("broccoli", "OrthoBench", 24580, None, "broccoli-orthobench-ob12/scored-overlap-v2.json"),
-    ("broccoli", "QfO", 24584, 24597, "assessment-broccoli-qfo2020/scores.json"),
+    ("broccoli", "QfO", 24599, 24600, "assessment-broccoli-qfo2020-r2/scores.json"),
     ("broccoli", "ThreeKingdoms", 24583, 24594, "scores-broccoli-ThreeKingdoms.json"),
     ("hieranoid", "OrthoBench", 24590, 24595, "scores-hieranoid-OrthoBench.json"),
     ("hieranoid", "QfO", 24592, 24598, "assessment-hieranoid-qfo2020/scores.json"),
@@ -40,7 +40,7 @@ def completed(row):
 
 def snapshot(root):
     jobs = {i for row in RUNS for i in row[2:4] if i}
-    observed = accounting(jobs)
+    observed = accounting(jobs | {24584, 24597})
     runs = []
     for method, dataset, job, score, relative in RUNS:
         result = root / relative
@@ -49,6 +49,14 @@ def snapshot(root):
         row = dict(method=method, dataset=dataset, job=job, scoring_job=score,
                    inference_accounting=native, scoring_accounting=scoring)
         inferred = completed(native)
+        if job == 24599:
+            original = root / "broccoli-qfo2020"
+            row["previous_attempts"] = [{
+                "inference_accounting": observed[24584], "scoring_accounting": observed[24597],
+                "reason": "Four step-3 workers hit the 96 GiB cgroup limit, leaving the process pool stalled.",
+                "evidence": [record(original / name) for name in
+                             ("native.log", "slurm-job-24584-oom.log")],
+            }]
         if job == 24580:
             # Exit 3 was the post-inference partition-only overlap gate.
             timing = root / "broccoli-orthobench-ob12/time.txt"
