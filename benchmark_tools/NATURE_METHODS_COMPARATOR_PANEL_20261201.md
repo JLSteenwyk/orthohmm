@@ -73,8 +73,10 @@ is byte-identical to the data previously rendered in the figure draft. It
 preserves the timing evidence even if a historical test source has changed
 since the original run.
 Use the generated precision/recall/F1 TSV for the editable Google Docs
-tables. Keep the shared-host resource and original-generation timing
-figures intact.
+tables and `matched_figure_captions.json` for the replacement captions of
+Figures 2, 3, 5, and S1. Caption counts and frontier membership come from the
+same export as the figures. Keep the shared-host resource and
+original-generation timing figures intact.
 
 [Broccoli's additional dataset launcher](run_broccoli_benchmark.sh) verifies
 input copies against the existing benchmark receipts. The two new jobs run

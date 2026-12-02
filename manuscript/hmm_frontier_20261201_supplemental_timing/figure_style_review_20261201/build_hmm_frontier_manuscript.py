@@ -23,7 +23,7 @@ import numpy as np
 from pypubfigs import friendly_pal
 
 from figure_style import HMM, INK, NEUTRAL, SOFTWARE_NAMES, configure, method_color, style
-from matched_comparator_scores import load_matched_rows, write_score_tables
+from matched_comparator_scores import DATASETS, load_matched_rows, write_score_tables
 
 
 ARCHIVE = "benchmark_tools/results/hmm_campaign_final_20261020"
@@ -443,6 +443,66 @@ def comparison_panel(data, extras=()):
                        for scope, objectives in data["scopes"].items()}}
 
 
+def matched_captions(data):
+    methods = data["methods"]
+    by_key = {m["key"]: SOFTWARE_NAMES[m["short"]] for m in methods}
+
+    def describe_frontier(scope, objectives):
+        rows = data["pareto"][scope]
+        names = "; ".join(by_key[row["key"]] for row in rows if row["nondominated"])
+        return f"Nondominated configurations on {objectives} ({len(rows)} with complete scores): {names}."
+
+    captions = {
+        "fig2_orthobench": (
+            f"A, Weighted group F1 for {sum(m['scores']['OB'] is not None for m in methods)} "
+            "configurations with validated scores, ranked highest to lowest. B, Weighted precision "
+            "and recall, with dashed steps marking the observed point-estimate frontier. Seq denotes "
+            "sequence-only results; Phy denotes results with phylogenetics. OrthoFinder-Seq is the "
+            "pre-phylogeny checkpoint of OrthoFinder 3.1.5; OrthoFinder-Phy is the full pipeline. "
+            "The other retained comparators are SonicParanoid 2.0.9, ProteinOrtho 6.3.6, "
+            "FastOMA 0.3.5, and OrthoMCL 1.4. "
+            "Broccoli 1.2 group scoring retains overlapping memberships and counts each direct "
+            "co-membership pair once. Hieranoid 2 uses a supplied species guide tree."
+        ),
+        "fig3_pareto": (
+            "A-C, Pairwise projections of OrthoBench (OB), VGNC, and SwissTrees F1. Dashed steps "
+            "mark observed nondominated points, not attainable intermediate configurations. "
+            + describe_frontier("primary_three_F1", "all three objectives") + " "
+            + describe_frontier("pair_VGNC_SwissTrees", "VGNC and SwissTrees alone") + " "
+            "Frontier membership is descriptive and does not establish statistical superiority."
+        ),
+        "fig5_qfo": (
+            "A-C, VGNC, SwissTrees, and supporting TreeFam-A precision versus recall, with observed "
+            "point-estimate frontiers. D-F, EC, GO, and FAS conditional similarity means versus "
+            "assessed or eligible pair counts (log scale). The FAS eligible pool is not its numerical "
+            "sample size. Higher means among differently selected pairs do not establish greater "
+            "orthology accuracy. Broccoli contributes native cross-species pairs; Hieranoid 2 "
+            "contributes pairs resolved at the species pair's last common ancestor in the supplied guide tree."
+        ),
+        "figS1_all_scores": (
+            f"Eight endpoints across {len(methods)} configurations. The common color scale shows "
+            "numeric values from 0 to 1, not a common accuracy measure. EC, GO, and FAS are "
+            "conditional means, not F1 scores. TreeFam-A is supporting evidence; Three Kingdoms "
+            "(TK) evaluates a restricted marker reference."
+        ),
+    }
+    missing = {key: [] for key in captions}
+    for row in data["matched_comparator_runs"]["runs"]:
+        if row["status"] == "validated":
+            continue
+        note = f"{by_key[row['method']]} ({row['dataset'].replace('ThreeKingdoms', 'Three Kingdoms')}): {row['reason']}"
+        if row.get("recovery_attempts"):
+            note += " Recovery: " + "; ".join(row["recovery_attempts"])
+        missing["figS1_all_scores"].append(note)
+        endpoints = DATASETS[row["dataset"]]
+        if "OB" in endpoints:
+            missing["fig2_orthobench"].append(note)
+        if "VGNC" in endpoints:
+            missing["fig5_qfo"].append(note)
+    return {key: caption + (" Not plotted: " + " ".join(missing[key]) if missing[key] else "")
+            for key, caption in captions.items()}
+
+
 def export(data, output, matched_ledger=None, require_terminal=False):
     if output.exists():
         raise FileExistsError("Use a fresh output directory; preserve previous figure attempts")
@@ -463,6 +523,7 @@ def export(data, output, matched_ledger=None, require_terminal=False):
     write_json(output / "analysis.json", data)
     if manifest:
         write_score_tables(output, data["methods"], ENDPOINTS)
+        write_json(output / "matched_figure_captions.json", matched_captions(data))
     with (output / "scores_all_29.tsv").open("x") as stream:
         stream.write(data["all_scores_tsv"])
     with (output / "pareto_membership.tsv").open("x", newline="") as stream:
