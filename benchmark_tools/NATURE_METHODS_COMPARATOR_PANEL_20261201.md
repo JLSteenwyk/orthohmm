@@ -80,6 +80,26 @@ reuse any partial network output. Assessment 24600 depends on retry success.
 Hieranoid 2 QfO waits for the retry and its own Three Kingdoms predecessor.
 These recovery resources are not part of the matched timing panel.
 
+Retry 24599 and assessment 24600 completed with exit 0. Native step 4 used
+`-not_same_sp` and exported 14,902,457 pair rows. Deduplication removed 3,549
+rows; all 14,898,908 unique pairs mapped to QfO accessions, covering 703,498
+proteins and all 3,003 species pairs. The 15 successful workflow tasks, 14
+metric file records, and pair hashes were reverified. The complete receipt
+is `assessment-broccoli-qfo2020-r2/scores.json`.
+
+| Broccoli QfO endpoint | F1 or conditional mean | Precision | Recall |
+| --- | ---: | ---: | ---: |
+| VGNC | 0.9776633027910315 | 0.9881358825537726 | 0.9674103785409878 |
+| SwissTrees | 0.8222439175053979 | 0.93323647 | 0.73484647 |
+| TreeFam-A (supporting) | 0.7804074985288788 | 0.94614579 | 0.66407936 |
+| EC | 0.9168731 | | |
+| GO | 0.46598368 | | |
+| FAS | 0.678240534162174 | | |
+
+The local preview with all three Broccoli datasets leaves the primary
+three-objective frontier unchanged among the nine configurations with
+complete scores. This is not the final expanded panel; Hieranoid 2 is pending.
+
 To prepare the expanded figure and table inputs, run from the research root:
 
 ```sh
