@@ -51,6 +51,30 @@ which checks the native input manifest, records duplicate-pair accounting,
 requires zero mapping loss, and checks the six frozen assessments and their
 aggregations. Newly scored rows are not yet in the manuscript draft.
 
+To prepare the expanded figure and table inputs, run from the research root:
+
+```sh
+run=benchmarks/work/nature_methods_panel_20261201
+review=manuscript/hmm_frontier_20261201_supplemental_timing/figure_style_review_20261201
+python -m benchmark_tools.snapshot_matched_comparator_ledger "$run" "$run/figure-ledger.json"
+python "$review/build_hmm_frontier_manuscript.py" \
+  --snapshot manuscript/hmm_frontier_20261020/assets_v4/analysis.json \
+  --matched-ledger "$run/figure-ledger.json" --output "$run/figure-preview"
+```
+
+The ledger records native and scoring job identities. An unfinished or
+unvalidated cell remains pending and renders as NA, never zero. Each
+point-estimate frontier only includes methods with values for all its
+objectives. For the final handoff, require six verified outcomes; add an
+explicit reason and recovery history for any terminal unavailable result,
+and pass `--require-terminal` to the figure builder. The tracked snapshot
+is byte-identical to the data previously rendered in the figure draft. It
+preserves the timing evidence even if a historical test source has changed
+since the original run.
+Use the generated precision/recall/F1 TSV for the editable Google Docs
+tables. Keep the shared-host resource and original-generation timing
+figures intact.
+
 [Broccoli's additional dataset launcher](run_broccoli_benchmark.sh) verifies
 input copies against the existing benchmark receipts. The two new jobs run
 after the OrthoBench attempt, without changing its files. The

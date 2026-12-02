@@ -13,6 +13,8 @@ _, ORANGE_LIGHT, _, ORANGE_DARK, _, _, _ = friendly_pal("vibrant_seven")
 _, GREEN, _, _, _, _, _, _, MAGENTA = friendly_pal("muted_nine")
 BLUE_LIGHT = friendly_pal("wong_eight")[1]
 BLACK = friendly_pal("wong_eight")[-1]
+TEAL = friendly_pal("vibrant_seven")[4]
+BROWN = friendly_pal("tableau_ten")[8]
 INK = "#242424"
 NEUTRAL = "#656565"
 LIGHT = "#b6b6b6"
@@ -27,6 +29,8 @@ SOFTWARE_NAMES = {
     "PO": "ProteinOrtho",
     "FA": "FastOMA",
     "OM": "OrthoMCL",
+    "BR": "Broccoli",
+    "HI": "Hieranoid 2",
 }
 
 SOFTWARE_COLORS = {
@@ -38,6 +42,8 @@ SOFTWARE_COLORS = {
     "PO": MAGENTA,
     "FA": BLACK,
     "OM": GOLD,
+    "BR": TEAL,
+    "HI": BROWN,
 }
 
 

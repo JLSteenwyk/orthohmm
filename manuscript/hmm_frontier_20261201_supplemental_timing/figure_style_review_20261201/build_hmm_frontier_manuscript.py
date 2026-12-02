@@ -23,10 +23,12 @@ import numpy as np
 from pypubfigs import friendly_pal
 
 from figure_style import HMM, INK, NEUTRAL, SOFTWARE_NAMES, configure, method_color, style
+from matched_comparator_scores import load_matched_rows, write_score_tables
 
 
 ARCHIVE = "benchmark_tools/results/hmm_campaign_final_20261020"
 TIMING = "benchmark_tools/results/threadripper_shared_panel_snapshot_20261004_v27/panel.json"
+REVIEW_SNAPSHOT_SHA256 = "b5a92d35b8786e0aed3c8a9467f4276176baed38f304ad747faee41b9941a468"
 PINS = {
     ARCHIVE + "/summary.json": "d6b6a0d43d661db6c5822b625abc576cc8cb1f094c6a304729f7b5d69eedd47d",
     ARCHIVE + "/scores.tsv": "4862010db93cf45cc6e9c1894e232d9cef709736ee6152b730a36fe1758eceb1",
@@ -240,7 +242,8 @@ def legend(fig, methods, bottom=.02):
                       markeredgecolor=INK, markeredgewidth=.55, linestyle="none",
                       markersize=7, label=SOFTWARE_NAMES[m["short"]]) for m in methods]
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(.5, bottom),
-               frameon=False, ncol=4, columnspacing=1.45, handletextpad=.45)
+               frameon=False, ncol=5 if len(methods) > 8 else 4,
+               columnspacing=1.45, handletextpad=.45)
 
 
 def point(ax, method, x, y, **kwargs):
@@ -286,7 +289,7 @@ def workflow(data):
 
 
 def orthobench(data):
-    methods = data["methods"]
+    methods = [m for m in data["methods"] if m["scores"]["OB"] is not None]
     ranked = sorted(methods, key=lambda method: method["scores"]["OB"], reverse=True)
     fig, axes = plt.subplots(1, 2, figsize=(11.3, 5.9), gridspec_kw={"width_ratios": [1.06, 1]})
     for i, m in enumerate(ranked):
@@ -296,7 +299,7 @@ def orthobench(data):
     for m in methods:
         point(axes[1], m, number(m["diagnostics"]["OB"]["recall"]), number(m["diagnostics"]["OB"]["precision"]))
     axes[0].set(yticks=range(len(ranked)), yticklabels=[SOFTWARE_NAMES[m["short"]] for m in ranked],
-        xlim=(0, .93), xlabel="Weighted group F1")
+        xlim=(0, max(.93, ranked[0]["scores"]["OB"] + .11)), xlabel="Weighted group F1")
     axes[0].set_title("A  Group recovery", loc="left")
     axes[0].spines["left"].set_visible(False)
     axes[0].tick_params(axis="y", length=0)
@@ -315,12 +318,13 @@ def pareto_plot(data):
     methods = data["methods"]
     fig, axes = plt.subplots(1, 3, figsize=(11.3, 4.4))
     for ax, (a, b), letter in zip(axes, (("OB", "VGNC"), ("OB", "SwissTrees"), ("VGNC", "SwissTrees")), "ABC"):
-        for m in methods: point(ax, m, m["scores"][a], m["scores"][b])
-        front_line(ax, methods, lambda m: (m["scores"][a], m["scores"][b]))
+        present = [m for m in methods if m["scores"][a] is not None and m["scores"][b] is not None]
+        for m in present: point(ax, m, m["scores"][a], m["scores"][b])
+        front_line(ax, present, lambda m: (m["scores"][a], m["scores"][b]))
         ax.set(xlim=(0, 1.02), ylim=(0, 1.02), xlabel=a + " F1", ylabel=b + " F1")
         ax.set_title(letter + "  " + a + " vs. " + b, loc="left")
         style(ax)
-    legend(fig, methods)
+    legend(fig, [m for m in methods if sum(m["scores"][key] is not None for key in PRIMARY) >= 2])
     fig.subplots_adjust(left=.08, right=.98, top=.86, bottom=.27, wspace=.40)
     return fig
 
@@ -370,15 +374,18 @@ def qfo(data):
     methods = data["methods"]
     fig, axes = plt.subplots(2, 3, figsize=(11.3, 7.4), sharey="row")
     for ax, endpoint, letter in zip(axes[0], ("VGNC", "SwissTrees", "TreeFam"), "ABC"):
-        for m in methods:
+        present = [m for m in methods if m["scores"][endpoint] is not None]
+        for m in present:
             d = m["diagnostics"][endpoint]
             point(ax, m, number(d["recall"]), number(d["precision"]))
-        front_line(ax, methods, lambda m: (number(m["diagnostics"][endpoint]["recall"]), number(m["diagnostics"][endpoint]["precision"])))
+        front_line(ax, present, lambda m: (number(m["diagnostics"][endpoint]["recall"]), number(m["diagnostics"][endpoint]["precision"])))
         ax.set(xlim=(0, 1.03), ylim=(0, 1.03))
         ax.set_title(letter + "  " + ("TreeFam-A" if endpoint == "TreeFam" else endpoint), loc="left")
         style(ax)
     for ax, endpoint, letter in zip(axes[1], ("EC", "GO", "FAS"), "DEF"):
         for m in methods:
+            if m["scores"][endpoint] is None:
+                continue
             count = number(m["diagnostics"][endpoint]["assessed_relations"])
             if count is None or count <= 0:
                 raise ValueError("Functional plot requires an explicit assessed/eligible population")
@@ -391,20 +398,25 @@ def qfo(data):
     axes[0, 0].set_ylabel("Precision")
     axes[0, 1].set_xlabel("Recall")
     axes[1, 0].set_ylabel("Conditional mean similarity")
-    legend(fig, methods)
+    legend(fig, [m for m in methods if any(m["scores"][k] is not None for k in
+                                         ("VGNC", "SwissTrees", "TreeFam", "EC", "GO", "FAS"))])
     fig.subplots_adjust(left=.085, right=.98, top=.93, bottom=.18, hspace=.43, wspace=.23)
     return fig
 
 
 def heatmap(data):
     methods = data["methods"]
-    matrix = np.array([[m["scores"][k] for k in ENDPOINTS] for m in methods])
+    matrix = np.array([[m["scores"][k] for k in ENDPOINTS] for m in methods], dtype=float)
     fig, ax = plt.subplots(figsize=(11.3, 6.5))
     palette = friendly_pal("cividis_eight", n=256, type="continuous")
     cmap = LinearSegmentedColormap.from_list("pypubfigs_cividis", palette)
+    cmap.set_bad("#ededed")
     image = ax.imshow(matrix, cmap=cmap, vmin=0, vmax=1, aspect="auto")
     for i in range(len(methods)):
         for j in range(8):
+            if np.isnan(matrix[i, j]):
+                ax.text(j, i, "NA", va="center", ha="center", fontsize=11, color=NEUTRAL)
+                continue
             rgb = cmap(matrix[i, j])[:3]
             linear = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in rgb]
             luminance = sum(v*w for v, w in zip(linear, (.2126, .7152, .0722)))
@@ -421,15 +433,17 @@ def heatmap(data):
     return fig
 
 
-def comparison_panel(data):
+def comparison_panel(data, extras=()):
     lookup = {m["short"]: m for m in data["methods"]}
-    methods = [lookup[key] for key in REVIEW_METHODS]
+    methods = [lookup[key] for key in REVIEW_METHODS] + list(extras)
     return {**data, "methods": methods,
-            "pareto": {scope: frontier(methods, objectives)
+            "pareto": {scope: frontier(
+                [m for m in methods if all(m["scores"][key] is not None for key in objectives)],
+                objectives)
                        for scope, objectives in data["scopes"].items()}}
 
 
-def export(data, output):
+def export(data, output, matched_ledger=None, require_terminal=False):
     if output.exists():
         raise FileExistsError("Use a fresh output directory; preserve previous figure attempts")
     if len(data["methods"]) != 12 or len({m["key"] for m in data["methods"]}) != 12:
@@ -438,9 +452,17 @@ def export(data, output):
         if frontier(data["methods"], objectives) != data["pareto"][key]:
             raise ValueError("Snapshot frontier differs from exact recomputation")
     validate_timing(data["timing"])
-    data = comparison_panel(data)
+    extras, manifest = load_matched_rows(matched_ledger) if matched_ledger else ([], None)
+    if require_terminal and (not manifest or any(r["status"] == "pending" for r in manifest["runs"])):
+        raise ValueError("Final export requires all six matched runs to be resolved")
+    data = comparison_panel(data, extras)
+    if manifest:
+        data["matched_comparator_runs"] = manifest
+        data["sources"] = [*data["sources"], *manifest["sources"]]
     setup(); output.mkdir(parents=True)
     write_json(output / "analysis.json", data)
+    if manifest:
+        write_score_tables(output, data["methods"], ENDPOINTS)
     with (output / "scores_all_29.tsv").open("x") as stream:
         stream.write(data["all_scores_tsv"])
     with (output / "pareto_membership.tsv").open("x", newline="") as stream:
@@ -484,7 +506,18 @@ if __name__ == "__main__":
     source.add_argument("--repo", type=Path)
     source.add_argument("--snapshot", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--matched-ledger", type=Path)
+    parser.add_argument("--require-terminal", action="store_true")
     args = parser.parse_args()
-    data = collect(args.repo) if args.repo else json.loads(args.snapshot.read_text())
-    export(data, args.output)
-    print(json.dumps({"output": str(args.output), "primary_frontier": [r["key"] for r in comparison_panel(data)["pareto"]["primary_three_F1"] if r["nondominated"]]}))
+    if args.snapshot:
+        snapshot = record(args.snapshot.resolve())
+        if args.matched_ledger and snapshot["sha256"] != REVIEW_SNAPSHOT_SHA256:
+            raise ValueError("Matched review requires the pinned pre-expansion snapshot")
+        data = json.loads(args.snapshot.read_text())
+        data["sources"].append(snapshot)
+    else:
+        data = collect(args.repo)
+    export(data, args.output, args.matched_ledger, args.require_terminal)
+    exported = json.loads((args.output / "analysis.json").read_text())
+    print(json.dumps({"output": str(args.output), "primary_frontier": [
+        r["key"] for r in exported["pareto"]["primary_three_F1"] if r["nondominated"]]}))
