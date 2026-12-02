@@ -62,6 +62,37 @@ def hieranoid_owners(path, expected):
     return result
 
 
+def pair_coverage(path, owners, expected_pairs):
+    """Audit the final deduplicated submission, not a raw native pair list."""
+    proteins = set()
+    species_pairs = Counter()
+    previous = None
+    with path.open() as stream:
+        for line in stream:
+            a, b = line.rstrip("\n").split("\t")
+            pair = (a, b)
+            if a >= b or (previous is not None and pair <= previous):
+                raise ValueError("QfO submission is not sorted, canonical, and unique")
+            left, right = owners[a], owners[b]
+            if left == right:
+                raise ValueError("QfO submission contains a within-species pair")
+            proteins.update(pair)
+            species_pairs[tuple(sorted((left, right)))] += 1
+            previous = pair
+    if sum(species_pairs.values()) != expected_pairs:
+        raise ValueError("Coverage inventory differs from mapped pair accounting")
+    total = Counter(owners.values())
+    covered = Counter(owners[protein] for protein in proteins)
+    return dict(input_proteins=len(owners), covered_proteins=len(proteins),
+                input_species=len(total), covered_species=len(covered),
+                possible_species_pairs=len(total) * (len(total) - 1) // 2,
+                covered_species_pairs=len(species_pairs),
+                species_proteins=[dict(species=key, total=total[key], covered=covered[key])
+                                  for key in sorted(total)],
+                species_pair_counts=[dict(species=list(key), pairs=species_pairs[key])
+                                     for key in sorted(species_pairs)])
+
+
 def convert(method, native, output, owners, mapping_path):
     if method == "broccoli":
         source = native / "dir_step4/orthologous_pairs.txt"
@@ -89,10 +120,12 @@ def convert(method, native, output, owners, mapping_path):
     total, retained = filter_pairs(unique, filtered, load_mapping(mapping_path))
     if not 0 < retained == total <= count:
         raise ValueError(f"Empty output, unexpected mapping loss, or inconsistent counts: {count}, {total}, {retained}")
+    coverage = pair_coverage(filtered, owners, retained)
     for source in sources:
         check(source)
     return dict(filtered_pairs=record(filtered), native_sources=sources, raw_pairs=count,
-                unique_pairs=total, duplicate_pairs=count - total, mapped_pairs=retained)
+                unique_pairs=total, duplicate_pairs=count - total, mapped_pairs=retained,
+                coverage=coverage)
 
 
 def qfo_inputs(repo):
@@ -139,7 +172,8 @@ def assess(repo, method, native, output):
     stage["native_sources"].append(record(native_hashes))
     stage["participant"] = f"matched_2020_{method}"
     command = command_for(repo, stage, manifest, work, results)
-    report = dict(method=method, inputs=inputs, stage=stage, command=command,
+    source = record(Path(__file__))
+    report = dict(method=method, inputs=inputs, stage=stage, command=command, source=source,
                   environment=record(manifest_path), job_id=os.environ.get("SLURM_JOB_ID"))
     save(output / "preflight.json", report)
     env = {**os.environ, **manifest["environment_overrides"],
@@ -150,7 +184,7 @@ def assess(repo, method, native, output):
     tasks = validate_trace(trace.read_text())
     assessment, paths = validate_directory(results, stage["participant"],
                                             Path(manifest["pipeline"]) / "reference_data")
-    for item in [*inputs, *checked, stage["filtered_pairs"], *stage["native_sources"]]:
+    for item in [source, *inputs, *checked, stage["filtered_pairs"], *stage["native_sources"]]:
         check(item)
     save(output / "scores.json", dict(**report, assessment=assessment, native_tasks=tasks,
                                        metric_files=[record(p) for p in paths]))

@@ -48,7 +48,8 @@ The scoring receipt binds the inputs, source, predictions and baseline readback.
 
 The QfO jobs use [the matched-pair assessor](assess_matched_comparator_qfo.py),
 which checks the native input manifest, records duplicate-pair accounting,
-requires zero mapping loss, and checks the six frozen assessments and their
+records per-proteome and species-pair coverage after deduplication, requires
+zero mapping loss, and checks the six frozen assessments and their
 aggregations. Newly scored rows are not yet in the manuscript draft.
 
 To prepare the expanded figure and table inputs, run from the research root:
@@ -86,6 +87,11 @@ reversible ID map. Staging gives
 tree internals unique labels but preserves topology, and rewrites only FASTA
 headers so sequence bytes remain unchanged. The guides are supplied inputs,
 not independent Hieranoid tree inferences.
+
+Live input readback: Broccoli Three Kingdoms staged FASTA hashes matched
+all 12 frozen inputs. A sequence-by-sequence comparison of Hieranoid's 12
+staged OrthoBench proteomes against the originals checked 251,378 identical
+sequences, in order, with a one-to-one match to the full ID restoration map.
 
 Keep predictions unpublished until scored with the same references and
 metrics. Broccoli can report overlapping groups for chimeric proteins;

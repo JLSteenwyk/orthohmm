@@ -1,9 +1,11 @@
+import gzip
 from io import StringIO
+import json
 
 from Bio import Phylo
 import pytest
 
-from benchmark_tools.assess_matched_comparator_qfo import broccoli_pairs, hieranoid_lca_pairs
+from benchmark_tools.assess_matched_comparator_qfo import broccoli_pairs, convert, hieranoid_lca_pairs
 from benchmark_tools.score_matched_comparator_groups import orthobench, three_kingdoms
 from benchmark_tools.score_orthobench_partition import score_partition
 
@@ -45,3 +47,21 @@ def test_broccoli_pair_reader_checks_normalized_accession_owners(tmp_path):
     assert list(broccoli_pairs(pairs, {"P1": "A", "P2": "B"})) == [("P1", "P2")]
     with pytest.raises(ValueError, match="same-species"):
         list(broccoli_pairs(pairs, {"P1": "A", "P2": "A"}))
+
+
+def test_native_pair_receipt_records_unique_coverage_and_missing_species(tmp_path):
+    native = tmp_path / "native"
+    (native / "dir_step4").mkdir(parents=True)
+    (native / "dir_step4/orthologous_pairs.txt").write_text("P2\tP1\nP1\tP2\nP3\tP2\n")
+    out = tmp_path / "output"
+    out.mkdir()
+    owners = {"P1": "A", "P2": "B", "P3": "A", "P4": "C"}
+    mapping = tmp_path / "mapping.json.gz"
+    with gzip.open(mapping, "wt") as stream:
+        json.dump({"mapping": dict.fromkeys(owners, 1)}, stream)
+    receipt = convert("broccoli", native, out, owners, mapping)
+    assert (receipt["raw_pairs"], receipt["unique_pairs"], receipt["duplicate_pairs"]) == (3, 2, 1)
+    coverage = receipt["coverage"]
+    assert (coverage["input_proteins"], coverage["covered_proteins"]) == (4, 3)
+    assert (coverage["input_species"], coverage["covered_species"]) == (3, 2)
+    assert coverage["species_pair_counts"] == [{"species": ["A", "B"], "pairs": 2}]
