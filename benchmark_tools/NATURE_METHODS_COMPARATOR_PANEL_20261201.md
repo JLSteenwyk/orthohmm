@@ -46,6 +46,14 @@ without disambiguating memberships: F1 0.6732203746100561, precision
 0.6563361122639265, recall 0.6909962703606697. No inference retry was needed.
 The scoring receipt binds the inputs, source, predictions and baseline readback.
 
+Broccoli Three Kingdoms job 24583 and scoring job 24594 both completed with
+exit 0. The native output includes 16,842 groups, with 352,610 of 443,217
+input proteins grouped and 880 proteins in more than one group. A separate
+marker-neighbor audit reproduced 7,124 true positives, 9 false positives,
+and 228 false negatives after hashing all 25 receipt sources. The validated
+scores in `scores-broccoli-ThreeKingdoms.json` are F1 0.983638246461857,
+precision 0.9987382587971401, and recall 0.9689880304678999.
+
 The QfO jobs use [the matched-pair assessor](assess_matched_comparator_qfo.py),
 which checks the native input manifest, records duplicate-pair accounting,
 records per-proteome and species-pair coverage after deduplication, requires
