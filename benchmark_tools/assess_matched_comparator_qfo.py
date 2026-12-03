@@ -14,7 +14,7 @@ from Bio import Phylo
 
 from benchmark_tools.admit_qfo_recovered_assessment import validate_trace
 from benchmark_tools.fastoma_to_pairwise import input_owners
-from benchmark_tools.hieranoid_benchmark_outputs import group_rows
+from benchmark_tools.hieranoid_benchmark_outputs import resolved_nodes
 from benchmark_tools.orthofinder_to_pairwise import _accession
 from benchmark_tools.prepare_ob_candidate_neighborhood import check, record
 from benchmark_tools.prepare_qfo_corrected_comparator_pairs import ENV_SHA
@@ -38,10 +38,9 @@ def broccoli_pairs(path, owners):
 
 def hieranoid_lca_pairs(tree, nodes, owners):
     """Emit only pairs crossing the two daughter clades of each native node."""
-    for node in tree.get_nonterminals():
+    for node, groups, _ in resolved_nodes(tree, nodes, owners):
         left, right = ({leaf.name for leaf in c.get_terminals()} for c in node.clades)
-        path = nodes / node.name / f"{node.name}.expandedGroups.txt"
-        for _, members in group_rows(path, owners, left | right):
+        for _, members in groups:
             a = [owners[m][1] for m in members if owners[m][0] in left]
             b = [owners[m][1] for m in members if owners[m][0] in right]
             yield from (tuple(sorted(pair)) for pair in product(a, b))

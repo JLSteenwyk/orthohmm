@@ -10,7 +10,7 @@ import sys
 
 from Bio import Phylo
 
-from benchmark_tools.hieranoid_benchmark_outputs import group_rows
+from benchmark_tools.hieranoid_benchmark_outputs import resolved_nodes
 
 
 def plan(work, previous, report):
@@ -48,21 +48,17 @@ def plan(work, previous, report):
             raise ValueError(f"Changed node output: {source}")
         report.write(f"{digest}\t{source.relative_to(src)}\n")
 
-    for node in nodes:
+    for node, groups, _ in resolved_nodes(tree, src / "nodes", owners, allow_incomplete=True):
         name = node.name
         folder = src / "nodes" / name
         expanded = folder / f"{name}.expandedGroups.txt"
-        if not expanded.is_file():
-            continue
-        if any(child.name not in completed for child in node.clades if not child.is_terminal()):
-            raise ValueError(f"Completed node {name} lacks a completed descendant")
         outputs = [expanded, *(folder / f"{name}.{suffix}.txt" for suffix in ("groups", "mappings", "OGTree")),
                    folder / f"sqltable.{name}"]
         if any(not p.is_file() or not p.stat().st_size for p in outputs):
             raise ValueError(f"Completed node {name} lacks its native outputs")
         left, right = ({leaf.name for leaf in child.get_terminals()} for child in node.clades)
         count = 0
-        for _, members in group_rows(expanded, owners, left | right):
+        for _, members in groups:
             taxa = {owners[member][0] for member in members}
             count += bool(taxa & left and taxa & right)
         if not count:

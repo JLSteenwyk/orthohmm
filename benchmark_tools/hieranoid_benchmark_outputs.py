@@ -1,13 +1,14 @@
 """Validate Hieranoid node groups and restore the original benchmark IDs."""
 
 import argparse
+from collections import defaultdict
 import csv
 from pathlib import Path
 
 from Bio import Phylo
 
 
-def group_rows(path, owners, taxa):
+def native_rows(path):
     seen_groups = set()
     with path.open() as handle:
         for number, line in enumerate(handle, 1):
@@ -17,12 +18,51 @@ def group_rows(path, owners, taxa):
             ids = members.split(",")
             if not (name and separator) or name in seen_groups or len(ids) != len(set(ids)):
                 raise ValueError(f"Malformed or duplicate group in {path}:{number}")
-            if any(owners.get(protein, (None,))[0] not in taxa for protein in ids):
-                raise ValueError(f"Unmapped or out-of-clade member in {path}:{number}")
             seen_groups.add(name)
-            yield name, ids
+            yield number, name, ids
     if not seen_groups:
         raise ValueError(f"No Hieranoid groups in {path}")
+
+
+def group_rows(path, owners, taxa):
+    for number, name, ids in native_rows(path):
+        if any(owners.get(protein, (None,))[0] not in taxa for protein in ids):
+            raise ValueError(f"Unmapped or out-of-clade member in {path}:{number}")
+        yield name, ids
+
+
+def resolved_nodes(tree, nodes, owners, allow_incomplete=False):
+    """Resolve residual group IDs in expanded files using strict descendants only."""
+    index = defaultdict(list)
+    completed = set()
+    for node in tree.get_nonterminals(order="postorder"):
+        path = nodes / node.name / f"{node.name}.expandedGroups.txt"
+        if allow_incomplete and not path.is_file():
+            continue
+        descendants = {child.name for child in node.get_nonterminals() if child is not node}
+        if not descendants <= completed:
+            raise ValueError(f"Missing native descendant output for {node.name}")
+        taxa = {leaf.name for leaf in node.get_terminals()}
+        groups = []
+        aliases = 0
+        for number, name, tokens in native_rows(path):
+            members = []
+            for token in tokens:
+                if token in owners:
+                    members.append(token)
+                else:
+                    candidates = [ids for origin, ids in index.get(token, ()) if origin in descendants]
+                    if len(candidates) != 1:
+                        raise ValueError(f"Missing or ambiguous descendant group {token} in {path}:{number}")
+                    members.extend(candidates[0])
+                    aliases += 1
+            if len(set(members)) != len(members) or any(owners[m][0] not in taxa for m in members):
+                raise ValueError(f"Duplicate or out-of-clade member after expansion in {path}:{number}")
+            ids = tuple(members)
+            index[name].append((node.name, ids))
+            groups.append((name, ids))
+        completed.add(node.name)
+        yield node, groups, aliases
 
 
 def convert(work):
@@ -38,18 +78,14 @@ def convert(work):
     )
     mixed_root = 0
     with (work / "orthogroups.partial.txt").open("x") as output:
-        for node in tree.get_nonterminals():
-            taxa = {leaf.name for leaf in node.get_terminals()}
-            groups = nodes / node.name / f"{node.name}.expandedGroups.txt"
-            count = 0
-            for name, ids in group_rows(groups, owners, taxa):
-                count += 1
-                if node is tree.root:
+        for node, groups, aliases in resolved_nodes(tree, nodes, owners):
+            if node is tree.root:
+                for name, ids in groups:
                     species = {owners[protein][0] for protein in ids}
                     mixed_root += bool(species & left and species & right)
                     restored = " ".join(owners[protein][1] for protein in ids)
                     output.write(f"{name}: {restored}\n")
-            print(f"{node.name}\t{len(taxa)}\t{count}")
+            print(f"{node.name}\t{len(node.get_terminals())}\t{len(groups)}\t{aliases}")
     if not mixed_root:
         raise ValueError("No groups spanning both sides of the guide-tree root")
     (work / "orthogroups.partial.txt").rename(work / "orthogroups.txt")

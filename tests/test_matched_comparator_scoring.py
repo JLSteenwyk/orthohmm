@@ -41,6 +41,33 @@ def test_qfo_hieranoid_uses_lca_groups_not_root_clique(tmp_path):
     }
 
 
+def test_hieranoid_descendant_references_preserve_lca_filter(tmp_path):
+    tree = Phylo.read(StringIO("(((A,B)Node1,C)Node2,D)Root;"), "newick")
+    rows = {"Node1": "Child:1,2\n", "Node2": "Middle:Child,3\n", "Root": "Top:Middle,4\n"}
+    for node, content in rows.items():
+        (tmp_path / node).mkdir()
+        (tmp_path / node / f"{node}.expandedGroups.txt").write_text(content)
+    owners = {str(i): (name, f"P{i}") for i, name in enumerate("ABCD", 1)}
+    pairs = list(hieranoid_lca_pairs(tree, tmp_path, owners))
+    assert len(pairs) == len(set(pairs)) == 6
+    assert ("P1", "P2") in pairs and ("P3", "P4") in pairs
+
+    (tmp_path / "Node2/Node2.expandedGroups.txt").write_text("Middle:Top,3\n")
+    with pytest.raises(ValueError, match="descendant group Top"):
+        list(hieranoid_lca_pairs(tree, tmp_path, owners))
+
+
+def test_hieranoid_rejects_unqualified_ambiguous_group(tmp_path):
+    tree = Phylo.read(StringIO("((A,B)Node1,(C,D)Node2)Root;"), "newick")
+    rows = {"Node1": "Cluster:1,2\n", "Node2": "Cluster:3,4\n", "Root": "Top:Cluster,1\n"}
+    for node, content in rows.items():
+        (tmp_path / node).mkdir()
+        (tmp_path / node / f"{node}.expandedGroups.txt").write_text(content)
+    owners = {str(i): (name, f"P{i}") for i, name in enumerate("ABCD", 1)}
+    with pytest.raises(ValueError, match="ambiguous descendant group Cluster"):
+        list(hieranoid_lca_pairs(tree, tmp_path, owners))
+
+
 def test_broccoli_pair_reader_checks_normalized_accession_owners(tmp_path):
     pairs = tmp_path / "native.tsv"
     pairs.write_text("tr|P2|name\tsp|P1|name\n")

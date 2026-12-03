@@ -86,6 +86,8 @@ rows; all 14,898,908 unique pairs mapped to QfO accessions, covering 703,498
 proteins and all 3,003 species pairs. The 15 successful workflow tasks, 14
 metric file records, and pair hashes were reverified. The complete receipt
 is `assessment-broccoli-qfo2020-r2/scores.json`.
+Its recorded assessor source hash matches the file at commit `f3a4310f`;
+the later descendant-group handling affects only Hieranoid 2.
 
 | Broccoli QfO endpoint | F1 or conditional mean | Precision | Recall |
 | --- | ---: | ---: | ---: |
@@ -115,6 +117,15 @@ hash-verified outputs of the four complete nodes only. Node6 and all
 remaining nodes are computed in a separate directory; 24602 scores the
 complete result. Jobs 24590 and 24595 were canceled and their logs retained.
 The queued Hieranoid 2 runs use the same long-group fallback.
+
+Retry 24601 completed Node6. Its 17,698 groups include 1,775 references to
+groups at lower guide-tree nodes, even in the native `expandedGroups` file.
+The adapter resolves these using the matching native descendant group only.
+It rejects ambiguous references, missing descendant output, and duplicate
+or out-of-clade members after expansion. All observed Node6 references
+resolved to the verified staged protein IDs. The QfO adapter uses the same
+expansion before restricting pairs to the two daughter clades at their LCA.
+The node validation log records the number of descendant references resolved.
 
 To prepare the expanded figure and table inputs, run from the research root:
 
