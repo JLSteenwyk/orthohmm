@@ -127,6 +127,15 @@ resolved to the verified staged protein IDs. The QfO adapter uses the same
 expansion before restricting pairs to the two daughter clades at their LCA.
 The node validation log records the number of descendant references resolved.
 
+OrthoBench retry 24601 and scorer 24602 completed with exit 0. The 11
+validated nodes resolve 23,441 descendant references; the 6,343 nonoverlapping
+root groups cover 111,549 of 251,378 input proteins. The original partition
+scorer reproduced the weighted metrics on all 70 RefOGs, and all 107 source
+hashes were reverified. `scores-hieranoid-OrthoBench-r2.json` records F1
+0.5964835914258495, precision 0.7683460498557374, and recall
+0.4874512485655858. This group score uses validated root groups only; QfO
+uses the separate LCA pair projection.
+
 To prepare the expanded figure and table inputs, run from the research root:
 
 ```sh
