@@ -77,7 +77,15 @@ as `broccoli-qfo2020/slurm-job-24584-oom.log`. Job 24584 and its unstarted score
 biological parameters. It verifies all expected phylome batches and hashes
 the copied completed stage 1-2 outputs in `broccoli-qfo2020-r2`; it does not
 reuse any partial network output. Assessment 24600 depends on retry success.
-Hieranoid 2 QfO waits for the retry and its own Three Kingdoms predecessor.
+Hieranoid 2 QfO initially waited for the retry and its own Three Kingdoms
+predecessor. On December 5, the Broccoli retry and Hieranoid OrthoBench were
+complete, and the Threadripper had about 405 GiB available memory and 15-29%
+idle CPU. The remaining Three Kingdoms dependency was removed for QfO job
+24592. The two Hieranoid runs have independent work directories and inputs;
+their scoring dependencies remain unchanged. No unrelated jobs were stopped.
+Readback from the running QfO job verified all 78 frozen FASTA hashes and
+matched every staged sequence and reversible ID to its original record
+(984,137 proteins).
 These recovery resources are not part of the matched timing panel.
 
 Retry 24599 and assessment 24600 completed with exit 0. Native step 4 used
