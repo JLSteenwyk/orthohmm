@@ -144,6 +144,17 @@ hashes were reverified. `scores-hieranoid-OrthoBench-r2.json` records F1
 0.4874512485655858. This group score uses validated root groups only; QfO
 uses the separate LCA pair projection.
 
+Hieranoid 2 Three Kingdoms inference 24591 and scoring 24596 both exited
+successfully. Readback matched all 443,217 staged sequences and original
+IDs across the 12 frozen proteomes. The 11 nodes resolved 11,497 descendant
+references. The 3,866 nonoverlapping root groups cover 113,840 proteins,
+including 1,917 of 2,035 reference markers. Rechecking all 25 source hashes
+and independently counting marker neighbors reproduced 6,804 true positives,
+zero false positives and 548 false negatives within the BUSCO reference
+universe. `scores-hieranoid-ThreeKingdoms.json` records F1 0.9612884995761515,
+precision 1.0 and recall 0.9254624591947769. This is supplementary marker
+co-membership, not a genome-wide estimate of precision.
+
 To prepare the expanded figure and table inputs, run from the research root:
 
 ```sh
