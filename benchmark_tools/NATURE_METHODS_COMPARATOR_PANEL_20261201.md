@@ -31,6 +31,29 @@ The catalogue below documents coverage, not a queue of additional runs.
 | QfO | 24600 (replaces 24597) | 24598 |
 | Three Kingdoms | 24594 | 24596 |
 
+### Native settings and output formats
+
+- Broccoli tag v1.2 (`f5667d7`, banner v1.1) used the DIAMOND and FastTree
+  paths in each run's `command.txt`. The executables at those paths report
+  DIAMOND 2.1.11 and FastTree 2.2.0 double precision. Both 12-proteome
+  runs used 16 workers for steps 1-3. In `dir_step3/orthologous_groups.txt`
+  each group name precedes a tab and its space-separated protein IDs.
+  Only the delimiter and header were changed for group scoring. QfO used
+  24 workers for steps 1-2 and eight for steps 3-4 with `-not_same_sp`.
+  Its `dir_step4/orthologous_pairs.txt` contains two tab-separated IDs
+  per row. No group-to-pair expansion was applied to Broccoli on QfO.
+- Hieranoid 2.0 (`a4e2066`) used local `multi` mode, clade consensus,
+  legacy BLAST 2.2.18, first-pass cutoff 40 and InParanoid prediction,
+  with no outgroup and nonmatching sequences retained. Both 12-proteome
+  runs used 12 workers; QfO used 24 query partitions. Each guide was
+  supplied, not inferred by Hieranoid. In `<node>.expandedGroups.txt` a
+  colon separates the group ID from comma-separated members. Descendant
+  references are resolved before restoring protein IDs. Only root groups
+  are used for OrthoBench and Three Kingdoms; the QfO export uses pairs
+  across the two daughter clades at each node, never the root clique.
+
+### Validation and recovery
+
 Group assessments use [the distinct co-membership scorer](score_matched_comparator_groups.py).
 It reproduces all eight retained rows for F1, precision and recall on each
 group benchmark. At OrthoBench's weighted RefOG scale it counts a direct
@@ -87,6 +110,28 @@ Readback from the running QfO job verified all 78 frozen FASTA hashes and
 matched every staged sequence and reversible ID to its original record
 (984,137 proteins).
 These recovery resources are not part of the matched timing panel.
+
+Job 24592 had 71 validated nodes on December 12. Only completed nodes
+with groups spanning the daughter clades were counted. No score was
+inferred from those nodes. Slurm declined an in-place wall-time extension.
+The launcher accepts `HIERANOID_BLAST_THREADS` for a new allocation; its
+default remains 1. The quotient of allocated CPUs and BLAST threads is
+the number of native query partitions. Preserve the original 24 partitions
+on QfO because the second pass builds a separate hit database per partition.
+For example, 96 allocated CPUs and four threads per BLAST process retain
+24 partitions. Never resume from a partially written node.
+
+Two checks preceded any use of threaded BLAST in recovery. Job 77880 took
+24 queries (zero-based offset 37, stride 11,700) from the 280,710 records
+in `Node23/Node25.fa` and searched that database with both native BLAST
+parameter sets. The default and `-a 4` produced byte-identical parser
+output for both passes (1,268 and 27,753 rows, respectively). Native smoke
+test 77908 repeated the three-proteome job 24593 with the same two query
+partitions and four BLAST threads per worker. All 18 comparison and group
+files matched byte for byte, as did the restored 38 root groups. Both runs
+yielded 160 distinct LCA pairs (sorted TSV SHA-256
+`86dca03e43a0a520e1e46cf02b3e9245ff8b5a6bb05c230688aa179ef417a103`).
+These controls test the specific samples, not speed or general equivalence.
 
 Retry 24599 and assessment 24600 completed with exit 0. Native step 4 used
 `-not_same_sp` and exported 14,902,457 pair rows. Deduplication removed 3,549

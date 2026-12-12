@@ -7,7 +7,15 @@ import pytest
 from benchmark_tools.hieranoid_benchmark_outputs import convert, group_rows
 from benchmark_tools import hieranoid_long_alignment
 from benchmark_tools.resume_hieranoid_benchmark import plan
-from benchmark_tools.stage_hieranoid_benchmark import stage
+from benchmark_tools.stage_hieranoid_benchmark import search_workers, stage
+
+
+def test_threaded_search_preserves_query_shard_count():
+    assert search_workers(96, 4) == search_workers(24, 1) == 24
+    assert search_workers(8, 4) == search_workers(2, 1) == 2
+    for cpus, threads in [(0, 1), (24, 0), (24, -1), (24, 5), (2, 3)]:
+        with pytest.raises(ValueError, match="evenly divide"):
+            search_workers(cpus, threads)
 
 
 def test_stage_and_restore_ids(tmp_path):

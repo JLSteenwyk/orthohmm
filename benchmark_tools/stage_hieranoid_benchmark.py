@@ -64,12 +64,23 @@ def stage(inputs, hashes, tree_path, work):
     print(f"Verified {len(files)} proteomes and staged {index:,} sequences")
 
 
+def search_workers(cpus, threads):
+    # Changing the shard count changes the mini-databases for the second pass.
+    if cpus < 1 or threads < 1 or cpus % threads:
+        raise ValueError("BLAST threads must evenly divide the available CPUs")
+    return cpus // threads
+
+
 def configure(work):
     config = work / "native/lib/Configurations/Configuration.pm"
     text = config.read_text()
+    cpus = int(os.environ.get("SLURM_CPUS_PER_TASK", "1"))
+    threads = int(os.environ.get("HIERANOID_BLAST_THREADS", "1"))
+    workers = search_workers(cpus, threads)
+    blast = "/blastall" if threads == 1 else f"/blastall -a {threads}"
     replacements = {
         "rootDirectory": '$ENV{HIERANOID_WORK} . "/native/"',
-        "available_nodes": '$ENV{SLURM_CPUS_PER_TASK} // 1',
+        "available_nodes": str(workers) if threads > 1 else '$ENV{SLURM_CPUS_PER_TASK} // 1',
         "computationMode": '"multi"',
         "sshCluster": '["localhost"]',
         "pathCluster": '$rootDirectory',
@@ -78,7 +89,7 @@ def configure(work):
         "treeFile": '$ENV{HIERANOID_WORK} . "/guide.nwk"',
         "muscle": '$ENV{HIERANOID_ENV} . "/bin/muscle"',
         "perl": '$ENV{HIERANOID_ENV} . "/bin/perl"',
-        "blast": '$ENV{HIERANOID_BLAST} . "/blastall"',
+        "blast": '$ENV{HIERANOID_BLAST} . "' + blast + '"',
         "formatdb": '$ENV{HIERANOID_BLAST} . "/formatdb"',
         "similaritySearchTool": '"blast"',
         "tempDir": '$ENV{HIERANOID_WORK} . "/tmp/"',
@@ -90,6 +101,7 @@ def configure(work):
         if count != 1:
             raise ValueError(f"Cannot set Hieranoid configuration variable {key}")
     config.write_text(text)
+    print(f"CPUs: {cpus}; Hieranoid workers: {workers}; BLAST threads per worker: {threads}")
 
 
 def configure_long_alignment(work):
