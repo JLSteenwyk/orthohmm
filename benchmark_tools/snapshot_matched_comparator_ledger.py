@@ -1,6 +1,8 @@
 """Bind the six matched comparator runs to current Slurm accounting and receipts."""
 
 import argparse
+import gzip
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -81,12 +83,37 @@ def snapshot(root):
     return {"runs": runs}
 
 
+def portable(ledger, directory):
+    """Archive exact scoring receipts, not the predictions or input proteomes."""
+    runs = []
+    for row in ledger["runs"]:
+        if row["status"] != "validated":
+            runs.append(row)
+            continue
+        source = row["receipt"]
+        payload = Path(source["path"]).read_bytes()
+        if len(payload) != source["bytes"] or sha256(payload).hexdigest() != source["sha256"]:
+            raise ValueError("Score receipt changed during export")
+        name = f"{row['method']}-{row['dataset']}.json.gz"
+        with (directory / name).open("xb") as stream:
+            stream.write(gzip.compress(payload, mtime=0))
+        runs.append(dict(row, receipt={**source, "path": name}))
+    return {"runs": runs, "receipt_format": "relative-gzip-uncompressed-sha256"}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_directory", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--portable", action="store_true",
+                        help="Bundle checksummed scoring receipts beside the output ledger")
     args = parser.parse_args()
     ledger = snapshot(args.run_directory.resolve())
+    if args.portable:
+        if args.output.exists():
+            raise FileExistsError(args.output)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        ledger = portable(ledger, args.output.parent)
     with args.output.open("x") as stream:
         json.dump(ledger, stream, indent=2, sort_keys=True)
         stream.write("\n")

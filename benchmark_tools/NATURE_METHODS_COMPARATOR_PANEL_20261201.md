@@ -58,7 +58,7 @@ The QfO jobs use [the matched-pair assessor](assess_matched_comparator_qfo.py),
 which checks the native input manifest, records duplicate-pair accounting,
 records per-proteome and species-pair coverage after deduplication, requires
 zero mapping loss, and checks the six frozen assessments and their
-aggregations. Newly scored rows are not yet in the manuscript draft.
+aggregations. Only validated scores enter the manuscript draft.
 
 Broccoli QfO job 24584 passed all 78 pinned FASTAs to its first step, which
 collapsed within-proteome k-mer components to 930,271 representatives. The
@@ -106,9 +106,9 @@ the later descendant-group handling affects only Hieranoid 2.
 | GO | 0.46598368 | | |
 | FAS | 0.678240534162174 | | |
 
-The local preview with all three Broccoli datasets leaves the primary
+The comparison with all three Broccoli datasets leaves the primary
 three-objective frontier unchanged among the nine configurations with
-complete scores. This is not the final expanded panel; Hieranoid 2 is pending.
+complete scores. Hieranoid 2 is not yet eligible for the QfO comparisons.
 
 Hieranoid 2 OrthoBench job 24590 completed Node1, Node7, Node9, and Node8,
 then stopped advancing at Node6 after an alignment was rejected by BioPerl.
@@ -154,6 +154,47 @@ zero false positives and 548 false negatives within the BUSCO reference
 universe. `scores-hieranoid-ThreeKingdoms.json` records F1 0.9612884995761515,
 precision 1.0 and recall 0.9254624591947769. This is supplementary marker
 co-membership, not a genome-wide estimate of precision.
+
+## Figure draft, December 12
+
+The [portable snapshot](results/matched_comparator_panel_20261212/ledger.json)
+contains five validated outcomes and one pending Hieranoid 2 QfO run.
+Its compressed receipts retain the original SHA-256 hashes of the uncompressed
+JSON. Absolute paths inside the receipts describe provenance, not files
+required to regenerate the figures. The [endpoint table](results/matched_comparator_panel_20261212/review_endpoint_scores.tsv)
+contains 74 measured values and six pending QfO cells. The [F1 tables](results/matched_comparator_panel_20261212/benchmark_precision_recall_f1.tsv)
+also report precision and recall. The [frontiers](results/matched_comparator_panel_20261212/pareto_membership.tsv)
+use only complete observations for each set of objectives. OrthoHMM2-Phy
+and OrthoFinder-Phy are nondominated on OrthoBench, VGNC and SwissTrees F1
+together; only OrthoFinder-Phy is nondominated on VGNC and SwissTrees alone.
+
+The Google Docs figure draft includes Figures 2, 3, 5 and S1 from this
+snapshot. Insets in Figures 3 and 5 enlarge the boxed regions without
+moving observations or recalculating dominance. Reading the native tables
+back verified all 50 rows, including the three pending rows. The 10-page
+PDF retained the tables on pages 3-5. Pages containing Figures 1, 4 and S2
+rendered identically to the pre-update PDF. No new timing points were added.
+
+To regenerate the draft without Slurm or the raw predictions, install the
+plotting dependencies (NumPy, Matplotlib and pypubfigs), make Arial regular
+and bold available to Matplotlib, or set `ORTHOHMM_ARIAL_DIR` to their directory,
+and run from the research root:
+
+```sh
+review=manuscript/hmm_frontier_20261201_supplemental_timing/figure_style_review_20261201
+python -m pip show matplotlib numpy pypubfigs
+python "$review/build_hmm_frontier_manuscript.py" \
+  --snapshot manuscript/hmm_frontier_20261020/assets_v4/analysis.json \
+  --matched-ledger benchmark_tools/results/matched_comparator_panel_20261212/ledger.json \
+  --output matched-draft
+```
+
+Plots use [Matplotlib](https://doi.org/10.1109/MCSE.2007.55) and the
+[ggpubfigs](https://doi.org/10.1128/MRA.00871-21) palettes via pypubfigs.
+The archived draft is not a terminal result. Regenerate the ledger after
+the last assessment, using `--portable` in a fresh directory for distribution.
+
+## Live assessment
 
 To prepare the expanded figure and table inputs, run from the research root:
 

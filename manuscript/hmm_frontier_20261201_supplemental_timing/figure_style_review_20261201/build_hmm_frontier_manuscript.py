@@ -18,7 +18,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyArrowPatch
+from matplotlib.patches import FancyArrowPatch, Rectangle
+from matplotlib.ticker import LogLocator, EngFormatter
 import numpy as np
 from pypubfigs import friendly_pal
 
@@ -262,6 +263,24 @@ def front_line(ax, methods, coordinates):
         ax.step(*zip(*selected), where="pre", color="#444444", linestyle="--", linewidth=.9, zorder=2)
 
 
+def detail(ax, methods, coordinates, window, bounds):
+    """Magnify a crowded region without moving points or refitting the frontier."""
+    x0, x1, y0, y1 = window
+    ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False,
+                           edgecolor=NEUTRAL, linewidth=.7))
+    zoom = ax.inset_axes(bounds, zorder=6)
+    for method in methods:
+        x, y = coordinates(method)
+        if x0 <= x <= x1 and y0 <= y <= y1:
+            point(zoom, method, x, y)
+    front_line(zoom, methods, coordinates)
+    zoom.set(xlim=(x0, x1), ylim=(y0, y1), xticks=(x0, x1), yticks=(y0, y1))
+    zoom.tick_params(labelsize=10, length=2, pad=2)
+    for spine in zoom.spines.values():
+        spine.set_visible(True)
+        spine.set_color(NEUTRAL)
+
+
 def workflow(data):
     fig, ax = plt.subplots(figsize=(11.3, 3.0))
     ax.set(xlim=(0, 12), ylim=(2.8, 5.75))
@@ -317,6 +336,8 @@ def orthobench(data):
 def pareto_plot(data):
     methods = data["methods"]
     fig, axes = plt.subplots(1, 3, figsize=(11.3, 4.4))
+    windows = {"A": (.64, .76, .88, 1.), "B": (.64, .76, .80, .87),
+               "C": (.88, 1., .76, .87)}
     for ax, (a, b), letter in zip(axes, (("OB", "VGNC"), ("OB", "SwissTrees"), ("VGNC", "SwissTrees")), "ABC"):
         present = [m for m in methods if m["scores"][a] is not None and m["scores"][b] is not None]
         for m in present: point(ax, m, m["scores"][a], m["scores"][b])
@@ -324,6 +345,9 @@ def pareto_plot(data):
         ax.set(xlim=(0, 1.02), ylim=(0, 1.02), xlabel=a + " F1", ylabel=b + " F1")
         ax.set_title(letter + "  " + a + " vs. " + b, loc="left")
         style(ax)
+        if "matched_comparator_runs" in data:
+            detail(ax, present, lambda m: (m["scores"][a], m["scores"][b]),
+                   windows[letter], (.18, .28 if letter == "A" else .19, .66, .31))
     legend(fig, [m for m in methods if sum(m["scores"][key] is not None for key in PRIMARY) >= 2])
     fig.subplots_adjust(left=.08, right=.98, top=.86, bottom=.27, wspace=.40)
     return fig
@@ -372,7 +396,10 @@ def resources(data):
 
 def qfo(data):
     methods = data["methods"]
-    fig, axes = plt.subplots(2, 3, figsize=(11.3, 7.4), sharey="row")
+    matched = "matched_comparator_runs" in data
+    fig, axes = plt.subplots(2, 3, figsize=(11.3, 7.4), sharey=False if matched else "row")
+    windows = {"A": (.89, 1., .975, 1.), "B": (.65, .80, .85, .97),
+               "C": (.60, .72, .90, .97)}
     for ax, endpoint, letter in zip(axes[0], ("VGNC", "SwissTrees", "TreeFam"), "ABC"):
         present = [m for m in methods if m["scores"][endpoint] is not None]
         for m in present:
@@ -382,6 +409,11 @@ def qfo(data):
         ax.set(xlim=(0, 1.03), ylim=(0, 1.03))
         ax.set_title(letter + "  " + ("TreeFam-A" if endpoint == "TreeFam" else endpoint), loc="left")
         style(ax)
+        if matched:
+            detail(ax, present, lambda m: (number(m["diagnostics"][endpoint]["recall"]),
+                                         number(m["diagnostics"][endpoint]["precision"])),
+                   windows[letter], (.19, .19, .55, .39))
+            ax.tick_params(labelleft=letter == "A")
     for ax, endpoint, letter in zip(axes[1], ("EC", "GO", "FAS"), "DEF"):
         for m in methods:
             if m["scores"][endpoint] is None:
@@ -391,8 +423,13 @@ def qfo(data):
                 raise ValueError("Functional plot requires an explicit assessed/eligible population")
             point(ax, m, count, m["scores"][endpoint])
         ax.set_xscale("log")
-        ax.set(xlabel="Eligible pair pool" if endpoint == "FAS" else "Assessed relations",
-               ylim=(0, 1.03))
+        ax.set_xlabel("Eligible pair pool" if endpoint == "FAS" else "Assessed relations")
+        if matched:
+            ax.margins(x=.08, y=.12)
+            ax.xaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 5)))
+            ax.xaxis.set_major_formatter(EngFormatter(sep=""))
+        else:
+            ax.set_ylim(0, 1.03)
         ax.set_title(letter + "  " + endpoint, loc="left")
         style(ax)
     axes[0, 0].set_ylabel("Precision")
@@ -400,7 +437,8 @@ def qfo(data):
     axes[1, 0].set_ylabel("Conditional mean similarity")
     legend(fig, [m for m in methods if any(m["scores"][k] is not None for k in
                                          ("VGNC", "SwissTrees", "TreeFam", "EC", "GO", "FAS"))])
-    fig.subplots_adjust(left=.085, right=.98, top=.93, bottom=.18, hspace=.43, wspace=.23)
+    fig.subplots_adjust(left=.085, right=.98, top=.93, bottom=.18, hspace=.43,
+                        wspace=.29 if matched else .23)
     return fig
 
 
@@ -435,7 +473,8 @@ def heatmap(data):
 
 def comparison_panel(data, extras=()):
     lookup = {m["short"]: m for m in data["methods"]}
-    methods = [lookup[key] for key in REVIEW_METHODS] + list(extras)
+    methods = [dict(lookup[key], label=SOFTWARE_NAMES[key], marker="o", color=method_color(key))
+               for key in REVIEW_METHODS] + list(extras)
     return {**data, "methods": methods,
             "pareto": {scope: frontier(
                 [m for m in methods if all(m["scores"][key] is not None for key in objectives)],
@@ -446,38 +485,48 @@ def comparison_panel(data, extras=()):
 def matched_captions(data):
     methods = data["methods"]
     by_key = {m["key"]: SOFTWARE_NAMES[m["short"]] for m in methods}
+    runs = data["matched_comparator_runs"]["runs"]
+    has_pairs = {r["method"] for r in runs if r["dataset"] == "QfO" and r["status"] == "validated"}
 
     def describe_frontier(scope, objectives):
         rows = data["pareto"][scope]
-        names = "; ".join(by_key[row["key"]] for row in rows if row["nondominated"])
-        return f"Nondominated configurations on {objectives} ({len(rows)} with complete scores): {names}."
+        names = [by_key[row["key"]] for row in rows if row["nondominated"]]
+        label = " and ".join(names) if len(names) <= 2 else ", ".join(names[:-1]) + ", and " + names[-1]
+        if len(names) == 1:
+            return f"Only {label} is nondominated for {objectives}."
+        return f"{label} are nondominated for {objectives}."
 
     captions = {
         "fig2_orthobench": (
-            f"A, Weighted group F1 for {sum(m['scores']['OB'] is not None for m in methods)} "
-            "configurations with validated scores, ranked highest to lowest. B, Weighted precision "
-            "and recall, with dashed steps marking the observed point-estimate frontier. Seq denotes "
-            "sequence-only results; Phy denotes results with phylogenetics. OrthoFinder-Seq is the "
-            "pre-phylogeny checkpoint of OrthoFinder 3.1.5; OrthoFinder-Phy is the full pipeline. "
-            "The other retained comparators are SonicParanoid 2.0.9, ProteinOrtho 6.3.6, "
-            "FastOMA 0.3.5, and OrthoMCL 1.4. "
-            "Broccoli 1.2 group scoring retains overlapping memberships and counts each direct "
-            "co-membership pair once. Hieranoid 2 uses a supplied species guide tree."
+            f"A, Weighted group F1 for {sum(m['scores']['OB'] is not None for m in methods)} configurations "
+            "on the 12-proteome OrthoBench dataset, ranked from highest to lowest. B, Weighted precision "
+            "and recall. Dashed steps mark the Pareto frontier. OrthoHMM2-Phy has higher precision but "
+            "lower recall than OrthoFinder-Phy. Seq denotes sequence-only inference and Phy includes "
+            "phylogenetic inference. OrthoFinder-Seq is the clustering checkpoint before tree inference "
+            "in OrthoFinder 3.1.5, whereas OrthoFinder-Phy is the full pipeline. Hieranoid 2 uses a "
+            "supplied species guide tree. Scoring retained overlapping memberships in Broccoli 1.2 and "
+            "counted each direct pair once per eligible reference family. The other methods were "
+            "SonicParanoid 2.0.9, ProteinOrtho 6.3.6, FastOMA 0.3.5, and OrthoMCL 1.4."
         ),
         "fig3_pareto": (
-            "A-C, Pairwise projections of OrthoBench (OB), VGNC, and SwissTrees F1. Dashed steps "
-            "mark observed nondominated points, not attainable intermediate configurations. "
-            + describe_frontier("primary_three_F1", "all three objectives") + " "
+            f"A-C, Pairwise comparisons of OrthoBench (OB), VGNC, and SwissTrees F1 for the "
+            f"{len(data['pareto']['primary_three_F1'])} configurations with complete scores. "
+            "Insets magnify the boxed regions. Dashed steps connect nondominated observations; "
+            "intermediate points do not represent tested configurations. "
+            + describe_frontier("primary_three_F1", "the three objectives considered together") + " "
             + describe_frontier("pair_VGNC_SwissTrees", "VGNC and SwissTrees alone") + " "
-            "Frontier membership is descriptive and does not establish statistical superiority."
+            "Frontier membership does not establish statistical superiority."
         ),
         "fig5_qfo": (
-            "A-C, VGNC, SwissTrees, and supporting TreeFam-A precision versus recall, with observed "
-            "point-estimate frontiers. D-F, EC, GO, and FAS conditional similarity means versus "
-            "assessed or eligible pair counts (log scale). The FAS eligible pool is not its numerical "
-            "sample size. Higher means among differently selected pairs do not establish greater "
-            "orthology accuracy. Broccoli contributes native cross-species pairs; Hieranoid 2 "
-            "contributes pairs resolved at the species pair's last common ancestor in the supplied guide tree."
+            "A-C, Precision and recall for VGNC, SwissTrees, and TreeFam-A (supporting) across 78 "
+            "proteomes in QfO 2020_04. Dashed steps mark the Pareto frontiers. Insets magnify the "
+            "boxed regions. D-F, Mean EC, GO, and FAS similarity conditional on the assessed or eligible "
+            "pairs. Pair counts use a base-10 log scale, and the vertical scales differ among panels. "
+            "The FAS pool includes eligible pairs, not just scored pairs. Differences in pair selection "
+            "preclude interpreting higher means as evidence of greater orthology accuracy."
+            + (" Broccoli reports native cross-species pairs." if "broccoli" in has_pairs else "")
+            + (" Hieranoid 2 pairs were resolved at each species pair's last common ancestor in the "
+               "supplied guide tree." if "hieranoid" in has_pairs else "")
         ),
         "figS1_all_scores": (
             f"Eight endpoints across {len(methods)} configurations. The common color scale shows "
@@ -486,20 +535,30 @@ def matched_captions(data):
             "(TK) evaluates a restricted marker reference."
         ),
     }
+    captions["benchmark_scores"] = (
+        f"The tables rank {len(methods)} configurations by F1 where available. OrthoBench reports "
+        "weighted group metrics, QfO reports reference-pair metrics, and Three Kingdoms measures "
+        "co-membership among BUSCO markers. EC, GO, and FAS are conditional means, not F1 scores."
+    )
     missing = {key: [] for key in captions}
-    for row in data["matched_comparator_runs"]["runs"]:
+    for row in runs:
         if row["status"] == "validated":
             continue
-        note = f"{by_key[row['method']]} ({row['dataset'].replace('ThreeKingdoms', 'Three Kingdoms')}): {row['reason']}"
+        label = f"{by_key[row['method']]} on {row['dataset'].replace('ThreeKingdoms', 'Three Kingdoms')}"
+        note = (f"Results for {label} are pending." if row["status"] == "pending"
+                else f"Results for {label} are unavailable: {row['reason']}")
         if row.get("recovery_attempts"):
             note += " Recovery: " + "; ".join(row["recovery_attempts"])
-        missing["figS1_all_scores"].append(note)
+        for key in ("figS1_all_scores", "benchmark_scores"):
+            missing[key].append("NA: " + note)
         endpoints = DATASETS[row["dataset"]]
         if "OB" in endpoints:
             missing["fig2_orthobench"].append(note)
+        if "OB" in endpoints or "VGNC" in endpoints:
+            missing["fig3_pareto"].append(note)
         if "VGNC" in endpoints:
             missing["fig5_qfo"].append(note)
-    return {key: caption + (" Not plotted: " + " ".join(missing[key]) if missing[key] else "")
+    return {key: caption + (" " + " ".join(missing[key]) if missing[key] else "")
             for key, caption in captions.items()}
 
 
@@ -527,7 +586,8 @@ def export(data, output, matched_ledger=None, require_terminal=False):
     with (output / "scores_all_29.tsv").open("x") as stream:
         stream.write(data["all_scores_tsv"])
     with (output / "pareto_membership.tsv").open("x", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=("scope", "key", "objectives", "nondominated", "dominators"), delimiter="\t")
+        writer = csv.DictWriter(stream, fieldnames=("scope", "key", "objectives", "nondominated", "dominators"),
+                                delimiter="\t", lineterminator="\n")
         writer.writeheader()
         for scope, values in data["pareto"].items():
             for row in values:

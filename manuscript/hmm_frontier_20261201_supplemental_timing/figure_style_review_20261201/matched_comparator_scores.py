@@ -1,6 +1,7 @@
 """Read validated matched-run receipts without altering the frozen comparison."""
 
 import csv
+import gzip
 from hashlib import sha256
 import json
 from math import isclose, isfinite
@@ -78,8 +79,24 @@ def qfo_scores(receipt, method, scoring_job):
     return values
 
 
+def read_receipt(ledger, item, portable):
+    source = item["receipt"]
+    path = Path(source["path"])
+    if portable:
+        if str(path) != f"{item['method']}-{item['dataset']}.json.gz":
+            raise ValueError("Expected a local, method-specific receipt filename")
+        path = ledger.parent / path
+        payload = gzip.decompress(path.read_bytes())
+    else:
+        payload = path.read_bytes()
+    if len(payload) != source["bytes"] or sha256(payload).hexdigest() != source["sha256"]:
+        raise ValueError(f"Changed score receipt: {path}")
+    return json.loads(payload), record(path.resolve())
+
+
 def load_matched_rows(path):
     manifest = json.loads(path.read_text())
+    portable = manifest.get("receipt_format") == "relative-gzip-uncompressed-sha256"
     rows = manifest["runs"]
     if len(rows) != 6 or {(r["method"], r["dataset"]) for r in rows} != {
         (method, dataset) for method in METHODS for dataset in DATASETS
@@ -92,12 +109,8 @@ def load_matched_rows(path):
         for item in (r for r in rows if r["method"] == method):
             dataset, status = item["dataset"], item["status"]
             if status == "validated":
-                source = item["receipt"]
-                actual = record(Path(source["path"]))
-                if actual != source:
-                    raise ValueError(f"Changed score receipt: {source['path']}")
+                receipt, actual = read_receipt(path, item, portable)
                 sources.append(actual)
-                receipt = json.loads(Path(source["path"]).read_text())
                 pairs = (qfo_scores(receipt, method, item["scoring_job"])
                          if dataset == "QfO" else group_score(receipt, dataset))
             elif status in {"pending", "unavailable"}:
@@ -120,13 +133,13 @@ def load_matched_rows(path):
 def write_score_tables(output, methods, endpoints):
     with (output / "review_endpoint_scores.tsv").open("x", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
-        writer.writerow(("Configuration", "Endpoint", "Value", "Semantics", "Missing reason"))
+        writer.writerow(("Configuration", "Endpoint", "Value", "Semantics", "Availability"))
         for method in methods:
             for key, label in endpoints.items():
                 score = method["scores"][key]
                 diag = method["diagnostics"][key]
                 writer.writerow((SOFTWARE_NAMES[method["short"]], label, "NA" if score is None else score,
-                                 diag["semantics"], diag.get("reason", "")))
+                                 diag["semantics"], diag.get("reason", "validated")))
 
     with (output / "benchmark_precision_recall_f1.tsv").open("x", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")

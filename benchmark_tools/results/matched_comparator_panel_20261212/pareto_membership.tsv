@@ -1,0 +1,46 @@
+scope	key	objectives	nondominated	dominators
+all_five_F1	orthohmm_high_sensitivity	"[""OB"", ""VGNC"", ""SwissTrees"", ""TreeFam"", ""TK""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full""]"
+all_five_F1	orthohmm_phylogeny_satellite_v2	"[""OB"", ""VGNC"", ""SwissTrees"", ""TreeFam"", ""TK""]"	True	[]
+all_five_F1	orthofinder_3_1_5_full	"[""OB"", ""VGNC"", ""SwissTrees"", ""TreeFam"", ""TK""]"	True	[]
+all_five_F1	orthofinder_3_1_5_sequence_only	"[""OB"", ""VGNC"", ""SwissTrees"", ""TreeFam"", ""TK""]"	True	[]
+all_five_F1	sonicparanoid_2_0_9	"[""OB"", ""VGNC"", ""SwissTrees"", ""TreeFam"", ""TK""]"	True	[]
+all_five_F1	proteinortho_6_3_6	"[""OB"", ""VGNC"", ""SwissTrees"", ""TreeFam"", ""TK""]"	False	"[""orthofinder_3_1_5_full"", ""sonicparanoid_2_0_9"", ""broccoli""]"
+all_five_F1	fastoma_0_3_5	"[""OB"", ""VGNC"", ""SwissTrees"", ""TreeFam"", ""TK""]"	False	"[""orthofinder_3_1_5_full"", ""sonicparanoid_2_0_9"", ""broccoli""]"
+all_five_F1	orthomcl_1_4	"[""OB"", ""VGNC"", ""SwissTrees"", ""TreeFam"", ""TK""]"	True	[]
+all_five_F1	broccoli	"[""OB"", ""VGNC"", ""SwissTrees"", ""TreeFam"", ""TK""]"	False	"[""orthofinder_3_1_5_full""]"
+pair_OB_SwissTrees	orthohmm_high_sensitivity	"[""OB"", ""SwissTrees""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full""]"
+pair_OB_SwissTrees	orthohmm_phylogeny_satellite_v2	"[""OB"", ""SwissTrees""]"	True	[]
+pair_OB_SwissTrees	orthofinder_3_1_5_full	"[""OB"", ""SwissTrees""]"	True	[]
+pair_OB_SwissTrees	orthofinder_3_1_5_sequence_only	"[""OB"", ""SwissTrees""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full"", ""broccoli""]"
+pair_OB_SwissTrees	sonicparanoid_2_0_9	"[""OB"", ""SwissTrees""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full"", ""broccoli""]"
+pair_OB_SwissTrees	proteinortho_6_3_6	"[""OB"", ""SwissTrees""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full"", ""sonicparanoid_2_0_9"", ""orthomcl_1_4"", ""broccoli""]"
+pair_OB_SwissTrees	fastoma_0_3_5	"[""OB"", ""SwissTrees""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full"", ""sonicparanoid_2_0_9"", ""broccoli""]"
+pair_OB_SwissTrees	orthomcl_1_4	"[""OB"", ""SwissTrees""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full"", ""broccoli""]"
+pair_OB_SwissTrees	broccoli	"[""OB"", ""SwissTrees""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full""]"
+pair_OB_VGNC	orthohmm_high_sensitivity	"[""OB"", ""VGNC""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full""]"
+pair_OB_VGNC	orthohmm_phylogeny_satellite_v2	"[""OB"", ""VGNC""]"	True	[]
+pair_OB_VGNC	orthofinder_3_1_5_full	"[""OB"", ""VGNC""]"	True	[]
+pair_OB_VGNC	orthofinder_3_1_5_sequence_only	"[""OB"", ""VGNC""]"	False	"[""orthohmm_high_sensitivity"", ""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full"", ""broccoli""]"
+pair_OB_VGNC	sonicparanoid_2_0_9	"[""OB"", ""VGNC""]"	False	"[""orthofinder_3_1_5_full""]"
+pair_OB_VGNC	proteinortho_6_3_6	"[""OB"", ""VGNC""]"	False	"[""orthofinder_3_1_5_full"", ""sonicparanoid_2_0_9"", ""broccoli""]"
+pair_OB_VGNC	fastoma_0_3_5	"[""OB"", ""VGNC""]"	False	"[""orthofinder_3_1_5_full"", ""sonicparanoid_2_0_9"", ""proteinortho_6_3_6"", ""broccoli""]"
+pair_OB_VGNC	orthomcl_1_4	"[""OB"", ""VGNC""]"	False	"[""orthohmm_high_sensitivity"", ""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full"", ""broccoli""]"
+pair_OB_VGNC	broccoli	"[""OB"", ""VGNC""]"	False	"[""orthofinder_3_1_5_full""]"
+pair_VGNC_SwissTrees	orthohmm_high_sensitivity	"[""VGNC"", ""SwissTrees""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full"", ""sonicparanoid_2_0_9"", ""proteinortho_6_3_6"", ""fastoma_0_3_5"", ""broccoli""]"
+pair_VGNC_SwissTrees	orthohmm_phylogeny_satellite_v2	"[""VGNC"", ""SwissTrees""]"	False	"[""orthofinder_3_1_5_full""]"
+pair_VGNC_SwissTrees	orthofinder_3_1_5_full	"[""VGNC"", ""SwissTrees""]"	True	[]
+pair_VGNC_SwissTrees	orthofinder_3_1_5_sequence_only	"[""VGNC"", ""SwissTrees""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full"", ""sonicparanoid_2_0_9"", ""proteinortho_6_3_6"", ""fastoma_0_3_5"", ""orthomcl_1_4"", ""broccoli""]"
+pair_VGNC_SwissTrees	sonicparanoid_2_0_9	"[""VGNC"", ""SwissTrees""]"	False	"[""orthofinder_3_1_5_full""]"
+pair_VGNC_SwissTrees	proteinortho_6_3_6	"[""VGNC"", ""SwissTrees""]"	False	"[""orthofinder_3_1_5_full"", ""sonicparanoid_2_0_9"", ""broccoli""]"
+pair_VGNC_SwissTrees	fastoma_0_3_5	"[""VGNC"", ""SwissTrees""]"	False	"[""orthofinder_3_1_5_full"", ""sonicparanoid_2_0_9"", ""broccoli""]"
+pair_VGNC_SwissTrees	orthomcl_1_4	"[""VGNC"", ""SwissTrees""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full"", ""sonicparanoid_2_0_9"", ""fastoma_0_3_5"", ""broccoli""]"
+pair_VGNC_SwissTrees	broccoli	"[""VGNC"", ""SwissTrees""]"	False	"[""orthofinder_3_1_5_full""]"
+primary_three_F1	orthohmm_high_sensitivity	"[""OB"", ""VGNC"", ""SwissTrees""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full""]"
+primary_three_F1	orthohmm_phylogeny_satellite_v2	"[""OB"", ""VGNC"", ""SwissTrees""]"	True	[]
+primary_three_F1	orthofinder_3_1_5_full	"[""OB"", ""VGNC"", ""SwissTrees""]"	True	[]
+primary_three_F1	orthofinder_3_1_5_sequence_only	"[""OB"", ""VGNC"", ""SwissTrees""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full"", ""broccoli""]"
+primary_three_F1	sonicparanoid_2_0_9	"[""OB"", ""VGNC"", ""SwissTrees""]"	False	"[""orthofinder_3_1_5_full""]"
+primary_three_F1	proteinortho_6_3_6	"[""OB"", ""VGNC"", ""SwissTrees""]"	False	"[""orthofinder_3_1_5_full"", ""sonicparanoid_2_0_9"", ""broccoli""]"
+primary_three_F1	fastoma_0_3_5	"[""OB"", ""VGNC"", ""SwissTrees""]"	False	"[""orthofinder_3_1_5_full"", ""sonicparanoid_2_0_9"", ""broccoli""]"
+primary_three_F1	orthomcl_1_4	"[""OB"", ""VGNC"", ""SwissTrees""]"	False	"[""orthohmm_phylogeny_satellite_v2"", ""orthofinder_3_1_5_full"", ""broccoli""]"
+primary_three_F1	broccoli	"[""OB"", ""VGNC"", ""SwissTrees""]"	False	"[""orthofinder_3_1_5_full""]"

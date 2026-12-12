@@ -1,0 +1,238 @@
+{
+  "receipt_format": "relative-gzip-uncompressed-sha256",
+  "runs": [
+    {
+      "dataset": "OrthoBench",
+      "inference_accounting": {
+        "AllocCPUS": "16",
+        "Elapsed": "01:14:30",
+        "ExitCode": "3:0",
+        "JobIDRaw": "24580",
+        "NodeList": "bizon",
+        "State": "FAILED"
+      },
+      "job": 24580,
+      "method": "broccoli",
+      "native_timing": {
+        "bytes": 1363,
+        "path": "/mnt/ca1e2e99-718e-417c-9ba6-62421455971a/ORTHOHMM/orthohmm/benchmarks/work/nature_methods_panel_20261201/broccoli-orthobench-ob12/time.txt",
+        "sha256": "38ebe331097ec63709e41629bed91afee86e73ce432420f562068218f0f44ade"
+      },
+      "receipt": {
+        "bytes": 37760,
+        "path": "broccoli-OrthoBench.json.gz",
+        "sha256": "57453fe68e5803f23061bb96a9b5436bd56cf1dd87e453098afac7b4b0b43062"
+      },
+      "scoring_accounting": null,
+      "scoring_job": null,
+      "status": "validated"
+    },
+    {
+      "dataset": "QfO",
+      "inference_accounting": {
+        "AllocCPUS": "8",
+        "Elapsed": "02:30:21",
+        "ExitCode": "0:0",
+        "JobIDRaw": "24599",
+        "NodeList": "bizon",
+        "State": "COMPLETED"
+      },
+      "job": 24599,
+      "method": "broccoli",
+      "previous_attempts": [
+        {
+          "evidence": [
+            {
+              "bytes": 979,
+              "path": "/mnt/ca1e2e99-718e-417c-9ba6-62421455971a/ORTHOHMM/orthohmm/benchmarks/work/nature_methods_panel_20261201/broccoli-qfo2020/native.log",
+              "sha256": "c7e7724a4944d6c5736000207d85791efe097fc02a70afc795695d2c1ecdb28f"
+            },
+            {
+              "bytes": 1084,
+              "path": "/mnt/ca1e2e99-718e-417c-9ba6-62421455971a/ORTHOHMM/orthohmm/benchmarks/work/nature_methods_panel_20261201/broccoli-qfo2020/slurm-job-24584-oom.log",
+              "sha256": "23f30c149a934f2256e239516edd7aa6b4585d752415c26531433bcb453ff70f"
+            }
+          ],
+          "inference_accounting": {
+            "AllocCPUS": "24",
+            "Elapsed": "14:27:27",
+            "ExitCode": "0:0",
+            "JobIDRaw": "24584",
+            "NodeList": "bizon",
+            "State": "CANCELLED by 1000"
+          },
+          "reason": "Four step-3 workers hit the 96 GiB cgroup limit, leaving the process pool stalled.",
+          "scoring_accounting": {
+            "AllocCPUS": "0",
+            "Elapsed": "00:00:00",
+            "ExitCode": "0:0",
+            "JobIDRaw": "24597",
+            "NodeList": "None assigned",
+            "State": "CANCELLED by 1000"
+          }
+        }
+      ],
+      "receipt": {
+        "bytes": 502666,
+        "path": "broccoli-QfO.json.gz",
+        "sha256": "253aa06cd09516b6bff0d5bae3924eb2361fd3833016e0c629dcdb53f3b30c9b"
+      },
+      "scoring_accounting": {
+        "AllocCPUS": "8",
+        "Elapsed": "00:50:57",
+        "ExitCode": "0:0",
+        "JobIDRaw": "24600",
+        "NodeList": "bizon",
+        "State": "COMPLETED"
+      },
+      "scoring_job": 24600,
+      "status": "validated"
+    },
+    {
+      "dataset": "ThreeKingdoms",
+      "inference_accounting": {
+        "AllocCPUS": "16",
+        "Elapsed": "00:58:52",
+        "ExitCode": "0:0",
+        "JobIDRaw": "24583",
+        "NodeList": "bizon",
+        "State": "COMPLETED"
+      },
+      "job": 24583,
+      "method": "broccoli",
+      "receipt": {
+        "bytes": 30740,
+        "path": "broccoli-ThreeKingdoms.json.gz",
+        "sha256": "30a0262e30d35150b23dc18be1a1193e026cd7205d420608b7551c34b6c60cae"
+      },
+      "scoring_accounting": {
+        "AllocCPUS": "2",
+        "Elapsed": "00:00:06",
+        "ExitCode": "0:0",
+        "JobIDRaw": "24594",
+        "NodeList": "bizon",
+        "State": "COMPLETED"
+      },
+      "scoring_job": 24594,
+      "status": "validated"
+    },
+    {
+      "dataset": "OrthoBench",
+      "inference_accounting": {
+        "AllocCPUS": "12",
+        "Elapsed": "1-08:59:34",
+        "ExitCode": "0:0",
+        "JobIDRaw": "24601",
+        "NodeList": "bizon",
+        "State": "COMPLETED"
+      },
+      "job": 24601,
+      "method": "hieranoid",
+      "previous_attempts": [
+        {
+          "evidence": [
+            {
+              "bytes": 632015,
+              "path": "/mnt/ca1e2e99-718e-417c-9ba6-62421455971a/ORTHOHMM/orthohmm/benchmarks/work/nature_methods_panel_20261201/hieranoid-orthobench/native.log",
+              "sha256": "a3e428c6da89e3c956d0c53aeefae581fecf0a0ee9094647f728fc5359e8be8e"
+            },
+            {
+              "bytes": 42364,
+              "path": "/mnt/ca1e2e99-718e-417c-9ba6-62421455971a/ORTHOHMM/orthohmm/benchmarks/work/nature_methods_panel_20261201/hieranoid-orthobench/native/mkad/log/mkad.hieranoid.log.job2",
+              "sha256": "ba616a1353eb97dc25490ba2d8858958c809aff6aaf4c40418dc776e4f796932"
+            },
+            {
+              "bytes": 109878,
+              "path": "/mnt/ca1e2e99-718e-417c-9ba6-62421455971a/ORTHOHMM/orthohmm/benchmarks/work/nature_methods_panel_20261201/hieranoid-orthobench/tmp/Qj71_1nK2r",
+              "sha256": "db47692182b08d9658f2bfb8147a80f55cea7a4ca6eaa2246734ac6e7c89623f"
+            }
+          ],
+          "inference_accounting": {
+            "AllocCPUS": "12",
+            "Elapsed": "19:22:30",
+            "ExitCode": "0:0",
+            "JobIDRaw": "24590",
+            "NodeList": "bizon",
+            "State": "CANCELLED by 1000"
+          },
+          "reason": "A consensus worker exited when BioPerl rejected the legacy MUSCLE alignment of a long group.",
+          "scoring_accounting": {
+            "AllocCPUS": "0",
+            "Elapsed": "00:00:00",
+            "ExitCode": "0:0",
+            "JobIDRaw": "24595",
+            "NodeList": "None assigned",
+            "State": "CANCELLED by 1000"
+          }
+        }
+      ],
+      "receipt": {
+        "bytes": 28090,
+        "path": "hieranoid-OrthoBench.json.gz",
+        "sha256": "771c0fc1ce4767f2707ff72e650dbd876ee3a249cc416789868b7a5b6482f162"
+      },
+      "scoring_accounting": {
+        "AllocCPUS": "2",
+        "Elapsed": "00:00:03",
+        "ExitCode": "0:0",
+        "JobIDRaw": "24602",
+        "NodeList": "bizon",
+        "State": "COMPLETED"
+      },
+      "scoring_job": 24602,
+      "status": "validated"
+    },
+    {
+      "dataset": "QfO",
+      "inference_accounting": {
+        "AllocCPUS": "24",
+        "Elapsed": "6-12:38:00",
+        "ExitCode": "0:0",
+        "JobIDRaw": "24592",
+        "NodeList": "bizon",
+        "State": "RUNNING"
+      },
+      "job": 24592,
+      "method": "hieranoid",
+      "reason": "Inference job 24592: RUNNING; scoring job 24598: PENDING; no validated score yet.",
+      "scoring_accounting": {
+        "AllocCPUS": "0",
+        "Elapsed": "00:00:00",
+        "ExitCode": "0:0",
+        "JobIDRaw": "24598",
+        "NodeList": "None assigned",
+        "State": "PENDING"
+      },
+      "scoring_job": 24598,
+      "status": "pending"
+    },
+    {
+      "dataset": "ThreeKingdoms",
+      "inference_accounting": {
+        "AllocCPUS": "12",
+        "Elapsed": "3-21:52:11",
+        "ExitCode": "0:0",
+        "JobIDRaw": "24591",
+        "NodeList": "bizon",
+        "State": "COMPLETED"
+      },
+      "job": 24591,
+      "method": "hieranoid",
+      "receipt": {
+        "bytes": 8136,
+        "path": "hieranoid-ThreeKingdoms.json.gz",
+        "sha256": "0c5a7c1656d99930c6e84700ed1c1fb208c8d6371265444b68f9af309cd67a58"
+      },
+      "scoring_accounting": {
+        "AllocCPUS": "2",
+        "Elapsed": "00:00:05",
+        "ExitCode": "0:0",
+        "JobIDRaw": "24596",
+        "NodeList": "bizon",
+        "State": "COMPLETED"
+      },
+      "scoring_job": 24596,
+      "status": "validated"
+    }
+  ]
+}

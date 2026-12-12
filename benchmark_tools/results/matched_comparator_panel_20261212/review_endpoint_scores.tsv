@@ -1,0 +1,81 @@
+Configuration	Endpoint	Value	Semantics	Availability
+OrthoHMM2-Seq	OrthoBench: OrthoBench F1	0.7035899765495244	refined orthogroups	validated
+OrthoHMM2-Seq	QfO: VGNC F	0.6659331499541553	cross-species group-derived clique pairs	validated
+OrthoHMM2-Seq	QfO: SwissTrees F	0.6854977808857662	cross-species group-derived clique pairs	validated
+OrthoHMM2-Seq	QfO: TreeFam-A F	0.6050078839081693	cross-species group-derived clique pairs	validated
+OrthoHMM2-Seq	QfO: EC	0.93203769	cross-species group-derived clique pairs	validated
+OrthoHMM2-Seq	QfO: GO	0.4722711	cross-species group-derived clique pairs	validated
+OrthoHMM2-Seq	QfO: FAS	0.7765850417998846	cross-species group-derived clique pairs	validated
+OrthoHMM2-Seq	ThreeKingdoms: Three Kingdoms F1	0.8263090676883781	reference-gene group co-membership, including within-species pairs	validated
+OrthoHMM2-Phy	OrthoBench: OrthoBench F1	0.7410607351873405	post-membership-filter root HOGs	validated
+OrthoHMM2-Phy	QfO: VGNC F	0.9016900956268489	native phylogenetically inferred pairs	validated
+OrthoHMM2-Phy	QfO: SwissTrees F	0.8335132205147882	native phylogenetically inferred pairs	validated
+OrthoHMM2-Phy	QfO: TreeFam-A F	0.614863704412014	native phylogenetically inferred pairs	validated
+OrthoHMM2-Phy	QfO: EC	0.9656505	native phylogenetically inferred pairs	validated
+OrthoHMM2-Phy	QfO: GO	0.49034928	native phylogenetically inferred pairs	validated
+OrthoHMM2-Phy	QfO: FAS	0.7629933121004577	native phylogenetically inferred pairs	validated
+OrthoHMM2-Phy	ThreeKingdoms: Three Kingdoms F1	0.872133159469203	reference-gene group co-membership, including within-species pairs	validated
+OrthoFinder-Phy	OrthoBench: OrthoBench F1	0.7273648000422167	Official post-phylogenetic orthogroups, not the later debug N0.ids partition	validated
+OrthoFinder-Phy	QfO: VGNC F	0.9885463295714856	native phylogenetically inferred pairs	validated
+OrthoFinder-Phy	QfO: SwissTrees F	0.8484132682382873	native phylogenetically inferred pairs	validated
+OrthoFinder-Phy	QfO: TreeFam-A F	0.7919177591512453	native phylogenetically inferred pairs	validated
+OrthoFinder-Phy	QfO: EC	0.93613021	native phylogenetically inferred pairs	validated
+OrthoFinder-Phy	QfO: GO	0.46954797	native phylogenetically inferred pairs	validated
+OrthoFinder-Phy	QfO: FAS	0.6914221332471376	native phylogenetically inferred pairs	validated
+OrthoFinder-Phy	ThreeKingdoms: Three Kingdoms F1	0.9885816480946485	reference-gene group co-membership, including within-species pairs	validated
+OrthoFinder-Seq	OrthoBench: OrthoBench F1	0.58705963184	pre-phylogeny clustering checkpoint	validated
+OrthoFinder-Seq	QfO: VGNC F	0.1427548455331809	cross-species pre-phylogenetic MCL group-derived clique pairs (diagnostic)	validated
+OrthoFinder-Seq	QfO: SwissTrees F	0.6905148246056576	cross-species pre-phylogenetic MCL group-derived clique pairs (diagnostic)	validated
+OrthoFinder-Seq	QfO: TreeFam-A F	0.7344069307487682	cross-species pre-phylogenetic MCL group-derived clique pairs (diagnostic)	validated
+OrthoFinder-Seq	QfO: EC	0.7536416	cross-species pre-phylogenetic MCL group-derived clique pairs (diagnostic)	validated
+OrthoFinder-Seq	QfO: GO	0.40704311	cross-species pre-phylogenetic MCL group-derived clique pairs (diagnostic)	validated
+OrthoFinder-Seq	QfO: FAS	0.5617530837830421	cross-species pre-phylogenetic MCL group-derived clique pairs (diagnostic)	validated
+OrthoFinder-Seq	ThreeKingdoms: Three Kingdoms F1	0.9894507588647655	reference-gene group co-membership, including within-species pairs	validated
+SonicParanoid	OrthoBench: OrthoBench F1	0.4675760912	native groups plus explicit singleton padding	validated
+SonicParanoid	QfO: VGNC F	0.9827943352356794	native species-pair relations	validated
+SonicParanoid	QfO: SwissTrees F	0.798459422080563	native species-pair relations	validated
+SonicParanoid	QfO: TreeFam-A F	0.7719558753542073	native species-pair relations	validated
+SonicParanoid	QfO: EC	0.87276097	native species-pair relations	validated
+SonicParanoid	QfO: GO	0.45438453	native species-pair relations	validated
+SonicParanoid	QfO: FAS	0.736680187140205	native species-pair relations	validated
+SonicParanoid	ThreeKingdoms: Three Kingdoms F1	0.9912758996728462	reference-gene group co-membership, including within-species pairs	validated
+ProteinOrtho	OrthoBench: OrthoBench F1	0.45057346674000004	native groups plus explicit singleton padding	validated
+ProteinOrtho	QfO: VGNC F	0.9548962442119706	native post-clustering graph	validated
+ProteinOrtho	QfO: SwissTrees F	0.7181110000474794	native post-clustering graph	validated
+ProteinOrtho	QfO: TreeFam-A F	0.6431874339159368	native post-clustering graph	validated
+ProteinOrtho	QfO: EC	0.96316811	native post-clustering graph	validated
+ProteinOrtho	QfO: GO	0.4863364	native post-clustering graph	validated
+ProteinOrtho	QfO: FAS	0.8135948641193668	native post-clustering graph	validated
+ProteinOrtho	ThreeKingdoms: Three Kingdoms F1	0.9304626127436718	reference-gene group co-membership, including within-species pairs	validated
+FastOMA	OrthoBench: OrthoBench F1	0.30906942172	final orthologous groups, not root-HOG diagnostic	validated
+FastOMA	QfO: VGNC F	0.9500961370389792	native phylogenetically inferred pairs; supplied corrected OrthoFinder species tree	validated
+FastOMA	QfO: SwissTrees F	0.7802191344441686	native phylogenetically inferred pairs; supplied corrected OrthoFinder species tree	validated
+FastOMA	QfO: TreeFam-A F	0.6579015590472269	native phylogenetically inferred pairs; supplied corrected OrthoFinder species tree	validated
+FastOMA	QfO: EC	0.89716752	native phylogenetically inferred pairs; supplied corrected OrthoFinder species tree	validated
+FastOMA	QfO: GO	0.43689352	native phylogenetically inferred pairs; supplied corrected OrthoFinder species tree	validated
+FastOMA	QfO: FAS	0.6543663364244952	native phylogenetically inferred pairs; supplied corrected OrthoFinder species tree	validated
+FastOMA	ThreeKingdoms: Three Kingdoms F1	0.8616551830920492	reference-gene group co-membership, including within-species pairs	validated
+OrthoMCL	OrthoBench: OrthoBench F1	0.55065342292	July 2025 native OrthoMCL groups	validated
+OrthoMCL	QfO: VGNC F	0.6420265327291587	cross_species_final_group_cliques	validated
+OrthoMCL	QfO: SwissTrees F	0.7666097433127044	cross_species_final_group_cliques	validated
+OrthoMCL	QfO: TreeFam-A F	0.7536851790190046	cross_species_final_group_cliques	validated
+OrthoMCL	QfO: EC	0.92132599	cross_species_final_group_cliques	validated
+OrthoMCL	QfO: GO	0.46375473	cross_species_final_group_cliques	validated
+OrthoMCL	QfO: FAS	0.7337522155738428	cross_species_final_group_cliques	validated
+OrthoMCL	ThreeKingdoms: Three Kingdoms F1	0.9889293818331844	reference-gene group co-membership, including within-species pairs	validated
+Broccoli	OrthoBench: OrthoBench F1	0.6732203746100561	distinct direct group co-membership pairs	validated
+Broccoli	QfO: VGNC F	0.9776633027910315	native cross-species pairs	validated
+Broccoli	QfO: SwissTrees F	0.8222439175053979	native cross-species pairs	validated
+Broccoli	QfO: TreeFam-A F	0.7804074985288788	native cross-species pairs	validated
+Broccoli	QfO: EC	0.9168731	native cross-species pairs	validated
+Broccoli	QfO: GO	0.46598368	native cross-species pairs	validated
+Broccoli	QfO: FAS	0.678240534162174	native cross-species pairs	validated
+Broccoli	ThreeKingdoms: Three Kingdoms F1	0.983638246461857	distinct direct group co-membership pairs	validated
+Hieranoid 2	OrthoBench: OrthoBench F1	0.5964835914258495	distinct direct group co-membership pairs	validated
+Hieranoid 2	QfO: VGNC F	NA	pending	Inference job 24592: RUNNING; scoring job 24598: PENDING; no validated score yet.
+Hieranoid 2	QfO: SwissTrees F	NA	pending	Inference job 24592: RUNNING; scoring job 24598: PENDING; no validated score yet.
+Hieranoid 2	QfO: TreeFam-A F	NA	pending	Inference job 24592: RUNNING; scoring job 24598: PENDING; no validated score yet.
+Hieranoid 2	QfO: EC	NA	pending	Inference job 24592: RUNNING; scoring job 24598: PENDING; no validated score yet.
+Hieranoid 2	QfO: GO	NA	pending	Inference job 24592: RUNNING; scoring job 24598: PENDING; no validated score yet.
+Hieranoid 2	QfO: FAS	NA	pending	Inference job 24592: RUNNING; scoring job 24598: PENDING; no validated score yet.
+Hieranoid 2	ThreeKingdoms: Three Kingdoms F1	0.9612884995761515	distinct direct group co-membership pairs	validated
