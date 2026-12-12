@@ -15,7 +15,7 @@ RUNS = (
     ("broccoli", "QfO", 24599, 24600, "assessment-broccoli-qfo2020-r2/scores.json"),
     ("broccoli", "ThreeKingdoms", 24583, 24594, "scores-broccoli-ThreeKingdoms.json"),
     ("hieranoid", "OrthoBench", 24601, 24602, "scores-hieranoid-OrthoBench-r2.json"),
-    ("hieranoid", "QfO", 24592, 24598, "assessment-hieranoid-qfo2020/scores.json"),
+    ("hieranoid", "QfO", 82397, 82398, "assessment-hieranoid-qfo2020-r2/scores.json"),
     ("hieranoid", "ThreeKingdoms", 24591, 24596, "scores-hieranoid-ThreeKingdoms.json"),
 )
 RETRIES = {
@@ -25,6 +25,10 @@ RETRIES = {
     24601: (24590, 24595, "hieranoid-orthobench",
             "A consensus worker exited when BioPerl rejected the legacy MUSCLE alignment of a long group.",
             ("native.log", "native/mkad/log/mkad.hieranoid.log.job2", "tmp/Qj71_1nK2r")),
+    82397: (24592, 24598, ".",
+            "Seven-day time limit during Node22. Retry in a new directory from 71 verified nodes.",
+            ("hieranoid-qfo-24592.log", "hieranoid-qfo2020/native.log",
+             "hieranoid-qfo2020/native/mkad/log/mkad.hieranoid.log")),
 }
 
 

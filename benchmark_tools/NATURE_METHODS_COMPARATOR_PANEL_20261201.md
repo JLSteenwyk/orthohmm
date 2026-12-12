@@ -22,13 +22,13 @@ The catalogue below documents coverage, not a queue of additional runs.
 | Dataset | Pinned input set | Broccoli Slurm job | Hieranoid 2 Slurm job and guide source |
 | --- | --- | --- | --- |
 | OrthoBench | Reacquired Open OrthoBench, 12 FASTAs byte-identical to the retained OrthoFinder comparison | 24580, steps 1-3 | 24590, four completed nodes; retry 24601, same rooted OrthoFinder 3.1.5 tree |
-| QfO | Corrected 2020_04 staging manifest, 78 FASTAs and 984,137 proteins | 24584, completed steps 1-2; 24599, steps 3-4 and native cross-species pairs | 24592, tree supplied to corrected QfO FastOMA (from OrthoFinder) |
+| QfO | Corrected 2020_04 staging manifest, 78 FASTAs and 984,137 proteins | 24584, completed steps 1-2; 24599, steps 3-4 and native cross-species pairs | 24592, 71 completed nodes; retry 82397, same tree supplied to corrected QfO FastOMA (from OrthoFinder) |
 | Three Kingdoms | All 12 FASTAs verified against the retained Three Kingdoms OrthoFinder receipt | 24583, steps 1-3 | 24591, tree supplied to the matched Three Kingdoms FastOMA run |
 
 | Dataset | Broccoli scoring | Hieranoid 2 scoring |
 | --- | --- | --- |
 | OrthoBench | `broccoli-orthobench-ob12/scored-overlap-v2.json` | 24602 (replaces 24595) |
-| QfO | 24600 (replaces 24597) | 24598 |
+| QfO | 24600 (replaces 24597) | 82398 (replaces 24598) |
 | Three Kingdoms | 24594 | 24596 |
 
 ### Native settings and output formats
@@ -132,6 +132,23 @@ files matched byte for byte, as did the restored 38 root groups. Both runs
 yielded 160 distinct LCA pairs (sorted TSV SHA-256
 `86dca03e43a0a520e1e46cf02b3e9245ff8b5a6bb05c230688aa179ef417a103`).
 These controls test the specific samples, not speed or general equivalence.
+
+Job 24592 reached its seven-day wall limit during Node22. Slurm canceled
+the unstarted scorer 24598. The original logs and partial node remain in
+`hieranoid-qfo2020`; `hieranoid-qfo-24592.log` records the timeout.
+The retry 82397 uses a separate directory (`hieranoid-qfo2020-r2`), a
+21-day allocation, 160 GiB of RAM, and 72 CPUs (24 query partitions,
+three threads per BLAST process). Native smoke test 82393 with three threads
+per worker passed the same comparison with 24593: all 18 files were identical,
+and the 160 LCA pairs had the same digest. Reverification of all 704 scoring
+environment records passed; all 984,137 accessions in the input map have
+distinct entries in the frozen QfO mapping. This input check does not
+establish predicted pair coverage. The six remaining nodes in postorder are
+Node22, Node18, Node10, Node9, Node5 and Root. The retry repeats Node22
+from its inputs, not the interrupted search, and uses the same guide,
+proteomes, consensus procedure and matching thresholds. Scorer 82398
+depends on successful native completion, with output directed to
+`assessment-hieranoid-qfo2020-r2`.
 
 Retry 24599 and assessment 24600 completed with exit 0. Native step 4 used
 `-not_same_sp` and exported 14,902,457 pair rows. Deduplication removed 3,549
