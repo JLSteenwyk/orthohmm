@@ -150,6 +150,18 @@ proteomes, consensus procedure and matching thresholds. Scorer 82398
 depends on successful native completion, with output directed to
 `assessment-hieranoid-qfo2020-r2`.
 
+Restaging in 82397 reproduced the 78 FASTA digests and all 984,137 staged
+sequences and ID mappings. The copy log `resumed-nodes.sha256.tsv` (SHA-256
+`06a8c4e2471592f466fb6475a5d32fc7a27abc3955516180da98a35c824177a3`)
+covers 1,339 files totaling 114,787,586,552 bytes from the 71 completed nodes.
+No files were imported from the interrupted Node22. Its regenerated leaf
+input matched byte for byte. The regenerated Node23 input had identical
+ID-to-sequence mappings for all 283,868 records but 19,423 changed positions.
+Hieranoid appends ungrouped sequences by iterating over Perl hash keys, then
+assigns queries by position modulo the worker count. Thus the number of
+partitions was preserved, not the exact assignments. The retry computes
+the entire node anew; it does not combine hits across attempts.
+
 Retry 24599 and assessment 24600 completed with exit 0. Native step 4 used
 `-not_same_sp` and exported 14,902,457 pair rows. Deduplication removed 3,549
 rows; all 14,898,908 unique pairs mapped to QfO accessions, covering 703,498
@@ -216,6 +228,30 @@ zero false positives and 548 false negatives within the BUSCO reference
 universe. `scores-hieranoid-ThreeKingdoms.json` records F1 0.9612884995761515,
 precision 1.0 and recall 0.9254624591947769. This is supplementary marker
 co-membership, not a genome-wide estimate of precision.
+
+### Independent check of Hieranoid assignments
+
+The [native audit](audit_hieranoid_assignments.py) reconstructs the members
+of each representative from the named daughter in each InParanoid SQL row.
+Unused representatives carry forward. This reconstruction does not use the
+aliases in the expanded files. Every reconstructed group must match the
+scoring adapter's expansion, with each staged ID accounted for at the root.
+For QfO, the audit additionally checks the raw pair stream against both
+daughter lists before any duplicate removal.
+
+The audit reproduced 141,425 groups across all 11 OrthoBench nodes from
+326,334 SQL records, and 87,185 groups across all 11 Three Kingdoms nodes
+from 358,347 records. These are counts across the hierarchy, not root group
+counts. It verified all 160 pairs in each of the three smoke runs (24593,
+77908 and 82393). To check the completed runs from the research root:
+
+```sh
+r=benchmarks/work/nature_methods_panel_20261201
+python -m benchmark_tools.audit_hieranoid_assignments "$r/hieranoid-orthobench-r2"
+python -m benchmark_tools.audit_hieranoid_assignments "$r/hieranoid-three-kingdoms"
+python -m benchmark_tools.audit_hieranoid_assignments "$r/hieranoid-qfo2020-r2" \
+  --raw-pairs "$r/assessment-hieranoid-qfo2020-r2/native.tsv"
+```
 
 ## Figure draft, December 12
 
