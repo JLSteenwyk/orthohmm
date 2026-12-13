@@ -162,6 +162,24 @@ assigns queries by position modulo the worker count. Thus the number of
 partitions was preserved, not the exact assignments. The retry computes
 the entire node anew; it does not combine hits across attempts.
 
+Both cross-daughter searches completed before the timeout in 24592, making
+a check against 82397 possible. Across 24 workers per direction, all
+3,568,032 hits from the leaf to Node23 were identical after sorting.
+From Node23 to the leaf, the same 53,080 queries returned hits, but 270
+had a different best score or set of best hits. Of the 6,595,414 query-hit
+pairs common to both outputs, 11 differed in score before filtering.
+The two attempts differed in both query ordering and BLAST thread count;
+this comparison does not isolate a thread effect.
+
+As a diagnostic, filtering at 40 bits, 50% span and 25% segment coverage
+on both sequences retained 150,411 forward hits in 24592 and 150,433 in
+82397; the 149,450 shared hits had identical scores. Following the native
+`inparanoid.pl` rule, missing reverse scores were set to 40 and directional
+scores averaged and rounded to the nearest integer (ties up). Among
+reciprocal maxima including ties, 4,175 pairs were identical in both runs,
+eight occurred only in 24592 and five only in 82397. These are candidate
+matches before in-paralog assignment, not final ortholog pairs or QfO scores.
+
 Retry 24599 and assessment 24600 completed with exit 0. Native step 4 used
 `-not_same_sp` and exported 14,902,457 pair rows. Deduplication removed 3,549
 rows; all 14,898,908 unique pairs mapped to QfO accessions, covering 703,498
