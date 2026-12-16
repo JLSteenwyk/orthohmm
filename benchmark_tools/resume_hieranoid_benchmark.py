@@ -4,13 +4,35 @@ import argparse
 import csv
 import filecmp
 from hashlib import sha256
+from io import StringIO
 from pathlib import Path
 import shutil
 import sys
 
 from Bio import Phylo
 
-from benchmark_tools.hieranoid_benchmark_outputs import resolved_nodes
+from benchmark_tools.hieranoid_benchmark_outputs import check_search_ids, resolved_nodes
+from benchmark_tools.stage_hieranoid_benchmark import write_guide
+
+
+def changed_subtrees(previous, current):
+    """Allow exactly the legacy-to-prefix-free label migration, and no tree edits."""
+    if filecmp.cmp(previous, current, shallow=False):
+        return set()
+    tree = Phylo.read(previous, "newick")
+    labels = [node.name for node in tree.get_nonterminals(order="preorder")]
+    if labels != ["Root", *(f"Node{i}" for i in range(1, len(labels)))]:
+        raise ValueError("Cannot reuse a run with a different guide.nwk")
+    expected = StringIO()
+    write_guide(tree, expected)
+    if expected.getvalue() != current.read_text():
+        raise ValueError("Cannot reuse a run with a different guide.nwk")
+    # Even a parent with an unchanged name would refer to the old group IDs.
+    changed = set()
+    for node in tree.get_nonterminals(order="postorder"):
+        if node.name not in labels or any(c.name in changed for c in node.clades):
+            changed.add(node.name)
+    return changed
 
 
 def plan(work, previous, report):
@@ -18,7 +40,8 @@ def plan(work, previous, report):
     nodes = tree.get_nonterminals(order="postorder")
     if previous is None:
         return [node.name for node in nodes]
-    for name in ("input.sha256", "guide.nwk", "protein_ids.tsv", "source.commit", "runtime.lock",
+    excluded = changed_subtrees(previous / "guide.nwk", work / "guide.nwk")
+    for name in ("input.sha256", "protein_ids.tsv", "source.commit", "runtime.lock",
                  "runtime-extra.sha256"):
         if not filecmp.cmp(previous / name, work / name, shallow=False):
             raise ValueError(f"Cannot reuse a run with a different {name}")
@@ -48,7 +71,8 @@ def plan(work, previous, report):
             raise ValueError(f"Changed node output: {source}")
         report.write(f"{digest}\t{source.relative_to(src)}\n")
 
-    for node, groups, _ in resolved_nodes(tree, src / "nodes", owners, allow_incomplete=True):
+    for node, groups, _ in resolved_nodes(tree, src / "nodes", owners,
+                                          allow_incomplete=True, excluded=excluded):
         name = node.name
         folder = src / "nodes" / name
         expanded = folder / f"{name}.expandedGroups.txt"
@@ -56,6 +80,7 @@ def plan(work, previous, report):
                    folder / f"sqltable.{name}"]
         if any(not p.is_file() or not p.stat().st_size for p in outputs):
             raise ValueError(f"Completed node {name} lacks its native outputs")
+        check_search_ids(node, folder)
         left, right = ({leaf.name for leaf in child.get_terminals()} for child in node.clades)
         count = 0
         for _, members in groups:

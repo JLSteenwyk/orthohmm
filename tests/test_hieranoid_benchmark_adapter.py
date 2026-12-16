@@ -2,13 +2,14 @@ from hashlib import sha256
 from io import StringIO
 from subprocess import CompletedProcess
 
+from Bio import Phylo
 import pytest
 
 from benchmark_tools.audit_hieranoid_assignments import audit
-from benchmark_tools.hieranoid_benchmark_outputs import convert, group_rows
+from benchmark_tools.hieranoid_benchmark_outputs import check_search_ids, convert, group_rows
 from benchmark_tools import hieranoid_long_alignment
-from benchmark_tools.resume_hieranoid_benchmark import plan
-from benchmark_tools.stage_hieranoid_benchmark import search_workers, stage
+from benchmark_tools.resume_hieranoid_benchmark import changed_subtrees, plan
+from benchmark_tools.stage_hieranoid_benchmark import search_workers, stage, write_guide
 
 
 @pytest.fixture
@@ -71,6 +72,38 @@ def test_threaded_search_preserves_query_shard_count():
             search_workers(cpus, threads)
 
 
+def test_native_group_names_and_guarded_guide_migration(tmp_path):
+    # A 78-tip tree exercises the same Node6:111 vs Node61:11 ambiguity as QfO.
+    text = "S77:0.125"
+    for i in range(76, -1, -1):
+        label = f"Node{i}" if i else "Root"
+        text = f"(S{i}:0.25,{text}){label}:0.5"
+    tree = Phylo.read(StringIO(text + ";"), "newick")
+    old, new = tmp_path / "old.nwk", tmp_path / "new.nwk"
+    Phylo.write(tree, old, "newick", format_branch_length="%1.12g")
+    write_guide(tree, new)
+    names = [n.name for n in tree.get_nonterminals()]
+    assert names[6] + "111" != names[61] + "11"
+    assert all(not a.startswith(b) for a in names for b in names if a != b)
+    assert changed_subtrees(old, new) == {"Root", *(f"Node0{i}" for i in range(1, 8))}
+    assert changed_subtrees(new, new) == set()
+    canonical = new.read_text()
+    for before, after in [("0.125", "0.1"), ("Node06", "Other"), ("S77:", "S99:")]:
+        new.write_text(canonical.replace(before, after))
+        with pytest.raises(ValueError, match="guide.nwk"):
+            changed_subtrees(old, new)
+
+
+def test_shared_daughter_id_cannot_enter_native_search_results(tmp_path):
+    tree = Phylo.read(StringIO("(Node6,Node9)Node5;"), "newick")
+    (tmp_path / "Node6.fa").write_text(">Node6111 first\nACDE\n")
+    (tmp_path / "Node9.fa").write_text(">Node6111 second\nGAAA\n")
+    with pytest.raises(ValueError, match="duplicate search ID"):
+        check_search_ids(tree.root, tmp_path)
+    (tmp_path / "Node6.fa").write_text(">Node06111\nACDE\n")
+    check_search_ids(tree.root, tmp_path)
+
+
 def test_stage_and_restore_ids(tmp_path):
     inputs, work = tmp_path / "source", tmp_path / "work"
     inputs.mkdir()
@@ -91,6 +124,8 @@ def test_stage_and_restore_ids(tmp_path):
 
     root = work / "native/mkad/nodes/Root"
     root.mkdir(parents=True)
+    for fasta in (work / "input").glob("*.fa"):
+        (root / fasta.name).write_bytes(fasta.read_bytes())
     (root / "Root.expandedGroups.txt").write_text("Root1:H000000001,H000000002\n")
     convert(work)
     assert (work / "orthogroups.txt").read_text() == "Root1: A.1 B.2\n"
@@ -130,6 +165,8 @@ def test_resume_reuses_only_verified_complete_nodes(tmp_path):
             (directory / name).write_text("pinned\n")
     complete = previous / "native/mkad/nodes/Node1"
     complete.mkdir(parents=True)
+    (complete / "A.fa").write_text(">H1\nACDE\n")
+    (complete / "B.fa").write_text(">H2\nGAAA\n")
     (complete / "Node1.expandedGroups.txt").write_text("Node11:H1,H2\n")
     for name in ("Node1.groups.txt", "Node1.mappings.txt", "Node1.OGTree.txt", "sqltable.Node1"):
         (complete / name).write_text("native output\n")

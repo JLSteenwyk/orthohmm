@@ -31,13 +31,30 @@ def group_rows(path, owners, taxa):
         yield name, ids
 
 
-def resolved_nodes(tree, nodes, owners, allow_incomplete=False):
+def check_search_ids(node, folder):
+    """Both daughter FASTAs feed one native sequence hash in pass two."""
+    seen = set()
+    for child in node.clades:
+        path = folder / f"{child.name}.fa"
+        before = len(seen)
+        with path.open("rb") as stream:
+            for line in stream:
+                if line.startswith(b">"):
+                    token = line.split(maxsplit=1)[0][1:]
+                    if not token or token in seen:
+                        raise ValueError(f"Missing or duplicate search ID {token!r} at {path}")
+                    seen.add(token)
+        if len(seen) == before:
+            raise ValueError(f"No search IDs in {path}")
+
+
+def resolved_nodes(tree, nodes, owners, allow_incomplete=False, excluded=()):
     """Resolve residual group IDs in expanded files using strict descendants only."""
     index = defaultdict(list)
     completed = set()
     for node in tree.get_nonterminals(order="postorder"):
         path = nodes / node.name / f"{node.name}.expandedGroups.txt"
-        if allow_incomplete and not path.is_file():
+        if allow_incomplete and (node.name in excluded or not path.is_file()):
             continue
         descendants = {child.name for child in node.get_nonterminals() if child is not node}
         if not descendants <= completed:
@@ -79,6 +96,7 @@ def convert(work):
     mixed_root = 0
     with (work / "orthogroups.partial.txt").open("x") as output:
         for node, groups, aliases in resolved_nodes(tree, nodes, owners):
+            check_search_ids(node, nodes / node.name)
             if node is tree.root:
                 for name, ids in groups:
                     species = {owners[protein][0] for protein in ids}

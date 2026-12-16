@@ -10,6 +10,23 @@ import re
 from Bio import Phylo
 
 
+def write_guide(tree, target):
+    taxa = {node.name for node in tree.get_terminals()}
+    nodes = tree.get_nonterminals(order="preorder")
+    last = len(nodes) - 1
+    for index, node in enumerate(nodes):
+        if len(node.clades) != 2:
+            raise ValueError("Hieranoid requires a bifurcating guide tree")
+        # Hieranoid appends the group number without a separator. Pad only
+        # prefixes of other labels so e.g. Node6:111 and Node61:11 stay distinct.
+        number = str(index).zfill(len(str(last))) if index * 10 <= last else str(index)
+        node.name = "Root" if index == 0 else f"Node{number}"
+        if node.name in taxa:
+            raise ValueError(f"Guide-tree node label collides with a taxon: {node.name}")
+        node.confidence = None
+    Phylo.write(tree, target, "newick", format_branch_length="%1.12g")
+
+
 def stage(inputs, hashes, tree_path, work):
     expected = {}
     for line in hashes.read_text().splitlines():
@@ -25,14 +42,7 @@ def stage(inputs, hashes, tree_path, work):
     leaves = [node.name for node in tree.get_terminals()]
     if len(leaves) != len(taxa) or set(leaves) != taxa:
         raise ValueError("Guide-tree leaves and proteome names differ")
-    for index, node in enumerate(tree.get_nonterminals(order="preorder")):
-        if len(node.clades) != 2:
-            raise ValueError("Hieranoid requires a bifurcating guide tree")
-        node.name = "Root" if index == 0 else f"Node{index}"
-        if node.name in taxa:
-            raise ValueError(f"Guide-tree node label collides with a taxon: {node.name}")
-        node.confidence = None
-    Phylo.write(tree, work / "guide.nwk", "newick", format_branch_length="%1.12g")
+    write_guide(tree, work / "guide.nwk")
 
     # Use reversible IDs for legacy BLAST and Newick; copy residue lines verbatim.
     target = work / "input"
