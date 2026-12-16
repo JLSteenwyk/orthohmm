@@ -203,6 +203,15 @@ The BLAST partition count, three threads per worker, native settings and
 runtime locks are unchanged. Scorer 86730 depends on native success and
 writes to `assessment-hieranoid-qfo2020-r3`.
 
+The new run verified 1,307 copied files (205,556,925,185 bytes) from the
+69 unchanged nodes. The SHA-256 of `resumed-nodes.sha256.tsv` is
+`9d92e90997c162ed37ed88d23b179c1399b41d46dbeabd079b7ed46dc7b51ac7`.
+A second check rehashed the 479 text, consensus and SQL files against both
+copies. The six rerun nodes below Node05 and Root reproduced all 7,237
+groups by resolved protein membership. At Node05, the 19,745 Node06 and
+369,120 Node9 records matched their previous sequences after accounting for
+label changes. The number of shared search IDs fell from 64 to zero.
+
 Retry 24599 and assessment 24600 completed with exit 0. Native step 4 used
 `-not_same_sp` and exported 14,902,457 pair rows. Deduplication removed 3,549
 rows; all 14,898,908 unique pairs mapped to QfO accessions, covering 703,498
