@@ -15,7 +15,7 @@ RUNS = (
     ("broccoli", "QfO", 24599, 24600, "assessment-broccoli-qfo2020-r2/scores.json"),
     ("broccoli", "ThreeKingdoms", 24583, 24594, "scores-broccoli-ThreeKingdoms.json"),
     ("hieranoid", "OrthoBench", 24601, 24602, "scores-hieranoid-OrthoBench-r2.json"),
-    ("hieranoid", "QfO", 82397, 82398, "assessment-hieranoid-qfo2020-r2/scores.json"),
+    ("hieranoid", "QfO", 86729, 86730, "assessment-hieranoid-qfo2020-r3/scores.json"),
     ("hieranoid", "ThreeKingdoms", 24591, 24596, "scores-hieranoid-ThreeKingdoms.json"),
 )
 RETRIES = {
@@ -29,6 +29,12 @@ RETRIES = {
             "Seven-day time limit during Node22. Retry in a new directory from 71 verified nodes.",
             ("hieranoid-qfo-24592.log", "hieranoid-qfo2020/native.log",
              "hieranoid-qfo2020/native/mkad/log/mkad.hieranoid.log")),
+    86729: (82397, 82398, ".",
+            "Stopped at Node5: 64 IDs denoted different sequences in the two search inputs. "
+            "Retry with prefix-free internal labels and only unchanged subtrees.",
+            ("hieranoid-qfo-r2-82397.log", "hieranoid-qfo2020-r2/guide.nwk",
+             "hieranoid-qfo2020-r2/native/mkad/nodes/Node5/Node6.fa",
+             "hieranoid-qfo2020-r2/native/mkad/nodes/Node5/Node9.fa")),
 }
 
 
@@ -63,12 +69,14 @@ def snapshot(root):
         row = dict(method=method, dataset=dataset, job=job, scoring_job=score,
                    inference_accounting=native, scoring_accounting=scoring)
         inferred = completed(native)
-        if job in RETRIES:
-            previous, previous_score, original, reason, names = RETRIES[job]
-            row["previous_attempts"] = [{
+        attempt = job
+        while attempt in RETRIES:
+            previous, previous_score, original, reason, names = RETRIES[attempt]
+            row.setdefault("previous_attempts", []).insert(0, {
                 "inference_accounting": observed[previous], "scoring_accounting": observed[previous_score],
                 "reason": reason, "evidence": [record(root / original / name) for name in names],
-            }]
+            })
+            attempt = previous
         if job == 24580:
             # Exit 3 was the post-inference partition-only overlap gate.
             timing = root / "broccoli-orthobench-ob12/time.txt"

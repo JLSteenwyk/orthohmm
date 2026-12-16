@@ -22,13 +22,13 @@ The catalogue below documents coverage, not a queue of additional runs.
 | Dataset | Pinned input set | Broccoli Slurm job | Hieranoid 2 Slurm job and guide source |
 | --- | --- | --- | --- |
 | OrthoBench | Reacquired Open OrthoBench, 12 FASTAs byte-identical to the retained OrthoFinder comparison | 24580, steps 1-3 | 24590, four completed nodes; retry 24601, same rooted OrthoFinder 3.1.5 tree |
-| QfO | Corrected 2020_04 staging manifest, 78 FASTAs and 984,137 proteins | 24584, completed steps 1-2; 24599, steps 3-4 and native cross-species pairs | 24592, 71 completed nodes; retry 82397, same tree supplied to corrected QfO FastOMA (from OrthoFinder) |
+| QfO | Corrected 2020_04 staging manifest, 78 FASTAs and 984,137 proteins | 24584, completed steps 1-2; 24599, steps 3-4 and native cross-species pairs | 24592, then 82397, then 86729; same tree supplied to corrected QfO FastOMA (from OrthoFinder) |
 | Three Kingdoms | All 12 FASTAs verified against the retained Three Kingdoms OrthoFinder receipt | 24583, steps 1-3 | 24591, tree supplied to the matched Three Kingdoms FastOMA run |
 
 | Dataset | Broccoli scoring | Hieranoid 2 scoring |
 | --- | --- | --- |
 | OrthoBench | `broccoli-orthobench-ob12/scored-overlap-v2.json` | 24602 (replaces 24595) |
-| QfO | 24600 (replaces 24597) | 82398 (replaces 24598) |
+| QfO | 24600 (replaces 24597) | 86730 (replaces 24598 and 82398) |
 | Three Kingdoms | 24594 | 24596 |
 
 ### Native settings and output formats
@@ -180,6 +180,29 @@ reciprocal maxima including ties, 4,175 pairs were identical in both runs,
 eight occurred only in 24592 and five only in 82397. These are candidate
 matches before in-paralog assignment, not final ortholog pairs or QfO scores.
 
+The 75 completed nodes from 82397 passed the independent check against
+1,001,821 InParanoid SQL rows, including all 127,256 residual group aliases.
+At Node5, however, 64 identifiers in `Node6.fa` and `Node9.fa` represented
+different sequences. Hieranoid concatenates internal node labels with
+integer group numbers. For example, Node6 group 111 and Node61 group 11
+both become `Node6111`. The second search pass loads the two FASTAs into a
+single ID-indexed hash, so a later record can overwrite the earlier one.
+Jobs 82397 and 82398 were canceled on December 16. Their files were
+preserved. No Node5 result from this attempt entered scoring. The new
+duplicate-ID check rejected this node but passed all 75 completed QfO
+nodes and all 11 nodes on each of OrthoBench and Three Kingdoms.
+
+Retry 86729 in `hieranoid-qfo2020-r3` pads only internal labels that are
+numeric prefixes of other labels (Node01 through Node07). This preserves
+the original topology, branches and leaf names. The resume adapter accepts
+only that exact relabeling and excludes changed nodes and their ancestors
+from reuse. The retry repeats Node03, Node02, Node04, Node01, Node07,
+Node06, Node05 and Root. The 78 input digests and all 984,137 staged
+protein IDs and sequences were rechecked against the original inputs.
+The BLAST partition count, three threads per worker, native settings and
+runtime locks are unchanged. Scorer 86730 depends on native success and
+writes to `assessment-hieranoid-qfo2020-r3`.
+
 Retry 24599 and assessment 24600 completed with exit 0. Native step 4 used
 `-not_same_sp` and exported 14,902,457 pair rows. Deduplication removed 3,549
 rows; all 14,898,908 unique pairs mapped to QfO accessions, covering 703,498
@@ -267,8 +290,8 @@ counts. It verified all 160 pairs in each of the three smoke runs (24593,
 r=benchmarks/work/nature_methods_panel_20261201
 python -m benchmark_tools.audit_hieranoid_assignments "$r/hieranoid-orthobench-r2"
 python -m benchmark_tools.audit_hieranoid_assignments "$r/hieranoid-three-kingdoms"
-python -m benchmark_tools.audit_hieranoid_assignments "$r/hieranoid-qfo2020-r2" \
-  --raw-pairs "$r/assessment-hieranoid-qfo2020-r2/native.tsv"
+python -m benchmark_tools.audit_hieranoid_assignments "$r/hieranoid-qfo2020-r3" \
+  --raw-pairs "$r/assessment-hieranoid-qfo2020-r3/native.tsv"
 ```
 
 ## Figure draft, December 12
