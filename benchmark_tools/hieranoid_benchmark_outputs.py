@@ -1,9 +1,10 @@
 """Validate Hieranoid node groups and restore the original benchmark IDs."""
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import csv
 from pathlib import Path
+import re
 
 from Bio import Phylo
 
@@ -82,13 +83,43 @@ def resolved_nodes(tree, nodes, owners, allow_incomplete=False, excluded=()):
         yield node, groups, aliases
 
 
-def convert(work):
+def check_search_passes(work, tree, workers):
+    """Require both passes of all four comparisons for each newly computed node."""
+    if workers < 1:
+        raise ValueError("Invalid worker count")
+    expected = Counter()
+    todo = work / "remaining-nodes.txt"
+    nodes = {node.name: node for node in tree.get_nonterminals()}
+    names = todo.read_text().splitlines() if todo.exists() else nodes.keys()
+    for name in names:
+        for query in nodes[name].clades:
+            for target in nodes[name].clades:
+                for step in ("1", "2"):
+                    expected[step, query.name, target.name] += workers
+    observed = Counter()
+    pattern = re.compile(r"([12])\.Pass\tblast\t(\S+)\.fa \(\d+\) - (\S+)\.fa \(\d+\):")
+    with (work / "native/mkad/log/mkad.benchmark.times").open() as stream:
+        for line in stream:
+            match = pattern.match(line)
+            if match:
+                observed[match.groups()] += 1
+    if observed != expected:
+        raise ValueError(f"Incomplete search passes: missing {expected - observed}, extra {observed - expected}")
+    with (work / "native.log").open("rb") as stream:
+        if any(b"FATAL ERROR" in line or b"Segmentation fault" in line for line in stream):
+            raise ValueError("Fatal error in native search log")
+    return sum(observed.values())
+
+
+def convert(work, workers=None):
     with (work / "protein_ids.tsv").open(newline="") as handle:
         owners = {
             row["staged_id"]: (row["species"], row["original_id"])
             for row in csv.DictReader(handle, delimiter="\t")
         }
     tree = Phylo.read(work / "guide.nwk", "newick")
+    if workers is not None:
+        print(f"verified_search_passes\t{check_search_passes(work, tree, workers)}")
     nodes = work / "native/mkad/nodes"
     left, right = (
         {leaf.name for leaf in child.get_terminals()} for child in tree.root.clades
@@ -113,4 +144,6 @@ def convert(work):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
-    convert(parser.parse_args().work)
+    parser.add_argument("--workers", type=int)
+    args = parser.parse_args()
+    convert(args.work, args.workers)

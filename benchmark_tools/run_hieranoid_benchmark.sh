@@ -40,6 +40,7 @@ git -C "$source_dir" rev-parse HEAD > source.commit
 sha256sum "$openssh_modules/Net/OpenSSH.pm" "$HIERANOID_BLAST"/{blastall,formatdb} > runtime-extra.sha256
 "$HIERANOID_MAFFT" --version > mafft-version.txt 2>&1
 sha256sum "$HIERANOID_MAFFT" "$HIERANOID_LONG_ALIGNER" native/lib/Hieranoid/{Comparison.pm,Comparison/Summarizer.pm} > alignment-runtime.sha256
+sha256sum native/lib/Hieranoid/Comparison/OrthologySearch/{SimilaritySearch.pm,SimilaritySearch/SequenceSearch.pm} > search-runtime.sha256
 
 if [[ $# == 9 ]]; then
     previous=$(realpath -e "$9")
@@ -64,4 +65,5 @@ else
     /usr/bin/time -v -o ../time.txt "${cmd[@]}" > ../native.log 2>&1
 fi
 # The legacy entry point can exit successfully after incomplete inference.
-python3 "$script_dir/hieranoid_benchmark_outputs.py" "$HIERANOID_WORK" > ../output-validation.tsv
+workers=$(( ${SLURM_CPUS_PER_TASK:-1} / ${HIERANOID_BLAST_THREADS:-1} ))
+python3 "$script_dir/hieranoid_benchmark_outputs.py" "$HIERANOID_WORK" --workers "$workers" > ../output-validation.tsv

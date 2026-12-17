@@ -114,13 +114,41 @@ def configure(work):
     print(f"CPUs: {cpus}; Hieranoid workers: {workers}; BLAST threads per worker: {threads}")
 
 
-def configure_long_alignment(work):
-    def replace(path, old, new):
-        text = path.read_text()
-        if text.count(old) != 1:
-            raise ValueError(f"Unexpected Hieranoid source in {path}")
-        path.write_text(text.replace(old, new, 1))
+def replace(path, old, new):
+    text = path.read_text()
+    if text.count(old) != 1:
+        raise ValueError(f"Unexpected Hieranoid source in {path}")
+    path.write_text(text.replace(old, new, 1))
 
+
+def configure_parallel_search(work):
+    path = work / "native/lib/Hieranoid/Comparison/OrthologySearch/SimilaritySearch.pm"
+    # A .pin file can exist before formatdb finishes. Build each shared database
+    # synchronously in the local master before it dispatches any BLAST workers.
+    replace(path, "my @jobStarted_files;", r'''my @jobStarted_files;
+        if ($self->configuration->similaritySearchTool eq 'blast') {
+            my %prepared;
+            for my $comparison (@comparison_order) {
+                my $target = $comparisons_hash{$comparison}{rightDaughter};
+                my $db = $target->fileInformation->sequenceSearchInputFile;
+                next if $prepared{$db}++;
+                system($self->configuration->formatdb, "-i", $db) == 0
+                    or die "formatdb failed for $db: $?\n";
+                for my $ext (qw(pin phr psq)) {
+                    die "Missing BLAST index $db.$ext\n" unless -s "$db.$ext";
+                }
+                INFO("Prepared BLAST database $db");
+            }
+        }''')
+    # The native worker can signal completion after a failed search.
+    replace(path, "my @findResultFiles = `$findResultFiles_cmd`;", r'''my @findResultFiles = `$findResultFiles_cmd`;
+            for my $worker (1 .. $self->configuration->available_nodes) {
+                my $part = $comparisons_hash{$currentComparison}{outputFile} . ".job" . $worker;
+                die "Missing or empty search output: $part\n" unless -s $part;
+            }''')
+
+
+def configure_long_alignment(work):
     base = work / "native/lib/Hieranoid"
     replace(base / "Comparison/Summarizer.pm", "my $alignment_ret = system($alignment_call);", r'''my $alignment_ret;
     # MUSCLE 3.8.31 produced invalid output on a group above 32767 residues.
@@ -158,5 +186,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     stage(args.input, args.hashes, args.tree, args.work)
     configure(args.work)
+    configure_parallel_search(args.work)
     if os.environ.get("HIERANOID_MAFFT"):
         configure_long_alignment(args.work)

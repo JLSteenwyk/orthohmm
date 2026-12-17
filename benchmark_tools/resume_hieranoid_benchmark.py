@@ -88,7 +88,11 @@ def plan(work, previous, report):
             count += bool(taxa & left and taxa & right)
         if not count:
             raise ValueError(f"Completed node {name} lacks groups spanning both children")
-        shutil.copytree(folder, dst / "nodes" / name, copy_function=copy)
+        # A new parent reads the completed predictions and FASTAs, not the four
+        # large BLAST comparisons that produced them. Keep those in the source.
+        comparisons = {f"{a.name}-{b.name}" for a in node.clades for b in node.clades}
+        shutil.copytree(folder, dst / "nodes" / name, copy_function=copy,
+                        ignore=lambda directory, names: comparisons.intersection(names))
         for child in node.clades:
             if not child.is_terminal():
                 for suffix in ("cons.fa", "aln.fa"):

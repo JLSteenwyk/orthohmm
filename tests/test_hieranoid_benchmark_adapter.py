@@ -6,7 +6,7 @@ from Bio import Phylo
 import pytest
 
 from benchmark_tools.audit_hieranoid_assignments import audit
-from benchmark_tools.hieranoid_benchmark_outputs import check_search_ids, convert, group_rows
+from benchmark_tools.hieranoid_benchmark_outputs import check_search_ids, check_search_passes, convert, group_rows
 from benchmark_tools import hieranoid_long_alignment
 from benchmark_tools.resume_hieranoid_benchmark import changed_subtrees, plan
 from benchmark_tools.stage_hieranoid_benchmark import search_workers, stage, write_guide
@@ -104,6 +104,29 @@ def test_shared_daughter_id_cannot_enter_native_search_results(tmp_path):
     check_search_ids(tree.root, tmp_path)
 
 
+def test_resume_requires_two_passes_for_every_worker_and_direction(tmp_path):
+    tree = Phylo.read(StringIO("((A,B)Node1,C)Root;"), "newick")
+    (tmp_path / "remaining-nodes.txt").write_text("Root\n")
+    log = tmp_path / "native.log"
+    log.write_text("done\n")
+    times = tmp_path / "native/mkad/log/mkad.benchmark.times"
+    times.parent.mkdir(parents=True)
+    rows = [
+        f"{step}.Pass\tblast\t{a}.fa (10) - {b}.fa (10): 12 wallclock secs\n"
+        for a in ("Node1", "C") for b in ("Node1", "C") for step in (1, 2) for _ in range(2)
+    ]
+    times.write_text("".join(rows))
+    assert check_search_passes(tmp_path, tree, 2) == 16
+    log.write_text("[blastall] FATAL ERROR: Database not found\n")
+    with pytest.raises(ValueError, match="Fatal error"):
+        check_search_passes(tmp_path, tree, 2)
+    log.write_text("done\n")
+    for incorrect in (rows[:-1], rows[:-1] + [rows[0]]):
+        times.write_text("".join(incorrect))
+        with pytest.raises(ValueError, match="Incomplete search passes"):
+            check_search_passes(tmp_path, tree, 2)
+
+
 def test_stage_and_restore_ids(tmp_path):
     inputs, work = tmp_path / "source", tmp_path / "work"
     inputs.mkdir()
@@ -167,6 +190,7 @@ def test_resume_reuses_only_verified_complete_nodes(tmp_path):
     complete.mkdir(parents=True)
     (complete / "A.fa").write_text(">H1\nACDE\n")
     (complete / "B.fa").write_text(">H2\nGAAA\n")
+    (complete / "A-B").write_text("retained search output\n")
     (complete / "Node1.expandedGroups.txt").write_text("Node11:H1,H2\n")
     for name in ("Node1.groups.txt", "Node1.mappings.txt", "Node1.OGTree.txt", "sqltable.Node1"):
         (complete / name).write_text("native output\n")
@@ -177,4 +201,6 @@ def test_resume_reuses_only_verified_complete_nodes(tmp_path):
     assert plan(work, previous, report) == ["Root"]
     assert "nodes/Node1/Node1.expandedGroups.txt" in report.getvalue()
     assert (work / "native/mkad/nodes/Node1/Node1.expandedGroups.txt").read_text() == "Node11:H1,H2\n"
+    assert (complete / "A-B").read_text() == "retained search output\n"
+    assert not (work / "native/mkad/nodes/Node1/A-B").exists()
     assert not (work / "native/mkad/nodes/Root").exists()
