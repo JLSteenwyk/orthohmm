@@ -22,13 +22,13 @@ The catalogue below documents coverage, not a queue of additional runs.
 | Dataset | Pinned input set | Broccoli Slurm job | Hieranoid 2 Slurm job and guide source |
 | --- | --- | --- | --- |
 | OrthoBench | Reacquired Open OrthoBench, 12 FASTAs byte-identical to the retained OrthoFinder comparison | 24580, steps 1-3 | 24590, four completed nodes; retry 24601, same rooted OrthoFinder 3.1.5 tree |
-| QfO | Corrected 2020_04 staging manifest, 78 FASTAs and 984,137 proteins | 24584, completed steps 1-2; 24599, steps 3-4 and native cross-species pairs | 24592, then 82397, then 86729; same tree supplied to corrected QfO FastOMA (from OrthoFinder) |
+| QfO | Corrected 2020_04 staging manifest, 78 FASTAs and 984,137 proteins | 24584, completed steps 1-2; 24599, steps 3-4 and native cross-species pairs | 24592, 82397, 86729, then 91874; same tree supplied to corrected QfO FastOMA (from OrthoFinder) |
 | Three Kingdoms | All 12 FASTAs verified against the retained Three Kingdoms OrthoFinder receipt | 24583, steps 1-3 | 24591, tree supplied to the matched Three Kingdoms FastOMA run |
 
 | Dataset | Broccoli scoring | Hieranoid 2 scoring |
 | --- | --- | --- |
 | OrthoBench | `broccoli-orthobench-ob12/scored-overlap-v2.json` | 24602 (replaces 24595) |
-| QfO | 24600 (replaces 24597) | 86730 (replaces 24598 and 82398) |
+| QfO | 24600 (replaces 24597) | 91875 (replaces 24598, 82398 and 86730) |
 | Three Kingdoms | 24594 | 24596 |
 
 ### Native settings and output formats
@@ -200,8 +200,7 @@ from reuse. The retry repeats Node03, Node02, Node04, Node01, Node07,
 Node06, Node05 and Root. The 78 input digests and all 984,137 staged
 protein IDs and sequences were rechecked against the original inputs.
 The BLAST partition count, three threads per worker, native settings and
-runtime locks are unchanged. Scorer 86730 depends on native success and
-writes to `assessment-hieranoid-qfo2020-r3`.
+runtime locks are unchanged.
 
 The new run verified 1,307 copied files (205,556,925,185 bytes) from the
 69 unchanged nodes. The SHA-256 of `resumed-nodes.sha256.tsv` is
@@ -211,6 +210,33 @@ copies. The six rerun nodes below Node05 and Root reproduced all 7,237
 groups by resolved protein membership. At Node05, the 19,745 Node06 and
 369,120 Node9 records matched their previous sequences after accounting for
 label changes. The number of shared search IDs fell from 64 to zero.
+
+Job 86729 completed Node05. All 420,609 groups at the 76 completed nodes
+matched 1,016,321 native SQL rows. Both root input FASTAs had distinct
+identifiers, but the shared Node05 BLAST index took about 10.5 seconds
+to build. Workers 2, 3 and 4 failed after Hieranoid's fixed ten-second
+wait. Their completion markers existed even though the second search pass
+was missing. The worker logs, three fatal BLAST messages and per-comparison
+timings were retained. Jobs 86729 and 86730 were canceled on December 17.
+The original timing logs confirmed both passes in all four directions for
+every worker at each completed node on all three datasets.
+
+The staged local master now completes `formatdb` once per shared database
+and checks the index files before launching workers. Each expected worker
+output must be nonempty before merging. Export requires the exact pass
+counts and rejects fatal search errors. The new control 91856 (32 passes)
+and root-only restart control 91860 (16 passes) reproduced the original
+38 root groups and 160 LCA pairs from 24593. Retry 91874 repeats only Root
+in `hieranoid-qfo2020-r4` with the same 24 partitions and three BLAST
+threads per worker. The four large search files per completed node remain
+in the previous run rather than being duplicated; FASTAs, group and SQL
+files are verified on copy. An independent read of both directories matched
+all 1,136 copied files (7,453,688,122 bytes) to their digests in
+`resumed-nodes.sha256.tsv` (SHA-256
+`feea04132badb29a5a8c17953fc78924ce4f911076b29ca3ac0b44073e0fc03d`).
+The guide was byte-identical, and only Root remained in the work list.
+Scorer 91875 depends on successful completion and writes to
+`assessment-hieranoid-qfo2020-r4`.
 
 Retry 24599 and assessment 24600 completed with exit 0. Native step 4 used
 `-not_same_sp` and exported 14,902,457 pair rows. Deduplication removed 3,549
@@ -299,8 +325,8 @@ counts. It verified all 160 pairs in each of the three smoke runs (24593,
 r=benchmarks/work/nature_methods_panel_20261201
 python -m benchmark_tools.audit_hieranoid_assignments "$r/hieranoid-orthobench-r2"
 python -m benchmark_tools.audit_hieranoid_assignments "$r/hieranoid-three-kingdoms"
-python -m benchmark_tools.audit_hieranoid_assignments "$r/hieranoid-qfo2020-r3" \
-  --raw-pairs "$r/assessment-hieranoid-qfo2020-r3/native.tsv"
+python -m benchmark_tools.audit_hieranoid_assignments "$r/hieranoid-qfo2020-r4" \
+  --raw-pairs "$r/assessment-hieranoid-qfo2020-r4/native.tsv"
 ```
 
 ## Figure draft, December 12

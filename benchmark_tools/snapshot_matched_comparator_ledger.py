@@ -15,7 +15,7 @@ RUNS = (
     ("broccoli", "QfO", 24599, 24600, "assessment-broccoli-qfo2020-r2/scores.json"),
     ("broccoli", "ThreeKingdoms", 24583, 24594, "scores-broccoli-ThreeKingdoms.json"),
     ("hieranoid", "OrthoBench", 24601, 24602, "scores-hieranoid-OrthoBench-r2.json"),
-    ("hieranoid", "QfO", 86729, 86730, "assessment-hieranoid-qfo2020-r3/scores.json"),
+    ("hieranoid", "QfO", 91874, 91875, "assessment-hieranoid-qfo2020-r4/scores.json"),
     ("hieranoid", "ThreeKingdoms", 24591, 24596, "scores-hieranoid-ThreeKingdoms.json"),
 )
 RETRIES = {
@@ -35,6 +35,11 @@ RETRIES = {
             ("hieranoid-qfo-r2-82397.log", "hieranoid-qfo2020-r2/guide.nwk",
              "hieranoid-qfo2020-r2/native/mkad/nodes/Node5/Node6.fa",
              "hieranoid-qfo2020-r2/native/mkad/nodes/Node5/Node9.fa")),
+    91874: (86729, 86730, "hieranoid-qfo2020-r3",
+            "Three root workers started before the shared BLAST index was ready. "
+            "Retry the root after synchronous database preparation and check all search passes.",
+            ("native.log", "native/mkad/log/mkad.benchmark.times",
+             *(f"native/mkad/log/mkad.hieranoid.log.job{i}" for i in (2, 3, 4)))),
 }
 
 
