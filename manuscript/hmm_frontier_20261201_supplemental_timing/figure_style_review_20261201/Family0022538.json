@@ -1,0 +1,251 @@
+{
+  "alignment_columns": 463,
+  "children": "speciations",
+  "family": "Family0022538",
+  "intervals": "zero-based, end-exclusive",
+  "pairs": [
+    {
+      "proteins": [
+        "ENSCINP00000022545",
+        "WBGene00009281.1"
+      ],
+      "root_group": "RootHOG0027051"
+    },
+    {
+      "proteins": [
+        "ENSCINP00000035758",
+        "WBGene00000862.1"
+      ],
+      "root_group": "RootHOG0027052"
+    }
+  ],
+  "proteins": {
+    "ENSCINP00000022545": {
+      "aligned_intervals": [
+        [
+          13,
+          27
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          57,
+          58
+        ],
+        [
+          95,
+          104
+        ],
+        [
+          158,
+          172
+        ],
+        [
+          196,
+          222
+        ],
+        [
+          226,
+          237
+        ],
+        [
+          246,
+          262
+        ],
+        [
+          264,
+          279
+        ],
+        [
+          281,
+          323
+        ],
+        [
+          331,
+          352
+        ],
+        [
+          383,
+          391
+        ],
+        [
+          400,
+          407
+        ],
+        [
+          439,
+          447
+        ]
+      ],
+      "label": "C1",
+      "length": 201,
+      "taxon": "Ciona intestinalis"
+    },
+    "ENSCINP00000035758": {
+      "aligned_intervals": [
+        [
+          0,
+          13
+        ],
+        [
+          24,
+          27
+        ],
+        [
+          37,
+          44
+        ],
+        [
+          159,
+          173
+        ],
+        [
+          193,
+          210
+        ],
+        [
+          214,
+          262
+        ],
+        [
+          264,
+          300
+        ],
+        [
+          307,
+          345
+        ],
+        [
+          383,
+          392
+        ],
+        [
+          399,
+          408
+        ],
+        [
+          438,
+          441
+        ],
+        [
+          446,
+          463
+        ]
+      ],
+      "label": "C2",
+      "length": 214,
+      "taxon": "Ciona intestinalis"
+    },
+    "WBGene00000862.1": {
+      "aligned_intervals": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          23,
+          242
+        ],
+        [
+          246,
+          262
+        ],
+        [
+          264,
+          271
+        ],
+        [
+          275,
+          300
+        ],
+        [
+          307,
+          321
+        ],
+        [
+          331,
+          353
+        ],
+        [
+          361,
+          447
+        ]
+      ],
+      "label": "E2",
+      "length": 402,
+      "taxon": "Caenorhabditis elegans"
+    },
+    "WBGene00009281.1": {
+      "aligned_intervals": [
+        [
+          24,
+          27
+        ],
+        [
+          31,
+          36
+        ],
+        [
+          37,
+          44
+        ],
+        [
+          57,
+          60
+        ],
+        [
+          195,
+          220
+        ],
+        [
+          224,
+          238
+        ],
+        [
+          246,
+          271
+        ],
+        [
+          275,
+          300
+        ],
+        [
+          313,
+          323
+        ],
+        [
+          331,
+          371
+        ],
+        [
+          383,
+          407
+        ]
+      ],
+      "label": "E1",
+      "length": 181,
+      "taxon": "Caenorhabditis elegans"
+    }
+  },
+  "root_event": "duplication",
+  "scored_reference_members": 0,
+  "sequence_group_line": 25108,
+  "source_sha256": {
+    "benchmark_tools/results/orthobench_paired_uncertainty_20260916.json": "660ead29c5b6ac0b8278cd1e62cdcdb0a513db81dda317e634b805e661d70ba9",
+    "benchmarks/results/production_high_sensitivity_replay_profiles_seed4_committed_20260828/orthogroups_profiles_refined.txt": "8ee100f4370fef6e3e6a3e0fd36112adcc3aefeb60197331115667c519ca121f",
+    "benchmarks/results/production_phylogeny_satellite_v2_orthobench_20260902/orthohmm_phylogeny/alignments/Family0022538.faa": "17aafce166504f2f9c8afb805cabea720d20dc0bd7edd29179c052bd11a7ecb0",
+    "benchmarks/results/production_phylogeny_satellite_v2_orthobench_20260902/orthohmm_phylogeny/checkpoints/Family0022538.json": "9705a3d206ba00fdc36076dae49a6ff37f1e42841e6da82406794df7b2050e78",
+    "benchmarks/results/production_phylogeny_satellite_v2_orthobench_20260902/orthohmm_phylogeny/gene_trees/Family0022538.reconciled.nwk": "1b9448e79006bfc15bcdac3a8b766aa17f74b86264d5ab644c010cd51a612046",
+    "benchmarks/results/production_phylogeny_satellite_v2_orthobench_20260902/orthohmm_phylogeny/orthohmm_pairwise_orthologs_confidence.tsv": "037bc38e2963451524cf58449ceaa8335ce6ba4e722af50ac50f1d1e96ddf00d",
+    "benchmarks/results/production_phylogeny_satellite_v2_orthobench_20260902/orthohmm_phylogeny/orthohmm_root_hogs.tsv": "76229249770b1f875c6bd319ec524fb50721b048e68c284c4c3a3dba611ea216",
+    "benchmarks/work/nature_methods_panel_20261201/broccoli-orthobench-ob12/input/Caenorhabditis_elegans.WBcel235.pep.all.fa": "7efd2a0912e3b75db88f152e1b0095e010c1d22b6dc2cfac5d2e1fcafbbbd03a",
+    "benchmarks/work/nature_methods_panel_20261201/broccoli-orthobench-ob12/input/Ciona_intestinalis.KH.pep.all.fa": "729f930f526b3b60493f9685f345aab100705b81559b32359ad769b08802809a",
+    "benchmarks/work/nature_methods_panel_20261201/orthobench.input.sha256": "5077dcd4e5d133117c913bbecfdb0a3e422c78e901dd4bc2b5e53fb7bbfbf965"
+  }
+}

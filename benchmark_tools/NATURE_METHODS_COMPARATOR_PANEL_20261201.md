@@ -387,6 +387,72 @@ Plots use [Matplotlib](https://doi.org/10.1109/MCSE.2007.55) and the
 To regenerate the portable ledger from the local runs, use `--portable`
 with a new destination directory. Preserve previous snapshots.
 
+### Illustrated revision of the complete comparison
+
+The [Iris](https://github.com/JLSteenwyk/iris/tree/6ebb910c2b8489feefc3a2595ca6272424cf40ef)
+revision uses the same frozen data. To build Figures 1, 2, 3, 5 and S1 without
+Slurm or access to the original runs, use Python 3.10 or later, with Arial
+regular, italic and bold available, and a new output directory:
+
+```sh
+review=manuscript/hmm_frontier_20261201_supplemental_timing/figure_style_review_20261201
+python "$review/build_iris_figures.py" --output matched-illustrated
+python -m pytest -q tests/test_iris_manuscript_figures.py tests/test_matched_comparator_figures.py
+```
+
+The builder requires the validated ledger, the pinned analysis and both
+example records. It checks the Pareto sets and both regenerated score tables
+against the archive. The output includes 500 pt wide PDFs, editable SVGs,
+450 dpi PNGs, captions, alt text, score tables and a checksum manifest.
+Rendering used NumPy 2.2.6, Matplotlib 3.10.8 and pypubfigs 1.1.3
+(palettes from Steenwyk and Rokas, 2021, cited above). The earlier builder
+remains available for the version without the organism illustrations.
+
+- **Figure 1.** Family0022538 illustrates the inference, not accuracy.
+  The four proteins share one sequence-based group. The retained gene tree
+  places a duplication above two speciation nodes, each defining one
+  two-protein root group and one high-confidence pair. None belongs to any
+  of the 70 scored RefOGs. Bars encode amino acid counts. The 46 blue runs
+  locate residues in the 463-column alignment, matched to input IDs by
+  exact ungapped sequence. Branch lengths and species outlines are schematic.
+  The original AI-assisted vector drawings use the input taxon labels and
+  anatomical references from [Smithsonian NEMESIS](https://invasions.si.edu/nemesis/species_summary/159113)
+  and [WormAtlas](https://wormatlas.cropsci.illinois.edu/hermaphrodite/introduction/mainframe.htm).
+  No specimen images or measurements were inferred from those references.
+- **Figure 2C.** RefOG049 is a scored illustration of a precision-recall
+  trade-off, not a representative sample or a separate accuracy test.
+  All ten reference proteins are eligible. An 8 + 2 split recovers
+  28 + 1 of 45 pairs without extras. The other prediction includes all ten
+  plus one additional protein, recovering 45 pairs and adding ten. These are
+  unweighted counts, distinct from the weighted summaries in panels A and B.
+- **Figures 3, 5 and S1.** Wide labeled rows avoid covering observations
+  with insets. A ring marks a nondominated point in its labeled view;
+  frontiers are computed on all ten methods, never on a zoomed subset.
+  Differences use unrounded F1. Separate counts beside the conditional
+  means distinguish the EC and GO assessments from the eligible FAS pool.
+  The heatmap prints all 80 values and separates the two types of endpoint.
+
+On the original research host only, the small JSON examples can be
+recovered independently from the retained runs using Biopython:
+
+```sh
+python -m benchmark_tools.extract_orthohmm2_figure_family family-check.json
+python -m benchmark_tools.extract_orthohmm2_figure_family --reference reference-check.json
+cmp family-check.json "$review/Family0022538.json"
+cmp reference-check.json "$review/RefOG049.json"
+```
+
+Both comparisons passed. At placement width (176.39 mm), Iris
+`skills/iris/scripts/preflight.py` with the general profile, panel letters,
+captions, alt text, source checks and `--vision` reported no fixes.
+The proofs used embedded Arial with body text at least 8 pt. The color,
+grayscale and simulated color-vision proofs were inspected. PDF geometry
+was checked against the example records and tabulated scores; the final
+10-page Google Docs export retained all 50 editable table rows and rendered
+pages 3-5, 7 and 10 identically to the previous complete comparison.
+The checks are not a human reader study or journal approval. Review the
+intended venue's artwork and disclosure policies before submission.
+
 ## Live assessment
 
 To prepare the expanded figure and table inputs, run from the research root:

@@ -1,0 +1,62 @@
+{
+  "members": [
+    "ENSCAFP00000017558",
+    "ENSCINP00000025584",
+    "ENSDARP00000044682",
+    "ENSGALP00000009880",
+    "ENSMODP00000048158",
+    "ENSMUSP00000001183",
+    "ENSP00000380856",
+    "ENSP00000486740",
+    "ENSRNOP00000001699",
+    "ENSTNIP00000009524"
+  ],
+  "methods": {
+    "OrthoFinder-Phy": {
+      "extra": 10,
+      "groups": [
+        [
+          "ENSCAFP00000017558",
+          "ENSCINP00000025584",
+          "ENSDARP00000044682",
+          "ENSGALP00000009880",
+          "ENSMODP00000048158",
+          "ENSMUSP00000001183",
+          "ENSP00000380856",
+          "ENSP00000486740",
+          "ENSPTRP00000069479",
+          "ENSRNOP00000001699",
+          "ENSTNIP00000009524"
+        ]
+      ],
+      "missed": 0,
+      "recovered": 45,
+      "source_sha256": "e0bf8d21b7ddc4494f0df1224dc2cd57d964cb92507eb40bd1f058cbc6f47af7"
+    },
+    "OrthoHMM2-Phy": {
+      "extra": 0,
+      "groups": [
+        [
+          "ENSCAFP00000017558",
+          "ENSGALP00000009880",
+          "ENSMODP00000048158",
+          "ENSMUSP00000001183",
+          "ENSP00000380856",
+          "ENSP00000486740",
+          "ENSRNOP00000001699",
+          "ENSTNIP00000009524"
+        ],
+        [
+          "ENSCINP00000025584",
+          "ENSDARP00000044682"
+        ]
+      ],
+      "missed": 16,
+      "recovered": 29,
+      "source_sha256": "76229249770b1f875c6bd319ec524fb50721b048e68c284c4c3a3dba611ea216"
+    }
+  },
+  "pairs": 45,
+  "reference": "RefOG049",
+  "reference_sha256": "650593062675fe03672ead1bb2c99ea019033087d6d2affc99db93ea840223c6"
+}
