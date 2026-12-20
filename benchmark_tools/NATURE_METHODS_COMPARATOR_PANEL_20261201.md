@@ -235,8 +235,31 @@ all 1,136 copied files (7,453,688,122 bytes) to their digests in
 `resumed-nodes.sha256.tsv` (SHA-256
 `feea04132badb29a5a8c17953fc78924ce4f911076b29ca3ac0b44073e0fc03d`).
 The guide was byte-identical, and only Root remained in the work list.
-Scorer 91875 depends on successful completion and writes to
-`assessment-hieranoid-qfo2020-r4`.
+Job 91874 and scorer 91875 both exited 0 on December 18. The two root
+inputs matched the previous attempt at all 388,425 identifiers and
+sequences. Both databases were ready before any of the 24 workers
+started searching. The root completed all 192 required search passes
+(24 workers, four comparisons, two passes each). Its 3,581 groups
+alone would not be a valid source of QfO ortholog pairs.
+
+The [independent SQL audit](audit_hieranoid_assignments.py) read 1,024,341
+records at all 77 nodes, recovering 424,190 groups with 136,993 descendant
+references. The postorder SQL SHA-256 was
+`1c8d68852976b183aef4d86c063d44238dc697dda66fd2ba60e0869054a7dfaa`.
+All 10,411,881 cross-daughter pairs matched the original LCA export.
+There were no duplicates or unmapped accessions. These pairs covered
+648,991 of 984,137 proteins, all 78 species and all 3,003 species pairs.
+All 15 assessment tasks and 14 metric artifacts were rechecked against
+`assessment-hieranoid-qfo2020-r4/scores.json`.
+
+| Hieranoid 2 QfO endpoint | F1 or conditional mean | Precision | Recall |
+| --- | ---: | ---: | ---: |
+| VGNC | 0.9755524714422975 | 0.99755469193485 | 0.9544998746553021 |
+| SwissTrees | 0.7855394019682044 | 0.94596041 | 0.67163924 |
+| TreeFam-A (supporting) | 0.7366391959851526 | 0.94023677 | 0.6055206 |
+| EC | 0.94138262 | | |
+| GO | 0.46447735 | | |
+| FAS | 0.7433173574858927 | | |
 
 Retry 24599 and assessment 24600 completed with exit 0. Native step 4 used
 `-not_same_sp` and exported 14,902,457 pair rows. Deduplication removed 3,549
@@ -256,10 +279,6 @@ the later descendant-group handling affects only Hieranoid 2.
 | GO | 0.46598368 | | |
 | FAS | 0.678240534162174 | | |
 
-The comparison with all three Broccoli datasets leaves the primary
-three-objective frontier unchanged among the nine configurations with
-complete scores. Hieranoid 2 is not yet eligible for the QfO comparisons.
-
 Hieranoid 2 OrthoBench job 24590 completed Node1, Node7, Node9, and Node8,
 then stopped advancing at Node6 after an alignment was rejected by BioPerl.
 The saved legacy MUSCLE 3.8.31 alignment contains binary bytes, but all
@@ -274,7 +293,7 @@ Retry 24601 restages the same FASTAs and tree and uses the validated,
 hash-verified outputs of the four complete nodes only. Node6 and all
 remaining nodes are computed in a separate directory; 24602 scores the
 complete result. Jobs 24590 and 24595 were canceled and their logs retained.
-The queued Hieranoid 2 runs use the same long-group fallback.
+The other Hieranoid 2 runs used the same long-group fallback.
 
 Retry 24601 completed Node6. Its 17,698 groups include 1,775 references to
 groups at lower guide-tree nodes, even in the native `expandedGroups` file.
@@ -329,25 +348,25 @@ python -m benchmark_tools.audit_hieranoid_assignments "$r/hieranoid-qfo2020-r4" 
   --raw-pairs "$r/assessment-hieranoid-qfo2020-r4/native.tsv"
 ```
 
-## Figure draft, December 12
+## Complete comparison, December 19
 
-The [portable snapshot](results/matched_comparator_panel_20261212/ledger.json)
-contains five validated outcomes and one pending Hieranoid 2 QfO run.
+The [portable snapshot](results/matched_comparator_panel_final_20261219/ledger.json)
+contains all six validated outcomes and the Slurm recovery history.
 Its compressed receipts retain the original SHA-256 hashes of the uncompressed
 JSON. Absolute paths inside the receipts describe provenance, not files
-required to regenerate the figures. The [endpoint table](results/matched_comparator_panel_20261212/review_endpoint_scores.tsv)
-contains 74 measured values and six pending QfO cells. The [F1 tables](results/matched_comparator_panel_20261212/benchmark_precision_recall_f1.tsv)
-also report precision and recall. The [frontiers](results/matched_comparator_panel_20261212/pareto_membership.tsv)
-use only complete observations for each set of objectives. OrthoHMM2-Phy
+required to regenerate the figures. The [endpoint table](results/matched_comparator_panel_final_20261219/review_endpoint_scores.tsv)
+contains 80 values. The [F1 tables](results/matched_comparator_panel_final_20261219/benchmark_precision_recall_f1.tsv)
+also report precision and recall. The [frontiers](results/matched_comparator_panel_final_20261219/pareto_membership.tsv)
+include all ten configurations for all five sets of objectives. OrthoHMM2-Phy
 and OrthoFinder-Phy are nondominated on OrthoBench, VGNC and SwissTrees F1
 together; only OrthoFinder-Phy is nondominated on VGNC and SwissTrees alone.
 
-The Google Docs figure draft includes Figures 2, 3, 5 and S1 from this
-snapshot. Insets in Figures 3 and 5 enlarge the boxed regions without
-moving observations or recalculating dominance. Reading the native tables
-back verified all 50 rows, including the three pending rows. The 10-page
-PDF retained the tables on pages 3-5. Pages containing Figures 1, 4 and S2
-rendered identically to the pre-update PDF. No new timing points were added.
+The [December 12 snapshot](results/matched_comparator_panel_20261212/ledger.json)
+preserves the interim comparison. Its 74 measured values did not change.
+The final table adds six Hieranoid 2 QfO endpoints. Readback from Google
+Docs and the 10-page PDF verified all 50 editable table rows on pages 3-5.
+The pages containing Figures 4 and S2 rendered identically to the previous
+export. No timing points were added.
 
 To regenerate the draft without Slurm or the raw predictions, install the
 plotting dependencies (NumPy, Matplotlib and pypubfigs), make Arial regular
@@ -359,14 +378,14 @@ review=manuscript/hmm_frontier_20261201_supplemental_timing/figure_style_review_
 python -m pip show matplotlib numpy pypubfigs
 python "$review/build_hmm_frontier_manuscript.py" \
   --snapshot manuscript/hmm_frontier_20261020/assets_v4/analysis.json \
-  --matched-ledger benchmark_tools/results/matched_comparator_panel_20261212/ledger.json \
-  --output matched-draft
+  --matched-ledger benchmark_tools/results/matched_comparator_panel_final_20261219/ledger.json \
+  --require-terminal --output matched-final
 ```
 
 Plots use [Matplotlib](https://doi.org/10.1109/MCSE.2007.55) and the
 [ggpubfigs](https://doi.org/10.1128/MRA.00871-21) palettes via pypubfigs.
-The archived draft is not a terminal result. Regenerate the ledger after
-the last assessment, using `--portable` in a fresh directory for distribution.
+To regenerate the portable ledger from the local runs, use `--portable`
+with a new destination directory. Preserve previous snapshots.
 
 ## Live assessment
 
@@ -408,10 +427,10 @@ tree internals unique labels but preserves topology, and rewrites only FASTA
 headers so sequence bytes remain unchanged. The guides are supplied inputs,
 not independent Hieranoid tree inferences.
 
-Live input readback: Broccoli Three Kingdoms staged FASTA hashes matched
-all 12 frozen inputs. A sequence-by-sequence comparison of Hieranoid's 12
-staged OrthoBench proteomes against the originals checked 251,378 identical
-sequences, in order, with a one-to-one match to the full ID restoration map.
+Final input readback matched the pinned FASTA hashes for both tools and
+verified one-to-one restoration of every staged ID, in order, with identical
+sequences on OrthoBench (251,378), QfO (984,137) and Three Kingdoms (443,217).
+All three guide and configuration checksums matched.
 
 Keep predictions unpublished until scored with the same references and
 metrics. Broccoli can report overlapping groups for chimeric proteins;
@@ -436,9 +455,9 @@ not mix the paper's reported scores with the existing Open OrthoBench scorer.
 | OF3_Linear | Not in scope. Relevant to a separate incremental species-addition comparison. |
 | OF2_Align_ST | Not in scope. |
 | OF2_DB | Not in scope. The queued v2.5.5 job (Slurm 24581) was canceled. |
-| Broccoli | Upstream v1.2 tag (`f5667d7`, banner v1.1) passed the bundled example; OrthoBench submitted, Slurm 24580. |
+| Broccoli | Upstream v1.2 tag (`f5667d7`, banner v1.1), job 24580 with validated overlap rescoring. |
 | OrthoHMM | No full accuracy run. The existing small-dataset timing comparison is retained. |
-| Hieranoid | Hieranoid 2 (`a4e2066`), native legacy-BLAST configuration with supplied guide; job 24590 gated on runtime test. |
+| Hieranoid | Hieranoid 2 (`a4e2066`), native legacy-BLAST configuration with supplied guide; retry 24601 scored by 24602. |
 | OrthoMCL | Tool family represented by v1.4; reconcile version and workflow before asserting exact parity. |
 | FastOMA | Tool family represented by v0.3.5; reconcile version, database and workflow. |
 | ProteinOrtho | Tool family represented by v6.3.6; reconcile version and input sanitization. |

@@ -1,3 +1,4 @@
+import csv
 import gzip
 import importlib
 import json
@@ -9,7 +10,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = ROOT / "manuscript/hmm_frontier_20261201_supplemental_timing/figure_style_review_20261201"
-BUNDLE = ROOT / "benchmark_tools/results/matched_comparator_panel_20261212"
+BUNDLE = ROOT / "benchmark_tools/results/matched_comparator_panel_final_20261219"
 SNAPSHOT = ROOT / "manuscript/hmm_frontier_20261020/assets_v4/analysis.json"
 
 
@@ -18,6 +19,36 @@ def paper(monkeypatch):
     pytest.importorskip("pypubfigs")
     monkeypatch.syspath_prepend(str(REVIEW))
     return importlib.import_module("build_hmm_frontier_manuscript")
+
+
+def test_final_scores_and_all_frontier_memberships(paper):
+    extras, manifest = paper.load_matched_rows(BUNDLE / "ledger.json")
+    assert len(manifest["runs"]) == 6
+    assert {run["status"] for run in manifest["runs"]} == {"validated"}
+    panel = paper.comparison_panel(json.loads(SNAPSHOT.read_text()), extras)
+    scores = {m["key"]: m["scores"] for m in panel["methods"]}
+    assert len(scores) == 10
+    for values in scores.values():
+        assert values.keys() == paper.ENDPOINTS.keys()
+        assert all(0 <= value <= 1 for value in values.values())
+
+    with (BUNDLE / "pareto_membership.tsv").open() as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
+    expected = {(scope, key) for scope in panel["scopes"] for key in scores}
+    assert len(rows) == len(expected)
+    for row in rows:
+        scope, key = row["scope"], row["key"]
+        expected.remove((scope, key))
+        axes = panel["scopes"][scope]
+        assert json.loads(row["objectives"]) == axes
+        dominators = {
+            other for other, point in scores.items()
+            if all(point[k] >= scores[key][k] for k in axes)
+            and any(point[k] > scores[key][k] for k in axes)
+        }
+        assert set(json.loads(row["dominators"])) == dominators
+        assert row["nondominated"] == str(not dominators)
+    assert not expected
 
 
 def test_portable_readback_and_pending_gate(paper, tmp_path):
