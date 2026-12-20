@@ -19,7 +19,7 @@ class PhylogenyConfigurationError(ValueError):
 @dataclass(frozen=True)
 class PhylogenyConfig:
     mode: str = "off"
-    species_tree_mode: str = "supplied"
+    species_tree_mode: str | None = None
     species_tree: str | None = None
     aligner: str = "mafft"
     tree_builder: str = "FastTree"
@@ -28,6 +28,12 @@ class PhylogenyConfig:
     species_tree_rooting: str = "midpoint"
     satellite_membership_rule: str = "high_confidence_pair"
     gene_tree_support_mode: str = "legacy"
+
+    def __post_init__(self):
+        # Preserve explicit modes so validation can reject contradictory options.
+        if self.species_tree_mode is None:
+            infer = self.mode == "reconcile" and self.species_tree is None
+            object.__setattr__(self, "species_tree_mode", "infer" if infer else "supplied")
 
 
 @dataclass(frozen=True)

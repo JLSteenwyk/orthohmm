@@ -215,6 +215,19 @@ class TestArgsProcessing(object):
         with pytest.raises(SystemExit):
             process_args(args)
 
+    @pytest.mark.parametrize("tree, expected", [(None, "infer"), ("known.nwk", "supplied")])
+    def test_reconcile_selects_tree_source(self, tmp_path, monkeypatch, tree, expected):
+        monkeypatch.setattr("orthohmm.phylogeny.resolve_executable", lambda cmd, role: cmd)
+        parsed_trees = []
+        monkeypatch.setattr("orthohmm.phylogeny.parse_species_tree",
+                            lambda path, files: parsed_trees.append(path))
+        argv = [str(tmp_path), "--phylogeny", "reconcile"]
+        if tree is not None:
+            argv.extend(["--species_tree", tree])
+        result = process_args(create_parser().parse_args(argv))
+        assert result["species_tree_mode"] == expected
+        assert parsed_trees == ([tree] if tree else [])
+
     def test_reconcile_supplied_requires_species_tree(self, args):
         args.phylogeny = "reconcile"
         args.species_tree_mode = "supplied"

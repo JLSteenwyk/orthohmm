@@ -217,9 +217,7 @@ def process_args(args) -> dict:
 
     phylogeny_config = PhylogenyConfig(
         mode=getattr(args, "phylogeny", "off") or "off",
-        species_tree_mode=(
-            getattr(args, "species_tree_mode", "supplied") or "supplied"
-        ),
+        species_tree_mode=getattr(args, "species_tree_mode", None),
         species_tree=getattr(args, "species_tree", None),
         aligner=getattr(args, "aligner", "mafft") or "mafft",
         tree_builder=getattr(args, "tree_builder", "FastTree") or "FastTree",

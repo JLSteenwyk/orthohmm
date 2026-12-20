@@ -18,7 +18,7 @@ class TestParser(object):
         assert parsed.cpm_resolution == "0.1"
         assert parsed.threads_per_worker == 8
         assert parsed.phylogeny == "off"
-        assert parsed.species_tree_mode == "supplied"
+        assert parsed.species_tree_mode is None
         assert parsed.species_tree is None
         assert parsed.aligner == "mafft"
         assert parsed.tree_builder == "FastTree"
@@ -40,3 +40,4 @@ class TestParser(object):
         assert "Both profiles" in help_text
         assert "remain sequence-only unless --phylogeny reconcile is selected" in help_text
         assert "MAFFT, FastTree, and a species tree are not required" in help_text
+        assert "reconcile infers a species tree from single-copy families" in help_text

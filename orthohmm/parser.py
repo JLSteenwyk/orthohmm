@@ -115,11 +115,11 @@ def create_parser() -> ArgumentParser:
                                                     reconciliation; off keeps inference
                                                     sequence-only (default: off)
 
-        --species_tree <path>                       rooted Newick species tree
+        --species_tree <path>                       use a rooted Newick tree instead
+                                                    of inferring one
 
-        --species_tree_mode <supplied, infer>       obtain the species tree from a
-                                                    supplied file or infer it
-                                                    (default: supplied)
+        --species_tree_mode <supplied, infer>       tree source (default: infer unless
+                                                    --species_tree is provided)
 
         --aligner <command>                         protein aligner command or path
                                                     (default: mafft)
@@ -169,9 +169,9 @@ def create_parser() -> ArgumentParser:
         Phylogeny (--phylogeny)
             off skips gene-tree inference and species-tree reconciliation;
             MAFFT, FastTree, and a species tree are not required.
-            reconcile adds phylogenetic refinement with a supplied species
-            tree or one inferred using --species_tree_mode infer. This stage
-            requires the optional phylogeny dependencies and tree tools.
+            reconcile infers a species tree from single-copy families unless
+            --species_tree supplies a rooted Newick tree. This stage requires
+            the optional phylogeny dependencies and tree tools.
 
         Phmmer (-p, --phmmer) 
             Path to phmmer executable from HMMER suite. By default, phmmer
@@ -449,7 +449,6 @@ def create_parser() -> ArgumentParser:
     optional.add_argument(
         "--species_tree_mode",
         choices=["supplied", "infer"],
-        default="supplied",
         help=SUPPRESS,
         metavar="species_tree_mode",
     )

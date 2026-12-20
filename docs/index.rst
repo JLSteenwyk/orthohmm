@@ -42,6 +42,8 @@ adds family-profile HMM recruitment but does not enable phylogenetics.
 Both sequence-only profiles perform search, clustering, and refinement to
 produce orthogroups, without requiring MAFFT, FastTree, or a species tree.
 Select ``--phylogeny reconcile`` separately to add phylogenetic refinement.
+This infers a species tree from single-copy families by default. To use a
+known rooted Newick tree instead, add ``--species_tree species_tree.nwk``.
 The additional tree stage has dataset-dependent runtime and does not guarantee
 an accuracy improvement.
 

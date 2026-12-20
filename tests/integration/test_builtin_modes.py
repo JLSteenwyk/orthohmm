@@ -84,7 +84,8 @@ def test_high_sensitivity_modes(tmp_path, native_alignment, options):
 
 
 @pytest.mark.parametrize("tree_mode", ["supplied", "infer"])
-def test_phylogeny_cli(tmp_path, native_alignment, tree_mode):
+@pytest.mark.parametrize("explicit_mode", [False, True])
+def test_phylogeny_cli(tmp_path, native_alignment, tree_mode, explicit_mode):
     pytest.importorskip("dendropy")
     aligner = shutil.which("mafft")
     tree_builder = shutil.which("FastTree") or shutil.which("fasttree")
@@ -95,17 +96,25 @@ def test_phylogeny_cli(tmp_path, native_alignment, tree_mode):
     (tools / "mafft").symlink_to(aligner)
     (tools / "FastTree").symlink_to(tree_builder)
     options = dict(accuracy_profile="high_sensitivity", phylogeny="reconcile",
-                   species_tree_mode=tree_mode, phylogeny_candidates="satellite_v2",
+                   phylogeny_candidates="satellite_v2",
                    phylogeny_root_rule="species_overlap", phylogeny_pair_rule="positive_paralogy",
                    aligner=str(tools / "mafft"), tree_builder=str(tools / "FastTree"))
+    if explicit_mode:
+        options["species_tree_mode"] = tree_mode
     if tree_mode == "supplied":
         tree = tmp_path / "species.nwk"
         tree.write_text("[&R] ((S1:1,S2:1):1,(S3:1,S4:1):1);\n")
         options["species_tree"] = str(tree)
-    else:
+    elif explicit_mode:
         options["species_tree_rooting"] = "min_variance"
     output, report = run_fixture(tmp_path, options)
     assert report["metadata"]["phylogeny"] == "reconcile"
+    assert report["metadata"]["species_tree_mode"] == tree_mode
+    directory = output / "orthohmm_phylogeny"
+    assert (directory / "species_tree.rooted.nwk").is_file()
+    manifest = json.loads((directory / "provenance_manifest.json").read_text())
+    assert manifest["species_tree_mode"] == tree_mode
+    assert (manifest["species_tree_inference"]["families"] > 0) == (tree_mode == "infer")
     summary = json.loads((output / "orthohmm_phylogeny/reconciliation_summary.json").read_text())
     assert summary["candidate_families"] > 0
     assert summary["reconciled_families"] > 0

@@ -86,21 +86,29 @@ orthohmm proteomes/ -o results-phmmer/ --search_mode phmmer
 
 ## Optional Phylogeny
 
-Install the tree-parser dependency and provide MAFFT and FastTree on PATH.
-Species-tree leaf names must match proteome filenames without FASTA extensions.
+With `--phylogeny reconcile`, OrthoHMM infers a species tree from single-copy
+families in the input proteomes unless you supply a tree. Install the
+tree-parser dependency and provide MAFFT and FastTree on PATH.
 
 ```sh
 python -m pip install '.[phylogeny]'
 mkdir results-phylogeny
 orthohmm proteomes/ -o results-phylogeny/ -c 8 \
-  --accuracy_profile high_sensitivity --phylogeny reconcile \
-  --species_tree_mode supplied --species_tree species_tree.nwk \
-  --aligner mafft --tree_builder FastTree
+  --accuracy_profile high_sensitivity --phylogeny reconcile
 ```
 
-To infer the species tree instead, use `--species_tree_mode infer` and omit
-`--species_tree`. Supplied and inferred trees use different information and
-should be reported separately. Phylogenetic inference is not enabled by default.
+To use a known rooted Newick tree, add `--species_tree species_tree.nwk`.
+Leaf names must match proteome filenames without FASTA extensions. The
+explicit modes `--species_tree_mode supplied` and `--species_tree_mode infer`
+remain available to require a file or forbid one, respectively. Report the
+tree source recorded in `orthohmm_phylogeny/provenance_manifest.json`.
+Without `--phylogeny reconcile`, inference remains sequence-only.
+
+By default, each sequence-derived group is a separate candidate family
+(`--phylogeny_candidates seed`). With high sensitivity, add
+`--phylogeny_candidates satellite_v2` to provisionally join smaller groups
+to larger ones before tree inference. An attachment survives reconciliation
+only if a high-confidence ortholog pair connects the original groups.
 
 Runtime depends on dataset size, family composition, and resources. In the
 archived three-proteome comparison (6432 proteins, three repeats per

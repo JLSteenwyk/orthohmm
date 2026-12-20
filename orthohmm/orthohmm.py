@@ -437,7 +437,6 @@ def _execute(
 
     files = fetch_fasta_files(fasta_directory)
     phylogeny = kwargs.pop("phylogeny", "off")
-    species_tree_mode = kwargs.pop("species_tree_mode", "supplied")
     species_tree = kwargs.pop("species_tree", None)
     aligner = kwargs.pop("aligner", "mafft")
     tree_builder = kwargs.pop("tree_builder", "FastTree")
@@ -448,12 +447,24 @@ def _execute(
     phylogeny_candidates = kwargs.pop("phylogeny_candidates", "seed")
     species_tree_rooting = kwargs.pop("species_tree_rooting", "midpoint")
     gene_tree_support_mode = kwargs.pop("gene_tree_support_mode", "legacy")
-    from .phylogeny import validate_gene_tree_support_mode
+    from .phylogeny import PhylogenyConfig, validate_gene_tree_support_mode
     validate_gene_tree_support_mode(gene_tree_support_mode)
     if gene_tree_support_mode != "legacy" and phylogeny != "reconcile":
         raise ValueError("Gene-tree support mapping requires phylogeny reconcile")
     satellite_membership_rule = kwargs.pop(
         "satellite_membership_rule", "high_confidence_pair"
+    )
+    phylogeny_config = PhylogenyConfig(
+        mode=phylogeny,
+        species_tree_mode=kwargs.pop("species_tree_mode", None),
+        species_tree=species_tree,
+        aligner=aligner,
+        tree_builder=tree_builder,
+        root_duplication_rule=phylogeny_root_rule,
+        pair_orthology_rule=phylogeny_pair_rule,
+        species_tree_rooting=species_tree_rooting,
+        gene_tree_support_mode=gene_tree_support_mode,
+        satellite_membership_rule=satellite_membership_rule,
     )
     if satellite_membership_rule != "high_confidence_pair" and (
         phylogeny != "reconcile" or phylogeny_candidates != "satellite_v2"
@@ -517,7 +528,7 @@ def _execute(
             "and positive_paralogy pair inference"
         )
     if component_copy_splitting and (
-        satellite_membership_rule != "high_confidence_pair" or species_tree_mode != "infer"
+        satellite_membership_rule != "high_confidence_pair" or phylogeny_config.species_tree_mode != "infer"
         or species_tree_rooting != "min_variance"
     ):
         raise ValueError(
@@ -593,7 +604,7 @@ def _execute(
     if phylogeny != "off":
         metrics.add_metadata(
             phylogeny=phylogeny,
-            species_tree_mode=species_tree_mode,
+            species_tree_mode=phylogeny_config.species_tree_mode,
             species_tree=species_tree,
             aligner=aligner,
             tree_builder=tree_builder,
@@ -971,7 +982,6 @@ def _execute(
             phylogeny_candidate_merges=candidate_result["merges"],
         )
     if phylogeny == "reconcile":
-        from .phylogeny import PhylogenyConfig
         from .phylogeny_pipeline import run_phylogeny_stage
 
         print("          Reconciling ambiguous families with the species tree")
@@ -980,18 +990,7 @@ def _execute(
                 fasta_directory=fasta_directory,
                 output_directory=output_directory,
                 files=files,
-                config=PhylogenyConfig(
-                    mode=phylogeny,
-                    species_tree_mode=species_tree_mode,
-                    species_tree=species_tree,
-                    aligner=aligner,
-                    tree_builder=tree_builder,
-                    root_duplication_rule=phylogeny_root_rule,
-                    pair_orthology_rule=phylogeny_pair_rule,
-                    species_tree_rooting=species_tree_rooting,
-                    gene_tree_support_mode=gene_tree_support_mode,
-                    satellite_membership_rule=satellite_membership_rule,
-                ),
+                config=phylogeny_config,
                 cpu=cpu,
                 membership_constraints=candidate_membership_constraints,
             )
