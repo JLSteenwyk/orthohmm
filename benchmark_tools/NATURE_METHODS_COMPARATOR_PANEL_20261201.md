@@ -453,6 +453,69 @@ pages 3-5, 7 and 10 identically to the previous complete comparison.
 The checks are not a human reader study or journal approval. Review the
 intended venue's artwork and disclosure policies before submission.
 
+### Supplementary figures S2-S6
+
+S1 is unchanged from the illustrated revision. Rebuild the remaining five
+figures with the same environment and Arial fonts, without the raw runs:
+
+```sh
+review=manuscript/hmm_frontier_20261201_supplemental_timing/figure_style_review_20261201
+python "$review/build_iris_supplement.py" --output illustrated-supplement
+python -m pytest -q tests/test_iris_supplement.py
+```
+
+The export includes PDFs, SVGs, PNGs, captions, alt text, eight numerical
+tables and checksums. Fixed inputs are checked before plotting. Use a new
+output path. All differences are calculated before rounding.
+
+- **S2.** `generation_repeats.tsv` is the unchanged nine-row
+  `assets_speed/runs.tsv` from the December 1 timing archive. All fields
+  matched the successful runs in `timing.json`. Ratios divide the original
+  median by the corresponding configuration median within each panel.
+  These are not large-dataset or single-tenant timings.
+- **S3.** The [paired analysis](results/orthobench_paired_uncertainty_20260916.json)
+  supplies the two phylogenetic predictions' 70 sets of TP, FP, FN and
+  reference size. Weight counts by 1/(size - 1) before computing aggregate
+  ratios. The builder reproduces the 20,000 paired multinomial resamples
+  (seed 20260916) and checks the nominal percentile limits. These are not
+  multiplicity-adjusted or post-selection intervals. RefOGs may share
+  evolutionary histories and prediction errors. Leave-one-out estimates
+  omit one family's contribution for both tools without rerunning inference.
+  RefOG025 was the only omission that reversed the F1 ranking. Source
+  readback found the 13 reference proteins in a group of 13 versus 61,
+  respectively (13 x 48 extra pairs for OrthoFinder-Phy). No group was
+  removed from the main scores.
+- **S4.** The ten differences compare Phy minus Seq within each tool and
+  reference. The diagram uses the four proteins from Figure 1. Lines in
+  the Seq illustration expand group membership across species. They do
+  not imply that sequence-only mode inferred a gene tree.
+- **S5.** Use the complete September factorial experiments on
+  [OrthoBench](results/ORTHOBENCH_FACTORIAL_INTERPRETATION_20260916.md)
+  and [corrected SwissTrees](results/QFO_CORRECTED_FACTORIAL_COMPLETE_20260919.md),
+  not the incomplete October repeat. The 12 simple effects on each
+  benchmark match the same off/on cell keys. Bootstrap units are reference
+  families. Adjustment retains the original 36 and 42 tests, respectively,
+  including nondisplayed metrics and the two SwissTrees interactions.
+  The initial HMM search is present in all cells. The sequence and full
+  configurations match the frozen F1 scores within rounding of SwissTrees
+  precision and recall. Neither benchmark is an independent validation set.
+- **S6.** [The coverage audit](measure_iris_qfo_coverage.py) streamed both
+  endpoints of each of the ten retained QfO pair files, verifying SHA-256,
+  row count, accession membership and distinct species. It counted each
+  protein once per configuration. All 780 proteome counts, input hashes
+  and ten pair hashes are in `qfo_pair_coverage.json`. The overall percentage
+  uses all 984,137 proteins, not the mean of 78 percentages. Similarity
+  denominators are still method-specific (Figure 5). On the source host,
+  rerun `python -m benchmark_tools.measure_iris_qfo_coverage coverage-check.json`
+  and `cmp coverage-check.json "$review/qfo_pair_coverage.json"`.
+
+Iris preflight of all five PDFs at 176.39 mm with the general profile
+passed 161 checks. Printed text, point geometry, scale, grayscale and
+color-vision proofs were reviewed. The native 14-page document retained
+five editable tables and eleven images. Pages 1-9 were pixel-identical to
+the earlier 10-page export; each new or revised supplement occupies one
+page with its caption.
+
 ## Live assessment
 
 To prepare the expanded figure and table inputs, run from the research root:
