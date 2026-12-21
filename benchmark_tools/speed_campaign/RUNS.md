@@ -180,3 +180,42 @@ rules, check full partition, then compare independent and official scores.
 Verify the fresh MAFFT control against archived products before interpreting
 the FAMSA comparison. These replays exclude sequence inference and cannot
 be used as end-to-end timings.
+
+## Ungapped re-ranking (application 93219dc2)
+
+Hypothesis: the three diagonals all span exactly the shorter sequence.
+Read that protein once and interleave three independent score recurrences.
+Initial prototype 96297 used a per-step unknown-residue branch and a shared
+maximum. Reject: median paired candidate/reference CPU ratios 1.020
+(bacteria) and 0.974 (OrthoBench subset). Second trial also separated
+the maxima and expanded the 20 x 20 matrix into one 64 KiB byte-pair
+lookup per batch, filling every other entry with the original -4 penalty.
+No top-K, substitution, frequency or threshold settings changed.
+
+Run from scratch using the same environment as the full-stage replay. REF
+and CAND are paths to orthohmm/search/csrc/kmer_prefilter.c from 376c0a70
+and 93219dc2. Timed calls include query remapping but exclude loading,
+compilation and target index construction. First two files alphabetically
+per panel, evenly spaced query rows against the entire target. Benchmark
+four pairs in alternating order after a single-thread reference. Use
+--count 240 --threads 4 --reverse instead for the second run.
+
+```sh
+python "$TOOLS/prefilter_trial.py" "$ARCHIVE" "$REF" "$CAND" "$DESTINATION" --count 160
+```
+
+| Job | Threads | Panel | Queries | Target proteins | Median CPU ratio | Median wall ratio |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| 96301 | 1 | bacteria | 160 | 2408 | 0.807 | 0.803 |
+| 96301 | 1 | OrthoBench | 160 | 20257 | 0.816 | 0.816 |
+| 96302 | 4 | bacteria | 240 | 985 | 0.780 | 0.811 |
+| 96302 | 4 | OrthoBench | 240 | 20191 | 0.901 | 0.894 |
+
+See prefilter_pairs.tsv, durations in seconds. All ordered IDs and offsets
+matched the single-thread reference in each attempt (80,000 candidate
+positions across the four distinct samples). Thread count and direction
+vary together; these are not scaling estimates. Passed 161 focused tests
+including asymmetric matrices, sentinel bytes, tied scores and both thread
+counts. Retain on branch pending whole-pipeline parity and memory checks.
+Job 96312 uses the normal native build from 93219dc2, without the optional
+boundary-only Viterbi flag, on the bacterial CLI profile.
