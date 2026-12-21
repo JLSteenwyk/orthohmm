@@ -1,8 +1,9 @@
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from alignment_pilot import command, sample, validate
+from alignment_pilot import command, sample, slow_families, validate
 
 
 class AlignmentChecks(unittest.TestCase):
@@ -29,6 +30,19 @@ class AlignmentChecks(unittest.TestCase):
             path.write_text(bad)
             with self.assertRaises(ValueError):
                 validate(original, path)
+
+    def test_select_slowest_across_workers_once(self):
+        def event(name, seconds, stage="alignment"):
+            return json.dumps(dict(family=name, seconds=seconds, stage=stage)) + "\n"
+        (self.root / "a.jsonl").write_text(event("C", 2) + event("A", 4))
+        (self.root / "b.jsonl").write_text(event("B", 2) + event("C", 8, "tree"))
+        self.assertEqual(slow_families(self.root, 2), (["A", "B"], dict(A=4, B=2, C=2)))
+        for count in (0, 1, 3, 4):
+            with self.assertRaises(ValueError):
+                slow_families(self.root, count)
+        (self.root / "c.jsonl").write_text(event("A", 4))
+        with self.assertRaisesRegex(ValueError, "Multiple"):
+            slow_families(self.root, 2)
 
     def test_commands(self):
         tools = {"mafft": "mafft", "famsa": "famsa"}

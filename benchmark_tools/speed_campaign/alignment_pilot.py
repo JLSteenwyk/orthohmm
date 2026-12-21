@@ -59,7 +59,23 @@ def validate(original, aligned):
     return widths.pop()
 
 
-def analyze(path, out, methods, tools, species_tree, species):
+def slow_families(trace, count):
+    events = {}
+    for file in trace.glob("*.jsonl"):
+        for line in file.read_text().splitlines():
+            record = json.loads(line)
+            if record["stage"] != "alignment":
+                continue
+            key = record["family"]
+            if key in events:
+                raise ValueError("Multiple alignments per family")
+            events[key] = record["seconds"]
+    if count < 2 or count % 2 or count > len(events):
+        raise ValueError("Expected an even number of families in range")
+    return sorted(events, key=lambda k: (-events[k], k))[:count], events
+
+
+def analyze(path, out, methods, tools, species_tree, species, archived_wall=None):
     family = path.stem
     genes = json.loads((path.parents[1]/"checkpoints"/(family+".json")).read_text())["genes"]
     tokens = phy._gene_tokens(genes)
@@ -75,9 +91,18 @@ def analyze(path, out, methods, tools, species_tree, species):
         alignment = out / f"{family}.{method}.faa"
         tree = alignment.with_suffix(".nwk")
         try:
-            result["alignment"] = run(command(method, tools, path), alignment)
-            result["width"] = validate(raw, alignment)
-            result["fasttree"] = run(phy._tree_command(tools["FastTree"], alignment), tree)
+            if method == "mafft" and archived_wall is not None:
+                alignment = path.parents[1]/"alignments"/path.name
+                tree = path.parents[1]/"gene_trees"/(family+".raw.nwk")
+                result["archived_alignment_wall"] = archived_wall
+                checkpoint = path.parents[1]/"checkpoints"/(family+".json")
+                if digest(tree) != json.loads(checkpoint.read_text())["raw_tree_sha256"]:
+                    raise ValueError("Changed reference tree")
+                result["width"] = validate(raw, alignment)
+            else:
+                result["alignment"] = run(command(method, tools, path), alignment)
+                result["width"] = validate(raw, alignment)
+                result["fasttree"] = run(phy._tree_command(tools["FastTree"], alignment), tree)
             rooted = phy._root_external_gene_tree(tree.read_text(), tokens, species_tree, gene_species)
             reconciled = phy.reconcile_gene_tree(
                 rooted, species_tree, gene_species, family_id=family,
@@ -101,6 +126,7 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("--famsa", required=True, type=Path)
     p.add_argument("--families", type=int, default=48)
+    p.add_argument("--slow-profile", type=Path, help="Four-proteome reference with alignment traces")
     args = p.parse_args()
     cpus = pin_cores(1)
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -108,9 +134,14 @@ def main():
     args.out.mkdir()
     tools = {tool: shutil.which(tool) for tool in ("mafft", "FastTree")}
     tools["famsa"] = str(args.famsa.resolve(strict=True))
-    source, expected = inputs(args.archive, 12)
-    folder = (args.archive / "benchmarks/results/threadripper_scaling_v1/run_24"
-              / "orthohmm_satellite_v2/orthohmm_phylogeny")
+    source, expected = inputs(args.archive, 4 if args.slow_profile else 12)
+    if args.slow_profile:
+        folder = args.slow_profile/"out"/"orthohmm_phylogeny"
+        if json.loads((args.slow_profile/"manifest.json").read_text())["inputs"] != expected:
+            raise ValueError("Wrong reference proteomes")
+    else:
+        folder = (args.archive / "benchmarks/results/threadripper_scaling_v1/run_24"
+                  / "orthohmm_satellite_v2/orthohmm_phylogeny")
     ref_tree = folder/"species_tree.rooted.nwk"
     tree = phy.parse_species_tree(ref_tree, list(expected)).tree
     species = {}
@@ -122,15 +153,22 @@ def main():
                     if gene in species:
                         raise ValueError(f"ambiguous gene: {gene}")
                     species[gene] = phy.canonical_species_name(filename)
-    selected = sample(folder/"candidate_fastas", args.families)
-    orders = list(itertools.permutations(("mafft", "fast_mafft", "famsa")))
+    archived = {}
+    if args.slow_profile:
+        names, archived = slow_families(args.slow_profile/"trace", args.families)
+        selected = [folder/"candidate_fastas"/(name+".faa") for name in names]
+        orders = [("mafft", "famsa", "fast_mafft"), ("mafft", "fast_mafft", "famsa")]
+    else:
+        selected = sample(folder/"candidate_fastas", args.families)
+        orders = list(itertools.permutations(("mafft", "fast_mafft", "famsa")))
     settings = dict(cpus=cpus, tree=digest(ref_tree), files=expected,
                     programs={k: [v, digest(Path(v))] for k, v in tools.items()},
                     selected=[path.name for path in selected], pipeline=digest(Path(phy.__file__)))
     (args.out/"settings.json").write_text(json.dumps(settings, indent=2))
     with (args.out/"pilot.jsonl").open("x") as stream:
         for i, path in enumerate(selected):
-            row = analyze(path, args.out, orders[i % len(orders)], tools, tree, species)
+            row = analyze(path, args.out, orders[i % len(orders)], tools, tree, species,
+                          archived.get(path.stem))
             print(json.dumps(row), file=stream, flush=True)
             print(path.name, [r.get("error") for r in row["runs"].values() if "error" in r],
                   flush=True)

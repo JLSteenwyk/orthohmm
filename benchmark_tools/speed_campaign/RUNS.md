@@ -361,3 +361,22 @@ The two synthetic shapes with variable insertion emissions stayed on the
 wider arithmetic path (CPU ratios 0.977 and 0.990). The other four shapes
 ranged from 0.634 to 0.721. All are kernel measurements, not pipeline
 speedups. Retain pending combined CLI and memory checks (96443).
+
+### Alignment tail diagnostic (96450)
+
+Run alignment_pilot.py ARCHIVE NEW_DIR --famsa FAMSA --slow-profile
+base-4-phy-a --families 6 on one core. The six longest MAFFT alignments
+from the four-proteome profile (96112) summed to 2698.77 worker-seconds.
+With the archived species tree fixed, verify reference tree hashes and
+all aligned residues; alternate the order of the two new alignments,
+rebuild their FastTree trees and compare before membership constraints.
+
+| Alternative | Alignment seconds (sum) | Pairs removed | Pairs added | Families with changed raw groups |
+| --- | ---: | ---: | ---: | ---: |
+| FAMSA | 35.61 | 99 | 73 | 6/6 |
+| MAFFT --retree 1 --maxiterate 0 | 20.57 | 99 | 109 | 6/6 |
+
+Neither is an exact replacement: both changed pairs in every family.
+Differences from the reference are not biological errors. Timings are
+diagnostic, not matched ratios: the slowest families were intentionally
+selected and the MAFFT reference was collected under parallel load.
