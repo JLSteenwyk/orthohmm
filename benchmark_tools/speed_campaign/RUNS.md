@@ -1701,3 +1701,84 @@ process or unpinned thread. 81 tests passed. A 32-core diagnostic with
 the revised runner and beca8f2c bacterial Seq is queued as 97126, after
 97099. The earlier smoke runs predate these fields; no pilot is eligible
 for the primary timing panel.
+
+### Pairwise MAFFT threading outcome
+
+97047 complete. See mafft_threads_97047.tsv. All 18 families have
+matched input hashes and both alignments equal the archived control.
+For the six slow cases, elapsed sums (one vs four threads) were 913.339
+vs 825.403 s, CPU 913.161 vs 939.154 s. Median paired wall/CPU ratios
+.945 and 1.041. Family0000313 contributed 64.98 of 87.94 seconds saved
+(410.70 to 345.72 s). Keep one thread per family. Extra cores cost
+throughput when other families are waiting; the controls show little
+benefit. No end-to-end timing evidence for a tail-specific policy.
+
+### Eight-proteome search and joint gap masking
+
+96151, base-8-phy-nohp, search only. Across all 64 directed comparisons
+(130172247 scored candidates, 8 search workers), sum the worker CPU
+fields for parse_encode, prepare_kmer_index, prefilter_candidates,
+build_profiles_batch, batch_viterbi_multipair_c, batch_estimate_evalues
+and _filter_significant_indexed through each hits record. Of 46900.7
+CPU seconds in those trace records, 31219.7 (66.6%) were Viterbi and
+15307.1 (32.6%) filtering. This is not an end-to-end breakdown.
+97127 and 97128 are queued after 97126 for lean-8-phy-raw and
+lean-12-phy-raw using beca8f2c (before the masking change). Retain
+fresh MAFFT reference profiles and compare_profiles.py --require-raw.
+
+viterbi_proteomes.py, native beca8f2c vs isolated edits, same full-alphabet
+options as 96775. Four alternating pairs per direction. All scores
+matched scalar. Median paired CPU ratios in 008931845, 025152405,
+Caenorhabditis, Canis order (overlapping query sets; masking_trials.tsv):
+
+| Job | Change | Threads | Queries each | Pairs | Ratios |
+| --- | --- | ---: | ---: | ---: | --- |
+| 97138 | joint mask | 1 | 240 | 83408 | .953, .951, .958, .955 |
+| 97140 | joint mask | 4 | 480 | 166180 | .960, .957, .961, .976 |
+| 97139 | clipped cost | 1 | 240 | 83408 | .999, .999, 1.007, .995 |
+
+- Keep b5435c1b. Avoid masking insertion and deletion individually
+  inside the 32-lane recurrence. A lane is active over a contiguous
+  interval on either axis. Nonpositive transitions preclude a profitable
+  gap before entry, and a gap after exit cannot re-enter. Mask the joint
+  maximum once before storing the diagonal. No allocation changes.
+  97141: narrow_stress.py all 20473 comparisons matched. The measured
+  prototype differs from the committed kernel only in comments and spaces.
+  640 focused tests passed, 2 skipped. Research suite: 81 passed.
+  Fresh native Phy CLI 97143, portable coverage 97144.
+- Reject clipped cost. In plan_batches estimate twice the mean number
+  of columns clipped at one edge for length T and half-band b as
+  c(T) = 2b-T for T<=b else floor(b*b/T). Subtract c(first)+c(last)
+  from the packed cost and c(first) from the single target width before
+  block rounding. Trivial and inconsistent effect.
+
+### Validation and terminal perturbation outcomes
+
+97143, b5435c1b, four physical cores, three bacteria. compare_profiles.py
+base-3-phy-raw parity-97143 --require-raw agreed on 9 comparisons,
+1458013 candidates, 20495 significant hits, expansion and all 620
+selected files. panel_check.validate additionally matched the 1424-file
+inventory (3cc51bc78cf19f2cd88d499dda797a0e28e43a03019476489b8633e897d2e654).
+Wall 101.59 s, CPU 330.44 s, process tree peak RSS .314 GiB; search
+11.38 s wall (Viterbi 32.47 CPU), expansion 2.87 s and Phy 85.74 s.
+Summed family time: 200.12 s alignment, 35.91 s tree inference; species
+markers another 99.22 s alignment. Not matched timing evidence.
+
+97104 + 97111, audit_policies.py with --terminal-indels as above, all
+14 cases and four arms complete, no fallbacks. See term_spol.tsv.
+Mean pairwise metrics (fractions), supplementary only:
+
+| Policy | Precision | Recall | F1 | F1 change (percentage points) |
+| --- | ---: | ---: | ---: | ---: |
+| MAFFT auto | .996377 | .885522 | .927133 | 0 |
+| fast_mafft | .996331 | .885501 | .927105 | -.00276 |
+| retree_two | .996331 | .885476 | .927087 | -.00462 |
+| kalign | .996331 | .885476 | .927087 | -.00462 |
+
+Compare unordered gene_a/gene_b sets in orthohmm_pairwise_orthologs.tsv
+within each case. On uneven_taxa_20261102 each alternative lost one
+true pair and added one false pair. On divergent_20261101 fast_mafft
+gained a true pair. The other 38 comparisons matched exactly. No
+condition crossed the review threshold. The small systematic loss
+on uneven sampling merits attention on the ordinary panel. These are
+known development seeds with perturbed termini; no promotion decision.
