@@ -106,6 +106,27 @@ untouched validation. TreeFam-A and the BUSCO-restricted Three Kingdoms
 panel are supporting, GO/EC/FAS conditional on coverage. No benchmark-specific
 rules. Retain MAFFT/FastTree unless a replacement qualifies.
 
+### Supplementary alignment stress test
+
+After inspecting the first 13 successful development cases (1/244 MAFFT
+gene-family alignments gapped), add a separate diagnostic. This is not a
+replacement for the development or confirmation simulations. Use the first
+two existing variable-length seeds across all seven conditions. Apply one
+terminal insertion OR deletion per protein with equal probability, length
+3% of the original sequence rounded to nearest (minimum one residue, never
+delete the whole protein). Sample insertions from that protein with replacement.
+Draw location and direction from a deterministic per-protein stream keyed by
+the parent seed and gene identifier, so shared genes receive the same edits
+under missing-data projections. Preserve genealogical labels, identifiers and
+species; do not inspect truth when drawing edits. This is a sensitivity
+analysis of terminal sequence perturbation, not an evolutionary indel model.
+
+Run original and optimized MAFFT plus optimized FAMSA under the same CLI
+settings as the development panel. Check exact MAFFT identities and identical
+upstream candidates across aligners. Report joint failures and case-level
+precision, recall and F1. Flag changes above 0.005 for investigation rather
+than revising the primary gate. No reserved confirmation seeds in this screen.
+
 ## Previous evidence and decisions
 
 - PERFORMANCE_OPTIMIZATION.md: numeric graph processing and pre-IPC filtering

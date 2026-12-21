@@ -14,6 +14,7 @@ from benchmark_tools.simulation_method_outputs import load_predictions
 from panel_check import oh_check
 from panel_run import command_for, files_in, save
 from profile_cli import digest, pin_cores
+from terminal_stress import PROTOCOL, transformed
 
 PANEL = "variable_length_v2"
 METHOD = "orthohmm_satellite_v2"
@@ -116,16 +117,20 @@ def main():
     for key in ("archive", "baseline", "candidate", "famsa", "dest"):
         p.add_argument(key, type=Path)
     p.add_argument("--indices", nargs="+", type=int)
+    p.add_argument("--terminal-indels", action="store_true")
     args = p.parse_args()
     root = args.archive.resolve()
     cpus = pin_cores(4)
     rows = cases(root)
+    if args.terminal_indels:
+        rows = rows[:2*len(CONDITIONS)]
     indices = args.indices or list(range(len(rows)))
     if len(set(indices)) != len(indices) or not set(indices) <= set(range(len(rows))):
         raise ValueError("Invalid development indices")
     dest = args.dest.resolve()
     dest.mkdir()
     save(dest/"manifest.json", dict(cpus=cpus, indices=indices, panel=PANELS[PANEL]["sha256"],
+        perturbation=PROTOCOL if args.terminal_indels else None,
         original=files_in(args.baseline/"orthohmm"), candidate=files_in(args.candidate/"orthohmm"),
         tools={str(tool): digest(Path(tool)) for tool in
                (shutil.which("mafft"), shutil.which("FastTree"), args.famsa.resolve())}))
@@ -134,6 +139,8 @@ def main():
         prepared = prepare(root, row)
         folder = dest/prepared[0]
         folder.mkdir()
+        if args.terminal_indels:
+            prepared = transformed(prepared, row["seed"], folder/"perturbed")
         results = {}
         for j in range(len(ARMS)):
             arm = ARMS[(index+j) % len(ARMS)]
