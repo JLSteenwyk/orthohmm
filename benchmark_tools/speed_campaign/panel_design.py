@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from panel_run import METHODS, MEMORY, CORES
+from panel_run import METHODS, MEMORY, CORES, resources
 from panel_check import validate
 from profile_cli import digest, inputs
 
@@ -57,7 +57,8 @@ def summarize(rows):
             values = [keys[size, b, method] for b in blocks]
             metrics[method] = {k: stats([r[k] for r in values]) for k in
                                ("wall_s", "cpu_s", "peak_anon_bytes", "peak_rss_bytes",
-                                "task_memory_peak_bytes", "other_busy_cores", "utilization")}
+                                "task_memory_peak_bytes", "other_busy_cores", "busy_siblings",
+                                "utilization")}
             signatures = {tuple(r.get(k) for k in OUTPUT_KEYS) for r in values}
             metrics[method]["consistent_outputs"] = len(signatures) == 1
             for key in ("stages_elapsed_s", "stages_wall_s"):
@@ -94,6 +95,21 @@ def recheck(folder, method, expected, evidence):
         raise ValueError(f"Output evidence changed: {folder}")
 
 
+def recheck_resources(folder, timing, meta):
+    samples = folder/"samples.jsonl"
+    peers = meta["sibling_cpus"]
+    if (len(set(peers)) != CORES or len(peers) != CORES or set(peers).intersection(meta["cpus"])
+            or len(meta["cpus"]) != CORES):
+        raise ValueError("Expected 32 separate SMT pairs on the Threadripper")
+    if digest(samples) != timing["samples_sha256"]:
+        raise ValueError("Resource trace changed")
+    with samples.open() as stream:
+        observed = resources([json.loads(line) for line in stream],
+                             json.loads((folder/"clocks.json").read_text()))
+    if any(timing[k] != v for k,v in observed.items()):
+        raise ValueError("Resource summary does not match samples")
+
+
 def read_runs(archive, root, blocks):
     sources = {n: inputs(archive, n)[1] for n in SIZES}
     if not sources[4].items() < sources[8].items() < sources[12].items():
@@ -112,8 +128,9 @@ def read_runs(archive, root, blocks):
                 or timing["exit"] or timing["oom_kills"] or timing["affinity_violations"]
                 or timing["wall_s"] <= 0 or timing["peak_anon_bytes"] <= 0):
             raise ValueError(f"Invalid timing receipt: {folder}")
-        if not (folder/"samples.jsonl").is_file() or not evidence["genes"] or not evidence["groups"]:
+        if not evidence["genes"] or not evidence["groups"]:
             raise ValueError(f"Missing evidence for {folder}")
+        recheck_resources(folder, timing, meta)
         recheck(folder, row["method"], meta["inputs"], evidence)
         job = meta["job"]
         jobs.add(job)

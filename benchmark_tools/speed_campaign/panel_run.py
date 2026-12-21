@@ -2,6 +2,7 @@
 import argparse
 import fcntl
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -37,17 +38,45 @@ def scope():
     return task, group
 
 
-def host_busy():
-    with Path("/proc/stat").open() as f:
-        ticks = list(map(int, f.readline().split()[1:9]))
-    return (sum(ticks)-ticks[3]-ticks[4])/os.sysconf("SC_CLK_TCK")
+def siblings(cpus, root=Path("/sys/devices/system/cpu")):
+    # Linux exposes a comma-separated hexadecimal mask in high-to-low order.
+    result = set()
+    for cpu in cpus:
+        path = root/f"cpu{cpu}"/"topology/thread_siblings"
+        mask = int(path.read_text().strip().replace(",", ""), 16)
+        peers = {i for i in range(mask.bit_length()) if mask & (1 << i)}
+        if peers.intersection(cpus) != {cpu} or result.intersection(peers):
+            raise ValueError("Invalid or overlapping physical core allocation")
+        result.update(peers - {cpu})
+    return result
+
+
+def host_busy(peers, path=Path("/proc/stat")):
+    def busy(line):
+        ticks = list(map(int, line.split()[1:9]))
+        return sum(ticks)-ticks[3]-ticks[4]
+    total_peers = 0
+    remaining = set(peers)
+    with path.open() as f:
+        total = busy(f.readline())
+        for line in f:
+            if not line.startswith("cpu") or not remaining:
+                break
+            cpu = int(line.split(maxsplit=1)[0][3:])
+            if cpu in remaining:
+                total_peers += busy(line)
+                remaining.remove(cpu)
+    if remaining:
+        raise RuntimeError("Missing sibling CPU counters")
+    hz = os.sysconf("SC_CLK_TCK")
+    return total/hz, total_peers/hz
 
 
 def counters(path):
     return {k: int(v) for k, v in (line.split() for line in path.read_text().splitlines())}
 
 
-def sample(task, cpus):
+def sample(task, cpus, peers):
     rss = 0
     pids = (task/"cgroup.procs").read_text().split()
     escaped = []
@@ -63,16 +92,20 @@ def sample(task, cpus):
             rss += int((proc/"statm").read_text().split()[1])
         except (FileNotFoundError, ProcessLookupError):
             continue
-    return dict(t=time.monotonic(), busy=host_busy(), cpu=counters(task/"cpu.stat")["usage_usec"]/1e6,
+    busy, sibling_busy = host_busy(peers)
+    return dict(t=time.monotonic(), busy=busy, sibling_busy=sibling_busy,
+                cpu=counters(task/"cpu.stat")["usage_usec"]/1e6,
                 processes=len(pids), escaped=escaped, rss=rss*os.sysconf("SC_PAGE_SIZE"),
                 anon=counters(task/"memory.stat")["anon"], load=os.getloadavg())
 
 
-def measure(root, command, env, task, group, cpus):
+def measure(root, command, env, task, group, cpus, peers):
     with (root/"native.log").open("xb") as log, (root/"samples.jsonl").open("x") as stream:
-        first = sample(task, cpus)
+        first = sample(task, cpus, peers)
         points = [first]
         print(json.dumps(first), file=stream, flush=True)
+        if first["escaped"] or first["processes"] != 1:
+            raise RuntimeError("Expected a single pinned launcher; use exec in the Slurm job")
         cpu0 = time.process_time()
         start = time.monotonic()
         with subprocess.Popen(command, cwd=root, stdout=log, stderr=subprocess.STDOUT, env=env) as child:
@@ -81,22 +114,44 @@ def measure(root, command, env, task, group, cpus):
                     status = child.wait(timeout=1.)
                     break
                 except subprocess.TimeoutExpired:
-                    point = sample(task, cpus)
+                    point = sample(task, cpus, peers)
                     print(json.dumps(point), file=stream, flush=True)
                     points.append(point)
-        wall = time.monotonic() - start
-        observer = time.process_time() - cpu0
-        last = sample(task, cpus)
+        stop = time.monotonic()
+        cpu1 = time.process_time()
+        last = sample(task, cpus, peers)
         print(json.dumps(last), file=stream)
         points.append(last)
+    clocks = dict(start=start, stop=stop, observer_start=cpu0, observer_stop=cpu1)
+    save(root/"clocks.json", clocks)
+    return dict(exit=status, **resources(points, clocks),
+                samples_sha256=digest(root/"samples.jsonl"),
+                task_memory_peak_bytes=int((task/"memory.peak").read_text()),
+                oom_kills=counters(group/"memory.events")["oom_kill"])
+
+
+def resources(points, clocks):
+    if len(points) < 2 or not all(math.isfinite(v) for v in clocks.values()):
+        raise ValueError("Missing samples or invalid clocks")
+    first, last = points[0], points[-1]
+    for p in points:
+        if any(not math.isfinite(p[k]) or p[k] < 0
+               for k in ("t", "cpu", "rss", "anon", "busy", "sibling_busy")):
+            raise ValueError("Invalid resource sample")
+    if (not first["t"] <= clocks["start"] < clocks["stop"] <= last["t"]
+            or any(a["t"] >= b["t"] or a["cpu"] > b["cpu"] for a,b in zip(points,points[1:]))):
+        raise ValueError("Invalid resource interval")
     cpu = last["cpu"]-first["cpu"]
-    return dict(exit=status, wall_s=wall, cpu_s=cpu-observer, monitor_cpu_s=observer,
+    observer = clocks["observer_stop"]-clocks["observer_start"]
+    if not 0 <= observer < cpu:
+        raise ValueError("Invalid monitor CPU time")
+    wall = clocks["stop"]-clocks["start"]
+    return dict(wall_s=wall, cpu_s=cpu-observer, monitor_cpu_s=observer,
                 utilization=(cpu-observer)/wall/CORES,
                 other_busy_cores=(last["busy"]-first["busy"]-cpu)/(last["t"]-first["t"]),
+                busy_siblings=(last["sibling_busy"]-first["sibling_busy"])/(last["t"]-first["t"]),
                 peak_anon_bytes=max(p["anon"] for p in points),
                 peak_rss_bytes=max(p["rss"] for p in points),
-                task_memory_peak_bytes=int((task/"memory.peak").read_text()),
-                oom_kills=counters(group/"memory.events")["oom_kill"],
                 affinity_violations=sum(len(p["escaped"]) for p in points))
 
 
@@ -129,6 +184,9 @@ def run(args):
     root = args.dest.resolve()
     task, group = scope()
     cpus = pin_cores(CORES)
+    peers = siblings(cpus)
+    if len(peers) != CORES:
+        raise RuntimeError("Expected one SMT sibling per selected core on bizon")
     source, expected = inputs(args.archive.resolve(), args.size)
     root.mkdir()
     for subdir in ("input", "tmp", "cache"):
@@ -163,13 +221,14 @@ def run(args):
             tools[path] = digest(Path(path))
     manifest = dict(method=args.method, size=args.size, job=os.environ["SLURM_JOB_ID"],
                     diagnostic=args.diagnostic, host=socket.gethostname(), cpus=cpus,
+                    sibling_cpus=sorted(peers),
                     cpu_model=next(line.split(": ")[-1] for line in Path("/proc/cpuinfo").read_text().splitlines()
                                    if line.startswith("model name")),
                     kernel=platform.release(), memory_limit=MEMORY, command=command,
                     inputs=expected, package=str(package), code=code, tools=tools, environment=env,
                     task=str(task), launch_time=time.time(), runner=digest(Path(__file__)))
     save(root/"manifest.json", manifest)
-    result = measure(root, command, {**os.environ, **env}, task, group, set(cpus))
+    result = measure(root, command, {**os.environ, **env}, task, group, set(cpus), peers)
     save(root/"resources.json", result)
     print(result, flush=True)
     if result["exit"] or result["oom_kills"] or result["affinity_violations"]:

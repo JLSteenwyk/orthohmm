@@ -1678,3 +1678,26 @@ per-condition precision and recall changes as well as mean F1.
 Both initial cases passed independent readback; 76 tests passed. Final
 results pending. Only the full ordinary panel can evaluate the simulation
 gate. Promotion also requires the separate OrthoBench and QfO screens.
+
+### Strengthen resource evidence before the timing freeze
+
+The 96 physical cores on this host carry 192 logical CPUs. A high system
+busy count alone does not quantify activity on the other threads of the
+32 selected cores. Resolve Linux thread_siblings masks before starting
+the timer. Record cumulative busy ticks for the siblings alongside host
+and task counters. Retain samples.jsonl and clocks.json; panel_design.py
+now checks the raw trace hash and recomputes the sampled peaks, affinity
+counts, CPU, wall, utilization and competing work. The cgroup high-water
+mark and OOM counts still come directly from the end-of-run counters.
+Never discard a run solely for high unrelated activity.
+
+One-CPU Slurm instrumentation checks (not timing observations), child
+allocating 16 MiB and sleeping 2.1 s after a short compute loop. Job
+97123 used a shell wrapper without exec. The unpinned extra process was
+detected at all four samples. Jobs 97124 and 97125 with exec had zero
+violations. Independent trace readback reproduced all sampled summaries.
+Fail before launching inference if the initial sample includes another
+process or unpinned thread. 81 tests passed. A 32-core diagnostic with
+the revised runner and beca8f2c bacterial Seq is queued as 97126, after
+97099. The earlier smoke runs predate these fields; no pilot is eligible
+for the primary timing panel.

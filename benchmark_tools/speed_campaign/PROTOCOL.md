@@ -74,9 +74,15 @@ resident-memory proxy, process RSS sum (shared pages may be counted more
 than once) and cgroup memory.peak (also includes cache and preparation).
 These include the small launcher. CPU is the task cgroup usage delta less
 monitor process time. Other busy cores approximate the host busy CPU
-delta minus task usage divided by elapsed time. Check affinity each sample;
-short-lived processes can escape observation. Shared-host activity is a
-reported limitation, not an exclusion. OrthoFinder log times are cumulative
+delta minus task usage divided by elapsed time, in logical CPU equivalents
+(192 available on this 96-core host). Separately report the summed busy
+seconds on the 32 unallocated SMT siblings of the pinned CPUs, divided by
+the sample interval. This is a subset of outside activity, not an additional
+load or a correction factor. Require a single pinned launcher before
+starting the CLI. Check affinity each sample; short-lived processes can
+escape observation. Read back the sample digest, clocks, CPU and host
+deltas and sampled memory peaks for each eligible run. Shared-host
+activity is a reported limitation, not an exclusion. OrthoFinder log times are cumulative
 from its first timestamp, at second resolution; OrthoHMM stage times are
 internal wall seconds. Neither replaces the common external wall clock.
 

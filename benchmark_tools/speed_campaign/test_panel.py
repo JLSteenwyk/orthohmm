@@ -28,7 +28,8 @@ class PanelTest(unittest.TestCase):
 
     def test_within_block_ratios(self):
         rows = [dict(r, wall_s=20., cpu_s=1., peak_anon_bytes=6, peak_rss_bytes=8,
-                     task_memory_peak_bytes=10, other_busy_cores=0., utilization=.5, partition="p")
+                     task_memory_peak_bytes=10, other_busy_cores=0., busy_siblings=0.,
+                     utilization=.5, partition="p")
                 for r in schedule(3) if r["size"] == 4]
         for r in rows:
             b = r["block"] - 1
