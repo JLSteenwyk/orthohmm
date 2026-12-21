@@ -61,6 +61,7 @@ def main():
     p.add_argument("--aligner", required=True)
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--pairs", type=int, default=3)
+    p.add_argument("--candidate-first", action="store_true")
     p.add_argument("--worker", action="store_true")
     args = p.parse_args()
     cpus = pin_cores(args.threads)
@@ -71,7 +72,8 @@ def main():
     ref = None
     with (args.output/"trial.jsonl").open("x") as data:
         for rep in range(args.pairs):
-            for arm in ("baseline", "candidate")[::(-1)**rep]:
+            direction = -1 if (rep + int(args.candidate_first)) % 2 else 1
+            for arm in ("baseline", "candidate")[::direction]:
                 folder = args.output/f"{arm}-{rep}"
                 cmd = [sys.executable, __file__, args.source, args.baseline, args.candidate,
                        folder, "--worker", "--aligner", args.aligner, "--threads", str(len(cpus))]

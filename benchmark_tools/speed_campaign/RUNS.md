@@ -813,3 +813,13 @@ for each candidate, but not a separate raw int32 score digest. From
 before normalization. Use compare_profiles.py REF CAND --require-raw for
 new paired profiles. Legacy readback reports raw_checked=false. Also time
 membership constraints and phylogeny output generation directly.
+
+### Scheduler follow-up
+
+MAFFT 32 cores 96717 on the same frozen bacterial candidates:
+74.65,67.17,66.93 s reference vs 62.93,72.52,61.45 s overlap.
+57,193,35 raw trees completed early; partition and 1413 files identical.
+One reversal and a median paired advantage within 10% of parity. Extend
+with three more pairs (96738), --candidate-first to balance order. Use
+all six paired ratios, not just the faster pilot. These are diagnostic
+stage comparisons, not part of the final matched timing panel.
