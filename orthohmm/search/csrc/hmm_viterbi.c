@@ -1244,6 +1244,70 @@ static int supports_narrow(const int8_t* insert, const int32_t* tr) {
     return 1;
 }
 
+/* Score an isolated outlier across columns instead of padding an entire
+ * inter-target batch. Requires supports_narrow(), but uses int32 throughout.
+ * H holds the best transition into the next diagonal match; D holds the
+ * deletion score for the next row. Zero is the local restart. */
+static int32_t hmm_viterbi_columns(
+    const int8_t* emit, const int32_t* tr, int32_t L,
+    const uint8_t* target, int32_t T, int32_t width, int32_t* H, int32_t* D
+) {
+    const int bw = width <= 0 || width > T ? T : width;
+    const __m512i zero = _mm512_setzero_si512();
+    const __m512i open = _mm512_set1_epi32(tr[1] - 1 + tr[3]);
+    const int extend = tr[4] - 1;
+    const __m512i steps = _mm512_mullo_epi32(_mm512_set1_epi32(extend),
+        _mm512_setr_epi32(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16));
+    const __m512i md = _mm512_set1_epi32(tr[2]);
+    const __m512i dm = _mm512_set1_epi32(tr[5]);
+    const __m512i dd = _mm512_set1_epi32(tr[6]);
+    __m512i best = zero;
+    memset(H, 0, (T + 1) * sizeof(*H));
+    memset(D, 0, (T + 1) * sizeof(*D));
+    for (int i = 1; i <= L; ++i) {
+        const int center = i * T / L;
+        const int lo = center > bw ? center - bw : 1;
+        const int hi = center + bw < T ? center + bw : T;
+        const __m512i table = _mm512_maskz_loadu_epi8((1u<<20)-1, emit + (i-1)*20);
+        __m512i previous = _mm512_set1_epi32(H[lo-1]), carry = zero;
+        H[lo-1] = 0;
+        for (int j = lo; j <= hi; j += 16) {
+            __mmask16 valid = hi-j >= 15 ? 0xffff : (1u << (hi-j+1)) - 1;
+            __m128i letters = _mm_maskz_loadu_epi8(valid, target+j-1);
+            letters = _mm_min_epu8(letters, _mm_set1_epi8(20));
+            __m512i values = _mm512_permutexvar_epi8(_mm512_castsi128_si512(letters), table);
+            __m512i current = _mm512_maskz_loadu_epi32(valid, H+j);
+            __m512i diag = _mm512_alignr_epi32(current, previous, 15);
+            previous = current;
+            __m512i m = _mm512_add_epi32(diag, _mm512_cvtepi8_epi32(_mm512_castsi512_si128(values)));
+            best = _mm512_mask_max_epi32(best, valid, best, m);
+
+            /* Running max of M[k] + (j-k)*extend, including the last
+             * column of the preceding vector. Open and close costs are
+             * applied once when entering H from the left neighbor. */
+            __m512i scan = m;
+            #pragma GCC unroll 4
+            for (int n = 1; n < 16; n *= 2) {
+                __m512i left = _mm512_maskz_permutexvar_epi32(0xffffu << n,
+                    _mm512_sub_epi32(_mm512_setr_epi32(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15),
+                                     _mm512_set1_epi32(n)), scan);
+                scan = _mm512_max_epi32(scan, _mm512_add_epi32(left, _mm512_set1_epi32(n*extend)));
+            }
+            __m512i last = _mm512_permutexvar_epi32(_mm512_set1_epi32(15), carry);
+            scan = _mm512_max_epi32(scan, _mm512_add_epi32(last, steps));
+            __m512i from_i = _mm512_add_epi32(open, _mm512_alignr_epi32(scan, carry, 15));
+            carry = scan;
+            __m512i d = _mm512_maskz_loadu_epi32(valid, D+j);
+            __m512i h = _mm512_max_epi32(_mm512_max_epi32(zero,m),
+                                          _mm512_max_epi32(from_i, _mm512_add_epi32(d,dm)));
+            _mm512_mask_storeu_epi32(H+j, valid, h);
+            _mm512_mask_storeu_epi32(D+j, valid,
+                _mm512_max_epi32(_mm512_add_epi32(m,md), _mm512_add_epi32(d,dd)));
+        }
+    }
+    return _mm512_reduce_max_epi32(best);
+}
+
 enum { MAX_PLANNED_TARGETS = 256 };
 
 /* A common band covers roughly 2*bw columns plus half the length
@@ -1510,6 +1574,13 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
                     int32_t ti = pairs[g * 2 + 1];
                     int32_t t_len = target_lengths[ti];
                     int64_t t_off = target_offsets[ti];
+#if HMM_BATCH32
+                    if (narrow && L > 50 && L <= INT16_MAX && t_len > 0 && t_len <= INT16_MAX) {
+                        out_scores[g] = hmm_viterbi_columns(emit, transitions, L, target_flat + t_off,
+                                                            t_len, band_width, sMp, sDp);
+                        continue;
+                    }
+#endif
                     out_scores[g] = hmm_viterbi_one(
                         emit, insert_emit, transitions, L,
                         target_flat + t_off, t_len,

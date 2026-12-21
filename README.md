@@ -44,8 +44,10 @@ Host-optimized CPU builds select the scoring kernel at compile time. With
 AVX-512 VBMI, VL and BW support they score up to 32 targets in parallel.
 The 16-bit path requires the standard insertion score, nonpositive gap
 transitions and compatible lengths. Saturated batches are rescored with
-32-bit arithmetic, also used for other models. AVX2 builds score up to
-eight targets. Short tails and baseline builds use scalar scoring. Rebuild
+32-bit arithmetic, also used for other models. Compatible targets left
+over after batching can use a 16-column, 32-bit scan on AVX-512. AVX2
+builds score up to eight targets. Unsupported tails and baseline builds
+use scalar scoring. Rebuild
 on the destination machine or use a baseline build when moving between CPUs
 with different instruction sets.
 
