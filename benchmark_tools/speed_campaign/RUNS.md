@@ -1220,3 +1220,14 @@ All 71 byte-identical. Only a diagnostic of launch overhead on this
 specific MAFFT 7.525 installation. Do not ship hard-coded internal
 options or extrapolate these ratios to full inference. Standard MAFFT
 remains the reference.
+
+### Two-pass OrthoBench screen
+
+96928 after 96369, same CPU allocation, fresh output directory, e55ea301
+and frozen candidate inputs as 96774. Use replay_orthobench.py ARCHIVE
+NEW_DIR --aligner mafft --retree-two to test the 96893 retree_two
+command on all marker and gene families. Require identical candidate
+ownership and residue validation for every alignment. Rebuild both
+species and gene trees; check pair, group and event changes, precision
+and recall, apply unchanged prospective 0.5-point F1 rejection rule.
+No timing eligibility and no default change on this evidence alone.

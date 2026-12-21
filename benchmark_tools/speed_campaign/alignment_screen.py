@@ -15,6 +15,7 @@ from schedule_replay import lengths
 LIMIT = 8192
 POLICY = "unrefined_short_mafft_long_v1"
 FAST_MAFFT = "mafft_retree1_maxiterate0_v1"
+RETREE_TWO = "mafft_retree2_maxiterate2_v1"
 
 
 def select(path, famsa, mafft):
@@ -25,10 +26,11 @@ def select(path, famsa, mafft):
 
 
 @contextmanager
-def screen(enabled, out, aligner, *, fast_mafft=False):
-    if enabled and fast_mafft:
+def screen(enabled, out, aligner, *, fast_mafft=False, retree_two=False):
+    if sum((enabled, fast_mafft, retree_two)) > 1:
         raise ValueError("Conflicting policies")
-    if not enabled and not fast_mafft:
+    custom_mafft = fast_mafft or retree_two
+    if not enabled and not custom_mafft:
         yield
         return
     if enabled:
@@ -43,9 +45,10 @@ def screen(enabled, out, aligner, *, fast_mafft=False):
         raise FileNotFoundError("mafft")
     # This is a research-only override. The CLI provenance alone would
     # misleadingly describe it as the reference mode. Store actual commands.
-    tools = (mafft,) if fast_mafft else (aligner, mafft)
-    plan = dict(policy=FAST_MAFFT if fast_mafft else POLICY,
-                maximum=None if fast_mafft else LIMIT, source=digest(Path(__file__)),
+    tools = (mafft,) if custom_mafft else (aligner, mafft)
+    mafft_policy = RETREE_TWO if retree_two else FAST_MAFFT
+    plan = dict(policy=mafft_policy if custom_mafft else POLICY,
+                maximum=None if custom_mafft else LIMIT, source=digest(Path(__file__)),
                 programs={str(p): digest(Path(p)) for p in tools})
     with (out/"policy.json").open("x") as handle:
         json.dump(plan, handle, indent=2)
@@ -66,8 +69,9 @@ def screen(enabled, out, aligner, *, fast_mafft=False):
         def dispatch(tool, path):
             if tool != aligner:
                 raise ValueError("Changed executable")
-            if fast_mafft:
-                command = pilot_command("fast_mafft", {"mafft": mafft}, path)
+            if custom_mafft:
+                method = "retree_two" if retree_two else "fast_mafft"
+                command = pilot_command(method, {"mafft": mafft}, path)
                 residues, longest = lengths(path)
             else:
                 command, residues, longest = select(path, tool, mafft)
@@ -81,10 +85,10 @@ def screen(enabled, out, aligner, *, fast_mafft=False):
 
         with ExitStack() as stack:
             stack.enter_context(patch.object(phy, "_aligner_command", dispatch))
-            if fast_mafft:
+            if custom_mafft:
                 stack.enter_context(patch.object(phy, "_run_to_file", run_and_check))
             yield
-    if fast_mafft and validated != seen:
+    if custom_mafft and validated != seen:
         raise ValueError("Missing alignment checks")
     results = json.loads((out/"orthohmm_phylogeny/reconciliation_summary.json").read_text())
     if len(seen) != results["reconciled_families"] + results["species_tree_families"]:

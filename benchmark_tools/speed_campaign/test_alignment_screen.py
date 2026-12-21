@@ -64,3 +64,15 @@ class PolicyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Missing alignment checks"):
                 with screen(False, self.path, "mafft", fast_mafft=True):
                     phy._aligner_command("mafft", self.fasta)
+
+    def test_two_pass_policy_is_distinct_and_requires_checks(self):
+        with self.assertRaisesRegex(ValueError, "Conflicting"):
+            with screen(False, self.path, "mafft", retree_two=True, fast_mafft=True):
+                self.fail("Conflicting methods allowed")
+        with patch("alignment_screen.shutil.which", return_value=str(self.famsa)):
+            with self.assertRaisesRegex(ValueError, "Missing alignment checks"):
+                with screen(False, self.path, "mafft", retree_two=True):
+                    cmd = phy._aligner_command("mafft", self.fasta)
+                    self.assertEqual(cmd[3:7], ["--retree", "2", "--maxiterate", "2"])
+        policy = json.loads((self.path/"policy.json").read_text())
+        self.assertEqual(policy["policy"], "mafft_retree2_maxiterate2_v1")
