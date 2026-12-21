@@ -125,6 +125,8 @@ def create_parser() -> ArgumentParser:
 
         --aligner <command>                         mafft, famsa or protein aligner path
                                                     (default: mafft)
+        --mafft_gene_strategy <strategy>             auto or retree2 for gene trees only
+                                                    (default: auto)
 
         --tree_builder <command>                    protein tree-builder command or path
                                                     (default: FastTree)
@@ -460,6 +462,10 @@ def create_parser() -> ArgumentParser:
         default="mafft",
         help=SUPPRESS,
         metavar="aligner",
+    )
+
+    optional.add_argument(
+        "--mafft_gene_strategy", choices=["auto", "retree2"], default="auto", help=SUPPRESS
     )
 
     optional.add_argument(

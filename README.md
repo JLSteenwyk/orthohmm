@@ -141,6 +141,14 @@ executable. Each alignment uses one thread. This selection applies to both
 species-tree markers and gene families. Switching aligners can change the
 trees, orthogroups and ortholog pairs; it is not a result-preserving shortcut.
 
+MAFFT uses `--auto` for both kinds of alignment by default. To limit iterative
+refinement for gene trees, add `--mafft_gene_strategy retree2` to a
+reconciliation run. This passes `--retree 2 --maxiterate 2` to MAFFT for
+gene families only. Species-tree markers still use `--auto`, even when a
+marker is also used for a gene tree. Changing this setting invalidates
+cached gene trees and can change orthology predictions. It does not apply
+to FAMSA. The provenance manifest records each alignment strategy.
+
 By default, each sequence-derived group is a separate candidate family
 (`--phylogeny_candidates seed`). With high sensitivity, add
 `--phylogeny_candidates satellite_v2` to provisionally join smaller groups

@@ -221,6 +221,7 @@ def process_args(args) -> dict:
         species_tree_mode=getattr(args, "species_tree_mode", None),
         species_tree=getattr(args, "species_tree", None),
         aligner=getattr(args, "aligner", "mafft") or "mafft",
+        mafft_gene_strategy=getattr(args, "mafft_gene_strategy", "auto"),
         tree_builder=getattr(args, "tree_builder", "FastTree") or "FastTree",
         root_duplication_rule=(
             getattr(args, "phylogeny_root_rule", "supported_children")
@@ -305,6 +306,8 @@ def process_args(args) -> dict:
         species_tree_mode=phylogeny_config.species_tree_mode,
         species_tree=phylogeny_config.species_tree,
         aligner=phylogeny_config.aligner,
+        **({"mafft_gene_strategy": phylogeny_config.mafft_gene_strategy}
+           if phylogeny_config.mafft_gene_strategy != "auto" else {}),
         tree_builder=phylogeny_config.tree_builder,
         phylogeny_root_rule=phylogeny_config.root_duplication_rule,
         phylogeny_pair_rule=phylogeny_config.pair_orthology_rule,

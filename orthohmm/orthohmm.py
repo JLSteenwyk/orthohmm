@@ -439,6 +439,9 @@ def _execute(
     phylogeny = kwargs.pop("phylogeny", "off")
     species_tree = kwargs.pop("species_tree", None)
     aligner = kwargs.pop("aligner", "mafft")
+    mafft_gene_strategy = kwargs.pop("mafft_gene_strategy", "auto")
+    if mafft_gene_strategy != "auto" and phylogeny != "reconcile":
+        raise ValueError("MAFFT gene alignment strategy requires phylogeny reconcile")
     tree_builder = kwargs.pop("tree_builder", "FastTree")
     phylogeny_root_rule = kwargs.pop(
         "phylogeny_root_rule", "supported_children"
@@ -459,6 +462,7 @@ def _execute(
         species_tree_mode=kwargs.pop("species_tree_mode", None),
         species_tree=species_tree,
         aligner=aligner,
+        mafft_gene_strategy=mafft_gene_strategy,
         tree_builder=tree_builder,
         root_duplication_rule=phylogeny_root_rule,
         pair_orthology_rule=phylogeny_pair_rule,
@@ -607,6 +611,7 @@ def _execute(
             species_tree_mode=phylogeny_config.species_tree_mode,
             species_tree=species_tree,
             aligner=aligner,
+            mafft_gene_strategy=mafft_gene_strategy,
             tree_builder=tree_builder,
             phylogeny_root_rule=phylogeny_root_rule,
             phylogeny_pair_rule=phylogeny_pair_rule,

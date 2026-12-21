@@ -28,6 +28,7 @@ class PhylogenyConfig:
     species_tree_rooting: str = "midpoint"
     satellite_membership_rule: str = "high_confidence_pair"
     gene_tree_support_mode: str = "legacy"
+    mafft_gene_strategy: str = "auto"
 
     def __post_init__(self):
         # Preserve explicit modes so validation can reject contradictory options.
@@ -847,6 +848,10 @@ def validate_phylogeny_config(
     """Validate enabled phylogeny settings without affecting off-mode runs."""
 
     validate_gene_tree_support_mode(config.gene_tree_support_mode)
+    if config.mafft_gene_strategy not in {"auto", "retree2"}:
+        raise PhylogenyConfigurationError("Unsupported MAFFT gene alignment strategy")
+    if config.mafft_gene_strategy != "auto" and config.mode != "reconcile":
+        raise PhylogenyConfigurationError("--mafft_gene_strategy requires --phylogeny reconcile")
     if config.gene_tree_support_mode != "legacy" and config.mode != "reconcile":
         raise PhylogenyConfigurationError("Gene-tree support mapping requires phylogeny reconcile")
     if config.mode == "off":
@@ -897,11 +902,15 @@ def validate_phylogeny_config(
             "--species_tree cannot be used with --species_tree_mode infer."
         )
 
+    aligner = resolve_executable(config.aligner, "aligner")
+    if config.mafft_gene_strategy != "auto" and "mafft" not in Path(aligner).name.lower():
+        raise PhylogenyConfigurationError("--mafft_gene_strategy requires a MAFFT executable")
     return PhylogenyConfig(
         mode=config.mode,
         species_tree_mode=config.species_tree_mode,
         species_tree=species_tree,
-        aligner=resolve_executable(config.aligner, "aligner"),
+        aligner=aligner,
+        mafft_gene_strategy=config.mafft_gene_strategy,
         tree_builder=resolve_executable(config.tree_builder, "tree builder"),
         root_duplication_rule=config.root_duplication_rule,
         pair_orthology_rule=config.pair_orthology_rule,

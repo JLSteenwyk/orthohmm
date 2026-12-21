@@ -234,3 +234,15 @@ class TestArgsProcessing(object):
         args.species_tree = None
         with pytest.raises(SystemExit):
             process_args(args)
+
+    def test_retree2_requires_mafft_and_reconciliation(self, tmp_path, monkeypatch):
+        monkeypatch.setattr("orthohmm.phylogeny.resolve_executable", lambda cmd, role: cmd)
+        argv = [str(tmp_path), "--mafft_gene_strategy", "retree2"]
+        with pytest.raises(SystemExit) as err:
+            process_args(create_parser().parse_args(argv))
+        assert err.value.code == 1
+        argv.extend(["--phylogeny", "reconcile"])
+        assert process_args(create_parser().parse_args(argv))["mafft_gene_strategy"] == "retree2"
+        with pytest.raises(SystemExit) as err:
+            process_args(create_parser().parse_args(argv + ["--aligner", "famsa"]))
+        assert err.value.code == 1

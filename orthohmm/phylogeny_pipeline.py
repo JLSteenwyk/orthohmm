@@ -242,7 +242,9 @@ def _read_fasta(path: Path) -> dict[str, str]:
     return records
 
 
-def _alignment_mode(executable: str) -> str:
+def _alignment_mode(executable: str, gene_strategy: str = "auto") -> str:
+    if gene_strategy == "retree2":
+        return "retree2_maxiterate2_single_thread_anysymbol"
     if Path(executable).name.lower() == "famsa":
         return "famsa_single_thread"
     return "auto_single_thread_anysymbol"
@@ -476,14 +478,15 @@ def _run_to_file(command: list[str], output_path: Path, role: str) -> None:
     os.replace(temporary, output_path)
 
 
-def _aligner_command(executable: str, input_path: Path) -> list[str]:
+def _aligner_command(executable: str, input_path: Path, *, gene_strategy: str = "auto") -> list[str]:
     if _alignment_mode(executable) == "famsa_single_thread":
         return [executable, "-t", "1", str(input_path), "STDOUT"]
     if "mafft" in Path(executable).name.lower():
+        options = ["--retree", "2", "--maxiterate", "2"] if gene_strategy == "retree2" else ["--auto"]
         return [
             executable,
             "--thread", "1",
-            "--auto",
+            *options,
             "--anysymbol",
             str(input_path),
         ]
@@ -597,7 +600,7 @@ def _family_tree_input_hash(
         ],
         "aligner": config.aligner,
         "tree_builder": config.tree_builder,
-        "alignment_mode": _alignment_mode(config.aligner),
+        "alignment_mode": _alignment_mode(config.aligner, config.mafft_gene_strategy),
         "tree_model": "LG",
     }
     return _sha256_text(json.dumps(payload, sort_keys=True, separators=(",", ":")))
@@ -691,7 +694,7 @@ def _prepare_family_tree(
     if not checkpoint_hit:
         token_to_gene = _write_token_fasta(candidate_path, genes, sequences)
         _run_to_file(
-            _aligner_command(config.aligner, candidate_path),
+            _aligner_command(config.aligner, candidate_path, gene_strategy=config.mafft_gene_strategy),
             alignment_path,
             "alignment",
         )
@@ -1310,6 +1313,10 @@ def run_phylogeny_stage(
             "aligner": {
                 "path": config.aligner,
                 "version": _tool_version(config.aligner),
+                "gene_alignment_mode": _alignment_mode(config.aligner, config.mafft_gene_strategy),
+                "marker_alignment_mode": (
+                    _alignment_mode(config.aligner) if config.species_tree_mode == "infer" else None
+                ),
             },
             "tree_builder": {
                 "path": config.tree_builder,

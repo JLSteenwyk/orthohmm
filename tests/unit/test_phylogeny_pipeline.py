@@ -189,6 +189,56 @@ def test_mafft_backend_accepts_nonstandard_protein_symbols(tmp_path):
     assert "--anysymbol" in command
 
 
+def test_gene_strategy_only_invalidates_gene_trees(tmp_path, monkeypatch):
+    from orthohmm import phylogeny_pipeline as pipeline
+    inputs, output, clusters, original, supplied = _make_fixture(tmp_path, "gene_strategy")
+    config = replace(supplied, species_tree_mode="infer", species_tree=None)
+    files = ["A.faa", "B.faa", "C.faa"]
+    commands = []
+    run = pipeline._run_to_file
+
+    def observe(argv, destination, role):
+        if role.endswith("alignment"):
+            commands.append((role, argv[1:-1]))
+        run(argv, destination, role)
+
+    monkeypatch.setattr(pipeline, "_run_to_file", observe)
+    fast = ["--thread", "1", "--retree", "2", "--maxiterate", "2", "--anysymbol"]
+    auto = ["--thread", "1", "--auto", "--anysymbol"]
+    for strategy, marker_hit, gene_hit in [
+        ("retree2", False, False), ("retree2", True, True),
+        ("auto", True, False), ("retree2", True, False),
+    ]:
+        commands.clear()
+        clusters.write_text(original)
+        result = run_phylogeny_stage(str(inputs), str(output), files,
+                                     replace(config, mafft_gene_strategy=strategy), cpu=2)
+        assert result.species_tree_checkpoint_hit is marker_hit
+        assert result.checkpoint_hits == int(gene_hit)
+        expected = [] if marker_hit else [("species-tree family alignment", auto)]
+        if not gene_hit:
+            expected.append(("alignment", fast if strategy == "retree2" else auto))
+        assert commands == expected
+        manifest = json.loads((output/"orthohmm_phylogeny/provenance_manifest.json").read_text())
+        info = manifest["tools"]["aligner"]
+        assert info["marker_alignment_mode"] == "auto_single_thread_anysymbol"
+        assert info["gene_alignment_mode"].startswith(strategy)
+
+
+def test_remapped_checkpoint_requires_matching_gene_alignment(tmp_path):
+    inputs, output, clusters, original, config = _make_fixture(tmp_path, "renumber")
+    files = ["A.faa", "B.faa", "C.faa"]
+    run_phylogeny_stage(str(inputs), str(output), files, config, cpu=1)
+    config = replace(config, mafft_gene_strategy="retree2")
+    clusters.write_text("single_a single_b single_c\na1 a2 b1 b2 c1 c2\n")
+    result = run_phylogeny_stage(str(inputs), str(output), files, config, cpu=1)
+    assert result.checkpoint_hits == 0
+    assert result.remapped_checkpoint_hits == 0
+    with pytest.raises(PhylogenyConfigurationError, match="strategy"):
+        run_phylogeny_stage(str(inputs), str(output), files,
+                            replace(config, mafft_gene_strategy="unknown"), cpu=1)
+
+
 def test_famsa_alignment_validation(tmp_path):
     original = {"a": "AUX*", "b": "BY"}
     tokens = {"g1": "a", "g2": "b"}
