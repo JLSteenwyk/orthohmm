@@ -121,7 +121,7 @@ def create_parser() -> ArgumentParser:
         --species_tree_mode <supplied, infer>       tree source (default: infer unless
                                                     --species_tree is provided)
 
-        --aligner <command>                         protein aligner command or path
+        --aligner <command>                         mafft, famsa or protein aligner path
                                                     (default: mafft)
 
         --tree_builder <command>                    protein tree-builder command or path

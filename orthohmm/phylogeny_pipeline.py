@@ -230,12 +230,29 @@ def _read_fasta(path: Path) -> dict[str, str]:
                 if header is not None:
                     records[header] = "".join(parts)
                 header = line[1:].split()[0]
+                if header in records:
+                    raise PhylogenyConfigurationError(f"Duplicate alignment identifier {header}.")
                 parts = []
             elif header is not None:
                 parts.append(line)
     if header is not None:
         records[header] = "".join(parts)
     return records
+
+
+def _alignment_mode(executable: str) -> str:
+    if Path(executable).name.lower() == "famsa":
+        return "famsa_single_thread"
+    return "auto_single_thread_anysymbol"
+
+
+def _check_famsa_alignment(aligned, token_to_gene, sequences):
+    widths = {len(seq) for seq in aligned.values()}
+    if set(aligned) != set(token_to_gene) or len(widths) != 1 or 0 in widths:
+        raise PhylogenyConfigurationError("FAMSA returned invalid identifiers or alignment widths.")
+    for token, gene in token_to_gene.items():
+        if aligned[token].replace("-", "").upper() != sequences[gene].replace("-", "").upper():
+            raise PhylogenyConfigurationError(f"FAMSA changed residues for {gene}.")
 
 
 def _infer_species_tree(
@@ -275,7 +292,7 @@ def _infer_species_tree(
         "taxa": list(expected_species),
         "aligner": config.aligner,
         "tree_builder": config.tree_builder,
-        "alignment_mode": "auto_single_thread_anysymbol",
+        "alignment_mode": _alignment_mode(config.aligner),
         "tree_model": "LG",
         "rooting": config.species_tree_rooting,
         "marker_selection": {
@@ -319,6 +336,8 @@ def _infer_species_tree(
             "species-tree family alignment",
         )
         aligned_tokens = _read_fasta(alignment_path)
+        if _alignment_mode(config.aligner) == "famsa_single_thread":
+            _check_famsa_alignment(aligned_tokens, token_to_gene, sequences)
         if set(aligned_tokens) != set(token_to_gene):
             raise PhylogenyConfigurationError(
                 f"Aligner changed or omitted identifiers for {family_id}."
@@ -453,6 +472,8 @@ def _run_to_file(command: list[str], output_path: Path, role: str) -> None:
 
 
 def _aligner_command(executable: str, input_path: Path) -> list[str]:
+    if _alignment_mode(executable) == "famsa_single_thread":
+        return [executable, "-t", "1", str(input_path), "STDOUT"]
     if "mafft" in Path(executable).name.lower():
         return [
             executable,
@@ -532,6 +553,8 @@ def _root_external_gene_tree(
 def _tool_version(executable: str) -> str:
     basename = Path(executable).name.lower()
     command = [executable, "--version"] if "mafft" in basename else [executable]
+    if basename == "famsa":
+        command = [executable, "-h"]
     try:
         completed = subprocess.run(
             command,
@@ -546,6 +569,10 @@ def _tool_version(executable: str) -> str:
         return f"version unavailable: {exc}"
     text = "\n".join(part.strip() for part in (completed.stdout, completed.stderr))
     lines = [line for line in text.splitlines() if line.strip()]
+    if basename == "famsa":
+        for line in lines:
+            if line.strip().lower().startswith("version "):
+                return line.strip()[:500]
     return lines[0][:500] if lines else "version unavailable"
 
 
@@ -565,7 +592,7 @@ def _family_tree_input_hash(
         ],
         "aligner": config.aligner,
         "tree_builder": config.tree_builder,
-        "alignment_mode": "auto_single_thread_anysymbol",
+        "alignment_mode": _alignment_mode(config.aligner),
         "tree_model": "LG",
     }
     return _sha256_text(json.dumps(payload, sort_keys=True, separators=(",", ":")))
@@ -671,6 +698,8 @@ def _reconcile_family(
             alignment_path,
             "alignment",
         )
+        if _alignment_mode(config.aligner) == "famsa_single_thread":
+            _check_famsa_alignment(_read_fasta(alignment_path), token_to_gene, sequences)
         _run_to_file(
             _tree_command(config.tree_builder, alignment_path),
             raw_tree_path,

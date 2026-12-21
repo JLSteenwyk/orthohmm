@@ -49,7 +49,7 @@ application. Phylogenetics is never enabled automatically.
 | --- | --- | --- | --- | --- |
 | Standard sequence-only (default) | `standard` | `off` | No | None |
 | High-sensitivity sequence-only | `high_sensitivity` | `off` | Yes | None |
-| High sensitivity with phylogenetics | `high_sensitivity` | `reconcile` | Yes | MAFFT and FastTree |
+| High sensitivity with phylogenetics | `high_sensitivity` | `reconcile` | Yes | MAFFT or FAMSA, and FastTree |
 
 Sequence-only inference still produces orthogroups: HMM-based sequence search,
 clustering, and refinement are retained. It omits gene-tree inference and
@@ -103,6 +103,12 @@ explicit modes `--species_tree_mode supplied` and `--species_tree_mode infer`
 remain available to require a file or forbid one, respectively. Report the
 tree source recorded in `orthohmm_phylogeny/provenance_manifest.json`.
 Without `--phylogeny reconcile`, inference remains sequence-only.
+
+MAFFT remains the default aligner. To evaluate FAMSA instead, install
+FAMSA separately and pass `--aligner famsa` or a path to the `famsa`
+executable. Each alignment uses one thread. This selection applies to both
+species-tree markers and gene families. Switching aligners can change the
+trees, orthogroups and ortholog pairs; it is not a result-preserving shortcut.
 
 By default, each sequence-derived group is a separate candidate family
 (`--phylogeny_candidates seed`). With high sensitivity, add

@@ -1,4 +1,5 @@
 from pathlib import Path
+from dataclasses import replace
 import json
 
 import pytest
@@ -7,6 +8,8 @@ from orthohmm.phylogeny import PhylogenyConfig, PhylogenyConfigurationError
 from orthohmm.phylogeny_pipeline import (
     FamilyOutcome,
     _aligner_command,
+    _check_famsa_alignment,
+    _read_fasta,
     apply_satellite_membership_constraints,
     family_requires_reconciliation,
     run_phylogeny_stage,
@@ -125,6 +128,45 @@ def test_family_reconciliation_bypass_rules():
 def test_mafft_backend_accepts_nonstandard_protein_symbols(tmp_path):
     command = _aligner_command("/tools/mafft", tmp_path / "family.faa")
     assert "--anysymbol" in command
+
+
+def test_famsa_alignment_validation(tmp_path):
+    original = {"a": "AUX*", "b": "BY"}
+    tokens = {"g1": "a", "g2": "b"}
+    _check_famsa_alignment({"g2": "b--y", "g1": "AUX*"}, tokens, original)
+    for invalid in ({"g1": "AUX*"}, {"g1": "AUX*", "g2": "BY"},
+                    {"g1": "AXX*", "g2": "B--Y"}, {"g1": "", "g2": ""}):
+        with pytest.raises(PhylogenyConfigurationError):
+            _check_famsa_alignment(invalid, tokens, original)
+    path = tmp_path / "duplicate.faa"
+    path.write_text(">g1\nAUX*\n>g1\nAUX*\n")
+    with pytest.raises(PhylogenyConfigurationError, match="Duplicate"):
+        _read_fasta(path)
+    assert _aligner_command("custom-famsa-wrapper", path) == ["custom-famsa-wrapper", str(path)]
+
+
+def test_switch_to_famsa_invalidates_both_checkpoints(tmp_path):
+    inputs, output, clusters, original, supplied = _make_fixture(tmp_path, "switch")
+    famsa = _write_executable(
+        tmp_path / "famsa",
+        "#!/usr/bin/env python3\n"
+        "import pathlib, sys\n"
+        "if sys.argv[1:] == ['-h']:\n"
+        "    print('FAMSA\\n  version 2.5.2-test', file=sys.stderr)\n"
+        "else:\n"
+        "    assert sys.argv[1:3] == ['-t', '1'] and sys.argv[4:] == ['STDOUT']\n"
+        "    print(pathlib.Path(sys.argv[3]).read_text(), end='')\n",
+    )
+    files = ["A.faa", "B.faa", "C.faa"]
+    config = replace(supplied, species_tree_mode="infer", species_tree=None)
+    for aligner, cached in ((supplied.aligner, False), (famsa, False), (famsa, True)):
+        clusters.write_text(original)
+        report = run_phylogeny_stage(str(inputs), str(output), files,
+                                     replace(config, aligner=aligner), cpu=2)
+        assert report.species_tree_checkpoint_hit is cached
+        assert report.checkpoint_hits == int(cached)
+    manifest = json.loads((output / "orthohmm_phylogeny/provenance_manifest.json").read_text())
+    assert manifest["tools"]["aligner"]["version"] == "version 2.5.2-test"
 
 
 def test_species_tree_family_selection_is_ranked_and_requires_all_taxa():
