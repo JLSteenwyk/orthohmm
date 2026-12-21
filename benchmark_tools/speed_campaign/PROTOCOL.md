@@ -174,6 +174,28 @@ support, search and rate settings. Require the same fresh reconciliation,
 partition and pair audits and existing 0.5 percentage point primary F1
 gate as other algorithm changes. No threshold adjustment after scoring.
 
+## Cross-policy development simulations
+
+Run the three policies already chosen for the full OrthoBench screen
+(one guide tree and no iterations, two guide trees and two iterations,
+Kalign with the fixed MAFFT fallback). Compare each with fresh reference
+MAFFT on the same optimized CLI build from input through reconciliation.
+This is development-only, not a timing panel. Run in rotating order per
+case. Use all 70 existing variable-length cases and separately the 14
+existing terminal perturbations. No new seeds or reference-specific
+rules. Initial smoke cases: terminal index 0 and ordinary index 57
+(known missing markers); count exactly once if valid.
+
+Require identical upstream graph and candidate files between arms,
+and the new reference to match the previously checked CLI results.
+Preserve marker failures explicitly, never impute a score. Apply the
+existing mean pair F1 gate to the ordinary panel, with all conditions
+represented and no change in completion. Report condition-level and
+overall mean paired differences in precision, recall and F1. Flag any
+condition dropping more than 0.005 in any metric for review; inspect
+smaller systematic losses, particularly divergence. Terminal stress is
+supplementary only. Passing this screen alone does not qualify a policy.
+
 ## Previous evidence and decisions
 
 - PERFORMANCE_OPTIMIZATION.md: numeric graph processing and pre-IPC filtering

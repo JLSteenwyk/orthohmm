@@ -1646,3 +1646,35 @@ output files. Portable batch_viterbi_c scored 1458013 search candidates
 and 113078 expansion rows; no SIMD multipair backend in this run.
 32-core follow-up for builder_memory.py, same four-proteome profile,
 128 GiB, Slurm 97099 after the pre-existing 97067 count trial.
+
+### Fresh development CLI simulations for candidate alignment policies
+
+Application beca8f2c (native, CPU-only) with four physical cores per
+diagnostic, 16 GiB. Use simulation_policies.py ARCHIVE PREVIOUS BUILD
+KALIGN NEW_DIR, where KALIGN is the absolute executable path, BUILD the
+built package prefix, and PREVIOUS the complete earlier simulation panel
+including its controls. For the ordinary variable-length panel PREVIOUS
+is sim-96582. For the separate terminal sensitivity analysis add
+--terminal-indels and use sim-96646. Use the same environment as the
+earlier simulations. No benchmark timing eligibility or new seeds.
+The reference CLI runs directly; simulation_policy_cli.py enters the
+research alignment override before calling the same CLI entry point.
+Each arm starts with fresh inputs, no shared search, alignment or tree.
+No public CLI policy added.
+
+- 97104: terminal --indices 0. All methods completed. Fresh exact arm
+  reproduced the earlier frozen MAFFT inventory. All three alternatives
+  executed 98 alignments each and produced the reference pair score.
+- 97105: ordinary --indices 57. All four arms reproduced the documented
+  missing-marker outcome. Exclude from means, not from the failure count.
+- 97110: ordinary --indices 0 through 69 excluding 57 (enumerated).
+- 97111: terminal --indices 1 through 13 (enumerated).
+
+Use audit_policies.py ARCHIVE sim-96582 spol-97105 spol-97110 --table
+NEW_TSV, and analogously sim-96646 spol-97104 spol-97111 with
+--terminal-indels. Require the same executable, inputs, command set,
+checked reference, truth and score readbacks across splits. Inspect
+per-condition precision and recall changes as well as mean F1.
+Both initial cases passed independent readback; 76 tests passed. Final
+results pending. Only the full ordinary panel can evaluate the simulation
+gate. Promotion also requires the separate OrthoBench and QfO screens.

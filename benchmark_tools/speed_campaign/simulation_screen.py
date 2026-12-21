@@ -66,7 +66,7 @@ def failure(status, log):
     raise RuntimeError(f"Unexpected process exit {status}: {log[-400:]}")
 
 
-def execute(arm, folder, prepared, args):
+def execute(arm, folder, prepared, args, *, policy_command=None):
     _, truth, records, owners, species = prepared
     dest = folder/arm
     dest.mkdir()
@@ -85,6 +85,8 @@ def execute(arm, folder, prepared, args):
     aligner = str(args.famsa.resolve()) if arm == "famsa" else "mafft"
     cmd = command_for("new-phy", dest, sys.executable, aligner)
     cmd[cmd.index("-c")+1] = "4"
+    if policy_command:
+        cmd[1:3] = policy_command
     save(dest/"command.json", cmd)
     with (dest/"native.log").open("x") as log:
         run = subprocess.run(cmd, env=env, cwd=dest, stdout=log, stderr=subprocess.STDOUT)
