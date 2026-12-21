@@ -683,3 +683,51 @@ ties by filename. Deliberately enriched diagnostic; no extrapolation
 to the whole panel. Both use the archived species tree and FastTree -lg.
 Report timeouts (900 s per subprocess), failures and changes relative to
 MAFFT. Do not use agreement with MAFFT as a surrogate for accuracy.
+
+All six long-family pairs (96671) and 48 triplets (96672) completed.
+See alignment_96671.tsv and alignment_96672.tsv. Times are sums of
+single-core wall seconds. Groups and pairs refer to raw reconciliation
+disagreements with MAFFT, not errors.
+
+| Panel | Method | Align | Tree | Changed groups / pair sets | Lost / added pairs |
+| --- | --- | ---: | ---: | --- | --- |
+| Midpoints | MAFFT | 224.17 | 62.99 | 0/0 | 0/0 |
+| Midpoints | FAMSA | 35.05 | 61.49 | 5/13 | 128/191 |
+| Midpoints | FAMSA off | 11.10 | 62.24 | 4/15 | 130/176 |
+| Longest | MAFFT | 163.97 | 85.17 | 0/0 | 0/0 |
+| Longest | FAMSA off | 322.30 | 91.71 | 1/1 | 19/0 |
+
+FAMSA off aligned five long families faster but took 261.77 vs 39.31 s
+for the longest. In 96291 the latter alignment took approximately 1056 s
+(file timestamps). Scheduling one longest member first modeled 1269.7 s
+vs 2123.4 s original for the gene phase with peak concurrent residues
+2031216 vs 1893289. This is not a measured gain.
+
+### OrthoBench rejection and follow-up
+
+Use evaluate_replay.py ARCHIVE REPLAY_DIR to reproduce both archived and
+new partitions' scores using both scoring implementations. Verify the
+original candidates, gene universes and no reuses. Inspect rooted clades,
+changes in individual reference pair F1 and weighted aggregate precision,
+recall and F1. Differences are percentage points.
+
+96291 default FAMSA on all marker and gene families: 2363.35 seconds stage
+wall. Same species topology but different branch lengths, groups, pairs
+and reconciliation. Of 70 reference groups, seven improved, seven declined
+and 56 tied. Relative to the original MAFFT run_24, precision 81.7705 to
+79.0119, recall 67.7553 to 66.6003, F1 74.1061 to 72.2771; exact groups
+15 to 14. Reject (-1.8289 points). No QfO promotion for this strategy.
+Fresh MAFFT control 96292 still required. Not a timing comparison.
+
+Job 96699: same frozen candidates, 32-core setup and FAMSA command as
+96291, adding --adaptive to replay_orthobench.py. Hypothesis: avoid
+refinement and limit the length of sequences sent to FAMSA. Use MAFFT
+--auto above 8192 residues (a conservative bound of 2^26 pairwise cells
+at equal input lengths, not a RAM guarantee), otherwise FAMSA with
+refinement off. Apply equally to markers and genes. This exploratory rule
+was specified after the long-family pilot, before the new panel scores.
+No family or taxon identifiers enter the selection. The research dispatcher
+overrides only alignment command choice. Use policy.json and commands.jsonl
+for actual commands, not the ordinary FAMSA field alone. Require one
+fresh alignment per marker and reconciled family, residue and ID checks,
+and the same accuracy gates. No application default changed.
