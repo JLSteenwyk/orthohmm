@@ -138,6 +138,27 @@ def test_mixed_vector_widths_and_repeated_left_boundary(compiled_kernel, monkeyp
     np.testing.assert_array_equal(actual, expected)
 
 
+@pytest.mark.parametrize("band", [1, 4, 13])
+def test_long_lived_gaps_at_moving_lane_boundaries(compiled_kernel, monkeypatch, band):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    # Cheap gaps can carry a positive score far beyond the last valid
+    # cell. Adjacent lanes enter and leave the common scan at different times.
+    rng = np.random.default_rng(4182)
+    lengths = np.repeat(np.arange(89, 105, dtype=np.int32), 2)
+    for length in (69, 139):
+        emissions = rng.integers(-45, 18, (length, 20), dtype=np.int8)
+        data = (emissions, np.full(20, -1, dtype=np.int8),
+                np.zeros(7, dtype=np.int32), np.zeros(1, dtype=np.int64),
+                np.array([length], dtype=np.int32),
+                rng.integers(0, 21, int(lengths.sum()), dtype=np.uint8),
+                lengths.cumsum(dtype=np.int64) - lengths, lengths,
+                np.array([(0, i) for i in range(len(lengths))], dtype=np.int32))
+        expected = viterbi.batch_viterbi_c(*data, band, n_threads=1)
+        actual = viterbi.batch_viterbi_multipair_c(*data, band, n_threads=1)
+        np.testing.assert_array_equal(actual, expected)
+
+
 def test_partial_groups_preserve_output_bounds_and_overflow(compiled_kernel):
     rng = np.random.default_rng(20261223)
     length = 300

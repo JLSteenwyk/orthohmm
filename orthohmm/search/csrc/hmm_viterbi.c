@@ -1402,13 +1402,17 @@ static int hmm_viterbi_batch32(
             __m512i emit = _mm512_cvtepi8_epi16(_mm512_castsi512_si256(
                 _mm512_permutexvar_epi8(idx, table)));
             __m512i m = _mm512_maskz_adds_epi16(active, diagonal, emit);
-            prev_i = _mm512_maskz_max_epi16(active, _mm512_adds_epi16(prev_m, mi),
-                                            _mm512_adds_epi16(prev_i, ii));
+            /* Each lane's band is contiguous in both axes. Gaps before
+             * entry cannot beat zero (nonpositive costs), and after exit
+             * cannot re-enter. Mask their joint contribution to H once. */
+            prev_i = _mm512_max_epi16(_mm512_adds_epi16(prev_m, mi),
+                                      _mm512_adds_epi16(prev_i, ii));
             prev_m = m;
             best = _mm512_max_epi16(best, m);
             diagonal = H[j];
-            __m512i d = _mm512_maskz_mov_epi16(active, D[j]);
-            H[j] = _mm512_max_epi16(_mm512_max_epi16(m, zero), _mm512_max_epi16(prev_i, d));
+            __m512i d = D[j];
+            H[j] = _mm512_max_epi16(_mm512_max_epi16(m, zero),
+                                    _mm512_maskz_max_epi16(active, prev_i, d));
             D[j] = _mm512_max_epi16(_mm512_adds_epi16(m, md), _mm512_adds_epi16(d, dd));
         }
     }
