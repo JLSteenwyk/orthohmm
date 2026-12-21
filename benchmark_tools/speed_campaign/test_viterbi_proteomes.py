@@ -3,10 +3,27 @@ from unittest.mock import patch
 
 import numpy as np
 
+from orthohmm.accuracy import resolve_accuracy_profile
+from orthohmm.search import engine
+from prefilter_trial import FILTER_OPTIONS
 from viterbi_proteomes import assemble, SpeciesSequences
 
 
 class TestAssembly(TestCase):
+    def test_initial_settings_match_production_engine(self):
+        profile = resolve_accuracy_profile("high_sensitivity")
+        query = SpeciesSequences("q", ["a"], np.arange(6, dtype=np.uint8),
+                                 np.array([0]), np.array([6]))
+        empty = np.empty(0, dtype=np.int32), np.array([0, 0])
+        with patch.object(engine, "prepare_kmer_index"), \
+                patch.object(engine, "prefilter_candidates", return_value=empty) as call:
+            engine.search_species_pair_indexed(
+                query, query, "BLOSUM62", kmer_k=profile.kmer_k,
+                max_candidates_per_query=profile.max_candidates_per_query)
+        settings = call.call_args.kwargs
+        self.assertEqual({k: settings[k] for k in FILTER_OPTIONS}, FILTER_OPTIONS)
+        self.assertFalse(settings["use_reduced_alphabet"])
+
     def test_order_per_query_and_all_candidates(self):
         query = SpeciesSequences("q", ["a", "b"], np.arange(7, dtype=np.uint8),
                                  np.array([0, 4]), np.array([4, 3]))
@@ -14,8 +31,9 @@ class TestAssembly(TestCase):
                                   np.array([0, 5, 7]), np.array([5, 2, 2]))
         hits = np.array([0, 2, 1, 0, 1], dtype=np.int32)
         with patch("viterbi_proteomes.prefilter_candidates",
-                   return_value=(hits, np.array([0, 3, 5]))):
+                   return_value=(hits, np.array([0, 3, 5]))) as call:
             data = assemble(query, target)
+        self.assertEqual({k: call.call_args.kwargs[k] for k in FILTER_OPTIONS}, FILTER_OPTIONS)
         np.testing.assert_array_equal(data[-1], [[0, 2], [0, 1], [0, 0], [1, 1], [1, 0]])
         np.testing.assert_array_equal(data[3], query.offsets)
         with patch("viterbi_proteomes.prefilter_candidates", return_value=([], [])):

@@ -14,6 +14,11 @@ from orthohmm.search.sequences import SpeciesSequences
 from profile_cli import digest, inputs, pin_cores
 
 
+INDEX_OPTIONS = dict(k=4, use_reduced_alphabet=False)
+FILTER_OPTIONS = dict(**INDEX_OPTIONS, min_total_hits=4, min_diag_hits=1,
+                      diag_bin_width=10, max_candidates_per_query=100)
+
+
 def compile_lib(source, dest):
     prototype, native = pf._load_c_prefilter()
     if not native:
@@ -21,7 +26,10 @@ def compile_lib(source, dest):
     subprocess.run(["gcc", "-O3", "-fopenmp", "-shared", "-fPIC", "-march=native",
                     str(source), "-o", str(dest)], check=True)
     lib = ctypes.CDLL(str(dest.resolve()))
-    for name in ("batch_prefilter_c", "prefilter_set_num_threads"):
+    names = ["batch_prefilter_c", "prefilter_set_num_threads"]
+    if hasattr(lib, "batch_prefilter_indexed_c"):
+        names.append("batch_prefilter_indexed_c")
+    for name in names:
         getattr(lib, name).argtypes = getattr(prototype, name).argtypes
         getattr(lib, name).restype = None
     return lib
@@ -37,7 +45,7 @@ def trial(lib, query, target, index, matrix, threads):
     pf._c_pf_lib = lib
     wall, cpu = perf_counter(), process_time()
     ids, offsets = pf.prefilter_candidates(
-        query, target, k=4, min_total_hits=4, max_candidates_per_query=100,
+        query, target, **FILTER_OPTIONS,
         n_threads=threads, sub_matrix=matrix, prepared_index=index)
     return (ids, offsets), dict(wall=perf_counter()-wall, cpu=process_time()-cpu)
 
@@ -55,7 +63,9 @@ def main():
     libs = {name: compile_lib(getattr(args, name), args.dest/(name+".so"))
             for name in ("reference", "candidate")}
     matrix = get_matrix("BLOSUM62")
-    print(json.dumps(dict(sources={k: digest(getattr(args, k)) for k in libs}, cpus=cpus)))
+    compact = all(hasattr(lib, "batch_prefilter_indexed_c") for lib in libs.values())
+    print(json.dumps(dict(sources={k: digest(getattr(args, k)) for k in libs}, cpus=cpus,
+                          settings=FILTER_OPTIONS, compact=compact)))
     for size in (3, 12):
         source, files = inputs(args.archive, size)
         a, b = sorted(files)[:2]
@@ -63,7 +73,7 @@ def main():
             a, b = b, a
         query = subset(SpeciesSequences.from_fasta(str(source/a), a), args.count)
         target = SpeciesSequences.from_fasta(str(source/b), b)
-        index = pf.prepare_kmer_index(target, k=4)
+        index = pf.prepare_kmer_index(target, **INDEX_OPTIONS, target_only=compact)
         reference, _ = trial(libs["reference"], query, target, index, matrix, 1)
         if not len(reference[0]):
             raise ValueError("No candidates")

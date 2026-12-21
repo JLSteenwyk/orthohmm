@@ -4,6 +4,12 @@ This is development work. No entry below is a final runtime comparison.
 Keep raw outputs outside Git. Application and archive point to separate
 worktrees of JLSteenwyk/orthohmm. The scripts here are research-only.
 
+**Alphabet correction:** Through research b6807dde the stand-alone
+prefilter and real-candidate Viterbi sampling scripts inherited the
+reduced prefilter alphabet. These are stress tests, not the initial
+CLI candidate distribution. See "Full-alphabet repeats" below. The
+production CLI profiles and full-stage replays were not affected.
+
 ## Frozen build and input profiling
 
 Use absolute paths for ARCHIVE (data-bearing archive worktree), APP (clean
@@ -897,3 +903,73 @@ one thread per MAFFT and FastTree call. Use --retree 1 --maxiterate 0
 for residue, width and token integrity; require complete command receipts.
 Use policy.json and commands.jsonl for provenance. Apply unchanged
 primary accuracy gates. No end-to-end timing or default change inferred.
+
+### Full-alphabet repeats
+
+Use 5f213539 native Python package and kernels unless noted. Pin the
+engine's actual high_sensitivity options (4-mers, 20 letters, 4 total,
+1 diagonal, bin 10, cap 100). Check against the real call in a regression
+test. For Viterbi use the earlier command with the indicated reference C
+source and candidate 5f213539. Same order as the isolated-target table.
+See full_alphabet_pairs.tsv. Each trial compared all scores against
+scalar, four alternating pairs per direction. Overlapping query sets.
+
+| Job | REF | Threads | Count | Pairs | Candidate / reference CPU |
+| --- | --- | ---: | ---: | ---: | --- |
+| 96780 | 376c0a70 | 4 | 160 | 55390 | .159, .179, .173, .162 |
+| 96776 | f61f74db | 1 | 320 | 111673 | .710, .750, .614, .634 |
+| 96775 | c16fe86f | 4 | 480 | 166180 | .804, .837, .745, .814 |
+
+Repeat index_trial.py with 5484f6ca vs 5f213539 (unchanged prefilter
+since a8b04649), 480 queries. All ordered candidate IDs and offsets
+match. See full_alphabet_index.tsv. Mixed CPU results; retain for the
+reduced memory footprint, not a consistent time benefit.
+
+| Job | Options | Panel | CPU | Wall | Peak KiB ratio |
+| --- | --- | --- | ---: | ---: | ---: |
+| 96778 | --threads 4 --reverse | bacterial | .990 | 1.145 | .991 |
+| 96778 | --threads 4 --reverse | OrthoBench | .993 | .872 | .817 |
+| 96779 | --threads 1 | bacterial | .621 | .621 | .983 |
+| 96779 | --threads 1 | OrthoBench | 1.027 | 1.031 | .768 |
+
+Local test.coverage 96752 (c16fe86f) passed 1806 unit tests, 96770
+(5f213539) passed 1812; both 21 integration, three skips, 92.01%.
+
+### Adaptive alignment outcome
+
+Reject 96699. All 8881 fresh alignments accounted for (8874 unrefined
+FAMSA, 7 MAFFT). 1295.52 s stage, not comparable end-to-end timing.
+evaluate_replay.py against run_24: rooted topology unchanged, different
+lengths and partition. F1 74.1061 to 73.3350 (-0.7711 points), precision
+81.7705 to 81.2063, recall 67.7553 to 66.8547, exact groups 15 to 14.
+Per-group F1: 55 unchanged, 6 decreased, 9 increased. Fails primary gate
+despite more individual gains than losses. Await fresh control 96292;
+do not advance to QfO on these results.
+
+### Lane-local extension scan
+
+Full-alphabet prefilter_breakdown.py ARCHIVE REF DEST (96777), 5f213539
+compact postings: counting took 0.087, 0.062, 0.316, 0.347 seconds;
+extension and heap 0.167, 0.046, 3.944, 3.430 seconds on 148181, 62271,
+1477088 and 1425063 extensions respectively. Prioritize extension.
+Hypothesis: scan four 16-byte lanes separately, then combine with two
+cross-lane merges to reduce permutations without changing overflow retry.
+
+Run prefilter_trial.py ARCHIVE REF CAND DEST for 5f213539 vs 51403ede.
+Four alternating pairs per sample, compact postings, prepared index.
+See shift_pairs.tsv and shift_repeats.tsv. Median ratios (CPU / wall):
+
+| Job | Threads | Queries | Direction | Bacterial | OrthoBench |
+| --- | ---: | ---: | --- | --- | --- |
+| 96782 | 4 | 480 | forward | .980 / .958 | .951 / .951 |
+| 96783 | 1 | 240 | reverse | .977 / .961 | .906 / .894 |
+| 96784 | 4 | 720 | reverse | 1.066 / 1.051 | .928 / .924 |
+| 96785 | 1 | 480 | forward | .911 / .911 | .908 / .909 |
+| 96786 | 4 | 2408 | reverse | .938 / .919 | .868 / .861 |
+| 96787 | 4 | 985 | forward | .981 / .957 | .890 / .852 |
+
+All ordered IDs and offsets matched. Mixed short bacterial measurements;
+96786 and 96787 repeat using every bacterial query. No slowdown in the
+larger OrthoBench samples. Retain for CLI validation. extension_stress.py
+96781 passed 50000 scalar comparisons (11374 saturation retries); 363
+focused tests passed including 16-byte boundary resets. CLI job 96790.

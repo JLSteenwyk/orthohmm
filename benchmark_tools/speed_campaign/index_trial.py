@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 
-from prefilter_trial import subset, pf, get_matrix, SpeciesSequences
+from prefilter_trial import FILTER_OPTIONS, INDEX_OPTIONS, subset, pf, get_matrix, SpeciesSequences
 from profile_cli import digest, inputs, pin_cores
 
 
@@ -27,15 +27,17 @@ def measure(args):
     if not ok:
         raise RuntimeError("Native prefilter is required for this comparison")
     compact = args.worker == "candidate"
-    options = {"target_only": True} if compact else {}
+    options = dict(INDEX_OPTIONS)
+    if compact:
+        options["target_only"] = True
     matrix = get_matrix("BLOSUM62")
     # Exclude JIT initialization for both arms, but time the full index build.
-    pf.prepare_kmer_index(subset(target, 2), k=4, **options)
+    pf.prepare_kmer_index(subset(target, 2), **options)
     start, cpu = time.monotonic(), time.process_time()
-    index = pf.prepare_kmer_index(target, k=4, **options)
+    index = pf.prepare_kmer_index(target, **options)
     built = time.monotonic()
     ids, offsets = pf.prefilter_candidates(
-        query, target, k=4, min_total_hits=4, max_candidates_per_query=100,
+        query, target, **FILTER_OPTIONS,
         n_threads=args.threads, sub_matrix=matrix, prepared_index=index)
     elapsed, cpu = time.monotonic()-start, time.process_time()-cpu
     if not len(ids) or index.kmer_entries.itemsize != (2 if compact else 8):
@@ -67,7 +69,7 @@ def main():
         for size in ((3,) if args.bacteria else (3, 12)):
             expected = None
             for i in range(4):
-                row = dict(cpus=cpus, replicate=i, size=size)
+                row = dict(cpus=cpus, replicate=i, size=size, settings=FILTER_OPTIONS)
                 for arm in ("reference", "candidate")[::(-1)**i]:
                     cmd = [sys.executable, *sys.argv, "--worker", arm, "--size", str(size)]
                     env = dict(os.environ, PYTHONPATH=str(getattr(args, arm).resolve()))

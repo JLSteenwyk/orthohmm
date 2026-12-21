@@ -6,7 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-from prefilter_trial import compile_lib, subset, trial, pf, get_matrix, SpeciesSequences
+from prefilter_trial import (FILTER_OPTIONS, INDEX_OPTIONS, compile_lib, subset, trial, pf,
+                             get_matrix, SpeciesSequences)
 from profile_cli import digest, inputs, pin_cores
 
 
@@ -52,7 +53,8 @@ def main():
         for a, b in ((one, two), (two, one)):
             query = subset(SpeciesSequences.from_fasta(str(source/a), a), 480)
             target = SpeciesSequences.from_fasta(str(source/b), b)
-            index = pf.prepare_kmer_index(target, k=4)
+            compact = hasattr(ref, "batch_prefilter_indexed_c")
+            index = pf.prepare_kmer_index(target, **INDEX_OPTIONS, target_only=compact)
             expected, _ = trial(ref, query, target, index, matrix, 1)
             values[:] = [0]*6
             actual, times = trial(probe, query, target, index, matrix, 1)
@@ -61,7 +63,8 @@ def main():
             data = dict(zip(("count", "cutoff", "extension_heap", "sort", "extensions",
                              "passing_queries"), values))
             print(json.dumps(dict(source=digest(args.reference), cores=cpu, query=a, target=b,
-                                  size=size, sampled=query.num_sequences, **times, **data)), flush=True)
+                                  size=size, sampled=query.num_sequences, settings=FILTER_OPTIONS,
+                                  compact=compact, **times, **data)), flush=True)
 
 
 if __name__ == "__main__":

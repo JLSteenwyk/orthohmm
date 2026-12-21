@@ -8,7 +8,7 @@ import statistics
 import numpy as np
 
 from kernel_trial import compile_kernel, score
-from prefilter_trial import subset
+from prefilter_trial import FILTER_OPTIONS, subset
 from profile_cli import inputs, pin_cores
 from orthohmm.search.matrices import get_background_freqs, get_matrix
 from orthohmm.search.prefilter import prefilter_candidates
@@ -18,9 +18,8 @@ from orthohmm.search.sequences import SpeciesSequences
 
 def assemble(query, target):
     matrix = get_matrix("BLOSUM62")
-    ids, pointers = prefilter_candidates(query, target, k=4, min_total_hits=4,
-                                        max_candidates_per_query=100, n_threads=1,
-                                        sub_matrix=matrix)
+    ids, pointers = prefilter_candidates(query, target, **FILTER_OPTIONS,
+                                        n_threads=1, sub_matrix=matrix)
     if not len(ids):
         raise ValueError("Empty candidate set")
     pairs = np.empty((len(ids), 2), dtype=np.int32)
@@ -82,6 +81,7 @@ def main():
             print(first, len(expected), row["wall_ratio"], row["cpu_ratio"], flush=True)
             trials.append(row)
     (out/"report.json").write_text(json.dumps(dict(reference=baseline, candidate=candidate,
+                                                   settings=FILTER_OPTIONS,
                                                    cpus=cpus, trials=trials), indent=2))
 
 
