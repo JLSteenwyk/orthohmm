@@ -55,6 +55,27 @@ def test_failed_marker_selection_propagates_without_starting_families():
         _infer_with_family_work(pool, 2, infer, lambda r: pytest.fail(), [("x",)])
 
 
+def test_late_species_tree_error_after_all_families_finish():
+    exhausted = Event()
+    prepared = []
+
+    def families():
+        yield ("x",)
+        # With one spare slot, the scheduler requests another record
+        # only after collecting the first family's completed future.
+        assert prepared == [("x",)]
+        exhausted.set()
+
+    def infer(ready):
+        ready.set()
+        assert exhausted.wait(timeout=10)
+        raise ValueError("species tree failed")
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        with pytest.raises(ValueError, match="species tree failed"):
+            _infer_with_family_work(pool, 2, infer, prepared.append, families())
+
+
 def test_satellite_membership_requires_high_confidence_cross_seed_pair():
     outcome = FamilyOutcome(
         family_id="Family0000000",
