@@ -3833,3 +3833,62 @@ sampled RSS 0.298/0.303/0.299 GiB. No runtime conclusion.
 98076/98077 and audit 98078: nested 4 OrthoBench development comparison
 on native-aa190722 with 8 cores, 32 GiB. Not part of the timing panel.
 166 campaign and 71 focused tests passed.
+
+### Pair table write cost (application c324393f)
+
+Hypothesis: the 7.31 s / 6.78 CPU s writer in 97128 constructs
+a global set of pairs plus a separate confidence dictionary. Sort
+references to the existing triples, verify both lists stay parallel,
+and retain the final confidence on duplicates. No change to inference.
+
+98087 scratch prototype on output_trial.py grouped by first gene
+(already sorted; optimistic): 6.52 vs 2.33 s medians. Did not use it
+as the adoption test. 98097, final change, one fixed physical core,
+8 GiB, three alternating paired processes, command:
+output_trial.py replay-famsa-96291/orthohmm_phylogeny native-aa190722
+native-w23 ww23-98097 --family-order. Reconstructed pair-bearing rows
+in source family order via root HOGs, including families without pairs.
+No node rendering or root-group data in mock outcomes. SHA256 matched
+the two original 955800-row tables in all six trials.
+
+| Writer | Wall s | Process peak KiB |
+| --- | --- | --- |
+| aa190722 | 4.359, 4.272, 4.030 | 399708, 399704, 399704 |
+| c324393f | 2.316, 2.062, 2.296 | 263780, 266676, 266680 |
+
+Ratio of median writer times 1.86. Peak includes input preparation,
+not total application workload. 98098 fresh 4-core phylogeny vs
+base-3-phy-raw (32 cores): compare_profiles.py --require-raw passed,
+9 comparisons, 1458013 candidates, 20495 hits, expansion, 620 files,
+no reordering. panel_check.validate matched 1424 scientific files,
+6432 genes, 4653 groups, only stage timing differed. 98096 clean
+portable build 2162 unit passes, 3 skips, 21 integration passes,
+5976/6485 covered lines (92.15%). Pipeline SHA256
+e9a9adbd8de057235c3ad17200cc4f8d53a16db8653767e546679f0d83f20f52
+in native and test builds. Do not extrapolate to whole workflow speed.
+
+### Marker-protected simulation outcomes
+
+98039 finished; 98043 independent readback passed. Run
+summarize_protected.py spm21-98038 spm21-98039 after the two readbacks.
+All 70 ordinary cases accounted for; same three missing-marker cases
+(57, 59, 66) in each arm. No imputation. Means over 67 shared successes:
+
+| MAFFT | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: |
+| Auto | .99664071 | .88621204 | .92361564 |
+| Auto markers, two iterations on genes | .99664368 | .88625560 | .92366462 |
+
+Mean paired F1 change +.00490 points, within development margin.
+Each metric unchanged in 65 cases, improved in two, worse in none.
+Both changes in divergent_turnover: 20261104 F1 .600315 to .600943;
+20261108 .465001 to .467654 (all-retree .475184). Mean conditional
+F1 change +.04102 points for this condition, no changes in the other
+six. Low absolute recall remains a limitation. No accuracy advantage
+claimed. Terminal-indel trial separate. No reserved seeds examined.
+
+98103 scheduled after 98089 with graph10 as for 97596/97597, 32 cores,
+128 GiB, fresh protected22-98103 12 phy --cores 32. 98104 audit_protected.py
+ARCHIVE canon-exact-97596 protected22-98103 --retree canon-retree_two-97597.
+97705 also waits for 98103 to maintain sequential 32-core inference.
+170 campaign and 75 focused tests passed.
