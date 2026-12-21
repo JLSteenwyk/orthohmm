@@ -60,8 +60,10 @@ def reference(a, b, matrix, opening, extend, band):
 @pytest.mark.parametrize("ties", [False, True])
 def test_scores_directions_and_reused_workspace(compiled, band, ties):
     rng = np.random.default_rng(307)
-    seqs = [rng.integers(0, 23, n, dtype=np.uint8) for n in (1, 33, 16, 0, 7, 31, 2, 65, 17)]
+    lengths_to_test = (1, 33, 16, 0, 7, 31, 2, 65, 17, 63, 64, 97)
+    seqs = [rng.integers(0, 23, n, dtype=np.uint8) for n in lengths_to_test]
     seqs[1][15] = 255
+    seqs[-1][16::17] = 255
     flat = np.concatenate(seqs)
     lengths = np.array(list(map(len, seqs)), dtype=np.int32)
     offsets = lengths.cumsum(dtype=np.int64) - lengths

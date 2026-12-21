@@ -44,7 +44,91 @@ void pair_align_set_num_threads(int32_t n) {
 #define TB_UP   2   /* gap in seq b (consume seq a) */
 #define TB_LEFT 3   /* gap in seq a (consume seq b) */
 
-static int32_t pair_align_one(
+#if defined(__AVX512F__) && defined(__AVX512BW__) && defined(__AVX512VL__)
+#include <immintrin.h>
+#define PA_DIAGONALS 1
+
+/* Store the traceback compactly in order of increasing i+j, then j.
+ * Subtract the two triangles beyond the edges of the rectangle. */
+static inline int64_t triangle(int64_t x) {
+    return x > 0 ? x * (x + 1) / 2 : 0;
+}
+
+static inline int64_t diag_base(int32_t d, int32_t la, int32_t lb) {
+    return triangle(d) - triangle(d-la-1) - triangle(d-lb-1) - (d > la ? d-la : 0);
+}
+
+static int32_t fill_diagonals(
+    const uint8_t* a, int32_t la, const uint8_t* b, int32_t lb,
+    const int8_t* matrix, int32_t gap_open, int32_t gap_extend,
+    int32_t* workspace, uint8_t* tb
+) {
+    int32_t scores[400];
+    for (int k = 0; k < 400; ++k) scores[k] = matrix[k];
+    const __m512i opening = _mm512_set1_epi32(gap_open);
+    const __m512i extend = _mm512_set1_epi32(gap_extend);
+    const __m512i twenty = _mm512_set1_epi32(20);
+    const __m128i rev = _mm_set_epi8(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15);
+    int32_t* prev = workspace;
+    int32_t* curr = workspace + lb + 1;
+    uint8_t* above = tb;
+    prev[0] = 0;
+    tb[0] = TB_STOP;
+    for (int32_t d = 1; d <= la + lb; ++d) {
+        uint8_t* dirs = tb + diag_base(d, la, lb);
+        int32_t lo = d > la ? d-la : 1;
+        int32_t j = d > lb ? lb : d-1;
+        /* Sweep right to left: curr[j-1] still holds the score two
+         * diagonals back. Ties favor diagonal, then up, then left. */
+        for (; j-lo >= 15; j -= 16) {
+            int32_t k = j-15;
+            __m128i x = _mm_shuffle_epi8(_mm_loadu_si128((const __m128i*)(a+(d-j-1))), rev);
+            __m512i qa = _mm512_cvtepu8_epi32(x);
+            __m512i qb = _mm512_cvtepu8_epi32(_mm_loadu_si128((const __m128i*)(b+k-1)));
+            __mmask16 known = _mm512_cmplt_epi32_mask(_mm512_max_epi32(qa, qb), twenty);
+            __m512i idx = _mm512_add_epi32(_mm512_mullo_epi32(qa, twenty), qb);
+            __m512i sub = _mm512_mask_i32gather_epi32(_mm512_setzero_si512(), known, idx, scores, 4);
+            __m512i best = _mm512_add_epi32(_mm512_loadu_si512(curr+k-1), sub);
+            __mmask16 u = _mm_cmpeq_epi8_mask(_mm_loadu_si128((const __m128i*)(above+k)),
+                                               _mm_set1_epi8(TB_UP));
+            __mmask16 l = _mm_cmpeq_epi8_mask(_mm_loadu_si128((const __m128i*)(above+k-1)),
+                                               _mm_set1_epi8(TB_LEFT));
+            __m512i up = _mm512_add_epi32(_mm512_loadu_si512(prev+k),
+                                          _mm512_mask_blend_epi32(u, opening, extend));
+            __m512i left = _mm512_add_epi32(_mm512_loadu_si512(prev+k-1),
+                                            _mm512_mask_blend_epi32(l, opening, extend));
+            __m128i dir = _mm_mask_blend_epi8(_mm512_cmpgt_epi32_mask(up, best),
+                                               _mm_set1_epi8(TB_DIAG), _mm_set1_epi8(TB_UP));
+            best = _mm512_max_epi32(best, up);
+            dir = _mm_mask_mov_epi8(dir, _mm512_cmpgt_epi32_mask(left, best), _mm_set1_epi8(TB_LEFT));
+            _mm512_storeu_si512(curr+k, _mm512_max_epi32(best, left));
+            _mm_storeu_si128((__m128i*)(dirs+k), dir);
+        }
+        for (; j >= lo; --j) {
+            int x = a[d-j-1], y = b[j-1];
+            int best = curr[j-1] + (x < 20 && y < 20 ? matrix[x*20+y] : 0);
+            int up = prev[j] + (above[j] == TB_UP ? gap_extend : gap_open);
+            int left = prev[j-1] + (above[j-1] == TB_LEFT ? gap_extend : gap_open);
+            uint8_t dir = TB_DIAG;
+            if (up > best) { best = up; dir = TB_UP; }
+            if (left > best) { best = left; dir = TB_LEFT; }
+            curr[j] = best;
+            dirs[j] = dir;
+        }
+        if (d <= la) { curr[0] = gap_open + (d-1)*gap_extend; dirs[0] = TB_UP; }
+        if (d <= lb) { curr[d] = gap_open + (d-1)*gap_extend; dirs[d] = TB_LEFT; }
+        int32_t* swap = prev;
+        prev = curr;
+        curr = swap;
+        above = dirs;
+    }
+    return prev[lb];
+}
+#else
+#define PA_DIAGONALS 0
+#endif
+
+static int32_t fill_rows(
     const uint8_t*  seq_a, int32_t la,
     const uint8_t*  seq_b, int32_t lb,
     const int8_t*   sub_matrix,   /* 20x20 row-major */
@@ -52,14 +136,9 @@ static int32_t pair_align_one(
     int32_t         gap_extend,
     int32_t         band_width,   /* 0 or <=0 means full DP */
     int32_t*        score_ws,     /* two rows of lb+1 int32 */
-    uint8_t*        tb_ws,        /* (la+1)*(lb+1) uint8 */
-    uint8_t*        out_a,        /* caller buffer, at least la+lb long */
-    uint8_t*        out_b,        /* same */
-    int32_t         max_align_len,
-    int32_t*        out_len
+    uint8_t*        tb_ws
 ) {
     int64_t cols = (int64_t)lb + 1;
-
     /* Initialize row 0 and column 0. We use NW-style scoring (global);
      * for orthologs this is appropriate because we expect them to be
      * alignable end-to-end. */
@@ -132,6 +211,34 @@ static int32_t pair_align_one(
         H = swap;
     }
 
+    return prev[lb];
+}
+
+static int32_t pair_align_one(
+    const uint8_t*  seq_a, int32_t la,
+    const uint8_t*  seq_b, int32_t lb,
+    const int8_t*   sub_matrix,   /* 20x20 row-major */
+    int32_t         gap_open,
+    int32_t         gap_extend,
+    int32_t         band_width,   /* 0 or <=0 means full DP */
+    int32_t*        score_ws,     /* two rows of lb+1 int32 */
+    uint8_t*        tb_ws,        /* (la+1)*(lb+1) uint8 */
+    uint8_t*        out_a,        /* caller buffer, at least la+lb long */
+    uint8_t*        out_b,        /* same */
+    int32_t         max_align_len,
+    int32_t*        out_len
+) {
+    int64_t cols = (int64_t)lb + 1;
+
+    int32_t score;
+#if PA_DIAGONALS
+    int diagonal = band_width <= 0 && la >= 64 && lb >= 64 && la < INT32_MAX-lb;
+    if (diagonal)
+        score = fill_diagonals(seq_a, la, seq_b, lb, sub_matrix, gap_open, gap_extend, score_ws, tb_ws);
+    else
+#endif
+        score = fill_rows(seq_a, la, seq_b, lb, sub_matrix, gap_open, gap_extend, band_width, score_ws, tb_ws);
+
     /* Traceback from (la, lb) */
     int32_t i = la, j = lb;
     int32_t pos = 0;
@@ -145,7 +252,10 @@ static int32_t pair_align_one(
         uint8_t dir;
         if (i == 0) dir = TB_LEFT;
         else if (j == 0) dir = TB_UP;
-        else dir = TB[i * cols + j];
+#if PA_DIAGONALS
+        else if (diagonal) dir = tb_ws[diag_base(i+j, la, lb) + j];
+#endif
+        else dir = tb_ws[i * cols + j];
 
         if (dir == TB_DIAG) {
             out_a[pos] = seq_a[i - 1];
@@ -172,7 +282,7 @@ static int32_t pair_align_one(
     }
 
     *out_len = pos;
-    return prev[lb];
+    return score;
 }
 
 

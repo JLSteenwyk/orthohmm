@@ -47,9 +47,14 @@ transitions and compatible lengths. Saturated batches are rescored with
 32-bit arithmetic, also used for other models. Compatible targets left
 over after batching can use a 16-column, 32-bit scan on AVX-512. AVX2
 builds score up to eight targets. Unsupported tails and baseline builds
-use scalar scoring. Rebuild
-on the destination machine or use a baseline build when moving between CPUs
-with different instruction sets.
+use scalar scoring. Rebuild on the destination machine or use a baseline
+build when moving between CPUs with different instruction sets.
+
+During profile expansion, the center-star aligner retains two score rows
+and the traceback directions. AVX-512 F, BW and VL builds can process
+16 independent cells at once in full alignments of sequences at least
+64 residues long. Shorter or banded alignments use the row-wise algorithm
+on every CPU. This does not replace the phylogenetic stage's aligner.
 
 ## Run
 
