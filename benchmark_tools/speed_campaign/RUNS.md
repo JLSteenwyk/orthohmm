@@ -863,3 +863,37 @@ establish runtime compatibility. Check native predefined macros and
 retain the scalar native kernel on older CPUs. Clean native and baseline
 builds reported 32 and 1 lanes respectively; 29 installer and packaging
 tests passed, including simulated lack of AVX2.
+
+### Choosing between isolated targets and length-padded groups
+
+Hypothesis: avoid paying for wide length spreads by allowing a 16-column
+singleton inside the batch plan. Compare c16fe86f vs 5f213539 using the
+same command as above. No change in per-pair band or recurrence.
+Paired raw observations: planner_pairs.tsv. CPU ratios in the same query
+order as above, relative to the immediate predecessor, not the baseline:
+
+| Job | Threads | Queries per direction | Pairs | Median paired CPU ratios |
+| --- | ---: | ---: | ---: | --- |
+| 96757 | 4 | 160 | 64000 | 0.824, 0.799, 0.803, 0.838 |
+| 96762 | 1 | 320 | 128000 | 0.908, 0.851, 0.810, 0.829 |
+| 96763 | 4 | 480 | 192000 | 0.852, 0.805, 0.790, 0.804 |
+
+All matched the scalar scores. Nested samples; do not interpret as
+independent replicates. Also 20473 stress pairs (96758) and 9212
+synthetic pairs (96759, ratios 0.932-1.030) passed. The new probe
+96767 counted 1807, 1566, 6058, 4285 interior singleton dispatches.
+Retain 5f213539; 681 focused tests passed, including a saturated score
+between two packed groups. Fresh CLI checks queued 96753 and 96771.
+
+### Fast MAFFT screen
+
+Hypothesis: one guide tree without iterative refinement may reduce the
+alignment cost while preserving sufficient accuracy. Prior pilot 96230
+shows both potential gains and changed assignments. Job 96774 after
+control 96292, replay_orthobench.py ARCHIVE NEW_DIR --aligner mafft
+--fast-mafft. Same e55ea301 build, original candidate and merge hashes,
+one thread per MAFFT and FastTree call. Use --retree 1 --maxiterate 0
+--anysymbol for all markers and candidate families. Check every alignment
+for residue, width and token integrity; require complete command receipts.
+Use policy.json and commands.jsonl for provenance. Apply unchanged
+primary accuracy gates. No end-to-end timing or default change inferred.

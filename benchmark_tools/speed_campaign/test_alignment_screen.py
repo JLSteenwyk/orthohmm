@@ -36,3 +36,31 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(json.loads((self.path/"commands.jsonl").read_text())["longest"], LIMIT)
         with screen(False, self.path, "mafft"):
             self.assertIs(old, phy._aligner_command)
+
+    def test_fast_mafft_validates_every_alignment(self):
+        self.fasta.write_text(">a\nAa\n>b\nC\n")
+        mafft = self.path / "mafft"
+        mafft.touch()
+        out = self.path / "orthohmm_phylogeny"
+        out.mkdir()
+        (out / "reconciliation_summary.json").write_text(json.dumps(
+            dict(reconciled_families=1, species_tree_families=0)))
+        output = out / "aligned.fa"
+        with patch("alignment_screen.shutil.which", return_value=str(mafft)), \
+                patch.object(phy, "_run_to_file"):
+            with screen(False, self.path, "mafft", fast_mafft=True):
+                cmd = phy._aligner_command("mafft", self.fasta)
+                self.assertEqual(cmd, [str(mafft), "--thread", "1", "--retree", "1",
+                                       "--maxiterate", "0", "--anysymbol", str(self.fasta)])
+                for invalid in (">a\nAA\n", ">a\nAX\n>b\nC-\n"):
+                    output.write_text(invalid)
+                    with self.assertRaises(ValueError):
+                        phy._run_to_file(cmd, output, "alignment")
+                output.write_text(">b\nC-\n>a\nAA\n")
+                phy._run_to_file(cmd, output, "alignment")
+
+    def test_fast_mafft_cannot_skip_validation(self):
+        with patch("alignment_screen.shutil.which", return_value=str(self.famsa)):
+            with self.assertRaisesRegex(ValueError, "Missing alignment checks"):
+                with screen(False, self.path, "mafft", fast_mafft=True):
+                    phy._aligner_command("mafft", self.fasta)

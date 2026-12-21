@@ -6,7 +6,7 @@ import shutil
 import time
 
 from profile_cli import digest, inputs, pin_cores
-from alignment_screen import POLICY, screen
+from alignment_screen import FAST_MAFFT, POLICY, screen
 from orthohmm import phylogeny_pipeline as phy
 from orthohmm.phylogeny import PhylogenyConfig
 from benchmark_tools.run_membership_hillclimb import score_orthobench, validate_partition
@@ -49,7 +49,9 @@ def main():
     p.add_argument("archive", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("--aligner", required=True)
-    p.add_argument("--adaptive", action="store_true")
+    policy = p.add_mutually_exclusive_group()
+    policy.add_argument("--adaptive", action="store_true")
+    policy.add_argument("--fast-mafft", action="store_true")
     args = p.parse_args()
     cpus = pin_cores(32)
     source, original, files, candidates, constraints = check_source(args.archive)
@@ -68,9 +70,11 @@ def main():
                    pipeline=digest(Path(phy.__file__)), aligner=args.aligner)
     if args.adaptive:
         receipt["policy"] = POLICY
+    if args.fast_mafft:
+        receipt["policy"] = FAST_MAFFT
     (args.out/"inputs.json").write_text(json.dumps(receipt, indent=2))
     start = time.monotonic()
-    with screen(args.adaptive, args.out, args.aligner):
+    with screen(args.adaptive, args.out, args.aligner, fast_mafft=args.fast_mafft):
         phy.run_phylogeny_stage(str(source), str(args.out), files, config,
                                 cpu=len(cpus), membership_constraints=constraints)
     receipt["stage_wall"] = time.monotonic() - start
