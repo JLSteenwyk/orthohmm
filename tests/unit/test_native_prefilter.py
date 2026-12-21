@@ -241,6 +241,17 @@ def test_extension_block_boundaries(extension):
             assert actual == reference(a, b, matrix)
 
 
+@pytest.mark.parametrize("split", [16, 32, 48, 64, 80, 96, 112])
+def test_extension_crosses_lane_boundary_then_resets(extension, split):
+    q = np.zeros(160, dtype=np.uint8)
+    t = np.ones_like(q)
+    t[split-12:split+13] = 0
+    t[split+14:split+30] = 0
+    matrix = np.full((20, 20), -128, dtype=np.int8)
+    matrix[0, 0] = 5
+    assert extension(q.ctypes.data, len(q), t.ctypes.data, len(t), matrix.ctypes.data) == 125
+
+
 @pytest.mark.parametrize("peak", [126, 127, 128, 254])
 def test_extension_carry_and_reset(extension, peak):
     q = np.zeros(512, dtype=np.uint8)

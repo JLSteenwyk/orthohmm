@@ -148,19 +148,30 @@ static inline int32_t extend_interleaved(
  * Negative saturation erases any incoming score below 127. Positive
  * saturation of a local score triggers a full-width retry. */
 static inline __m512i scan_scores(__m512i value, __m512i incoming) {
-    const __m512i lanes = _mm512_set_epi64(
-        0x3f3e3d3c3b3a3938, 0x3736353433323130, 0x2f2e2d2c2b2a2928, 0x2726252423222120,
-        0x1f1e1d1c1b1a1918, 0x1716151413121110, 0x0f0e0d0c0b0a0908, 0x0706050403020100);
     __m512i best = _mm512_max_epi8(value, _mm512_setzero_si512());
-    #pragma GCC unroll 6
-    for (int n = 1; n < 64; n *= 2) {
-        __m512i idx = _mm512_sub_epi8(lanes, _mm512_set1_epi8(n));
-        __mmask64 valid = UINT64_MAX << n;
-        __m512i left = _mm512_maskz_permutexvar_epi8(valid, idx, best);
-        __m512i sum = _mm512_maskz_permutexvar_epi8(valid, idx, value);
-        best = _mm512_max_epi8(best, _mm512_adds_epi8(value, left));
-        value = _mm512_adds_epi8(value, sum);
-    }
+    /* Four independent 16-byte scans use lane-local shifts. The two
+     * merge steps broadcast only the preceding segment's last byte. */
+#define SCAN_SHIFT(n) do { \
+    __m512i left = _mm512_bslli_epi128(best, n); \
+    best = _mm512_max_epi8(best, _mm512_adds_epi8(value, left)); \
+    value = _mm512_adds_epi8(value, _mm512_bslli_epi128(value, n)); \
+} while (0)
+    SCAN_SHIFT(1);
+    SCAN_SHIFT(2);
+    SCAN_SHIFT(4);
+    SCAN_SHIFT(8);
+#undef SCAN_SHIFT
+    __mmask64 odd = UINT64_C(0xffff0000ffff0000);
+    __m512i idx = _mm512_mask_blend_epi8(UINT64_C(0xffffffff00000000),
+                                 _mm512_set1_epi8(15), _mm512_set1_epi8(47));
+    __m512i left = _mm512_maskz_permutexvar_epi8(odd, idx, best);
+    best = _mm512_max_epi8(best, _mm512_adds_epi8(value, left));
+    value = _mm512_adds_epi8(value, _mm512_maskz_permutexvar_epi8(odd, idx, value));
+    __mmask64 high = UINT64_C(0xffffffff00000000);
+    idx = _mm512_set1_epi8(31);
+    left = _mm512_maskz_permutexvar_epi8(high, idx, best);
+    best = _mm512_max_epi8(best, _mm512_adds_epi8(value, left));
+    value = _mm512_adds_epi8(value, _mm512_maskz_permutexvar_epi8(high, idx, value));
     return _mm512_max_epi8(best, _mm512_adds_epi8(value, incoming));
 }
 
