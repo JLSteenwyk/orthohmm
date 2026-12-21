@@ -3924,3 +3924,55 @@ against the canonical control. Readback has no new FAS sampling.
 import path in a new process and that the full fresh() reference record
 round-trips through JSON on apol-97356 with 4 cores. No QfO score from
 that test.
+
+### Marker-protected replay and direct four-proteome checks
+
+98048 completed in 19:40 Slurm; 98049 independent readback passed.
+All 24264 raw gene trees reused intentionally, fresh 26-marker species
+inference, rerooting, reconciliation and satellite constraints. Historical
+QfO candidates only. 365997 groups, 5979727 pairs; versus auto, 5535508
+shared, 424052 lost, 444219 added, 541123 confidence changes. Versus
+all-retree_two 5896441 shared, 93359 lost, 83286 added, 330174 confidence
+changes. No assignment quality or runtime conclusion. Offline scoring
+pending.
+
+98076 exact22-98076 vs scheduled-4-phy-raw (96811), 8 vs 32 cores:
+compare_profiles.py --require-raw passed for 16 comparisons, 29041192
+candidate IDs and raw scores, 1315469 hits, expansions and 11870 files,
+no reordering. panel_check.validate identical 20174 scientific files,
+73266 genes, 35560 groups, 3951 gene trees, 51644 pairs. Inventory
+2f13b4b3060e79ddfc83c62070ac1f40263abce52cfff386e38c1e766d093d93.
+8-core profile: 1420.86 s internal wall, 176.66 s search, 1197.76 s
+Phy, peak process RSS 1.842 GiB. Not a matched timing.
+
+### Correcting scheduling estimates for prefetched families
+
+In 98076, the wall span from candidate FASTA creation to checkpoint can
+include waiting between raw tree completion and reconciliation. In 51
+families that interval exceeded 1 s; maximum 1082.57 s. Do **not**
+interpret summed file spans or models based on them as active worker
+time after prefetch was introduced. This does not affect measured
+wall times, output checks or the original external timers.
+
+Use schedule_replay.py PROFILE/out/orthohmm_phylogeny --external.
+Require exactly one alignment and one raw tree timer per family, verify
+the sums and counts against the profile, and exclude species tasks.
+Model scheduling of these two external steps only, without Python
+overheads, species inference or reconciliation. Workers from manifest.
+
+| Profile | Workers | Summed file spans | Summed external s | Original modeled s | By residues s | Duration first s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| base-4-phy-nohp | 32 | 41497 | 41386 | 1556.9 | 1516.7 | 1516.7 |
+| base-8-phy-nohp | 32 | 29315 | 29216 | 921.1 | 913.5 | 913.4 |
+| base-12-phy-nohp | 32 | 45323 | 45181 | 1438.3 | 1412.4 | 1412.2 |
+| scheduled-4-phy-raw | 32 | 28873 | 13868 | 561.3 | 546.7 | 546.7 |
+| lean-8-phy-raw | 32 | 54117 | 25183 | 794.9 | 787.5 | 787.3 |
+| lean-12-phy-raw | 32 | 106109 | 45172 | 1438.2 | 1412.2 | 1411.9 |
+| exact22-98076 | 8 | 17042 | 8888 | 1164.0 | 1111.3 | 1111.2 |
+
+Same scheduling decision: the modeled savings at 32 cores are under 3%
+while simultaneous residues on lean-12 rise from 2008047 to 4513293,
+a pressure proxy, not measured RSS. No production order change. The
+earlier pre-prefetch baseline estimates included Python overhead but
+were close to the external-only model. 179 campaign and 105 focused
+tests passed.

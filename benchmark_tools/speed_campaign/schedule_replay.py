@@ -1,8 +1,9 @@
-"""Diagnostic list scheduling using fresh family's FASTA -> checkpoint mtimes."""
+"""Diagnostic list scheduling. Use --external for pipelines with prefetch."""
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import heapq
 import json
+import math
 from pathlib import Path
 
 
@@ -46,6 +47,40 @@ def tasks(folder):
     return items
 
 
+def external_tasks(items, rows, recorded):
+    """Only count measured external work, not waiting for reconciliation."""
+    times = {"alignment": {}, "gene-tree inference": {}}
+    names = {t.name for t in items}
+    for row in rows:
+        stage = row["stage"]
+        if stage not in times:
+            continue
+        name = row["family"]
+        if stage == "gene-tree inference":
+            if not name.endswith(".raw"):
+                raise ValueError("Expected raw gene-tree timer")
+            name = name.removesuffix(".raw")
+        seconds = row["seconds"]
+        if name in times[stage] or seconds <= 0 or not math.isfinite(seconds):
+            raise ValueError("Repeated or invalid family timer")
+        times[stage][name] = seconds
+    for stage, values in times.items():
+        if (not names or values.keys() != names or recorded[stage]["calls"] != len(names)
+                or not math.isclose(sum(values.values()), recorded[stage]["seconds"], rel_tol=1e-10)):
+            raise ValueError("Incorrect trace or missing family timer")
+    return [replace(item, seconds=sum(values[item.name] for values in times.values())) for item in items]
+
+
+def measured(root, items):
+    def rows():
+        for path in (root/"trace").glob("*.jsonl"):
+            with path.open() as stream:
+                for line in stream:
+                    yield json.loads(line)
+    recorded = json.loads((root/"profile.json").read_text())["summed_worker_times"]
+    return external_tasks(items, rows(), recorded)
+
+
 def simulate(items, workers):
     if workers < 1:
         raise ValueError("Invalid worker count")
@@ -83,12 +118,28 @@ def schedules(items):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--workers", type=int, default=32)
+    parser.add_argument("--workers", type=int)
+    parser.add_argument("--external", action="store_true",
+                        help="Read per-family MAFFT/aligner and tree timers from the enclosing profile")
     args = parser.parse_args()
     items = tasks(args.directory)
     actual = max(t.start+t.seconds for t in items)-min(t.start for t in items)
-    result = {k: simulate(order, args.workers) for k, order in schedules(items)}
-    print(json.dumps(dict(families=len(items), observed=actual, modeled=result), indent=2))
+    spans = sum(t.seconds for t in items)
+    workers = args.workers
+    if args.external:
+        root = args.directory.resolve().parents[1]
+        items = measured(root, items)
+        if workers is None:
+            workers = len(set(json.loads((root/"manifest.json").read_text())["cpus"]))
+    elif workers is None:
+        workers = 32
+    if not args.external and spans > actual * workers:
+        raise ValueError("Family spans include waiting or more workers; use --external")
+    result = {k: simulate(order, workers) for k, order in schedules(items)}
+    print(json.dumps(dict(families=len(items), observed=actual, modeled=result, workers=workers,
+                          basis="external_only" if args.external else "elapsed_including_wait",
+                          summed_family_spans=spans, modeled_service=sum(t.seconds for t in items)),
+                     indent=2))
 
 
 if __name__ == "__main__":
