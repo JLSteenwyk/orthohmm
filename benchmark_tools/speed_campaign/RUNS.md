@@ -4437,3 +4437,34 @@ retries each under ASan and UBSan. 98319-24 extension_stress.py each
 50000 exact matches, 11374 saturation retries or 15586 with --packed.
 Application PAIR differs only in a comment: 98674 repeated carry check,
 98673 prefilter, search and kernel tests 402 passed, two skipped.
+
+### Where the protected MAFFT trial saved time
+
+98712 post hoc development comparison: debug25-98210 versus
+protected22-98103. Read both sets of trace/*.jsonl as for
+schedule_replay.external_tasks, validating each against profile.json.
+Join by family after checking all candidate FASTA hashes match. Count
+records from FASTA headers. Sum only alignment timers per bin. Median
+ratios are of per-family trial/reference durations, not ratios of sums.
+
+| Family size | Families | Trial faster | Auto s | Trial s | Median ratio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Up to 8 | 1390 | 983 | 1205.536 | 924.536 | .7762 |
+| 9-16 | 3473 | 2535 | 4665.113 | 3211.929 | .7632 |
+| 17-32 | 2581 | 2310 | 10713.590 | 3959.474 | .4845 |
+| 33-99 | 1151 | 1134 | 17931.354 | 2991.372 | .2358 |
+| 100+ | 86 | 84 | 1952.335 | 468.386 | .2425 |
+| All | 8681 | 7046 | 36467.928 | 11555.698 | .6207 |
+
+The 33-99 bin accounts for 60.0% of the observed summed savings.
+Overlapping elapsed times, not CPU or end-to-end seconds. Separate
+runs on a shared host with a debug allocator in the reference only.
+Do not infer a routing threshold or adopt an alignment policy from
+this diagnostic. The 200 species-tree markers remain on MAFFT auto.
+
+98677 clean 91021813: 2285 unit passes, three skips, 21 integration
+passes, 5976/6485 lines covered. 98678 profile_cli.py ARCHIVE DEST
+4 seq --cores 8 on fast27, 98679 readback vs base-4-seq-raw:
+all 29041192 candidate scores and 1315469 hits, expansion and eight
+files identical. Wall 170.71 s, CPU 1153.12 s, RSS .798 GiB. Not a
+paired estimate of the latest filter change.
