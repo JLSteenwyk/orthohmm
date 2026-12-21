@@ -1,7 +1,9 @@
 import copy
+import csv
+import io
 import unittest
 
-from simulation_audit import summarize
+from simulation_audit import case_table, summarize, verify_receipt
 from simulation_screen import ARMS, CONDITIONS, FAILURE, check_arms, failure
 
 
@@ -15,6 +17,32 @@ def rows():
 
 
 class SimulationChecks(unittest.TestCase):
+    def test_case_table_separates_failure_and_alignment_counts(self):
+        good, bad = rows()[:2]
+        good.update(seed=5, alignments=dict(families=8, mafft_gapped=2, changed=1))
+        for arm in good["arms"].values():
+            arm["score"].update(tp=4, fp=1, fn=1)
+            arm["checks"]["scientific_files"] = "digest"
+        bad.update(seed=5, arms={k: dict(status="no_connected_markers") for k in ARMS})
+        f = io.StringIO()
+        case_table([bad, good], f)
+        records = list(csv.DictReader(f.getvalue().splitlines(), delimiter="\t"))
+        self.assertEqual(len(records), 6)
+        self.assertEqual([r["arm"] for r in records if r["changed"]], ["famsa"])
+        self.assertEqual([r["tp"] for r in records], ["4"] * 3 + [""] * 3)
+        self.assertTrue(all(not r["f1"] for r in records[3:]))
+
+    def test_legacy_inventory_only_when_requested(self):
+        old = dict(partition="a")
+        extended = dict(old, file_count=20, scientific_files="b")
+        verify_receipt(old, extended, True)
+        verify_receipt(extended, extended, False)
+        self.assertEqual(old, {"partition": "a"})
+        for receipt, legacy in ((old, False), (extended, True), (dict(partition="c"), True),
+                                (dict(old, file_count=20), True), (dict(extended, file_count=1), False)):
+            with self.assertRaises(ValueError):
+                verify_receipt(receipt, extended, legacy)
+
     def test_error_after_stdout_reordering(self):
         log = f"orthohmm.phylogeny.PhylogenyConfigurationError: {FAILURE} represent these taxa: A\nProgress"
         self.assertEqual(failure(1, log)["status"], "no_connected_markers")

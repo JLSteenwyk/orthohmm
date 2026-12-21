@@ -1,5 +1,6 @@
 """Read back simulation screens, checking common support before scoring deltas."""
 import argparse
+import csv
 import json
 from pathlib import Path
 from statistics import mean
@@ -46,7 +47,18 @@ def alignments(path):
     return dict(families=len(sets[0]), mafft_gapped=gapped, changed=changed)
 
 
-def read_case(path, index, row, prepared):
+def verify_receipt(stored, actual, legacy):
+    expected = stored.copy()
+    if legacy:
+        for key in ("file_count", "scientific_files"):
+            if key in stored:
+                raise ValueError("Expected pre-inventory receipt")
+            expected[key] = actual[key]
+    if expected != actual:
+        raise ValueError("Native predictions differ")
+
+
+def read_case(path, index, row, prepared, legacy=False):
     item = json.loads((path/"checked.json").read_text())
     if (item["index"], item["condition"], item["seed"], item["truth"], item["archived_status"]) != (
             index, row["condition"], row["seed"], row["truth_sha256"], row["status"]):
@@ -70,8 +82,12 @@ def read_case(path, index, row, prepared):
         for key in ("phylogeny_candidate_superfamilies.txt", "phylogeny_candidate_merges.json",
                     "orthohmm_edges.txt"):
             actual[key] = digest(run/"out/orthohmm_working_res"/key)
-        if actual != stored["checks"] or score(run/"out", truth, owners, species) != stored["score"]:
-            raise ValueError("Native predictions or scores differ")
+        verify_receipt(stored["checks"], actual, legacy)
+        if score(run/"out", truth, owners, species) != stored["score"]:
+            raise ValueError("Native scores differ")
+        # Compare the full inventory between MAFFT arms even for older receipts.
+        stored["checks"] = actual
+    check_arms(item["arms"])
     if item["arms"]["original"]["status"] == "complete":
         item["alignments"] = alignments(path)
     return item
@@ -108,11 +124,32 @@ def summarize(items, expected):
                     "reject" if stats["overall"]["delta"]["f1"] < -.005-1e-12 else "within_margin"))
 
 
+def case_table(items, handle):
+    metrics = ("tp", "fp", "fn", *METRICS)
+    headers = ["index", "condition", "seed", "arm", *metrics,
+               "families", "mafft_gapped", "changed", "scientific_files", "status"]
+    writer = csv.DictWriter(handle, fieldnames=headers, delimiter="\t", lineterminator="\n")
+    writer.writeheader()
+    for item in sorted(items, key=lambda x: x["index"]):
+        for arm in ARMS:
+            data = item["arms"][arm]
+            row = {k: item[k] for k in ("index", "condition", "seed")}
+            if data["status"] == "complete":
+                row.update({k: data["score"][k] for k in metrics})
+                row["scientific_files"] = data["checks"]["scientific_files"]
+                if arm == "famsa":
+                    row.update(item["alignments"])
+            writer.writerow(dict(row, arm=arm, status=data["status"]))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive", type=Path)
     p.add_argument("screens", nargs="*", type=Path)
     p.add_argument("--terminal-indels", action="store_true")
+    p.add_argument("--case-table", type=Path, help="Export audited cases after all runs finish")
+    p.add_argument("--legacy-receipts", action="store_true",
+                   help="Recompute inventory for screens started before 858bcfc5")
     args = p.parse_args()
     root = args.archive.resolve()
     rows = cases(root)
@@ -145,8 +182,14 @@ def main():
         if i in locations:
             if args.terminal_indels:
                 prepared = transformed(prepared, row["seed"], locations[i]/"perturbed", verify=True)
-            items.append(read_case(locations[i], i, row, prepared))
+            items.append(read_case(locations[i], i, row, prepared, args.legacy_receipts))
     report = summarize(items, len(rows))
+    report["legacy_receipts"] = args.legacy_receipts
+    if args.case_table:
+        if report["pending"]:
+            raise ValueError("Cannot export a partial panel")
+        with args.case_table.open("x", newline="") as f:
+            case_table(items, f)
     report["alignments"] = {k: sum(x["alignments"][k] for x in items if "alignments" in x)
                             for k in ("families", "mafft_gapped", "changed")}
     if args.terminal_indels:

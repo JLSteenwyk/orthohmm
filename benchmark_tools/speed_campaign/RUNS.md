@@ -1231,3 +1231,41 @@ ownership and residue validation for every alignment. Rebuild both
 species and gene trees; check pair, group and event changes, precision
 and recall, apply unchanged prospective 0.5-point F1 rejection rule.
 No timing eligibility and no default change on this evidence alone.
+
+### Development simulation readback (96582)
+
+Completed 70 cases, ten development seeds, index and builds as described
+above (candidate 1d464b4c, not the final optimization build). Reproduce:
+simulation_audit.py ARCHIVE sim-96582 --legacy-receipts --case-table NEW_TSV.
+This screen started before 858bcfc5. Verify all original receipt fields,
+reconstruct both new fields from disk and compare full inventories between
+MAFFT arms. The additional digests are retrospective, not recorded at run
+time. sim_96582.tsv has three rows per case; family and alignment-change
+counts appear once, on the FAMSA row. No confirmation seeds used.
+
+All 67 completed MAFFT cases matched exactly across original and optimized
+builds. The three missing-marker failures (57, 59 and 66) were common to
+all arms and matched historical status, no scores imputed. Means of case
+metrics in percent; final column is FAMSA minus original MAFFT F1 in
+percentage points:
+
+| Condition | n | Precision | Recall | F1 | FAMSA delta |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| overall | 67 | 99.664 | 88.621 | 92.362 | 0.0030 |
+| baseline | 10 | 99.916 | 99.018 | 99.458 | 0.0000 |
+| divergent | 9 | 99.836 | 57.298 | 70.642 | 0.0000 |
+| turnover | 10 | 99.131 | 98.559 | 98.842 | 0.0000 |
+| divergent_turnover | 8 | 98.870 | 61.553 | 74.340 | 0.0253 |
+| missing20 | 10 | 99.853 | 98.957 | 99.395 | 0.0000 |
+| uneven_taxa | 10 | 100.000 | 98.068 | 98.978 | 0.0000 |
+| taxon_count_control | 10 | 99.900 | 98.349 | 99.100 | 0.0000 |
+
+FAMSA F1 changed only in divergent_turnover cases 24 (-.063 points)
+and 52 (+.265). The modest differences here do not override rejection
+on OrthoBench. Only 15 of 1288 MAFFT gene-family alignments contained
+gaps and 17 differed under FAMSA. Low recall under divergence is shared
+by both MAFFT builds. Do not infer general sensitivity from the mean.
+
+96646: supplementary terminal_3pct_v1 stress, --terminal-indels --indices
+0 through 13 with the same builds. Audit using --terminal-indels and no
+--legacy-receipts. This diagnostic does not count as held-out validation.
