@@ -3205,3 +3205,40 @@ missing tool discrepancies.
 97773 portable CPU kernels, clean 03a733c1 checkout: 1905 unit tests
 passed, 3 skipped, 21 integration tests passed. Coverage 5966/6476
 lines (92.12%). Local CI reproduction, not a GitHub Actions result.
+
+### Functional-pair coverage and QfO conversion check
+
+Use the same e55ea301 environment as replay_qfo.py, 1 physical core,
+8 GiB. 97800 qfo_coverage.py ARCHIVE qcov-97800.json --archived-seq;
+97802 repeated as qcov-97802.json adding the independent native Phy
+conversion check. Both reports SHA256
+f702899ad03388313d6eaaedfa2f3e3bb72fefe3b1a9ae1e8de4c2963b9a54f7.
+Verify frozen conversion records and native assessments, and reproduce
+the complete accession stream digest from all 5959560 Phy pairs. Trace
+each scored relation in both submitted tables; reject any missing from
+its own submission. Recompute overlap and differing-score counts by
+independent SQLite join. No score reruns or benchmark changes.
+
+Archived corrected QfO cells: left p1_c0_r0 (9032719 group-derived
+pairs), right p1_c1_r1 (5959560 reconciled pairs). These differ in
+both candidate expansion and reconciliation, not alignment alone.
+"Only" counts scored pairs absent from the other submission; "unscored"
+counts pairs submitted by both but scored only on the indicated side.
+
+| Metric | Both scored | Left only | Right only | Right unscored (left scored) | Left unscored (right scored) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GO | 74994 | 70625 | 9217 | 0 | 0 |
+| EC | 110604 | 75060 | 6856 | 0 | 0 |
+| FAS | 575 | 17921 | 33515 | 19662 | 141267 |
+
+Zero differences in serialized scores among shared assessed pairs
+for each metric. GO/EC differences in rounded means here reflect
+different assessed pairs. FAS compares two unseeded realized samples,
+not full predicted sets. Low sample overlap need not imply different
+predictions. Do not infer equivalence, independence or a causal effect.
+
+97803 queued after both 97594 and 97665 succeed. Use qfo_coverage.py
+ARCHIVE qcov-97803.json --replay qret-97593 qsret-97594. Left will be
+the alternative alignment replay; right remains the historical Phy
+control. Supporting evidence only. 135 campaign tests on 03a733c1 and
+41 replay-environment tests passed.
