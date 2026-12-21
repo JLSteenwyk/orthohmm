@@ -1269,3 +1269,94 @@ by both MAFFT builds. Do not infer general sensitivity from the mean.
 96646: supplementary terminal_3pct_v1 stress, --terminal-indels --indices
 0 through 13 with the same builds. Audit using --terminal-indels and no
 --legacy-receipts. This diagnostic does not count as held-out validation.
+
+### Fold gap transitions (6948937e)
+
+In 96874 initial Viterbi accounted for 41.30 of 52.49 search CPU
+seconds. Carry I and D with their nonpositive return costs folded in,
+saving two saturated additions per cell. Clamp the sum of penalties to
+INT16_MIN; all affected paths are below the zero restart. Retry on any
+upper saturation as before. No new buffers. Tests include asymmetric
+gaps and penalties that would wrap when combined without clamping.
+
+Run viterbi_proteomes.py ARCHIVE REF CAND NEW_DIR with the same Python
+harness as 96763, native C e82dbb0c vs 6948937e. Bacterial and OrthoBench
+samples, both directions, band 64, four alternating pairs. Compare
+every score to scalar C. Median candidate/reference CPU ratios in
+008931845, 025152405, Caenorhabditis, Canis order (folded_gaps.tsv):
+
+| Job | Threads | Queries each | Pairs | Ratios |
+| --- | ---: | ---: | ---: | --- |
+| 96967 | 1 | 160 | 55390 | .943, .863, .913, .880 |
+| 96968 | 4 | 320 | 111673 | .909, .927, .926, .940 |
+
+All matched. Keep on development branch. 96971: 403 focused passes,
+2 skips. Three-proteome Phy, 4 cores 96979 vs frozen 96735: identical
+ordered hits, raw and normalized scores, expansion and 1424 files. Single
+profiles 96874 vs 96979, initial Viterbi CPU 41.30 to 35.76 s, search
+wall 19.47 to 17.70, expansion wall 7.65 to 6.68, Phy wall 191.24 to
+224.51, total wall 220.87 to 251.49 s. Total CPU 530.58 to 615.59 s,
+sampled process-tree RSS .573 to .576 GiB. Not an end-to-end speedup.
+
+### Follow-up loop and lookup trials (not adopted)
+
+Repeat viterbi_proteomes.py with 6948937e as reference. All scalar
+checks passed. See lookup_trials.tsv.
+
+- 96980: GCC unroll 2 on the inner batch32 column loop, 160 queries,
+  1 thread. CPU ratios .987, 1.006, .985, .985. Too small and mixed.
+- 96981: zero-extend packed letters to 16-bit indices once per target
+  position, expand the emission table once per row, use vpermw instead
+  of vpermb and per-cell sign extension. Reuse the spare Dp workspace.
+  160 queries, 1 thread, 1.044, .989, .968, .966. 96986: 480 queries,
+  4 threads, .968, .993, .985, .987. Wider memory accesses and a
+  regression in one direction for a marginal benefit.
+
+For prefilter_trial.py test a triangular table when the substitution
+matrix is symmetric. Look up max*(max+1)/2 + min of the two letters
+using two permutex2var byte operations selected by the index high bit,
+mask unknowns to -4. Keep full matrix for asymmetric inputs. 96987/88
+failed before scoring: stale Python prototype without compact postings.
+Retry under the 6948937e Python and native build, same commit as reference.
+All ordered IDs and offsets matched. 96991 forward, 240 queries, 1 thread,
+median CPU ratios .999 (bacteria), 1.015 (OrthoBench); 96992 reverse,
+480 queries, 4 threads, .916 and 1.037. See symmetric_lookup.tsv. Reject:
+both OrthoBench directions regressed.
+
+### Search worker balance
+
+Replayed recorded directed searches, keeping measured task costs fixed.
+For each worker trace sum seconds from parse_encode, prepare_kmer_index,
+prefilter_candidates, build_profiles_batch, batch_viterbi_multipair_c,
+batch_estimate_evalues (where instrumented) and _filter_significant_indexed
+through each filter return, attaching its query and target filenames.
+Require all directed combinations. Greedily assign the next item to the
+first available worker (eight here). Compare product order from
+fetch_fasta_files on the staged folder to descending product of file
+sizes (stable ties) and to descending measured durations. The latter
+requires hindsight, not an implementable prediction. Earlier traces
+exclude the e-value timer. Seconds, not prospective runtime measurements:
+
+| Profile | Observed search | Total/8 | Product | Size first | Duration first |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| base-4-phy-nohp | 901.26 | 807.18 | 898.40 | 986.65 | 886.07 |
+| base-4-phy-a | 802.58 | 736.83 | 768.64 | 837.98 | 768.64 |
+| combined-4-phy-nohp | 592.78 | 526.63 | 590.18 | 572.21 | 562.23 |
+| base-3-phy-raw | 32.31 | 18.81 | 31.71 | 23.98 | 23.98 |
+| scheduled-3-phy-raw | 7.83 | 5.55 | 7.35 | 7.36 | 7.35 |
+
+Do not adopt size-product ordering. Little headroom on the more recent
+small run and slower in two four-proteome replays. No change to arrival
+semantics. a581e30e documents opting in to canonical hit collection;
+both commands passed argument processing and all 20 order tests passed.
+
+96996 narrow_stress.py REF CAND NEW_DIR (376c0a70 vs 6948937e):
+20473/20473 scores matched across 320 trials. To close the missing
+four-proteome raw Viterbi and expansion trace gap, schedule profile_cli.py
+ARCHIVE NEW_DIR 4 seq for 96997 (376c0a70) and 96998 (6948937e), after
+96928. Use compare_profiles.py base-4-seq-raw folded-4-seq-raw
+--require-raw. No timing eligibility.
+
+Local test.coverage 96977 (6948937e, baseline CPU build) passed
+1860 unit and 21 integration tests, three skipped, line coverage
+92.07% (6468 statements, 513 missed).
