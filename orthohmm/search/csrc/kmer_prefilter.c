@@ -175,7 +175,12 @@ static inline __m512i scan_scores(__m512i value, __m512i incoming) {
      * Seed that byte before the scan; if it saturates, its local maximum
      * remains visible to the full-width retry. */
     value = _mm512_mask_adds_epi8(value, 1, value, incoming);
-    __m512i best = _mm512_max_epi8(value, _mm512_setzero_si512());
+    /* A two-byte suffix is empty, the current byte, or the pair.
+     * Reuse the pair sum as the first level of the prefix scan. */
+    __m512i pair = _mm512_adds_epi8(value, _mm512_bslli_epi128(value, 1));
+    __m512i best = _mm512_max_epi8(pair, value);
+    best = _mm512_max_epi8(best, _mm512_setzero_si512());
+    value = pair;
     /* Four independent 16-byte scans use lane-local shifts. The two
      * merge steps broadcast only the preceding segment's last byte. */
 #define SCAN_SHIFT(n) do { \
@@ -183,7 +188,6 @@ static inline __m512i scan_scores(__m512i value, __m512i incoming) {
     best = _mm512_max_epi8(best, _mm512_adds_epi8(value, left)); \
     value = _mm512_adds_epi8(value, _mm512_bslli_epi128(value, n)); \
 } while (0)
-    SCAN_SHIFT(1);
     SCAN_SHIFT(2);
     SCAN_SHIFT(4);
     SCAN_SHIFT(8);

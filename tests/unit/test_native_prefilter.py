@@ -291,6 +291,21 @@ def test_carry_into_first_byte(extension, boundary):
     assert actual == 126 + max(0, boundary)
 
 
+@pytest.mark.parametrize("start", [0, 15, 16, 31, 63, 64])
+@pytest.mark.parametrize("first,second,peak", [
+    (-128, -128, 0), (-128, 11, 11), (8, -4, 8), (6, 11, 17),
+    (125, 1, 126), (126, 1, 127), (127, 127, 254),
+])
+def test_extension_pair_suffix(extension, start, first, second, peak):
+    q = np.zeros(66, dtype=np.uint8)
+    t = np.zeros_like(q)
+    t[start:start+2] = [1, 2]
+    matrix = np.full((20, 20), -4, dtype=np.int8)
+    matrix[0, 1] = matrix[1, 0] = first
+    matrix[0, 2] = matrix[2, 0] = second
+    assert extension(q.ctypes.data, len(q), t.ctypes.data, len(t), matrix.ctypes.data) == peak
+
+
 @pytest.mark.parametrize("peak", [126, 127, 128, 254])
 def test_extension_carry_and_reset(extension, peak):
     q = np.zeros(512, dtype=np.uint8)
