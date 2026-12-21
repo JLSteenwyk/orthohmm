@@ -35,6 +35,12 @@ int32_t hmm_have_avx2(void) {
 
 #define NEG_INF (-1000000)
 
+#if defined(__AVX512VBMI__) && defined(__AVX512VL__) && defined(__AVX512BW__) && !defined(HMM_DISABLE_VBMI)
+#define HMM_VBMI_LOOKUP 1
+#else
+#define HMM_VBMI_LOOKUP 0
+#endif
+
 static inline int32_t max3(int32_t a, int32_t b, int32_t c) {
     int32_t m = a;
     if (b > m) m = b;
@@ -951,12 +957,18 @@ static void hmm_viterbi_batch8_avx2(
     const __m256i v_tdd = _mm256_set1_epi32(t_dd);
     const __m256i v_zero = _mm256_setzero_si256();
 
-    /* Per-profile-row: pre-widen emit + insert tables to int32[32] padded.
-     * Index 20 holds (0, -1) as sentinel for unknown/past-end letters. */
+    /* Index 20 holds (0, -1) for unknown or past-end letters. Only 20
+     * bytes belong to each table, including the final row of a profile. */
+#if HMM_VBMI_LOOKUP
+    const __mmask32 amino_acids = (1u << 20) - 1;
+    const __m256i insert_table = _mm256_mask_loadu_epi8(
+        _mm256_set1_epi8(-1), amino_acids, insert_emit);
+#else
     int32_t emit32[32] __attribute__((aligned(32)));
     int32_t iemit32[32] __attribute__((aligned(32)));
     for (int a = 0; a < 20; a++) iemit32[a] = (int32_t)insert_emit[a];
     for (int a = 20; a < 32; a++) iemit32[a] = -1;
+#endif
 
     /* Per-lane banding. Each lane's band is centered on its own
      * proportional diagonal j_center = i*T_lane/L, half-width bw.
@@ -982,8 +994,12 @@ static void hmm_viterbi_batch8_avx2(
 
     for (int32_t i = 1; i <= L; i++) {
         const int8_t* emit_row_i8 = match_emit + (i - 1) * 20;
+#if HMM_VBMI_LOOKUP
+        const __m256i match_table = _mm256_maskz_loadu_epi8(amino_acids, emit_row_i8);
+#else
         for (int a = 0; a < 20; a++) emit32[a] = (int32_t)emit_row_i8[a];
         for (int a = 20; a < 32; a++) emit32[a] = 0;
+#endif
 
         /* Per-lane j_center = (i * T) / L, j_lo/j_hi = center ± bw,
          * clamped to [1, T]. SIMD doesn't have integer division, so the
@@ -1043,9 +1059,16 @@ static void hmm_viterbi_batch8_avx2(
             __m256i letters = _mm256_load_si256(
                 (const __m256i*)&targets_packed[(j - 1) * 8]);
 
-            /* Gather 8 emissions — table is only 128 bytes so stays hot in L1 */
+#if HMM_VBMI_LOOKUP
+            /* Each lane's low byte indexes a signed emission in the register. */
+            __m256i m_bytes = _mm256_permutexvar_epi8(letters, match_table);
+            __m256i i_bytes = _mm256_permutexvar_epi8(letters, insert_table);
+            __m256i m_emit = _mm256_srai_epi32(_mm256_slli_epi32(m_bytes, 24), 24);
+            __m256i i_emit = _mm256_srai_epi32(_mm256_slli_epi32(i_bytes, 24), 24);
+#else
             __m256i m_emit = _mm256_i32gather_epi32(emit32,  letters, 4);
             __m256i i_emit = _mm256_i32gather_epi32(iemit32, letters, 4);
+#endif
 
             /* M[i,j] = max(Mp[j-1]+tMM, Ip[j-1]+tIM, Dp[j-1]+tDM, 0) + m_emit */
             __m256i m1 = _mm256_add_epi32(Mp[j-1], v_tmm);

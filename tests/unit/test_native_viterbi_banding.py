@@ -12,7 +12,7 @@ import pytest
 from orthohmm.search import viterbi
 
 
-@pytest.fixture(scope="module", params=("full", "boundary"))
+@pytest.fixture(scope="module", params=("full", "boundary", "gather"))
 def compiled_kernel(tmp_path_factory, request):
     compiler = shutil.which("gcc")
     if sys.platform != "linux" or compiler is None:
@@ -20,6 +20,8 @@ def compiled_kernel(tmp_path_factory, request):
     source = Path(viterbi.__file__).parent / "csrc/hmm_viterbi.c"
     library = tmp_path_factory.mktemp("banding_kernel") / "hmm_viterbi.so"
     flags = ["-DHMM_VITERBI_BOUNDARY_CLEAR_ONLY=1"] if request.param == "boundary" else []
+    if request.param == "gather":
+        flags.append("-DHMM_DISABLE_VBMI=1")
     subprocess.run([compiler, "-O3", "-fopenmp", "-shared", "-fPIC", "-march=native", *flags,
                     str(source), "-o", str(library)], check=True, capture_output=True)
     lib = ctypes.CDLL(str(library))
@@ -85,6 +87,27 @@ def test_missing_recurrence_export_does_not_silently_fall_back(monkeypatch):
     monkeypatch.setattr(viterbi, "_load_c_hmm", lambda: (SimpleNamespace(batch_hmm_viterbi_multipair_avx2_c=object()), True))
     with pytest.raises(RuntimeError, match="recurrence mode not available"):
         viterbi.batch_viterbi_multipair_c(*([None] * 9), 64, band_center_mode="recurrence")
+
+
+def test_signed_tables_and_wide_scores(compiled_kernel, monkeypatch):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    length = 300
+    rng = np.random.default_rng(43)
+    emissions = rng.integers(-128, 128, (length, 20), dtype=np.int8)
+    emissions[:, 0] = 127
+    insert = rng.integers(-128, 0, 20, dtype=np.int8)
+    targets = rng.integers(0, 21, (16, length), dtype=np.uint8)
+    targets[0] = 0
+    targets[1] = 20
+    data = (emissions, insert, np.array([0, -12, -12, -1, -3, -1, -3], dtype=np.int32),
+            np.zeros(1, dtype=np.int64), np.array([length], dtype=np.int32), targets.ravel(),
+            np.arange(16, dtype=np.int64) * length, np.full(16, length, dtype=np.int32),
+            np.array([(0, t) for t in range(16)], dtype=np.int32))
+    expected = viterbi.batch_viterbi_c(*data, 64, n_threads=1)
+    assert expected[0] == 127 * length and expected[1] == 0
+    actual = viterbi.batch_viterbi_multipair_c(*data, 64, n_threads=4)
+    np.testing.assert_array_equal(actual, expected)
 
 
 @pytest.mark.parametrize("band", [0, 1, 64])
