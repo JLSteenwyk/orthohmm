@@ -1,0 +1,182 @@
+"""Linux development diagnostic. Do not use instrumented times in the final panel."""
+import argparse
+from collections import defaultdict
+from functools import wraps
+import hashlib
+import json
+import multiprocessing
+import os
+from pathlib import Path
+import sys
+from time import perf_counter, process_time
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1048576), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def inputs(archive, size):
+    if size == 3:
+        source = archive / "benchmarks/results/orthohmm_generations_20261022_v2/input"
+        plan = archive / "manuscript/hmm_frontier_20261020/assets_speed/plan.json"
+        rows = json.loads(plan.read_text())["input"]
+        expected = {Path(r["path"]).name: r["sha256"] for r in rows}
+    else:
+        source = archive / "benchmarks/results/orthofinder_v3_diamond/input"
+        run = {4: "01", 8: "03", 12: "08"}[size]
+        panel = archive / "benchmarks/results/threadripper_scaling_v1"
+        phy = panel / ("run_" + run) / "orthohmm_satellite_v2/orthohmm_phylogeny"
+        rows = json.loads((phy / "provenance_manifest.json").read_text())["input_proteomes"]
+        expected = {r["filename"]: r["sha256"] for r in rows}
+    if len(expected) != size or any(Path(x).name != x for x in expected):
+        raise ValueError("invalid source manifest")
+    for name, checksum in expected.items():
+        if digest(source / name) != checksum:
+            raise ValueError(f"unexpected input: {name}")
+    return source, expected
+
+
+def pin_cores(count):
+    cores = {}
+    for cpu in sorted(os.sched_getaffinity(0)):
+        topology = Path(f"/sys/devices/system/cpu/cpu{cpu}/topology")
+        key = (topology / "thread_siblings_list").read_text().strip()
+        cores.setdefault(key, cpu)
+    cpus = list(cores.values())[:count]
+    if len(cpus) != count:
+        raise RuntimeError(f"Only {len(cpus)} physical cores available")
+    os.sched_setaffinity(0, cpus)
+    return cpus
+
+
+def evidence(hit):
+    def fingerprint(array):
+        return hashlib.sha256(memoryview(array).cast("B")).hexdigest()
+    return {k: fingerprint(getattr(hit, k))
+            for k in ("target_indices", "query_indices", "scores", "evalues")}
+
+
+def instrument(directory):
+    import orthohmm.search.engine as engine
+    import orthohmm.phylogeny_pipeline as phy
+
+    # Workers inherit the wrappers via fork. Each process writes its own trace.
+    def emit(**row):
+        with (directory / f"{os.getpid()}.jsonl").open("a") as log:
+            log.write(json.dumps(row, sort_keys=True) + "\n")
+
+    def wrap(fn, stage):
+        @wraps(fn)
+        def measure(*args, **kwargs):
+            start, cpu = perf_counter(), process_time()
+            value = fn(*args, **kwargs)
+            record = dict(stage=stage, seconds=perf_counter()-start)
+            if stage == "_run_to_file":
+                record.update(stage=args[2], family=args[1].stem)
+            elif stage not in ("reconcile_gene_tree", "_root_external_gene_tree"):
+                record["cpu"] = process_time()-cpu
+            if stage == "_filter_significant_indexed":
+                record.update(query=value.query_species, target=value.target_species,
+                              count=value.candidate_count, kept=len(value.scores),
+                              candidates=evidence(args[0]), hits=evidence(value))
+            emit(**record)
+            return value
+        return measure
+
+    cls = engine.SpeciesSequences
+    cls.from_fasta = staticmethod(wrap(cls.from_fasta, "parse_encode"))
+    for stage in ("prepare_kmer_index", "prefilter_candidates", "build_profiles_batch",
+                  "batch_viterbi_score", "batch_viterbi_multipair_c", "batch_viterbi_c",
+                  "_filter_significant_indexed"):
+        setattr(engine, stage, wrap(getattr(engine, stage), stage))
+    for stage in ("_run_to_file", "reconcile_gene_tree", "_root_external_gene_tree"):
+        setattr(phy, stage, wrap(getattr(phy, stage), stage))
+
+
+def summarize(directory, size):
+    sums = defaultdict(lambda: dict(calls=0, seconds=0.0))
+    pairs = {}
+    for path in directory.glob("*.jsonl"):
+        with path.open() as f:
+            for line in f:
+                row = json.loads(line)
+                entry = sums[row["stage"]]
+                entry["calls"] += 1
+                entry["seconds"] += row["seconds"]
+                if "cpu" in row:
+                    entry["cpu"] = entry.get("cpu", 0) + row["cpu"]
+                if "hits" in row:
+                    key = (row["query"], row["target"])
+                    if key in pairs:
+                        raise ValueError("duplicate pair")
+                    pairs[key] = {k: row[k] for k in ("count", "kept", "candidates", "hits")}
+    names = {q for q, _ in pairs}
+    if len(names) != size or set(pairs) != {(q, t) for q in names for t in names}:
+        raise ValueError("missing directed comparisons")
+    if not any(k.startswith("batch_viterbi") for k in sums):
+        raise ValueError("no CPU scoring observed")
+    return dict(summed_worker_times=sums, comparisons=[
+        dict(query=q, target=t, **pairs[q, t]) for q, t in sorted(pairs)])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("size", type=int, choices=(3, 4, 8, 12))
+    parser.add_argument("mode", choices=("seq", "phy"))
+    parser.add_argument("--cores", type=int, default=32)
+    args = parser.parse_args()
+    if multiprocessing.get_start_method() != "fork":
+        parser.error("Linux fork workers required for diagnostic hooks")
+    cpus = pin_cores(args.cores)
+    source, hashes = inputs(args.archive.resolve(), args.size)
+    root = args.output.resolve()
+    root.mkdir()
+    for sub in ("input", "out", "trace"):
+        (root / sub).mkdir()
+    for name in hashes:
+        (root / "input" / name).symlink_to(source / name)
+    os.environ["CUDA_VISIBLE_DEVICES"] = ""
+    import orthohmm
+    from orthohmm.orthohmm import main as cli
+
+    instrument(root / "trace")
+    package = Path(orthohmm.__file__).resolve().parent
+    flags = [str(root / "input"), "-o", str(root / "out"), "-c", str(args.cores),
+             "--threads_per_worker", "4", "--accuracy_profile", "high_sensitivity",
+             "--search_result_order", "canonical", "--clustering", "leiden",
+             "--cpm_resolution", "0.1", "--stop", "infer",
+             "--metrics_json", str(root / "metrics.json")]
+    if args.mode == "phy":
+        flags += ["--phylogeny", "reconcile", "--species_tree_mode", "infer",
+                  "--aligner", "mafft", "--tree_builder", "FastTree",
+                  "--phylogeny_candidates", "satellite_v2", "--phylogeny_root_rule",
+                  "species_overlap", "--phylogeny_pair_rule", "positive_paralogy",
+                  "--species_tree_rooting", "min_variance"]
+    manifest = dict(package=str(package), inputs=hashes, cpus=cpus, flags=flags,
+                    python=sys.executable, job=os.getenv("SLURM_JOB_ID"),
+                    load=os.getloadavg(), code={str(p.relative_to(package)): digest(p)
+                    for p in package.rglob("*") if p.suffix in (".py", ".so")})
+    (root / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    sys.argv = ["orthohmm", *flags]
+    try:
+        cli(flags)
+    except SystemExit as exc:
+        if exc.code not in (0, None):
+            raise
+    metrics = json.loads((root / "metrics.json").read_text())
+    if metrics["status"] != "complete":
+        raise RuntimeError("CLI did not finish")
+    report = summarize(root / "trace", args.size)
+    if sum(r["count"] for r in report["comparisons"]) != metrics["counts"]["search_candidates"]:
+        raise ValueError("candidate count changed")
+    (root / "profile.json").write_text(json.dumps(report, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

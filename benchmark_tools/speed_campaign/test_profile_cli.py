@@ -1,0 +1,62 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+
+import numpy as np
+
+from profile_cli import evidence, inputs, summarize
+
+
+class ProfileChecks(unittest.TestCase):
+    def setUp(self):
+        workspace = TemporaryDirectory()
+        self.addCleanup(workspace.cleanup)
+        self.root = Path(workspace.name)
+
+    def test_digests_change_for_scores_and_order(self):
+        hit = SimpleNamespace(target_indices=np.array([0, 1]), query_indices=np.zeros(2),
+                              scores=np.array([3., 2.]), evalues=np.zeros(2))
+        expected = evidence(hit)
+        hit.scores[0] = np.nextafter(3., 4.)
+        self.assertNotEqual(expected["scores"], evidence(hit)["scores"])
+        hit.target_indices[:] = [1, 0]
+        self.assertNotEqual(expected["target_indices"], evidence(hit)["target_indices"])
+
+    def test_require_complete_pair_set_and_actual_backend(self):
+        rows = [dict(stage="_filter_significant_indexed", seconds=0.5, query=q, target=t,
+                     count=1, kept=0, hits={}, candidates={}) for q in "AB" for t in "AB"]
+
+        def report(records):
+            (self.root / "1.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records))
+            return summarize(self.root, 2)
+
+        with self.assertRaisesRegex(ValueError, "CPU scoring"):
+            report(rows)
+        rows.insert(0, dict(stage="batch_viterbi_c", seconds=1.0, cpu=2.0))
+        with self.assertRaisesRegex(ValueError, "missing"):
+            report(rows[:-1])
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            report(rows + rows[1:2])
+        result = report(rows[::-1])
+        self.assertEqual(result["comparisons"][0]["query"], "A")
+        self.assertEqual(result["summed_worker_times"]["batch_viterbi_c"]["cpu"], 2.)
+
+    def test_changed_inputs_rejected(self):
+        source = self.root / "benchmarks/results/orthohmm_generations_20261022_v2/input"
+        source.mkdir(parents=True)
+        plan = self.root / "manuscript/hmm_frontier_20261020/assets_speed/plan.json"
+        plan.parent.mkdir(parents=True)
+        files = []
+        for i in range(3):
+            path = source / f"{i}.faa"
+            path.write_text("changed")
+            files.append(dict(path=str(path), sha256="0"*64))
+        plan.write_text(json.dumps({"input": files}))
+        with self.assertRaisesRegex(ValueError, "unexpected input"):
+            inputs(self.root, 3)
+
+
+if __name__ == "__main__":
+    unittest.main()
