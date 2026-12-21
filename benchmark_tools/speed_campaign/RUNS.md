@@ -412,3 +412,63 @@ participants, modified products or inputs. Review every primary precision
 and recall delta and reject F1 losses above 0.005 on either primary QfO
 endpoint, irrespective of supporting scores. These are development screens,
 not independent end-to-end validation. No aligner promoted.
+
+### CLI diagnostics with huge pages disabled for NumPy
+
+All profiles use NUMPY_MADVISE_HUGEPAGE=0 here. Four-proteome frozen
+repeat 96150 took 2946.46 wall s (29365.60 user + 3556.50 system s;
+4.660 GiB peak process-tree RSS). Search, profile expansion and phylogeny
+were 901.26, 348.98 and 1656.40 wall s. compare_profiles.py with
+--allow-legacy against 96112 matched 16 directed comparisons, 29041192
+candidates, 1315469 hits and 11870 files; expansion score traces were
+not yet enabled. Same limitation for 96110 vs 96376.
+
+For each build below run compare_profiles.py base-3-phy-nohp
+BUILD-3-phy-nohp **without** --allow-legacy. All six matched 96376
+on nine directed comparisons, 1458013 candidates, 20495 hits, expansion
+pair IDs and raw scores (111317 + 1761), and 620 files. MAFFT and FastTree
+were unchanged throughout. Single profiles, neither paired replicates nor
+a basis to select by wall time. CPU = user + system seconds. Process-tree
+RSS includes shared pages; do not compare it to cgroup memory peaks.
+
+| Job | Build | Wall s | CPU s | Search CPU s | Expansion CPU s | RSS GiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 96376 | base | 133.81 | 997.29 | 300.79 | 153.77 | 3.408 |
+| 96202 | encoder | 63.85 | 762.49 | 272.04 | 126.56 | 3.412 |
+| 96227 | combined | 101.14 | 792.85 | 159.95 | 122.64 | 3.418 |
+| 96312 | prefilter | 121.25 | 868.39 | 199.89 | 141.18 | 3.389 |
+| 96368 | wide16 | 123.28 | 781.51 | 128.01 | 132.14 | 3.442 |
+| 96406 | bounded | 101.20 | 738.11 | 127.31 | 128.57 | 3.405 |
+| 96443 | narrow32 | 89.29 | 705.30 | 102.81 | 127.53 | 3.429 |
+
+Local make test.coverage (96507) for 24d4ab7a with baseline CPU kernels:
+1654 unit and 21 integration passed, three skipped, line coverage 91.85%.
+
+### Reduce SIMD work on heterogeneous targets
+
+Hypothesis: fixed 32-lane packing leaves long targets for scalar scoring.
+Use the narrow32 commands above with reference 24d4ab7a. Reject padding
+the last 3-31 targets unconditionally (96508-10): CPU time fell on both
+bacterial samples but rose by 41% and 48% on the two eukaryotic samples.
+Source digest 8cdbcd23513396e3aa3b319146b93b14a4b5ec5c772a2908490abaf2ebd9685a.
+
+Instead minimize expected total band union over length-sorted batches.
+The score bands themselves are unchanged. Data: batching_pairs.tsv,
+alternating order starting with reference. Real-proteome trials use
+viterbi_proteomes.py; ratios are median candidate/reference. 96511-16
+use the prototype (digest ada31489fd8c100338da955dc59c9fc1b1a3b405a7ac9fc87b56eab9a4607ebf);
+96527 uses 0ebf0a7c after naming the stack bound and simplifying the
+count guard. All scores checked against independent scalar execution.
+
+| Job | Threads | Queries/direction | CPU ratios, in input order | Wall ratios, in input order |
+| --- | ---: | ---: | --- | --- |
+| 96511 | 4 | 160 | .968 .868 .953 .958 | .978 .867 .939 1.368 |
+| 96514 | 1 | 160 | .911 .794 .958 .932 | .911 .792 .957 .933 |
+| 96516 | 4 | 320 | .856 .867 .946 .972 | .926 .998 .758 .941 |
+| 96527 | 4 | 160 | .872 .795 .919 .947 | .918 .788 .923 .948 |
+
+The initial fourth wall-time reversal did not recur; the host is shared.
+Not a claim of consistent wall-time benefit. Synthetic kernel_trial.py
+(96512) and narrow_stress.py (96513) matched 9212 and 20473 pairs.
+413 focused tests passed, two skipped, including guard regions and
+saturated partial groups. Retain for CLI validation (96529).
