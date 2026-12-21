@@ -3242,3 +3242,179 @@ ARCHIVE qcov-97803.json --replay qret-97593 qsret-97594. Left will be
 the alternative alignment replay; right remains the historical Phy
 control. Supporting evidence only. 135 campaign tests on 03a733c1 and
 41 replay-environment tests passed.
+
+### Filter crossover design
+
+Initial pair trials of three exact filtering proposals showed substantial
+host variability and conflicting directions. Screen all three against
+native 03a733c1 across 12 development proteomes rather than selecting
+the best single comparison. These are process CPU microbenchmarks, not
+end-to-end estimates or accuracy evaluations.
+
+filter_crossover.py ARCHIVE NEW_DIR REF MASK FIRST LANE with native
+restart17. Compile like prefilter_trial.py. REF kmer_prefilter.c SHA256
+20d97c3fee40e240e20d8e7f0c77305d1b26aeb3c50f3624a54d8da25fe510a0.
+All edits relative to REF, independent, unchanged data buffers and
+scalar fallbacks. Scratch variants:
+
+- MASK 23b96ce7dfbacad451804ffa5af22bd63a3163c256bf4a7754216991f907ae65:
+  compare 32 int16 counts to max(cutoff, 0) in one AVX-512 instruction,
+  masking short tails. Extract set bits in order with ctz; keep tie rule.
+- FIRST 8fca86ebe81cbb0fcd947b98f45b03578680a58b3a72b46308625ddd3ab17b44:
+  on entry to scan_scores add incoming to value byte 0 with signed
+  saturation. Remove final high-half value merge and incoming update.
+- LANE 15225c7c1f30b4194214e5c79e55a49d44279c0d7b6ecd882ac397892db566f3:
+  instead update best with max(best, maskz_adds_epi8(0xffff, value,
+  incoming)) after the four local shifts, before odd-lane merge.
+  Omit the same final steps as FIRST.
+
+Use targets at offsets +5 then -5 in filename order. Run first one
+thread forward then four reverse, 8 blocks of 96 interleaved queries
+per input. Use a balanced four-treatment order, each arm twice in every
+position within input. If any candidate shows lower total CPU and
+median within-proteome ratio below .98 on both, repeat in complementary
+directions before considering adoption. Otherwise reject. Require all
+ordered candidate IDs and offsets to match. No overlapping job in this
+experiment series. Host is shared; separate 97128 is not eligible timing.
+
+### Initial filter comparisons
+
+Apply each patch independently to 03a733c1, for example
+`patch --quiet -o MASK "$REF" filter_mask.patch`. Reconstructed all
+three and verified the hashes above. extension_stress.py C_FILE DEST,
+with and without --packed: FIRST 97815/16, LANE 97817/18, all 50000
+scalar comparisons per run passed, 11374 and 15586 saturations,
+respectively. No changes to extension scoring in MASK.
+
+prefilter_trial.py ARCHIVE REF VARIANT NEW_DIR --threads T --count N,
+--reverse for R, 4 alternating pairs, index prepared outside timing.
+Matched ordered IDs and offsets for every call. Candidate/reference
+median paired CPU ratios. Overlapping samples. N capped by proteome size.
+
+| Job | Trial | N | T | Order | Bacteria | OrthoBench |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| 97810 | MASK | 960 | 1 | F | 1.0395 | .9644 |
+| 97811 | MASK | 1920 | 4 | R | 1.0842 | .9537 |
+| 97812 | MASK | 1920 | 4 | F | .9853 | .8393 |
+| 97820 | FIRST | 1920 | 4 | F | .9334 | .9688 |
+| 97822 | LANE | 1920 | 4 | F | .9896 | .8748 |
+| 97823 | LANE | 1920 | 4 | R | 1.0641 | 1.0467 |
+| 97824 | FIRST | 1920 | 4 | R | .8151 | .9414 |
+| 97827 | MASK | 3840 | 4 | R | .9431 | 1.0505 |
+| 97828 | MASK | 3840 | 4 | F | .9108 | .9634 |
+
+97811 OrthoBench ratios ranged from .882 to 1.265. Treat these as
+screening only. 97829/97830 are the planned balanced crossover runs.
+In each, compute the CPU ratio within each proteome by summing its
+eight block times for each arm, then take the median of those twelve
+ratios. Also report the ratio of CPU sums over all 96 blocks.
+
+### Crossover outcome and carry validation
+
+97829/97830 then complementary 97849/97850. See filter_crossover.tsv
+for per-direction sums. Read back all four reports against input and
+source hashes, schedule, settings and per-block CPU times. Reproduced
+the ratios below from the exported table. 9216 queries per job. Identical
+candidate and offset hashes across thread counts on all 96 blocks for
+each direction (910058 candidates forward, 911300 reverse). All four
+arms in each block matched elementwise.
+
+| Job | Threads | Direction | MASK | FIRST | LANE |
+| --- | ---: | --- | --- | --- | --- |
+| 97829 | 1 | F | .9866 / .9871 | .9253 / .9233 | .9386 / .9497 |
+| 97830 | 4 | R | .9465 / .9559 | .9359 / .9450 | .9522 / .9563 |
+| 97849 | 4 | F | 1.0099 / 1.0064 | .9863 / .9696 | .9832 / .9870 |
+| 97850 | 1 | R | .9757 / .9963 | .9684 / .9752 | .9671 / .9804 |
+
+Cells: ratio of CPU totals / median of twelve within-direction CPU
+ratios. MASK missed the initial gate. Both carries advanced; only FIRST
+met the same criterion in both complementary comparisons. FIRST reduced
+CPU in 10, 12, 7 and 9 of 12 directions respectively. It is not a
+universal gain. Retain FIRST for whole-CLI verification, not MASK or
+LANE. These alternatives share subsets; do not combine or use the
+individual blocks for significance tests.
+
+025fe44a adds a comment to FIRST, no buffer changes. A nonnegative
+carry affects only suffixes starting at byte zero. Seeding it there
+reproduces the scalar first step before the remaining scan. A saturating
+result still reaches the accumulated maximum and triggers the original
+full-width retry. Recompile filter_carry_check.c separately against
+03a733c1 and 025fe44a csrc with GCC -I DIR -O2 -fopenmp -march=native
+-fsanitize=address,undefined -fno-sanitize-recover=all. 97852/97853,
+one core each. All 8323072 initial states (carry 0..126, all signed
+first and second bytes with fixed resets and sublane probes) matched
+through the first saturation, with 3218815 requiring retry on each.
+No sanitizer findings. This checks retry detection; the full-width
+result itself is checked by extension_stress.py and the application
+tests. New boundary cases passed on both versions; 296 focused passes
+on the candidate.
+
+### Distinguish the two historical QfO order experiments
+
+The September candidate-only experiment (candidate_hit_order_policy.py,
+qfo_order_replay_readback_22328.json, qfo_canonical_comparison_20260927)
+lexsorts gene pairs for candidate expansion. Only two groups replaced.
+Its unchanged VGNC and SwissTrees F1 values do NOT establish invariance to
+the current CLI canonical collection option.
+
+October run_canonical_downstream.py sorts complete query/target filename
+blocks before graph construction, retaining within-block order as in
+_collect_search_hit_arrays. See canonical_qfo_stage_membership_contrast_20261014
+and canonical_qfo_native_contrast_frozen_20261014: the first retained
+partition already differs. This is a downstream replay, not a fresh
+search. Do not attribute all differences to a particular mechanism.
+
+97857 failed at import; 97859 in e55ea301 replay environment, adding
+speed_campaign to sys.path, one core. In benchmarks/results use
+canonical_qfo_scoring_recovery_r1_v1_20261014 and
+canonical_downstream_r1_v1_20261014/QfO/canonical/native/orthohmm_phylogeny.
+Pin results.json a0868cd292420b8b9ac1b0daf29151c8f67bd767d6a4e541f48e19bcf35890b2,
+scoring_preflight.json 6b5cc2868e69c43e0d44854e08cc6099b415e3ddb851a7c441b0fa7eb65d9150,
+provenance_manifest.json bdc912ebb214d5280d7df85c9dc40d0ebb95511a273f294b8393e1eb9f7a6d48.
+Matched saved native summary to provenance, written, submitted and
+retained counts all 5953050. Check stage.filtered_pairs and use
+qfo_coverage.verify_conversion with the native pair file and preflight
+plus its stage. replay_qfo.audit_scores with qfo_scoring, stage
+participant, submitted count and results.scores verified all endpoints.
+
+| October | Precision | Recall | F1 | F1 points vs 97559 |
+| --- | ---: | ---: | ---: | ---: |
+| VGNC | .999340 | .822052 | .902068 | +.0378 |
+| SwissTrees | .954648 | .736255 | .831348 | -.2166 |
+| TreeFam-A | .959331 | .453406 | .615778 | +.0914 |
+
+GO .49023637 (84021), EC .96538176 (118067), FAS .76372471
+(176307 sampled). SwissTrees recall -.3086 points, precision -.0529.
+The 16-core historical run reused 20528 tree checkpoints. Accuracy
+context only, no timing. The scheduled historical-candidate alignment
+screen is not a substitute for comparing policies on matched canonical
+candidates before a default change. Neither order experiment is
+evidence of a score change caused by the CPU optimizations.
+
+### CLI readback of application 025fe44a
+
+Native 97851 parity-97851 was built immediately before commit, 97855
+seq18-97855 from a clean 025fe44a checkout. files_in inventories match
+except for the unused CUDA binary (CUDA disabled); identical Python
+and CPU kernels, kmer_prefilter.so SHA256
+76a98faa69220dcbaea1c1ecdc8a85c8a6631b25c2a40becb4846359dc0538dd.
+Both use canonical high sensitivity, four threads per search worker.
+compare_profiles.py --require-raw vs 32-core 376c0a70 controls and
+panel_check.validate. No differing or reordered scientific outputs.
+
+- 97851 four-core bacterial Phy vs base-3-phy-raw: 9 comparisons,
+  1458013 scored candidates, 20495 hits, both expansion passes, 620
+  selected files and 1424-file inventory equal. Wall 99.35 s, CPU
+  286.86 s, search 9.79 s, expansion 2.47 s, Phy 85.88 s, sampled
+  peak process RSS .598 GiB.
+- 97855 eight-core Seq vs base-4-seq-raw: 16 comparisons, 29041192
+  scored candidates, 1315469 hits, both expansion passes and all
+  eight files equal. Wall 221.73 s, CPU 1501.93 s, search 177.53 s,
+  expansion 31.74 s, sampled peak process RSS .779 GiB.
+
+Correctness diagnostics at different core counts, not timing replicates.
+97854 clean portable CPU CI: 1919 unit tests, 3 skips, 21 integration
+passes, 5966/6476 lines (92.12%). 138 campaign tests passed on the clean
+native build. Historical GitHub research run 50800630003 for b6807dde
+failed fetching the Microsoft Ubuntu repository (HTTP 403) before tests;
+retry of only the failed job passed, attempt 2. Not CI for 025fe44a.

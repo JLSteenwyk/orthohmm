@@ -1,0 +1,9 @@
+--- a/orthohmm/search/csrc/kmer_prefilter.c
++++ b/orthohmm/search/csrc/kmer_prefilter.c
+@@ -173,0 +174 @@
++    value = _mm512_mask_adds_epi8(value, 1, value, incoming);
+@@ -196,3 +197 @@
+-    best = _mm512_max_epi8(best, _mm512_adds_epi8(value, left));
+-    value = _mm512_adds_epi8(value, _mm512_maskz_permutexvar_epi8(high, idx, value));
+-    return _mm512_max_epi8(best, _mm512_adds_epi8(value, incoming));
++    return _mm512_max_epi8(best, _mm512_adds_epi8(value, left));
