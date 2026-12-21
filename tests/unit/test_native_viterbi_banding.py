@@ -60,6 +60,27 @@ def boundary_data():
     return emissions, insert, transitions, offsets, lengths, targets, target_offsets, target_lengths, pairs
 
 
+@pytest.mark.parametrize("length", [61, 63, 64, 65, 79, 80, 81])
+def test_workspace_tail_lengths(compiled_kernel, length, monkeypatch):
+    """End the final target exactly at the array boundary, with several work chunks."""
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    offsets = np.zeros(1, dtype=np.int64)
+    lengths = np.array([length], dtype=np.int32)
+    data = (np.full((length, 20), 4, dtype=np.int8), np.full(20, -1, dtype=np.int8),
+            np.array([0, -12, -12, -1, -1, -1, -1], dtype=np.int32),
+            offsets, lengths, np.zeros(length, dtype=np.uint8), offsets, lengths,
+            np.zeros((129, 2), dtype=np.int32))
+    expected = np.full(129, 4 * length, dtype=np.int32)
+    for use_avx2 in (False, True):
+        scores = viterbi.batch_viterbi_c(*data, 16, n_threads=4, use_avx2=use_avx2)
+        np.testing.assert_array_equal(scores, expected)
+    scores, retries = viterbi.batch_viterbi_int16_c(*data, 16, n_threads=4)
+    assert not retries
+    np.testing.assert_array_equal(scores, expected)
+    np.testing.assert_array_equal(viterbi.batch_viterbi_multipair_c(*data, 16, n_threads=4), expected)
+
+
 def test_maximum_band_is_unrestricted(compiled_kernel, boundary_data, monkeypatch):
     monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
     monkeypatch.setattr(viterbi, "_c_hmm_available", True)

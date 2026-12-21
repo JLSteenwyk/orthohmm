@@ -329,7 +329,8 @@ void batch_pair_align_c(
         tb_wss[t]    = (uint8_t*)malloc(max_cells * sizeof(uint8_t));
     }
 
-    #pragma omp parallel
+    /* Dynamic teams must not grow beyond the workspace probe. */
+    #pragma omp parallel num_threads(n_threads_actual)
     {
         int32_t tid = omp_get_thread_num();
         int32_t* score_ws = score_wss[tid];

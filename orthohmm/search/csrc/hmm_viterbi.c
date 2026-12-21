@@ -284,7 +284,7 @@ static int32_t hmm_viterbi_one_avx2(
         const int8_t* emit_row_i8 = match_emit + (i - 1) * 20;
         /* Pre-compute per-j match emission into a scratch array so the SIMD
          * inner loop can do straight loads (gather is slow on most x86). */
-        for (int32_t j = j_lo - 1; j <= j_hi; j++) {
+        for (int32_t j = j_lo - 1; j < j_hi; j++) {
             int32_t ai = target_i32[j];
             m_emit_scratch[j] = (ai < 20) ? (int32_t)emit_row_i8[ai] : 0;
         }
@@ -457,7 +457,7 @@ static int32_t hmm_viterbi_one_avx2_i16(
         }
 
         const int8_t* emit_row_i8 = match_emit + (i - 1) * 20;
-        for (int32_t j = j_lo - 1; j <= j_hi; j++) {
+        for (int32_t j = j_lo - 1; j < j_hi; j++) {
             uint8_t a = target_seq[j];
             m_emit_scr[j] = (a < 20) ? (int16_t)emit_row_i8[a] : (int16_t)0;
         }
@@ -571,7 +571,8 @@ void batch_hmm_viterbi_c(
 
     int32_t ws_size = max_len + 2;
 
-    /* Allocate workspace once, outside parallel region */
+    /* With dynamic teams a later region can be larger than the probe.
+     * Bound each scoring team by its allocated workspace count. */
     int32_t n_threads_actual;
     #pragma omp parallel
     {
@@ -587,7 +588,7 @@ void batch_hmm_viterbi_c(
         }
     }
 
-    #pragma omp parallel
+    #pragma omp parallel num_threads(n_threads_actual)
     {
         int32_t tid = omp_get_thread_num();
         int32_t* Mp = all_ws[tid * 6 + 0];
@@ -669,7 +670,7 @@ void batch_hmm_viterbi_xdrop_c(
         for (int32_t s = 0; s < 6; s++)
             all_ws[t * 6 + s] = (int32_t*)calloc(ws_size, sizeof(int32_t));
 
-    #pragma omp parallel
+    #pragma omp parallel num_threads(n_threads_actual)
     {
         int32_t tid = omp_get_thread_num();
         int32_t* Mp = all_ws[tid * 6 + 0];
@@ -728,7 +729,8 @@ void batch_hmm_viterbi_avx2_c(
         if (plen > max_len) max_len = plen;
         if (tlen > max_len) max_len = tlen;
     }
-    int32_t ws_size = max_len + 16;  /* pad for SIMD tail reads */
+    /* Keep 16 tail elements, then round to aligned_alloc's 64-byte unit. */
+    size_t ws_size = ((size_t)max_len + 16 + 15) & ~(size_t)15;
 
     int32_t n_threads_actual = 1;
     #pragma omp parallel
@@ -742,7 +744,7 @@ void batch_hmm_viterbi_avx2_c(
         for (int32_t s = 0; s < 6; s++)
             all_ws[t * 6 + s] = (int32_t*)aligned_alloc(64, ws_size * sizeof(int32_t));
 
-    #pragma omp parallel
+    #pragma omp parallel num_threads(n_threads_actual)
     {
         int32_t tid = omp_get_thread_num();
         int32_t* Mp = all_ws[tid * 6 + 0];
@@ -808,7 +810,8 @@ void batch_hmm_viterbi_int16_c(
         if (plen > max_len) max_len = plen;
         if (tlen > max_len) max_len = tlen;
     }
-    int32_t ws_size = max_len + 32;
+    /* A multiple of 32 elements aligns both the int16 and int32 sizes. */
+    size_t ws_size = ((size_t)max_len + 32 + 31) & ~(size_t)31;
 
     int32_t n_threads_actual = 1;
     #pragma omp parallel
@@ -829,7 +832,7 @@ void batch_hmm_viterbi_int16_c(
 
     int32_t n_overflow = 0;
 
-    #pragma omp parallel reduction(+:n_overflow)
+    #pragma omp parallel num_threads(n_threads_actual) reduction(+:n_overflow)
     {
         int32_t tid = omp_get_thread_num();
         int16_t* Mp = ws16[tid * 6 + 0];
@@ -1437,7 +1440,7 @@ static int hmm_viterbi_batch32(
     int32_t band_width, __m512i* H, __m512i* D, __m256i* packed, int32_t* scores
 ) {
     int32_t shortest = INT16_MAX, longest = 0;
-    uint16_t pad[32], ends[32], quotients[32], remainders[32];
+    _Alignas(64) uint16_t pad[32], ends[32], quotients[32], remainders[32];
     for (int l = 0; l < 32; l++) {
         if (lens[l] > INT16_MAX) return 0;
         if (lens[l] < shortest) shortest = lens[l];
@@ -1455,7 +1458,7 @@ static int hmm_viterbi_batch32(
         pad[l] = (longest - lens[l]) / 2;
         ends[l] = pad[l] + lens[l];
     }
-    const __m512i start = _mm512_loadu_si512(pad);
+    const __m512i start = _mm512_load_si512(pad);
     const __m512i first = _mm512_add_epi16(start, _mm512_set1_epi16(1));
     const __m512i zero = _mm512_setzero_si512();
     /* Carry I and D with their return-to-match costs already included.
@@ -1464,9 +1467,9 @@ static int hmm_viterbi_batch32(
     const __m512i mi = _mm512_set1_epi16(max2(INT16_MIN, tr[1]-1+tr[3]));
     const __m512i md = _mm512_set1_epi16(max2(INT16_MIN, tr[2]+tr[5]));
     const __m512i ii_cost = _mm512_set1_epi16(1-tr[4]), dd = _mm512_set1_epi16(tr[6]);
-    const __m512i limit = _mm512_loadu_si512(ends);
-    const __m512i quotient = _mm512_loadu_si512(quotients);
-    const __m512i remainder = _mm512_loadu_si512(remainders);
+    const __m512i limit = _mm512_load_si512(ends);
+    const __m512i quotient = _mm512_load_si512(quotients);
+    const __m512i remainder = _mm512_load_si512(remainders);
     const __m512i divisor = _mm512_set1_epi16(L);
     int32_t bw = (band_width <= 0 || band_width > longest) ? longest : band_width;
     const __m512i width = _mm512_set1_epi16(bw);
@@ -1597,7 +1600,7 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
         run_starts[n_runs] = M;  /* sentinel */
     }
 
-    #pragma omp parallel
+    #pragma omp parallel num_threads(n_threads_actual)
     {
         int32_t tid = omp_get_thread_num();
         __m256i* Mp = ws[tid * 6 + 0];
