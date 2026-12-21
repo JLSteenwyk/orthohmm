@@ -21,7 +21,7 @@ from typing import List, Optional, Tuple
 
 import numpy as np
 
-from .matrices import FULL_CHAR_TO_IDX
+from .sequences import encode_sequence as _encode_sequence
 
 
 _pa_lib = None
@@ -75,14 +75,6 @@ def _load_pair_align():
     lib.pair_align_set_num_threads.argtypes = [ctypes.c_int32]
     _pa_lib = lib
     return _pa_lib
-
-
-def _encode_sequence(seq: str) -> np.ndarray:
-    """Encode a protein string to uint8 with 20 for unknown."""
-    out = np.empty(len(seq), dtype=np.uint8)
-    for i, c in enumerate(seq):
-        out[i] = FULL_CHAR_TO_IDX.get(ord(c), 20)
-    return out
 
 
 def center_star_msa(

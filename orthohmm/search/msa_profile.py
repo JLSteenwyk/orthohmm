@@ -15,7 +15,8 @@ from typing import List, Optional
 
 import numpy as np
 
-from .matrices import ALPHABET, ALPHABET_SIZE, FULL_CHAR_TO_IDX
+from .matrices import ALPHABET_SIZE
+from .sequences import encode_sequence
 from .msa_center_star import center_star_msa
 from .sequence_weights import (
     profile_sequence_weights, validate_profile_sequence_weighting,
@@ -50,11 +51,9 @@ def encode_alignment(aligned_seqs: List[str]) -> np.ndarray:
     enc = np.full((n, L), ALPHABET_SIZE, dtype=np.int8)  # 20 = gap/unknown
 
     for i, seq in enumerate(aligned_seqs):
-        for j, c in enumerate(seq):
-            if c == "-" or c == ".":
-                enc[i, j] = 20  # gap
-            else:
-                enc[i, j] = FULL_CHAR_TO_IDX.get(ord(c), 20)
+        if len(seq) > L:
+            raise IndexError("Alignment row exceeds first row length")
+        enc[i, :len(seq)] = encode_sequence(seq)
     return enc
 
 

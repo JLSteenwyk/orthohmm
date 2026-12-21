@@ -3,7 +3,15 @@ import numpy as np
 import pytest
 
 from orthohmm.search.matrices import MATRICES, get_background_freqs
-from orthohmm.search.msa_profile import compute_pssm
+from orthohmm.search.msa_profile import compute_pssm, encode_alignment
+
+
+def test_alignment_bytes_preserve_unknowns_and_row_padding():
+    rows = encode_alignment(["Ac-?.x", "aC\u03a9"])
+    assert rows.dtype == np.int8
+    np.testing.assert_array_equal(rows, [[0, 1, 20, 20, 20, 20]] * 2)
+    with pytest.raises(IndexError):
+        encode_alignment(["AA", "AAA"])
 
 
 def compare(msa, name="BLOSUM62", **kw):
