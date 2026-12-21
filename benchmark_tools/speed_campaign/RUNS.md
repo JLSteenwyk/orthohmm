@@ -608,3 +608,58 @@ defaults. Keep large for lower peak RSS at similar times on the full
 directed comparison. No claim of faster inference or a whole-pipeline
 memory reduction. 310 focused tests passed, two skipped. CLI 96625
 includes the two preceding alignment optimizations as well.
+
+### Vectorized local extension (5484f6ca)
+
+Job 96653: prefilter_breakdown.py ARCHIVE REF NEW_DIR inserts wall-clock
+probes in the bf731bd1 C source. One core, 480 evenly spaced queries per
+direction and panel. All passed at least one target. All ordered IDs and
+offsets matched the uninstrumented library. Seconds:
+
+| Panel / direction | K-mer counts | Cutoff | Extension and heap | Final sort | Extensions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Bacterial forward | .360 | .002 | 1.198 | .005 | 1120802 |
+| Bacterial reverse | .258 | .001 | .519 | .005 | 457422 |
+| OrthoBench forward | 3.364 | .019 | 7.492 | .006 | 2392320 |
+| OrthoBench reverse | 3.776 | .020 | 8.364 | .007 | 2400000 |
+
+Hypothesis: apply a parallel prefix scan to each of the three ungapped
+diagonals with signed saturating bytes. Retry the original recurrence
+when any local score reaches 127. Use scalar on short or unsupported CPUs.
+Repeat prefilter_trial.py with bf731bd1 as reference; same settings and
+order as the ungapped re-ranking trial above. Four alternating pairs per
+sample. First prototype SHA256 360107da3624e66e8136c708ea893fc6d3b3eb14409dc001b54ccad512f4439c,
+then 5484f6ca. Median candidate/reference ratios (extension_pairs.tsv):
+
+| Job | Threads | Direction | Queries per panel | Bacterial CPU / wall | OrthoBench CPU / wall |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 96663 | 1 | forward | 160 | .509 / .509 | .703 / .704 |
+| 96664 | 4 | reverse | 240 | .406 / .385 | .666 / .661 |
+| 96665 | 1 | forward | 320 | .343 / .343 | .685 / .685 |
+
+Exact IDs, order and offsets in every call. These ratios describe only
+prefiltering with a prepared index. Job 96666: extension_stress.py CAND
+NEW_DIR gave 50000 scalar matches including 11374 saturated scans. Test
+both the clipped scan itself and the dispatched full score. 337 focused
+tests passed. CLI diagnostic 96667 uses a clean native build of 5484f6ca.
+
+### Concurrent species and gene tree inference pilot
+
+Hypothesis: after all marker alignments finish, use at most CPU minus one
+workers to infer unrooted gene trees while FastTree estimates the species
+tree. Do not root or reconcile until the species tree is ready. Start with
+fresh bacterial candidate families and constraints from 96376. Run
+overlap_trial.py base-3-phy-nohp mem2 overlap NEW_DIR --aligner PATH
+--threads N --pairs P. Reference bf731bd1; candidate phylogeny_pipeline.py
+SHA256 efaa2d5e28411eb40ef3f6ca8ca608e4e1dec43dcdaae9c659286bc221d498a2.
+Alternate order starting with reference. Wall seconds for the phylogeny
+stage alone, parent-only RSS not used to assess memory.
+
+| Job | Aligner | CPUs | Reference | Overlap | Raw gene trees finished early |
+| --- | --- | ---: | --- | --- | --- |
+| 96631 | FAMSA | 4 | 29.59,33.24,32.79 | 29.06,27.66,27.96 | 26,30,30 |
+| 96640 | MAFFT | 4 | 165.04,161.29 | 166.18,155.64 | 8,8 |
+
+Within each job the final partition and all 1413 FASTA, Newick and TSV
+files matched exactly. Mixed MAFFT timings. Await the 32-core pilot
+(96636); do not infer benefit on larger families or other aligners here.
