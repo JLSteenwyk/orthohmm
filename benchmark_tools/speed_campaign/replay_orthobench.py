@@ -37,7 +37,7 @@ def check_source(archive):
 
 
 def check_result(result, reference):
-    if result["checkpoint_hits"] or result["species_tree_checkpoint_hit"]:
+    if result["checkpoint_hits"] or result.get("remapped_checkpoint_hits") or result["species_tree_checkpoint_hit"]:
         raise ValueError("Unexpected restart")
     for key in ("candidate_families", "reconciled_families", "species_tree_families"):
         if not result[key] or result[key] != reference[key]:

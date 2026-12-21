@@ -2635,3 +2635,131 @@ neither the samples nor the eligible sets are assumed comparable. Use
 the same native and raw-file checks on every new replay. These verify
 score arithmetic, not annotation correctness or sampling independence.
 113 campaign tests and 56 targeted native and functional tests passed.
+
+### Alignment cost distribution and automatic refinement cap
+
+Read per-family alignment seconds from each trace, requiring one match
+per family to the gene-tree timers. The ten longest alignments account
+for 12.12%, 6.20% and 6.00% of summed alignment time in 96150, 96151 and
+96152. In the two other four-proteome profiles 96369 and 96811, 15.52%
+and 13.87%. Family0000313 alone took 383.4 and 533.7 s, respectively.
+The larger panels have more distributed work.
+
+MAFFT 7.525 --auto takes the high-refinement local distance branch at
+<100 sequences and maximum ungapped length <3000. Using the saved
+candidate FASTAs, this branch represents 3905/3951 (94.73% of summed
+alignment seconds), 7026/7121 (94.14%) and 8491/8681 (91.34%) in the
+three frozen profiles. As a post hoc diagnostic, take the recorded
+local_two results of 96893 only for this branch and keep auto otherwise.
+Recheck all input hashes and sizes using the installed countlen. 47
+of 48 affected; Family0011847 (36, max length 4390) retains auto.
+Combined alignment + tree wall sums in the same sample: reference
+283.56 s, mixed 232.79 s, 17.9% lower. Groups changed in one family,
+pairs in two. This is a projection from existing pilot rows, not an
+independent timing or a biological score. Below the 25% screen for
+alternative aligners; do not pursue this additional policy now.
+
+### Rejected posting-list prefetch trials
+
+In phase_a_score of 6cb1dd05, reuse the next posting interval rather
+than encoding the next k-mer again. In scratch only: start with an empty
+interval; at each step first compute and prefetch the new interval
+(empty for invalid, high frequency or past-end k-mers), then count
+the prior interval. Flush at end. Four-ahead uses the same rule with
+four pairs of int64_t offsets in a ring, four flushes instead of one.
+One-ahead SHA256 33b5e47cb6c420a419b6079f955c54386c0d69c8885d77e3a34848610918e0aa,
+four-ahead 4bf92defab1e5a4dfe90322cbc0db082f5f893d2a90ad350faad879d11a8f176.
+
+prefilter_trial.py ARCHIVE REF CAND DEST --count N --threads T, compact
+index, BLOSUM62 and four alternating pairs, --reverse for R. Ordered
+candidates and offsets matched the reference throughout. Median paired
+candidate/reference CPU ratios, only the prefilter, overlapping samples.
+
+| Job | Ahead | N | T | Order | Bacteria | OrthoBench |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| 97583 | 1 | 480 | 1 | F | .8992 | .9300 |
+| 97584 | 1 | 960 | 4 | R | .9748 | 1.0457 |
+| 97585 | 4 | 480 | 1 | F | .8604 | .9640 |
+| 97586 | 4 | 960 | 4 | R | .9996 | 1.0553 |
+| 97587 | 1 | 1920 | 4 | F | .9720 | 1.0427 |
+| 97588 | 4 | 1920 | 4 | F | .9540 | 1.0233 |
+
+The first one-thread pairs varied widely (OrthoBench .875 to 1.665).
+Neither approach improved the four-thread OrthoBench medians in either
+direction; reject both. No claim about unsampled sequence equivalence.
+
+### Full alignment replay audit
+
+Use a single core, e55ea301 and the screening environment. From the same
+working directory as the recorded relative commands, run:
+
+```sh
+python "$TOOLS/audit_family_replay.py" "$ARCHIVE" "$REPLAY" "$ARM" spol-97110/manifest.json
+```
+
+Check dispatch and program hashes against the cross-policy simulation
+receipt, the actual pipeline source against the recorded input, alignment
+inputs against run_24 and ungapped outputs against those inputs. Verify
+all tree products against their checkpoint digests and family ownership.
+Recompute the paired comparison and both OrthoBench scores. Checkpoints
+are post-run integrity evidence, not reused calculations. The pilot
+hashes verify present tool files; the MAFFT driver hash by itself cannot
+establish identity of every helper binary at execution time.
+
+97579 control replay-mafft-96292 exact: all 8881 alignments, 8681 tree
+triplets and 966439 pairs including confidence matched the expected
+inventories; no changed marker or family alignments, partition, species
+topology, pairs, confidence or per-group F1. Alignment inventory digest
+e0ef356f553c4bf2892cc305eb892407f0c313533a05fc79b5f2f9e137a0867b,
+tree inventory 1838a4f2008c67621effae46af34e516fc881b8794bef4532527584a11db8410.
+Queued 97580/97581/97582 after the two-pass MAFFT, Kalign and one-pass
+MAFFT screens respectively. Do not use a screen before its audit passes.
+
+### Two-pass MAFFT screen outcome and next checks
+
+96928 completed. 97580 audited retree-96928 retree_two as above.
+All 8881 alignments present, zero fallback; changed gap placement
+on 8350/8681 gene families and all 200 markers. Species topology
+unchanged, species-tree file different. Of 966439 reference pairs,
+923287 shared, 43152 lost and 51530 added, 46992 confidence changes
+among shared pairs. These are prediction differences, not truth errors.
+All 8440 constraints present; 2620 detached vs 2588. Command log SHA256
+027e26d84fe9303646f4a9bb2fa1af79d74034bc7483709fe929bf545366626a,
+tree inventory 14a2dfbfdfac1bda3ebcb24ce095230fb0f8e85481ab229495b7b8719d7aef4a,
+alignment inventory 517a489268f497f1504c7c31a7a7f584e2c228af86ae79625f75e48cfc418814.
+769.96 s stage only. Do not infer a matched speedup from 96292.
+
+| OrthoBench | Reference | Retree 2, two iterations | Change (points) |
+| --- | ---: | ---: | ---: |
+| Weighted F1 | 74.1061 | 74.2849 | +.1789 |
+| Precision | 81.7705 | 82.3515 | +.5810 |
+| Recall | 67.7553 | 67.6577 | -.0976 |
+
+Per-group F1: 56 unchanged, 10 improved, 4 declined. Exact recovery
+fell from 15 to 14 groups. Sensitivity check on the two replay.json
+score.details.refog_records arrays: sum TP, FP and FN divided by
+(genes - 1) per family. Compute precision, recall and harmonic F1,
+matching both full scores; recompute 70 times omitting each group
+in turn in both arms. F1 change ranged from -.808 to +1.562 points,
+one omission below -.5, precision from -2.266 to +4.060, recall from
+-.268 to +.163. Pass the prespecified all-family development gate,
+but the sign is not robust. No tuning against individual groups and
+no accuracy improvement claim. No default change.
+
+Queued after 97128, sequential 32-core, 128 GiB inference jobs:
+
+- 97593 e55ea301 replay_qfo.py ARCHIVE qret-97593 --aligner mafft
+  --retree-two. 97594 offline scoring on eight cores after success:
+  replay_qfo.py ARCHIVE qsret-97594 --score qret-97593.
+- 97595 e55ea301 replay_ygob.py ARCHIVE yret-97595 --retree-two.
+  May overlap offline scoring; no eligible timings.
+- 97596 and 97597 fresh canonical profile_cli.py ARCHIVE DEST 12 phy
+  --screen-policy exact and retree_two respectively on native 6cb1dd05,
+  four threads per search worker. 97600 compare_profiles.py vs frozen
+  base-12-phy-nohp --require-raw; 97599 canonical_alignment.py on the
+  two completed diagnostic runs. See PROTOCOL.md. These runs check
+  upstream identity, actual alignments and end-to-end accuracy before
+  any aligner choice, not final timing.
+
+115 campaign tests on 6cb1dd05; 32 focused tests also passed under
+the actual e55ea301 replay build.

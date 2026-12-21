@@ -18,23 +18,27 @@ def read(path):
 
 
 def commands(run, arm, manifest):
+    return command_log(run/"out", arm, manifest)
+
+
+def command_log(out, arm, manifest):
     tools = {Path(p).name: p for p in manifest["tools"]}
-    policy = read(run/"out/policy.json")
+    policy = read(out/"policy.json")
     required = ["mafft", "kalign"] if arm == "kalign" else ["mafft"]
     programs = {tools[k]:manifest["tools"][tools[k]] for k in required}
     if policy["programs"] != programs or policy["source"] != manifest["screen"]:
         raise ValueError("Wrong policy tools or source")
-    tree = run/"out/orthohmm_phylogeny"
-    pending = {p for d in (tree, tree/"species_tree_inference")
+    tree = out/"orthohmm_phylogeny"
+    pending = {p.absolute() for d in (tree, tree/"species_tree_inference")
                for p in (d/"candidate_fastas").glob("*.faa")}
     fallbacks = 0
-    with (run/"out/commands.jsonl").open() as log:
+    with (out/"commands.jsonl").open() as log:
         for line in log:
             row = json.loads(line)
             path = Path(row["path"])
-            if path not in pending:
+            if path.absolute() not in pending:
                 raise ValueError("Unexpected or repeated alignment")
-            pending.remove(path)
+            pending.remove(path.absolute())
             if arm == "kalign":
                 expected, _, _ = alternative_command(path, arm, tools)
                 fallbacks += expected[0] == tools["mafft"]
