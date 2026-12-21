@@ -88,8 +88,15 @@ building trees:
 
 ```sh
 mkdir results-sensitive
-orthohmm proteomes/ -o results-sensitive/ -c 8 --accuracy_profile high_sensitivity --phylogeny off
+orthohmm proteomes/ -o results-sensitive/ -c 8 \
+  --accuracy_profile high_sensitivity --search_result_order canonical --phylogeny off
 ```
+
+For reproducible hit order, use `--search_result_order canonical` on fresh
+built-in high-sensitivity runs, with or without phylogeny. It collects
+comparisons by query and target species, preserving the order within each
+comparison. The default (`arrival`) follows worker completion order, which
+can affect how tied hits are resolved. Omit this option when restarting a run.
 
 MCL clustering and legacy sequence search remain available when their external
 programs are installed:
@@ -110,7 +117,7 @@ tree-parser dependency and provide MAFFT and FastTree on PATH.
 python -m pip install '.[phylogeny]'
 mkdir results-phylogeny
 orthohmm proteomes/ -o results-phylogeny/ -c 8 \
-  --accuracy_profile high_sensitivity --phylogeny reconcile
+  --accuracy_profile high_sensitivity --search_result_order canonical --phylogeny reconcile
 ```
 
 To use a known rooted Newick tree, add `--species_tree species_tree.nwk`.
