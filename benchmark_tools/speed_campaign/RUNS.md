@@ -1110,3 +1110,47 @@ with a byte translation table. 96864 (4, 533033 residues) and 96865
 tasks and .041 and .054 for decoding respectively. All comparisons
 matched. Peak RSS shared across both arms. 153 focused tests passed,
 two skipped. CLI 96874.
+
+### Combined application validation
+
+Local test.coverage passed for 656eaa14 (96845), 0b32306a (96856)
+and e82dbb0c (96873): 1843, 1843 and 1845 unit passes respectively,
+each with 3 skips, 21 integration passes and 92.05% line coverage.
+Using compare_profiles.py --require-raw, 96857 matched 96810 and
+96874 matched frozen 96735, including all 620 files, 1458013 ordered
+raw and normalized scores, 20495 significant hits and expansion scores.
+
+Single instrumented three-proteome Phy profiles with four cores as in
+96819 (seconds except sampled process-tree RSS in GiB):
+
+| Job | Build | Wall | CPU | RSS | Search | Expansion | Phy |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 96819 | 28d00dc3 | 218.85 | 540.55 | .595 | 19.69 | 8.09 | 188.31 |
+| 96846 | 656eaa14 | 218.55 | 580.48 | .580 | 26.17 | 7.63 | 181.09 |
+| 96857 | 0b32306a | 210.13 | 534.41 | .573 | 23.03 | 6.77 | 177.78 |
+| 96874 | e82dbb0c | 220.87 | 530.58 | .573 | 19.47 | 7.65 | 191.24 |
+
+No clear end-to-end advantage in these noisy development profiles.
+The isolated expansion CPU improvements address a small part of this run.
+
+### Hybrid screen outcome
+
+96888, hybrid_screen.py ARCHIVE adaptive-96699 NEW_DIR (policy 7b3038de).
+The 3813 eligible families account for 86.31% of summed archived
+alignment duration (30067.47/34836.57 s, FASTA to alignment mtime),
+but only 40.56% on the four-proteome trace (11873.20/29274.57 s).
+With unchanged marker tree topology and all 251378 candidate genes
+retained, proxy OrthoBench F1 fell from 74.1061 to 73.5186 (-.5875
+points), precision from 81.7705 to 81.1906 and recall from 67.7553 to
+67.1713; 14 instead of 15 exact reference families. Reject under the
+prospective guardrail. This is neither a full method run nor a timing.
+
+### MAFFT refinement controls
+
+96893: alignment_pilot.py ARCHIVE NEW_DIR --mafft-only, same 48
+size midpoints, six permutations, one core, fixed species tree and
+FastTree -lg. Compare --auto with --localpair --maxiterate 2 and
+--retree 2 --maxiterate 2. MAFFT 7.525 initially sets 1000 iterations
+for the first --auto branch but subsequently caps BAATARI2 at 16;
+confirmed with the dvtditr invocation in 96909. This is a sensitivity
+screen of output changes, not validation of accuracy.

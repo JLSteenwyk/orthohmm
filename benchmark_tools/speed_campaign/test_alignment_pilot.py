@@ -48,6 +48,10 @@ class AlignmentChecks(unittest.TestCase):
         tools = {"mafft": "mafft", "famsa": "famsa"}
         self.assertIn("--auto", command("mafft", tools, self.root))
         self.assertNotIn("--auto", command("fast_mafft", tools, self.root))
+        for name, options in (("local_two", ["--localpair"]), ("retree_two", ["--retree", "2"])):
+            self.assertEqual(command(name, tools, self.root),
+                             ["mafft", "--thread", "1", *options, "--maxiterate", "2",
+                              "--anysymbol", str(self.root)])
         self.assertEqual(command("famsa", tools, self.root),
                          ["famsa", "-t", "1", str(self.root), "STDOUT"])
         self.assertEqual(command("unrefined", tools, self.root),

@@ -34,6 +34,10 @@ def command(method, tools, path):
     if method == "fast_mafft":
         return [tools["mafft"], "--thread", "1", "--retree", "1",
                 "--maxiterate", "0", "--anysymbol", str(path)]
+    if method in ("local_two", "retree_two"):
+        distance = ["--localpair"] if method == "local_two" else ["--retree", "2"]
+        return [tools["mafft"], "--thread", "1", *distance,
+                "--maxiterate", "2", "--anysymbol", str(path)]
     if method == "famsa":
         return [tools["famsa"], "-t", "1", str(path), "STDOUT"]
     if method == "unrefined":
@@ -134,19 +138,23 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--famsa", required=True, type=Path)
+    p.add_argument("--famsa", type=Path)
     p.add_argument("--families", type=int, default=48)
     options = p.add_mutually_exclusive_group()
     options.add_argument("--slow-profile", type=Path, help="Four-proteome reference with alignment traces")
     options.add_argument("--refinement", action="store_true", help="Include unrefined FAMSA instead of fast MAFFT")
     options.add_argument("--longest", action="store_true", help="MAFFT vs unrefined FAMSA on longest members")
+    options.add_argument("--mafft-only", action="store_true", help="Compare two bounded refinements with auto")
     args = p.parse_args()
+    if not args.mafft_only and not args.famsa:
+        p.error("--famsa required unless --mafft-only")
     cpus = pin_cores(1)
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ[var] = "1"
     args.out.mkdir()
     tools = {tool: shutil.which(tool) for tool in ("mafft", "FastTree")}
-    tools["famsa"] = str(args.famsa.resolve(strict=True))
+    if not args.mafft_only:
+        tools["famsa"] = str(args.famsa.resolve(strict=True))
     source, expected = inputs(args.archive, 4 if args.slow_profile else 12)
     if args.slow_profile:
         folder = args.slow_profile/"out"/"orthohmm_phylogeny"
@@ -174,6 +182,9 @@ def main():
     elif args.longest:
         selected = longest_members(folder/"candidate_fastas", args.families)
         orders = [("mafft", "unrefined"), ("unrefined", "mafft")]
+    elif args.mafft_only:
+        selected = sample(folder/"candidate_fastas", args.families)
+        orders = list(itertools.permutations(("mafft", "local_two", "retree_two")))
     else:
         selected = sample(folder/"candidate_fastas", args.families)
         alternative = "unrefined" if args.refinement else "fast_mafft"
