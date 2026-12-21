@@ -16,9 +16,13 @@ from benchmark_tools.prepare_ob_candidate_neighborhood import check
 from benchmark_tools.run_membership_hillclimb import score_qfo, validate_partition, write_json
 from benchmark_tools.qfo_summarize_scores import METRICS, metric_path, read_metric
 from benchmark_tools.run_qfo_recovered_assessment import environment_records, require_darwin_work_path
+from benchmark_tools.validate_qfo_native_assessment import validate_directory
+from benchmark_tools.audit_qfo_fas_samples import read_sample, summarize as fas_summary
+from benchmark_tools.audit_qfo_go_ec import read_raw
 
 PANEL = "d8385c50426e690afd6d32f3c5302e678de6977c9841451d013201b0f75b564a"
 ENVIRONMENT = "e86545fd04cb644ed642cf2a31b4993fb2225ca4c05743cd03e661db129e82bc"
+CONTROL = "d5fea582e753aa6efb1421ba3ec0959d03ab31bc5b4d3d778e7370816c633e03"
 
 
 def endpoints(folder, participant):
@@ -37,6 +41,46 @@ def endpoints(folder, participant):
         result[key] = dict(precision=axes["PPV"], recall=axes["TPR"],
                            f1=read_metric(file, mode), sha256=digest(file))
     return result
+
+
+def functional(folder, native, submitted):
+    evidence = {}
+    for key in ("GO", "EC", "FAS"):
+        row = native[key]["native_participant"]
+        raw, = (folder/"results"/key).glob("*raw.txt.gz")
+        if not 0 < row["metric_x"] <= submitted:
+            raise ValueError("Invalid functional relation count")
+        if key == "FAS":
+            summary = fas_summary(read_sample(raw), row)
+            n = summary["sample_pairs"]
+        else:
+            summary = read_raw(raw, key)
+            n = summary["pairs"]
+            # Six decimals per raw score and eight in the native aggregate.
+            if n != row["metric_x"] or abs(summary["mean_from_rounded_raw"] - row["metric_y"]) > 5.051e-7:
+                raise ValueError(f"{key} raw count or mean differs")
+        evidence[key] = dict(score=row["metric_y"], raw_sha256=digest(raw),
+                             scored_pairs=n, fraction_of_submitted=n/submitted, **summary)
+    return evidence
+
+
+def audit_scores(root, folder, participant, submitted, reported=None):
+    reference = root/"qfo_benchmark/benchmark-webservice/reference_data"
+    validated, paths = validate_directory(folder, participant, reference)
+    native = validated["endpoints"]
+    values = endpoints(folder, participant)
+    scores = {k: v["score"] for k, v in native.items() if k in ("GO", "EC", "FAS")}
+    for key, row in values.items():
+        if row["f1"] != native[key.removesuffix(" F")]["score"]:
+            raise ValueError(f"{key} differs from native scores")
+        scores[key] = row["f1"]
+    if reported is not None and reported != scores:
+        raise ValueError("Reported scores disagree with native assessment")
+    evidence = dict(submitted=submitted, native_records=len(validated["native_assessments"]),
+                    swiss_families=validated["swiss_reference_families"],
+                    files={str(p): digest(p) for p in paths},
+                    functional=functional(folder, native, submitted))
+    return values, evidence
 
 
 def compare(before, after):
@@ -94,9 +138,16 @@ def preflight(root, index):
     require_darwin_work_path(work)
     if work.exists():
         raise FileExistsError(work)
-    scores = endpoints(root/"qfo_benchmark/scoring/corrected_factorial_7",
-                       "ohmm_qfo_corrected_factorial_p1_c1_r1")
+    control = frozen(root/"benchmarks/results/qfo_corrected_factorial_pairs_v1/p1_c1_r1/results.json", CONTROL)
+    for key in ("native_input", "pairs", "filtered_pairs"):
+        check(control[key])
+    if (control["retained_pairs"] != control["total_pairs"] or
+            control["retained_pairs"] != reference["results"]["ortholog_pairs"]):
+        raise ValueError("Control submission count mismatch")
+    scores, audit = audit_scores(root, root/"qfo_benchmark/scoring/corrected_factorial_7",
+                                 control["participant"], control["retained_pairs"])
     receipt = dict(environment=ENVIRONMENT, records=len(records), tools=tools,
+                   control=CONTROL, audit=audit,
                    panel=PANEL, files=files, reference=scores, candidate=candidate,
                    membership=merges, constraints=len(constraints))
     return receipt, original, source, constraints
@@ -195,9 +246,10 @@ def main():
         folder = args.score.resolve()/"orthohmm_phylogeny"
         verify_replay(args.score, replay)
         scores = score_qfo(root, folder, out, index)
-        values = endpoints(out/"qfo_scoring", f"ohmm_hillclimb_r1_{index}")
+        values, audit = audit_scores(root, out/"qfo_scoring", f"ohmm_hillclimb_r1_{index}",
+                                     scores["conversion"]["retained_pairs"], scores["scores"])
         assessment = compare(receipt["reference"], values)
-        write_json(out/"assessment.json", dict(scores=scores, endpoints=values,
+        write_json(out/"assessment.json", dict(scores=scores, endpoints=values, audit=audit,
                                                replay=replay, **assessment))
         print(assessment)
 

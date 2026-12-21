@@ -2592,3 +2592,46 @@ including 120 parameter sets, length maps and 20 history checks.
 run_simulation_generation.py --check-only for baseline_20261101 passed.
 No reserved panel or length maps created. Keep the original research
 revision with each older manifest for workflow-source verification.
+
+### Four-proteome wide16 parity and QfO scorer validation
+
+96369, b8db5ff3 wide16-4-phy-nohp, 32 physical cores, canonical,
+MAFFT auto, same native diagnostic setup as 96368. compare_profiles.py
+against base-4-phy-nohp --allow-legacy (96150; raw and expansion hashes
+unavailable there) and scheduled-4-phy-raw --require-raw (96811). All
+16 comparisons, 29041192 candidates, 1315469 significant hits, 11870
+selected files, no reordered hits. Raw scores and both expansion batches
+(1459858 and 43684) matched 96811. panel_check.validate for all three
+gave 20174 scientific files and the same inventory digest
+2f13b4b3060e79ddfc83c62070ac1f40263abce52cfff386e38c1e766d093d93,
+including all 51644 ortholog pairs and their confidences.
+
+96369 profiler: internal wall 659.06 s, CPU 14135.29 s, search 138.09 s,
+expansion 70.02 s, Phy 436.11 s, original sampled process peak 4.674 GiB.
+3951 family alignment and gene-tree calls each (7926.42 and 1148.58
+summed seconds respectively; 87.34% alignment). Family0000313 alone
+383.4 s here, 533.7 s in 96811 and 1495.2 s in 96150. One-minute
+load averages at launch: 99.0, 149.9, 232.0 respectively. Despite
+longer search and expansion than 96811, this older build had less total
+wall time. Do not rank builds by those unmatched diagnostics.
+
+97559, replay_qfo.py --preflight as 97033. Rechecked the historical
+pair conversion (5959560 mapped without loss), all 48 native records
+including 18 SwissTrees families, challenge axes, participant, native
+aggregates and saved raw GO/EC/FAS data. All prior 97033 inputs and
+F scores reproduced. Recheck via audit_scores on corrected_factorial_4
+and corrected_factorial_7 using each corresponding corrected factorial
+pairs results.json participant and retained_pairs, and summarize scores.
+All six aggregates for both historical cells agreed. No new inference.
+
+| Archived cell | Submitted | GO scored | EC scored | FAS sampled | GO | EC | FAS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| p1_c0_r0 | 9032719 | 145619 | 185664 | 38158 | .4722711 | .93203769 | .77658504 |
+| p1_c1_r1 | 5959560 | 84211 | 117460 | 175357 | .49034928 | .96565050 | .76299331 |
+
+FAS sampled 0.42% and 2.94% of submitted pairs respectively. GO and EC
+means are conditional on assessed pairs, FAS on its unseeded sample;
+neither the samples nor the eligible sets are assumed comparable. Use
+the same native and raw-file checks on every new replay. These verify
+score arithmetic, not annotation correctness or sampling independence.
+113 campaign tests and 56 targeted native and functional tests passed.

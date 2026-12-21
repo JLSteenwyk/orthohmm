@@ -1,3 +1,4 @@
+import gzip
 import json
 import os
 from pathlib import Path
@@ -5,10 +6,41 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from replay_qfo import compare, digest, endpoints, infer, PRODUCTS, verify_replay
+from replay_qfo import compare, digest, endpoints, functional, infer, PRODUCTS, verify_replay
 
 
 class QfoChecks(unittest.TestCase):
+    def test_functional_denominators_and_raw_scores(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            native = {}
+            for key in ("GO", "EC", "FAS"):
+                dest = folder/"results"/key
+                dest.mkdir(parents=True)
+                row = dict(metric_y=.5, metric_x=8 if key=="FAS" else 2, stderr_y=.25)
+                native[key] = dict(native_participant=row)
+                with gzip.open(dest/"sample_raw.txt.gz", "wt") as f:
+                    if key == "FAS":
+                        f.write("Acc1\tAcc2\tFAS\n")
+                    else:
+                        f.write(f"# {key} Similarities between orthologs from fixture\n"
+                                "# Computing timestamp: now\n"
+                                f"# Protein ID 1<tab>Protein ID 2<tab>{key} Similarity\n")
+                    f.write("A\tB\t0.250000\nB\tC\t0.750000\n")
+            evidence = functional(folder, native, 10)
+            self.assertEqual(evidence["FAS"]["sample_fraction"], .25)
+            self.assertEqual(evidence["FAS"]["fraction_of_submitted"], .2)
+            self.assertEqual(evidence["EC"]["scored_pairs"], 2)
+            self.assertEqual(evidence["GO"]["proteins"], 3)
+            with self.assertRaisesRegex(ValueError, "relation count"):
+                functional(folder, native, 7)
+            for key, field, value in (("GO", "metric_x", 3), ("EC", "metric_y", .51),
+                                      ("FAS", "metric_y", .49)):
+                altered = {**native, key: dict(native_participant={
+                    **native[key]["native_participant"], field: value})}
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    functional(folder, altered, 10)
+
     @unittest.skipUnless(shutil.which("mafft") and shutil.which("FastTree"), "requires phylogeny tools")
     def test_uncached_replay_and_evidence_readback(self):
         with TemporaryDirectory() as tmp:
