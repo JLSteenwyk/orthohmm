@@ -3670,3 +3670,78 @@ The contrast motivates the marker protection protocol, fixed before
 97593 completed, with roughly 1% of summed alignment time attributable
 to markers in the separate 12-proteome 97128 diagnostic. The cost
 fraction is not a forecast of wall time on QfO.
+
+### Preserve species marker alignment: conditional gene-tree replay
+
+Use e55ea301 (as for 96928), MAFFT 7.525, FastTree 2.2.0. Run
+protected_markers.py ARCHIVE orthobench retree-96928
+spol-97110/manifest.json proto21-98019 (98019, four physical cores,
+24 GiB), then append --readback on one core (98041). Always audit
+the retree_two donor, including every alignment command, candidate,
+alignment, checkpoint and tree inventory. Copy only the raw unrooted
+gene trees and corresponding checkpoint JSON into a new directory.
+The original production command metadata alone would not describe the
+research override; see donor_audit and diagnostic in replay.json.
+
+Generate markers from FASTAs using MAFFT auto, infer the species
+tree and reroot and reconcile all donor trees. Apply all membership
+constraints. Require direct reuse for every raw gene tree and no
+remapping; verify every new tree triplet and the checkpoint binding
+to the freshly inferred species tree. Compare marker inputs,
+alignments, matrix, raw and rooted species trees with all-auto.
+This is a controlled comparison at fixed candidates, NOT a timing
+or a fresh all-stage CLI result.
+
+98019: 403 marker and species files (200 markers) matched all-auto,
+inventory 47b008de1055a1693f6b662ceda0c1eaf0bbcc55ea49fc2ae80c2c196d9aead2.
+8681 gene tree triplets matched all-retree_two, inventory
+14a2dfbfdfac1bda3ebcb24ce095230fb0f8e85481ab229495b7b8719d7aef4a.
+Of 8440 constraints, 2620 detached. All 974817 final pairs and their
+confidence, and the entire clustered partition, matched 96928 exactly.
+Vs all-auto, 923287 pairs in common, 43152 lost, 51530 added and
+46992 changed confidence. Weighted OrthoBench F1 74.1061 -> 74.2849,
+precision 81.7705 -> 82.3515, recall 67.7553 -> 67.6577, exact
+recoveries 15 -> 14. Both scorers agree within official rounding.
+The same sensitivity caveat as 96928 applies. Not independent
+evidence of better accuracy. Replay SHA256
+e63bf8c53f4a273fcf6d2a51a618244e2887c3fe73df59d1d7a68a4ab25c5dee.
+
+Queued for historical corrected QfO after the 97593 donor audit 97665
+and OrthoBench readback: 98048 same commands with qfo qret-97593
+spol-97110/manifest.json protq21-98048; four cores, 96 GiB, then
+98049 --readback on one core. 98050 after 98049 and 97594: eight
+cores, 128 GiB, replay_qfo.py ARCHIVE pqscore21-98050 --score
+protq21-98048. 98051 after scoring: qfo_coverage.py ARCHIVE
+pqcov21-98051.json --replay protq21-98048 pqscore21-98050. Same
+offline environment, mapping and native assessment checks. Not
+the canonical QfO treatment or a substitute for it.
+
+### Protected-marker development simulations
+
+Use the original beca8f2c slim-builder with its 38-file package
+inventory checked against each development donor manifest. No cached
+inference input. Four physical cores and 16 GiB. protected_cli.py
+switches the MAFFT command by pipeline role only; require residue
+preservation and log actual commands, not just base CLI settings.
+screen_protected.py validates the previous controls with audit_policies
+and requires identical upstream graph and candidate files, identical
+marker inputs, alignments, matrix and species trees to auto, and
+identical gene inputs, alignments and raw gene trees to retree_two.
+Recompute the pair scores and scientific file inventory, including on
+--read (one core). Preserve missing-marker failures.
+
+- 98038: screen_protected.py ARCHIVE sim-96582 slim-builder spm21-98038
+  spol-97105 spol-97110 --indices 57 0. Documented no-connected-marker
+  case and successful case both reproduced. 98040 --read passed.
+- 98039: same, spm21-98039, --indices 1 through 69 excluding 57
+  (enumerated). 98043 --read after completion.
+- 98042: screen_protected.py ARCHIVE sim-96646 slim-builder spm21-98042
+  spol-97104 spol-97111 --terminal-indels. 98044 --read. Separate
+  sensitivity check; do not pool with ordinary development cases.
+
+158 campaign tests and 56 focused replay tests passed. No reserved
+confirmation inputs used.
+
+98041 passed independent readback, including the donor audit, updated
+triplets, marker files, final pair and confidence tables, partition
+and both OrthoBench scores.
