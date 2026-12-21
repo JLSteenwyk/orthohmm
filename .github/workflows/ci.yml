@@ -209,6 +209,7 @@ jobs:
           uv run --locked python -m sphinx.cmd.build -W --keep-going -b html . ./_build/html
           cd ..
       - name: Deploy
+        if: github.ref == 'refs/heads/research-archive-20261029'
         uses: JamesIves/github-pages-deploy-action@releases/v3
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
