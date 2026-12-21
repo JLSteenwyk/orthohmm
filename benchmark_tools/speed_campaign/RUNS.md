@@ -3418,3 +3418,76 @@ passes, 5966/6476 lines (92.12%). 138 campaign tests passed on the clean
 native build. Historical GitHub research run 50800630003 for b6807dde
 failed fetching the Microsoft Ubuntu repository (HTTP 403) before tests;
 retry of only the failed job passed, attempt 2. Not CI for 025fe44a.
+
+### Twelve-proteome combined equivalence
+
+97128 lean-12-phy-raw (beca8f2c) vs 96152 base-12-phy-nohp (376c0a70).
+Canonical high sensitivity, satellite_v2 and inferred phylogeny,
+MAFFT auto and FastTree, 32 physical cores / 128 GiB, no checkpoint
+reuse. Shared Threadripper. compare_profiles.py BASE LEAN --require-raw:
+144 comparisons; all 298209630 raw candidate scores and IDs, 18486508
+accepted hits, both expansion batches (5014697 and 206929), graph edges,
+family seeds, candidates and merges matched. 26060 identical selected
+files, none reordered. panel_check.validate: 43824 scientific files
+per arm, same SHA256 as 96152 above. Also checked 200 marker inputs and
+alignments, species alignment and trees, all 8681 raw, rooted and
+reconciled trees byte for byte. 251378 genes, 59770 groups and
+966439 pairs.
+
+| Instrumented diagnostic | 376c0a70 | beca8f2c |
+| --- | ---: | ---: |
+| Wall s | 5211.70 | 2241.57 |
+| CPU s | 143669.65 | 59548.59 |
+| Sampled process-tree RSS GiB | 11.963 | 4.044 |
+| Search s | 3221.10 | 569.02 |
+| Search Viterbi worker CPU s | 62075.23 | 9830.16 |
+| Search filter worker CPU s | 31547.36 | 6377.20 |
+| Expansion s | 332.58 | 102.41 |
+| Clustering s | 60.23 | 59.44 |
+| Candidate expansion s | 18.28 | 15.12 |
+| Phy s | 1553.15 | 1472.78 |
+
+97128: maximum scoring width 32 vs 8, 812 vs 144 Viterbi calls.
+Phy now 65.7% of internal wall. Alignment summed over families
+37555.86 s (83.1% of combined alignment and gene-tree durations);
+tree inference 7616.09 s. Separately 383.46 s across marker alignments,
+103.40 s for species inference. Concurrent durations are not additive
+wall times. The 2.33 wall ratio is a single development observation
+on different host loads, not a final performance estimate. Both arms
+used the earlier memory sampler. Not a test of changes after beca8f2c
+or a comparison with OrthoFinder.
+
+### Canonical QfO reconstruction before fresh large-scale diagnostic
+
+97864 canonical_qfo.py ARCHIVE order19-97864; one core, 48 GiB limit,
+clean native 025fe44a first-clean18, research Python with the application
+imported before the historical helpers. Frozen October results.json
+4094edabe97de658603a9346178f0952a67957346fb73ecd4de6bc463b5fbe48
+records the original Darwin path-length failure after native inference.
+See 97859 for the separate, completed scorer recovery. No scores taken
+from the failed attempt. Use that report for the pinned upstream records.
+
+Checked the corrected panel's 78 source files, FASTA ownership across
+984137 genes, and both checkpoint manifests and arrays. Traversed
+all 6084 distinct contiguous blocks from the original matrix in
+query/target filename order. The October canonical matrix preserved
+90687327 accepted hits including exact row order and float bits within
+each block. From its refined seed partition and hit arrays, regenerated
+satellite_v2 with 391680 seeds and 40291 merges. Parameters, counts
+(including 40903686 directed relations), 351389 candidates, copied
+partition, seed sidecar and constraints matched the October files.
+This tests order transformation and expansion, not fresh HMM search,
+graph construction, alignment, inference or scoring.
+
+97898 canonical_qfo.py ARCHIVE qsrc19-97898 --stage-only validated the
+78 links against both manifests, excluding staging_manifest.json.
+97900 queued afterany:97705, 32 physical cores / 128 GiB, 20 h limit,
+first-clean18, four threads per search worker, same CPU-only environment
+as 97596: profile_cli.py ARCHIVE qa19-97900 78 phy --prepared-input
+qsrc19-97898 --screen-policy exact. No checkpoint input. Compare the
+new hit arrays, seed and candidate artifacts, submissions and markers
+before attributing any discrepancies to a policy. A matching file
+count alone is insufficient. Independent of the historical-order
+97593 MAFFT treatment screen. Not a timing panel observation.
+145 campaign tests passed, including six canonical order/expansion
+tests and the staged-input tampering and duplicate-gene test.
