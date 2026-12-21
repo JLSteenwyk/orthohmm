@@ -175,6 +175,47 @@ def command_for(method, root, executable, aligner):
     return cmd
 
 
+def check_timing_settings(root, manifest):
+    """Verify effective production settings, not just requested CLI flags."""
+    method = manifest["method"]
+    if method.startswith("of-"):
+        return  # of_check verifies the actual pipeline in the OrthoFinder log.
+
+    def require(record, **expected):
+        for key, value in expected.items():
+            if key not in record or record[key] != value:
+                raise ValueError(f"{root}: unexpected timing setting {key}")
+
+    meta = json.loads((root/"metrics.json").read_text())["metadata"]
+    require(meta, cpu_budget=CORES, search_total_threads=CORES,
+            search_threads_per_worker=4, search_workers=CORES//4,
+            search_mode="builtin", search_result_order="canonical",
+            accuracy_profile="high_sensitivity", search_candidate_policy="single",
+            search_kmer_k=4, search_min_total_hits=4, search_max_candidates_per_query=100,
+            evalue_threshold=1e-4, substitution_matrix="BLOSUM62",
+            clustering="leiden", cpm_resolution=0.1, leiden_seed=4,
+            profile_alignment_policy="off", profile_projection_policy="legacy",
+            profile_sequence_weighting="none", singleton_tie_policy="first_hit")
+    if not method.endswith("-phy"):
+        return
+    require(meta, phylogeny="reconcile", phylogeny_candidates="satellite_v2",
+            satellite_membership_rule="high_confidence_pair", species_tree=None,
+            species_tree_mode="infer", species_tree_rooting="min_variance",
+            phylogeny_root_rule="species_overlap", phylogeny_pair_rule="positive_paralogy",
+            gene_tree_support_mode="legacy")
+    tree = json.loads((root/"out/orthohmm_phylogeny/provenance_manifest.json").read_text())
+    require(tree, cpu_budget=CORES, mode=meta["phylogeny"],
+            species_tree_mode=meta["species_tree_mode"], species_tree_rooting=meta["species_tree_rooting"],
+            species_tree_source="internally_inferred_from_orthohmm_single_copy_families",
+            root_duplication_rule=meta["phylogeny_root_rule"],
+            pair_orthology_rule=meta["phylogeny_pair_rule"],
+            gene_tree_support_mode=meta["gene_tree_support_mode"])
+    for role in ("aligner", "tree_builder"):
+        path = meta[role]
+        if path not in manifest["tools"] or tree["tools"][role]["path"] != path:
+            raise ValueError(f"{root}: unverified {role} executable")
+
+
 def files_in(directory):
     return {str(p.relative_to(directory)): digest(p) for p in sorted(directory.rglob("*"))
             if p.is_file() and (p.suffix in (".py", ".so", ".json") or "bin" in p.parts)}
@@ -238,6 +279,7 @@ def run(args):
     if files_in(package) != code or any(digest(Path(k)) != v for k, v in tools.items()):
         raise ValueError("Program changed during timing")
     evidence = validate(root, args.method)
+    check_timing_settings(root, manifest)
     save(root/"validation.json", evidence)
     print(evidence, flush=True)
 

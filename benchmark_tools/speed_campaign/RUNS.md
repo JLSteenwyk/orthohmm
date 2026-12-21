@@ -3053,3 +3053,155 @@ previous 70-case Seq and 67-complete-case MAFFT auto vs retree_two
 development tables. The latter is an aggregation test, not a new
 comparison of frozen builds. Inapplicable projections, joint failures,
 new failures and recoveries are distinct. No reserved data generated.
+
+### Spawned profile worker dispatch
+
+Hypothesis: amortize submission and pickling on short profiles. Use two
+isolated copies of native 6cb1dd05, retaining the unmodified one (A).
+In B, in profile_expansion._execute_profile_build_tasks, lazily group
+the task iterator in order until either four tasks or 16384 total
+residues (sum of lengths in task[2]) would be exceeded. Run larger
+tasks alone. Submit each list to msa_profile._build_profile_batch,
+returning [_build_profile_worker(task) for task in tasks]. Keep
+FIRST_COMPLETED, consume all returned (id, profile) tuples, refill
+one batch per completion, no serial change. B keeps twice as many
+futures as workers. Follow-up C: cap at two tasks / 8192 residues and
+one future per worker, restoring A's bound on in-flight task count.
+
+Reproduce with builder_memory.py PROFILE NEW_DIR FIRST SECOND --cores N
+and one worker per core. As before, run FIRST SECOND SECOND FIRST with
+fresh child processes. N=4 on base-3-phy-raw, 8 on scheduled-4-phy-raw,
+16 on base-8-phy-nohp. First arm A except 97709 (B). Each value
+is the mean of two measurements; order of columns always A then variant.
+Worker and expansion wall seconds, sampled job anonymous GiB. These are
+nested timers, not independent or end-to-end estimates.
+
+| Job | Proteomes | Trial | Workers | Expansion | Peak anon |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 97707 | 3 | B | .887 / .656 | 1.985 / 1.648 | .188 / .187 |
+| 97708 | 4 | B | 6.946 / 6.269 | 24.863 / 24.473 | .600 / .588 |
+| 97709 | 8 | B | 10.801 / 9.590 | 39.601 / 39.658 | 1.791 / 1.904 |
+| 97732 | 8 | C | 11.162 / 12.737 | 43.177 / 43.876 | 1.824 / 1.807 |
+
+All expansion counts, ordered scores and weighted edges matched within
+each job. The largest case has 14,475 profiles, 3,293,929 candidates,
+372,376 hits and 13,529 profile edges. B saved 11.22% worker wall
+there but increased whole expansion wall .14%, CPU 1.24%, sampled
+anonymous peak 6.28% and process-tree RSS 5.07%. For C those changes
+were +14.11%, +1.62%, -2.74%, -.92% and -.49%, respectively. The first
+A run on three proteomes was 2.339 s vs 1.631 s on the repeat, so even
+the small-input advantage is uncertain. Do not ship either variant.
+
+Scratch-only SHA256, msa_profile.py B/C:
+643eadb68fc7f966e2b234398341f525e2f9c1ffb27e3e032df14c12d9aec47a;
+profile_expansion.py B:
+73e68e6c2951450f569817ce9807a959e362b2edbe49e3266929074d1c7d7647;
+C: d980908fee2a95bc0d1ef28b107747c3714337088c469ab09cd01aebfbbb53b7.
+
+### Eight-proteome combined equivalence
+
+97127 lean-8-phy-raw (beca8f2c) vs 96151 base-8-phy-nohp (376c0a70).
+Canonical production high sensitivity plus satellite_v2, MAFFT auto,
+FastTree, 32 physical cores, 128 GiB. No tree checkpoint reuse. Reran
+compare_profiles.py BASE LEAN --require-raw (21380 identical files,
+none reordered), panel_check.validate on both (36024 files each, both
+matching the 96151 SHA256 above). Verified the 64 directed comparisons,
+130172247 raw scores and candidate IDs, 6918235 significant hits, both
+expansion score sets (3293929 and 126670), hit arrays, network edges,
+seeds, merges and candidates. 165168 genes, 56918 groups, 340183 pairs.
+
+| Instrumented diagnostic | 376c0a70 | beca8f2c |
+| --- | ---: | ---: |
+| Wall s | 3036.12 | 1127.00 |
+| CPU s | 77759.06 | 29359.60 |
+| Sampled process-tree RSS GiB | 9.266 | 2.832 |
+| Search s | 1749.92 | 217.33 |
+| Search Viterbi worker CPU s | 31219.67 | 3867.21 |
+| Search filter worker CPU s | 15307.12 | 2327.81 |
+| Expansion s | 250.42 | 51.09 |
+| Clustering s | 26.21 | 26.04 |
+| Candidate expansion s | 6.90 | 6.00 |
+| Phy s | 988.11 | 814.64 |
+
+97127: maximum width 32 vs 8, 349 Viterbi calls vs 64 with identical
+counts after batching. Phy now 72.3% of internal wall. Summed durations
+across 7121 alignments 21278.67 s (84.5% of combined family times)
+and trees 3904.68 s, separately 238.97 s across 200 markers and
+42.91 s for species inference. Different host conditions may affect
+all stages including the unchanged external inference. Shared host,
+one observation each; neither the 2.69 wall ratio nor the sampled
+RSS difference is a final performance estimate. Both use the earlier
+process monitor; no isolated effect for any individual optimization.
+
+### AVX-512 restart (application 03a733c1)
+
+Hypothesis: remove one maximum per cell by ensuring the horizontal
+gap always supplies a local restart. Start I at zero. The narrowed
+model has nonpositive gap transitions and insertion emission -1, so
+no negative extension can recover to a positive value. Subtract
+1 - t_II (1 to 32768) with unsigned saturation. The other argument
+to the signed maximum is still a signed open from M. Thus I stays
+in [0,32767] by induction, and max(I,D) already includes zero. Outside
+the band the joint masked contribution remains zero. No new storage,
+no change to the retry on positive saturation or to the wide kernels.
+
+Reproduce as for the packing trials: graph10 environment with
+viterbi_proteomes.py ARCHIVE REF CAND NEW_DIR --threads T --count N,
+native builds f486dcca and 03a733c1, both width 32. Verify source
+SHA256 b518d3e776e18fd483530b85e432848944aaf1813459c9e3f6b9aa7d160d46c6
+and 7bfa58fdc813e125e9a7cab3ac88f61c13d6eb921854b0514bb0ccd197ff8868,
+all outputs vs scalar and overlapping score hashes vs tile_trials.tsv.
+97758 narrow_stress.py REF CAND NEW_DIR: 20473 matched. New regression
+checks include a negative prefix and the unsigned cost 32768; nine
+tests passed before the change, 610 focused tests after.
+
+Median paired candidate/reference CPU ratios by query in order
+008931845, 025152405, Caenorhabditis, Canis; four alternating pairs.
+Last column is the ratio of total CPU times over those sixteen pairs.
+Do not pool overlapping subsets. See local_restart.tsv for individual
+CPU and wall seconds, including reversals.
+
+| Job | T | N | Pairs | Median ratios | Total ratio |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 97759 | 1 | 240 | 83408 | .9813, .9617, .9677, .9677 | .9694 |
+| 97760 | 4 | 480 | 166180 | .9737, .9799, .9626, .9767 | .9711 |
+| 97762 | 4 | 960 | 330024 | 1.0268, .9674, .9736, .9477 | .9685 |
+| 97771 | 1 | 960 | 330024 | .9645, .9800, .9683, .9707 | .9540 |
+
+Keep for further validation. First direction in 97762 had three of
+four CPU regressions; all four faster in the one-core follow-up.
+The source of the variation is unresolved. These are kernel timings
+only, not an end-to-end speedup or a general CPU claim.
+
+97772 native 03a733c1, four cores, three bacterial proteomes, Phy MAFFT
+auto vs frozen base-3-phy-raw. compare_profiles.py --require-raw:
+all 1458013 candidate scores, 20495 hits, expansion and 620 selected
+files identical, panel_check matched all 1424 scientific files. Wall
+93.17 s, CPU 286.56 s, search 8.80 s, expansion 2.34 s, Phy 80.94 s,
+sampled RSS .605 GiB.
+
+### Timing settings audit before freeze
+
+A consistent invocation across replicates could still hide a wrong
+effective setting. panel_run.check_timing_settings checks OrthoHMM
+metrics before accepting a timing and again during panel_design
+readback. Pin the 8 x 4 search allocation, canonical built-in search,
+filter limits, substitution matrix, profile, clustering and tie settings.
+For Phy also require internal species inference (no supplied tree),
+satellite_v2, overlap and pair rules, matching tree-stage provenance
+and the manifested external tool paths. This checks reported settings,
+not CPU instruction dispatch. OrthoFinder continues to use the independent
+3.1.5 stage audit.
+
+Read back the manifests and metrics for 96392 (older FAMSA diagnostic,
+not a policy choice) and 97126. Also tested settings against base-4/8/12
+Phy, base-4 Seq, lean-8 Phy and the scheduled, combined and wide16
+four-proteome Phy profiles, substituting tool lists from their metrics
+for these instrumented checks only. No diagnostic is timing eligible.
+131 tests on 03a733c1 and 37 in the e55ea301 replay environment passed.
+These include deliberate worker, mode, ordering, cap, tree source and
+missing tool discrepancies.
+
+97773 portable CPU kernels, clean 03a733c1 checkout: 1905 unit tests
+passed, 3 skipped, 21 integration tests passed. Coverage 5966/6476
+lines (92.12%). Local CI reproduction, not a GitHub Actions result.

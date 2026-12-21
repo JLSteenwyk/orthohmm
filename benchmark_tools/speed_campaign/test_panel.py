@@ -5,7 +5,7 @@ import unittest
 
 from panel_check import validate, of_times, family_files
 from profile_cli import digest
-from panel_run import METHODS, command_for
+from panel_run import METHODS, command_for, check_timing_settings
 from panel_design import order, schedule, summarize, SIZES, recheck
 
 
@@ -14,6 +14,48 @@ def log(events):
 
 
 class PanelTest(unittest.TestCase):
+    def test_effective_settings(self):
+        metrics = self.root/"metrics.json"
+        meta = dict(cpu_budget=32, search_total_threads=32, search_threads_per_worker=4,
+                    search_workers=8, search_mode="builtin", search_result_order="canonical",
+                    accuracy_profile="high_sensitivity", search_candidate_policy="single",
+                    search_kmer_k=4, search_min_total_hits=4, search_max_candidates_per_query=100,
+                    evalue_threshold=.0001, substitution_matrix="BLOSUM62", clustering="leiden",
+                    cpm_resolution=.1, leiden_seed=4, profile_alignment_policy="off",
+                    profile_projection_policy="legacy", profile_sequence_weighting="none",
+                    singleton_tie_policy="first_hit")
+        seq = dict(method="base-seq")
+        check_timing_settings(self.root, dict(method="of-phy"))
+        metrics.write_text(json.dumps(dict(metadata=meta)))
+        check_timing_settings(self.root, seq)
+        for key, value in (("search_workers", 4), ("search_mode", "external"),
+                           ("search_result_order", "arrival"), ("search_max_candidates_per_query", 80)):
+            metrics.write_text(json.dumps(dict(metadata={**meta, key: value})))
+            with self.assertRaisesRegex(ValueError, key):
+                check_timing_settings(self.root, seq)
+
+        meta.update(phylogeny="reconcile", phylogeny_candidates="satellite_v2",
+                    satellite_membership_rule="high_confidence_pair", species_tree=None,
+                    species_tree_mode="infer", species_tree_rooting="min_variance",
+                    phylogeny_root_rule="species_overlap", phylogeny_pair_rule="positive_paralogy",
+                    gene_tree_support_mode="legacy", aligner="/mafft", tree_builder="/FastTree")
+        metrics.write_text(json.dumps(dict(metadata=meta)))
+        provenance = self.root/"out/orthohmm_phylogeny/provenance_manifest.json"
+        provenance.parent.mkdir(parents=True)
+        tree = dict(cpu_budget=32, mode="reconcile", species_tree_mode="infer",
+                    species_tree_rooting="min_variance", root_duplication_rule="species_overlap",
+                    species_tree_source="internally_inferred_from_orthohmm_single_copy_families",
+                    pair_orthology_rule="positive_paralogy", gene_tree_support_mode="legacy",
+                    tools=dict(aligner=dict(path="/mafft"), tree_builder=dict(path="/FastTree")))
+        phy = dict(method="new-phy", tools={"/mafft": "a", "/FastTree": "b"})
+        provenance.write_text(json.dumps(tree))
+        check_timing_settings(self.root, phy)
+        with self.assertRaisesRegex(ValueError, "aligner"):
+            check_timing_settings(self.root, dict(phy, tools={"/FastTree": "b"}))
+        provenance.write_text(json.dumps(dict(tree, species_tree_mode="supplied")))
+        with self.assertRaisesRegex(ValueError, "species_tree_mode"):
+            check_timing_settings(self.root, phy)
+
     def test_balanced_design(self):
         plan = schedule(3)
         self.assertEqual(len(plan), 54)

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from panel_run import METHODS, MEMORY, CORES, resources
+from panel_run import METHODS, MEMORY, CORES, resources, check_timing_settings
 from panel_check import validate
 from profile_cli import digest, inputs
 
@@ -137,6 +137,7 @@ def read_runs(archive, root, blocks):
             raise ValueError(f"Missing evidence for {folder}")
         recheck_resources(folder, timing, meta)
         recheck(folder, row["method"], meta["inputs"], evidence)
+        check_timing_settings(folder, meta)
         job = meta["job"]
         jobs.add(job)
         last = meta["launch_time"] + timing["wall_s"]
