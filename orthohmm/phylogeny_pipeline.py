@@ -7,6 +7,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from threading import Event
 from dataclasses import asdict, dataclass, replace
 import hashlib
+from itertools import pairwise
 import json
 import math
 import os
@@ -956,7 +957,25 @@ def apply_satellite_membership_constraints(
     return refined, audit
 
 
-def _write_pair_tables(directory, pairs, confidence, gene_species):
+def _ordered_pair_rows(outcomes: Sequence[FamilyOutcome]) -> list[tuple[str, str, str]]:
+    # Reconciliation and bypass both emit parallel, unique records. Sort
+    # references to the existing rows instead of rebuilding millions of keys.
+    rows = []
+    for outcome in outcomes:
+        for pair, row in zip(outcome.ortholog_pairs, outcome.ortholog_pair_confidence, strict=True):
+            if pair[0] != row[0] or pair[1] != row[1]:
+                raise ValueError("Pair and confidence records disagree")
+            rows.append(row)
+    rows.sort()
+    if any(a[0] == b[0] and a[1] == b[1] for a, b in pairwise(rows)):
+        # Preserve last-confidence-wins for overlapping inputs. Normal
+        # disjoint family partitions never require this lookup.
+        by_pair = {row[:2]: row for outcome in outcomes for row in outcome.ortholog_pair_confidence}
+        return sorted(by_pair.values())
+    return rows
+
+
+def _write_pair_tables(directory, rows, gene_species):
     """Stream both tables in the same order without buffering all rows."""
     plain = directory / "orthohmm_pairwise_orthologs.tsv"
     detailed = directory / "orthohmm_pairwise_orthologs_confidence.tsv"
@@ -969,15 +988,14 @@ def _write_pair_tables(directory, pairs, confidence, gene_species):
             header = "gene_a\tspecies_a\tgene_b\tspecies_b"
             left.write(header + "\n")
             right.write(header + "\tconfidence\n")
-            if not pairs:
+            if not rows:
                 # The original writer emits one blank row for empty tables.
                 left.write("\n")
                 right.write("\n")
-            for pair in sorted(pairs):
-                a, b = pair
+            for a, b, confidence in rows:
                 row = "\t".join((a, gene_species[a], b, gene_species[b]))
                 left.write(row + "\n")
-                right.write(row + "\t" + confidence[pair] + "\n")
+                right.write(row + "\t" + confidence + "\n")
         os.replace(plain_tmp, plain)
         os.replace(detailed_tmp, detailed)
     finally:
@@ -994,8 +1012,7 @@ def _write_stage_outputs(
 ) -> PhylogenyStageResult:
     root_rows = []
     replacement_clusters = []
-    pairs = set()
-    pair_confidence = {}
+    pair_rows = _ordered_pair_rows(outcomes)
     annotations = []
     hierarchical = []
     root_index = 0
@@ -1010,13 +1027,6 @@ def _write_stage_outputs(
             root_rows.append(
                 "\t".join((root_id, outcome.family_id, ",".join(group)))
             )
-        pairs.update(outcome.ortholog_pairs)
-        pair_confidence.update(
-            {
-                (gene_a, gene_b): confidence
-                for gene_a, gene_b, confidence in outcome.ortholog_pair_confidence
-            }
-        )
         result = outcome.reconciliation
         if result is None:
             hierarchical.append(
@@ -1078,7 +1088,7 @@ def _write_stage_outputs(
         phylogeny_directory / "orthohmm_root_hogs.tsv",
         "root_hog\tsource_family\tgenes\n" + "\n".join(root_rows) + "\n",
     )
-    _write_pair_tables(phylogeny_directory, pairs, pair_confidence, gene_species)
+    _write_pair_tables(phylogeny_directory, pair_rows, gene_species)
     _atomic_write(
         phylogeny_directory / "orthohmm_reconciliation_nodes.tsv",
         "source_family\tnode_id\tparent_node_id\tevent\tspecies_tree_node\t"
@@ -1105,7 +1115,7 @@ def _write_stage_outputs(
         bypassed_families=len(outcomes) - reconciled,
         checkpoint_hits=checkpoint_hits,
         root_hogs=len(replacement_clusters),
-        ortholog_pairs=len(pairs),
+        ortholog_pairs=len(pair_rows),
         duplications=duplications,
         speciations=speciations,
         uncertain_events=uncertain_events,
