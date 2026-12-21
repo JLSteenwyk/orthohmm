@@ -58,6 +58,33 @@ def encode_alignment(aligned_seqs: List[str]) -> np.ndarray:
     return enc
 
 
+def _unweighted_columns(columns, sub_pseudo, bg_freqs, alpha):
+    """Score a block of retained columns in the scalar accumulation order."""
+    counts = np.empty((columns.shape[1], 20), dtype=np.float64)
+    for a in range(20):
+        counts[:, a] = (columns == a).sum(axis=0)
+    totals = counts.sum(axis=1, keepdims=True)
+    empty = totals[:, 0] == 0
+    totals[empty] = 1
+    empirical = counts / totals
+
+    # A matrix product can reorder the additions and change consensus ties.
+    pseudo = np.zeros_like(counts)
+    for a in range(20):
+        pseudo += empirical[:, a:a+1] * sub_pseudo[a]
+    pseudo[pseudo.sum(axis=1) == 0] = bg_freqs
+    probs = (totals * empirical + alpha * pseudo) / (totals + alpha)
+    np.divide(probs, probs.sum(axis=1, keepdims=True), out=probs, where=~empty[:, None])
+    probs[empty] = bg_freqs
+
+    positive = probs > 0
+    odds = np.ones_like(probs)
+    np.divide(probs, bg_freqs, out=odds, where=positive)
+    scores = 2.0 * np.log2(odds)
+    scores[~positive] = -10
+    return np.clip(np.rint(scores), -128, 127).astype(np.int8), np.argmax(probs, axis=1)
+
+
 def compute_pssm(
     encoded_msa: np.ndarray,
     sub_matrix: np.ndarray,
@@ -123,6 +150,17 @@ def compute_pssm(
         s = sub_pseudo[a].sum()
         if s > 0:
             sub_pseudo[a] /= s
+
+    if (sequence_weights is None and pseudocount_weight >= 0
+            and np.all(np.asarray(bg_freqs) > 0) and np.isfinite(sub_pseudo).all()):
+        indices = np.flatnonzero(match_mask)
+        # Bound the temporary frequency and probability tables on long MSAs.
+        for start in range(0, L_match, 1024):
+            block = slice(start, start + 1024)
+            pssm[block], consensus[block] = _unweighted_columns(
+                encoded_msa[:, indices[block]], sub_pseudo, bg_freqs, pseudocount_weight
+            )
+        return pssm, match_mask, consensus
 
     match_idx = 0
     for col in range(L):
