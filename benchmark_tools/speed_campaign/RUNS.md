@@ -973,3 +973,33 @@ All ordered IDs and offsets matched. Mixed short bacterial measurements;
 larger OrthoBench samples. Retain for CLI validation. extension_stress.py
 96781 passed 50000 scalar comparisons (11374 saturation retries); 363
 focused tests passed including 16-byte boundary resets. CLI job 96790.
+
+### Overlap decision and combined validation
+
+Supplementary MAFFT 32-core job 96738 reversed the 96717 starting order.
+Same original bacterial candidates, partition and 1413 file digests in
+all pairs. In order: 52.62, 54.40, 58.97 reference vs 50.71, 51.95,
+67.09 overlap seconds. 38, 60, 40 raw trees ready before species tree.
+Across all six pairs, median candidate/reference 0.959, range 0.843 to
+1.138, four faster and two slower. Retain on the development branch for
+larger comparisons, not evidence of a general speedup. The four-proteome
+baseline species tree alone took 60.14 s, an upper bound on work that
+can be hidden on that run. The single-threaded interval from supermatrix
+to raw species tree was approximately 171 and 290 s in 96291 and 96699
+(file timestamp estimates, different alignments).
+
+Scheduler commit 28d00dc3 includes the same prefetch logic tested on
+the isolated build and preserves the subsequent output streaming change.
+535 focused application tests passed. Combined jobs 96810 and 96811:
+new native prefix, standard MAFFT and FastTree. Check 96810 against
+96735 with --require-raw. For 96811 vs 96150 use --allow-legacy; the
+earlier reference lacks the raw and expansion traces, so this comparison
+alone cannot establish full numerical equivalence.
+
+CLI 96753 (c16fe86f) vs 96735 matched all 1458013 candidates including
+raw scores, 20495 hits, expansion and 620 files. Wall / CPU seconds
+92.97 / 664.31, peak RSS 2.901 GiB, initial Viterbi 53.89 CPU seconds.
+CLI 96771 (5f213539) also matched all of the same arrays and files.
+83.22 / 618.61 s, 3.415 GiB, initial Viterbi 43.15 CPU seconds.
+These shared-host diagnostic runs have uncontrolled compilation cache
+state and are not the frozen matched comparison.
