@@ -1435,7 +1435,7 @@ static int hmm_viterbi_batch32(
      * even from INT16_MAX; clamp rather than wrap it on conversion. */
     const __m512i mi = _mm512_set1_epi16(max2(INT16_MIN, tr[1]-1+tr[3]));
     const __m512i md = _mm512_set1_epi16(max2(INT16_MIN, tr[2]+tr[5]));
-    const __m512i ii = _mm512_set1_epi16(tr[4]-1), dd = _mm512_set1_epi16(tr[6]);
+    const __m512i ii_cost = _mm512_set1_epi16(1-tr[4]), dd = _mm512_set1_epi16(tr[6]);
     const __m512i limit = _mm512_loadu_si512(lengths);
     const __m512i quotient = _mm512_loadu_si512(quotients);
     const __m512i remainder = _mm512_loadu_si512(remainders);
@@ -1473,13 +1473,16 @@ static int hmm_viterbi_batch32(
             /* Each lane's band is contiguous in both axes. Gaps before
              * entry cannot beat zero (nonpositive costs), and after exit
              * cannot re-enter. Mask their joint contribution to H once. */
+            /* Clamp I to zero on extension. It starts at zero and cannot
+             * exceed INT16_MAX; unsigned saturation also supplies the
+             * local restart to H. Nonpositive gaps never recover a loss. */
             prev_i = _mm512_max_epi16(_mm512_adds_epi16(prev_m, mi),
-                                      _mm512_adds_epi16(prev_i, ii));
+                                      _mm512_subs_epu16(prev_i, ii_cost));
             prev_m = m;
             best = _mm512_max_epi16(best, m);
             diagonal = H[j];
             __m512i d = D[j];
-            H[j] = _mm512_max_epi16(_mm512_max_epi16(m, zero),
+            H[j] = _mm512_max_epi16(m,
                                     _mm512_maskz_max_epi16(active, prev_i, d));
             D[j] = _mm512_max_epi16(_mm512_adds_epi16(m, md), _mm512_adds_epi16(d, dd));
         }

@@ -281,6 +281,30 @@ def test_narrow_saturation_and_excluded_models(compiled_kernel, monkeypatch, len
     np.testing.assert_array_equal(actual, expected)
 
 
+@pytest.mark.parametrize("extension", [0, -2, -32767])
+def test_local_restart_after_negative_prefix(compiled_kernel, monkeypatch, extension):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    # A gap cannot revive a negative prefix. Count only the matching suffix,
+    # even when the insertion extension costs 32768 including its emission.
+    length = 96
+    emit = np.full((length, 20), -128, dtype=np.int8)
+    emit[48:, 0] = 11
+    targets = np.ones((32, length), dtype=np.uint8)
+    for lane, target in enumerate(targets):
+        target[48 + lane:] = 0
+    data = (emit, np.full(20, -1, dtype=np.int8),
+            np.array([0, -12, -12, -2, extension, -2, -3], dtype=np.int32),
+            np.zeros(1, dtype=np.int64), np.array([length], dtype=np.int32),
+            targets.ravel(), np.arange(32, dtype=np.int64)*length,
+            np.full(32, length, dtype=np.int32),
+            np.array([(0, t) for t in range(32)], dtype=np.int32))
+    expected = viterbi.batch_viterbi_c(*data, 16, n_threads=1)
+    np.testing.assert_array_equal(expected, 11 * (48 - np.arange(32)))
+    actual = viterbi.batch_viterbi_multipair_c(*data, 16, n_threads=1)
+    np.testing.assert_array_equal(actual, expected)
+
+
 @pytest.mark.parametrize("mi,md,im,dm", [
     (-2, -5, -9, -3), (0, 0, 0, 0), (-32767, -4, -32767, -7),
     (-6, -32767, -3, -32767), (-16384, -16384, -16384, -16385),
