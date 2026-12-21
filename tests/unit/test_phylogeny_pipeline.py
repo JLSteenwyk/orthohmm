@@ -1,5 +1,7 @@
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+from threading import Barrier, Event
 import json
 
 import pytest
@@ -9,12 +11,48 @@ from orthohmm.phylogeny_pipeline import (
     FamilyOutcome,
     _aligner_command,
     _check_famsa_alignment,
+    _infer_with_family_work,
     _read_fasta,
     apply_satellite_membership_constraints,
     family_requires_reconciliation,
     run_phylogeny_stage,
     select_species_tree_families,
 )
+
+
+def test_prefetch_after_markers_uses_remaining_slots_once():
+    aligned = Event()
+    started = Barrier(3, timeout=10)
+    def infer(ready):
+        aligned.set()
+        ready.set()
+        started.wait()
+        return "species"
+    def prepare(record):
+        assert aligned.is_set()
+        started.wait()
+        return record[0]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        result, prepared = _infer_with_family_work(pool, 3, infer, prepare, [("x",), ("y",)])
+    assert result == "species"
+    assert {k: v.result() for k, v in prepared.items()} == {"x": "x", "y": "y"}
+
+
+@pytest.mark.parametrize("cpu, families", [(1, [("x",)]), (4, []), (4, [("x",)])])
+def test_no_prefetch_on_serial_empty_or_cached_tree(cpu, families):
+    def fail(record):
+        pytest.fail("unexpected speculative work")
+    with ThreadPoolExecutor(max_workers=cpu) as pool:
+        result, prepared = _infer_with_family_work(pool, cpu, lambda ready: "cached", fail, families)
+    assert result == "cached"
+    assert prepared == {}
+
+
+def test_failed_marker_selection_propagates_without_starting_families():
+    def infer(ready):
+        raise ValueError("no markers")
+    with ThreadPoolExecutor(max_workers=2) as pool, pytest.raises(ValueError, match="no markers"):
+        _infer_with_family_work(pool, 2, infer, lambda r: pytest.fail(), [("x",)])
 
 
 def test_satellite_membership_requires_high_confidence_cross_seed_pair():
