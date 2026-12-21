@@ -3976,3 +3976,47 @@ a pressure proxy, not measured RSS. No production order change. The
 earlier pre-prefetch baseline estimates included Python overhead but
 were close to the external-only model. 179 campaign and 105 focused
 tests passed.
+
+### Opt-in MAFFT gene strategy, application trial f9c33800
+
+Separate perf/mafft-gene-trial-20261221 branch off c324393f. No
+promotion and no changed defaults. Inference uses --mafft_gene_strategy
+retree2 for MAFFT --retree 2 --maxiterate 2 on gene alignments only;
+the species tree still uses --auto. New gene checkpoint hash includes
+the effective strategy. Unit checks include invalid options, switching
+in both directions, valid hits, family renumbering and inferred versus
+supplied trees. 81 targeted tests passed. 98184 portable CPU checkout:
+2165 unit passes, 3 skips, 21 integration passes; 5990/6500 covered
+lines (92.154%). Also checked execute() rejects the option without
+reconciliation. Compared all changed application and test sources to
+pilot-p24 and ci-p24 by checksum; no differences.
+
+Pilot-p24: c324393f native kernels with the new Python sources.
+Use strategy_pilot.py ARCHIVE pilot-p24 SCREEN DEST on 4 physical
+cores, 16 GiB and again with --read on one core. No research command
+interception; subprocess python -m orthohmm. Verify effective modes,
+input, executable and build hashes plus complete scientific outputs
+against the screened donor. These runs do not themselves record raw
+HMM scores. No marker, gene or species tree checkpoint hits.
+
+| Job | Screen | Destination | Wall s | Phy s | Peak RSS GiB | Independent readback |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| 98172 | protected22-98074 | strategy24-98172 | 74.714 | 63.004 | .567 | 98174, 98180 |
+| 98173 | apol-97356 | strategy24-98173 | 96.767 | 86.360 | .617 | 98175, 98179 |
+
+Each arm reproduced all 1424 scientific files of its own screened
+policy (not equality between arms). Single diagnostic pair, internal
+wall time and sampled process RSS, shared host. Not speed evidence
+against OrthoFinder. 98185 scheduled after 98078 to check
+protected22-98077 vs strategy24-98185 (8 cores), 98187 --read.
+
+Preflight only: prepare scratch-queue-24 ARCHIVE base pilot-p24 OF
+--gene-strategy retree2; widths 8/32 and 54 preview commands, no
+panel jobs submitted. Timing readback now checks commands and code
+against the submission freeze, plus gene and marker provenance. For
+a compatibility test, historical pilot-of-phy-96391 and pilot-of-seq-96390
+command and code records passed verify_frozen_run after adding the
+in-memory default gene_strategy=auto field; no files changed or
+prior measurements admitted. 179 campaign and 105 focused tests passed.
+The actual freeze, confirmation panel and all manuscript claims remain
+conditional on the biological gates.

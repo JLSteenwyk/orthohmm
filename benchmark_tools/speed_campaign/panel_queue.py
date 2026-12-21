@@ -52,6 +52,7 @@ def fingerprint(spec):
 def prepare(args):
     spec = {key: str(getattr(args, key).resolve()) for key in ("archive", "base", "new", "of")}
     spec.update(path=os.environ["PATH"], python=sys.executable,
+                gene_strategy=args.gene_strategy,
                 famsa=str(args.famsa.resolve()) if args.famsa else None)
     sources = {str(n): inputs(args.archive, n)[1] for n in SIZES}
     if not sources["4"].items() < sources["8"].items() < sources["12"].items():
@@ -90,6 +91,7 @@ def worker(root, index, checksum):
     args = argparse.Namespace(archive=Path(spec["archive"]), dest=root/row["directory"],
                               prefix=Path(spec[family]), method=method, size=row["size"],
                               famsa=Path(spec["famsa"]) if spec["famsa"] else None,
+                              gene_strategy=spec["gene_strategy"] if method == "new-phy" else "auto",
                               diagnostic=False)
     if inputs(args.archive, args.size)[1] != freeze["inputs"][str(args.size)]:
         raise ValueError("Frozen inputs changed")
@@ -223,7 +225,9 @@ def main():
         if name == "prepare":
             for key in ("archive", "base", "new", "of"):
                 p.add_argument(key, type=Path)
-            p.add_argument("--famsa", type=Path)
+            alignment = p.add_mutually_exclusive_group()
+            alignment.add_argument("--famsa", type=Path)
+            alignment.add_argument("--gene-strategy", choices=("auto", "retree2"), default="auto")
         elif name == "dispatch":
             p.add_argument("--blocks", type=int, choices=(3, 6), default=3)
             p.add_argument("--submit", action="store_true")

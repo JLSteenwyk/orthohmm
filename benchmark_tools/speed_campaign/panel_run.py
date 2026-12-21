@@ -155,7 +155,10 @@ def resources(points, clocks):
                 affinity_violations=sum(len(p["escaped"]) for p in points))
 
 
-def command_for(method, root, executable, aligner):
+def command_for(method, root, executable, aligner, *, gene_strategy="auto"):
+    if gene_strategy != "auto" and (
+            gene_strategy != "retree2" or method != "new-phy" or aligner != "mafft"):
+        raise ValueError("Only optimized MAFFT phylogeny can change gene strategy")
     source, out = str(root/"input"), str(root/"out")
     if method.startswith("of-"):
         cmd = [str(executable), "-f", source, "-t", "32", "-a", "32", "-S", "diamond", "-o", out]
@@ -172,7 +175,27 @@ def command_for(method, root, executable, aligner):
                 "--phylogeny_candidates", "satellite_v2", "--phylogeny_root_rule",
                 "species_overlap", "--phylogeny_pair_rule", "positive_paralogy",
                 "--species_tree_rooting", "min_variance"]
+        if gene_strategy != "auto":
+            cmd.extend(["--mafft_gene_strategy", gene_strategy])
     return cmd
+
+
+def check_alignment_policy(meta, tree, strategy):
+    if strategy not in {"auto", "retree2"} or meta.get("mafft_gene_strategy", "auto") != strategy:
+        raise ValueError("Different effective MAFFT gene strategy")
+    aligner = tree["tools"]["aligner"]
+    if strategy == "auto" and "mafft_gene_strategy" not in meta:
+        # Frozen reference predates per-role provenance.
+        if "gene_alignment_mode" not in aligner and "marker_alignment_mode" not in aligner:
+            return
+    auto = "auto_single_thread_anysymbol"
+    gene = "retree2_maxiterate2_single_thread_anysymbol" if strategy == "retree2" else auto
+    if strategy == "auto" and Path(aligner["path"]).name.lower() == "famsa":
+        if aligner.get("gene_alignment_mode") == aligner.get("marker_alignment_mode") == "famsa_single_thread":
+            return
+    if (aligner.get("gene_alignment_mode") != gene or aligner.get("marker_alignment_mode") != auto
+            or "mafft" not in Path(aligner["path"]).name.lower()):
+        raise ValueError("Wrong gene or marker alignment strategy")
 
 
 def check_timing_settings(root, manifest):
@@ -204,6 +227,10 @@ def check_timing_settings(root, manifest):
             phylogeny_root_rule="species_overlap", phylogeny_pair_rule="positive_paralogy",
             gene_tree_support_mode="legacy")
     tree = json.loads((root/"out/orthohmm_phylogeny/provenance_manifest.json").read_text())
+    strategy = manifest.get("gene_strategy", "auto")
+    if strategy != "auto" and method != "new-phy":
+        raise ValueError("Unexpected reference gene strategy")
+    check_alignment_policy(meta, tree, strategy)
     require(tree, cpu_budget=CORES, mode=meta["phylogeny"],
             species_tree_mode=meta["species_tree_mode"], species_tree_rooting=meta["species_tree_rooting"],
             species_tree_source="internally_inferred_from_orthohmm_single_copy_families",
@@ -254,7 +281,7 @@ def run(args):
     code = files_in(package)
     if not code:
         raise ValueError("Missing package")
-    command = command_for(args.method, root, executable, aligner)
+    command = command_for(args.method, root, executable, aligner, gene_strategy=args.gene_strategy)
     tools = {str(executable): digest(executable)}
     if not args.method.startswith("of-") and args.method.endswith("-phy"):
         for tool in (aligner, "FastTree"):
@@ -262,6 +289,7 @@ def run(args):
             tools[path] = digest(Path(path))
     manifest = dict(method=args.method, size=args.size, job=os.environ["SLURM_JOB_ID"],
                     diagnostic=args.diagnostic, host=socket.gethostname(), cpus=cpus,
+                    gene_strategy=args.gene_strategy,
                     sibling_cpus=sorted(peers),
                     cpu_model=next(line.split(": ")[-1] for line in Path("/proc/cpuinfo").read_text().splitlines()
                                    if line.startswith("model name")),
@@ -292,6 +320,7 @@ if __name__ == "__main__":
     p.add_argument("method", choices=METHODS)
     p.add_argument("size", type=int, choices=(3, 4, 8, 12))
     p.add_argument("--famsa", type=Path)
+    p.add_argument("--gene-strategy", choices=("auto", "retree2"), default="auto")
     p.add_argument("--diagnostic", action="store_true")
     args = p.parse_args()
     if args.size == 3 and not args.diagnostic:

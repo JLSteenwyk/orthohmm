@@ -115,6 +115,15 @@ python "$TOOLS/panel_queue.py" dispatch "$PANEL" --submit
 Prepare verifies nested sources and non-scalar Viterbi builds and
 records hashes for the programs and assessment scripts. This does not
 replace the separate instrumented checks for actual backend dispatch.
+
+Only if the protected gene alignment strategy qualifies and is promoted,
+append `--gene-strategy retree2` to **prepare**. This setting passes
+`--mafft_gene_strategy retree2` only to new-phy. Reference MAFFT
+and all five other arms retain their original commands. Verify the
+effective strategy in metrics and the separate gene/marker alignment
+modes in provenance. Do not use this switch for screening by changing
+an existing freeze. During readback, require a matching job ID, row,
+freeze checksum, software hashes and command, including the build prefix.
 Use the new panel directory only for this freeze. Dispatch defaults to
 preview; --limit N restricts the next submission to N rows. Each job uses
 exec, a separate allocation and an afterok dependency within its batch.

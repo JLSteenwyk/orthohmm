@@ -60,13 +60,14 @@ class QueueTest(unittest.TestCase):
 
     def test_worker_pins_each_method_to_the_right_prefix(self):
         spec = dict(self.spec, base="/old", new="/candidate", of="/comparator",
-                    famsa=None, path="/tools")
+                    famsa=None, path="/tools", gene_strategy="retree2")
         builds = {name: {"code": name} for name in ("base", "new", "of")}
         frozen = dict(spec=spec, inputs={"4": {"A": "sha"}}, identity=dict(builds=builds))
 
         def measure(args):
             key = args.method.split("-")[0]
             self.assertEqual(args.prefix, Path(spec[key]))
+            self.assertEqual(args.gene_strategy, "retree2" if args.method == "new-phy" else "auto")
             self.assertEqual(q.os.environ["PATH"], "/tools")
             self.assertFalse(args.diagnostic)
             args.dest.mkdir()

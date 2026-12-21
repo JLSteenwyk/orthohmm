@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from panel_run import METHODS, MEMORY, CORES, resources, check_timing_settings
+from panel_run import METHODS, MEMORY, CORES, resources, check_timing_settings, command_for
 from panel_check import validate
 from profile_cli import digest, inputs
 
@@ -115,17 +115,49 @@ def recheck_resources(folder, timing, meta):
         raise ValueError("Resource summary does not match samples")
 
 
+def verify_frozen_run(folder, meta, freeze):
+    spec, identity = freeze["spec"], freeze["identity"]
+    method = meta["method"]
+    family = method.split("-")[0]
+    prefix = Path(spec[family])
+    executable = prefix/"bin/orthofinder" if family == "of" else spec["python"]
+    strategy = spec["gene_strategy"] if method == "new-phy" else "auto"
+    aligner = spec["famsa"] if spec["famsa"] and method == "new-phy" else "mafft"
+    expected = command_for(method, folder.resolve(), executable, aligner, gene_strategy=strategy)
+    if meta["command"] != expected or meta["gene_strategy"] != strategy:
+        raise ValueError("Command differs from timing freeze")
+    if (meta["code"] != identity["builds"][family] or not meta["tools"]
+            or str(executable) not in meta["tools"]
+            or not meta["tools"].items() <= identity["files"].items()):
+        raise ValueError("Software differs from timing freeze")
+    if family != "of" and (meta["package"] != str(prefix/"orthohmm")
+                            or meta["environment"]["PYTHONPATH"] != str(prefix)):
+        raise ValueError("Different application prefix")
+
+
 def read_runs(archive, root, blocks):
+    freeze = json.loads((root/"freeze.json").read_text())
+    checksum = digest(root/"freeze.json")
+    attempts = [json.loads(p.read_text()) for p in (root/"jobs").glob("*.json")]
+    receipts = {a["job"]:a for a in attempts}
+    if (len(receipts) != len(attempts) or any(a["freeze"] != checksum for a in attempts)
+            or Path(freeze["spec"]["archive"]) != archive.resolve()):
+        raise ValueError("Inconsistent submission receipts or timing freeze")
     sources = {n: inputs(archive, n)[1] for n in SIZES}
+    if {str(n):v for n,v in sources.items()} != freeze["inputs"]:
+        raise ValueError("Different frozen inputs")
     if not sources[4].items() < sources[8].items() < sources[12].items():
         raise ValueError("Proteomes are not nested")
     rows, builds, settings, jobs = [], {}, {}, set()
     last = 0
-    for row in schedule(blocks):
+    for index, row in enumerate(schedule(blocks)):
         folder = root / row["directory"]
         def read(name):
             return json.loads((folder / (name+".json")).read_text())
         meta, timing, evidence = read("manifest"), read("resources"), read("validation")
+        if receipts.get(meta["job"], {}).get("index") != index:
+            raise ValueError("Missing or misordered submission")
+        verify_frozen_run(folder, meta, freeze)
         if (meta["diagnostic"] or meta["method"] != row["method"] or meta["size"] != row["size"]
                 or meta["inputs"] != sources[row["size"]] or meta["job"] in jobs
                 or len(set(meta["cpus"])) != CORES or meta["memory_limit"] != MEMORY
