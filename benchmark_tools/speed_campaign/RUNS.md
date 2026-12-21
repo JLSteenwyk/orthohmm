@@ -3650,3 +3650,23 @@ MCL, eight integration skips). Clean portable build from aa190722,
 corrected PATH 97977: 2159 unit passed, three skipped, 21/21
 integration passed. Combined 5967/6476 = 92.14% vs 5966/6476
 for 025fe44a. One extra covered statement, no denominator change.
+
+### Changing the species tree alone
+
+97962 COMPLETED. mark20-97962/contrast.json SHA256
+e8a01b48ee77d2da5ec8d6ad389870a4851fe8dedfba4cc454ec14d3cbe5dcb7.
+Control tree inventory matches 97661. All 24264 historical raw gene
+trees reproduced the control rooted and annotated hashes. Replacing
+only the inferred species tree changed 2525 rooted files, 23574
+annotated files and zero root-group assignments. These counts measure
+different things: tree serialization can change without altering calls.
+
+Before membership constraints, pair sets changed for 1068 families.
+5860444 control pairs, 70388 removed, 72220 added, 5862276 trial
+pairs. Of 5790056 shared pairs, 353629 (6.11%) changed confidence,
+across 4565 families. The count does not indicate whether confidence
+improved. These are not final submitted pairs, nor a scored comparison.
+The contrast motivates the marker protection protocol, fixed before
+97593 completed, with roughly 1% of summed alignment time attributable
+to markers in the separate 12-proteome 97128 diagnostic. The cost
+fraction is not a forecast of wall time on QfO.

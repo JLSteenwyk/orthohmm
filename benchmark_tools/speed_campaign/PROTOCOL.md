@@ -280,6 +280,36 @@ confidence. Only the complete 12-proteome panel receives a reference
 score using both OrthoBench scorers. Other sizes are diagnostics.
 Passing the primary F1 margin here alone does not justify promotion.
 
+## Protect the marker alignment stage
+
+One additional development hypothesis before reading the 97593 scores:
+changing marker alignments can propagate through a single species
+tree to many gene families (97962). The marker stage represented about
+1% of summed alignment time in 97128. Test preserving that stage while
+accelerating gene alignments. This is motivated by development data,
+not an independent confirmation or a claim about the true topology.
+
+Use MAFFT --auto for **every** species-tree marker, including placement
+families. For **every** gene-tree alignment use --retree 2 --maxiterate 2,
+including families also selected as markers. Both use --thread 1
+--anysymbol. Make no changes to FastTree, rooting, reconciliation,
+membership constraints or upstream calculations. No taxon, sequence
+length, reference family, score or benchmark-specific exceptions.
+
+Compare against the existing all-auto and all-retree_two development
+arms. A diagnostic may combine verified all-retree_two raw gene trees
+with newly inferred auto marker trees on identical candidates, but
+must redo rooting, reconciliation and membership filtering, explicitly
+report reuse and never count that as fresh timing. Require exact
+control marker inputs, alignments, matrix and species tree. Changes
+in final pairs and confidence are not in themselves gains or losses.
+Evaluate scores against the same all-auto reference, never against a
+lower-performing alternative. Keep all existing primary and condition
+gates, supporting checks and fresh canonical requirements. If both
+policies qualify and the protected version retains the runtime target,
+prefer it for preserving the reference species inference. If neither
+qualifies, retain the all-auto reference. No new public mode.
+
 ## Sequence-only development and final confirmation
 
 For the development check run simulation_sequence.py ARCHIVE BASE NEW DEST
