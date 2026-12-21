@@ -1055,3 +1055,58 @@ All input and result digests (scores, lengths and traced rows) identical
 to 28d00dc3 within each experiment. Retain the memory improvement. 151
 focused tests passed, two skipped, including a full-table Python oracle.
 CLI parity job 96846 tests the combined native build.
+
+### Backend and order results
+
+Both the 4-core portable run 96821 and 8-core native 96830 matched
+the 1-core native Seq run 96818 exactly: nine comparisons, 1458013
+ordered raw and normalized scores, 20495 hits, expansion and eight files.
+The portable build used scalar C for all initial and 113078 expansion
+pairs. Two independent 8-core native runs without the order override,
+96831 and 96833, differed from one another and from 96830 in the
+three checkpoint hit arrays. --sort-hits verified a joint permutation
+only; all five remaining files including edges and memberships identical,
+all scores unchanged. No guarantee of order independence on different
+inputs or downstream ties. Use canonical ordering for the frozen panel.
+
+Local test.coverage 96809 (28d00dc3) passed 1831 unit and 21 integration
+tests, three skips, 92.05%. Rolling build 96846 matched 96810 on all
+620 files, raw scores, expansion, ordered candidates and significant hits.
+
+### Vectorizing full profile alignments (0b32306a)
+
+Hypothesis: groups of cells with constant i+j are independent. Process
+16 at once with AVX-512 F/BW/VL. Retain two score buffers and pack
+directions by diagonal so traceback memory does not increase. Preserve
+the row kernel for banded or short alignments and non-AVX-512 builds.
+Repeat pair_trial.py vs 656eaa14 with identical inputs. Median ratios
+of candidate/reference within pairs (diagonal_pair_trials.tsv):
+
+| Job | Threads | Sample | CPU | Wall | Peak KiB |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 96848 | 1 | stress | .935 | .934 | .995 |
+| 96849 | 1 | 4, 60 families | .440 | .438 | 1.000 |
+| 96850 | 1 | 3, 60 families | .469 | .469 | 1.000 |
+| 96852 | 4 | 4, 120 families | .848 | .661 | 1.001 |
+| 96853 | 1 | 4, 180 families | .429 | .429 | 1.000 |
+
+Identical scores and alignments throughout. 151 focused tests passed,
+two skipped. The full-table oracle includes 63, 64, 65 and 97 residues
+and unknowns. This optimization does not change MAFFT. CLI 96857.
+
+### Expansion worker decoding (e82dbb0c)
+
+Use 0b32306a and profile_worker_trial.py FAMILIES CANDIDATE OUTPUT_JSON
+on one physical core. CANDIDATE is profile_expansion.py; only worker
+code changes. Same 120-family sampling above. Run four paired passes
+rotating order by family and repeat, compare decoded residues and all
+profile fields. Includes instrumentation overhead in both arms. No
+pool launch, IPC or external tree work. See decode_pairs.tsv.
+
+Reference/reference 96860 (4 proteomes) and 96861 (3) indicated about
+9-10% of worker CPU in per-residue decoding. Replace the uint8 loop
+with a byte translation table. 96864 (4, 533033 residues) and 96865
+(3, 290862 residues) gave median CPU ratios .890 and .881 for whole
+tasks and .041 and .054 for decoding respectively. All comparisons
+matched. Peak RSS shared across both arms. 153 focused tests passed,
+two skipped. CLI 96874.
