@@ -133,8 +133,9 @@ def batch_viterbi_multipair_c(
     int16 and retry saturated groups in wider arithmetic. For banded
     runs of up to 256 targets, narrow batches minimize estimated work
     across the union of the individual bands. Other AVX2 builds process
-    eight. Compatible AVX-512 builds use a 16-column int32 scan for
-    isolated targets; other tails retain scalar scoring.
+    eight. Compatible AVX-512 builds use a 32-column int16 scan for
+    isolated targets, retrying saturated scores with the scalar int32
+    kernel. Other tails retain scalar scoring.
 
     The opt-in recurrence mode uses eight lanes and exact integer
     band-center arithmetic instead of division.

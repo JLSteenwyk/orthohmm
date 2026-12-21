@@ -353,27 +353,46 @@ def test_gap_open_and_return_costs(compiled_kernel, monkeypatch, mi, md, im, dm)
 
 
 @pytest.mark.parametrize("band", [0, 1, 8, 16, 31, 64])
-@pytest.mark.parametrize("gap", [1, 15, 16, 17, 49])
-def test_column_scan_across_insertion_and_band_edges(compiled_kernel, monkeypatch, band, gap):
+@pytest.mark.parametrize("gap", [1, 15, 16, 17, 31, 32, 33, 49, 65])
+@pytest.mark.parametrize("length", [161, 321])
+def test_column_scan_across_insertion_and_band_edges(compiled_kernel, monkeypatch, band, gap, length):
     monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
     monkeypatch.setattr(viterbi, "_c_hmm_available", True)
-    length = 321
+    # Exercise the narrow result and the full-precision retry separately.
+    split = length // 2 - 1
     emissions = np.full((length, 20), -128, dtype=np.int8)
-    emissions[:159, 0] = 127
-    emissions[159:, 1] = 127
-    target = np.array([0]*159 + [2]*gap + [1]*162, dtype=np.uint8)
+    emissions[:split, 0] = 127
+    emissions[split:, 1] = 127
+    target = np.array([0]*split + [2]*gap + [1]*(length-split), dtype=np.uint8)
     data = (emissions, np.full(20, -1, dtype=np.int8),
             np.array([0, -12, -12, -1, -3, -1, -3], dtype=np.int32),
             np.zeros(1, dtype=np.int64), np.array([length], dtype=np.int32),
             target, np.zeros(1, dtype=np.int64), np.array([len(target)], dtype=np.int32),
             np.array([[0, 0]], dtype=np.int32))
     for inserted in (2, 20, 255):
-        target[159:159+gap] = inserted
+        target[split:split+gap] = inserted
         expected = viterbi.batch_viterbi_c(*data, band, n_threads=1)
         if band in (0, 64) and inserted == 2:
             assert expected[0] == length*127 - 14 - 4*(gap-1)
         actual = viterbi.batch_viterbi_multipair_c(*data, band, n_threads=1)
         np.testing.assert_array_equal(actual, expected)
+
+
+def test_isolated_score_at_saturation(compiled_kernel, monkeypatch):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    length = 259
+    emissions = np.full((length, 20), 127, dtype=np.int8)
+    sizes = np.array([length], dtype=np.int32)
+    offsets = np.zeros(1, dtype=np.int64)
+    pairs = np.array([[0, 0]], dtype=np.int32)
+    transitions = np.array([0, -32767, -32767, -1, -32767, -1, -32767], dtype=np.int32)
+    for extra in (0, 1, 2):
+        emissions[-1] = extra
+        scores = viterbi.batch_viterbi_multipair_c(
+            emissions, np.full(20, -1, dtype=np.int8), transitions, offsets, sizes,
+            np.zeros(length, dtype=np.uint8), offsets, sizes, pairs, 64, n_threads=1)
+        assert scores.tolist() == [32766 + extra]
 
 
 @pytest.mark.parametrize("band", [0, 1, 64])

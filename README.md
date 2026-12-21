@@ -45,7 +45,8 @@ AVX-512 VBMI, VL and BW support they score up to 32 targets in parallel.
 The 16-bit path requires the standard insertion score, nonpositive gap
 transitions and compatible lengths. Saturated batches are rescored with
 32-bit arithmetic, also used for other models. Compatible targets left
-over after batching can use a 16-column, 32-bit scan on AVX-512. AVX2
+over after batching can use a 32-column, 16-bit scan on AVX-512, with a
+32-bit scalar retry if the score saturates. AVX2
 builds score up to eight targets, packing the insert scores and match
 lookup indices once per target column. Unsupported tails and baseline builds
 use scalar scoring. Rebuild on the destination machine or use a baseline
