@@ -3795,3 +3795,41 @@ alignment commands, 40169 constraints including 11335 detached, all
 984137 genes retained, 5989800 pairs. Not an end-to-end timing.
 97594 scoring, 97665 transfer audit and 97595 YGOB started. No
 accuracy decision from counts alone.
+
+### Transfer provenance and protected-marker full runs
+
+97665 independently audited 97593 (3:35). All 351739 candidate
+families, 78 taxa, 24290 alignments, no fallback. Changed 23652 of
+24264 gene and 25 of 26 marker alignments, changed species topology.
+5492171 shared, 467389 lost, 497629 added pairs; confidence changed
+for 764622 shared pairs. Assignment changes are not accuracy scores.
+97594 scoring and 98048 protected-marker diagnostic still in progress.
+
+Exclude YGOB 97595. Readback 97666 rejected source/input provenance.
+The input manifest matched preflight; importing the legacy YGOB
+assembler first put the research checkout ahead of the selected build
+(phylogeny_pipeline.py SHA256 dadb747b536dce2a0d706b3f9b52d32bdfb60090ed4d99fbe372e40c4d7701ea
+instead of align-e55ea301 dce2745f5480f252904e74642a7f9823a2c97d6871f58ddfbc5687e5f0d3893e).
+Reproduced for Three Kingdoms before 97705 started. Load the selected
+application before either legacy import. Verified in clean interpreters;
+subprocess regression coverage includes QfO. Fresh 32-core, 128 GiB
+YGOB 98089 after 97597, audit 98090, Three Kingdoms 97705 waits for
+98089 as well. No reuse from 97595.
+
+Research wrapper profile_protected.py retains MAFFT auto for species
+markers only and records a distinct trial identity. 98074 on tiles7,
+4 cores, 16 GiB, protected22-98074 3 phy --cores 4, audited against
+apol-97356 (auto) and apol-97359 (retree_two) with audit_protected.py.
+Identical upstream results including 1458013 candidates, 20495 hits,
+graph and both expansions. 401 fresh commands; all 200 marker alignments,
+matrix and rooted species tree identical to auto. 198/201 gene alignments
+changed from auto; all gene inputs, alignments and raw trees identical to
+retree_two. All 1626 pairs and confidences matched retree_two. Versus
+auto: 1509 shared, 121 lost, 117 added, 6 changed confidence, 4653 to
+4654 groups. Single diagnostic under varying load: auto/protected/retree
+internal wall 84.993/65.611/83.462 s, phylogeny 71.030/52.667/71.254 s,
+sampled RSS 0.298/0.303/0.299 GiB. No runtime conclusion.
+
+98076/98077 and audit 98078: nested 4 OrthoBench development comparison
+on native-aa190722 with 8 cores, 32 GiB. Not part of the timing panel.
+166 campaign and 71 focused tests passed.

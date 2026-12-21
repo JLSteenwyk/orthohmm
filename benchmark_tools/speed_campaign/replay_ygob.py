@@ -3,10 +3,11 @@ import argparse
 import json
 from pathlib import Path
 
-from benchmark_tools.assemble_ygob_validation import enumerated_counts
-from benchmark_tools.score_ygob_groups import membership, read_predictions, score_groups
+# Bind the selected build before legacy scorers prepend their repository to sys.path.
 from evaluate_replay import gene_species
 from replay_qfo import check, digest, frozen, infer, pin_cores, verify_replay, write_json
+from benchmark_tools.assemble_ygob_validation import enumerated_counts
+from benchmark_tools.score_ygob_groups import membership, read_predictions, score_groups
 
 
 INPUTS = "d0e7378df8c6669ba7fd8caf335825b475d42c7c2aef12a640ae133660baaf42"

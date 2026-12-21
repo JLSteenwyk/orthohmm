@@ -2,11 +2,12 @@
 import argparse
 from pathlib import Path
 
+# Bind the selected build before legacy scorers prepend their repository to sys.path.
+from evaluate_replay import gene_species
+from replay_qfo import digest, frozen, infer, pin_cores, verify_replay, write_json
 from benchmark_tools.audit_three_kingdoms_pair_counts import compare, count, partition
 from benchmark_tools.run_membership_hillclimb import score_three_kingdoms
 from benchmark_tools.summarize_three_kingdoms_parity import parse_score
-from evaluate_replay import gene_species
-from replay_qfo import digest, frozen, infer, pin_cores, verify_replay, write_json
 
 
 PANEL = "beba94cba53eef41c76c9d525eed48fb52287b98fc7e632c11c2894319e8a75a"
