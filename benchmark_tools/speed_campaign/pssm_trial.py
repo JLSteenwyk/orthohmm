@@ -5,6 +5,8 @@ import importlib.util
 import json
 from pathlib import Path
 import resource
+import sys
+from types import ModuleType
 from time import perf_counter, process_time
 from unittest.mock import patch
 
@@ -17,8 +19,13 @@ from profile_cli import digest, pin_cores
 
 
 def load_reference(path):
-    spec = importlib.util.spec_from_file_location("orthohmm.search.msa_profile_ref", path)
+    # Import the reference center-star and encoding helpers from the same build.
+    package = ModuleType("_reference_search")
+    package.__path__ = [str(path.resolve().parent)]
+    sys.modules[package.__name__] = package
+    spec = importlib.util.spec_from_file_location("_reference_search.msa_profile", path)
     module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
 
@@ -30,13 +37,15 @@ def select(source, count):
     return [paths[(2*i+1)*len(paths)//(2*count)] for i in range(count)]
 
 
-def run(module, data, matrix, bg):
+def run(module, data, matrix, bg, aligned=None):
     times = {}
     def time_call(name, fn):
         def call(*args, **kwargs):
             t, cpu = perf_counter(), process_time()
             result = fn(*args, **kwargs)
             times[name] = [perf_counter()-t, process_time()-cpu]
+            if name == "msa" and aligned is not None:
+                aligned.append(result)
             return result
         return call
 
@@ -85,9 +94,12 @@ def main():
             if (r+i) % 2:
                 order.reverse()
             result = {}
+            aligned = []
             for arm in order:
-                result[arm] = run(modules[arm], data, matrix, bg)
+                result[arm] = run(modules[arm], data, matrix, bg, aligned)
             if len(modules) == 2:
+                if len(aligned) != 2 or aligned[0] != aligned[1]:
+                    raise ValueError("Alignment differs")
                 compare(result[0][0], result[1][0])
             times.append([result[j][1] for j in range(len(modules))])
         records.append(dict(name=path.stem, genes=len(data), sha256=digest(path),

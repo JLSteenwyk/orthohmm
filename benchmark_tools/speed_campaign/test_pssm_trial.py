@@ -3,10 +3,15 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from pssm_trial import compare, get_background_freqs, get_matrix, run, select, msa_profile
+from pssm_trial import compare, get_background_freqs, get_matrix, load_reference, run, select, msa_profile
 
 
 class ProfileTrialChecks(unittest.TestCase):
+    def test_reference_uses_its_own_alignment_code(self):
+        reference = load_reference(Path(msa_profile.__file__))
+        self.assertIsNot(reference.center_star_msa, msa_profile.center_star_msa)
+        self.assertEqual(reference.center_star_msa.__module__, "_reference_search.msa_center_star")
+
     def test_reproducible_size_sample(self):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)

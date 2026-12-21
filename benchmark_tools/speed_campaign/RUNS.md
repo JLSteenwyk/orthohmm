@@ -530,3 +530,81 @@ independently of stdout ordering and support the derived input layout.
 Exclude the pilot. New 96582 uses --indices 57 59 66 followed by all
 remaining zero-based indices in ascending order. Index = 7 times
 (seed - 20261101) plus the offset in reproduce_simulation_panels.CONDITIONS.
+
+### Follow-up CLI checks
+
+Directed four-proteome profile 96228 (combined, not the latest kernel)
+matched 96150 on 29041192 candidates, 1315469 hits and 11870 files;
+compare_profiles.py requires --allow-legacy because 96150 has no raw
+expansion trace. Wall seconds: 2468.18 vs 2946.46, search 592.78 vs
+901.26, expansion 309.75 vs 348.98, phylogeny 1526.97 vs 1656.40.
+Search CPU seconds 9060.27 vs 13567.23; peak process-tree RSS 4.60
+vs 4.66 GiB. Separate shared-host profiles, not paired timing claims.
+Retain raw expansion evidence from 96228 to compare later builds.
+Planned batching 96529 matched all 96376 comparisons including the
+two raw expansion score arrays (no legacy exception).
+
+### MSA encoding and projection
+
+Repeat the 60-family PSSM trials, --repeats 4, now loading the alignment
+code from each independent build. The byte encoder a627ec56 replaces
+per-residue Python lookups. The projection change 5b6dd482 replaces
+per-column tuple lists with vector coordinates and resolves legacy
+overlap by the last valid residue. All returned fields matched; the
+projection trials also compare the actual aligned strings. Timings
+below sum wall seconds over four repeats. These are not CLI estimates.
+
+| Job | Change vs parent | Proteomes | Old build | New build | Old MSA | New MSA |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 96607 | encoding | 4 | 7.874 | 6.811 | 6.137 | 5.754 |
+| 96608 | encoding | 3 | 3.894 | 3.274 | 2.678 | 2.381 |
+| 96617 | projection | 4 | 7.758 | 5.366 | 6.767 | 4.415 |
+| 96618 | projection | 3 | 3.622 | 2.435 | 2.723 | 1.583 |
+
+Run projection_stress.py OLD/orthohmm/search/msa_profile.py from the
+new build. 96619 stopped on an existing reference projection guard.
+96620 checked both policies on 1000 randomized families at bands 0
+(production), 4 and 32. All 5992 successful projections matched, as
+did eight residue-integrity rejections specific to band 4 under
+residue_preserving. No production-setting failures. Do not introduce
+band 4 as a shortcut. 260 focused tests passed, one skipped, followed
+by 36 projection tests including a new legacy collision fixture.
+
+In the smaller CLI, 96553 matched all 96376 products including both
+expansion score arrays. Expansion stage (wall / CPU seconds) was 9.46 /
+62.26 vs 14.26 / 137.60 in 96529 before the PSSM change. Only one
+diagnostic profile per build; not formal speedup evidence.
+
+### Bounded CPU search profiles (bf731bd1)
+
+Hypothesis: materializing 20 emissions per query residue in each worker
+along with sorted pair arrays causes excess RSS. Compare in a fresh
+process pinned to four physical cores, using search_memory.py ARCHIVE
+NEW_JSON [--reverse] --limit N [--reference BASE_JSON]. Reference is
+1d464b4c. Query prefix of Caenorhabditis against full Canis or the
+reverse; --limit 100000 covers every query. Pre-warm the E-value JIT;
+peak is Linux process high-water RSS including input and initialization.
+Hash all candidate identifiers, normalized scores and E-values before
+significance filtering. All matched. Raw HMM checks are separate.
+
+| Job | Direction | Queries | Batch | Pairs | Peak KiB | Wall s | CPU s |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| 96592 | forward | 4000 | reference | 399773 | 291696 | 31.72 | 92.32 |
+| 96594 | reverse | 8000 | reference | 791088 | 343632 | 44.00 | 167.37 |
+| 96597 | reverse | 8000 | small | 791088 | 291280 | 42.38 | 157.88 |
+| 96598 | forward | 4000 | small | 399773 | 293520 | 23.73 | 89.67 |
+| 96600 | forward | 20191 | reference | 1997097 | 491444 | 90.62 | 354.15 |
+| 96601 | forward | 20191 | small | 1997097 | 308628 | 100.51 | 391.89 |
+| 96605 | forward | 20191 | small | 1997097 | 305664 | 91.54 | 356.27 |
+| 96606 | forward | 20191 | reference | 1997097 | 490064 | 88.58 | 344.05 |
+| 96614 | forward | 20191 | large | 1997097 | 306876 | 92.61 | 358.81 |
+| 96615 | forward | 20191 | reference | 1997097 | 494324 | 96.60 | 364.40 |
+| 96623 | forward | 20191 | large | 1997097 | 327092 | 92.88 | 357.41 |
+
+Small = up to 2^20 residues and 2^18 pairs; large doubles each budget.
+Keep every query intact even if oversized. Small slowed both full runs.
+96614 used --block-factor 2 with the small prototype, 96623 the final
+defaults. Keep large for lower peak RSS at similar times on the full
+directed comparison. No claim of faster inference or a whole-pipeline
+memory reduction. 310 focused tests passed, two skipped. CLI 96625
+includes the two preceding alignment optimizations as well.
