@@ -1488,3 +1488,23 @@ receipt. No archived QfO prediction is a fresh timing observation.
 65 tests passed with both the e55ea301 screening build (97032) and
 6948937e. The small end-to-end fixture covers all four policies and
 verifies rejection of modified evidence before offline scoring.
+
+### Supporting novel-taxon transfer: YGOB
+
+Job 97036, replay_ygob.py ARCHIVE NEW_DIR --preflight, one core. The
+archived 16-taxon panel contains 83404 proteins, 83391 scored against
+10250 curated groups. All 1042 constraints and frozen inputs checked.
+Root HOGs reproduced all archived fields; independent pair enumeration
+also returned 538265 TP, 31822 FP and 58825 FN. Precision 0.944180,
+recall 0.901481, F1 0.922337, reference gene coverage 1.0, 5060 groups
+recovered exactly. Co-membership includes same-species pairs. No claim
+of resolved orthology or family-disjoint generalization.
+
+For a qualifying fixed policy replace --preflight with --reference,
+--fast-mafft, --retree-two or --kalign ABSOLUTE_PATH on 32 cores. Reuse
+the same alignment dispatch and fresh-tree checks as QfO. Require the
+whole inference universe even for the 13 genes outside the reference.
+Report precision, recall, coverage and exact groups. Do not tune on
+this supporting dataset. 68 tests passed on e55ea301 (97039) and
+6948937e. This preflight only checks the frozen reference, not a new
+policy or a runtime endpoint.
