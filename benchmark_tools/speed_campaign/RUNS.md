@@ -1782,3 +1782,19 @@ gained a true pair. The other 38 comparisons matched exactly. No
 condition crossed the review threshold. The small systematic loss
 on uneven sampling merits attention on the ordinary panel. These are
 known development seeds with perturbed termini; no promotion decision.
+
+### Clean tests and prefilter loop order
+
+97144 clean checkout b5435c1b with baseline CPU kernels: 1870 unit tests
+passed, 3 skipped, 21 integration tests passed, 5955/6468 lines covered
+(92.07%). No remote CI conclusion implied.
+
+Hypothesis: less register pressure from processing one diagonal at a
+time in extend_bytes. Compare b5435c1b with scratch variants using
+prefilter_trial.py, forward, 240 queries, one thread, compact postings.
+97150 made the diagonal loop outermost with GCC unroll 1. Median paired
+candidate/reference CPU ratios 1.0234 bacterial and 1.1510 OrthoBench.
+97151 changed only GCC unroll 3 to unroll 1, ratios 1.0163 and 1.3737.
+All ordered IDs and offsets matched. extension_stress.py, 97152 and
+97153 respectively, both matched 50000 scalar scores including 11374
+saturated cases. Reject both, retain the original interleaved loop.
