@@ -4020,3 +4020,45 @@ in-memory default gene_strategy=auto field; no files changed or
 prior measurements admitted. 179 campaign and 105 focused tests passed.
 The actual freeze, confirmation panel and all manuscript claims remain
 conditional on the biological gates.
+
+### Marker-preserving alignment: development CLI checks
+
+Use research/confirmation-20261221 from 0d327fb0 so active jobs on the
+original checkout remain undisturbed. Earlier simulation receipts
+include script hashes; use the original revisions for their readbacks.
+Application 376c0a70 vs f9c33800 (base vs pilot-p24). Four physical
+cores, 16 GiB; as for 97721 with PYTHONPATH pilot-p24 plus this checkout:
+
+    python "$TOOLS/confirmation_cases.py" "$ARCHIVE/benchmarks/work/publication_variable_simulation_panel_v2" dev-inventory-97681.json cfdev25-98196 cb6337afe0ce151c34b924980bda7597b78555763429ccb4a9c413fcf82f506b --development base pilot-p24 --development-strategy retree2 --indices 0 52 57
+
+Repeat with --read on one core (98198). 98202/98203 use cfdev25-98202,
+auto and --indices 52 57. All passed. Seq exact; on divergent_turnover
+20261108 Phy F1 .465001 to .467654 with retree2 vs unchanged with
+auto. Baseline 20261101 Phy unchanged at .999480. Divergent 20261109
+no connected markers on both builds and both policies; no Phy score.
+Uses production alignment strategy, not a command substitution.
+CLI settings, role-specific commands and provenance checked along
+with marker identity, family input equality and residue preservation.
+180 campaign tests and 107 focused test executions (overlap) passed.
+98208/98209 started with cfdev25-98208 and no indices for the full
+development panel, retree2. Do not pool pilots. Confirmation unopened.
+
+### Four-proteome diagnostics and 12-proteome exclusion
+
+98077 protected22-98077 vs 98076 exact22-98076 (98078 audit): 29041192
+candidates and 1315469 hits matched. Different alignments in 3778
+gene families, no marker changes. 48967 shared pairs, 2677 removed,
+3108 added, 448 confidence changes. Wall 1420.86 to 859.67 s, Phy
+1197.76 to 654.99 s, sampled RSS 1.842 to 1.961 GiB. Single 8-core
+instrumented diagnostic, not formal timing. External-time scheduling
+replay: model 619.41 to 619.08 s for decreasing estimated cost, peak
+concurrent residues 363555 to 651024. Keep existing order.
+
+Exclude 97596: Python SIGSEGV after 8681 family checkpoints present;
+no final metrics or validated outputs. Kernel journal and local
+symbols place the fault in set_traverse during visit_decref; origin
+unknown. 97600/97599/98104 canceled by dependency. Fresh diagnostic
+98210 debug25-98210 after 97597 with PYTHONMALLOC=debug and
+PYTHONFAULTHANDLER=1, otherwise same build and exact policy. Not
+timing eligible. 98211/98212/98213 replace those audits using this
+fresh reference. 98089 waits for 98210 to avoid 32-core overlap.

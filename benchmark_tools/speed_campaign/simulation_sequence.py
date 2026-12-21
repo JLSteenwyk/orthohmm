@@ -24,10 +24,12 @@ def source_code(prefix):
     return dict(package=str(package), code=code)
 
 
-def launch(archive, prefix, run, records, *, mode="seq", path=None):
+def launch(archive, prefix, run, records, *, mode="seq", path=None, gene_strategy="auto"):
     source, = {Path(r["absolute_path"]).parent for r in records}
     cmd = [sys.executable, str(DRIVER), str(archive), str(run), str(len(records)),
            mode, "--cores", "4", "--prepared-input", str(source)]
+    if gene_strategy != "auto":
+        cmd.extend(["--gene-strategy", gene_strategy])
     env = dict(os.environ, PYTHONPATH=str(prefix), CUDA_VISIBLE_DEVICES="", PYTHONHASHSEED="0",
                MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="4",
                NUMBA_NUM_THREADS="4", NUMPY_MADVISE_HUGEPAGE="0")

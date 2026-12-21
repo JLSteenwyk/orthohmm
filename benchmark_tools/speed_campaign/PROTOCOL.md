@@ -416,7 +416,7 @@ manifest; it cannot switch off the freeze check on the confirmation panel.
 
 ### Paired case execution
 
-For the exact MAFFT reference workflow, use the same immutable research
+For either MAFFT workflow, use the same immutable research
 checkout and Python as the timing freeze. In separate four-core jobs:
 
 ```sh
@@ -434,10 +434,19 @@ the same search, expansion and graph evidence across all four arms and
 candidate families across Phy arms, including disconnected-marker cases.
 Recompute all completed scores and output inventories from disk. Inspect
 case-level and condition-level shifts, not just the overall F1 gate.
-The current exact readback rejects changed scientific outputs. If a
-non-equivalent aligner qualifies, first implement and test its frozen
-CLI settings and alignment verification; do not run confirmation on
-an experimental override or loosen the check after seeing the data.
+Use the frozen gene_strategy for new Phy only. Neither a strategy
+override nor a research alignment hook is allowed on confirmation.
+Verify requested and effective settings and the MAFFT/FastTree executables.
+On complete Phy runs check each alignment and tree command by role, all
+alignment IDs, ungapped residues and widths, and identical family inputs,
+marker files and inferred species tree across arms. Require exact Seq
+outputs always, and exact Phy outputs under auto. Under retree2 allow
+different gene alignments, trees and downstream assignments only; apply
+the same prospective paired accuracy and failure criteria above.
+To exercise the CLI on the original development panel only, use
+--development BASE NEW --development-strategy retree2 with or without
+--indices. Exercise auto as a negative control. Do not combine partial
+pilots with complete panels or treat development as independent evidence.
 
 ## Previous evidence and decisions
 

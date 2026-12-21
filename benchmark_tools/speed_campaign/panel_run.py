@@ -200,6 +200,11 @@ def check_alignment_policy(meta, tree, strategy):
 
 def check_timing_settings(root, manifest):
     """Verify effective production settings, not just requested CLI flags."""
+    check_cli_settings(root, manifest, CORES)
+
+
+def check_cli_settings(root, manifest, cores, *, marker_failure=False):
+    """Share production checks with the four-core simulation panel."""
     method = manifest["method"]
     if method.startswith("of-"):
         return  # of_check verifies the actual pipeline in the OrthoFinder log.
@@ -210,8 +215,8 @@ def check_timing_settings(root, manifest):
                 raise ValueError(f"{root}: unexpected timing setting {key}")
 
     meta = json.loads((root/"metrics.json").read_text())["metadata"]
-    require(meta, cpu_budget=CORES, search_total_threads=CORES,
-            search_threads_per_worker=4, search_workers=CORES//4,
+    require(meta, cpu_budget=cores, search_total_threads=cores,
+            search_threads_per_worker=4, search_workers=cores//4,
             search_mode="builtin", search_result_order="canonical",
             accuracy_profile="high_sensitivity", search_candidate_policy="single",
             search_kmer_k=4, search_min_total_hits=4, search_max_candidates_per_query=100,
@@ -226,12 +231,16 @@ def check_timing_settings(root, manifest):
             species_tree_mode="infer", species_tree_rooting="min_variance",
             phylogeny_root_rule="species_overlap", phylogeny_pair_rule="positive_paralogy",
             gene_tree_support_mode="legacy")
-    tree = json.loads((root/"out/orthohmm_phylogeny/provenance_manifest.json").read_text())
     strategy = manifest.get("gene_strategy", "auto")
     if strategy != "auto" and method != "new-phy":
         raise ValueError("Unexpected reference gene strategy")
+    if marker_failure:
+        if meta.get("mafft_gene_strategy", "auto") != strategy:
+            raise ValueError("Different effective strategy before species tree failure")
+        return
+    tree = json.loads((root/"out/orthohmm_phylogeny/provenance_manifest.json").read_text())
     check_alignment_policy(meta, tree, strategy)
-    require(tree, cpu_budget=CORES, mode=meta["phylogeny"],
+    require(tree, cpu_budget=cores, mode=meta["phylogeny"],
             species_tree_mode=meta["species_tree_mode"], species_tree_rooting=meta["species_tree_rooting"],
             species_tree_source="internally_inferred_from_orthohmm_single_copy_families",
             root_duplication_rule=meta["phylogeny_root_rule"],

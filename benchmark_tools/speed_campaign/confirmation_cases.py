@@ -3,13 +3,16 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import sys
 
 from audit_simulation_inputs import DEVELOPMENT, read_frozen, input_universe, VARIABLE_SEEDS
 from confirmation import RESERVED, checked, verify_review
 from paired_simulations import MODES, BUILDS, CONDITIONS, summarize
-from panel_check import oh_check
-from panel_run import command_for
+from canonical_alignment import families as alignment_inventory
+from panel_check import oh_check, partition_hash
+from panel_run import check_cli_settings, command_for
+from protected_markers import marker_hashes
 from profile_cli import summarize as trace
 from simulation_policies import UPSTREAM
 from simulation_screen import SEQUENCE_METHOD, METHOD, failure, save, score, pin_cores
@@ -31,8 +34,8 @@ def prepared(row, evidence):
     return records, owners, species, truth
 
 
-def check_flags(root, method, flags):
-    expected = command_for(method, root, sys.executable, "mafft")[3:]
+def check_flags(root, method, flags, strategy="auto"):
+    expected = command_for(method, root, sys.executable, "mafft", gene_strategy=strategy)[3:]
     expected[expected.index("-c")+1] = "4"
     # The profile driver places the canonical order flag after the metrics path.
     idx = expected.index("--search_result_order")
@@ -44,7 +47,38 @@ def check_flags(root, method, flags):
         raise ValueError("Unexpected simulation command")
 
 
-def read_arm(root, arm, build, data, code):
+def alignment_checks(root, strategy, meta, species):
+    trees = root/"out/orthohmm_phylogeny"
+    provenance = read(trees/"provenance_manifest.json")
+    markers = marker_hashes(trees, provenance, set(species))
+    # Validates sequence IDs, rectangular alignments and ungapped residues.
+    aligned = alignment_inventory(trees)
+    commands = {}
+    for name in aligned:
+        source = trees/name
+        marker = name.startswith("species_tree_inference/")
+        role = "species-tree family alignment" if marker else "alignment"
+        flags = ["--auto"] if marker or strategy == "auto" else ["--retree", "2", "--maxiterate", "2"]
+        commands[role, source.stem] = [meta["aligner"], "--thread", "1", *flags, "--anysymbol", str(source)]
+        if not marker:
+            commands["gene-tree inference", source.stem+".raw"] = [
+                meta["tree_builder"], "-lg", str(trees/"alignments"/source.name)]
+    commands["species-tree inference", "species_tree.raw"] = [
+        meta["tree_builder"], "-lg", str(trees/"species_tree_inference/species_tree_alignment.faa")]
+    for path in (root/"trace").glob("*.jsonl"):
+        with path.open() as stream:
+            for line in stream:
+                row = json.loads(line)
+                if "family" in row or "command" in row:
+                    if commands.pop((row["stage"], row["family"]), None) != row["command"]:
+                        raise ValueError("Unexpected or duplicate alignment or tree command")
+    if commands:
+        raise ValueError("Missing alignment or tree command")
+    return dict(markers=partition_hash(sorted(markers.items())),
+                alignment_inputs=partition_hash(sorted((k,v[0]) for k,v in aligned.items())))
+
+
+def read_arm(root, arm, build, data, code, strategy, tools):
     records, owners, species, truth = data
     manifest = read(root/"manifest.json")
     expected = {Path(r["absolute_path"]).name:r["sha256"] for r in records}
@@ -53,8 +87,17 @@ def read_arm(root, arm, build, data, code):
             or manifest["python"] != sys.executable or len(set(manifest["cpus"])) != 4
             or "trial" in manifest):
         raise ValueError("Unexpected simulation build, inputs or override")
-    check_flags(root, arm, manifest["flags"])
+    check_flags(root, arm, manifest["flags"], strategy)
     phy = arm.endswith("-phy")
+    metrics = read(root/"metrics.json")
+    meta = metrics["metadata"]
+    if (metrics["command"] != [sys.executable, "orthohmm", *manifest["flags"]]
+            or metrics["status"] != ("failed" if code else "complete")):
+        raise ValueError("CLI metrics do not match the recorded invocation")
+    settings = dict(method=arm, tools=tools, gene_strategy=strategy)
+    check_cli_settings(root, settings, 4, marker_failure=bool(code))
+    if phy and {meta["aligner"], meta["tree_builder"]} != tools.keys():
+        raise ValueError("Unexpected phylogeny software")
     result = trace(root/"trace", len(species))
     if (not result["raw_scores"] or not result["expansion"]
             or {r["query"] for r in result["comparisons"]} != set(expected)):
@@ -74,12 +117,14 @@ def read_arm(root, arm, build, data, code):
             raise ValueError("Altered profile trace")
         checks = oh_check(root, phy, set(owners))
         checks.pop("stages_wall_s")
+        if phy:
+            checks.update(alignment_checks(root, strategy, meta, species))
         outcome = dict(status="complete", checks=checks,
                        score=score(root/"out", truth, owners, species, METHOD if phy else SEQUENCE_METHOD))
     return outcome, upstream, families
 
 
-def run_case(folder, row, evidence, spec, builds, index, readback):
+def run_case(folder, row, evidence, spec, builds, index, readback, tools):
     item = dict(condition=row["condition"], seed=row["seed"], status=evidence["status"])
     if item["status"] == "inapplicable":
         return dict(item, reason=evidence["reason"])
@@ -93,15 +138,17 @@ def run_case(folder, row, evidence, spec, builds, index, readback):
     first = families = None
     for arm in arms:
         build, mode = arm.split("-")
+        strategy = spec["gene_strategy"] if arm == "new-phy" else "auto"
         path = folder/arm
         if not readback:
             code = launch(Path(spec["archive"]), Path(spec[build]), path, data[0],
-                          mode=mode, path=spec["path"])
+                          mode=mode, path=spec["path"], gene_strategy=strategy)
             save(folder/(arm+".json"), dict(exit=code, log=digest(path.with_suffix(".log"))))
         record = read(folder/(arm+".json"))
         if digest(path.with_suffix(".log")) != record["log"]:
             raise ValueError("Changed process log")
-        outcome, upstream, candidates = read_arm(path, arm, builds[build], data, record["exit"])
+        outcome, upstream, candidates = read_arm(path, arm, builds[build], data, record["exit"],
+                                                 strategy, tools)
         if first is not None and first != upstream:
             raise ValueError("Search, expansion or graph differs between arms")
         first = upstream
@@ -110,6 +157,15 @@ def run_case(folder, row, evidence, spec, builds, index, readback):
                 raise ValueError("Different candidate families or constraints")
             families = candidates
         results[arm] = outcome
+    for mode in MODES:
+        before, after = (results[b+"-"+mode] for b in BUILDS)
+        if before["status"] != "complete" or after["status"] != "complete":
+            continue
+        if mode == "seq" or spec["gene_strategy"] == "auto":
+            if before != after:
+                raise ValueError("Changed exact predictions")
+        elif any(before["checks"][k] != after["checks"][k] for k in ("markers", "alignment_inputs")):
+            raise ValueError("Changed markers, species tree or gene family inputs")
     result = dict(item, arms=results, truth=evidence["truth"], families=families,
                   comparisons=len(first["comparisons"]),
                   candidates=sum(r["count"] for r in first["comparisons"]),
@@ -128,6 +184,7 @@ def main():
         parser.add_argument(name, type=Path)
     parser.add_argument("inventory_sha256")
     parser.add_argument("--development", nargs=2, type=Path, metavar=("BASE","NEW"))
+    parser.add_argument("--development-strategy", choices=("auto", "retree2"))
     parser.add_argument("--indices", nargs="+", type=int)
     parser.add_argument("--read", action="store_true")
     args = parser.parse_args()
@@ -139,9 +196,11 @@ def main():
             raise ValueError("Not the development panel")
         seeds = VARIABLE_SEEDS
         spec = dict(archive=str(panel), path=os.environ["PATH"],
+                    gene_strategy=args.development_strategy or "auto",
                     base=str(args.development[0].resolve()), new=str(args.development[1].resolve()))
     else:
-        if manifest["panel_variant"] != "speed_confirmation_v1" or args.indices:
+        if (manifest["panel_variant"] != "speed_confirmation_v1" or args.indices
+                or args.development_strategy):
             raise ValueError("Expected the complete confirmation panel")
         identity = manifest["confirmation"]
         review = identity["review"]
@@ -152,8 +211,13 @@ def main():
         verify_review(review, freeze)
         seeds = RESERVED
         spec = freeze["spec"]
-        if spec["python"] != sys.executable or spec["famsa"]:
+        if (spec["python"] != sys.executable or spec["famsa"]
+                or spec["gene_strategy"] not in ("auto", "retree2")):
             raise ValueError("Unsupported timing freeze")
+    tools = {str(p):digest(p) for p in (Path(shutil.which(name, path=spec["path"])).resolve()
+                                      for name in ("mafft", "FastTree"))}
+    if not args.development and not tools.items() <= freeze["identity"]["files"].items():
+        raise ValueError("Phylogeny tools differ from timing freeze")
     rows = {f"{r['condition']}_{r['seed']}":r for r in manifest["datasets"]}
     labels = [f"{c}_{s}" for s in seeds for c in CONDITIONS]
     if (set(labels) != rows.keys() or rows.keys() != evidence["cases"].keys()
@@ -166,6 +230,7 @@ def main():
     if builds["base"]["code"] == builds["new"]["code"]:
         raise ValueError("Expected separate application revisions")
     metadata = dict(indices=indices, builds=builds, inventory=args.inventory_sha256,
+                    gene_strategy=spec["gene_strategy"], tools=tools,
                     driver=digest(DRIVER), workflow=digest(Path(__file__)))
     if args.read:
         if metadata != read(dest/"manifest.json"):
@@ -177,11 +242,11 @@ def main():
     cases = []
     for i in indices:
         name = labels[i]
-        result = run_case(dest/name, rows[name], evidence["cases"][name], spec, builds, i, args.read)
+        result = run_case(dest/name, rows[name], evidence["cases"][name], spec, builds, i, args.read, tools)
         cases.append(result)
         print(name, {k:v["status"] for k,v in result.get("arms", {}).items()}, flush=True)
     if not args.indices:
-        report = summarize(cases, seeds, exact_phy=True)
+        report = summarize(cases, seeds, exact_phy=spec["gene_strategy"] == "auto")
         if args.read:
             if report != read(dest/"summary.json"):
                 raise ValueError("Changed paired results")

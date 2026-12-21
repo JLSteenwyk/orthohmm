@@ -80,7 +80,7 @@ def instrument(directory):
             value = fn(*args, **kwargs)
             record = dict(stage=stage, seconds=perf_counter()-start)
             if stage == "_run_to_file":
-                record.update(stage=args[2], family=args[1].stem)
+                record.update(stage=args[2], family=args[1].stem, command=list(args[0]))
             elif stage not in ("reconcile_gene_tree", "_root_external_gene_tree"):
                 record["cpu"] = process_time()-cpu
             if stage == "expansion._score_profile_pairs":
@@ -225,8 +225,11 @@ def main():
     parser.add_argument("--cli-order", action="store_true",
                         help="Omit the canonical override to diagnose the production default")
     parser.add_argument("--screen-policy", choices=("exact", "fast_mafft", "retree_two", "kalign"))
+    parser.add_argument("--gene-strategy", choices=("auto", "retree2"), default="auto")
     parser.add_argument("--kalign", type=Path)
     args = parser.parse_args()
+    if args.gene_strategy != "auto" and (args.mode != "phy" or args.screen_policy or args.cli_order):
+        parser.error("A production gene strategy requires canonical Phy without research overrides")
     if args.screen_policy and (args.mode != "phy" or args.cli_order):
         parser.error("Alignment screens require canonical Phy")
     if (args.screen_policy == "kalign") != bool(args.kalign):
@@ -265,6 +268,8 @@ def main():
                   "--phylogeny_candidates", "satellite_v2", "--phylogeny_root_rule",
                   "species_overlap", "--phylogeny_pair_rule", "positive_paralogy",
                   "--species_tree_rooting", "min_variance"]
+        if args.gene_strategy != "auto":
+            flags.extend(["--mafft_gene_strategy", args.gene_strategy])
     manifest = dict(package=str(package), inputs=hashes, cpus=cpus, flags=flags,
                     python=sys.executable, job=os.getenv("SLURM_JOB_ID"),
                     load=os.getloadavg(), code={str(p.relative_to(package)): digest(p)
