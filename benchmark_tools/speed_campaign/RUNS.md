@@ -1975,3 +1975,90 @@ Original order recovered the archive. Canonical replay replaced 14 of
 54445 candidate groups, covering the same 253 genes in the two affected
 sets. These fixed-graph diagnostics are neither end-to-end accuracy nor
 timing evidence. Recheck on fresh canonical inputs before promotion.
+
+### Fewer live arrays during refinement
+
+Hypothesis: do not widen both hit index arrays, and release intermediate
+cluster buffers before the stable sort, to reduce memory on broad panels.
+Use pair_memory.py CHECKPOINT CLUSTERS REF.py [ALT.py] --repeat 4
+(once for the initial baseline), one physical core, no huge page advice,
+fresh fork per arm, reversing order each pair. CHECKPOINT as in the
+order replay: C for eight, O24 for twelve. CLUSTERS is the pre-refinement
+Leiden file from 97299 or 97300, respectively. Compare 1f94bacb (same
+function as cb722fe3) vs 7646f7f2. Initial controls 97304 and 97303:
+671776 and 1671848 KiB. For each size all five output array hashes,
+dtypes and shapes matched in all four repeats. Peak is child ru_maxrss
+including the resident inputs and interpreter. Wall seconds exclude I/O.
+
+| Job | Hits | Directed pairs | Old/new median wall s | Old/new median peak KiB | Median paired CPU ratio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 97305 | 6918235 | 614786 | 1.2354 / 1.0469 | 671780 / 346764 | .8441 |
+| 97306 | 18486508 | 809179 | 3.2980 / 2.6263 | 1671872 / 812668 | .8101 |
+
+97305 reference first, 97306 candidate first. Retain 7646f7f2:
+48-51% less peak memory in this step, not for the whole application.
+Random differential check: 3000 cases with seed 20261221, up to 199
+genes, partial partitions, strided arrays, signed int16/32/64 and list
+indices, unequal lengths, float32/64 and default scores; byte-identical.
+31 targeted tests passed after correcting an initial test expectation:
+NumPy reduceat need not match a left-to-right Python sum.
+
+97309 native four-core bacterial Phy vs base-3-phy-raw: match with
+--require-raw (1458013 candidate scores, 20495 significant hits, expansion,
+620 files); panel_check matched all 1424 files. Wall 64.97 s, CPU 239.93,
+peak RSS .313 GiB, search 8.58, expansion 1.86, refinement .045, Phy
+53.47 s. Shared-host diagnostic only. Portable 97310: 1881 unit tests
+passed, 3 skipped, 21 integration passed, 5964/6474 lines (92.12%).
+
+### Viterbi packing and width experiments
+
+viterbi_proteomes.py ARCHIVE REF CAND NEW_DIR --count N --threads T,
+7646f7f2 build and source as reference. Four alternating timing pairs
+per direction, both arms checked against scalar, band 64. See
+tile_trials.tsv; checked source and score digests on readback. Median
+paired candidate/reference CPU ratios, query order 008931845,
+025152405, Caenorhabditis, Canis. Overlapping development subsets.
+
+| Job | Variant | N | T | Pairs | Ratios |
+| --- | --- | ---: | ---: | ---: | --- |
+| 97312 | interval | 240 | 1 | 83408 | .9876, 1.0601, .9732, .9886 |
+| 97315 | prefix | 240 | 1 | 83408 | .9809, .9866, .9780, .9847 |
+| 97316 | prefix | 480 | 4 | 166180 | .9735, .9802, .9809, .9960 |
+| 97320 | combine | 240 | 1 | 83408 | .9944, .9983, .9971, .9755 |
+| 97322 | masked | 240 | 1 | 83408 | .9707, .9604, .9926, .9833 |
+| 97325 | plan64 | 240 | 1 | 83408 | 1.0032, .9983, 1.0001, 1.0085 |
+| 97326 | masked | 480 | 4 | 166180 | .9653, .9632, .9587, .9684 |
+| 97329 | masked | 960 | 4 | 330024 | .9770, .9706, .9154, .9576 |
+| 97330 | e8928e30 | 480 | 4 | 166180 | .9826, .9723, .9667, .9936 |
+
+- Interval: replace two comparisons by unsigned column-left <= right-left.
+  Reject the mixed result.
+- Combine: pack adjacent groups of >32 total targets when the spread
+  plus twice the band is at most 255. Use signed saturating byte scores
+  with zero at -128 and retry any lane reaching +127 using the int32
+  column scan. Plan64 instead extends the existing cost planner to 64
+  under that limit. Insufficient benefit for a new scoring path; do
+  not ship either. Passing sampled comparisons does not establish
+  exhaustive overflow correctness or how frequently retries occurred.
+- Transpose two tiles of 16 residues by 16 targets with AVX2 unpack
+  instructions on the 32-lane backend. Initial 97313 failed scalar
+  comparison (column order); discard. Prefix: only complete common
+  tiles, scalar remainder. Masked: use bounded loads also when some
+  targets have ended. Keep the latter as e8928e30 after factoring it
+  into a helper and remeasuring. No changes to bands or recurrence.
+  These gains are for scoring only, not total search or CLI runtime.
+
+narrow_stress.py 97319 (prefix), 97327 (masked), 97331 (committed
+source) each matched 20473 scalar scores. Compile pack_columns_check.c
+as indicated in the file against e8928e30: 512 equal/unequal batches
+with separate target allocations matched under ASan and UBSan. Focused
+native and fallback tests: 646 passed, 2 skipped.
+
+97353 native four-core bacterial Phy, e8928e30: --require-raw vs
+base-3-phy-raw matched all 1458013 candidate scores, 20495 significant
+hits, expansion and 620 selected files. panel_check matched all 1424
+files; 79.06 s wall, 270.55 s CPU, .315 GiB peak RSS, search 10.68 s,
+expansion 2.41 s, Phy 64.55 s. The spread relative to 97309 illustrates
+why these correctness checks cannot establish a timing advantage.
+Research tests against this build: 92 passed. Local portable coverage
+job 97354 started, 1887 unit passed and 3 skipped at last check.
