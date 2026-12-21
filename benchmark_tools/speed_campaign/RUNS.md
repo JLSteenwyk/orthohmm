@@ -2859,3 +2859,57 @@ measurement. Do not add these savings to the 32-lane native results.
 97615 clean f486dcca checkout with baseline CPU libraries, make
 test.coverage: 1,896 unit tests passed, three skipped, 21 integration
 tests passed, 5,966 of 6,476 statements covered (92.12%).
+
+### Kalign OrthoBench screen: reject
+
+97013, independently read back with 97581 (audit_family_replay.py
+ARCHIVE kalob-97013 kalign spol-97110/manifest.json). Complete inventory:
+8,881 alignments, 93 MAFFT fallbacks, 8,681 gene trees. 8,435 changed
+gene-family alignments and 200 changed marker alignments, same rooted
+species topology. All 8,440 constraints, 2,596 detached vs 2,588 before.
+892,927 shared predicted pairs, 73,512 losses and 51,873 additions, with
+58,782 confidence changes among shared pairs. Stage elapsed 390.56 s
+from existing candidates; not a matched runtime. Log SHA256
+1dcad9bb0ada842237e634e2e64ecec7d50c33828e30957f0d5b4bb4bc642845,
+tree inventory 90c484f6cfba65ba15f665d5699d5abb28850e549ac35a44e27b3e97ff829834,
+alignment inventory 80d8c5aaa9df886e96c48a759a83de1723f99bfc9b6f6d434dee6d55626cb89e.
+
+| OrthoBench | MAFFT auto | Kalign policy | Change (points) |
+| --- | ---: | ---: | ---: |
+| Weighted F1 | 74.1061 | 73.4754 | -.6307 |
+| Precision | 81.7705 | 82.1011 | +.3306 |
+| Recall | 67.7553 | 66.4898 | -1.2655 |
+
+Exact groups remained 15. Per-group F1 unchanged for 51, worse for 13,
+better for 6. Same 70 paired omissions as for retree_two: F1 change
+-.938 to -.120 (67 below -.5); recall -1.804 to -.538 (70 below -.5);
+precision -.090 to +.500. Reject on the full weighted score, despite
+the simulation mean passing. No further transfer screens, no retuning.
+
+### Transfer family inventories
+
+Under the e55ea301 replay environment use audit_transfer.py ARCHIVE
+PANEL with one physical CPU. Require the original frozen hashes and
+score preflight, family file counts, gene-tree triplets against all
+checkpoints, marker identities and placement subsets against the
+species checkpoint, supermatrix and rooted tree digests, species set,
+residue-preserving alignment rows and ordered cross-species pairs with
+their confidence and species assignments. These are retained evidence
+checks, not independent truth or freshly inferred controls.
+
+- 97660 ygob: 16 taxa, 7,623 candidates, 1,565 gene families, 200
+  markers, no extra placement families, 533,892 predicted ortholog
+  pairs. These are not the pairs used in the root HOG agreement score.
+  Trees 5a850ab38e33aa84044ea946c3338b95da44dcee58f6bcbe7a44efac8de732a0;
+  alignments 52c46da5313a5dfa41280ebd9466143ff82204cec5ddf5bdc3309fe9fd133c5b.
+- 97661 qfo: 78 taxa, 351,739 candidates, 24,264 gene families, 26
+  markers including one placement family, 5,959,560 predicted pairs.
+  Trees 239a304d4969b4c550fc8b816c5ef642b4270bfd7b6fc3b02e8d0278203d25ab;
+  alignments 2da636fce699f1e2d71f4a8f5de0af0668fa936abe138feab8842da74ea41eb8.
+
+97665/97666 queued after 97593/97595 respectively. Append --folder
+qret-97593 or yret-97595 --arm retree_two --pilot spol-97110/manifest.json
+to the corresponding audit. Require both transfer audit and endpoint
+readback before interpreting alternative-policy scores. No inference
+reused from the historical trees. 118 campaign tests passed and 34
+focused tests also passed using e55ea301.
