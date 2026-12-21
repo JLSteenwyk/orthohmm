@@ -205,11 +205,19 @@ def alignment_trial(root, policy, kalign, manifest):
     return screen(False, root/"out", "mafft", **options(policy, kalign))
 
 
+def prepared_inputs(directory, size):
+    source = directory.resolve(strict=True)
+    hashes = {f.name: digest(f) for f in sorted(source.iterdir())}
+    if size < 2 or size != len(hashes):
+        raise ValueError("Wrong number of prepared simulation proteomes")
+    return source, hashes
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("size", type=int, choices=(3, 4, 6, 8, 12))
+    parser.add_argument("size", type=int)
     parser.add_argument("mode", choices=("seq", "phy"))
     parser.add_argument("--prepared-input", type=Path,
                         help="Use a simulation input directory instead of the scaling panel")
@@ -227,12 +235,9 @@ def main():
         parser.error("Linux fork workers required for diagnostic hooks")
     cpus = pin_cores(args.cores)
     if args.prepared_input:
-        source = args.prepared_input.resolve(strict=True)
-        hashes = {f.name: digest(f) for f in sorted(source.iterdir())}
-        if args.size != len(hashes):
-            parser.error("Wrong number of prepared simulation proteomes")
-    elif args.size == 6:
-        parser.error("Six proteomes only supported with --prepared-input")
+        source, hashes = prepared_inputs(args.prepared_input, args.size)
+    elif args.size not in (3, 4, 8, 12):
+        parser.error("Scaling inputs require 3, 4, 8 or 12 proteomes")
     else:
         source, hashes = inputs(args.archive.resolve(), args.size)
     root = args.output.resolve()

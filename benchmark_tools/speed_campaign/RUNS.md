@@ -2382,3 +2382,149 @@ reproduced the archived Seq F1 of 0.592798. This is case 57, historically
 missing connected markers in Phy. Run the entire Seq panel as job 97467
 including a fresh repeat of case 57. No confirmation cases here. 106
 research tests passed.
+
+### Variable taxon counts and slow alignment trials
+
+97467 stopped after index 18. The profile driver allowed six but not
+five species for a prepared dataset. Argument parsing failed before the
+first inference of index 19. Keep the scaling whitelist unchanged;
+for --prepared-input require the actual number of staged proteomes
+and at least two. The 30 derived inputs contain 12 sets of five,
+8 of six and 10 of eight. With c00f33b9, before changing the driver,
+verify manifest.json against that driver and both build inventories,
+repeat check_case on the first 19 rows and require exact equality to
+each recorded checked.json, plus no other completed cases. All passed.
+Continue with simulation_sequence.py as above in a new directory,
+--indices 19 through 69 inclusive (enumerated), 97492. Keep exactly one
+paired comparison per index, excluding the earlier case-57 smoke.
+
+For the completed 4/8 profiles, classify each candidate_fastas entry
+using alignment_screen.alternative_command with method kalign. Sum
+the corresponding trace seconds for stage alignment. Count the fallback
+as a subset. No changes to the length or alphabet criteria.
+
+| Profile | Families | MAFFT s | Require MAFFT fallback | Fallback s |
+| --- | ---: | ---: | ---: | ---: |
+| 96150 | 3951 | 36378.1 | 6 | 152.4 |
+| 96151 | 7121 | 24634.2 | 24 | 180.5 |
+
+The six slowest alignments in each trace all met Kalign eligibility.
+97493 then 97494, alignment_pilot.py ARCHIVE NEW_DIR --slow-profile
+base-N-phy-nohp --families 6 --slow-kalign KALIGN, N=4 then 8,
+7f74d7e0 wheel on one CPU, single-thread MAFFT, Kalign and FastTree
+as above. Use six permutations of the three challengers. The reference
+is the archived MAFFT result on each family, measured with concurrent
+workers. No cross-run speed ratio or formal timing. Check alignment
+width, identities and residues, raw tree hashes and the reference
+species tree. Compare calls before membership constraints, not against
+truth. These are selected outliers, not a representative sample.
+
+### Leiden memory trial design
+
+97495, one core; use accuracy.load_accuracy_checkpoint and
+build_rbnh_edges on the frozen 4, 8 and 12 profiles. On the 12 input
+graph (1803122 edges), process CPU seconds for remapping and stacking
+were .310 vs .003 for stacking directly. Graph creation 2.843, weight
+attachment .104, find_partition 31.282, collecting and sorting groups
+.421. The main hypothesis is reducing memory retained during optimization,
+not a large speed gain. Test passing weights directly instead of storing
+a second copy on igraph, releasing the temporary edge matrix before
+partitioning and using global endpoints directly when all genes are
+vertices. Retain edge order, CPM .1 and seed 4.
+
+leiden_trial.py PROFILE REF CAND NEW_DIR, using the 7f74d7e0 CPU prefix,
+one physical core, igraph 1.0.0 and leidenalg 0.11.0. Rebuild the initial
+graph from hits once, then run ABBA in fresh processes with fixed input,
+verifying cluster files byte for byte. Wall and CPU cover the in-process
+clustering call only, peak includes the child interpreter and input.
+97506 on 8 proteomes: clusters identical, reject memory evidence. All
+four ru_maxrss values exactly matched the graph preparation process
+(544676 KiB). A separate 80 MiB parent-allocation test gave 90624 KiB
+ru_maxrss vs 7680 KiB VmHWM after exec. Use /proc/self/status VmHWM
+in fresh children instead. Jobs 97507 (12) and 97511 (8). No use of
+this counter in the matched panel, which monitors task cgroups.
+
+### Graph results and application 6cb1dd05
+
+A = 7f74d7e0, B = 6cb1dd05. Trial source and committed externals.py
+matched byte for byte. SHA256 A 5304b4190b01a53c7c4e3235f9d1df9e7eff1f01d09633d07750103487268115,
+B 908f6b0b0c9144c498bc22016b0a0f0ebd5843ef175e1114cea444dcc7f3cc37.
+For 97517 swap the two arguments to repeat the smaller trial in reverse
+order after a CPU ratio reversal. Times in invocation order, seconds.
+Rechecked the stored digests against every cluster file and both modules.
+
+| Job | Edges | Order | Wall | CPU | VmHWM KiB |
+| --- | ---: | --- | --- | --- | --- |
+| 97507 | 1803122 | ABBA | 28.640,27.955,27.857,29.322 | 28.616,27.935,27.844,29.321 | 508612,457332,457336,508796 |
+| 97511 | 595751 | ABBA | 13.641,16.114,12.914,13.294 | 13.641,16.114,12.913,13.293 | 286380,252580,252944,286376 |
+| 97517 | 595751 | BAAB | 14.159,13.973,14.571,15.541 | 14.158,13.971,14.569,15.540 | 253056,286392,286384,252936 |
+
+All partitions identical within graph. Retain for approximately 10%
+and 12% lower isolated clustering process peaks on 12 and 8 inputs,
+respectively. Paired CPU B/A median .963 on 12 and 1.040 on 8 with
+the latter ranging from .971 to 1.181. No speed claim or inference
+that these are improvements to whole-pipeline peak memory. Monitor the
+full-panel stages separately.
+
+97510: NumPy default_rng(671981), n=2,3,4,9,16,50,120,400 in order,
+int(n*f) edges for f=0,.25,1,3, isolates False/True, resolution .1
+then auto, seed 0 then 4. Per combination draw a (2,edges) int32 matrix
+of endpoints in [0,n-1), then weights from [0,.001,.05,.5,.9999,1].
+Both cluster bytes and auto-resolution messages matched across 256
+cases. 37 focused app tests passed. Validate actual candidate on the
+clean four-core, three-proteome MAFFT CLI 97515 vs 96735: 1458013
+candidates, 20495 hits, raw scores and expansion, all 1424 scientific
+files identical. Wall 84.64 s, CPU 267.25 s, sampled RSS .602 GiB.
+These are instrumented development runs only.
+
+### Development validation readback
+
+Portable coverage 97516 on 6cb1dd05: 1893 unit passed, 3 skipped,
+21 integration passed, 5966/6476 lines (92.12%). Research: 108 tests
+plus 13 generation, parameter and history tests passed.
+
+Sequence: use simulation_sequence.py --read on the second split (97492).
+For a joint readback, verify both driver hashes (c00f33b9 for 97467,
+the corrected driver for 97492) and both package inventories. Re-run
+check_case and compare to checked.json at indices 0-18 in the first
+directory and 19-69 in the second, checking directories and indices
+for unique coverage. See sequence_development.tsv. Exact comparison
+of 376c0a70 and 7f74d7e0 (before the Leiden change). 70/70 completed,
+3788 directed comparisons, 2431149 candidates, 333220 significant hits,
+identical raw and normalized scores, E-values, expansion, graph and
+partitions (560 files). All 70 archived Seq scores reproduced. Recheck
+the exported TP/FP/FN ratios independently and join on condition, seed
+and index to the exact rows in dev_spol.tsv. Per-case means:
+
+| Cases | n | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| All Seq | 70 | .925941 | .859336 | .866328 |
+| Seq where Phy completed | 67 | .925677 | .878740 | .878960 |
+| Seq where Phy lacked markers | 3 | .931840 | .425969 | .584209 |
+| Phy where Phy completed | 67 | .996641 | .886212 | .923616 |
+
+Do not compare different missing-data denominators as if paired. These
+are development cases, not the confirmation set. Seq co-membership and
+Phy reconciled pairs have different prediction semantics.
+
+Slow-family diagnostics 97493/97494: see slow_challengers.tsv. Recheck
+all tool and FASTA hashes, ordered family selection, width and residue
+preservation. Rerun analyze against the saved alignments and trees with
+only subprocess execution replaced by reading the recorded durations,
+checking reconciliation outcomes and counts against each receipt. All
+36 matched. Selected MAFFT alignment times summed to 3488.89 and
+1030.12 worker-seconds in the original concurrent 4 and 8 runs. The
+new one-core sums below do not provide matched speedups or accuracy.
+
+| Size | Policy | Align s | Tree s | Changed groups / pairs (of 6) | Lost / added pairs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 4 | fast_mafft | 9.53 | 44.86 | 5 / 6 | 156 / 101 |
+| 4 | retree_two | 98.90 | 50.78 | 5 / 6 | 91 / 91 |
+| 4 | kalign | 5.05 | 32.39 | 5 / 6 | 152 / 99 |
+| 8 | fast_mafft | 17.87 | 58.02 | 5 / 6 | 132 / 637 |
+| 8 | retree_two | 197.53 | 58.66 | 4 / 5 | 132 / 294 |
+| 8 | kalign | 11.63 | 43.93 | 5 / 5 | 139 / 520 |
+
+FastTree exceeded alignment time for both Kalign and one-pass MAFFT
+in each selected subset, unlike two-pass MAFFT. Keep the same reference
+tree settings throughout the planned whole-panel alignment screens.

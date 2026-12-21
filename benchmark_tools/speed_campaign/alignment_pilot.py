@@ -95,6 +95,18 @@ def slow_families(trace, count):
     return sorted(events, key=lambda k: (-events[k], k))[:count], events
 
 
+def challenger_orders(paths, tools):
+    from alignment_screen import alternative_command
+    orders = list(itertools.permutations(("fast_mafft", "retree_two", "kalign")))
+    if not paths or len(paths) % len(orders):
+        raise ValueError("Need complete sets of six for balanced orders")
+    for path in paths:
+        selected, _, _ = alternative_command(path, "kalign", tools)
+        if selected != command("kalign", tools, path):
+            raise ValueError("Kalign fallback family in requested comparison")
+    return [("mafft", *order) for order in orders]
+
+
 def analyze(path, out, methods, tools, species_tree, species, archived_wall=None):
     family = path.stem
     genes = json.loads((path.parents[1]/"checkpoints"/(family+".json")).read_text())["genes"]
@@ -147,31 +159,38 @@ def main():
     p.add_argument("--famsa", type=Path)
     p.add_argument("--families", type=int, default=48)
     options = p.add_mutually_exclusive_group()
-    options.add_argument("--slow-profile", type=Path, help="Four-proteome reference with alignment traces")
+    options.add_argument("--slow-profile", type=Path, help="Completed reference with alignment traces")
+    p.add_argument("--slow-kalign", type=Path, help="Screen three challengers on --slow-profile")
     options.add_argument("--refinement", action="store_true", help="Include unrefined FAMSA instead of fast MAFFT")
     options.add_argument("--longest", action="store_true", help="MAFFT vs unrefined FAMSA on longest members")
     options.add_argument("--mafft-only", action="store_true", help="Compare two bounded refinements with auto")
     options.add_argument("--alternatives", type=Path, nargs=2, metavar=("KALIGN", "CLUSTALO"),
                          help="Compare two alternate protein aligners with MAFFT")
     args = p.parse_args()
-    if not (args.mafft_only or args.alternatives or args.famsa):
-        p.error("--famsa required unless --mafft-only or --alternatives")
+    if args.slow_kalign and (not args.slow_profile or args.famsa):
+        p.error("--slow-kalign requires --slow-profile and replaces --famsa")
+    if not (args.mafft_only or args.alternatives or args.famsa or args.slow_kalign):
+        p.error("Provide --famsa, --mafft-only, --alternatives or --slow-kalign")
     cpus = pin_cores(1)
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ[var] = "1"
     args.out.mkdir()
     tools = {tool: shutil.which(tool) for tool in ("mafft", "FastTree")}
-    if args.alternatives:
+    if args.slow_kalign:
+        tools["kalign"] = str(args.slow_kalign.resolve(strict=True))
+    elif args.alternatives:
         for name, path in zip(("kalign", "clustalo"), args.alternatives):
             tools[name] = str(path.resolve(strict=True))
     elif not args.mafft_only:
         tools["famsa"] = str(args.famsa.resolve(strict=True))
-    source, expected = inputs(args.archive, 4 if args.slow_profile else 12)
     if args.slow_profile:
         folder = args.slow_profile/"out"/"orthohmm_phylogeny"
-        if json.loads((args.slow_profile/"manifest.json").read_text())["inputs"] != expected:
+        files = json.loads((args.slow_profile/"manifest.json").read_text())["inputs"]
+        source, expected = inputs(args.archive, len(files))
+        if files != expected:
             raise ValueError("Wrong reference proteomes")
     else:
+        source, expected = inputs(args.archive, 12)
         folder = (args.archive / "benchmarks/results/threadripper_scaling_v1/run_24"
                   / "orthohmm_satellite_v2/orthohmm_phylogeny")
     ref_tree = folder/"species_tree.rooted.nwk"
@@ -188,8 +207,12 @@ def main():
     archived = {}
     if args.slow_profile:
         names, archived = slow_families(args.slow_profile/"trace", args.families)
+        summary = json.loads((folder/"reconciliation_summary.json").read_text())
+        if summary["reconciled_families"] != len(archived):
+            raise ValueError("Incomplete alignment trace")
         selected = [folder/"candidate_fastas"/(name+".faa") for name in names]
-        orders = [("mafft", "famsa", "fast_mafft"), ("mafft", "fast_mafft", "famsa")]
+        orders = (challenger_orders(selected, tools) if args.slow_kalign else
+                  [("mafft", "famsa", "fast_mafft"), ("mafft", "fast_mafft", "famsa")])
     elif args.longest:
         selected = longest_members(folder/"candidate_fastas", args.families)
         orders = [("mafft", "unrefined"), ("unrefined", "mafft")]

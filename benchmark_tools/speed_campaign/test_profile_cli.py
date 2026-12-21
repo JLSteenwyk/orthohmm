@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-from profile_cli import evidence, expansion_evidence, inputs, summarize
+from profile_cli import evidence, expansion_evidence, inputs, prepared_inputs, summarize
 
 
 class ProfileChecks(unittest.TestCase):
@@ -72,6 +72,14 @@ class ProfileChecks(unittest.TestCase):
         rows[0]["scored_pairs"] = 1
         with self.assertRaisesRegex(ValueError, "scoring count"):
             report(rows)
+
+    def test_simulation_sizes_follow_observed_taxon_count(self):
+        for n in range(1, 9):
+            (self.root / f"{n}.fasta").write_bytes(b">gene\nAXL\n")
+            if n in (5, 6, 8):
+                self.assertEqual(len(prepared_inputs(self.root, n)[1]), n)
+            with self.assertRaisesRegex(ValueError, "number"):
+                prepared_inputs(self.root, n+1)
 
     def test_changed_inputs_rejected(self):
         source = self.root / "benchmarks/results/orthohmm_generations_20261022_v2/input"

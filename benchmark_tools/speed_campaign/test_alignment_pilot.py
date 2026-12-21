@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from alignment_pilot import command, longest_members, sample, slow_families, validate
+from alignment_pilot import challenger_orders, command, longest_members, sample, slow_families, validate
 
 
 class AlignmentChecks(unittest.TestCase):
@@ -75,3 +75,19 @@ class AlignmentChecks(unittest.TestCase):
         for n in (0, 1, 3, 4):
             with self.assertRaises(ValueError):
                 longest_members(self.root, n)
+
+    def test_tail_balances_challengers_and_never_bypasses_fallback(self):
+        tools = {"mafft": "mafft", "kalign": "kalign"}
+        paths = [self.root/f"{i}.faa" for i in range(6)]
+        for path in paths:
+            path.write_text(">a\nMCL\n>b\nAGX\n")
+        orders = challenger_orders(paths, tools)
+        self.assertEqual(len(set(orders)), 6)
+        for order in orders:
+            self.assertEqual(order[0], "mafft")
+            self.assertEqual(set(order[1:]), {"fast_mafft", "retree_two", "kalign"})
+        with self.assertRaisesRegex(ValueError, "six"):
+            challenger_orders(paths[:4], tools)
+        paths[0].write_text(">a\nMCL*\n>b\nAGX\n")
+        with self.assertRaisesRegex(ValueError, "fallback"):
+            challenger_orders(paths, tools)
