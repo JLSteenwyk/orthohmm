@@ -252,6 +252,34 @@ condition dropping more than 0.005 in any metric for review; inspect
 smaller systematic losses, particularly divergence. Terminal stress is
 supplementary only. Passing this screen alone does not qualify a policy.
 
+## Canonical alignment confirmation
+
+For policies that qualify in the preliminary screens, run fresh from
+FASTA with the same native candidate build on both sides. Under separate
+sequential 32-core allocations, using the profile environment above:
+
+```sh
+python "$TOOLS/profile_cli.py" "$ARCHIVE" "$CONTROL" 12 phy --screen-policy exact
+python "$TOOLS/profile_cli.py" "$ARCHIVE" "$TRIAL" 12 phy --screen-policy "$ARM"
+python "$TOOLS/canonical_alignment.py" "$ARCHIVE" "$CONTROL" "$TRIAL" "$ARM"
+```
+
+ARM is fast_mafft, retree_two or kalign. For kalign add --kalign with
+the absolute executable path to the second command. Run the readback
+under the same software environment. Compare the exact control to the
+frozen baseline with compare_profiles.py --require-raw as well. Do not
+use these instrumented runs as final timing. The research override logs
+its commands separately: the underlying CLI flags alone describe MAFFT
+even when another program actually supplied the alignments.
+
+Check all upstream search, expansion and graph products, seed and
+candidate inventories, marker and gene FASTA hashes, alignment rows,
+and fresh reconciliations. Reject a mismatched comparison, not just
+an unfavorable score. Compare species topology, partitions, pairs and
+confidence. Only the complete 12-proteome panel receives a reference
+score using both OrthoBench scorers. Other sizes are diagnostics.
+Passing the primary F1 margin here alone does not justify promotion.
+
 ## Previous evidence and decisions
 
 - PERFORMANCE_OPTIMIZATION.md: numeric graph processing and pre-IPC filtering

@@ -2062,3 +2062,61 @@ expansion 2.41 s, Phy 64.55 s. The spread relative to 97309 illustrates
 why these correctness checks cannot establish a timing advantage.
 Research tests against this build: 92 passed. Local portable coverage
 job 97354 started, 1887 unit passed and 3 skipped at last check.
+
+97354 clean portable e8928e30 completed with 1887 unit tests passed,
+3 skipped, 21 integration passed, 5964/6474 lines (92.12%).
+
+### Fresh canonical bacterial alignment comparisons
+
+Verify the full alignment comparison on the three-proteome panel before
+using it on OrthoBench. As in PROTOCOL.md under canonical confirmation,
+size 3, --cores 4, e8928e30, Kalign 3.4.0, MAFFT 7.525, FastTree 2.2.0
+double, one Slurm allocation per arm, afterok dependencies. These four
+development runs are instrumented and not part of the primary timings.
+
+compare_profiles.py parity-97353 apol-97356 --require-raw reproduced
+all 620 files and score fingerprints, and panel_check.validate matched
+the 1424-file digest. canonical_alignment.py ARCHIVE apol-97356
+apol-JOB ARM: all four arms have 6432 genes, the same 1458013 candidates
+and raw scores, 20495 significant hits, same profile expansion, graph,
+seed and candidate evidence and identical marker and family inputs.
+All had 201 reconciled families, 200 marker alignments and the same
+rooted species topology. Kalign had no fallbacks. Changed alignments
+compare per-token aligned sequences after normalizing case, wrapping
+and row order. Pairs compared with MAFFT --auto. Changes in confidence
+are counted only for shared pairs.
+
+| Job | Policy | Changed gene / marker | Groups | Pairs shared / lost / added | Changed confidence |
+| --- | --- | --- | ---: | --- | ---: |
+| 97356 | exact | 0 / 0 | 4653 | 1630 / 0 / 0 | 0 |
+| 97357 | kalign | 199 / 192 | 4659 | 1452 / 178 / 137 | 9 |
+| 97358 | fast_mafft | 201 / 192 | 4636 | 1517 / 113 / 200 | 3 |
+| 97359 | retree_two | 198 / 179 | 4654 | 1509 / 121 / 117 | 6 |
+
+| Job | Wall s | Phy wall s | Peak RSS GiB | Summed gene alignment / tree s | Summed marker alignment / species tree s |
+| --- | ---: | ---: | ---: | --- | --- |
+| 97356 | 84.99 | 71.03 | .298 | 161.56 / 27.56 | 88.89 / 3.07 |
+| 97357 | 26.35 | 12.68 | .301 | 5.20 / 34.18 | 2.80 / 3.31 |
+| 97358 | 80.59 | 65.59 | .300 | 101.57 / 32.53 | 121.41 / 2.97 |
+| 97359 | 83.46 | 71.25 | .299 | 133.62 / 28.36 | 116.75 / 2.34 |
+
+Summed durations overlap. No errors or gains against biological truth
+can be inferred from disagreement. Kalign shifts most of the family
+work from alignment to tree inference on these inputs; do not change
+FastTree settings on the basis of this observation. Do not promote
+without full accuracy evaluation. Research tests: 96 passed.
+
+### Rejected prefix-minimum scan
+
+Scratch prefilter against e8928e30, source digest
+e016707d9aebca00f7bc89f01ab5fea4bc1dea706132501c1e7ace6719939d9e.
+For packed symmetric scores only, replace the four local SCAN_SHIFT
+steps by a signed saturating 16-byte prefix sum, four prefix-min
+shifts including zero and a saturating subtraction to form the best
+suffix. Keep the two cross-lane merges, carry and exact retry. Negative
+sums bounded below by -64 within a tile. 97360: extension_stress.py
+--packed matched 50000 pairs (15586 saturated). prefilter_trial.py
+with four alternating pairs and exact ordered candidates/offsets:
+97361, 480 queries forward one thread, median paired CPU ratios
+1.0635 bacteria and .9966 OrthoBench; 97362, 960 reverse four threads,
+1.0345 and 1.0349. No consistent gain; leave application unchanged.

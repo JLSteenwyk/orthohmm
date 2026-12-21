@@ -1,12 +1,14 @@
 """Linux development diagnostic. Do not use instrumented times in the final panel."""
 import argparse
 from collections import defaultdict
+from contextlib import nullcontext
 from functools import wraps
 import hashlib
 import json
 import multiprocessing
 import os
 from pathlib import Path
+import shutil
 import sys
 from time import perf_counter, process_time
 
@@ -184,6 +186,23 @@ def summarize(directory, size):
         dict(query=q, target=t, **pairs[q, t]) for q, t in sorted(pairs)])
 
 
+def alignment_trial(root, policy, kalign, manifest):
+    if policy is None:
+        return nullcontext()
+    from alignment_screen import screen
+    from simulation_policy_cli import options
+
+    programs = [Path(shutil.which(tool) or tool) for tool in ("mafft", "FastTree")]
+    if kalign:
+        programs.append(kalign.resolve(strict=True))
+    manifest["trial"] = dict(
+        name=policy, tools={str(p): digest(p) for p in programs},
+        screen=digest(Path(__file__).with_name("alignment_screen.py")))
+    if policy == "exact":
+        return nullcontext()
+    return screen(False, root/"out", "mafft", **options(policy, kalign))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
@@ -193,7 +212,13 @@ def main():
     parser.add_argument("--cores", type=int, default=32)
     parser.add_argument("--cli-order", action="store_true",
                         help="Omit the canonical override to diagnose the production default")
+    parser.add_argument("--screen-policy", choices=("exact", "fast_mafft", "retree_two", "kalign"))
+    parser.add_argument("--kalign", type=Path)
     args = parser.parse_args()
+    if args.screen_policy and (args.mode != "phy" or args.cli_order):
+        parser.error("Alignment screens require canonical Phy")
+    if (args.screen_policy == "kalign") != bool(args.kalign):
+        parser.error("Provide --kalign only and always for the Kalign screen")
     if multiprocessing.get_start_method() != "fork":
         parser.error("Linux fork workers required for diagnostic hooks")
     cpus = pin_cores(args.cores)
@@ -227,13 +252,15 @@ def main():
                     python=sys.executable, job=os.getenv("SLURM_JOB_ID"),
                     load=os.getloadavg(), code={str(p.relative_to(package)): digest(p)
                     for p in package.rglob("*") if p.suffix in (".py", ".so")})
+    trial = alignment_trial(root, args.screen_policy, args.kalign, manifest)
     (root / "manifest.json").write_text(json.dumps(manifest, indent=2))
     sys.argv = ["orthohmm", *flags]
-    try:
-        cli(flags)
-    except SystemExit as exc:
-        if exc.code not in (0, None):
-            raise
+    with trial:
+        try:
+            cli(flags)
+        except SystemExit as exc:
+            if exc.code not in (0, None):
+                raise
     metrics = json.loads((root / "metrics.json").read_text())
     if metrics["status"] != "complete":
         raise RuntimeError("CLI did not finish")
