@@ -301,3 +301,31 @@ to archived full OrthoFinder run_02 verified 73,266 genes and 24,489
 post-phylogeny groups; this partition differs from the initial MCL product.
 Pilot 96390 requests pre-phylogeny grouping only, 96391 full OrthoFinder
 and 96392 OrthoHMM b8db5ff3 with FAMSA. All use --diagnostic, size 3.
+
+## Bounded prefilter selection (application 3fab7ea5)
+
+Hypothesis: avoid sorting all targets and all extension scores. Determine
+the Phase A threshold from the integer-count histogram and fill cutoff ties
+in target-ID order. Process targets in database order and keep a min-heap
+of packed extension-score/inverted-ID keys. Sort only that heap at the end.
+The heap is bounded by the requested result count; the temporary histogram
+by 32,768 entries. This does not imply a whole-application RAM reduction.
+
+Repeat prefilter_trial.py as above with b8db5ff3 as reference, 3fab7ea5
+as candidate. 96399 and 96402 tested before allocation-failure handling;
+96404 tested the final C source. The benchmark uses the same Python wrapper
+from e55ea301 for both libraries, so it excludes the new error guard.
+See bounded_pairs.tsv (seconds, four alternating pairs per row below).
+
+| Job | Threads | Direction | Queries per panel | Bacterial CPU / wall ratios | OrthoBench CPU / wall ratios |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 96399 | 1 | forward | 160 | 0.835 / 0.833 | 0.829 / 0.830 |
+| 96402 | 4 | reverse | 240 | 0.949 / 0.937 | 0.894 / 0.883 |
+| 96404 | 4 | reverse | 480 | 0.978 / 0.990 | 0.870 / 0.971 |
+
+All candidate lists and pointers matched. Wall-time reversals under load
+and the near-tie in the larger follow-up limit conclusions. Retain pending
+CLI evidence. 170 tests passed including an independent full-sort oracle,
+counter saturation and injected workspace failures. The native extension
+now reports failed allocations rather than silently returning no matches.
+Profile 96406 uses the combined candidate (native build, MAFFT).
