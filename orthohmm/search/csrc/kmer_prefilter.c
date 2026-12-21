@@ -32,7 +32,8 @@ enum {
     BYTE_TABLE = 256 * 256,
     /* The final vector lookup reads 128 bytes starting at row 18. */
     PACKED_TABLE = VECTOR_EXTENSION * (18 * 20 + 128),
-    SCORE_BYTES = BYTE_TABLE + PACKED_TABLE
+    /* One trailing byte selects the vector lookup format. */
+    SCORE_BYTES = BYTE_TABLE + PACKED_TABLE + VECTOR_EXTENSION
 };
 
 void prefilter_set_num_threads(int32_t n) {
@@ -103,6 +104,24 @@ static void phase_a_score(
 
 /* ─── Ungapped extension (Kadane's algorithm) ───────────────────── */
 
+#if VECTOR_EXTENSION
+/* BLOSUM62 fits in four bits after biasing by 4. Split its 210 unique
+ * entries across low and high nibbles of a two-register lookup table. */
+static int pack_symmetric(uint8_t* packed, const int8_t* matrix) {
+    memset(packed, 0, 128);
+    int index = 0;
+    for (int i = 0; i < 20; i++) {
+        for (int j = 0; j <= i; j++, index++) {
+            int value = matrix[20*i+j] + 4;
+            if ((unsigned)value > 15 || matrix[20*i+j] != matrix[20*j+i])
+                return 0;
+            packed[index & 127] |= value << (index >= 128 ? 4 : 0);
+        }
+    }
+    return 1;
+}
+#endif
+
 /* Cover every byte so noncanonical residues always score -4, without
  * branching inside the extension loop. Shared read-only across all workers. */
 static void prepare_scores(int8_t* scores, const int8_t* matrix) {
@@ -110,8 +129,12 @@ static void prepare_scores(int8_t* scores, const int8_t* matrix) {
     for (int i = 0; i < 20; i++)
         memcpy(scores + 256 * i, matrix + 20 * i, 20);
 #if VECTOR_EXTENSION
-    memcpy(scores + BYTE_TABLE, matrix, 400);
-    memset(scores + BYTE_TABLE + 400, 0, PACKED_TABLE - 400);
+    int8_t* packed = scores + BYTE_TABLE;
+    packed[PACKED_TABLE] = pack_symmetric((uint8_t*)packed, matrix);
+    if (!packed[PACKED_TABLE]) {
+        memcpy(packed, matrix, 400);
+        memset(packed + 400, 0, PACKED_TABLE - 400);
+    }
 #endif
 }
 
@@ -193,8 +216,27 @@ static inline __m512i extension_values(__m512i q, __m512i t, const int8_t* matri
     return _mm512_mask_mov_epi8(v, bad, _mm512_set1_epi8(-4));
 }
 
-static int extend_bytes(const uint8_t *q, int qlen, const uint8_t *t, int tlen,
-                        const int8_t *matrix) {
+static inline __m512i symmetric_values(__m512i q, __m512i t, const int8_t* matrix) {
+    /* Row i of the lower triangle starts at i*(i+1)/2. The high
+     * index bit selects the nibble; the permute uses the low seven. */
+    static const uint8_t offsets[64] = {
+        0,1,3,6,10,15,21,28,36,45,55,66,78,91,105,120,136,153,171,190
+    };
+    __m512i hi = _mm512_max_epu8(q, t);
+    __m512i base = _mm512_permutexvar_epi8(hi, _mm512_loadu_si512(offsets));
+    __m512i idx = _mm512_add_epi8(base, _mm512_min_epu8(q, t));
+    __m512i v = _mm512_permutex2var_epi8(_mm512_loadu_si512(matrix), idx,
+                                         _mm512_loadu_si512(matrix+64));
+    v = _mm512_mask_mov_epi8(v, _mm512_movepi8_mask(idx), _mm512_srli_epi16(v, 4));
+    __mmask64 ok = _mm512_cmplt_epu8_mask(hi, _mm512_set1_epi8(20));
+    __m512i biased = _mm512_maskz_mov_epi8(ok, _mm512_and_si512(v, _mm512_set1_epi8(15)));
+    return _mm512_sub_epi8(biased, _mm512_set1_epi8(4));
+}
+
+/* Specialize once per sequence pair, not once per diagonal block. */
+static inline __attribute__((always_inline)) int extend_mode(
+    const uint8_t *q, int qlen, const uint8_t *t, int tlen, const int8_t *matrix, int packed
+) {
     int length = qlen < tlen ? qlen : tlen;
     __m512i best = _mm512_setzero_si512();
     __m512i carry[3] = {best, best, best};
@@ -207,7 +249,8 @@ static int extend_bytes(const uint8_t *q, int qlen, const uint8_t *t, int tlen,
         for (int j = 0; j < 3; ++j) {
             __m512i a = _mm512_maskz_loadu_epi8(active, q+i+q_offset[j]);
             __m512i b = _mm512_maskz_loadu_epi8(active, t+i+t_offset[j]);
-            __m512i values = _mm512_maskz_mov_epi8(active, extension_values(a,b,matrix));
+            __m512i values = packed ? symmetric_values(a, b, matrix) : extension_values(a, b, matrix);
+            values = _mm512_maskz_mov_epi8(active, values);
             __m512i local = scan_scores(values, carry[j]);
             carry[j] = _mm512_permutexvar_epi8(_mm512_set1_epi8(63), local);
             best = _mm512_max_epi8(best, local);
@@ -220,6 +263,13 @@ static int extend_bytes(const uint8_t *q, int qlen, const uint8_t *t, int tlen,
     y = _mm_max_epi8(y, _mm_srli_si128(y,2));
     y = _mm_max_epi8(y, _mm_srli_si128(y,1));
     return _mm_extract_epi8(y,0);
+}
+
+static int extend_bytes(const uint8_t *q, int qlen, const uint8_t *t, int tlen,
+                        const int8_t *matrix) {
+    if (matrix[PACKED_TABLE])
+        return extend_mode(q, qlen, t, tlen, matrix, 1);
+    return extend_mode(q, qlen, t, tlen, matrix, 0);
 }
 #endif
 

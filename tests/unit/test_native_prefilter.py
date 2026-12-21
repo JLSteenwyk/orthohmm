@@ -209,6 +209,31 @@ def reference(query, target, matrix):
     return best
 
 
+@pytest.mark.parametrize("exception", [None, "asymmetric", "low", "high"])
+def test_packed_symmetric_extension_and_fallback(extension, exception):
+    # Two positive anchors expose even negative substitution values in
+    # the local optimum. Exercise both orientations of every packed entry.
+    matrix = np.fromfunction(lambda i, j: (i*11 + j*7) % 16 - 4, (20, 20), dtype=int)
+    matrix = (np.tril(matrix) + np.tril(matrix, -1).T).astype(np.int8)
+    matrix[0, 0] = 11
+    if exception == "asymmetric":
+        matrix[19, 18], matrix[18, 19] = 7, -4
+    elif exception == "low":
+        matrix[19, 19] = -5
+    elif exception == "high":
+        matrix[19, 19] = 12
+    q = np.full(129, 20, dtype=np.uint8)
+    t = np.full(129, 255, dtype=np.uint8)
+    q[62:65] = t[62:65] = 0
+    for i in (*range(21), 255):
+        for j in (*range(21), 255):
+            q[63], t[63] = i, j
+            expected = 22 + (int(matrix[i, j]) if max(i, j) < 20 else -4)
+            assert extension(q.ctypes.data, len(q), t.ctypes.data, len(t), matrix.ctypes.data) == expected
+    q.fill(0)
+    assert extension(q.ctypes.data, len(q), q.ctypes.data, len(q), matrix.ctypes.data) == 129 * 11
+
+
 def test_extension_offsets_and_matrix_orientation(extension):
     rng = np.random.default_rng(2411)
     matrix = rng.integers(-128, 128, (20, 20), dtype=np.int8)
