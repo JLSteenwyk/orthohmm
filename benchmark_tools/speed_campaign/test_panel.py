@@ -42,11 +42,14 @@ class PanelTest(unittest.TestCase):
                 r["peak_anon_bytes"] = 8
             if r["method"] == "of-phy":
                 r["wall_s"] = [40, 10, 30][b]
+                r["distinct_pairs"] = 80 + b
             if r["method"] == "new-phy":
                 r["wall_s"] = 19.
                 r["pairs"] = str(b)
         report = summarize(rows)[4]
+        self.assertEqual(report["methods"]["of-phy"]["distinct_pairs"]["observations"], [80, 81, 82])
         self.assertFalse(report["methods"]["new-phy"]["consistent_outputs"])
+        self.assertEqual(report["methods"]["new-phy"]["varying_outputs"], ["pairs"])
         self.assertTrue(report["methods"]["new-seq"]["consistent_outputs"])
         differences = report["mismatched_blocks"]
         self.assertEqual(differences["base-seq/new-seq"]["scientific_files"], [1, 2, 3])
@@ -101,6 +104,39 @@ class PanelTest(unittest.TestCase):
             validate(self.root, "of-phy")
         with self.assertRaisesRegex(ValueError, "Missing"):
             of_times(log(self.events[1:]), False)
+
+    def test_of_phy_semantic_readback(self):
+        (self.root/"native.log").write_text(log(self.events + [
+            "Starting MSA/Trees", "Done MSA/Trees", "Starting STRIDE",
+            "Starting reconciliation and orthologues", "Done writing files"]))
+        (self.work/"N0.ids.tsv").write_text("N0\n")
+        tree = self.base/"Species_Tree/SpeciesTree_rooted.txt"
+        tree.parent.mkdir()
+        tree.write_text("(A:1,B:1);")
+        tables = self.base/"Orthologues"
+        for a, b, x, y in (("A", "B", "x", "y"), ("B", "A", "y", "x")):
+            path = tables/f"Orthologues_{a}"/f"{a}__v__{b}.tsv"
+            path.parent.mkdir(parents=True)
+            path.write_text(f"Orthogroup\t{a}\t{b}\nOG0\t{x}\t{y}\n")
+            (tables/f"{a}.tsv").write_text("summary\n")
+        first = validate(self.root, "of-phy")
+        self.assertEqual(first["distinct_pairs"], 1)
+        tree.write_text("(B:0.75,A:1);")
+        (tables/"B.tsv").write_text("different summary\n")
+        second = validate(self.root, "of-phy")
+        for key in ("pair_set", "rooted_topology"):
+            self.assertEqual(first[key], second[key])
+        for key in ("tree", "pairs"):
+            self.assertNotEqual(first[key], second[key])
+        path.write_text("Orthogroup\tB\tA\n")
+        with self.assertRaisesRegex(ValueError, "directions"):
+            validate(self.root, "of-phy")
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, "table inventory"):
+            validate(self.root, "of-phy")
+        tree.write_text("(A:0.3,C:1);")
+        with self.assertRaisesRegex(ValueError, "taxa"):
+            validate(self.root, "of-phy")
 
     def test_oh(self):
         (self.root/"metrics.json").write_text(json.dumps(dict(status="complete",

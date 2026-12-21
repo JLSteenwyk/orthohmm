@@ -12,7 +12,8 @@ from profile_cli import digest, inputs
 SIZES = (4, 8, 12)
 CONTRASTS = (("of-phy", "new-seq"), ("of-phy", "new-phy"),
              ("base-seq", "new-seq"), ("base-phy", "new-phy"))
-OUTPUT_KEYS = ("partition", "mcl", "pairs", "events", "tree", "scientific_files")
+OUTPUT_KEYS = ("partition", "mcl", "pairs", "events", "tree", "scientific_files",
+               "pair_set", "rooted_topology")
 
 
 def order(size, block):
@@ -61,6 +62,10 @@ def summarize(rows):
                                 "utilization")}
             signatures = {tuple(r.get(k) for k in OUTPUT_KEYS) for r in values}
             metrics[method]["consistent_outputs"] = len(signatures) == 1
+            metrics[method]["varying_outputs"] = [
+                key for key in OUTPUT_KEYS if len({r.get(key) for r in values}) > 1]
+            if "distinct_pairs" in values[0]:
+                metrics[method]["distinct_pairs"] = stats([r["distinct_pairs"] for r in values])
             for key in ("stages_elapsed_s", "stages_wall_s"):
                 if key in values[0]:
                     metrics[method][key] = {stage: stats([r[key][stage] for r in values])

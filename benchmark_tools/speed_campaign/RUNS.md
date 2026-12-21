@@ -1798,3 +1798,40 @@ candidate/reference CPU ratios 1.0234 bacterial and 1.1510 OrthoBench.
 All ordered IDs and offsets matched. extension_stress.py, 97152 and
 97153 respectively, both matched 50000 scalar scores including 11374
 saturated cases. Reject both, retain the original interleaved loop.
+
+### Sequential dispatch and OrthoFinder replicate readback
+
+Preflight only. panel_queue.py prepare on the working build paths for
+376c0a70 and b5435c1b and the 3.1.5 environment detected 8 and 32
+Viterbi lanes. Dispatch preview: 54 rows; Slurm --test-only accepted
+the first generated request. sacct recognized 97143 and 97144 as
+successful. The preview created no jobs or timing observations. Use
+new immutable paths after the final selection.
+
+Check the validator against archived threadripper_scaling_v1 results.
+For each listed run construct a temporary layout with out pointing to
+orthofinder_full, native.log to measurement/native.log and input/ populated
+by links to the corresponding profile_cli.inputs files. Call
+panel_check.validate(root, "of-phy"). Check staged preparation.json
+input_snapshot.datasets[0].inputs_in_native_order by basename and SHA256
+against inputs; all matched. All measurement/command.json invocations
+used the 3.1.5 executable, -t 32 -a 32 -S diamond. Count unique gene
+pairs after verifying both native orientations for each taxon pair.
+
+| Proteomes | Archived runs | Genes | Groups | Distinct pairs in run order |
+| ---: | --- | ---: | ---: | --- |
+| 4 | 02, 10, 18 | 73266 | 24489 | 88890, 88890, 88890 |
+| 8 | 04, 12, 23 | 165168 | 33786 | 597451, 597451, 597451 |
+| 12 | 06, 25 | 251378 | 35454 | 1487084, 1487146 |
+
+MCL partition, final partition and rooted topology were invariant
+within each size. The four-input trees differ in branch lengths; the
+eight-input summary tables differ in bytes but not distinct pair sets.
+For 06 vs 25, first check SpeciesIDs and SequenceIDs byte equality;
+then take the set differences of audit_orthofinder_pair_tables.read_table
+per unordered species pair, and map endpoints to Orthogroups.txt.
+One taxon pair differed: 62 additions, zero losses, 25 genes in one
+group. A real discrepancy, not an accuracy determination. Do not infer
+its cause from these observations. The diagnostic 96391 also passed
+the expanded check (2487 pairs). No archived runs are eligible for the
+new timing panel.

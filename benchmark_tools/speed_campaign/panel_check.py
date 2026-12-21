@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 import re
 from datetime import datetime
+from itertools import combinations
 
+from benchmark_tools.audit_orthofinder_pair_tables import read_table
 from benchmark_tools.audit_ob_orthofinder_provenance import canonical, read_groups, species_ids
 from benchmark_tools.orthofinder_mcl_to_orthogroups import iter_mcl_clusters, load_sequence_ids
 from benchmark_tools.restore_orthofinder_ids import orthofinder_identifier
@@ -63,6 +65,42 @@ def of_times(log, phy):
     return times
 
 
+def of_relations(folder, species, mapping):
+    from Bio import Phylo
+
+    names = {i: Path(f).stem for i, f in species.items()}
+    owners = {orthofinder_identifier(gene): names[int(idx.split("_")[0])]
+              for idx, gene in mapping.items()}
+    tips = sorted(names.values())
+    tree = Phylo.read(folder/"Species_Tree/SpeciesTree_rooted.txt", "newick")
+    leaves = [node.name for node in tree.get_terminals()]
+    if not all(leaves) or sorted(leaves) != tips or len(set(tips)) != len(tips):
+        raise ValueError("Species tree does not match input taxa")
+    clades = sorted(sorted(t.name for t in node.get_terminals()) for node in tree.find_clades())
+    directory = folder/"Orthologues"
+    tables = list(directory.glob("Orthologues_*/*.tsv"))
+    if (len(tables) != len(tips)*(len(tips)-1)
+            or sorted(p.stem for p in directory.glob("*.tsv")) != tips):
+        raise ValueError("Unexpected orthologue table inventory")
+
+    def relations(a, b):
+        path = directory/f"Orthologues_{a}"/f"{a}__v__{b}.tsv"
+        return read_table(required(path), a, b, owners)[0]
+
+    # Keep memory bounded by one taxon pair. Hash distinct gene pairs,
+    # independent of native table order and many-to-many row grouping.
+    inventory = []
+    count = 0
+    for a, b in combinations(tips, 2):
+        forward = relations(a, b)
+        if forward != relations(b, a):
+            raise ValueError(f"Inconsistent orthologue directions for {a} and {b}")
+        inventory.append((a, b, partition_hash(sorted(forward))))
+        count += len(forward)
+    return dict(pair_set=partition_hash(inventory), distinct_pairs=count,
+                rooted_topology=partition_hash(clades))
+
+
 def of_check(root, phy, genes):
     times = of_times((root/"native.log").read_text(), phy)
     folder, = (root/"out").glob("Results_*")
@@ -91,7 +129,7 @@ def of_check(root, phy, genes):
             raise ValueError("Incomplete orthologue tables")
         phy_outputs = dict(pairs=hashlib.sha256(json.dumps(
             {p.name: digest(p) for p in pairs}, sort_keys=True).encode()).hexdigest(),
-            tree=digest(tree))
+            tree=digest(tree), **of_relations(folder, species, mapping))
     elif groups != mcl or tree.exists() or hogs.exists() or pairs:
         raise ValueError("Not a pre-phylogenetic MCL partition")
     return dict(groups=len(groups), partition=partition_hash(groups), mcl=partition_hash(mcl),

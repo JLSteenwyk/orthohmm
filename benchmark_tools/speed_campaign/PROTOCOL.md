@@ -91,6 +91,48 @@ with --blocks 6 if required. Describe within-block ratios by median, MAD
 and range. Do not treat these small shared-host samples as a significance
 test. Compare results only within size.
 
+### Sequential Slurm submission
+
+Use an immutable research checkout with PYTHONPATH set as above. After
+final promotion, build both application prefixes independently. Record
+the three commit IDs, paths and build logs outside the public repo.
+PANEL must not exist. For the reference MAFFT policy:
+
+```sh
+python "$TOOLS/panel_queue.py" prepare "$PANEL" "$ARCHIVE" "$BASE" "$NEW" "$OF"
+python "$TOOLS/panel_queue.py" dispatch "$PANEL"
+python "$TOOLS/panel_queue.py" dispatch "$PANEL" --submit
+```
+
+Prepare verifies nested sources and non-scalar Viterbi builds and
+records hashes for the programs and assessment scripts. This does not
+replace the separate instrumented checks for actual backend dispatch.
+Use the new panel directory only for this freeze. Dispatch defaults to
+preview; --limit N restricts the next submission to N rows. Each job uses
+exec, a separate allocation and an afterok dependency within its batch.
+Wait for all submitted IDs to be terminal before submitting the next batch.
+Do not edit frozen files. Job IDs and commands are retained under jobs/.
+
+After a confirmed failure, inspect logs and accounting. On a justified
+retry, repeat dispatch with --retry JOBID --submit. Cancelled dependents
+do not count as runs. The failed directory is preserved as jobs/failed-JOBID.
+Never retry a validated row solely for its outcome. If jobs/submitting
+remains after interruption, reconcile the command with squeue, sacct,
+logs and any numbered receipt before resuming. Do not clear an unresolved
+submission or assume an absent accounting row indicates failure.
+
+Run panel_design.py --summarize as above. Dispatch with --blocks 6
+only when the first three blocks require extension; retain the original
+rows and add the complementary three blocks for all sizes. The dispatcher
+rechecks the initial results before extending. At final readback inspect
+varying_outputs, not just the all-or-none consistency flag. OrthoFinder
+tree and pairs retain byte hashes of the rooted tree and per-species
+summaries. rooted_topology ignores lengths and sibling order. pair_set
+hashes sorted distinct relations expanded from native species-pair tables
+and verified in both directions, independent of row order. Quantify any
+actual differences before interpreting results. Do not select replicates
+based on concordance.
+
 ## Acceptance before inspecting candidate predictions
 
 Exact optimizations require identical candidate identities, scores, significant
