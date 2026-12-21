@@ -68,7 +68,21 @@ def inspect(root):
             "raw_scores":trace["raw_scores"]}
 
 
-def compare(left, right, allow_legacy=False, require_raw=False):
+HITS = tuple("orthohmm_working_res/high_sensitivity_checkpoint/hit_" + field + ".npy"
+             for field in ("queries", "targets", "scores"))
+
+
+def sorted_hit_rows(root):
+    import numpy as np
+    arrays = [np.load(root / "out" / name, allow_pickle=False) for name in HITS]
+    if any(x.ndim != 1 or x.shape != arrays[0].shape for x in arrays):
+        raise ValueError("Invalid checkpoint hit shape")
+    # Sort whole rows, including multiplicity, not each column separately.
+    order = np.lexsort(arrays[::-1])
+    return [(x.dtype.str, x[order].tobytes()) for x in arrays]
+
+
+def compare(left, right, allow_legacy=False, require_raw=False, *, sort_hits=False):
     if left.samefile(right):
         raise ValueError("need distinct output directories")
     a, b = inspect(left), inspect(right)
@@ -88,9 +102,16 @@ def compare(left, right, allow_legacy=False, require_raw=False):
         raise ValueError("expansion pairs or scores differ")
     mismatched = [f for f in sorted(a["files"].keys() | b["files"].keys())
                   if a["files"].get(f) != b["files"].get(f)]
+    reordered = []
+    if sort_hits and any(name in mismatched for name in HITS):
+        if sorted_hit_rows(left) != sorted_hit_rows(right):
+            raise ValueError("Different checkpoint hit rows")
+        reordered = [name for name in mismatched if name in HITS]
+        mismatched = [name for name in mismatched if name not in HITS]
     if mismatched:
         raise ValueError(f"{len(mismatched)} output differences: {mismatched[:10]}")
-    return dict(comparisons=len(a["pairs"]), identical_files=len(a["files"]),
+    return dict(comparisons=len(a["pairs"]), identical_files=len(a["files"])-len(reordered),
+                reordered_files=reordered,
                 expansion_checked=expansion_checked, raw_checked=raw_checked,
                 candidates=sum(row["count"] for row in a["pairs"]),
                 hits=sum(row["kept"] for row in a["pairs"]))
@@ -103,5 +124,8 @@ if __name__ == "__main__":
     parser.add_argument("--allow-legacy", action="store_true",
                         help="Permit a partial comparison without expansion trace data")
     parser.add_argument("--require-raw", action="store_true", help="Require pre-normalization score digests")
+    parser.add_argument("--sort-hits", action="store_true",
+                        help="Allow only a joint permutation of the checkpoint hit rows")
     args = parser.parse_args()
-    print(json.dumps(compare(args.reference, args.candidate, args.allow_legacy, args.require_raw), indent=2))
+    print(json.dumps(compare(args.reference, args.candidate, args.allow_legacy, args.require_raw,
+                             sort_hits=args.sort_hits), indent=2))

@@ -63,6 +63,7 @@ def evidence(hit):
 def instrument(directory):
     import orthohmm.search.engine as engine
     import orthohmm.search.profile_expansion as expansion
+    import orthohmm.search.viterbi as viterbi
     import orthohmm.phylogeny_pipeline as phy
 
     # Workers inherit the wrappers via fork. Each process writes its own trace.
@@ -82,6 +83,16 @@ def instrument(directory):
                 record["cpu"] = process_time()-cpu
             if stage == "expansion._score_profile_pairs":
                 record["expansion"] = expansion_evidence(args[6], value)
+            scorer = stage.removeprefix("expansion.")
+            if scorer.startswith("batch_viterbi"):
+                record["scored_pairs"] = len(value)
+                if scorer == "batch_viterbi_multipair_c":
+                    lib, available = viterbi._load_c_hmm()
+                    if not available:
+                        raise RuntimeError("Lost native library after multipair call")
+                    # Maximum compiled width; individual groups may use fewer lanes.
+                    record["max_width"] = (lib.hmm_multipair_width()
+                        if hasattr(lib, "hmm_multipair_width") else 8 if lib.hmm_have_avx2() else 1)
             if stage == "batch_estimate_evalues":
                 scores = args[0]
                 if scores.ndim != 1 or scores.dtype.name != "int32":
@@ -104,7 +115,8 @@ def instrument(directory):
     for stage in ("_run_to_file", "reconcile_gene_tree", "_root_external_gene_tree",
                   "apply_satellite_membership_constraints", "_write_stage_outputs"):
         setattr(phy, stage, wrap(getattr(phy, stage), stage))
-    for stage in ("load_global_sequence_database", "build_cluster_profiles", "_pack_profiles",
+    for stage in ("batch_viterbi_score", "batch_viterbi_multipair_c", "batch_viterbi_c",
+                  "load_global_sequence_database", "build_cluster_profiles", "_pack_profiles",
                   "prefilter_candidates", "_score_profile_pairs", "compute_profile_self_thresholds",
                   "build_strict_profile_edges"):
         setattr(expansion, stage, wrap(getattr(expansion, stage), "expansion." + stage))
@@ -132,6 +144,11 @@ def summarize(directory, size):
                 entry["seconds"] += row["seconds"]
                 if "cpu" in row:
                     entry["cpu"] = entry.get("cpu", 0) + row["cpu"]
+                if "scored_pairs" in row:
+                    entry["scored_pairs"] = entry.get("scored_pairs", 0) + row["scored_pairs"]
+                if "max_width" in row:
+                    if entry.setdefault("max_width", row["max_width"]) != row["max_width"]:
+                        raise ValueError("Inconsistent native widths")
                 if "expansion" in row:
                     expansion.append(row["expansion"])
                 if "raw" in row:
@@ -155,6 +172,11 @@ def summarize(directory, size):
         raise ValueError("missing directed comparisons")
     if not any(k.startswith("batch_viterbi") for k in sums):
         raise ValueError("no CPU scoring observed")
+    for prefix, records in (("", pairs.values()), ("expansion.", expansion)):
+        counts = [entry["scored_pairs"] for stage, entry in sums.items()
+                  if stage.startswith(prefix + "batch_viterbi") and "scored_pairs" in entry]
+        if counts and sum(counts) != sum(row["count"] for row in records):
+            raise ValueError("CPU scoring count mismatch: " + (prefix or "search"))
     if raw and set(raw) != {key for key, row in pairs.items() if row["count"]}:
         raise ValueError("Incomplete raw score traces")
     raw_scores = [dict(query=q, target=t, sha256=raw[q,t]) for q,t in sorted(raw)]
@@ -169,6 +191,8 @@ def main():
     parser.add_argument("size", type=int, choices=(3, 4, 8, 12))
     parser.add_argument("mode", choices=("seq", "phy"))
     parser.add_argument("--cores", type=int, default=32)
+    parser.add_argument("--cli-order", action="store_true",
+                        help="Omit the canonical override to diagnose the production default")
     args = parser.parse_args()
     if multiprocessing.get_start_method() != "fork":
         parser.error("Linux fork workers required for diagnostic hooks")
@@ -188,9 +212,11 @@ def main():
     package = Path(orthohmm.__file__).resolve().parent
     flags = [str(root / "input"), "-o", str(root / "out"), "-c", str(args.cores),
              "--threads_per_worker", "4", "--accuracy_profile", "high_sensitivity",
-             "--search_result_order", "canonical", "--clustering", "leiden",
+             "--clustering", "leiden",
              "--cpm_resolution", "0.1", "--stop", "infer",
              "--metrics_json", str(root / "metrics.json")]
+    if not args.cli_order:
+        flags += ["--search_result_order", "canonical"]
     if args.mode == "phy":
         flags += ["--phylogeny", "reconcile", "--species_tree_mode", "infer",
                   "--aligner", "mafft", "--tree_builder", "FastTree",

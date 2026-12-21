@@ -52,6 +52,20 @@ class ProfileChecks(unittest.TestCase):
         result = report(rows[::-1])
         self.assertEqual(result["comparisons"][0]["query"], "A")
         self.assertEqual(result["summed_worker_times"]["batch_viterbi_c"]["cpu"], 2.)
+        rows[0]["scored_pairs"] = 4
+        rows.append(dict(stage="expansion.batch_viterbi_multipair_c", seconds=1,
+                         scored_pairs=2, max_width=32))
+        with self.assertRaisesRegex(ValueError, "scoring count"):
+            report(rows)
+        rows.append(dict(stage="expansion._score_profile_pairs", seconds=1,
+                         expansion=dict(count=2)))
+        stats = report(rows)["summed_worker_times"]
+        self.assertEqual(stats["expansion.batch_viterbi_multipair_c"]["max_width"], 32)
+        with self.assertRaisesRegex(ValueError, "Inconsistent native widths"):
+            report(rows + [dict(rows[-2], max_width=8)])
+        rows[0]["scored_pairs"] = 1
+        with self.assertRaisesRegex(ValueError, "scoring count"):
+            report(rows)
 
     def test_changed_inputs_rejected(self):
         source = self.root / "benchmarks/results/orthohmm_generations_20261022_v2/input"

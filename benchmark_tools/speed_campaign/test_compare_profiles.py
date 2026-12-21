@@ -4,7 +4,9 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from compare_profiles import compare
+import numpy as np
+
+from compare_profiles import HITS, compare
 from profile_cli import digest, summarize
 
 
@@ -79,6 +81,19 @@ class TestParity(unittest.TestCase):
         (self.right / self.work / "orthohmm_edges.txt").write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError, "output differences"):
             compare(self.left, self.right)
+
+    def test_only_joint_checkpoint_permutations_allowed_by_diagnostic(self):
+        for name, values in zip(HITS, ([3, 2, 2], [1, 3, 3], [2., 7., 7.])):
+            np.save(self.left / "out" / name, values)
+            np.save(self.right / "out" / name, values[::-1])
+        with self.assertRaisesRegex(ValueError, "output differences"):
+            compare(self.left, self.right)
+        result = compare(self.left, self.right, sort_hits=True)
+        self.assertCountEqual(result["reordered_files"], HITS)
+        self.assertEqual(result["identical_files"], 17)
+        np.save(self.right / "out" / HITS[2], [2., 7., 7.])
+        with self.assertRaisesRegex(ValueError, "checkpoint hit rows"):
+            compare(self.left, self.right, sort_hits=True)
 
     def test_expansion_drift(self):
         self.write_trace(self.right, "score1", "expansion2")

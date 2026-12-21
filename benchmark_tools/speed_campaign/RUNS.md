@@ -1003,3 +1003,55 @@ CLI 96771 (5f213539) also matched all of the same arrays and files.
 83.22 / 618.61 s, 3.415 GiB, initial Viterbi 43.15 CPU seconds.
 These shared-host diagnostic runs have uncontrolled compilation cache
 state and are not the frozen matched comparison.
+
+### Exact CLI, CPU count and backend checks
+
+The 32-core 96790 (51403ede) and 96810 (28d00dc3) profiles matched
+96735 with --require-raw, including initial and expansion scores and
+620 files. 80.45 and 85.78 wall s, 644.69 and 653.73 CPU s, peak RSS
+3.401 and 3.403 GiB; initial Viterbi 43.45 and 42.44 CPU s. These single
+diagnostics do not control for host activity or JIT state. Local coverage
+96789: 1826 unit, 21 integration, three skips, 92.01%; 96809: 1831
+unit, 21 integration, three skips, 92.05%.
+
+For backend and ordering diagnostics use profile_cli.py ARCHIVE NEW_DIR
+3 MODE --cores N with native 28d00dc3. Pin N physical cores; OMP and
+Numba threads min(4,N), BLAS one. 96818 Seq N=1, 96819 Phy N=4, 96821
+Seq N=4 portable, 96830 Seq N=8, 96831 and 96833 as 96830 plus --cli-order
+to omit the canonical override. Only for diagnostics. Require raw score
+and output equality. Report hit row permutations separately: --sort-hits
+allows only joint query/target/score permutations of the checkpoint, never
+changed multiplicity, profile scores, edges, membership or tree outputs.
+From 96819 on record returned batch sizes by backend for both stages.
+96819 matched 96810 byte for byte on all 620 files. All 1458013 search
+pairs and 113078 expansion pairs used the compiled multipair scorer
+(maximum 32 lanes; not a measurement of actual occupancy).
+
+### Rolling pair alignment (656eaa14)
+
+Center-star MSA previously retained a full int32 score grid and a byte
+traceback grid per worker. Hypothesis: keep only the last two score rows,
+without changing directions or ties. For each job use pair_trial.py REF
+CAND NEW_DIR with the two pair_align.c sources. Four alternating pairs
+of fresh processes, timing only batch calls. Peak process RSS (KiB)
+includes imports and input/output arrays, not just the kernel; this is
+not full CLI peak memory. See rolling_pair_trials.tsv. As for the PSSM
+pilot, use --families from the 3- or 4-proteome candidate_fastas folders
+as representative profile inputs, not actual expansion clusters. No
+--families uses a synthetic panel with empty, ambiguous, extreme,
+tied and length-4097 sequences, different bands and asymmetric scores.
+
+| Job | Threads | Sample | Median CPU ratio | Peak KiB ratio |
+| --- | ---: | --- | ---: | ---: |
+| 96836 | 1 | 4, 60 families reference/reference | .985 | 1.000 |
+| 96838 | 1 | stress reference/reference | 1.009 | 1.003 |
+| 96839 | 1 | 4, 60 families | .908 | .524 |
+| 96840 | 1 | stress | .939 | .462 |
+| 96841 | 1 | 3, 60 families | .989 | .897 |
+| 96843 | 4 | stress --portable | 1.000 | .465 |
+| 96844 | 4 | 4, --count 120 | .838 | .641 |
+
+All input and result digests (scores, lengths and traced rows) identical
+to 28d00dc3 within each experiment. Retain the memory improvement. 151
+focused tests passed, two skipped, including a full-table Python oracle.
+CLI parity job 96846 tests the combined native build.
