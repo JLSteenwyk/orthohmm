@@ -644,6 +644,13 @@ def _gene_to_cluster_array(
     return gene_to_cluster
 
 
+def _hit_indices(values: Sequence[int]) -> np.ndarray:
+    # Production checkpoints already contain valid NumPy indices.
+    if isinstance(values, np.ndarray) and values.dtype == np.int32:
+        return np.asarray(values)
+    return np.asarray(values, dtype=np.int64)
+
+
 def _cluster_pair_arrays(
     clusters: Sequence[Sequence[int]],
     hit_queries: Sequence[int],
@@ -653,8 +660,8 @@ def _cluster_pair_arrays(
     default_score: float | None = None,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     gene_to_cluster = _gene_to_cluster_array(clusters, total_genes)
-    queries = np.asarray(hit_queries, dtype=np.int64)
-    targets = np.asarray(hit_targets, dtype=np.int64)
+    queries = _hit_indices(hit_queries)
+    targets = _hit_indices(hit_targets)
     scores = np.asarray(hit_scores, dtype=np.float64)
     if len(queries) != len(targets):
         common = min(len(queries), len(targets))
@@ -684,6 +691,7 @@ def _cluster_pair_arrays(
 
     source_clusters = gene_to_cluster[queries]
     target_clusters = gene_to_cluster[targets]
+    del queries, targets
     valid = (
         (source_clusters >= 0)
         & (target_clusters >= 0)
@@ -694,23 +702,24 @@ def _cluster_pair_arrays(
         empty_f = np.asarray([], dtype=np.float64)
         return empty_i, empty_i, empty_f, empty_i, empty_f
 
-    source_valid = source_clusters[valid].astype(np.int64, copy=False)
-    target_valid = target_clusters[valid].astype(np.int64, copy=False)
-    score_valid = scores[valid]
-    pair_key = (source_valid << 32) | target_valid
+    # Widen only when packing the directed key. Release per-hit buffers
+    # before allocating the stable sort workspace.
+    pair_key = np.left_shift(source_clusters[valid], 32, dtype=np.int64)
+    pair_key |= target_clusters[valid]
+    del source_clusters, target_clusters
     order = np.argsort(pair_key, kind="stable")
     key_sorted = pair_key[order]
-    score_sorted = score_valid[order]
-    run_starts = np.concatenate(
-        ([0], np.nonzero(np.diff(key_sorted))[0] + 1)
-    )
-    run_ends = np.concatenate((run_starts[1:], [len(key_sorted)]))
+    del pair_key
+    score_sorted = scores[valid][order]
+    del order, valid
+    run_starts = np.flatnonzero(np.r_[True, key_sorted[1:] != key_sorted[:-1]])
     key_unique = key_sorted[run_starts]
+    del key_sorted
     sources = (key_unique >> 32).astype(np.int32)
-    targets = (key_unique & 0xFFFFFFFF).astype(np.int32)
-    totals = np.add.reduceat(score_sorted, run_starts).astype(np.float64)
-    counts = (run_ends - run_starts).astype(np.int32)
-    max_scores = np.maximum.reduceat(score_sorted, run_starts).astype(np.float64)
+    targets = key_unique.astype(np.int32)
+    totals = np.add.reduceat(score_sorted, run_starts)
+    counts = np.diff(run_starts, append=len(score_sorted)).astype(np.int32)
+    max_scores = np.maximum.reduceat(score_sorted, run_starts)
     return sources, targets, totals, counts, max_scores
 
 

@@ -3,12 +3,37 @@ from itertools import combinations
 import numpy as np
 
 from orthohmm.refinement import (
+    _cluster_pair_arrays,
     merge_reciprocal_candidate_clusters,
     merge_supported_satellite_candidate_clusters,
     refine_cluster_indices,
     refine_clusters,
     resolve_refinement_profile,
 )
+
+
+def test_cluster_pairs_keep_direction_order_and_checkpoint_dtypes():
+    clusters = [[2, 3], [0], [1]]
+    # Interleaved duplicates; gene 4 is unassigned and 3 -> 2 is internal.
+    queries = np.array([1, 2, 4, 1, 3, 1, 0, 2], dtype=np.int32)
+    targets = np.array([2, 1, 0, 3, 2, 2, 1, 4], dtype=np.int32)
+    scores = np.array([1e16, -2, 9, -1e16, 5, 1, 7, 6], dtype=np.float64)
+    for array in (queries, targets, scores):
+        array.setflags(write=False)
+    actual = _cluster_pair_arrays(clusters, queries, targets, scores, 5)
+    # Use the reference reduction, not a left-to-right Python sum.
+    totals = np.add.reduceat(scores[[1, 6, 0, 3, 5]], [0, 1, 2])
+    expected = ([0, 1, 2], [2, 2, 0], totals, [1, 1, 3], [-2, 7, 1e16])
+    dtypes = (np.int32, np.int32, np.float64, np.int32, np.float64)
+    for array, values, dtype in zip(actual, expected, dtypes):
+        assert array.dtype == dtype
+        np.testing.assert_array_equal(array, values)
+
+
+def test_cluster_pairs_single_run_with_default_score_and_truncated_lists():
+    actual = _cluster_pair_arrays([[0], [1]], [1, 1, 0], [0, 0], [], 2, default_score=0.25)
+    for array, value in zip(actual, (1, 0, 0.5, 2, 0.25)):
+        np.testing.assert_array_equal(array, [value])
 
 
 def test_reciprocal_candidate_clusters_merge_mutual_best_support():
