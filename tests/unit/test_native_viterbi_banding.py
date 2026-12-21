@@ -159,6 +159,27 @@ def test_long_lived_gaps_at_moving_lane_boundaries(compiled_kernel, monkeypatch,
         np.testing.assert_array_equal(actual, expected)
 
 
+@pytest.mark.parametrize("shortest", [0, 32])
+def test_target_tiles_keep_position_and_lane_order(compiled_kernel, monkeypatch, shortest):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    rng = np.random.default_rng(2761)
+    # No band: keep these 32 targets in a single batch. Cover complete,
+    # masked and tail columns, including unknown letters in both halves.
+    lengths = np.arange(shortest, shortest + 32, dtype=np.int32)
+    offsets = lengths.cumsum(dtype=np.int64) - lengths
+    residues = rng.integers(0, 21, lengths.sum(), dtype=np.uint8)
+    residues[::13] = 255
+    data = (rng.integers(-8, 12, (81, 20), dtype=np.int8),
+            np.full(20, -1, dtype=np.int8),
+            np.array([0, -12, -12, -1, -3, -1, -3], dtype=np.int32),
+            np.array([0], dtype=np.int64), np.array([81], dtype=np.int32),
+            residues, offsets, lengths, np.array([(0, i) for i in range(32)], dtype=np.int32))
+    expected = viterbi.batch_viterbi_c(*data, 0, n_threads=1)
+    actual = viterbi.batch_viterbi_multipair_c(*data, 0, n_threads=1)
+    np.testing.assert_array_equal(actual, expected)
+
+
 def test_partial_groups_preserve_output_bounds_and_overflow(compiled_kernel):
     rng = np.random.default_rng(20261223)
     length = 300

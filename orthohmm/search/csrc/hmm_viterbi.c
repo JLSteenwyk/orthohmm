@@ -1337,6 +1337,63 @@ static void plan_batches(const int32_t* pairs, const int32_t* lengths,
     }
 }
 
+/* Transpose two 16 x 16 byte tiles in parallel. Each unpack doubles the
+ * number of adjacent targets grouped together at the same position.
+ * Bytes past the end of a target are ignored by its band mask. */
+static inline void pack_target_columns(
+    const uint8_t* const targets[32], const int32_t lens[32],
+    int32_t shortest, int32_t longest, __m256i* packed
+) {
+    int32_t base = 0;
+    for (; base + 16 <= longest; base += 16) {
+        __m256i rows[16], next[16];
+        if (base + 16 <= shortest) {
+            for (int l = 0; l < 16; ++l) {
+                __m128i a = _mm_loadu_si128((const __m128i*)(targets[l] + base));
+                __m128i b = _mm_loadu_si128((const __m128i*)(targets[16+l] + base));
+                rows[l] = _mm256_inserti128_si256(_mm256_castsi128_si256(a), b, 1);
+            }
+        } else {
+            __m128i block[32];
+            for (int l = 0; l < 32; ++l) {
+                int left = lens[l] - base;
+                block[l] = left <= 0 ? _mm_setzero_si128() :
+                    _mm_maskz_loadu_epi8(left >= 16 ? 0xffff : (1u << left)-1, targets[l] + base);
+            }
+            for (int l = 0; l < 16; ++l)
+                rows[l] = _mm256_inserti128_si256(_mm256_castsi128_si256(block[l]), block[l+16], 1);
+        }
+        for (int l = 0; l < 8; ++l) {
+            next[2*l] = _mm256_unpacklo_epi8(rows[2*l], rows[2*l+1]);
+            next[2*l+1] = _mm256_unpackhi_epi8(rows[2*l], rows[2*l+1]);
+        }
+        for (int s = 0; s < 16; s += 4) {
+            for (int l = 0; l < 2; ++l) {
+                rows[s+2*l] = _mm256_unpacklo_epi16(next[s+l], next[s+l+2]);
+                rows[s+2*l+1] = _mm256_unpackhi_epi16(next[s+l], next[s+l+2]);
+            }
+        }
+        for (int s = 0; s < 16; s += 8) {
+            for (int l = 0; l < 4; ++l) {
+                next[s+2*l] = _mm256_unpacklo_epi32(rows[s+l], rows[s+l+4]);
+                next[s+2*l+1] = _mm256_unpackhi_epi32(rows[s+l], rows[s+l+4]);
+            }
+        }
+        for (int l = 0; l < 8; ++l) {
+            rows[2*l] = _mm256_unpacklo_epi64(next[l], next[l+8]);
+            rows[2*l+1] = _mm256_unpackhi_epi64(next[l], next[l+8]);
+        }
+        for (int l = 0; l < 16; ++l)
+            packed[base+l] = _mm256_min_epu8(rows[l], _mm256_set1_epi8(20));
+    }
+    for (int32_t j = base; j < longest; ++j) {
+        uint8_t letters[32];
+        for (int l = 0; l < 32; ++l)
+            letters[l] = j < lens[l] && targets[l][j] < 20 ? targets[l][j] : 20;
+        packed[j] = _mm256_loadu_si256((const __m256i*)letters);
+    }
+}
+
 static int hmm_viterbi_batch32(
     const int8_t* match_emit, const int32_t* tr, int32_t L,
     const uint8_t* const targets[32], const int32_t lens[32],
@@ -1369,14 +1426,9 @@ static int hmm_viterbi_batch32(
     const __m512i divisor = _mm512_set1_epi16(L);
     int32_t bw = (band_width <= 0 || band_width > longest) ? longest : band_width;
     const __m512i width = _mm512_set1_epi16(bw);
-    H[0] = zero;
-    for (int32_t j = 1; j <= longest; j++) {
-        uint8_t letters[32];
-        for (int l = 0; l < 32; l++)
-            letters[l] = j <= lens[l] && targets[l][j-1] < 20 ? targets[l][j-1] : 20;
-        packed[j-1] = _mm256_loadu_si256((const __m256i*)letters);
-        H[j] = D[j] = zero;
-    }
+    memset(H, 0, (longest+1)*sizeof(*H));
+    memset(D, 0, (longest+1)*sizeof(*D));
+    pack_target_columns(targets, lens, shortest, longest, packed);
     __m512i center = zero, residual = zero, best = zero;
     for (int32_t i = 1; i <= L; i++) {
         /* floor(i*T/L) exactly. The largest unsigned residual sum is
