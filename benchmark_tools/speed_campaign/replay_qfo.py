@@ -8,6 +8,7 @@ import shutil
 import time
 
 from profile_cli import digest, pin_cores
+from alignment_screen import screen
 from replay_orthobench import PRODUCTS, check_result
 from orthohmm import phylogeny_pipeline as phy
 from orthohmm.phylogeny import PhylogenyConfig
@@ -101,7 +102,25 @@ def preflight(root, index):
     return receipt, original, source, constraints
 
 
-def infer(receipt, original, source, constraints, aligner, out, cpus):
+def replay_evidence(out, screened):
+    folder = out/"orthohmm_phylogeny"
+    evidence = [folder/name for name in (*PRODUCTS, "provenance_manifest.json",
+                "reconciliation_summary.json", "orthohmm_pairwise_orthologs_confidence.tsv")]
+    evidence.append(out/"orthohmm_working_res/orthohmm_edges_clustered.txt")
+    if screened:
+        evidence.extend((out/"commands.jsonl", out/"policy.json"))
+    return {str(path.relative_to(out)): digest(path) for path in evidence}
+
+
+def verify_replay(out, replay):
+    if replay_evidence(out, replay["policy"] is not None) != replay["evidence"]:
+        raise ValueError("Replay evidence changed")
+    if replay["policy"] is not None:
+        if json.loads((out/"policy.json").read_text()) != replay["policy"]:
+            raise ValueError("Alignment policy changed")
+
+
+def infer(receipt, original, source, constraints, aligner, out, cpus, **options):
     reference = json.loads((original/"provenance_manifest.json").read_text())
     config = PhylogenyConfig(
         mode="reconcile", species_tree_mode="infer", species_tree_rooting="min_variance",
@@ -121,16 +140,21 @@ def infer(receipt, original, source, constraints, aligner, out, cpus):
     if digest(prediction) != receipt["candidate"]["sha256"]:
         raise ValueError("Copied partition differs")
     start = time.monotonic()
-    phy.run_phylogeny_stage(str(source), str(out), receipt["files"], config,
-                            cpu=len(cpus), membership_constraints=constraints)
+    with screen(False, out, aligner, **options):
+        phy.run_phylogeny_stage(str(source), str(out), receipt["files"], config,
+                                cpu=len(cpus), membership_constraints=constraints)
     after = out/"orthohmm_phylogeny"
     elapsed = time.monotonic() - start
     result = json.loads((after/"reconciliation_summary.json").read_text())
     check_result(result, reference["results"])
+    screened = any(options.values())
+    evidence = replay_evidence(out, screened)
     return dict(stage_wall=elapsed, cpus=cpus, aligner=aligner, summary=result,
+                policy=json.loads((out/"policy.json").read_text()) if screened else None,
+                evidence=evidence,
                 pipeline=digest(Path(phy.__file__)), partition=validate_partition(candidate, prediction),
-                same_as_archive={k: digest(original/k) == digest(after/k) for k in PRODUCTS},
-                products={k: digest(after/k) for k in PRODUCTS})
+                same_as_archive={k: digest(original/k) == evidence["orthohmm_phylogeny/"+k]
+                                 for k in PRODUCTS})
 
 
 def main():
@@ -141,7 +165,15 @@ def main():
     operation.add_argument("--preflight", action="store_true")
     operation.add_argument("--aligner", help="Rebuild phylogeny from frozen candidates")
     operation.add_argument("--score", type=Path, help="Score a completed replay separately")
+    policy = p.add_mutually_exclusive_group()
+    policy.add_argument("--fast-mafft", action="store_true")
+    policy.add_argument("--retree-two", action="store_true")
+    policy.add_argument("--kalign", metavar="PATH")
     args = p.parse_args()
+    if (args.fast_mafft or args.retree_two or args.kalign is not None) and args.aligner != "mafft":
+        p.error("Alignment policies require --aligner mafft")
+    if args.kalign is not None and not Path(args.kalign).is_absolute():
+        p.error("Kalign requires an absolute path")
     cpus = pin_cores(1 if args.preflight else 8 if args.score else 32)
     args.out.mkdir()
     root, out = args.archive.resolve(), args.out.resolve()
@@ -151,7 +183,9 @@ def main():
     if args.preflight:
         print(receipt["records"], receipt["reference"])
     elif args.aligner:
-        replay = infer(receipt, original, source, constraints, args.aligner, out, cpus)
+        replay = infer(receipt, original, source, constraints, args.aligner, out, cpus,
+                       fast_mafft=args.fast_mafft, retree_two=args.retree_two,
+                       alternative=("kalign", args.kalign) if args.kalign else None)
         write_json(out/"replay.json", replay)
         print(replay["same_as_archive"], replay["stage_wall"])
     else:
@@ -159,8 +193,7 @@ def main():
             raise ValueError("Replay inputs no longer match")
         replay = json.loads((args.score/"replay.json").read_text())
         folder = args.score.resolve()/"orthohmm_phylogeny"
-        if {k: digest(folder/k) for k in PRODUCTS} != replay["products"]:
-            raise ValueError("Replay products changed")
+        verify_replay(args.score, replay)
         scores = score_qfo(root, folder, out, index)
         values = endpoints(out/"qfo_scoring", f"ohmm_hillclimb_r1_{index}")
         assessment = compare(receipt["reference"], values)

@@ -1469,3 +1469,22 @@ matched 97011 to 96818 and 97012 to 97011. All 1458013 ordered candidates,
 20495 significant hits, expansion comparisons and 8 files identical.
 Native trace used multipair (max width 32), baseline scalar C, both
 scoring 113078 expansion pairs. Different CPU budgets, no timing claim.
+
+### Transfer-screen preparation: QfO
+
+Job 97033 repeated preflight with the e55ea301 screening build; 704
+scorer records, all 78 corrected inputs and all three archived F scores
+agree with 96504. This is input verification, not a new QfO score.
+Only advance policies that clear the OrthoBench screen. Use replay_qfo.py
+ARCHIVE NEW_DIR --aligner mafft plus exactly one of --fast-mafft,
+--retree-two or --kalign ABSOLUTE_PATH, or no switch for the reference.
+These use the same one-thread alignment dispatch and residue checks as
+OrthoBench. Retain the command log and executable hashes with the results.
+Use a separate scoring job as above. The scorer now checks the actual
+alignment policy, command log, confidence table, provenance, summary and
+final partition as well as the four previous products against the replay
+receipt. No archived QfO prediction is a fresh timing observation.
+
+65 tests passed with both the e55ea301 screening build (97032) and
+6948937e. The small end-to-end fixture covers all four policies and
+verifies rejection of modified evidence before offline scoring.
