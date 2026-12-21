@@ -4295,3 +4295,145 @@ compare_profiles.py --require-raw vs base-3-phy-raw: nine comparisons,
 1458013 candidates, 20495 hits, expansion and 620 files identical.
 panel_check also matched all 1424 scientific files including alignments.
 Diagnostic runs only, not manuscript timings.
+
+### Four-proteome centered Seq diagnostic (cbd05ba7)
+
+Fresh profile_cli.py ARCHIVE DEST 4 seq --cores 8, 32 GiB. B=cbd05ba7,
+A=c324393f. 98285, 98306 and 98298 readback against base-4-seq-raw:
+29041192 candidates and raw scores, 1315469 hits, expansion, graphs
+and all eight scientific files identical across the four runs. Verified
+settings, builds and non-overlap. Shared host; cores 59-66 on the
+first run and 49,59-65 on the other three.
+
+| Job | Arm | Wall s | CPU s | RSS GiB | Search s | Viterbi CPU s | Filter CPU s |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 98284 | B | 183.55 | 1221.80 | .799 | 140.63 | 562.11 | 469.27 |
+| 98295 | A | 201.58 | 1399.86 | .811 | 162.44 | 712.84 | 499.22 |
+| 98296 | A | 201.20 | 1340.94 | .779 | 148.90 | 684.50 | 430.66 |
+| 98297 | B | 189.45 | 1260.44 | .810 | 143.21 | 565.31 | 498.98 |
+
+Adjacent B/A elapsed ratios .911 and .942. No general speed claim.
+viterbi_breakdown.py one-core diagnostic 98286/87 (480 queries):
+isolated dispatch CPU s .224/.126/.693/.713 to .059/.041/.177/.191,
+under varying host activity. Subsequent viterbi_proteomes.py as for
+98255, now relative to cbd05ba7, 166180 matched pairs per job:
+
+| Job | Planner trial | Median paired CPU ratios |
+| --- | --- | --- |
+| 98312 | cost 4 instead of 6 per singleton block | 1.0513 1.0207 1.0540 1.0550 |
+| 98313 | cost 8 | .9850 .9928 1.0177 1.0085 |
+| 98314 | cap band cells by first length and batch half-column costs by twice last length | .9956 .9815 .9785 .9747 |
+
+Retain existing planner: first two regress or mix, last modest and
+inconsistent on wall time, not worth extra complexity for now.
+
+### Combined production trial 13c846ce and completed development gates
+
+98300: 2183 unit passes, three skips; 21 integration passes; 5990/6500
+lines covered. 98302 fresh 4 phy --cores 8 --gene-strategy retree2
+(32 GiB), readback 98304. 815.35 s, 5648.99 CPU s, 1.936 GiB,
+143.71 s search. Same 29041192 candidates and 1315469 hits, raw
+scores and expansion as protected22-98077. Matched all 20174
+scientific files vs that run and strategy24-98185.
+
+98210 retry with debug allocator completed. Against frozen 12:
+98211 confirmed 298209630 candidate scores and IDs, 18486508 hits,
+expansion and 26060 files. 98234 sanitizer Seq and 98244 reconstruction
+passed (62885 seeds, 8440 provisional joins, see readback). This
+does not identify the cause of 97596. 98212 confirmed all-retree_two
+comparison. 98103 protected (retree2 for genes only) and 98213 audit
+vs 98210 and 97597: 8350 gene alignments changed vs auto, zero marker
+changes. Versus auto: 923287 shared pairs, 43152 removed, 51530 added,
+46992 changed confidence. Same 974817 calls and confidence as 97597.
+OrthoBench weighted F1 74.1061 to 74.2849, precision 81.7705 to
+82.3515, recall 67.7553 to 67.6577; exact families 15 to 14. F1 up
+in 10 groups and down in four, unchanged in 56. No aggregate failure,
+but disclose exact-family and recall losses. 98245 production f9c33800
+and 98246 readback matched 43824 scientific files from 98103.
+Instrumented development observations, 32 physical cores, 128 GiB:
+
+| Job | Method | Wall s | Search s | Phy s | Sampled RSS GiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 96152 | Frozen auto | 5211.70 | 3221.10 | 1553.15 | 11.963 |
+| 97128 | beca8f2c auto | 2241.57 | 569.02 | 1472.78 | 4.044 |
+| 98210 | auto debug allocator | 2192.29 | 545.92 | 1427.35 | 5.250 |
+| 98103 | protected screen | 1264.54 | 491.51 | 605.94 | 4.196 |
+| 98245 | f9c33800 retree2 | 1263.01 | 413.10 | 696.88 | 4.156 |
+
+Different revisions, loads, instruments and policies. None eligible
+as frozen timing replicates. Do not add centered kernel gains on top.
+
+98208/09 development simulation readback. Seq exact in 70/70. Both
+Phy arms completed 67/70, F1 .923616 to .923665, P .996641 to
+.996644, R .886212 to .886256. Two improved F1 (divergent turnover),
+none declined. Conditional: missing connected markers for divergent
+20261109 and divergent turnover 20261109/10 in both. Confirmation
+remains unopened.
+
+Historical protected replays only. 98050/51 QfO F1 (change in points):
+VGNC .901594 (-.00962), SwissTrees .836991 (+.34776), TreeFam-A
+.622244 (+.73799). GO .49018632, EC .96569641, FAS .763448.
+Shared scored pairs GO 79786, EC 108999, shared FAS sample 4708.
+YGOB 98089/90 then 98218/20 F1 change +.14012 points, precision
++.23100 and recall +.05728. Three Kingdoms 97705/06 then 98219/21
+pair F1 .870921 (-.12125 points), precision unchanged, recall
+-.19042 points (14 fewer true positives). No timing inference from
+replays. Fresh QfO and independent confirmation still required.
+
+### Numerical workspace and worker limits (22e4bf1d)
+
+workspace_check.c: gcc -I CSRC -O2 -g -fopenmp -march=native -no-pie
+-fno-omit-frame-pointer -fsanitize=address,undefined
+-fno-sanitize-recover=all; omit -march=native for portable. To exercise
+the smaller team case add -DPROBE -Wl,--wrap=GOMP_parallel,--wrap=aligned_alloc.
+This diagnostic deliberately limits both regions to one worker and
+checks the requested team bound, not an observation of varying team
+sizes in production. -DPROBE also rounds allocation sizes for diagnostic
+purposes. Four CPUs, 36 lengths, 129 calls' worth of pairs per length
+per backend. Reference cbd05ba7: 98339 without sanitizers found 600
+unrounded sizes and 216 uncapped second teams in 432 regions.
+98340 strict allocator rejected the 308-byte allocation at length 61.
+98338/41 instrumented probe: GCC 13 aligned load from the local pad
+array in batch32 despite loadu intrinsic. Set explicit 64-byte
+alignment for all four tables. 98342/98660 then found an unused read
+of target[T] in the standalone int16 path. Both single-target AVX2
+implementations now prepare emissions only through j_hi - 1.
+
+98664/65 native and 98666/67 portable passed with and without probe
+(432 and 360 regions respectively when probed). 98663 native banding,
+pair alignment, kernels and search: 949 passed, two skips. These
+findings do not establish a cause for 97596.
+
+### Reuse the first suffix sum in the filter (91021813)
+
+filter_crossover.py ARCHIVE DEST REF PAIR LATE FULL; same blocked
+design, directions and gate as 97829/30. REF kmer_prefilter.c
+15801a9d70ce224ac4836e22188be3a17f8adc05838ab121d77a2de4798769b3.
+PAIR reuses the adjacent saturating sum both as the total and one
+of three possible suffixes (zero, current byte, pair). LATE instead
+delays clamping negative suffixes to zero until the return. FULL
+uses the original scan but distinct loops for complete unmasked
+vectors and the one partial vector. All relative to REF. SHA256:
+
+- PAIR d29cef370390f6c770e39b129279d666bbbe2f7c9b127219b820ddd7cc95f927
+- LATE 90a75e78c0ca09b4d0610cf91db647aaf1c264184be2265be4969c5d2c4afaae
+- FULL 87407b99c0ca0190fa196d76bd670dc456610eb8a6a8ae2740c58dc371e4f424
+
+| Job | Threads/direction | PAIR | LATE | FULL |
+| --- | --- | --- | --- | --- |
+| 98308 | 1 F | .9751/.9683 | .9997/.9779 | 1.0148/1.0110 |
+| 98309 | 4 R | .9678/.9693 | .9717/.9700 | .9839/.9830 |
+| 98315 | 4 F | .9682/.9676 | .9664/.9579 | .9835/.9774 |
+| 98316 | 1 R | .9721/.9751 | .9869/.9720 | 1.0121/1.0119 |
+
+Total CPU ratio / median of twelve within-direction CPU ratios.
+Exact candidate order and offsets in each block and identical hashes
+across thread counts for each direction. 910058 and 911300 candidates.
+Retain PAIR (lower CPU in 11,12,11,10 directions respectively). LATE
+also met the gate but is less consistent in total CPU and has a less
+direct equivalence argument. FULL missed the gate. 98317/18 PAIR and
+LATE filter_carry_check.c passed, 8323072 cases and 3218815 saturation
+retries each under ASan and UBSan. 98319-24 extension_stress.py each
+50000 exact matches, 11374 saturation retries or 15586 with --packed.
+Application PAIR differs only in a comment: 98674 repeated carry check,
+98673 prefilter, search and kernel tests 402 passed, two skipped.
