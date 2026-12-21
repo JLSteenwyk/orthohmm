@@ -47,9 +47,15 @@ int32_t hmm_have_avx2(void) {
 #define HMM_BATCH16 0
 #endif
 
+#if HMM_BATCH16 && !defined(HMM_DISABLE_BATCH32)
+#define HMM_BATCH32 1
+#else
+#define HMM_BATCH32 0
+#endif
+
 /* Maximum compiled width, not the number of active lanes in every call. */
 int32_t hmm_multipair_width(void) {
-    return HMM_BATCH16 ? 16 : HMM_HAVE_AVX2 ? 8 : 1;
+    return HMM_BATCH32 ? 32 : HMM_BATCH16 ? 16 : HMM_HAVE_AVX2 ? 8 : 1;
 }
 
 static inline int32_t max3(int32_t a, int32_t b, int32_t c) {
@@ -1225,7 +1231,100 @@ static void hmm_viterbi_batch16(
 }
 #endif
 
-/* Consecutive pairs share a profile. Use 16 lanes when available for
+#if HMM_BATCH32
+/* Only M can increase a score when transitions and inserts are nonpositive.
+ * Negative paths cannot beat the local restart at zero, so signed lower
+ * saturation is harmless. Any upper saturation in M requires a wide retry. */
+static int supports_narrow(const int8_t* insert, const int32_t* tr) {
+    if (tr[0] != 0) return 0;
+    for (int i = 1; i < 7; i++)
+        if (tr[i] > 0 || tr[i] < -32767) return 0;
+    for (int i = 0; i < 20; i++)
+        if (insert[i] != -1) return 0;
+    return 1;
+}
+
+static int hmm_viterbi_batch32(
+    const int8_t* match_emit, const int32_t* tr, int32_t L,
+    const uint8_t* const targets[32], const int32_t lens[32],
+    int32_t band_width, __m512i* H, __m512i* D, __m256i* packed, int32_t* scores
+) {
+    int32_t shortest = INT16_MAX, longest = 0;
+    uint16_t lengths[32], quotients[32], remainders[32];
+    for (int l = 0; l < 32; l++) {
+        if (lens[l] > INT16_MAX) return 0;
+        if (lens[l] < shortest) shortest = lens[l];
+        if (lens[l] > longest) longest = lens[l];
+        lengths[l] = lens[l];
+        quotients[l] = lens[l] / L;
+        remainders[l] = lens[l] % L;
+    }
+    if (!longest) {
+        memset(scores, 0, 32 * sizeof(int32_t));
+        return 1;
+    }
+    const __m512i zero = _mm512_setzero_si512();
+    const __m512i mi = _mm512_set1_epi16(tr[1]-1), md = _mm512_set1_epi16(tr[2]);
+    const __m512i im = _mm512_set1_epi16(tr[3]), ii = _mm512_set1_epi16(tr[4]-1);
+    const __m512i dm = _mm512_set1_epi16(tr[5]), dd = _mm512_set1_epi16(tr[6]);
+    const __m512i limit = _mm512_loadu_si512(lengths);
+    const __m512i quotient = _mm512_loadu_si512(quotients);
+    const __m512i remainder = _mm512_loadu_si512(remainders);
+    const __m512i divisor = _mm512_set1_epi16(L);
+    int32_t bw = (band_width <= 0 || band_width > longest) ? longest : band_width;
+    const __m512i width = _mm512_set1_epi16(bw);
+    H[0] = zero;
+    for (int32_t j = 1; j <= longest; j++) {
+        uint8_t letters[32];
+        for (int l = 0; l < 32; l++)
+            letters[l] = j <= lens[l] && targets[l][j-1] < 20 ? targets[l][j-1] : 20;
+        packed[j-1] = _mm256_loadu_si256((const __m256i*)letters);
+        H[j] = D[j] = zero;
+    }
+    __m512i center = zero, residual = zero, best = zero;
+    for (int32_t i = 1; i <= L; i++) {
+        /* floor(i*T/L) exactly. The largest unsigned residual sum is
+         * 2*(L-1), which fits because L is bounded by INT16_MAX. */
+        residual = _mm512_add_epi16(residual, remainder);
+        __mmask32 carry = _mm512_cmpge_epu16_mask(residual, divisor);
+        residual = _mm512_mask_sub_epi16(residual, carry, residual, divisor);
+        center = _mm512_add_epi16(center, quotient);
+        center = _mm512_mask_add_epi16(center, carry, center, _mm512_set1_epi16(1));
+        const __m512i left = _mm512_subs_epu16(center, width);
+        const __m512i right = _mm512_min_epu16(limit, _mm512_add_epi16(center, width));
+        int32_t lo = i * shortest / L - bw, hi = i * longest / L + bw;
+        if (lo < 1) lo = 1;
+        if (hi > longest) hi = longest;
+        const __m512i table = _mm512_maskz_loadu_epi8((1u<<20)-1, match_emit + (size_t)(i-1)*20);
+        __m512i diagonal = H[lo-1], prev_m = zero, prev_i = zero;
+        H[lo-1] = zero;
+        for (int32_t j = lo; j <= hi; j++) {
+            const __m512i col = _mm512_set1_epi16(j);
+            __mmask32 active = _mm512_cmple_epu16_mask(left, col) &
+                               _mm512_cmple_epu16_mask(col, right);
+            __m512i idx = _mm512_castsi256_si512(packed[j-1]);
+            __m512i emit = _mm512_cvtepi8_epi16(_mm512_castsi512_si256(
+                _mm512_permutexvar_epi8(idx, table)));
+            __m512i m = _mm512_maskz_adds_epi16(active, diagonal, emit);
+            prev_i = _mm512_maskz_max_epi16(active, _mm512_adds_epi16(prev_m, mi),
+                                            _mm512_adds_epi16(prev_i, ii));
+            prev_m = m;
+            best = _mm512_max_epi16(best, m);
+            diagonal = H[j];
+            __m512i d = _mm512_maskz_mov_epi16(active, D[j]);
+            H[j] = _mm512_max_epi16(_mm512_max_epi16(m, zero),
+                _mm512_max_epi16(_mm512_adds_epi16(prev_i, im), _mm512_adds_epi16(d, dm)));
+            D[j] = _mm512_max_epi16(_mm512_adds_epi16(m, md), _mm512_adds_epi16(d, dd));
+        }
+    }
+    if (_mm512_cmpeq_epi16_mask(best, _mm512_set1_epi16(INT16_MAX))) return 0;
+    _mm512_storeu_si512(scores, _mm512_cvtepi16_epi32(_mm512_castsi512_si256(best)));
+    _mm512_storeu_si512(scores+16, _mm512_cvtepi16_epi32(_mm512_extracti64x4_epi64(best, 1)));
+    return 1;
+}
+#endif
+
+/* Consecutive pairs share a profile. Use 32 or 16 lanes when available for
  * division mode, then 8 for remaining full groups and scalar for tails.
  * Each lane uses the scalar kernel's band-width and short-pair rules.
  */
@@ -1265,6 +1364,9 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
     /* Align each row to 64 bytes. The 16-lane path reuses two pairs of
      * adjacent AVX2 rows, so no separate wide workspace is needed. */
     const size_t stride = ((size_t)ws_T + 1) & ~(size_t)1;
+#if HMM_BATCH32
+    const int narrow = !center_recurrence && supports_narrow(insert_emit, transitions);
+#endif
     __m256i** ws = (__m256i**)calloc(n_threads_actual * 6, sizeof(__m256i*));
     int32_t** packs = (int32_t**)calloc(n_threads_actual, sizeof(int32_t*));
     for (int32_t t = 0; t < n_threads_actual; t++) {
@@ -1313,6 +1415,21 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
             const int8_t* emit = flat_match_emit + p_off * 20;
 
             int32_t g = run_start;
+#if HMM_BATCH32
+            if (narrow && L > 50 && L <= INT16_MAX) {
+                for (; g + 32 <= run_end; g += 32) {
+                    const uint8_t* tgt[32];
+                    int32_t tlens[32];
+                    for (int l = 0; l < 32; l++) {
+                        int32_t ti = pairs[(g + l) * 2 + 1];
+                        tgt[l] = target_flat + target_offsets[ti];
+                        tlens[l] = target_lengths[ti];
+                    }
+                    if (!hmm_viterbi_batch32(emit, transitions, L, tgt, tlens, band_width,
+                            (__m512i*)Mp, (__m512i*)Ip, (__m256i*)pack, out_scores+g)) break;
+                }
+            }
+#endif
 #if HMM_BATCH16
             if (!center_recurrence) {
                 for (; g + 16 <= run_end; g += 16) {

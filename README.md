@@ -41,10 +41,13 @@ Built wheels remain platform-specific. CUDA compilation is optional when
 `nvcc` is available; GPU hardware is not required for CPU inference.
 
 Host-optimized CPU builds select the scoring kernel at compile time. With
-AVX-512 VBMI, VL and BW support they score up to 16 targets in parallel;
-AVX2 builds score up to eight. Short tails and baseline builds use scalar
-scoring. Rebuild on the destination machine or use a baseline build when
-moving between CPUs with different instruction sets.
+AVX-512 VBMI, VL and BW support they score up to 32 targets in parallel.
+The 16-bit path requires the standard insertion score, nonpositive gap
+transitions and compatible lengths. Saturated batches are rescored with
+32-bit arithmetic, also used for other models. AVX2 builds score up to
+eight targets. Short tails and baseline builds use scalar scoring. Rebuild
+on the destination machine or use a baseline build when moving between CPUs
+with different instruction sets.
 
 ## Run
 

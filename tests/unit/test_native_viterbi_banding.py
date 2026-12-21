@@ -30,7 +30,7 @@ def compiled_kernel(tmp_path_factory, request):
     if not lib.hmm_have_avx2():
         pytest.skip("Native host has no compiled AVX2 backend")
     lib.hmm_multipair_width.restype = ctypes.c_int32
-    assert lib.hmm_multipair_width() in ({8} if request.param == "gather" else {8, 16})
+    assert lib.hmm_multipair_width() in ({8} if request.param == "gather" else {8, 16, 32})
     lib.hmm_set_num_threads.argtypes = [ctypes.c_int32]
     lib.hmm_set_num_threads.restype = None
     for name in ("batch_hmm_viterbi_c", "batch_hmm_viterbi_multipair_avx2_c", "batch_hmm_viterbi_multipair_recurrence_c"):
@@ -114,7 +114,8 @@ def test_signed_tables_and_wide_scores(compiled_kernel, monkeypatch):
 
 @pytest.mark.parametrize("band", [0, 1, 7, 64])
 @pytest.mark.parametrize("threads", [1, 4])
-def test_mixed_vector_widths_and_repeated_left_boundary(compiled_kernel, monkeypatch, band, threads):
+@pytest.mark.parametrize("uniform", [True, False])
+def test_mixed_vector_widths_and_repeated_left_boundary(compiled_kernel, monkeypatch, band, threads, uniform):
     monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
     monkeypatch.setattr(viterbi, "_c_hmm_available", True)
     rng = np.random.default_rng(20261222)
@@ -127,13 +128,41 @@ def test_mixed_vector_widths_and_repeated_left_boundary(compiled_kernel, monkeyp
                      dtype=np.int32)
     rng.shuffle(pairs)
     data = (rng.integers(-5, 12, (int(lengths.sum()), 20), dtype=np.int8),
-            rng.integers(-5, 2, 20, dtype=np.int8),
+            np.full(20, -1, dtype=np.int8) if uniform else rng.integers(-5, 2, 20, dtype=np.int8),
             np.array([0, -12, -12, -1, -3, -1, -3], dtype=np.int32),
             lengths.cumsum(dtype=np.int64) - lengths, lengths,
             rng.integers(0, 23, int(targets.sum()), dtype=np.uint8),
             targets.cumsum(dtype=np.int64) - targets, targets, pairs)
     expected = viterbi.batch_viterbi_c(*data, band, n_threads=1)
     actual = viterbi.batch_viterbi_multipair_c(*data, band, n_threads=threads)
+    np.testing.assert_array_equal(actual, expected)
+
+
+@pytest.mark.parametrize("length,target_length,penalty", [
+    (257, 257, -12), (258, 258, -12), (300, 300, -12),  # crosses signed int16 maximum
+    (71, 32767, -12), (71, 32768, -12), (32767, 78, -12), (32768, 78, -12),
+    (100, 100, 5), (100, 100, -40000), (100, 100, -32767),
+])
+def test_narrow_saturation_and_excluded_models(compiled_kernel, monkeypatch, length, target_length, penalty):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    rng = np.random.default_rng(236)
+    emissions = rng.integers(-128, 128, (length, 20), dtype=np.int8)
+    emissions[:, 0] = 127
+    targets = rng.integers(0, 23, (65, target_length), dtype=np.uint8)
+    targets[31] = 0
+    targets[32] = 20
+    data = (emissions, np.full(20, -1, dtype=np.int8),
+            np.array([0, penalty, penalty, -1, -3, -1, -3], dtype=np.int32),
+            np.zeros(1, dtype=np.int64), np.array([length], dtype=np.int32),
+            targets.ravel(), np.arange(65, dtype=np.int64)*target_length,
+            np.full(65, target_length, dtype=np.int32),
+            np.array([(0, i) for i in range(65)], dtype=np.int32))
+    expected = viterbi.batch_viterbi_c(*data, 2, n_threads=1)
+    if length == target_length and penalty < 0:
+        assert expected[31] == 127 * length
+        assert expected[32] == 0
+    actual = viterbi.batch_viterbi_multipair_c(*data, 2, n_threads=4)
     np.testing.assert_array_equal(actual, expected)
 
 

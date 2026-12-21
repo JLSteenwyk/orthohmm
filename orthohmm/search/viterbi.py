@@ -122,15 +122,16 @@ def batch_viterbi_multipair_c(
     target_flat, target_offsets, target_lengths,
     pairs, band_width, n_threads=4, band_center_mode="division",
 ):
-    """Inter-pair SIMD Viterbi. Each int32 lane scores an independent pair.
+    """Inter-pair SIMD Viterbi. Each lane scores an independent pair.
 
     Pairs are auto-sorted by (query_idx, target_length) internally so
     SIMD batches share a query profile AND have similar target
     lengths, keeping the per-lane band union tight. Scores are returned
     in the CALLER'S original pair order.
 
-    Native AVX-512 VBMI builds can process 16 targets per profile at a
-    time. Other AVX2 builds process eight. Short tails use scalar scoring.
+    Native AVX-512 VBMI builds process up to 32 targets with saturating
+    int16 and retry saturated groups in 16 int32 lanes. Other AVX2
+    builds process eight. Short tails use scalar scoring.
 
     The opt-in recurrence mode uses eight lanes and exact integer
     band-center arithmetic instead of division.
