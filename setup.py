@@ -26,13 +26,13 @@ CSRC = HERE / "orthohmm" / "search" / "csrc"
 
 # ─── Kernel build configuration ────────────────────────────────────────
 
-# (source filename, needs_avx2, needs_math_lib)
+# (source filename, needs_math_lib)
 # Production kernels only. Research reference implementations are maintained
 # on the research-archive-20261029 branch, not in the installable application.
 CPU_KERNELS = [
-    ("hmm_viterbi.c",     True,  False),  # scalar + multipair AVX2 + xdrop
-    ("kmer_prefilter.c",  False, False),  # CSR k-mer prefilter
-    ("pair_align.c",      False, False),  # NW for center-star MSA
+    ("hmm_viterbi.c",     False),  # scalar + optional SIMD
+    ("kmer_prefilter.c",  False),  # CSR k-mer prefilter
+    ("pair_align.c",      False),  # NW for center-star MSA
 ]
 CUDA_KERNELS = [
     ("hmm_viterbi_cuda.cu",),
@@ -100,21 +100,16 @@ def build_cpu_kernels(csrc_dir: Path) -> list[str]:
     # Some x86 compilers default to an AVX2 ISA; baseline must stay scalar.
     if target == "baseline" and _gcc_supports("-march=x86-64", cc=cc):
         base.append("-march=x86-64")
-    march_native = target == "native" and _gcc_supports("-march=native", cc=cc)
-    mavx2 = target == "native" and _gcc_supports("-mavx2", cc=cc)
-    if march_native:
+    # Compiler acceptance of -mavx2 does not imply CPU support. Let the
+    # target's predefined macros select SIMD or the scalar implementation.
+    if target == "native" and _gcc_supports("-march=native", cc=cc):
         base.append("-march=native")
 
     built = []
-    for fname, needs_avx2, needs_math in CPU_KERNELS:
-        if target == "native" and needs_avx2 and not mavx2:
-            print(f"[orthohmm] skipping {fname} (no AVX2)", file=sys.stderr)
-            continue
+    for fname, needs_math in CPU_KERNELS:
         src = csrc_dir / fname
         dst = csrc_dir / fname.replace(".c", ".so")
         cmd = list(base)
-        if needs_avx2 and mavx2:
-            cmd.append("-mavx2")
         cmd += ["-o", str(dst), str(src)]
         if needs_math:
             cmd.append("-lm")
