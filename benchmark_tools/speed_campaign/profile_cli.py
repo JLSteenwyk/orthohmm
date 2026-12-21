@@ -131,7 +131,7 @@ def expansion_evidence(pairs, scores):
                 scores=hashlib.sha256(scores).hexdigest())
 
 
-def summarize(directory, size):
+def summarize(directory, size, *, expected_pairs=None):
     sums = defaultdict(lambda: dict(calls=0, seconds=0.0))
     pairs = {}
     raw = {}
@@ -170,7 +170,9 @@ def summarize(directory, size):
         if pending is not None:
             raise ValueError("Orphaned raw score batch")
     names = {q for q, _ in pairs}
-    if len(names) != size or set(pairs) != {(q, t) for q in names for t in names}:
+    expected = ({(q, t) for q in names for t in names}
+                if expected_pairs is None else set(expected_pairs))
+    if len(names) != size or set(pairs) != expected:
         raise ValueError("missing directed comparisons")
     if not any(k.startswith("batch_viterbi") for k in sums):
         raise ValueError("no CPU scoring observed")

@@ -32,12 +32,17 @@ def contrast(reference, smaller, n, cap):
                 queries_losing_all=int(((lost>0) & (total==lost)).sum()))
 
 
-def sample(source, a, b, n):
+def sample_inputs(source, a, b, n):
     part = subset(SpeciesSequences.from_fasta(str(source/a), a), n)
     seqs = [part.get_sequence(i) for i in range(part.num_sequences)]
     query = SpeciesSequences(a, part.ids, np.concatenate(seqs),
                              part.lengths.cumsum(dtype=np.int64)-part.lengths, part.lengths)
     target = SpeciesSequences.from_fasta(str(source/b), b)
+    return query, target
+
+
+def sample(source, a, b, n):
+    query, target = sample_inputs(source, a, b, n)
 
     def search(cap):
         return search_species_pair_indexed(query, target, "BLOSUM62",

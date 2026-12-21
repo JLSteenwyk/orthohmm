@@ -170,7 +170,7 @@ def main():
             keys = ["index","condition","seed"]
             metrics = ["tp","fp","fn",*METRICS]
             writer = csv.DictWriter(handle, fieldnames=keys+["arm","status",*metrics,"scientific_files"],
-                                    delimiter="\t", lineterminator="\n")
+                                    delimiter="\t", lineterminator="\n", restval="NA")
             writer.writeheader()
             for x in sorted(items, key=lambda item:item["index"]):
                 for arm in METHODS:

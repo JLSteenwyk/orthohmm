@@ -49,6 +49,12 @@ class ProfileChecks(unittest.TestCase):
             report(rows[:-1])
         with self.assertRaisesRegex(ValueError, "duplicate"):
             report(rows + rows[1:2])
+        with self.assertRaisesRegex(ValueError, "missing"):
+            report([rows[0], rows[2], rows[3]])
+        subset = summarize(self.root, 2, expected_pairs=[("A", "B"), ("B", "A")])
+        self.assertEqual(len(subset["comparisons"]), 2)
+        with self.assertRaisesRegex(ValueError, "missing"):
+            summarize(self.root, 2, expected_pairs=[("A", "A"), ("B", "B")])
         result = report(rows[::-1])
         self.assertEqual(result["comparisons"][0]["query"], "A")
         self.assertEqual(result["summed_worker_times"]["batch_viterbi_c"]["cpu"], 2.)

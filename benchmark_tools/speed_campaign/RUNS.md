@@ -2236,3 +2236,113 @@ In 66 one family bridged the unplaced taxon to others but was multicopy.
 No connected single-copy marker was available in any of the three.
 100 research tests passed, including missed-pair accounting, absent
 scores, placement evidence and a non-prefix cap change.
+
+### Process-tree sampling and installed CPU wheel
+
+Before application 7f74d7e0, the Linux RSS sampler read only the thread
+leader's children. With one persistent ThreadPoolExecutor worker starting
+a Python process holding a 48 MiB bytearray until stdin release, e8928e30
+reported 11010048 bytes for both parent and tree, omitting the 58195968
+byte child. Reading all live task children with process-level deduplication
+gave 9437184 + 58195968 = 67633152 in the repeat. Nineteen metrics tests
+passed. This only affects optional monitoring. At 32 persistent workers,
+each starting one waiting Python interpreter, sample 150 times per arm
+in ABBA order (process_time). Median CPU ms/sample A=.073, B=4.282,
+B=4.308, A=.070. A found 0 children, B all 32. This is not an estimate
+of application runtime. Both arms in the timing panel include opt-in
+monitoring, so allow for differential sampling overhead.
+
+Build a clean 7f74d7e0 checkout with ORTHOHMM_CPU_TARGET unset and a
+CPU-only PATH (/usr/bin:/bin; absolute Python 3.10), pip wheel
+--no-build-isolation --no-deps --no-cache-dir, then pip install
+--no-index --no-deps --target into a fresh directory. All three
+loaded libraries (HMM, prefilter and pair alignment) were under this
+installation. Maximum compiled multipair width 32. Fresh profile_cli.py
+3 phy --cores 4 using that prefix (97401) matched 96735 with
+--require-raw on all 9 comparisons, 1458013 ordered candidates, 20495
+hits and expansion. All 1424 scientific files matched. Wall 76.59 s,
+CPU 256.71 s, Phy 64.23 s. Phy sampled RSS 0.608 GiB vs 0.239 in 97353
+before the monitor fix. Do not compare old and new internal memory
+estimates as evidence of an inference regression or improvement. The
+panel's independent task cgroup observations cover both versions.
+Summed RSS may double count pages and miss transient peaks.
+
+### Common band interior (not adopted)
+
+In batch32 split the column loop at floor(i*longest/L)-bw and after
+min(shortest, floor(i*shortest/L)+bw). Between those boundaries all
+lanes are active. Use unmasked match and gap instructions there only.
+Scratch C source 7cd811286951fffd4804d88eba4e8f2dc8eee10da1830d056500292802ecdc8b
+vs 7f74d7e0, viterbi_proteomes.py as in the packing trials, four
+alternating pairs, same query order. All scores matched scalar.
+97402 (240 queries, one thread, 83408 pairs) median paired CPU ratios
+.9825, .9865, .9957, .9921. 97403 (480 queries, four threads, 166180
+pairs) .9814, .9863, .9962, .9980. The largest two datasets gained
+under 0.5% in this substep, insufficient to maintain separate loops.
+
+### Development simulation alignment comparison
+
+97105 and 97110, audit_policies.py as specified above. See dev_spol.tsv
+(280 rows). Fresh exact control and three alternatives; all 70 development
+cases accounted for. Same three disconnected marker failures 57, 59 and
+66 in every arm, no new failures or alignment fallbacks. No reserved
+seeds used. Mean over the same 67 completed cases, fractions except the
+final column. Compare unordered ortholog sets as for term_spol.tsv.
+
+| Policy | Precision | Recall | F1 | Changed pair sets | F1 change (points) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MAFFT auto | .996641 | .886212 | .923616 | 0 | 0 |
+| fast_mafft | .996492 | .886246 | .923587 | 10 | -.00284 |
+| retree_two | .996651 | .886353 | .923777 | 2 | +.01614 |
+| kalign | .996623 | .886348 | .923772 | 3 | +.01559 |
+
+All three passed the mean simulation F1 gate. No condition mean crossed
+the 0.5-point review threshold. Uneven sampling showed no loss here.
+Under divergence alone, fast_mafft lost .0650 points of recall and
+.0735 of F1; in divergent + turnover, precision fell .1384 points,
+including 15 fewer TP and 30 more FP in case 10 (F1 -.7586 points).
+This loss merits caution even though the primary simulation rule is
+over cases. Both retree_two and kalign changed scores only in divergent +
+turnover. Most of the gain was in case 52 (+27 and +30 TP respectively).
+A leave-one-case-out diagnostic, dropping the largest gain from each
+mean, yields F1 changes of -.01713, +.00095 and -.00095 points for the
+three alternatives. No robust accuracy gain established. Still require
+OrthoBench, QfO and independent validation before any default change.
+
+### Twelve-proteome search costs
+
+Local baseline CPU coverage 97400 on 7f74d7e0: 1889 unit tests passed,
+3 skipped, 21 integration passed, 5964/6474 lines (92.12%).
+
+96152 search only, base-12-phy-nohp 376c0a70, 32 physical cores. Sum
+the same seven worker CPU timers as 96151 through each filtered result.
+All 144 directed pairs, 298209630 candidates (raw counts agreed), all
+via native multipair max width 8; 18486508 hits, matching checkpoint.
+Of 94426.23 CPU s, 62075.23 (65.74%) Viterbi, 31547.36 (33.41%)
+filtering, 687.95 parsing/encoding, 58.40 indexing, 49.77 profiles,
+4.90 E-values, 2.62 significant hit selection. Not total elapsed time.
+
+Diagnostic: sample_search.py ARCHIVE NEW_DIR --count 240 with four
+physical cores (48-51), four OpenMP threads, CPU only. Sample 240
+evenly spaced queries per proteome, full target at offset five modulo
+12 in filename order. Fresh interpreter each time. A = same native
+376c0a70, B = native 7f74d7e0 wheel above. audit_sample_search.py
+ARCHIVE A1 B1 B2 A2 checked all traces, input and code digests within
+arm, ordered candidates, raw and normalized scores, E-values and hits.
+All matched, 284719 candidates, 15696 significant hits; native multipair
+maximum widths 8 and 32 respectively. Summed worker CPU seconds:
+
+| Job | Arm | Parse/encode | Index | Filter | Viterbi |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 97408 | A | 46.90 | 5.16 | 31.41 | 56.51 |
+| 97412 | B | 4.26 | 2.97 | 5.15 | 8.29 |
+| 97413 | B | 4.71 | 3.52 | 5.75 | 9.01 |
+| 97414 | A | 40.61 | 4.42 | 26.75 | 50.15 |
+
+Combined filtering + scoring CPU A/B 6.54 and 5.21 in the two adjacent
+pairs. Viterbi still accounts for 61-62% of these two components in B.
+The full input is parsed and indexed but only a subset is scored, so
+do not use these data for stage fractions in full inference or as
+elapsed-time comparisons. Shared host, no OrthoFinder arm here.
+102 research tests passed including rejection of repeated directories,
+changed binaries, altered raw scores and incomplete comparisons.
