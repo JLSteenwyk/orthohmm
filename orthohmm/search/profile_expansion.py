@@ -102,7 +102,12 @@ def load_global_sequence_database(
     return SpeciesSequences("all_genes", ids, flat, offsets, lengths)
 
 
+_DECODE_TABLE = ALPHABET.encode("ascii").ljust(256, b"X")
+
+
 def _decode_sequence(sequence: np.ndarray) -> str:
+    if isinstance(sequence, np.ndarray) and sequence.dtype == np.uint8 and sequence.ndim == 1:
+        return sequence.tobytes().translate(_DECODE_TABLE).decode("ascii")
     return "".join(
         ALPHABET[int(amino_acid)] if amino_acid < 20 else "X"
         for amino_acid in sequence

@@ -22,6 +22,15 @@ def _edge_map(edges):
     }
 
 
+@pytest.mark.parametrize("dtype", [np.uint8, np.int32])
+def test_profile_decoding_preserves_unknowns_and_order(dtype):
+    sequence = np.arange(256, dtype=dtype)
+    expected = "ACDEFGHIKLMNPQRSTVWY" + "X" * 236
+    for step in (1, -1, 3):
+        assert profile_expansion._decode_sequence(sequence[::step]) == expected[::step]
+    assert profile_expansion._decode_sequence(sequence[:0]) == ""
+
+
 def test_profile_worker_preserves_expected_no_profile_result(monkeypatch):
     monkeypatch.setattr(profile_expansion, "build_msa_profile", lambda *args: None)
     assert profile_expansion._build_profile_worker((7, [], [], None, None)) == (7, None)
