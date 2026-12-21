@@ -71,3 +71,38 @@ With advice disabled the application passed 150 focused tests (sequences,
 profiles, search reference kernels, routing, builtin mode integration).
 Keep the change on the feature branch pending full-pipeline parity and
 resource checks. Do not extrapolate input-stage ratios to overall speed.
+
+## CPU kernel screening
+
+Hypotheses: the DP loop overwrites current row interiors before reading
+them, so initializing both boundaries should suffice. VBMI-capable CPUs
+can use in-register signed byte lookups instead of gathering int32s.
+Compile each candidate separately against the original source. The scalar
+reference and two SIMD implementations agreed on all 9,212 query-target
+pairs across six synthetic shapes per trial, including nonuniform insert
+scores and partial lane groups. See kernel_pairs_20261221.tsv for all
+alternating pairs. Report median candidate/reference CPU ratios per shape,
+not averages over heterogeneous shapes. Independent jobs used different
+cores under contention; do not infer additivity from between-job changes.
+
+| Job | Candidate source | Flags beyond common native flags | Per-shape CPU ratios |
+| --- | --- | --- | --- |
+| 96210 | 376c0a70 | boundary only | 0.920-0.960 |
+| 96212 | c4e9676a | none | 0.566-0.748 |
+| 96218 | c4e9676a | boundary only | 0.494-0.613 |
+
+Run in a fresh work directory with one physical core. Omit the final
+option for the lookup-only trial. SOURCE and ORIGINAL_C point to
+orthohmm/search/csrc/hmm_viterbi.c in the indicated worktrees.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMPY_MADVISE_HUGEPAGE=0 python "$TOOLS/kernel_trial.py" "$ORIGINAL_C" "$SOURCE" "$WORK/trial" --define HMM_VITERBI_BOUNDARY_CLEAR_ONLY=1
+```
+
+Build the combined diagnostic like base from c4e9676a, then install the
+96218 trial's candidate.so as its search/csrc/hmm_viterbi.so. This is not
+a public release build. Run compare_profiles.py REFERENCE_DIR CANDIDATE_DIR
+after each diagnostic. This requires exact directed comparisons and byte
+equality of hits, edges, clusters, proposed mergers, final groups, inferred
+species tree, gene trees, events and pairs. The standalone kernel trials
+do not establish CLI speed, full output equivalence or biological accuracy.
