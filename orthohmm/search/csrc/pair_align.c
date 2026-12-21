@@ -51,37 +51,34 @@ static int32_t pair_align_one(
     int32_t         gap_open,
     int32_t         gap_extend,
     int32_t         band_width,   /* 0 or <=0 means full DP */
-    int32_t*        score_ws,     /* (la+1)*(lb+1) int32 */
+    int32_t*        score_ws,     /* two rows of lb+1 int32 */
     uint8_t*        tb_ws,        /* (la+1)*(lb+1) uint8 */
     uint8_t*        out_a,        /* caller buffer, at least la+lb long */
     uint8_t*        out_b,        /* same */
     int32_t         max_align_len,
     int32_t*        out_len
 ) {
-    int32_t cols = lb + 1;
+    int64_t cols = (int64_t)lb + 1;
 
     /* Initialize row 0 and column 0. We use NW-style scoring (global);
      * for orthologs this is appropriate because we expect them to be
      * alignable end-to-end. */
-    int32_t* H = score_ws;
+    int32_t* prev = score_ws;
+    int32_t* H = score_ws + cols;
     uint8_t* TB = tb_ws;
 
-    H[0] = 0;
+    prev[0] = 0;
     TB[0] = TB_STOP;
     for (int32_t j = 1; j <= lb; j++) {
-        H[j] = gap_open + (j - 1) * gap_extend;
+        prev[j] = gap_open + (j - 1) * gap_extend;
         TB[j] = TB_LEFT;
     }
+    /* Only traceback directions survive beyond the two active rows. */
     for (int32_t i = 1; i <= la; i++) {
-        int32_t row = i * cols;
-        H[row] = gap_open + (i - 1) * gap_extend;
+        int64_t row = i * cols;
+        int64_t prev_row = row - cols;
+        H[0] = gap_open + (i - 1) * gap_extend;
         TB[row] = TB_UP;
-    }
-
-    /* Banded fill */
-    for (int32_t i = 1; i <= la; i++) {
-        int32_t row = i * cols;
-        int32_t prev_row = (i - 1) * cols;
 
         int32_t j_lo = 1, j_hi = lb;
         if (band_width > 0) {
@@ -93,8 +90,8 @@ static int32_t pair_align_one(
             if (j_hi > lb) j_hi = lb;
             /* Zero out out-of-band cells in this row so traceback doesn't
              * wander off. NEG_INF prevents them from being chosen. */
-            for (int32_t j = 1; j < j_lo; j++) { H[row + j] = NEG_INF; TB[row + j] = TB_STOP; }
-            for (int32_t j = j_hi + 1; j <= lb; j++) { H[row + j] = NEG_INF; TB[row + j] = TB_STOP; }
+            for (int32_t j = 1; j < j_lo; j++) { H[j] = NEG_INF; TB[row + j] = TB_STOP; }
+            for (int32_t j = j_hi + 1; j <= lb; j++) { H[j] = NEG_INF; TB[row + j] = TB_STOP; }
         }
 
         uint8_t a_aa = seq_a[i - 1];
@@ -109,16 +106,16 @@ static int32_t pair_align_one(
                 match_score = 0;  /* unknown AA: neutral */
             }
 
-            int32_t diag = H[prev_row + j - 1] + match_score;
+            int32_t diag = prev[j - 1] + match_score;
 
             /* Affine gap. Simplified: any gap continuation uses gap_extend,
              * a gap opening uses gap_open. We track gap state implicitly via
              * TB (less exact than Gotoh but sufficient for orthologs).       */
-            int32_t up_prev = H[prev_row + j];
+            int32_t up_prev = prev[j];
             int32_t up_cost = (TB[prev_row + j] == TB_UP) ? gap_extend : gap_open;
             int32_t up = up_prev + up_cost;
 
-            int32_t left_prev = H[row + j - 1];
+            int32_t left_prev = H[j - 1];
             int32_t left_cost = (TB[row + j - 1] == TB_LEFT) ? gap_extend : gap_open;
             int32_t left = left_prev + left_cost;
 
@@ -127,9 +124,12 @@ static int32_t pair_align_one(
             if (up > best) { best = up; dir = TB_UP; }
             if (left > best) { best = left; dir = TB_LEFT; }
 
-            H[row + j] = best;
+            H[j] = best;
             TB[row + j] = dir;
         }
+        int32_t* swap = prev;
+        prev = H;
+        H = swap;
     }
 
     /* Traceback from (la, lb) */
@@ -172,7 +172,7 @@ static int32_t pair_align_one(
     }
 
     *out_len = pos;
-    return H[la * cols + lb];
+    return prev[lb];
 }
 
 
@@ -193,7 +193,7 @@ void batch_pair_align_c(
     int32_t*        out_scores          /* (M,) int32 */
 ) {
     /* Find max (la+1)*(lb+1) across pairs for workspace sizing */
-    int64_t max_cells = 0;
+    int64_t max_cells = 0, max_cols = 0;
     for (int32_t p = 0; p < M; p++) {
         int32_t ai = pairs[p * 2];
         int32_t bi = pairs[p * 2 + 1];
@@ -201,6 +201,7 @@ void batch_pair_align_c(
         int64_t lb = seq_lengths[bi];
         int64_t cells = (la + 1) * (lb + 1);
         if (cells > max_cells) max_cells = cells;
+        if (lb + 1 > max_cols) max_cols = lb + 1;
     }
 
     int32_t n_threads_actual = 1;
@@ -214,7 +215,7 @@ void batch_pair_align_c(
     int32_t** score_wss = (int32_t**)calloc(n_threads_actual, sizeof(int32_t*));
     uint8_t** tb_wss    = (uint8_t**)calloc(n_threads_actual, sizeof(uint8_t*));
     for (int32_t t = 0; t < n_threads_actual; t++) {
-        score_wss[t] = (int32_t*)malloc(max_cells * sizeof(int32_t));
+        score_wss[t] = (int32_t*)malloc(2 * max_cols * sizeof(int32_t));
         tb_wss[t]    = (uint8_t*)malloc(max_cells * sizeof(uint8_t));
     }
 
