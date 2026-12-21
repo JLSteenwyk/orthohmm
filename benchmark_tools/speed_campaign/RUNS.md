@@ -2528,3 +2528,53 @@ new one-core sums below do not provide matched speedups or accuracy.
 FastTree exceeded alignment time for both Kalign and one-pass MAFFT
 in each selected subset, unlike two-pass MAFFT. Keep the same reference
 tree settings throughout the planned whole-panel alignment screens.
+
+### Completed 12-proteome frozen baseline and order effects
+
+96152 base-12-phy-nohp, 376c0a70, canonical high sensitivity plus
+satellite_v2, 32 physical cores, 128 GiB, 0 reused tree checkpoints.
+5211.70 s internal wall, 143669.65 s CPU, sampled RSS 11.963 GiB
+during expansion (original monitor, see caveat above). Search 3221.10 s,
+clustering 60.23 s, profile expansion 332.58 s, refinement 11.78 s,
+candidate expansion 18.28 s, Phy 1553.15 s. Profile construction
+124.21 s, filter 67.66 s, native scoring 48.50 s within expansion.
+Diagnostic shared-host observations, not panel replicates.
+
+compare_profiles.inspect: verified 144 comparisons including raw hashes
+and both expansion batches (5014697 and 206929 rows), 26060 selected
+files. panel_check.validate: 251378 genes, 59770 groups, 966439 ortholog
+pairs, 43824 scientific files including marker alignments, digest
+79dbf2d8f40e8c22064712dc6b8c52665386a62b28c039c925759e5eaa9a85b0.
+200 marker alignments and species-tree inference separate. For 8681
+reconciled candidate families the alignment and gene-tree sums were
+37494.53 and 7686.43 s, respectively (82.99% alignment). As above,
+93 families would require MAFFT fallback in the Kalign screen.
+schedule_replay.py from the fresh Phy folder: 1443.01 s observed span,
+1442.65 original modeled, 1416.77 decreasing residues, 1416.63 oracle.
+The residue sort increased simultaneous residues from 2094698 to 4513293
+for under 2% modeled reduction. Do not adopt from this evidence.
+
+O24 vs this fresh baseline: verify proteomes and global gene and species
+tables; apply order_replay.canonical to O24 hit arrays. All 18486508
+hit records then reproduce the fresh arrays by dtype, shape and payload
+hash, also matching job 97300. Source / canonical each reproduce their
+respective 97300 stage-0 / stage-1 candidates, seeds and merge files
+byte for byte. One graph endpoint differed as in the eight-proteome
+comparison. FBpp0308599 at score 0.1646990045695685 remains a singleton
+in both candidate and final groups. The fixed O24 graph replay already
+reproduced the fresh candidates once hit order was canonicalized.
+
+Set differences of sorted memberships: 14 of 54445 candidate families
+replaced, spanning 253 genes, including 4 reconciled families (243 genes).
+Identical rooted species tree. Four final groups replaced (172 genes).
+evaluate_replay.compare_pairs with FASTA-derived species: 966426 shared,
+13 lost, 13 added, no changed confidence among shared pairs. All 17
+changed-pair endpoints fall among the 172, none on the changed graph
+edge. This is not byte equivalence to historical arrival order.
+
+Check the scored cluster partition hash against the materialized output.
+run_membership_hillclimb.score_orthobench with official and independent
+readbacks, identical references and evaluate_replay.assessment: on both
+orders, weighted F1 74.1061%, precision 81.7705%, recall 67.7553%,
+15 exact groups, all 70 group F1 values unchanged. This does not relax
+the exact-output requirement between frozen and optimized canonical runs.
