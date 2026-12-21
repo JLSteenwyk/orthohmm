@@ -1,4 +1,4 @@
-"""Compose an illustrated introduction with the verified OrthoBench example.
+"""Illustrate three orthology challenges and the two OrthoHMM2 workflows.
 
 Use the figure_style_review_20261201 directory on PYTHONPATH.
 """
@@ -12,14 +12,13 @@ from figure_style import HMM, INK, LIGHT, NEUTRAL, configure
 import illustrated_workflow as workflow
 
 TOP = 150
-HEIGHT = TOP + 396
-CAPTION = "A, Three challenges in orthology inference. (i) Loss of different copies leaves two paralogs. Capped dashed branches indicate gene loss. (ii) Duplication after speciation leaves two orthologs of Y1 in species X. (iii) All four genes belong to one orthogroup. Splitting it into two clusters (red dashed line) preserves X1 with Z1 and Y1 with W1 but misses the four pairs between clusters. Letters denote species and numbers distinguish copies. B, Both modes use hidden Markov models (HMMs). The phylogenetic mode expands candidate families and reconciles trees. C, Protein lengths in one sequence-based group. D, Reconciliation separates two ortholog pairs. The example is outside the 70 scored OrthoBench groups. Trees and species drawings are schematic."
+BOTTOM = 100
+HEIGHT = TOP + BOTTOM
+CAPTION = "A, Three challenges in orthology inference. (i) Loss of different copies leaves two paralogs. Capped dashed branches indicate gene loss. (ii) Duplication after speciation leaves two orthologs of Y1 in species X. (iii) All four genes belong to one orthogroup. Splitting it into two clusters (red dashed line) preserves X1 with Z1 and Y1 with W1 but misses the four pairs between clusters. Letters denote species and numbers distinguish copies. Trees are schematic. B, Both modes use hidden Markov models (HMMs) to search for homologs and recruit proteins to groups. OrthoHMM2-Seq reports these groups directly. OrthoHMM2-Phy expands candidate families and reconciles gene trees with a species tree."
 ALT = ("Losses of Y1 and X2 leave X1 and Y2 as paralogs. After a later duplication, "
-       "X1 and X2 are both orthologous to Y1. A four-species tree has six ortholog pairs. "
-       "Separate trees retain only X1 with Z1 and Y1 with W1. "
-       "Both OrthoHMM2 modes search and recruit sequences. In Family0022538, one "
-       "four-protein group becomes two ortholog pairs, C1 with E1 and C2 with E2, "
-       "after reconciliation. Blue blocks mark aligned residues.")
+       "X1 and X2 are both orthologous to Y1. Fragmentation misses four of six pairs. "
+       "Both modes use HMM search and profile recruitment. OrthoHMM2-Seq reports groups; "
+       "OrthoHMM2-Phy expands families and reconciles trees.")
 
 
 def challenges(ax):
@@ -95,12 +94,11 @@ def draw(out):
             fig.text(pos / 500, 1 - top / HEIGHT, text, fontsize=size,
                      va="center", weight="bold")
 
-    def shifted(fig, x, top, letter, title):
-        heading(fig, x, top + TOP, dict(A="B", B="C", C="D")[letter], title)
-
-    workflow.draw(fig, shifted)
-    fig.axes[0].set_position([0, 0, 1, 396 / HEIGHT])
-    top = fig.add_axes([0, 396 / HEIGHT, 1, TOP / HEIGHT], xlim=(0, 500), ylim=(TOP, 0))
+    bottom = fig.add_axes([0, 0, 1, BOTTOM / HEIGHT], xlim=(0, 500), ylim=(BOTTOM, 0))
+    bottom.set_axis_off()
+    heading(fig, 4, TOP + 10, "B", "Shared homology search and two inference paths")
+    workflow._search(bottom)
+    top = fig.add_axes([0, BOTTOM / HEIGHT, 1, TOP / HEIGHT], xlim=(0, 500), ylim=(TOP, 0))
     top.set_axis_off()
     heading(fig, 4, 10, "A", "Challenges in orthology inference")
     top.text(417, 10, "D: duplication     S: speciation",

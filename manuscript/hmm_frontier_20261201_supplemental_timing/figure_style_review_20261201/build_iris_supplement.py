@@ -433,7 +433,7 @@ NOTES = {
     ),
     "figS4_modes": (
         "Sequence-only versus phylogenetic F1",
-        "A, The four proteins in Figure 1 yield four cross-species pairs by group membership and two after "
+        "A, The four proteins in Family0022538 yield four cross-species pairs by group membership and two after "
         "reconciliation. This example illustrates the output rules, not benchmark accuracy. B, F1 for each "
         "configuration. C, Phy minus Seq, calculated before rounding. OrthoHMM2-Phy includes family expansion "
         "and reconciliation. OrthoFinder-Seq uses the clustering checkpoint of OrthoFinder 3.1.5. On QfO, "

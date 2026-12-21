@@ -8,8 +8,8 @@ From the research root with Arial available (or ORTHOHMM_ARIAL_DIR set):
 PYTHONPATH=manuscript/hmm_frontier_20261201_supplemental_timing/figure_style_review_20261201 python3 manuscript/orthohmm2_nar_20261220/figure1.py --output output
 ```
 
-The revised Figure 1 script reuses the original workflow renderer and checked
-Family0022538 alignment and topology for B-D. The three examples in A are
+The revised Figure 1 reuses the original workflow renderer for B. The
+Family0022538 example appears in S4A only. The three examples in A are
 schematics, not observations. In i, the two survivors have a duplication at
 their common ancestor. In ii, the common ancestor of Y1 and either X copy
 is a speciation. In iii, X1 and Y1 cannot be compared in either separate
@@ -23,10 +23,9 @@ their original numbers. The separate graphical abstract does not change.
 
 Figure 1 uses Matplotlib 3.10.8 (Hunter, 2007), NumPy 2.2.6 and pypubfigs
 1.1.3 (Steenwyk and Rokas, 2021). Codex assisted with drawing code and
-proof review using Iris. The PDF is 500 x 546 pt, with editable SVG and
+proof review using Iris. The PDF is 500 x 250 pt, with editable SVG and
 450 dpi PNG alternatives. Iris preflight at 176.39 mm found no automatic
-fixes. The additional D labels in tree nodes mean duplication, not panel
-letters. Review at intended placement and in grayscale.
+fixes. Review at intended placement and in grayscale.
 
 ## Graphical abstract
 
