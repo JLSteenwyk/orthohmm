@@ -280,6 +280,47 @@ confidence. Only the complete 12-proteome panel receives a reference
 score using both OrthoBench scorers. Other sizes are diagnostics.
 Passing the primary F1 margin here alone does not justify promotion.
 
+## Sequence-only development and final confirmation
+
+For the development check run simulation_sequence.py ARCHIVE BASE NEW DEST
+and then repeat with --read. Use the 70 previously examined variable-length
+cases. Both fresh Seq arms use four cores, full high sensitivity and
+canonical collection, without trees. Require --require-raw level agreement
+on search, expansion and all eight scientific files. Recompute precision,
+recall and F1 from cross-species co-membership, not inferred gene-tree
+pairs. Check the archived Seq predictions against their own receipts
+separately. The three historical failures of species-tree inference do
+not remove those cases from Seq. These are instrumented accuracy checks.
+
+The ten reserved master seeds above constitute one untouched confirmation
+panel. Do not even materialize length maps until the methods are fixed,
+the source, commands and predeclared design have been committed, and
+existing simulation inventories and run histories checked for prior use.
+Record the freeze identifiers and check both build digests against the
+timing freeze. No tuning, replacement draws or success-based exclusions.
+Apply the generation design of ../results/PUBLICATION_VARIABLE_LENGTH_PROTOCOL_20260916.md
+with only the master seeds replaced. Use its 40 native simulations and
+three baseline-derived conditions per seed. Require the 20 paired
+history checks and verify the length assignments and input inventories.
+Do not pool these results with development or terminal perturbations.
+
+This is a new paired regression check against frozen 376c0a70, not a
+replacement for the historical four-method simulation study. Run both
+original and frozen optimized Seq and Phy fresh on every case, matching
+the settings used for timing except the four-core allocation. Report
+case means, paired changes, counts of completed runs, reasons for failures
+and all exclusions by method and condition. Apply the existing 0.5-point
+F1 gate within each mode over all jointly scored cases. Use gene-tree
+ortholog pairs for Phy and cross-species co-membership for Seq. Do not
+drop a case from one mode for failure of the other. Do not impute scores
+for failures; mark the paired estimate as conditional. Treat any new
+failure as a regression; investigate any recovery separately. Require
+identical completed predictions for exact optimizations even if F1 is
+unchanged. Inspect precision and recall in all seven conditions. Report
+the number of independent master seeds; related conditions from the
+same history are not independent replicates. No broad superiority claim
+from these small simulations alone.
+
 ## Previous evidence and decisions
 
 - PERFORMANCE_OPTIMIZATION.md: numeric graph processing and pre-IPC filtering

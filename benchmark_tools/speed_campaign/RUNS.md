@@ -2346,3 +2346,39 @@ do not use these data for stage fractions in full inference or as
 elapsed-time comparisons. Shared host, no OrthoFinder arm here.
 102 research tests passed including rejection of repeated directories,
 changed binaries, altered raw scores and incomplete comparisons.
+
+### Simulation reproducibility and Seq parity design
+
+97458 / 97459: baseline and divergent 20261101, already used in
+development. With Zombi at 8db13ee4ba007f46c17f38586d31e5aa617c1647
+and the original zombi_env_v1 Python 3.10.13, no user site or PYTHONPATH,
+PYTHONHASHSEED=0 and OMP, MKL, OpenBLAS threads 1, repeat
+prepare_simulation_panel.py --source ZOMBI --variant variable_length_v2
+--output NEW_DIR at research 050c0a86. Rerun only these two labels via
+run_simulation_generation.py with --panel NEW_DIR --manifest
+NEW_DIR/manifest.json --manifest-sha256 HASH --run LABEL --evidence
+NEW_DIR/execution/LABEL. Local manifest SHA256
+8fff2683a17599af76198065d8485b9bd2bbccf59d63821aa033d09a79e8c62f.
+No reserved seed was used.
+
+verify_simulation_histories.verify_generation checked both receipts.
+compare_histories: all 437 biological history files matched between
+baseline and divergent and against both archived histories. All 36
+input FASTAs identical for these and missing20, uneven_taxa and
+taxon_count_control. All five truth records identical after removing
+only family_length_assignment.absolute_path on the native inputs;
+first verify the paths point to the respective family_lengths/20261101.json
+and both match b235d5ea180556c046abfe3d82c8bb03cfcd1e810c2b65d4a1668a765b9c2f4d.
+Against publication_variable_generation_v2 the generation sources match
+apart from benchmark_production.py (CLI changes, not file_record) and
+the historical protocol now includes the runtime correction notice.
+
+97462 and 97463: profile_cli.py ARCHIVE NEW_DIR 8 seq --cores 4
+--prepared-input SIM/prepared/divergent_20261109/input. Use the base
+376c0a70 and rss9 7f74d7e0 prefixes. simulation_sequence.check_case
+matched both arms on all 64 directed searches, 40400 candidates including
+raw scores, 2754 significant hits, expansion and eight files. Both
+reproduced the archived Seq F1 of 0.592798. This is case 57, historically
+missing connected markers in Phy. Run the entire Seq panel as job 97467
+including a fresh repeat of case 57. No confirmation cases here. 106
+research tests passed.

@@ -18,16 +18,17 @@ from terminal_stress import PROTOCOL, transformed
 
 PANEL = "variable_length_v2"
 METHOD = "orthohmm_satellite_v2"
+SEQUENCE_METHOD = "orthohmm_high_sensitivity"
 ARMS = ("original", "exact", "famsa")
 FAILURE = "Cannot infer a species tree because no connected multi-species single-copy families"
 
 
-def cases(root):
+def cases(root, method=METHOD):
     file = root / "benchmark_tools/results/simulation_variable_native_results_20260916.json"
     if digest(file) != PANELS[PANEL]["sha256"]:
         raise ValueError("Development panel changed")
     controls, rows, _ = checked_records(json.loads(file.read_text()))
-    return [rows[condition, seed, METHOD] for seed in controls["seeds"] for condition in CONDITIONS]
+    return [rows[condition, seed, method] for seed in controls["seeds"] for condition in CONDITIONS]
 
 
 def prepare(root, row):
@@ -49,8 +50,8 @@ def prepare(root, row):
     return name, truth, records, owners, species
 
 
-def score(output, truth, owners, species):
-    pairs, _ = load_predictions(METHOD, output, owners, species)
+def score(output, truth, owners, species, method=METHOD):
+    pairs, _ = load_predictions(method, output, owners, species)
     result = score_pairs(pairs, truth["ortholog_pairs"], owners)
     if result["duplicate_prediction_rows"] or result["undefined_ratios"]:
         raise ValueError("Duplicate or undefined predictions")

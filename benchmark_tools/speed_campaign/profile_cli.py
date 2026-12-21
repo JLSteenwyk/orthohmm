@@ -209,8 +209,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("size", type=int, choices=(3, 4, 8, 12))
+    parser.add_argument("size", type=int, choices=(3, 4, 6, 8, 12))
     parser.add_argument("mode", choices=("seq", "phy"))
+    parser.add_argument("--prepared-input", type=Path,
+                        help="Use a simulation input directory instead of the scaling panel")
     parser.add_argument("--cores", type=int, default=32)
     parser.add_argument("--cli-order", action="store_true",
                         help="Omit the canonical override to diagnose the production default")
@@ -224,7 +226,15 @@ def main():
     if multiprocessing.get_start_method() != "fork":
         parser.error("Linux fork workers required for diagnostic hooks")
     cpus = pin_cores(args.cores)
-    source, hashes = inputs(args.archive.resolve(), args.size)
+    if args.prepared_input:
+        source = args.prepared_input.resolve(strict=True)
+        hashes = {f.name: digest(f) for f in sorted(source.iterdir())}
+        if args.size != len(hashes):
+            parser.error("Wrong number of prepared simulation proteomes")
+    elif args.size == 6:
+        parser.error("Six proteomes only supported with --prepared-input")
+    else:
+        source, hashes = inputs(args.archive.resolve(), args.size)
     root = args.output.resolve()
     root.mkdir()
     for sub in ("input", "out", "trace"):
