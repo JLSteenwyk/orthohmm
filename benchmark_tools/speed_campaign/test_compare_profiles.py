@@ -41,10 +41,13 @@ class TestParity(unittest.TestCase):
         shutil.copytree(self.left, self.right)
 
     @staticmethod
-    def write_trace(folder, score):
+    def write_trace(folder, score, expansion_score="expansion1"):
         rows = [dict(stage="batch_viterbi_c", seconds=1.0),
                 dict(stage="_filter_significant_indexed", seconds=0.2, query="a", target="a",
                      count=1, kept=1, hits={"scores": score}, candidates={"scores": score})]
+        if expansion_score:
+            rows.append(dict(stage="expansion._score_profile_pairs", seconds=0.5,
+                             expansion=dict(count=1, pairs="pairs", scores=expansion_score)))
         trace = folder / "trace"
         trace.mkdir(exist_ok=True)
         (trace / "1.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
@@ -62,6 +65,17 @@ class TestParity(unittest.TestCase):
         (self.right / self.work / "orthohmm_edges.txt").write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError, "output differences"):
             compare(self.left, self.right)
+
+    def test_expansion_drift(self):
+        self.write_trace(self.right, "score1", "expansion2")
+        with self.assertRaisesRegex(ValueError, "expansion pairs"):
+            compare(self.left, self.right, allow_legacy=True)
+
+    def test_partial_comparison_requires_explicit_opt_in(self):
+        self.write_trace(self.left, "score1", None)
+        with self.assertRaisesRegex(ValueError, "missing expansion"):
+            compare(self.left, self.right)
+        self.assertFalse(compare(self.left, self.right, allow_legacy=True)["expansion_checked"])
 
     def test_species_tree_does_not_mask_missing_rooted_gene_tree(self):
         (self.right / self.phy / "gene_trees/Family1.rooted.nwk").unlink()

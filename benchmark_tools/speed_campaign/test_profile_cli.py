@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-from profile_cli import evidence, inputs, summarize
+from profile_cli import evidence, expansion_evidence, inputs, summarize
 
 
 class ProfileChecks(unittest.TestCase):
@@ -23,6 +23,16 @@ class ProfileChecks(unittest.TestCase):
         self.assertNotEqual(expected["scores"], evidence(hit)["scores"])
         hit.target_indices[:] = [1, 0]
         self.assertNotEqual(expected["target_indices"], evidence(hit)["target_indices"])
+
+    def test_expansion_arrays_and_order(self):
+        pairs = np.arange(8, dtype=np.int32).reshape(4, 2)
+        scores = np.array([9, 9, 7, 2], dtype=np.int32)
+        expected = expansion_evidence(pairs, scores)
+        self.assertEqual(expected["count"], 4)
+        self.assertNotEqual(expected, expansion_evidence(pairs, scores+1))
+        self.assertNotEqual(expected, expansion_evidence(pairs[::-1].copy(), scores))
+        with self.assertRaises(ValueError):
+            expansion_evidence(pairs, scores[:-1])
 
     def test_require_complete_pair_set_and_actual_backend(self):
         rows = [dict(stage="_filter_significant_indexed", seconds=0.5, query=q, target=t,

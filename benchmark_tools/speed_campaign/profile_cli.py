@@ -62,6 +62,7 @@ def evidence(hit):
 
 def instrument(directory):
     import orthohmm.search.engine as engine
+    import orthohmm.search.profile_expansion as expansion
     import orthohmm.phylogeny_pipeline as phy
 
     # Workers inherit the wrappers via fork. Each process writes its own trace.
@@ -79,6 +80,8 @@ def instrument(directory):
                 record.update(stage=args[2], family=args[1].stem)
             elif stage not in ("reconcile_gene_tree", "_root_external_gene_tree"):
                 record["cpu"] = process_time()-cpu
+            if stage == "expansion._score_profile_pairs":
+                record["expansion"] = expansion_evidence(args[6], value)
             if stage == "_filter_significant_indexed":
                 record.update(query=value.query_species, target=value.target_species,
                               count=value.candidate_count, kept=len(value.scores),
@@ -95,12 +98,24 @@ def instrument(directory):
         setattr(engine, stage, wrap(getattr(engine, stage), stage))
     for stage in ("_run_to_file", "reconcile_gene_tree", "_root_external_gene_tree"):
         setattr(phy, stage, wrap(getattr(phy, stage), stage))
+    for stage in ("load_global_sequence_database", "build_cluster_profiles", "_pack_profiles",
+                  "prefilter_candidates", "_score_profile_pairs", "compute_profile_self_thresholds",
+                  "build_strict_profile_edges"):
+        setattr(expansion, stage, wrap(getattr(expansion, stage), "expansion." + stage))
+
+
+def expansion_evidence(pairs, scores):
+    if pairs.shape != (len(scores), 2) or scores.ndim != 1:
+        raise ValueError("Invalid expansion score dimensions")
+    return dict(count=len(scores), pairs=hashlib.sha256(pairs).hexdigest(),
+                scores=hashlib.sha256(scores).hexdigest())
 
 
 def summarize(directory, size):
     sums = defaultdict(lambda: dict(calls=0, seconds=0.0))
     pairs = {}
-    for path in directory.glob("*.jsonl"):
+    expansion = []
+    for path in sorted(directory.glob("*.jsonl")):
         with path.open() as f:
             for line in f:
                 row = json.loads(line)
@@ -109,6 +124,8 @@ def summarize(directory, size):
                 entry["seconds"] += row["seconds"]
                 if "cpu" in row:
                     entry["cpu"] = entry.get("cpu", 0) + row["cpu"]
+                if "expansion" in row:
+                    expansion.append(row["expansion"])
                 if "hits" in row:
                     key = (row["query"], row["target"])
                     if key in pairs:
@@ -119,7 +136,7 @@ def summarize(directory, size):
         raise ValueError("missing directed comparisons")
     if not any(k.startswith("batch_viterbi") for k in sums):
         raise ValueError("no CPU scoring observed")
-    return dict(summed_worker_times=sums, comparisons=[
+    return dict(summed_worker_times=sums, expansion=expansion, comparisons=[
         dict(query=q, target=t, **pairs[q, t]) for q, t in sorted(pairs)])
 
 

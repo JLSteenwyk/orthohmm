@@ -265,3 +265,19 @@ hashes for all 64,000 pairs. See wide16_scores.tsv and wide16_pairs.tsv
 The local native build reports width 16, forced fallback 8. Focused native
 and reference tests: 356 passed, 2 skipped. Keep on the feature branch,
 pending fresh whole-CLI profiles 96368 and 96369 and resource checks.
+
+## Expansion audit and cache decision
+
+Job 96150's 16 worker comparisons yielded 32 parses, 16 index builds and
+16 profile builds. With the allocator control these took 78.14, 23.15 and
+8.17 CPU seconds, versus 4,829.39 prefilter and 8,592.08 Viterbi. Even
+eliminating all preparation is below 1% of these summed worker costs.
+Defer persistent caches until larger inputs demonstrate a better trade-off.
+
+From 96376 (new three-proteome frozen reference), profile_cli additionally
+records raw profile-expansion candidate and self-threshold pair/score
+fingerprints. The expansion.* timers include nested calls; never sum them.
+compare_profiles.py now requires this trace unless --allow-legacy is
+explicit. Earlier jobs 96110, 96112 and 96150 lack expansion traces: they
+support partial comparisons only. Do not claim full raw-score equivalence
+from these profiles alone.
