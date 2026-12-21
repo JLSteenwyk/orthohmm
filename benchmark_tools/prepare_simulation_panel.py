@@ -41,8 +41,14 @@ def parameter_sets(defaults, seed, condition, allowed_seeds=SEEDS):
 def prepare(source, output, variant="fixed_length_v1"):
     if variant not in {"fixed_length_v1", "variable_length_v2"}:
         raise ValueError("Unknown simulation panel variant")
-    variable = variant == "variable_length_v2"
-    seeds = VARIABLE_SEEDS if variable else SEEDS
+    seeds = VARIABLE_SEEDS if variant == "variable_length_v2" else SEEDS
+    return _materialize(source, output, variant, seeds)
+
+
+def _materialize(source, output, variant, seeds, confirmation=None):
+    variable = variant != "fixed_length_v1"
+    if len(set(seeds)) != 10 or len(seeds) != 10:
+        raise ValueError("Expected ten distinct master seeds")
     source, output = source.resolve(), output.resolve()
     if output.exists():
         raise FileExistsError("Refusing to overwrite a materialized panel")
@@ -58,6 +64,9 @@ def prepare(source, output, variant="fixed_length_v1"):
     workflow = Path(__file__).resolve().parent
     scripts = [workflow / name for name in ("prepare_simulation_panel.py", "run_zombi_seeded.py", "zombi_truth.py",
         "derive_simulation_conditions.py", "simulation_conditions.py", "benchmark_production.py")]
+    if confirmation is not None:
+        scripts.extend(workflow / "speed_campaign" / name for name in
+                       ("confirmation.py", "PROTOCOL.md"))
     packages = {p: importlib.metadata.version(p) for p in ("Pyvolve", "ete3", "numpy", "scipy", "biopython", "networkx")}
     if packages != {"Pyvolve": "1.1.0", "ete3": "3.1.3", "numpy": "2.2.6", "scipy": "1.15.3", "biopython": "1.86", "networkx": "2.8.8"}:
         raise ValueError("Simulation dependencies differ from validated smoke environment")
@@ -75,6 +84,8 @@ def prepare(source, output, variant="fixed_length_v1"):
               "method_inference_launched": False,
               "remaining_gates": ["Generation runner integrity checks", "Seed-level aggregation tests",
                                   "Pinned method launch/conversion manifest", "Controlled resource allocation"]}
+    if confirmation is not None:
+        report["confirmation"] = confirmation
     names = sorted({d.metadata["Name"] for d in importlib.metadata.distributions() if d.metadata["Name"]})
     freeze = "".join(f"{name}=={importlib.metadata.version(name)}\n" for name in names)
     # Version inventory only: exclude direct URLs and environment credentials.

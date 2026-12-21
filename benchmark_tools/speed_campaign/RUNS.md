@@ -2578,3 +2578,17 @@ readbacks, identical references and evaluate_replay.assessment: on both
 orders, weighted F1 74.1061%, precision 81.7705%, recall 67.7553%,
 15 exact groups, all 70 group F1 values unchanged. This does not relax
 the exact-output requirement between frozen and optimized canonical runs.
+
+### Confirmation safeguards (development inputs only)
+
+Checked the previous 40 runs and 70 derived/native labels per manifest
+for fixed v1, variable v2 and zdev9 in the simulator environment. All
+120 stage parameter seeds per panel agree with their run labels. This
+is not the final prior-use audit. Prepared zdev11 via the existing
+variable_length_v2 CLI, no simulation execution. Compared the entire
+manifest with zdev9 after normalizing the output path and excluding
+the size and hash of prepare_simulation_panel.py itself: identical,
+including 120 parameter sets, length maps and 20 history checks.
+run_simulation_generation.py --check-only for baseline_20261101 passed.
+No reserved panel or length maps created. Keep the original research
+revision with each older manifest for workflow-source verification.

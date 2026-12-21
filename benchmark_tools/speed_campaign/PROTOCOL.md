@@ -321,6 +321,41 @@ the number of independent master seeds; related conditions from the
 same history are not independent replicates. No broad superiority claim
 from these small simulations alone.
 
+### Confirmation materialization
+
+Use the clean research checkout from the timing freeze. Before drawing
+anything, inspect historical simulation manifests, run inventories, logs
+and prior experiment scripts for seed reuse. Stop on evidence of use.
+Prepare a review JSON outside the checkout with these fields:
+
+- base, new, research: full frozen Git revisions.
+- timing_sha256: SHA256 of PANEL/freeze.json recorded at preparation.
+- builds: base and new package fingerprints. Use confirmation.build_digest
+  on each independently recorded files_in(prefix / "orthohmm") inventory
+  from the corresponding clean build, not from the timing receipt.
+- history_check: scope and results of the manual prior-use check, including
+  any gaps. prior_use: JSON false only if that review was satisfactory.
+- manifests: ordered list of {path, sha256} records with absolute paths:
+  fixed development v1 first, variable v2 next, then any variable v2
+  regenerations. Check smoke and other runs in the manual review.
+
+Under the pinned simulator environment (PYTHONHASHSEED=0, one thread
+per math library, no inherited PYTHONPATH), run once:
+
+```sh
+"$ZPY" "$TOOLS/confirmation.py" "$PANEL" "$REVIEW" "$ZOMBI"
+```
+
+This checks timing package inventories, simulator seed assignments,
+review and checkout, but cannot verify the manual search or provenance of
+the supplied application revisions independently. Preserve the printed
+manifest hash and original review. Do not overwrite or restart a partial
+panel. For each label use run_simulation_generation.py with --panel
+PANEL/confirmation, its --manifest and --manifest-sha256, --run LABEL
+and --evidence PANEL/confirmation/execution/LABEL. Then run
+verify_simulation_histories.py with the same panel, manifest and checksum
+and a fresh --output. Recheck the timing freeze before inference.
+
 ## Previous evidence and decisions
 
 - PERFORMANCE_OPTIMIZATION.md: numeric graph processing and pre-IPC filtering
