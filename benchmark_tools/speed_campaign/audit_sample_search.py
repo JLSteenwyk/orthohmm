@@ -6,8 +6,12 @@ from pathlib import Path
 from profile_cli import digest, inputs, summarize
 
 
-def audit(archive, runs):
-    _, files = inputs(archive, 12)
+def audit(archive, runs, *, qfo=False):
+    if qfo:
+        from sample_search import qfo_inputs
+        _, files = qfo_inputs(archive.resolve())
+    else:
+        _, files = inputs(archive, 12)
     names = sorted(files)
     pairs = [(a, names[(i+5) % len(names)]) for i, a in enumerate(names)]
     versions = {}
@@ -50,5 +54,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("runs", nargs=4, type=Path)
+    parser.add_argument("--qfo", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(audit(args.archive, args.runs), indent=2))
+    print(json.dumps(audit(args.archive, args.runs, qfo=args.qfo), indent=2))

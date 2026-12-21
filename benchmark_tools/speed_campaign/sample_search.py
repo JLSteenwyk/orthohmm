@@ -1,4 +1,4 @@
-"""Compare CPU stages on a cycle through the 12 development proteomes."""
+"""Compare CPU stages on a cycle through OrthoBench or corrected QfO."""
 import argparse
 import json
 from pathlib import Path
@@ -8,16 +8,30 @@ from candidate_ranks import sample_inputs
 from profile_cli import digest, inputs, instrument, pin_cores
 
 
+def qfo_inputs(archive):
+    from canonical_qfo import PANEL, PROVENANCE, frozen, sources
+    results = archive/"benchmarks/results"
+    panel = frozen(results/"qfo_corrected_factorial_v1/manifest.json", PANEL)
+    native = results/"canonical_downstream_r1_v1_20261014/QfO/canonical/native/orthohmm_phylogeny"
+    reference = frozen(native/"provenance_manifest.json", PROVENANCE)
+    paths = sources(panel, reference)
+    source = archive/"benchmarks/work/qfo_corrected_inputs_20260918"
+    if {path.parent for path in paths} != {source}:
+        raise ValueError("Unexpected QfO source")
+    return source, {row["filename"]: row["sha256"] for row in reference["input_proteomes"]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("dest", type=Path)
     parser.add_argument("--count", type=int, default=240)
+    parser.add_argument("--qfo", action="store_true")
     args = parser.parse_args()
     cpus = pin_cores(4)
-    source, files = inputs(args.archive, 12)
+    source, files = qfo_inputs(args.archive.resolve()) if args.qfo else inputs(args.archive, 12)
     names = sorted(files)
-    pairs = [(a, names[(i+5) % 12]) for i, a in enumerate(names)]
+    pairs = [(a, names[(i+5) % len(names)]) for i, a in enumerate(names)]
     trace = args.dest / "trace"
     trace.mkdir(parents=True)
     instrument(trace)

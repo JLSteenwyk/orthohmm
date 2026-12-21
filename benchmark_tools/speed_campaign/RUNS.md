@@ -3615,3 +3615,38 @@ file changes with topology changes. Diagnostic before satellite
 membership constraints; not final reported pairs, new accuracy
 scores or eligible runtime. Keep 97593 plus scheduled scoring and
 audit independent. No default policy change based on this contrast.
+
+### Repeat scoring check on QfO and frozen OrthoBench CLI
+
+97979-82 sample_search.py ARCHIVE DEST --qfo --count 240,
+audit_sample_search.py ARCHIVE --qfo DEST1 DEST2 DEST3 DEST4.
+Use all 78 corrected proteomes (984137 proteins); for each file in
+sorted order, evenly sample 240 queries, take the entire file five
+positions ahead cyclically as target. A=ref20 (224ebf70),
+B=native-aa190722. BLOSUM62 k4 band64 cap100, four physical cores
+16 GiB. ABBA, cores 54-57 except last A on 49-52. All 1701908
+candidate records (including raw scores) and 13492 hits identical.
+Native width 32, Viterbi CPU 43.667, 36.452, 39.599, 44.294 s,
+adjacent B/A .835 and .894. Prefilter CPU 19.30, 17.84, 21.38,
+19.38 s. This is a sampled component check across taxa, not
+all-vs-all inference, an accuracy evaluation or a timing panel.
+
+97967 profile_cli.py ARCHIVE seq20-97967 4 seq --cores 8
+(32 GiB, native-aa190722). compare_profiles.py base-4-seq-raw
+seq20-97967 --require-raw: vs frozen 376c0a70 at 32 cores,
+16 directed blocks, 29041192 ordered candidate scores, 1315469
+significant hits, both expansions and all eight output files match.
+panel_check.validate also matches seq18-97855 (025fe44a), all
+35242 groups, digest
+81a60afffc93129a3ae0466a22ac844ccbc4398c6ca3f79afa5e8d41eca5570c.
+Single shared-host 8-core diagnostics 97855 vs 97967: wall
+221.734 -> 213.655 s, CPU 1501.93 -> 1408.77 s, sampled RSS
+.779 -> .802 GiB, search 177.53 -> 165.52 s, profile expansion
+31.74 -> 34.65 s. Viterbi CPU 834.01 -> 707.85 s over 80
+width-32 calls. Not matched-resource final measurements.
+
+Reject local CI attempt 97966 (incorrect PATH omitted FAMSA and
+MCL, eight integration skips). Clean portable build from aa190722,
+corrected PATH 97977: 2159 unit passed, three skipped, 21/21
+integration passed. Combined 5967/6476 = 92.14% vs 5966/6476
+for 025fe44a. One extra covered statement, no denominator change.

@@ -52,3 +52,9 @@ class SampleSearchTests(unittest.TestCase):
         (self.runs[-1]/"csrc/hmm_viterbi.so").write_text("changed")
         with self.assertRaisesRegex(ValueError, "Build mismatch"):
             audit(self.root, self.runs)
+
+    def test_qfo_rejects_orthobench_receipts(self):
+        names = {f"proteome_{i:02d}.fa": "test" for i in range(78)}
+        with patch("sample_search.qfo_inputs", return_value=(None, names)):
+            with self.assertRaisesRegex(ValueError, "Wrong sample"):
+                audit(self.root, self.runs, qfo=True)
