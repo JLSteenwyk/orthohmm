@@ -12,7 +12,7 @@ import pytest
 from orthohmm.search import viterbi
 
 
-@pytest.fixture(scope="module", params=("full", "boundary", "gather"))
+@pytest.fixture(scope="module", params=("full", "boundary", "shuffle"))
 def compiled_kernel(tmp_path_factory, request):
     compiler = shutil.which("gcc")
     if sys.platform != "linux" or compiler is None:
@@ -20,7 +20,7 @@ def compiled_kernel(tmp_path_factory, request):
     source = Path(viterbi.__file__).parent / "csrc/hmm_viterbi.c"
     library = tmp_path_factory.mktemp("banding_kernel") / "hmm_viterbi.so"
     flags = ["-DHMM_VITERBI_BOUNDARY_CLEAR_ONLY=1"] if request.param == "boundary" else []
-    if request.param == "gather":
+    if request.param == "shuffle":
         flags.append("-DHMM_DISABLE_VBMI=1")
     subprocess.run([compiler, "-O3", "-fopenmp", "-shared", "-fPIC", "-march=native", *flags,
                     str(source), "-o", str(library)], check=True, capture_output=True)
@@ -30,7 +30,7 @@ def compiled_kernel(tmp_path_factory, request):
     if not lib.hmm_have_avx2():
         pytest.skip("Native host has no compiled AVX2 backend")
     lib.hmm_multipair_width.restype = ctypes.c_int32
-    assert lib.hmm_multipair_width() in ({8} if request.param == "gather" else {8, 16, 32})
+    assert lib.hmm_multipair_width() in ({8} if request.param == "shuffle" else {8, 16, 32})
     lib.hmm_set_num_threads.argtypes = [ctypes.c_int32]
     lib.hmm_set_num_threads.restype = None
     for name in ("batch_hmm_viterbi_c", "batch_hmm_viterbi_multipair_avx2_c", "batch_hmm_viterbi_multipair_recurrence_c"):
@@ -89,6 +89,26 @@ def test_missing_recurrence_export_does_not_silently_fall_back(monkeypatch):
     monkeypatch.setattr(viterbi, "_load_c_hmm", lambda: (SimpleNamespace(batch_hmm_viterbi_multipair_avx2_c=object()), True))
     with pytest.raises(RuntimeError, match="recurrence mode not available"):
         viterbi.batch_viterbi_multipair_c(*([None] * 9), 64, band_center_mode="recurrence")
+
+
+def test_eight_lane_table_boundaries(compiled_kernel, monkeypatch):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    # Force eight-lane groups even on wide hosts. Columns cross the 16-byte
+    # lookup boundary, include masked indices and finish with a scalar tail.
+    letters = np.array([0, 15, 16, 17, 18, 19, 20, 255, 128], dtype=np.uint8)
+    targets = np.full((9, 3), [1, 0, 2], dtype=np.uint8)
+    targets[:, 1] = letters
+    match = np.full((2, 20), -30, dtype=np.int8)
+    match[0, 1] = match[1, 2] = 40
+    insert = np.arange(-15, 5, dtype=np.int8)
+    data = (match, insert, np.zeros(7, dtype=np.int32), np.array([0], dtype=np.int64),
+            np.array([2], dtype=np.int32), targets.ravel(), np.arange(9, dtype=np.int64) * 3,
+            np.full(9, 3, dtype=np.int32), np.array([(0, i) for i in range(9)], dtype=np.int32))
+    expected = viterbi.batch_viterbi_c(*data, 0, n_threads=1)
+    np.testing.assert_array_equal(expected, [65, 80, 81, 82, 83, 84, 79, 79, 79])
+    actual = viterbi.batch_viterbi_multipair_c(*data, 0, n_threads=1)
+    np.testing.assert_array_equal(actual, expected)
 
 
 def test_signed_tables_and_wide_scores(compiled_kernel, monkeypatch):

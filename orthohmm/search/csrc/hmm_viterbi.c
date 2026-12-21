@@ -937,6 +937,7 @@ static void hmm_viterbi_batch8_avx2(
         return;
     }
 
+#if HMM_VBMI_LOOKUP
     /* Pack 8 target sequences column-wise so targets_packed[j*8 + lane]
      * = target[lane][j]. Lanes whose target is shorter than max_T get
      * filler 20 (clamped to emit_row[20] = 0 below). */
@@ -950,6 +951,21 @@ static void hmm_viterbi_batch8_avx2(
             }
         }
     }
+
+#else
+    /* Two shuffle controls and one signed insert score per target.
+     * The unused half of each lookup returns zero via the high bit. */
+    uint8_t* packed = (uint8_t*)targets_packed;
+    for (int32_t j = 0; j < max_T; j++) {
+        uint8_t* column = packed + 24 * (size_t)j;
+        for (int l = 0; l < 8; l++) {
+            uint8_t a = j < target_lens[l] ? targets[l][j] : 20;
+            column[l] = a < 16 ? a : 0x80;
+            column[8 + l] = a >= 16 && a < 20 ? a - 16 : 0x80;
+            column[16 + l] = a < 20 ? insert_emit[a] : -1;
+        }
+    }
+#endif
 
     /* Per-lane target-length vector, used to mask max_score updates */
     int32_t tlens_a[8] __attribute__((aligned(32)));
@@ -980,11 +996,6 @@ static void hmm_viterbi_batch8_avx2(
     const __mmask32 amino_acids = (1u << 20) - 1;
     const __m256i insert_table = _mm256_mask_loadu_epi8(
         _mm256_set1_epi8(-1), amino_acids, insert_emit);
-#else
-    int32_t emit32[32] __attribute__((aligned(32)));
-    int32_t iemit32[32] __attribute__((aligned(32)));
-    for (int a = 0; a < 20; a++) iemit32[a] = (int32_t)insert_emit[a];
-    for (int a = 20; a < 32; a++) iemit32[a] = -1;
 #endif
 
     /* Per-lane banding. Each lane's band is centered on its own
@@ -1014,8 +1025,10 @@ static void hmm_viterbi_batch8_avx2(
 #if HMM_VBMI_LOOKUP
         const __m256i match_table = _mm256_maskz_loadu_epi8(amino_acids, emit_row_i8);
 #else
-        for (int a = 0; a < 20; a++) emit32[a] = (int32_t)emit_row_i8[a];
-        for (int a = 20; a < 32; a++) emit32[a] = 0;
+        const __m128i low = _mm_loadu_si128((const __m128i*)emit_row_i8);
+        int32_t last_four;
+        memcpy(&last_four, emit_row_i8 + 16, sizeof(last_four));
+        const __m128i high = _mm_cvtsi32_si128(last_four);
 #endif
 
         /* Per-lane j_center = (i * T) / L, j_lo/j_hi = center ± bw,
@@ -1072,19 +1085,22 @@ static void hmm_viterbi_batch8_avx2(
             __m256i in_band = _mm256_and_si256(
                 _mm256_cmpgt_epi32(v_j, _mm256_sub_epi32(v_jlo, v_one_i)),
                 _mm256_cmpgt_epi32(_mm256_add_epi32(v_jhi, v_one_i), v_j));
+#if HMM_VBMI_LOOKUP
             /* Per-lane target letters for this column — one aligned load */
             __m256i letters = _mm256_load_si256(
                 (const __m256i*)&targets_packed[(j - 1) * 8]);
 
-#if HMM_VBMI_LOOKUP
             /* Each lane's low byte indexes a signed emission in the register. */
             __m256i m_bytes = _mm256_permutexvar_epi8(letters, match_table);
             __m256i i_bytes = _mm256_permutexvar_epi8(letters, insert_table);
             __m256i m_emit = _mm256_srai_epi32(_mm256_slli_epi32(m_bytes, 24), 24);
             __m256i i_emit = _mm256_srai_epi32(_mm256_slli_epi32(i_bytes, 24), 24);
 #else
-            __m256i m_emit = _mm256_i32gather_epi32(emit32,  letters, 4);
-            __m256i i_emit = _mm256_i32gather_epi32(iemit32, letters, 4);
+            const uint8_t* column = packed + 24 * (size_t)(j - 1);
+            __m128i a = _mm_shuffle_epi8(low, _mm_loadl_epi64((const __m128i*)column));
+            __m128i b = _mm_shuffle_epi8(high, _mm_loadl_epi64((const __m128i*)(column + 8)));
+            __m256i m_emit = _mm256_cvtepi8_epi32(_mm_or_si128(a, b));
+            __m256i i_emit = _mm256_cvtepi8_epi32(_mm_loadl_epi64((const __m128i*)(column + 16)));
 #endif
 
             /* M[i,j] = max(Mp[j-1]+tMM, Ip[j-1]+tIM, Dp[j-1]+tDM, 0) + m_emit */
