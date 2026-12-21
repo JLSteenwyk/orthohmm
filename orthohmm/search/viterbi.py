@@ -130,8 +130,10 @@ def batch_viterbi_multipair_c(
     in the CALLER'S original pair order.
 
     Native AVX-512 VBMI builds process up to 32 targets with saturating
-    int16 and retry saturated groups in 16 int32 lanes. Other AVX2
-    builds process eight. Short tails use scalar scoring.
+    int16 and retry saturated groups in wider arithmetic. For banded
+    runs of up to 256 targets, narrow batches minimize estimated work
+    across the union of the individual bands. Other AVX2 builds process
+    eight. Short tails can use scalar scoring.
 
     The opt-in recurrence mode uses eight lanes and exact integer
     band-center arithmetic instead of division.

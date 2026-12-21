@@ -138,6 +138,36 @@ def test_mixed_vector_widths_and_repeated_left_boundary(compiled_kernel, monkeyp
     np.testing.assert_array_equal(actual, expected)
 
 
+def test_partial_groups_preserve_output_bounds_and_overflow(compiled_kernel):
+    rng = np.random.default_rng(20261223)
+    length = 300
+    emissions = rng.integers(-8, 8, (length, 20), dtype=np.int8)
+    emissions[:, 0] = 127
+    targets = np.repeat([45, 300, 810, 1200], [3, 29, 4, 221]).astype(np.int32)
+    offsets = targets.cumsum(dtype=np.int64) - targets
+    residues = rng.integers(0, 21, int(targets.sum()), dtype=np.uint8)
+    data = (emissions, np.full(20, -1, dtype=np.int8),
+            np.array([0, -12, -12, -1, -3, -1, -3], dtype=np.int32),
+            np.zeros(1, dtype=np.int64), np.array([length], dtype=np.int32),
+            residues, offsets, targets,
+            np.array([(0, i) for i in range(len(targets))], dtype=np.int32))
+    compiled_kernel.hmm_set_num_threads(1)
+    args = [x.ctypes.data for x in data]
+    expected = np.empty(len(targets), dtype=np.int32)
+    for overflow in (False, True):
+        if overflow:
+            residues[offsets[29]:offsets[30]] = 0
+        compiled_kernel.batch_hmm_viterbi_c(*args, len(targets), 7, expected.ctypes.data)
+        if overflow:
+            assert expected[29] == 127 * length
+        for count in (1, 2, 3, 7, 13, 31, 32, 34, 36, 100, 256, 257):
+            guarded = np.full(count + 64, -1234, dtype=np.int32)
+            compiled_kernel.batch_hmm_viterbi_multipair_avx2_c(
+                *args, count, 7, guarded[32:].ctypes.data)
+            np.testing.assert_array_equal(guarded[32:-32], expected[:count])
+            assert np.all(guarded[:32] == -1234) and np.all(guarded[-32:] == -1234)
+
+
 @pytest.mark.parametrize("length,target_length,penalty", [
     (257, 257, -12), (258, 258, -12), (300, 300, -12),  # crosses signed int16 maximum
     (71, 32767, -12), (71, 32768, -12), (32767, 78, -12), (32768, 78, -12),

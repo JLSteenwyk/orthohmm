@@ -1244,6 +1244,30 @@ static int supports_narrow(const int8_t* insert, const int32_t* tr) {
     return 1;
 }
 
+enum { MAX_PLANNED_TARGETS = 256 };
+
+/* A common band covers roughly 2*bw columns plus half the length
+ * spread, averaged over profile rows. Minimize the total across batches
+ * of up to 32 sorted targets without changing any per-pair band. */
+static void plan_batches(const int32_t* pairs, const int32_t* lengths,
+                         int n, int bw, uint8_t* plan) {
+    int64_t cost[MAX_PLANNED_TARGETS + 1];
+    cost[n] = 0;
+    for (int i = n-1; i >= 0; --i) {
+        int64_t best = INT64_MAX;
+        int64_t first = lengths[pairs[2*i+1]];
+        for (int j = i; j < n && j < i+32; ++j) {
+            int64_t last = lengths[pairs[2*j+1]];
+            int64_t value = cost[j+1] + last - first + 4LL*bw + 2;
+            if (value <= best) {
+                best = value;
+                plan[i] = j-i+1;
+            }
+        }
+        cost[i] = best;
+    }
+}
+
 static int hmm_viterbi_batch32(
     const int8_t* match_emit, const int32_t* tr, int32_t L,
     const uint8_t* const targets[32], const int32_t lens[32],
@@ -1417,16 +1441,30 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
             int32_t g = run_start;
 #if HMM_BATCH32
             if (narrow && L > 50 && L <= INT16_MAX) {
-                for (; g + 32 <= run_end; g += 32) {
+                uint8_t plan[MAX_PLANNED_TARGETS];
+                int planned = band_width > 0 && run_end - g <= MAX_PLANNED_TARGETS;
+                if (planned)
+                    plan_batches(pairs + 2*g, target_lengths, run_end-g, band_width, plan);
+                while (run_end - g >= 3) {
                     const uint8_t* tgt[32];
-                    int32_t tlens[32];
+                    int32_t tlens[32], tail_scores[32];
+                    int count = planned ? plan[g-run_start] : 32;
+                    /* Leave small outliers to scalar scoring when the
+                     * remainder no longer fills even an AVX2 batch. */
+                    if (count > run_end-g || (count < 3 && run_end-g < 8)) break;
+                    /* Preserve the band union by repeating the last real
+                     * target. Never store the padding lanes in the output. */
                     for (int l = 0; l < 32; l++) {
-                        int32_t ti = pairs[(g + l) * 2 + 1];
+                        int32_t ti = pairs[(g + (l < count ? l : count-1)) * 2 + 1];
                         tgt[l] = target_flat + target_offsets[ti];
                         tlens[l] = target_lengths[ti];
                     }
                     if (!hmm_viterbi_batch32(emit, transitions, L, tgt, tlens, band_width,
-                            (__m512i*)Mp, (__m512i*)Ip, (__m256i*)pack, out_scores+g)) break;
+                            (__m512i*)Mp, (__m512i*)Ip, (__m256i*)pack,
+                            count == 32 ? out_scores+g : tail_scores)) break;
+                    if (count < 32)
+                        memcpy(out_scores+g, tail_scores, count * sizeof(int32_t));
+                    g += count;
                 }
             }
 #endif
