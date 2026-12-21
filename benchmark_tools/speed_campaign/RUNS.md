@@ -329,3 +329,35 @@ CLI evidence. 170 tests passed including an independent full-sort oracle,
 counter saturation and injected workspace failures. The native extension
 now reports failed allocations rather than silently returning no matches.
 Profile 96406 uses the combined candidate (native build, MAFFT).
+
+## Narrow SIMD with wide retry (24d4ab7a)
+
+Hypothesis: double lane occupancy without approximating the score. For
+zero match-transition cost, nonpositive bounded gap transitions and
+uniform -1 insert emissions, only the match state can raise the maximum.
+Clamping deeply negative paths is harmless under local restart at zero.
+Recompute any saturated batch using int32, and avoid narrow scoring
+outside the supported length and model ranges. Band centers use quotient
+and remainder updates bounded by the 16-bit length restriction.
+
+Use the same reference-scalar check and commands as wide16, but now REF
+is the Viterbi C source from b8db5ff3 and CAND is from 24d4ab7a. Trial
+96432 used kernel_trial.py; trial 96433 used viterbi_proteomes.py
+--threads 4. Run narrow_stress.py REF CAND NEW_DIR on one physical core
+(96440). Synthetic results matched all 9,212 pairs; randomized stress
+checked 20,473 more, including positive transitions and shuffled lengths.
+410 focused tests passed, 2 skipped; checked both sides of INT16_MAX,
+score overflow and out-of-range transitions. Trial 96433 reproduced the
+four wide16_scores.tsv hashes. See narrow_pairs.tsv for paired seconds.
+
+| Query | Median CPU ratio | Median wall ratio |
+| --- | ---: | ---: |
+| 008931845.1 | 0.765 | 0.767 |
+| 025152405.1 | 0.736 | 0.729 |
+| Caenorhabditis | 0.795 | 0.790 |
+| Canis | 0.704 | 0.690 |
+
+The two synthetic shapes with variable insertion emissions stayed on the
+wider arithmetic path (CPU ratios 0.977 and 0.990). The other four shapes
+ranged from 0.634 to 0.721. All are kernel measurements, not pipeline
+speedups. Retain pending combined CLI and memory checks (96443).
