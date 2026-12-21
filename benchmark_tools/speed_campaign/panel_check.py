@@ -1,0 +1,128 @@
+"""Run after measurement; reject partial outputs or mislabeled inference modes."""
+import hashlib
+import json
+from pathlib import Path
+import re
+from datetime import datetime
+
+from benchmark_tools.audit_ob_orthofinder_provenance import canonical, read_groups, species_ids
+from benchmark_tools.orthofinder_mcl_to_orthogroups import iter_mcl_clusters, load_sequence_ids
+from benchmark_tools.restore_orthofinder_ids import orthofinder_identifier
+from profile_cli import digest
+
+
+def partition_hash(groups):
+    h = hashlib.sha256()
+    for group in groups:
+        h.update(json.dumps(group, separators=(",", ":")).encode() + b"\n")
+    return h.hexdigest()
+
+
+def input_ids(folder):
+    genes = set()
+    for path in sorted(folder.iterdir()):
+        count = len(genes)
+        with path.open() as f:
+            for line in f:
+                if line.startswith(">"):
+                    name = line[1:].split()[0]
+                    if name in genes:
+                        raise ValueError("Repeated input ID")
+                    genes.add(name)
+        if len(genes) == count:
+            raise ValueError("No sequences in input")
+    return genes
+
+
+def required(path):
+    if not path.is_file() or not path.stat().st_size:
+        raise ValueError(f"Missing or empty {path}")
+    return path
+
+
+def of_times(log, phy):
+    stamps = {}
+    for line in log.splitlines():
+        m = re.match(r"^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) : (.*)$", line)
+        if m:
+            stamps.setdefault(m[2].strip(), datetime.fromisoformat(m[1]))
+    events = ["Starting OrthoFinder v3.1.5", "Done all-versus-all sequence search",
+              "Ran MCL", "Done orthogroups"]
+    tree_events = ["Starting MSA/Trees", "Done MSA/Trees", "Starting STRIDE",
+                   "Starting reconciliation and orthologues", "Done writing files"]
+    if phy:
+        events.extend(tree_events)
+    elif any(event in stamps for event in tree_events):
+        raise ValueError("Sequence-only comparator entered phylogenetic stages")
+    if any(name not in stamps for name in events):
+        raise ValueError(f"Missing OrthoFinder events: {set(events)-stamps.keys()}")
+    times = {event: (stamps[event]-stamps[events[0]]).total_seconds() for event in events}
+    if list(times.values()) != sorted(times.values()):
+        raise ValueError("OrthoFinder timestamps out of order")
+    return times
+
+
+def of_check(root, phy, genes):
+    times = of_times((root/"native.log").read_text(), phy)
+    folder, = (root/"out").glob("Results_*")
+    work = folder/"WorkingDirectory"
+    species = species_ids(work/"SpeciesIDs.txt")
+    if set(species.values()) != {f.name for f in (root/"input").iterdir()}:
+        raise ValueError("Wrong species inventory")
+    mapping = load_sequence_ids(work/"SequenceIDs.txt")
+    if set(mapping.values()) != genes or len(mapping) != len(genes):
+        raise ValueError("Wrong OrthoFinder sequence inventory")
+    original = {orthofinder_identifier(g): g for g in genes}
+    if len(original) != len(genes):
+        raise ValueError("Ambiguous sanitized identifiers")
+    path = required(folder/"Orthogroups/Orthogroups.txt")
+    groups = canonical(([original[g] for g in group] for group in read_groups(path, True)), genes)
+    matrix = required(work/"clusters_OrthoFinder_I1.2.txt_id_pairs.txt")
+    mcl = canonical(([mapping[i] for i in row] for row in iter_mcl_clusters(matrix)), genes)
+    tree = folder/"Species_Tree/SpeciesTree_rooted.txt"
+    hogs = work/"N0.ids.tsv"
+    pairs = list((folder/"Orthologues").glob("*.tsv"))
+    phy_outputs = {}
+    if phy:
+        required(tree)
+        required(hogs)
+        if len(pairs) != len(species) or not all(required(p) for p in pairs):
+            raise ValueError("Incomplete orthologue tables")
+        phy_outputs = dict(pairs=hashlib.sha256(json.dumps(
+            {p.name: digest(p) for p in pairs}, sort_keys=True).encode()).hexdigest(),
+            tree=digest(tree))
+    elif groups != mcl or tree.exists() or hogs.exists() or pairs:
+        raise ValueError("Not a pre-phylogenetic MCL partition")
+    return dict(groups=len(groups), partition=partition_hash(groups), mcl=partition_hash(mcl),
+                stages_elapsed_s=times, output=digest(path), **phy_outputs)
+
+
+def oh_check(root, phy, genes):
+    metrics = json.loads(required(root/"metrics.json").read_text())
+    if metrics["status"] != "complete" or ("phylogeny" in metrics["stages"]) != phy:
+        raise ValueError("Incomplete or wrong OrthoHMM pipeline")
+    if metrics["metadata"]["accuracy_profile"] != "high_sensitivity":
+        raise ValueError("Unexpected accuracy profile")
+    path = required(root/"out/orthohmm_orthogroups.txt")
+    groups = canonical(read_groups(path, True), genes)
+    trees = root/"out/orthohmm_phylogeny"
+    result = dict(groups=len(groups), partition=partition_hash(groups), output=digest(path),
+                  stages_wall_s={k: v["wall_s"] for k, v in metrics["stages"].items()})
+    if phy:
+        summary = json.loads(required(trees/"reconciliation_summary.json").read_text())
+        if (summary["checkpoint_hits"] or summary["species_tree_checkpoint_hit"] or
+                not summary["species_tree_families"] or not summary["reconciled_families"]
+                or not summary["ortholog_pairs"]):
+            raise ValueError("Reused or incomplete trees")
+        result["tree"] = digest(required(trees/"species_tree.rooted.nwk"))
+        result["pairs"] = digest(required(trees/"orthohmm_pairwise_orthologs.tsv"))
+        result["events"] = digest(required(trees/"orthohmm_reconciliation_nodes.tsv"))
+    elif trees.exists():
+        raise ValueError("Unexpected phylogeny")
+    return result
+
+
+def validate(root, method):
+    genes = input_ids(root/"input")
+    check = of_check if method.startswith("of-") else oh_check
+    return dict(genes=len(genes), **check(root, method.endswith("-phy"), genes))

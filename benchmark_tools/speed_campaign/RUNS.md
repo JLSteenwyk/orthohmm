@@ -281,3 +281,23 @@ compare_profiles.py now requires this trace unless --allow-legacy is
 explicit. Earlier jobs 96110, 96112 and 96150 lack expansion traces: they
 support partial comparisons only. Do not claim full raw-score equivalence
 from these profiles alone.
+
+## Software and timing preflight
+
+Local checkout verification used scripts/build_ci_checkout_kernels.py
+on an isolated application checkout (no inherited binaries, no nvcc on
+PATH) followed by make test.coverage with coverage 7.16.2. Job 96331
+(93219dc2) passed 1,567 unit tests but failed four legacy integrations:
+the system's MCL 2.0 rejects --abc. Confirmed by a standalone two-edge
+probe. Set ORTHOHMM_TEST_MCL to MCL 14-137 in the local OrthoFinder
+distribution for 96367 (b8db5ff3): 1,591 unit tests and 21 integrations
+passed. Skips: missing retained recovery receipts, AVX2 in scalar
+checkout, CUDA unavailable. Application line coverage 5,832/6,350 (91.84%).
+This is a local Linux result, not remote or macOS CI.
+
+The staged-input audit confirmed the four-, eight- and twelve-proteome
+panels are strictly nested by both names and SHA256. panel_check applied
+to archived full OrthoFinder run_02 verified 73,266 genes and 24,489
+post-phylogeny groups; this partition differs from the initial MCL product.
+Pilot 96390 requests pre-phylogeny grouping only, 96391 full OrthoFinder
+and 96392 OrthoHMM b8db5ff3 with FAMSA. All use --diagnostic, size 3.

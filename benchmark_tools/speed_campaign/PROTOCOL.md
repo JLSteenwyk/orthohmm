@@ -34,6 +34,57 @@ among replicates. Do not pool input sizes or call three repeats significant.
 Primary targets on representative inputs: full OF time / Seq >= 2,
 full OF time / Phy > 1. Flag >5% median peak memory increase vs own baseline.
 
+## Production timing design
+
+Use panel_design.py to print the ordered plan. The default is 54 jobs:
+three complete blocks per size, six methods. Rotate size order. Within
+each size use alternating rows of a six-treatment Williams design. On
+extension, use the complementary rows (six positions per treatment).
+Additional blocks are required for any performance contrast that reverses
+or is within 10% of parity. Do not use the diagnostic 3-proteome runs in
+these estimates. If an arm fails, preserve its receipts and rerun from a
+fresh directory; the readback rejects overlapping, incomplete, reordered
+or duplicate runs. Resolve or report nonidentical output hashes even when
+the canonical partitions match.
+
+Freeze the research scripts, original and optimized application builds and
+aligner choice before the first eligible run. Use one fresh Slurm job per
+row, after the previous one exits, on the same host; do not reuse the
+process or scientific results. Example inside the allocation:
+
+```sh
+export PYTHONPATH="$RESEARCH"
+exec python "$TOOLS/panel_run.py" "$ARCHIVE" "$PANEL/$DIR" "$PREFIX" "$METHOD" "$SIZE"
+```
+
+PREFIX contains the clean orthohmm package directory for the two software
+builds, or bin/orthofinder for the pinned OrthoFinder environment. Only
+use --famsa ABSOLUTE_PATH for a validated, frozen new-phy arm. The runner
+sets child PYTHONPATH, thread counts and CPU affinity; stage byte-identical
+inputs and a fresh Numba cache. Start timing immediately before production
+CLI creation and stop on exit. Measure all mandatory work including tool
+startup and inference, excluding file staging, validation and optional
+exports. OrthoFinder uses -t 32 -a 32 -S diamond and the full default tree
+pipeline. Its group-only arm must pass both -og and --no-fix-files:
+3.1.5 defaults fix_files to true and can enter GetOrthologues with -og
+alone. Verify cluster equality and absence of tree stages independently.
+
+For both methods report 1 s sampled cgroup anonymous memory as the primary
+resident-memory proxy, process RSS sum (shared pages may be counted more
+than once) and cgroup memory.peak (also includes cache and preparation).
+These include the small launcher. CPU is the task cgroup usage delta less
+monitor process time. Other busy cores approximate the host busy CPU
+delta minus task usage divided by elapsed time. Check affinity each sample;
+short-lived processes can escape observation. Shared-host activity is a
+reported limitation, not an exclusion. OrthoFinder log times are cumulative
+from its first timestamp, at second resolution; OrthoHMM stage times are
+internal wall seconds. Neither replaces the common external wall clock.
+
+Run panel_design.py --summarize ARCHIVE PANEL after three blocks, then
+with --blocks 6 if required. Describe within-block ratios by median, MAD
+and range. Do not treat these small shared-host samples as a significance
+test. Compare results only within size.
+
 ## Acceptance before inspecting candidate predictions
 
 Exact optimizations require identical candidate identities, scores, significant

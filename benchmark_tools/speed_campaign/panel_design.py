@@ -1,0 +1,127 @@
+"""Balanced six-arm blocks and descriptive, within-block timing contrasts."""
+import argparse
+import json
+from pathlib import Path
+from statistics import median
+
+from panel_run import METHODS, MEMORY, CORES
+from profile_cli import digest, inputs
+
+
+SIZES = (4, 8, 12)
+CONTRASTS = (("of-phy", "new-seq"), ("of-phy", "new-phy"),
+             ("base-seq", "new-seq"), ("base-phy", "new-phy"))
+
+
+def order(size, block):
+    # Williams rows. Use alternating rows in the first three blocks, and
+    # complementary rows in blocks 4-6 to cover every position if extended.
+    shift = ((0, 2, 4, 1, 3, 5)[block] + SIZES.index(size)) % 6
+    return [METHODS[(index+shift) % 6] for index in (0, 1, 5, 2, 4, 3)]
+
+
+def schedule(blocks):
+    if blocks not in (3, 6):
+        raise ValueError("Expect three initial blocks or six after extension")
+    plan = []
+    for block in range(blocks):
+        for i in range(len(SIZES)):
+            size = SIZES[(i+block) % len(SIZES)]
+            for method in order(size, block):
+                plan.append(dict(size=size, block=block+1, method=method,
+                                 directory=f"b{block+1}-{size:02d}-{method}"))
+    return plan
+
+
+def stats(values):
+    return dict(median=median(values), minimum=min(values), maximum=max(values),
+                mad=median(abs(x-median(values)) for x in values), observations=values)
+
+
+def summarize(rows):
+    keys = {(r["size"], r["block"], r["method"]): r for r in rows}
+    if len(rows) != len(keys) or not rows:
+        raise ValueError("Empty or duplicate runs")
+    blocks = sorted({r["block"] for r in rows})
+    sizes = sorted({r["size"] for r in rows})
+    if blocks not in ([1, 2, 3], [1, 2, 3, 4, 5, 6]):
+        raise ValueError("Unbalanced replicates")
+    if set(keys) != {(s, b, m) for s in sizes for b in blocks for m in METHODS}:
+        raise ValueError("Incomplete timing block")
+    results = {}
+    for size in sizes:
+        metrics, ratios = {}, {}
+        for method in METHODS:
+            values = [keys[size, b, method] for b in blocks]
+            metrics[method] = {k: stats([r[k] for r in values]) for k in
+                               ("wall_s", "cpu_s", "peak_anon_bytes", "peak_rss_bytes",
+                                "task_memory_peak_bytes", "other_busy_cores", "utilization")}
+            signatures = {tuple(r.get(k) for k in ("partition", "pairs", "events", "tree")) for r in values}
+            metrics[method]["consistent_outputs"] = len(signatures) == 1
+            for key in ("stages_elapsed_s", "stages_wall_s"):
+                if key in values[0]:
+                    metrics[method][key] = {stage: stats([r[key][stage] for r in values])
+                                            for stage in values[0][key]}
+        for ref, candidate in CONTRASTS:
+            def relative(field):
+                return [keys[size, b, ref][field] / keys[size, b, candidate][field]
+                        for b in blocks]
+            wall = stats(relative("wall_s"))
+            reversal = wall["minimum"] <= 1 <= wall["maximum"]
+            close = abs(wall["median"] - 1) <= 0.1 + 1e-12
+            memory = stats([1/x for x in relative("peak_anon_bytes")])
+            ratios[f"{ref}/{candidate}"] = dict(wall=wall, candidate_over_ref_anon=memory,
+                check_memory=ref.startswith("base-") and memory["median"] > 1.05,
+                need_three_more=len(blocks) == 3 and (reversal or close))
+        results[size] = dict(methods=metrics, contrasts=ratios)
+    return results
+
+
+def read_runs(archive, root, blocks):
+    sources = {n: inputs(archive, n)[1] for n in SIZES}
+    if not sources[4].items() < sources[8].items() < sources[12].items():
+        raise ValueError("Proteomes are not nested")
+    rows, builds, settings, jobs = [], {}, {}, set()
+    last = 0
+    for row in schedule(blocks):
+        folder = root / row["directory"]
+        def read(name):
+            return json.loads((folder / (name+".json")).read_text())
+        meta, timing, evidence = read("manifest"), read("resources"), read("validation")
+        if (meta["diagnostic"] or meta["method"] != row["method"] or meta["size"] != row["size"]
+                or meta["inputs"] != sources[row["size"]] or meta["job"] in jobs
+                or len(set(meta["cpus"])) != CORES or meta["memory_limit"] != MEMORY
+                or meta["host"].split(".")[0] != "bizon" or meta["launch_time"] < last
+                or timing["exit"] or timing["oom_kills"] or timing["affinity_violations"]
+                or timing["wall_s"] <= 0 or timing["peak_anon_bytes"] <= 0):
+            raise ValueError(f"Invalid timing receipt: {folder}")
+        if not (folder/"samples.jsonl").is_file() or not evidence["genes"] or not evidence["groups"]:
+            raise ValueError(f"Missing evidence for {folder}")
+        job = meta["job"]
+        jobs.add(job)
+        last = meta["launch_time"] + timing["wall_s"]
+        if meta["runner"] != digest(Path(__file__).with_name("panel_run.py")):
+            raise ValueError("Runner changed since measurement")
+        family = row["method"].split("-")[0]
+        if builds.setdefault(family, meta["code"]) != meta["code"]:
+            raise ValueError("Changed software in a frozen comparison")
+        signature = dict(command=[arg.replace(str(folder.resolve()), "<RUN>") for arg in meta["command"]],
+                         environment={key: val.replace(str(folder.resolve()), "<RUN>")
+                                      for key, val in meta["environment"].items()},
+                         tools=meta["tools"], host=meta["host"], kernel=meta["kernel"],
+                         model=meta["cpu_model"])
+        if settings.setdefault(row["method"], signature) != signature:
+            raise ValueError("Changed command, tools, environment or timing host")
+        rows.append(dict(**row, job=job, **timing, **evidence))
+    return rows
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--blocks", type=int, default=3, choices=(3, 6))
+    p.add_argument("--summarize", type=Path, nargs=2, metavar=("ARCHIVE", "ROOT"))
+    args = p.parse_args()
+    data = schedule(args.blocks)
+    if args.summarize:
+        data = summarize(read_runs(*args.summarize, args.blocks))
+    print(json.dumps(data, indent=2))
