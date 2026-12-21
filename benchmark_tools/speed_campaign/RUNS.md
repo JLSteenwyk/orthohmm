@@ -472,3 +472,33 @@ Not a claim of consistent wall-time benefit. Synthetic kernel_trial.py
 (96512) and narrow_stress.py (96513) matched 9212 and 20473 pairs.
 413 focused tests passed, two skipped, including guard regions and
 saturated partial groups. Retain for CLI validation (96529).
+
+### Unweighted profile construction (1d464b4c)
+
+In 96150 parse/encode, k-mer indexing and initial query profile building
+together took ~118 summed CPU seconds against >13000 in candidate filtering
+and Viterbi. Defer retaining large indexes across comparisons. Instead,
+profile the MSA-based expansion step. Use one physical core and the
+candidate_fastas directories from the frozen three- and four-proteome
+profiles, sorted by file size then name, sampling 60 midpoint quantiles.
+These are representative profile inputs, not actual expansion clusters.
+
+Run pssm_trial.py DIRECTORY NEW_JSON in the native 0ebf0a7c and 1d464b4c
+builds. Isolated four-proteome sample (96533 vs 96550): peak process RSS
+96460 vs 96436 KiB, total construction 15.81 vs 2.10 s. The original
+PSSM calculation accounted for 13.66 s. Vectorize up to 1024 columns
+at once without changing amino acid accumulation order.
+
+For paired comparisons use the new build with --repeats 2 --reference
+OLD_BUILD/orthohmm/search/msa_profile.py, alternating which runs first
+by family and repeat. All returned profile fields matched. Sum of wall
+seconds over both repeats (not CLI timings); per-family times and input
+digests in pssm_pairs.tsv.
+
+| Job | Proteomes | Columns per repeat | Old PSSM | New PSSM | Old build | New build |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 96546 | 4 | 31486 | 26.806 | 0.507 | 30.484 | 4.353 |
+| 96547 | 3 | 24102 | 20.752 | 0.446 | 22.322 | 2.147 |
+
+259 tests passed, one skipped, including masks, all 11 matrices, ties
+and multi-block inputs. Retain pending complete pipeline check 96553.
