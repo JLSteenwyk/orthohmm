@@ -3745,3 +3745,53 @@ confirmation inputs used.
 98041 passed independent readback, including the donor audit, updated
 triplets, marker files, final pair and confidence tables, partition
 and both OrthoBench scores.
+
+### Canonical QfO: distinguish recorded markers from retained files
+
+Before reading 97900, test audit_canonical_qfo.py ARCHIVE
+qread21-JOB.json on the October control (first-clean18, one physical
+core, 24 GiB). Reject 98066: an inventory based on directory contents
+alone found 51 marker inputs and 51 alignments, not the 25 recorded
+in the canonical species checkpoint. Preserve all original files.
+
+98068: all 26 extra inputs and their 26 alignments matched the
+historical p1_c1_r1 marker inventory byte for byte. Historical
+inventory SHA256 (including species products)
+9fee55de413663446a452be8d0adc652b513d8dd351b2cdf0688e2743fa0fb07.
+Require disjoint IDs, exactly the union of the two marker sets and
+no unidentified extra or missing files. Independently reconstructed
+the canonical 39292-column matrix byte for byte from the 25 selected
+alignments in checkpoint order, mapping gene tokens from the candidate
+partition to species, including gaps for missing taxa. Verified the
+25 input and alignment pairs, matrix and trees as a 53-file read-only
+projection, plus the original provenance and checkpoint. This archival
+exception does not apply to fresh inference.
+
+98068 output SHA256
+b1e8d23132f002aca11cecb87c0820581030e4f60252d0b89310142635ea57ed:
+90687327 accepted hits and all five checkpoint files validated,
+391680 seeds, 351389 candidates, 40291 merges, 5953050 reported pairs
+and canonical final partition
+35b2222cb228cd9b4fc0df2e70523a3814b197ced6c091235899e316b2c39712.
+Historical checkpoint reuse: 20528. The October scorer launch failure
+remains excluded; this is a native inference and file check only.
+
+98070 scheduled after 97900. Same audit with --run qa19-97900,
+strict full fresh tree and marker inventory, 32-core CLI control,
+trace and expansion checks. Inspect changed fields and pair comparison;
+a successful readback is not itself an equality claim. Compare only
+retained upstream products: the October run does not provide raw
+Viterbi traces or the complete original graph. Smoke tested fresh()
+with cores=4 on apol-97356: 1458013 candidates, 20495 hits, 401
+alignments, 4653 groups, 1630 pairs. 162 campaign and 67 focused
+tests passed including score changes, missing inventory, marker
+ordering and incomplete taxon occupancy.
+
+### Historical QfO all-retree_two inference completed
+
+97593 completed in 46:43 Slurm; stage_wall 2783.50 s on retained
+candidates. 24264 reconciliations and 26 markers, no reuse, 24290
+alignment commands, 40169 constraints including 11335 detached, all
+984137 genes retained, 5989800 pairs. Not an end-to-end timing.
+97594 scoring, 97665 transfer audit and 97595 YGOB started. No
+accuracy decision from counts alone.
