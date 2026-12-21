@@ -3580,3 +3580,38 @@ panel_check.validate reproduced all 1424 files. Wall 78.33 s, CPU
 Phy 64.93 s. Do not attribute differences in external inference to
 Viterbi. Clean aa190722 native-aa190722 rebuild matches candidate20
 hmm_viterbi.so SHA256 f2551ba662b81ef3674b0c7cc735ee9e87451873df8e51e25f4d2b96fe63f810.
+
+### QfO species tree sensitivity: fixed gene trees, before reconciliation constraints
+
+97959 and 97960 on the same e55ea301 as the historical-candidate
+screen; marker_topology.py CONTROL TRIAL reproduces the inventory
+and comparisons. CONTROL = ARCHIVE/benchmarks/results/
+qfo_corrected_factorial_v1/cells/p1_c1_r1/orthohmm_phylogeny,
+TRIAL = qret-97593/orthohmm_phylogeny. Read completed species-tree
+products during gene-family processing. Require the same 78 taxa, 26
+selected marker inputs and order, one placement family, 39 minimum
+core taxa, matching ungapped supermatrix residues, verified tree
+and matrix hashes. Twenty-five marker alignments differ; supermatrix
+width changes from 40035 to 41321. Rooted clades lost/added: 33/33.
+
+Count each nontrivial bipartition once using its smaller side (break
+equal sizes by sorted leaf labels). Compare named rooted species trees
+to the original FastTree splits after mapping raw species tokens by
+sorted taxon names. Of 75 unrooted internal splits per tree, 42 shared,
+33 distinct on each side: the difference cannot be explained by
+re-rooting. Shared-split median FastTree support 1.0 on both sides
+(34 vs 36 at least .95); unique-split medians .768 and .754
+(8 vs 11 at least .95). No reference species topology scored here;
+support is not a measure of orthology accuracy.
+
+97962: marker_effect.py ARCHIVE qret-97593 mark20-97962. Use the
+completed trial species tree, not any trial gene trees. Require raw
+gene trees and per-family control reconstructions against their stored
+hashes, including the full annotated reconciliation. For every
+archived reconciled family, repeat minimum-duplication-loss rooting
+and reconciliation with each species tree. Count changed files,
+root groups, pair sets and confidence assignments. Do not equate
+file changes with topology changes. Diagnostic before satellite
+membership constraints; not final reported pairs, new accuracy
+scores or eligible runtime. Keep 97593 plus scheduled scoring and
+audit independent. No default policy change based on this contrast.
