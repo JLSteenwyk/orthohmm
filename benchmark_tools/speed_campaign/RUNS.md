@@ -1552,3 +1552,97 @@ On base-3-phy-raw, N=4, all four runs agreed. Using two workers reduced
 RSS from 0.584-0.587 to 0.372 GiB but the two wall times were 4.103 and
 3.505 s vs 3.427 and 3.507 s. Keep four on this evidence. Test the
 same hypothesis at N=16 on scheduled-4-phy-raw (97065). 71 tests passed.
+
+### Isolate construction from the scoring runtime
+
+97065 (6948937e), four proteomes, expansion_trial.py as above. In
+16/8/8/16 builder order, wall times 25.958/23.103/21.852/22.615 s,
+peak summed RSS 2.204/1.348/1.355/2.192 GiB. All counts, edges and
+scores matched. Fewer workers reduce memory but the time advantage was
+inconsistent. Do not change the worker count. Keep 97067 as a separate
+32/16 control on the old build.
+
+Hypothesis: spawning workers that import the Viterbi and E-value modules
+needlessly initializes Numba for MSA construction. On a fresh interpreter,
+importing just msa_profile took RSS to 24 MiB, the original CLI to 102 MiB.
+Move the pickled function into msa_profile and defer span imports in the
+argument modules so console-script startup in spawn also stays lightweight.
+No change to scoring, profile arithmetic, worker count or scheduling.
+Test 6948937e (A) vs beca8f2c (B) using native CPU builds (identical
+pair_align, hmm_viterbi and kmer_prefilter binary hashes). No GPUs.
+
+For each job below use a fresh directory and interpreter. Use the
+corresponding package prefix on PYTHONPATH, 16 physical cores, 32 GiB,
+OMP_NUM_THREADS=16, MKL and OpenBLAS at 1, NUMBA_NUM_THREADS=4,
+NUMPY_MADVISE_HUGEPAGE=0. Run expansion_trial.py scheduled-4-phy-raw
+NEW_DIR --cores 16 --workers 16. Check result.json (excluding the
+different module digest) against the first 97065 trial. All identical:
+8294 profiles, ordered 1459858 candidate and 43684 self-score rows,
+147657 significant profile hits, 5157 edges including weights.
+
+| Job | Build | Construction wall s | CPU s | Expansion wall s | CPU s | Expansion RSS GiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 97075 | A | 7.368 | 81.532 | 22.148 | 231.517 | 2.212 |
+| 97076 | B | 6.760 | 70.513 | 20.617 | 219.744 | 1.102 |
+| 97077 | B | 7.228 | 75.712 | 21.869 | 227.738 | 1.088 |
+| 97078 | A | 14.897 | 92.359 | 31.654 | 252.395 | 2.235 |
+| 97079 | A | 9.749 | 91.172 | 24.974 | 248.005 | 2.201 |
+| 97080 | B | 7.056 | 72.795 | 21.539 | 222.863 | 1.127 |
+
+Construction is nested within expansion. Median paired expansion ratios
+B/A: wall 0.863, CPU 0.902, RSS 0.498. Single host with variable load;
+diagnostic only. Fresh three-proteome Phy CLI 97082 on four cores vs
+96735: all 1424 scientific files identical, 1458013 ordered candidates
+and raw scores, 20495 hits, all expansion fingerprints identical.
+97082 wall 123.21 s, CPU 323.36 s, 0.310 GiB peak summed RSS. Do not
+use for speed claims against other implementations.
+
+### Anonymous-memory confirmation and a rejected prefilter trial
+
+Summed RSS can charge shared libraries once per child. To check memory
+independently use builder_memory.py PROFILE NEW_DIR PREFIX_A PREFIX_B
+--cores N under Slurm. ABBA fresh expansion replays within an allocation.
+Measure maximum sampled task cgroup memory.stat anon every approximately
+100 ms, including the observer and graph reconstruction, excluding file
+cache. Check module hashes, all result fields except module identity,
+and no OOMs. Same pair of builds and environment as above. Recomputed
+all eight peaks from the samples. MiB, baseline A, lean B:
+
+| Job | Profile | N | A | B | B | A | Change in mean peaks |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 97083 | base-3-phy-raw | 4 | 300.08 | 193.80 | 193.24 | 301.48 | -35.7% |
+| 97084 | scheduled-4-phy-raw | 16 | 1241.68 | 822.84 | 835.29 | 1264.54 | -33.8% |
+
+Retain the worker change without a cap. These are expansion diagnostics,
+not whole-pipeline memory ratios or measurements at the final 32 cores.
+
+Separate scratch prefilter trial vs 6948937e: always pass the shorter
+sequence first to extend_bytes, loading that vector once per block for
+all three diagonals. Precompute a transposed 20x20 byte table and use it
+when swapping the inputs. No change to scalar fallback. Source SHA256
+dad0b7a43ae8c7c2f5bb4e6232c925ef13ca8fed9fd534987a1000f38d714b09.
+extension_stress.py 97089: all 50000 scalar comparisons passed, including
+11374 saturated cases. prefilter_trial.py: ordered IDs and offsets
+identical throughout. Median paired candidate/reference CPU ratios:
+
+| Job | Queries | Threads | Direction | Bacterial | OrthoBench |
+| --- | ---: | ---: | --- | ---: | ---: |
+| 97087 | 240 | 1 | forward | .950 | 1.255 |
+| 97088 | 480 | 4 | reverse | .937 | 1.009 |
+| 97090 | 960 | 4 | forward | .951 | .986 |
+
+Reject for now. Modest bacterial gains did not generalize consistently
+and the single-thread OrthoBench penalty was substantial.
+
+### Worker change validation (beca8f2c)
+
+141 targeted tests. Clean checkout, portable CPU kernels and local
+test.coverage (97085): 1861 unit tests passed, 3 skipped, 21 integration
+tests passed, 5955/6468 lines (92.07%). Research suite: 71 passed.
+Portable sequence-only bacteria CLI on four cores (97086) vs native
+one core (97011, 6948937e): compare_profiles.py parity-97011
+parity-97086 --require-raw agreed on all nine comparisons and all eight
+output files. Portable batch_viterbi_c scored 1458013 search candidates
+and 113078 expansion rows; no SIMD multipair backend in this run.
+32-core follow-up for builder_memory.py, same four-proteome profile,
+128 GiB, Slurm 97099 after the pre-existing 97067 count trial.
