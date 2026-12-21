@@ -934,6 +934,35 @@ def apply_satellite_membership_constraints(
     return refined, audit
 
 
+def _write_pair_tables(directory, pairs, confidence, gene_species):
+    """Stream both tables in the same order without buffering all rows."""
+    plain = directory / "orthohmm_pairwise_orthologs.tsv"
+    detailed = directory / "orthohmm_pairwise_orthologs_confidence.tsv"
+    plain_tmp = plain.with_suffix(".tsv.tmp")
+    detailed_tmp = detailed.with_suffix(".tsv.tmp")
+    try:
+        with plain_tmp.open("w", encoding="utf-8") as left, detailed_tmp.open(
+            "w", encoding="utf-8"
+        ) as right:
+            header = "gene_a\tspecies_a\tgene_b\tspecies_b"
+            left.write(header + "\n")
+            right.write(header + "\tconfidence\n")
+            if not pairs:
+                # The original writer emits one blank row for empty tables.
+                left.write("\n")
+                right.write("\n")
+            for pair in sorted(pairs):
+                a, b = pair
+                row = "\t".join((a, gene_species[a], b, gene_species[b]))
+                left.write(row + "\n")
+                right.write(row + "\t" + confidence[pair] + "\n")
+        os.replace(plain_tmp, plain)
+        os.replace(detailed_tmp, detailed)
+    finally:
+        plain_tmp.unlink(missing_ok=True)
+        detailed_tmp.unlink(missing_ok=True)
+
+
 def _write_stage_outputs(
     outcomes: Sequence[FamilyOutcome],
     cluster_path: Path,
@@ -1027,36 +1056,7 @@ def _write_stage_outputs(
         phylogeny_directory / "orthohmm_root_hogs.tsv",
         "root_hog\tsource_family\tgenes\n" + "\n".join(root_rows) + "\n",
     )
-    pair_rows = [
-        "\t".join(
-            (gene_a, gene_species[gene_a], gene_b, gene_species[gene_b])
-        )
-        for gene_a, gene_b in sorted(pairs)
-    ]
-    _atomic_write(
-        phylogeny_directory / "orthohmm_pairwise_orthologs.tsv",
-        "gene_a\tspecies_a\tgene_b\tspecies_b\n"
-        + "\n".join(pair_rows)
-        + "\n",
-    )
-    confidence_rows = [
-        "\t".join(
-            (
-                gene_a,
-                gene_species[gene_a],
-                gene_b,
-                gene_species[gene_b],
-                pair_confidence[(gene_a, gene_b)],
-            )
-        )
-        for gene_a, gene_b in sorted(pairs)
-    ]
-    _atomic_write(
-        phylogeny_directory / "orthohmm_pairwise_orthologs_confidence.tsv",
-        "gene_a\tspecies_a\tgene_b\tspecies_b\tconfidence\n"
-        + "\n".join(confidence_rows)
-        + "\n",
-    )
+    _write_pair_tables(phylogeny_directory, pairs, pair_confidence, gene_species)
     _atomic_write(
         phylogeny_directory / "orthohmm_reconciliation_nodes.tsv",
         "source_family\tnode_id\tparent_node_id\tevent\tspecies_tree_node\t"
