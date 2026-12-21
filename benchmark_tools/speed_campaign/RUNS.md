@@ -3892,3 +3892,35 @@ claimed. Terminal-indel trial separate. No reserved seeds examined.
 ARCHIVE canon-exact-97596 protected22-98103 --retree canon-retree_two-97597.
 97705 also waits for 98103 to maintain sequential 32-core inference.
 170 campaign and 75 focused tests passed.
+
+### Terminal validation and fresh QfO scoring design
+
+98042 completed; 98044 independent readback passed. Run
+summarize_protected.py spm21-98042 --terminal-indels. All 14 cases
+completed. Auto vs marker-protected mean precision .99637711 vs
+.99633088, recall .88552207 vs .88547587, F1 .92713278 vs .92708657.
+Uneven_taxa_20261102 changed from 1545 TP, 0 FP, 1 FN to 1544 TP,
+1 FP, 2 FN, matching all-retree_two. Remaining 13 tied. No conditions
+crossed the review threshold. Supporting result only.
+
+Fresh QfO comparison is against fresh canonical auto, **not** against
+the historical-candidate replay used in preliminary screening.
+98155 after 98070: first-clean18, 8 cores, 128 GiB, offline
+score_canonical_qfo.py ARCHIVE qa19-97900 qcan23-98155. 98170
+independent 1-core repeat with --readback qcanread23-98170.json.
+Each under a separate Slurm allocation for a new preflight namespace.
+Require the 32-core, 78-input reference, no direct, remapped or species
+tree checkpoint hits, build identity, complete search and family audit,
+unchanged submission after mapping, native endpoint and conversion
+checks. Scoring is outside inference timings.
+
+For a qualifying protected trial use the same CLI with a fresh destination
+and --protected TRIAL --control-scores qcan23-98155. Repeat with --readback
+NEW_FILE. Verify reference, upstream equivalence, marker identity and trial
+commands, independently join functional records and compare endpoints
+against the canonical control. Readback has no new FAS sampling.
+
+174 campaign and 79 focused tests passed. Confirmed first-clean18
+import path in a new process and that the full fresh() reference record
+round-trips through JSON on apol-97356 with 4 cores. No QfO score from
+that test.
