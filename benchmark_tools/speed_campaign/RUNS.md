@@ -1171,3 +1171,52 @@ Applied validate() separately to three-proteome Phy 96735, 96819, 96846,
 96857 and 96874. All 1424 selected files per run matched (aggregate
 3cc51bc78cf19f2cd88d499dda797a0e28e43a03019476489b8633e897d2e654).
 These development runs are not eligible for the formal timing panel.
+
+Results (alignment_96893.tsv). All 48 completed in each arm; sums of
+individual elapsed seconds, not pipeline time. Lost and gained pairs
+refer to --auto, not to truth.
+
+| MAFFT | Align | Tree | Changed groups (families) | Changed pairs (families) | Lost / gained |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| auto | 222.66 | 60.90 | 0 | 0 | 0/0 |
+| localpair, 2 iterations | 237.52 | 60.19 | 1 | 3 | 34/85 |
+| retree 2, 2 iterations | 104.43 | 60.97 | 4 | 13 | 183/158 |
+
+Do not force localpair: the largest sampled family took 95.94 vs
+30.62 s with --auto, which uses a different strategy there. Retree 2
+warrants broader accuracy screening, not promotion.
+
+### MAFFT startup and duplicate work
+
+Three, four and twelve proteomes: use 96874, 96150 and archived run_24
+respectively. Hash every candidate_fastas/*.faa under orthohmm_phylogeny
+and under species_tree_inference. All 201, 3951, 8681 gene-family
+inputs unique within each panel and no matches among 200 markers per
+panel; same result comparing sorted sequence multisets without IDs or
+line breaks. No within-run alignment cache warranted on this evidence.
+
+Single-core exploratory diagnostics Family0028200: 96906 shortened PATH
+and 96908 also set LC_ALL=C and cleared LD_LIBRARY_PATH (four ABBA
+pairs per experiment, identical output, variable elapsed times). Do not
+override user tool paths. 96907 strace -c -f with --quiet reported 142
+execve calls (37 unsuccessful); 96909 captured the MAFFT helper argv
+for --auto --thread 1 --anysymbol. Hypothesis: avoid starting the shell
+and utilities without changing the actual MAFFT alignment algorithm.
+96910 failed before any pair completed using pipes; retry with seekable
+files, the same as the wrapper. No failed observation included.
+
+mafft_launch_trial.py CANDIDATE_FASTAS NEW_DIR --count N, one core, same
+host settings as 96893. Alternate which runs first; size midpoints then
+restrict to plain token inputs with 3-99 sequences of <3000 residues
+(first --auto branch). launch_pairs.tsv contains paired receipts. Compare
+bytes, names, widths and input residues; totals in seconds:
+
+| Job | Input | Eligible / N | Auto wall / CPU | Direct wall / CPU |
+| --- | --- | ---: | ---: | ---: |
+| 96912 | 96874 | 24/24 | 30.41 / 29.75 | 14.37 / 13.65 |
+| 96913 | run_24 | 47/48 | 182.59 / 180.10 | 151.44 / 149.00 |
+
+All 71 byte-identical. Only a diagnostic of launch overhead on this
+specific MAFFT 7.525 installation. Do not ship hard-coded internal
+options or extrapolate these ratios to full inference. Standard MAFFT
+remains the reference.
