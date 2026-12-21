@@ -1,7 +1,10 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from replay_ygob import assess
+from audit_transfer import check_scores
+from replay_ygob import assess, HOGS
 
 
 class YgobChecks(unittest.TestCase):
@@ -27,3 +30,22 @@ class YgobChecks(unittest.TestCase):
         with patch("replay_ygob.enumerated_counts", return_value=dict(tp=1, fp=0, fn=1)):
             with self.assertRaisesRegex(ValueError, "enumeration"):
                 assess(self.groups, self.pillars, self.genes)
+
+    def test_rescore_root_hogs_and_reject_stale_assessment(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            hogs = root/"orthohmm_phylogeny"/HOGS
+            hogs.parent.mkdir()
+            header = "root_hog\tsource_family\tgenes\n"
+            hogs.write_text(header+"h1\tf\ta,b,c,x\nh2\tf\td\n")
+            before = dict(metrics=dict(f1=1., precision=1., recall=1.))
+            args = ("ygob", root, dict(before=before), (self.pillars, self.genes))
+            scores = check_scores(*args, create=True)
+            self.assertEqual(scores, check_scores(*args))
+            self.assertAlmostEqual(scores["delta"]["f1"], -.6)
+            hogs.write_text(header+"h1\tf\ta,b,x\nh2\tf\tc,d\n")
+            with self.assertRaisesRegex(ValueError, "differs"):
+                check_scores(*args)
+            hogs.write_text(header+"h1\tf\ta,b\nh2\tf\tc,d\n")
+            with self.assertRaisesRegex(ValueError, "universe"):
+                check_scores(*args)

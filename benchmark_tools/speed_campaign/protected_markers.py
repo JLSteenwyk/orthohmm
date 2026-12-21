@@ -10,24 +10,27 @@ from evaluate_replay import assessment, compare_pairs, gene_species
 from panel_check import partition_hash
 from profile_cli import digest, pin_cores
 from replay_orthobench import check_source, MERGES, score_orthobench
-from replay_qfo import (PhylogenyConfig, phy, preflight, replay_evidence, validate_partition,
+from replay_qfo import (PhylogenyConfig, phy, replay_evidence, validate_partition,
                         write_json)
+import replay_three
 
 TREE = "orthohmm_phylogeny"
 PREDICTION = "orthohmm_working_res/orthohmm_edges_clustered.txt"
 
 
 def prepare(archive, panel, donor, pilot):
+    reference = []
     if panel == "orthobench":
         source, original, files, candidate, constraints = check_source(archive)
         control = original/TREE
         audit = audit_family_replay.audit(archive, donor, "retree_two", pilot)
         receipt = dict(files=files, candidate={"sha256": digest(candidate)}, merges=MERGES)
     else:
-        receipt, control, source, constraints = preflight(archive, "marker_check")
+        receipt, control, source, constraints, *reference = audit_transfer.preflight(
+            archive, panel, "marker_check")
         candidate = Path(receipt["candidate"]["path"])
         audit = audit_transfer.audit(archive, panel, donor, "retree_two", pilot)
-    return receipt, control, source, candidate, constraints, audit
+    return receipt, control, source, candidate, constraints, audit, reference
 
 
 def copy_raw(donor, trees):
@@ -100,7 +103,7 @@ def validate(control, donor, trees, species):
 
 def run(archive, panel, donor, pilot, out, readback):
     cpus = pin_cores(1 if readback else 4)
-    receipt, control, source, candidate, constraints, audit = prepare(archive, panel, donor, pilot)
+    receipt, control, source, candidate, constraints, audit, reference = prepare(archive, panel, donor, pilot)
     files = receipt["files"]
     prediction = out/PREDICTION
     trees = out/TREE
@@ -133,18 +136,22 @@ def run(archive, panel, donor, pilot, out, readback):
         if scores[0]["references"] != scores[1]["references"] or scores[0]["details"]["refogs"] != 70:
             raise ValueError("OrthoBench reference mismatch")
         result["orthobench"] = assessment(*(s["details"] for s in scores))
+    elif panel in ("three", "ygob"):
+        if panel == "three" and not readback:
+            replay_three.score_three_kingdoms(archive, prediction, out)
+        result[panel] = audit_transfer.check_scores(panel, out, receipt, reference, create=not readback)
     if not readback:
         write_json(out/"replay.json", result)
     if read(out/"replay.json") != result:
         raise ValueError("Different diagnostic results")
-    print({k:result[k] for k in ("summary", "versus_auto", "versus_retree_two", "orthobench")
+    print({k:result[k] for k in ("summary", "versus_auto", "versus_retree_two", panel)
            if k in result})
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
-    parser.add_argument("panel", choices=("orthobench", "qfo"))
+    parser.add_argument("panel", choices=("orthobench", "qfo", "ygob", "three"))
     for key in ("donor", "pilot", "out"):
         parser.add_argument(key, type=Path)
     parser.add_argument("--readback", action="store_true")

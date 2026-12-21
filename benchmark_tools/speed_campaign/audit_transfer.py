@@ -70,15 +70,28 @@ def compare_settings(before, after):
             raise ValueError("Changed marker assignment: "+key)
 
 
-def audit(archive, panel, folder=None, arm=None, pilot=None):
+def preflight(archive, panel, qfo_label="transfer_check"):
     if panel == "qfo":
-        receipt, old, source, _ = replay_qfo.preflight(archive, "transfer_check")
-    elif panel == "three":
-        receipt, old, source, _, universe, reference = replay_three.preflight(archive)
-    elif panel == "ygob":
-        receipt, old, source, *_ = replay_ygob.preflight(archive)
-    else:
-        raise ValueError("Unknown transfer panel")
+        return replay_qfo.preflight(archive, qfo_label)
+    if panel == "three":
+        return replay_three.preflight(archive)
+    if panel == "ygob":
+        return replay_ygob.preflight(archive)
+    raise ValueError("Unknown transfer panel")
+
+
+def check_scores(panel, folder, receipt, reference, *, create=False):
+    scorer = {"three": replay_three, "ygob": replay_ygob}[panel]
+    scores = scorer.assessment(folder, receipt, *reference)
+    if create:
+        replay_qfo.write_json(folder/"assessment.json", scores)
+    if scores != read(folder/"assessment.json"):
+        raise ValueError(f"{panel} score differs from replay")
+    return scores
+
+
+def audit(archive, panel, folder=None, arm=None, pilot=None):
+    receipt, old, source, _, *reference = preflight(archive, panel)
     candidate = Path(receipt["candidate"]["path"])
     clusters = {f"Family{i:07d}": genes for i, genes in enumerate(phy._read_clusters(candidate))}
     species = gene_species(source, receipt["files"])
@@ -111,11 +124,8 @@ def audit(archive, panel, folder=None, arm=None, pilot=None):
                   changed_alignments=differences(old_aligned, aligned),
                   same_species_topology=clades == old_clades,
                   pairs=compare_pairs(old, trees, species))
-    if panel == "three":
-        scores = replay_three.assessment(folder, receipt, universe, reference)
-        if scores != read(folder/"assessment.json"):
-            raise ValueError("Three Kingdoms score differs from replay")
-        result["busco"] = scores
+    if panel in ("three", "ygob"):
+        result["busco" if panel == "three" else "ygob"] = check_scores(panel, folder, receipt, reference)
     return result
 
 

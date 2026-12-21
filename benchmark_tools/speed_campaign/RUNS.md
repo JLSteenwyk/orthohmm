@@ -4062,3 +4062,42 @@ unknown. 97600/97599/98104 canceled by dependency. Fresh diagnostic
 PYTHONFAULTHANDLER=1, otherwise same build and exact policy. Not
 timing eligible. 98211/98212/98213 replace those audits using this
 fresh reference. 98089 waits for 98210 to avoid 32-core overlap.
+
+### Supporting transfer tests for unchanged marker strategy
+
+Use the procedure for 98048 on align-e55ea301 with this research
+checkout. No use of excluded YGOB 97595. Four cores/64 GiB, one
+core readback with --readback. Queued conditional on donor audits:
+
+- 98218/98220 after 98090: protected_markers.py ARCHIVE ygob
+  yret22-98089 spol-97110/manifest.json pygob25-98218
+- 98219/98221 after 97706: protected_markers.py ARCHIVE three
+  tkret-97705 spol-97110/manifest.json pthree25-98219
+
+Recompute YGOB root-HOG projections, check the full prediction universe,
+independently enumerate scored pairs, and reject stale donor or new
+assessments. For Three Kingdoms rerun the archived scorer on cluster
+membership and independently reconstruct counts over BUSCO reference
+genes only. Scores relative to historical Phy on historical candidate
+families, never proposed for timing or tuning. 181 campaign and 111
+overlapping focused tests passed, including pinned package selection.
+
+### Historical QfO all-retree_two screen
+
+97594 complete; 97803 qcov-97803.json completed. Same retained
+historical candidates as 97593, not a fresh search. Submitted
+5989800 cross-species pairs vs 5959560 corrected reference-run
+pairs. Native endpoints and deltas (fractions vs MAFFT auto):
+
+| Test | Precision | Recall | F1 | dP | dR | dF1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| VGNC | .99928829 | .82130024 | .90159385 | -.00005090 | -.00012534 | -.00009624 |
+| SwissTrees | .95564395 | .74270882 | .83582775 | .00046720 | .00336756 | .00231453 |
+| TreeFam-A | .95958048 | .46013411 | .62200630 | .00047032 | .00767005 | .00714260 |
+
+Neither primary QfO F1 breached the margin. Retain the small VGNC
+loss for review. GO .49023837 (84626 vs 84211 scored; 79310 shared);
+EC .96604433 (115518 vs 117460; 106855 shared). No shared serialized
+pair score changed. FAS .76292370, unseeded; just 4682 shared among
+172303 vs 175357 sampled pairs. No functional superiority inference.
+These are not results for protected markers or a new default.

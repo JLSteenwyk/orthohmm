@@ -18,7 +18,7 @@ class TransferImports(unittest.TestCase):
             tools = Path(__file__).resolve().parent
             env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(package.parent),
                        str(tools.parents[1]), os.environ.get("PYTHONPATH", "")]))
-            for script in ("replay_ygob", "replay_three", "replay_qfo"):
+            for script in ("replay_ygob", "replay_three", "replay_qfo", "protected_markers"):
                 with self.subTest(script=script):
                     cmd = f"import {script}; from replay_qfo import phy; print(phy.__file__)"
                     result = subprocess.check_output([sys.executable, "-c", cmd],

@@ -2,6 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from audit_transfer import check_scores
 from replay_three import assess, assessment, CLUSTERS, PHY
 from benchmark_tools.audit_three_kingdoms_pair_counts import count
 
@@ -50,8 +51,11 @@ F-score : 1.0000
         score.write_text(report)
         receipt = dict(before={PHY:self.before})
         result = assessment(self.root, receipt, self.genes, self.reference)
+        args = ("three", self.root, receipt, (self.genes, self.reference))
+        self.assertEqual(check_scores(*args, create=True), result)
+        self.assertEqual(check_scores(*args), result)
         self.assertAlmostEqual(result["delta"]["f_score"], 5/7)
         self.assertEqual(result["delta"]["true_positive_gene_pairs"], 3)
         score.write_text(report.replace("TP gene pairs : 4", "TP gene pairs : 3"))
         with self.assertRaisesRegex(ValueError, "count mismatch"):
-            assessment(self.root, receipt, self.genes, self.reference)
+            check_scores(*args)

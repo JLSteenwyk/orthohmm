@@ -64,6 +64,13 @@ def preflight(root):
     return receipt, original, source, constraints, pillars, universe
 
 
+def assessment(folder, receipt, pillars, universe):
+    groups = read_predictions(folder/"orthohmm_phylogeny"/HOGS, "root_hogs")
+    after = assess(groups, pillars, universe)
+    delta = {k:v-receipt["before"]["metrics"][k] for k,v in after["metrics"].items()}
+    return dict(after=after, delta=delta)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive", type=Path)
@@ -88,10 +95,9 @@ def main():
                    alternative=("kalign", str(args.kalign.resolve(strict=True))) if args.kalign else None)
     write_json(out/"replay.json", replay)
     verify_replay(out, replay)
-    after = assess(read_predictions(out/"orthohmm_phylogeny"/HOGS, "root_hogs"), pillars, universe)
-    delta = {k:v-receipt["before"]["metrics"][k] for k,v in after["metrics"].items()}
-    write_json(out/"assessment.json", dict(after=after, delta=delta))
-    print(after, delta)
+    result = assessment(out, receipt, pillars, universe)
+    write_json(out/"assessment.json", result)
+    print(result)
 
 
 if __name__ == "__main__":
