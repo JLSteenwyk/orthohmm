@@ -24,6 +24,10 @@ BASE = "376c0a706d7129a04faeef876ac1c3a993a8e10d"
 def check_history(manifest, expected):
     if set(RESERVED).intersection(expected):
         raise ValueError("Prior seed collision")
+    check_panel(manifest, expected)
+
+
+def check_panel(manifest, expected):
     if manifest.get("seeds", list(expected)) != list(expected):
         raise ValueError("Changed historical seeds")
     for key, conditions in (("simulation_runs", set(CONDITIONS)),

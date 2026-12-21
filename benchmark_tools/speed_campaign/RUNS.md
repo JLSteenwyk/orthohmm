@@ -2913,3 +2913,24 @@ to the corresponding audit. Require both transfer audit and endpoint
 readback before interpreting alternative-policy scores. No inference
 reused from the historical trees. 118 campaign tests passed and 34
 focused tests also passed using e55ea301.
+
+### Paired input audit: development data only
+
+97675 then 97681, one physical core, graph10 environment. Run
+audit_simulation_inputs.py ARCHIVE/benchmarks/work/publication_variable_simulation_panel_v2
+806aa1e5f6976c323ff2f6641dd88e25264e7417749e7d77565294666aee776b
+NEW_INVENTORY.json --development. Recheck all T/G history pairs and
+execution outputs via verify_inputs. Both inventories SHA256
+cb6337afe0ce151c34b924980bda7597b78555763429ccb4a9c413fcf82f506b.
+20 history pairs, all 70 cases ready. Across cases, 508 proteome files,
+51,241 sequence records, lengths 101-500, 163,527 truth pairs. These
+counts include repeated histories and projected subsets. Not independent
+observations. No methods scored here.
+
+The initial development check used check_history, which correctly
+refuses reserved labels in older panels but would also refuse those
+labels in the intended confirmation panel. Separated check_panel
+(structure and simulator parameter labels) from the older-panel
+collision check. 97681 repeated the inventory on this revision.
+Tested the distinction using label-only records, no reserved lengths
+or datasets created. 120 campaign tests passed.

@@ -356,6 +356,25 @@ and --evidence PANEL/confirmation/execution/LABEL. Then run
 verify_simulation_histories.py with the same panel, manifest and checksum
 and a fresh --output. Recheck the timing freeze before inference.
 
+Run the post-generation input readback with the research Python:
+
+```sh
+python "$TOOLS/audit_simulation_inputs.py" "$PANEL/confirmation" "$MANIFEST_SHA256" "$PANEL/confirmation-inputs.json"
+```
+
+Use the original materialization checksum, not a newly computed replacement.
+Keep the printed inventory digest. Require all 40 native generations and
+their output receipts, all 20 within-seed history comparisons and all 70
+dataset records. Verify length assignment hashes against the manifest
+and recompute the expected length of every extant sequence, including
+the derived datasets. Check family membership and truth pair endpoints
+against the actual sequence inputs. A missing native case fails the audit.
+If a derived projection is explicitly inapplicable in the verified
+generation evidence, retain the reason in the inventory, omit it from
+both arms and report the denominator. Never redraw or impute that case.
+The --development switch only accepts the original variable-length v2
+manifest; it cannot switch off the freeze check on the confirmation panel.
+
 ## Previous evidence and decisions
 
 - PERFORMANCE_OPTIMIZATION.md: numeric graph processing and pre-IPC filtering
