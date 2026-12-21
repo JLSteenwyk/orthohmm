@@ -1,4 +1,4 @@
-"""Verify QfO and YGOB family replays against their fixed input archives."""
+"""Verify transfer family replays against their fixed input archives."""
 import argparse
 import json
 from pathlib import Path
@@ -10,6 +10,7 @@ from evaluate_replay import (check_result, compare_pairs, gene_species, pair_row
 from panel_check import family_files, partition_hash
 from profile_cli import digest
 import replay_qfo
+import replay_three
 import replay_ygob
 
 
@@ -72,8 +73,12 @@ def compare_settings(before, after):
 def audit(archive, panel, folder=None, arm=None, pilot=None):
     if panel == "qfo":
         receipt, old, source, _ = replay_qfo.preflight(archive, "transfer_check")
-    else:
+    elif panel == "three":
+        receipt, old, source, _, universe, reference = replay_three.preflight(archive)
+    elif panel == "ygob":
         receipt, old, source, *_ = replay_ygob.preflight(archive)
+    else:
+        raise ValueError("Unknown transfer panel")
     candidate = Path(receipt["candidate"]["path"])
     clusters = {f"Family{i:07d}": genes for i, genes in enumerate(phy._read_clusters(candidate))}
     species = gene_species(source, receipt["files"])
@@ -106,13 +111,18 @@ def audit(archive, panel, folder=None, arm=None, pilot=None):
                   changed_alignments=differences(old_aligned, aligned),
                   same_species_topology=clades == old_clades,
                   pairs=compare_pairs(old, trees, species))
+    if panel == "three":
+        scores = replay_three.assessment(folder, receipt, universe, reference)
+        if scores != read(folder/"assessment.json"):
+            raise ValueError("Three Kingdoms score differs from replay")
+        result["busco"] = scores
     return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
-    parser.add_argument("panel", choices=("qfo", "ygob"))
+    parser.add_argument("panel", choices=("qfo", "ygob", "three"))
     parser.add_argument("--folder", type=Path)
     parser.add_argument("--arm", choices=tuple(POLICIES))
     parser.add_argument("--pilot", type=Path)

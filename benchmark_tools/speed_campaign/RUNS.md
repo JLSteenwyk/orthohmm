@@ -2972,3 +2972,60 @@ points (69/70 below -.5); precision -4.113 to +2.034 (69/70 below
 -.5); recall -1.635 to -.933 (all below -.5). Reproduced the earlier
 Kalign and retree_two ranges. Diagnostic sensitivity, not confidence
 bounds. Tests: 121 campaign and 35 replay-environment tests passed.
+
+### Expansion memory and timing monitor readback
+
+97067, 32-core expansion_trial.py scheduled-4-phy-raw pool-97067
+--cores 32, folded 6948937e, 32/16/16/32 builder processes. Wall
+11.822/10.639/10.785/11.592 s, builder wall 5.216/4.382/4.337/4.975 s,
+expansion peak process-tree RSS 3.837/2.164/2.184/3.857 GiB. Fewer
+builders helped on this old build but do not extrapolate to the
+current workers or larger panels.
+
+97099, builder_memory.py scheduled-4-phy-raw anon-97099 folded
+slim-builder --cores 32. All 32 builders, ABBA, 6948937e vs beca8f2c.
+Peak sampled anonymous memory 1.978/1.196/1.168/2.007 GiB. Median
+reduction 40.7% in this isolated replay. Expansion wall seconds
+11.288/11.344/10.855/11.112, not a reliable runtime gain. All eight
+result.json records identical with workers and source fields removed:
+8,294 profiles, 1,459,858 candidates, 147,657 hits, 5,157 profile
+edges, both ordered score digests and weighted edge arrays identical.
+
+97126 pilot-new-seq-97126 completed. Rechecked panel_design.recheck
+and recheck_resources against the three bacterial inputs and eight
+samples; matched panel_run.py digest, 32 unique CPU IDs, 128 GiB limit,
+6,432 genes, 4,644 groups and eight scientific files. 6.732 wall s,
+53.167 CPU s, 776,159,232 peak anonymous bytes, no affinity or OOM
+violations. 73.54 outside busy core equivalents, including 4.11 on
+SMT siblings. Bacterial diagnostic only, never timing-panel eligible.
+
+### Three Kingdoms supporting transfer
+
+Use the same e55ea301 replay environment as QfO, fixed-candidate
+screen only. 97694 replay_three.py ARCHIVE tkcheck-97694 --preflight
+and 97695 audit_transfer.py ARCHIVE three (one physical core each).
+Verified 12 input proteomes, 443,217 proteins, 143,382 candidate
+families, 21,444 constraints, 18,458 reconciled trees, 28 marker
+alignments, 1,253,269 inferred ortholog pairs. Tree inventory SHA256
+bbe183d53ae1d3e4576c4a2ea97d0416693d9759ab1fdb2e8f0b57339951a799;
+alignments a16cc82b6aef5a77e578444203bf55765a5b0df33a6ec0fbe0c7de2cd8b59919.
+
+Verified archived Seq and Phy partitions against their native outputs,
+the historical panel and score files. 97698 reran score_three_kingdoms
+on each archived orthogroups.txt; pair enumeration agreed with the
+independent partition-intersection counts including all denominators.
+
+| Archive | TP | FP | FN | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Seq | 5176 | 0 | 2176 | 1 | .704026 | .826309 |
+| Phy | 5685 | 0 | 1667 | 1 | .773259 | .872133 |
+
+Only co-membership among 2,035 reference genes in 255 BUSCO groups,
+all represented. Zero FP here does not imply genome-wide precision.
+Use no reference-specific tuning or ranking based on these markers.
+
+Queued 97705 after 97597: replay_three.py ARCHIVE tkret-97705
+--retree-two, 32 cores, 128 GiB. 97706 after successful replay:
+audit_transfer.py ARCHIVE three --folder tkret-97705 --arm retree_two
+--pilot spol-97110/manifest.json. Require both score and family checks.
+123 campaign tests and 37 replay-environment tests passed.
