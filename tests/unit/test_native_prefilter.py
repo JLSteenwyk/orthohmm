@@ -11,8 +11,8 @@ import pytest
 from orthohmm.search import prefilter
 
 
-@pytest.fixture(scope="module")
-def compiled(tmp_path_factory):
+@pytest.fixture(scope="module", params=["portable", "native"])
+def compiled(tmp_path_factory, request):
     compiler = shutil.which("gcc")
     if sys.platform != "linux" or compiler is None:
         pytest.skip("Native regression requires Linux GCC/OpenMP")
@@ -31,12 +31,13 @@ def compiled(tmp_path_factory):
     #define malloc(n) (fail() ? NULL : malloc(n))
     #include "kmer_prefilter.c"
     int32_t score(uint8_t *q, int32_t nq, uint8_t *t, int32_t nt, int8_t *m) {
-        int8_t scores[256 * 256];
+        int8_t scores[SCORE_BYTES];
         prepare_scores(scores, m);
         return ungapped_extend_3diag(q, nq, t, nt, scores);
     }
     """
-    subprocess.run([compiler, "-O3", "-shared", "-fPIC", "-fopenmp", "-I", str(directory),
+    flags = ["-march=native"] if request.param == "native" else []
+    subprocess.run([compiler, "-O3", *flags, "-shared", "-fPIC", "-fopenmp", "-I", str(directory),
                     "-x", "c", "-", "-o", str(output)], input=wrapper, text=True, check=True)
     return output
 
@@ -155,3 +156,26 @@ def test_extension_long_runs(extension, value, expected):
     matrix = np.full((20, 20), value, dtype=np.int8)
     assert extension(query.ctypes.data, 1000, query.ctypes.data, 1000,
                      matrix.ctypes.data) == expected
+
+
+def test_extension_block_boundaries(extension):
+    rng = np.random.default_rng(23041)
+    matrix = rng.integers(-8, 7, (20, 20), dtype=np.int8)
+    alphabet = np.array([*range(21), 21, 31, 64, 128, 255], dtype=np.uint8)
+    for n in range(63, 257):
+        q = rng.choice(alphabet, size=n)
+        t = rng.choice(alphabet, size=320-n//2)
+        for a, b in ((q, t), (t, q)):
+            actual = extension(a.ctypes.data, len(a), b.ctypes.data, len(b), matrix.ctypes.data)
+            assert actual == reference(a, b, matrix)
+
+
+@pytest.mark.parametrize("peak", [126, 127, 128, 254])
+def test_extension_carry_and_reset(extension, peak):
+    q = np.zeros(512, dtype=np.uint8)
+    t = np.ones_like(q)
+    t[59:59+peak] = 0
+    t[-120:] = 0
+    matrix = np.full((20, 20), -128, dtype=np.int8)
+    matrix[0, 0] = 1
+    assert extension(q.ctypes.data, len(q), t.ctypes.data, len(t), matrix.ctypes.data) == peak

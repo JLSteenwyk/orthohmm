@@ -21,6 +21,20 @@
 #include <string.h>
 #include <omp.h>
 
+#if defined(__AVX512VBMI__) && defined(__AVX512BW__)
+#include <immintrin.h>
+#define VECTOR_EXTENSION 1
+#else
+#define VECTOR_EXTENSION 0
+#endif
+
+enum {
+    BYTE_TABLE = 256 * 256,
+    /* The final vector lookup reads 128 bytes starting at row 18. */
+    PACKED_TABLE = VECTOR_EXTENSION * (18 * 20 + 128),
+    SCORE_BYTES = BYTE_TABLE + PACKED_TABLE
+};
+
 void prefilter_set_num_threads(int32_t n) {
     omp_set_num_threads(n);
 }
@@ -91,6 +105,10 @@ static void prepare_scores(int8_t* scores, const int8_t* matrix) {
     memset(scores, -4, 256 * 256);
     for (int i = 0; i < 20; i++)
         memcpy(scores + 256 * i, matrix + 20 * i, 20);
+#if VECTOR_EXTENSION
+    memcpy(scores + BYTE_TABLE, matrix, 400);
+    memset(scores + BYTE_TABLE + 400, 0, PACKED_TABLE - 400);
+#endif
 }
 
 static inline int32_t extend_step(int32_t score, int8_t value) {
@@ -119,11 +137,88 @@ static inline int32_t extend_interleaved(
     return last > best ? last : best;
 }
 
+#if VECTOR_EXTENSION
+
+/* Parallel prefix scan of the ungapped local score. Each lane carries
+ * the sum and best nonnegative suffix for a segment ending at that lane.
+ * Negative saturation erases any incoming score below 127. Positive
+ * saturation of a local score triggers a full-width retry. */
+static inline __m512i scan_scores(__m512i value, __m512i incoming) {
+    const __m512i lanes = _mm512_set_epi64(
+        0x3f3e3d3c3b3a3938, 0x3736353433323130, 0x2f2e2d2c2b2a2928, 0x2726252423222120,
+        0x1f1e1d1c1b1a1918, 0x1716151413121110, 0x0f0e0d0c0b0a0908, 0x0706050403020100);
+    __m512i best = _mm512_max_epi8(value, _mm512_setzero_si512());
+    #pragma GCC unroll 6
+    for (int n = 1; n < 64; n *= 2) {
+        __m512i idx = _mm512_sub_epi8(lanes, _mm512_set1_epi8(n));
+        __mmask64 valid = UINT64_MAX << n;
+        __m512i left = _mm512_maskz_permutexvar_epi8(valid, idx, best);
+        __m512i sum = _mm512_maskz_permutexvar_epi8(valid, idx, value);
+        best = _mm512_max_epi8(best, _mm512_adds_epi8(value, left));
+        value = _mm512_adds_epi8(value, sum);
+    }
+    return _mm512_max_epi8(best, _mm512_adds_epi8(value, incoming));
+}
+
+static inline __m512i extension_values(__m512i q, __m512i t, const int8_t* matrix) {
+    /* Each two-register lookup fits six complete rows. Select the
+     * corresponding group by query residue, masking unknowns last. */
+    static const uint8_t row_offset[64] = {
+        0,20,40,60,80,100, 0,20,40,60,80,100, 0,20,40,60,80,100, 0,20
+    };
+    __m512i base = _mm512_permutexvar_epi8(q, _mm512_loadu_si512(row_offset));
+    __m512i idx = _mm512_add_epi8(base, t);
+    __m512i v = _mm512_permutex2var_epi8(_mm512_loadu_si512(matrix), idx, _mm512_loadu_si512(matrix+64));
+    for (int off = 6; off <= 18; off += 6) {
+        __m512i next = _mm512_permutex2var_epi8(_mm512_loadu_si512(matrix+20*off), idx,
+                                                 _mm512_loadu_si512(matrix+20*off+64));
+        v = _mm512_mask_mov_epi8(v, _mm512_cmpge_epu8_mask(q, _mm512_set1_epi8(off)), next);
+    }
+    __mmask64 bad = _mm512_cmpge_epu8_mask(_mm512_max_epu8(q,t), _mm512_set1_epi8(20));
+    return _mm512_mask_mov_epi8(v, bad, _mm512_set1_epi8(-4));
+}
+
+static int extend_bytes(const uint8_t *q, int qlen, const uint8_t *t, int tlen,
+                        const int8_t *matrix) {
+    int length = qlen < tlen ? qlen : tlen;
+    __m512i best = _mm512_setzero_si512();
+    __m512i carry[3] = {best, best, best};
+    int dq = qlen - length, dt = tlen - length;
+    const int q_offset[] = {0, dq / 2, dq};
+    const int t_offset[] = {0, dt / 2, dt};
+    for (int64_t i = 0; i < length; i += 64) {
+        __mmask64 active = length-i >= 64 ? UINT64_MAX : (UINT64_C(1) << (length-i))-1;
+        #pragma GCC unroll 3
+        for (int j = 0; j < 3; ++j) {
+            __m512i a = _mm512_maskz_loadu_epi8(active, q+i+q_offset[j]);
+            __m512i b = _mm512_maskz_loadu_epi8(active, t+i+t_offset[j]);
+            __m512i values = _mm512_maskz_mov_epi8(active, extension_values(a,b,matrix));
+            __m512i local = scan_scores(values, carry[j]);
+            carry[j] = _mm512_permutexvar_epi8(_mm512_set1_epi8(63), local);
+            best = _mm512_max_epi8(best, local);
+        }
+    }
+    __m256i x = _mm256_max_epi8(_mm512_castsi512_si256(best), _mm512_extracti64x4_epi64(best,1));
+    __m128i y = _mm_max_epi8(_mm256_castsi256_si128(x), _mm256_extracti128_si256(x,1));
+    y = _mm_max_epi8(y, _mm_srli_si128(y,8));
+    y = _mm_max_epi8(y, _mm_srli_si128(y,4));
+    y = _mm_max_epi8(y, _mm_srli_si128(y,2));
+    y = _mm_max_epi8(y, _mm_srli_si128(y,1));
+    return _mm_extract_epi8(y,0);
+}
+#endif
+
 static int32_t ungapped_extend_3diag(
     const uint8_t* q_seq, int32_t q_len,
     const uint8_t* t_seq, int32_t t_len,
     const int8_t* scores
 ) {
+#if VECTOR_EXTENSION
+    if (q_len >= 64 && t_len >= 64) {
+        int score = extend_bytes(q_seq, q_len, t_seq, t_len, scores + BYTE_TABLE);
+        if (score < 127) return score;
+    }
+#endif
     if (q_len <= t_len)
         return extend_interleaved(q_seq, t_seq, q_len, t_len - q_len, 256, 1, scores);
     return extend_interleaved(t_seq, q_seq, t_len, q_len - t_len, 1, 256, scores);
@@ -267,7 +362,7 @@ void batch_prefilter_c(
     const int8_t*   sub_matrix
 ) {
     int use_extension = (q_flat_original != NULL && sub_matrix != NULL);
-    int8_t scores[256 * 256];
+    int8_t scores[SCORE_BYTES];
     if (use_extension) prepare_scores(scores, sub_matrix);
 
     #pragma omp parallel for schedule(dynamic, 1)
