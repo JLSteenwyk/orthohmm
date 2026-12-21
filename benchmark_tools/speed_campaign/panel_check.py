@@ -8,6 +8,7 @@ from datetime import datetime
 from benchmark_tools.audit_ob_orthofinder_provenance import canonical, read_groups, species_ids
 from benchmark_tools.orthofinder_mcl_to_orthogroups import iter_mcl_clusters, load_sequence_ids
 from benchmark_tools.restore_orthofinder_ids import orthofinder_identifier
+from compare_profiles import outputs
 from profile_cli import digest
 
 
@@ -97,6 +98,23 @@ def of_check(root, phy, genes):
                 stages_elapsed_s=times, output=digest(path), **phy_outputs)
 
 
+def family_files(trees, count, gene_trees):
+    candidates = {p.stem for p in (trees/"candidate_fastas").glob("*.faa")}
+    if len(candidates) != count:
+        raise ValueError(f"Wrong number of families in {trees}")
+    files = []
+    for folder in ("candidate_fastas", "alignments"):
+        files.extend(required(trees/folder/(name+".faa")) for name in sorted(candidates))
+        if len(list((trees/folder).glob("*.faa"))) != count:
+            raise ValueError(f"Unexpected files in {trees/folder}")
+    if gene_trees:
+        expected = {f"{name}.{kind}.nwk" for name in candidates
+                    for kind in ("raw", "rooted", "reconciled")}
+        if {required(p).name for p in (trees/"gene_trees").glob("*.nwk")} != expected:
+            raise ValueError("Gene trees do not match aligned families")
+    return files
+
+
 def oh_check(root, phy, genes):
     metrics = json.loads(required(root/"metrics.json").read_text())
     if metrics["status"] != "complete" or ("phylogeny" in metrics["stages"]) != phy:
@@ -106,19 +124,28 @@ def oh_check(root, phy, genes):
     path = required(root/"out/orthohmm_orthogroups.txt")
     groups = canonical(read_groups(path, True), genes)
     trees = root/"out/orthohmm_phylogeny"
+    extra = []
     result = dict(groups=len(groups), partition=partition_hash(groups), output=digest(path),
                   stages_wall_s={k: v["wall_s"] for k, v in metrics["stages"].items()})
     if phy:
         summary = json.loads(required(trees/"reconciliation_summary.json").read_text())
-        if (summary["checkpoint_hits"] or summary["species_tree_checkpoint_hit"] or
+        if (summary["checkpoint_hits"] or summary["remapped_checkpoint_hits"]
+                or summary["species_tree_checkpoint_hit"] or
                 not summary["species_tree_families"] or not summary["reconciled_families"]
                 or not summary["ortholog_pairs"]):
             raise ValueError("Reused or incomplete trees")
         result["tree"] = digest(required(trees/"species_tree.rooted.nwk"))
         result["pairs"] = digest(required(trees/"orthohmm_pairwise_orthologs.tsv"))
         result["events"] = digest(required(trees/"orthohmm_reconciliation_nodes.tsv"))
+        markers = trees/"species_tree_inference"
+        extra.extend(family_files(trees, summary["reconciled_families"], True))
+        extra.extend(family_files(markers, summary["species_tree_families"], False))
+        extra.extend([markers/"species_tree_alignment.faa", markers/"species_tree.raw.nwk"])
     elif trees.exists():
         raise ValueError("Unexpected phylogeny")
+    files = outputs(root/"out", phy)
+    files.update({str(p.relative_to(root/"out")): digest(required(p)) for p in extra})
+    result.update(file_count=len(files), scientific_files=partition_hash(sorted(files.items())))
     return result
 
 

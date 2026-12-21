@@ -3,9 +3,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from panel_check import validate, of_times
+from panel_check import validate, of_times, family_files
+from profile_cli import digest
 from panel_run import METHODS, command_for
-from panel_design import order, schedule, summarize, SIZES
+from panel_design import order, schedule, summarize, SIZES, recheck
 
 
 def log(events):
@@ -31,6 +32,10 @@ class PanelTest(unittest.TestCase):
                 for r in schedule(3) if r["size"] == 4]
         for r in rows:
             b = r["block"] - 1
+            if r["method"].startswith("of-"):
+                r["mcl"] = "different" if b == 0 and r["method"] == "of-phy" else "same"
+            else:
+                r["scientific_files"] = "different" if r["method"] == "new-seq" else "same"
             if r["method"] == "new-seq":
                 r["wall_s"] = [4, 20, 10][b]
                 r["peak_anon_bytes"] = 8
@@ -41,6 +46,11 @@ class PanelTest(unittest.TestCase):
                 r["pairs"] = str(b)
         report = summarize(rows)[4]
         self.assertFalse(report["methods"]["new-phy"]["consistent_outputs"])
+        self.assertTrue(report["methods"]["new-seq"]["consistent_outputs"])
+        differences = report["mismatched_blocks"]
+        self.assertEqual(differences["base-seq/new-seq"]["scientific_files"], [1, 2, 3])
+        self.assertEqual(differences["base-seq/new-seq"]["partition"], [])
+        self.assertEqual(differences["of-seq/of-phy"], {"mcl": [1]})
         ratios = report["contrasts"]
         self.assertEqual(ratios["of-phy/new-seq"]["wall"]["observations"], [10, .5, 3])
         self.assertTrue(ratios["of-phy/new-seq"]["need_three_more"])
@@ -95,13 +105,46 @@ class PanelTest(unittest.TestCase):
         (self.root/"metrics.json").write_text(json.dumps(dict(status="complete",
             metadata=dict(accuracy_profile="high_sensitivity"), stages=dict(search=dict(wall_s=20)))))
         (self.root/"out/orthohmm_orthogroups.txt").write_text("OG0: y x\n")
+        work = self.root/"out/orthohmm_working_res"
+        checkpoint = work/"high_sensitivity_checkpoint"
+        checkpoint.mkdir(parents=True)
+        for name in ("gene_names.txt", "gene_to_species.npy", "hit_queries.npy",
+                     "hit_targets.npy", "hit_scores.npy"):
+            (checkpoint/name).write_bytes(b"test")
+        for name in ("orthohmm_edges.txt", "orthohmm_edges_clustered.txt"):
+            (work/name).write_bytes(b"test")
         self.assertEqual(validate(self.root, "base-seq")["partition"],
                          validate(self.root, "of-seq")["partition"])
+        expected = {p.name: digest(p) for p in self.input.iterdir()}
+        receipt = validate(self.root, "base-seq")
+        self.assertEqual(receipt["file_count"], 8)
+        recheck(self.root, "base-seq", expected, receipt)
+        (checkpoint/"hit_scores.npy").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "Output evidence"):
+            recheck(self.root, "base-seq", expected, receipt)
+        (self.input/"B.faa").write_text(">y\nMKTA\n")
+        with self.assertRaisesRegex(ValueError, "Staged inputs"):
+            recheck(self.root, "base-seq", expected, receipt)
         with self.assertRaisesRegex(ValueError, "wrong OrthoHMM"):
             validate(self.root, "new-phy")
         (self.root/"out/orthohmm_phylogeny").mkdir()
         with self.assertRaisesRegex(ValueError, "Unexpected phylogeny"):
             validate(self.root, "base-seq")
+
+    def test_match_family_inventory(self):
+        for folder in ("candidate_fastas", "alignments", "gene_trees"):
+            (self.root/folder).mkdir()
+        for folder in ("candidate_fastas", "alignments"):
+            (self.root/folder/"F.faa").write_text(">x\nA\n")
+        for suffix in ("raw", "reconciled", "rooted"):
+            (self.root/"gene_trees"/f"F.{suffix}.nwk").write_text("(x);")
+        self.assertEqual(len(family_files(self.root, 1, True)), 2)
+        (self.root/"gene_trees/F.raw.nwk").rename(self.root/"gene_trees/G.raw.nwk")
+        with self.assertRaisesRegex(ValueError, "Gene trees"):
+            family_files(self.root, 1, True)
+        (self.root/"alignments/F.faa").unlink()
+        with self.assertRaisesRegex(ValueError, "Missing"):
+            family_files(self.root, 1, False)
 
     def test_arguments(self):
         for method in METHODS:

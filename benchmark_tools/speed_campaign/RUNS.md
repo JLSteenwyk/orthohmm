@@ -1154,3 +1154,20 @@ FastTree -lg. Compare --auto with --localpair --maxiterate 2 and
 for the first --auto branch but subsequently caps BAATARI2 at 16;
 confirmed with the dvtditr invocation in 96909. This is a sensitivity
 screen of output changes, not validation of accuracy.
+
+### Post-timing evidence audit
+
+Before the formal panel, extended panel_check.py to check the exact
+inventory of candidate sequences, alignments and raw/rooted/reconciled
+trees, species marker alignments and concatenation, and the checkpoint,
+edge, membership and phylogenetic products in compare_profiles.outputs.
+The aggregate SHA-256 includes relative paths. Rehash staged inputs and
+reconstruct validation from disk at analysis time; preserve all timing
+observations and flag within-method drift, original vs optimized changes
+and differing pre-phylogeny MCL partitions for review. This does not
+replace raw-score diagnostics or biological validation of new algorithms.
+
+Applied validate() separately to three-proteome Phy 96735, 96819, 96846,
+96857 and 96874. All 1424 selected files per run matched (aggregate
+3cc51bc78cf19f2cd88d499dda797a0e28e43a03019476489b8633e897d2e654).
+These development runs are not eligible for the formal timing panel.

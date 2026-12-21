@@ -5,12 +5,14 @@ from pathlib import Path
 from statistics import median
 
 from panel_run import METHODS, MEMORY, CORES
+from panel_check import validate
 from profile_cli import digest, inputs
 
 
 SIZES = (4, 8, 12)
 CONTRASTS = (("of-phy", "new-seq"), ("of-phy", "new-phy"),
              ("base-seq", "new-seq"), ("base-phy", "new-phy"))
+OUTPUT_KEYS = ("partition", "mcl", "pairs", "events", "tree", "scientific_files")
 
 
 def order(size, block):
@@ -56,7 +58,7 @@ def summarize(rows):
             metrics[method] = {k: stats([r[k] for r in values]) for k in
                                ("wall_s", "cpu_s", "peak_anon_bytes", "peak_rss_bytes",
                                 "task_memory_peak_bytes", "other_busy_cores", "utilization")}
-            signatures = {tuple(r.get(k) for k in ("partition", "pairs", "events", "tree")) for r in values}
+            signatures = {tuple(r.get(k) for k in OUTPUT_KEYS) for r in values}
             metrics[method]["consistent_outputs"] = len(signatures) == 1
             for key in ("stages_elapsed_s", "stages_wall_s"):
                 if key in values[0]:
@@ -73,8 +75,23 @@ def summarize(rows):
             ratios[f"{ref}/{candidate}"] = dict(wall=wall, candidate_over_ref_anon=memory,
                 check_memory=ref.startswith("base-") and memory["median"] > 1.05,
                 need_three_more=len(blocks) == 3 and (reversal or close))
-        results[size] = dict(methods=metrics, contrasts=ratios)
+        # Differences flag an accuracy review, never drop a timing based on outcome.
+        checks = {}
+        for ref, candidate in (("base-seq", "new-seq"), ("base-phy", "new-phy"),
+                               ("of-seq", "of-phy")):
+            fields = ("mcl",) if ref == "of-seq" else OUTPUT_KEYS
+            checks[f"{ref}/{candidate}"] = {
+                k: [b for b in blocks if keys[size, b, ref].get(k) != keys[size, b, candidate].get(k)]
+                for k in fields if any(k in keys[size, b, m] for b in blocks for m in (ref, candidate))}
+        results[size] = dict(methods=metrics, contrasts=ratios, mismatched_blocks=checks)
     return results
+
+
+def recheck(folder, method, expected, evidence):
+    if {p.name: digest(p) for p in (folder/"input").iterdir()} != expected:
+        raise ValueError(f"Staged inputs changed: {folder}")
+    if validate(folder, method) != evidence:
+        raise ValueError(f"Output evidence changed: {folder}")
 
 
 def read_runs(archive, root, blocks):
@@ -97,6 +114,7 @@ def read_runs(archive, root, blocks):
             raise ValueError(f"Invalid timing receipt: {folder}")
         if not (folder/"samples.jsonl").is_file() or not evidence["genes"] or not evidence["groups"]:
             raise ValueError(f"Missing evidence for {folder}")
+        recheck(folder, row["method"], meta["inputs"], evidence)
         job = meta["job"]
         jobs.add(job)
         last = meta["launch_time"] + timing["wall_s"]
