@@ -171,6 +171,10 @@ static inline int32_t extend_interleaved(
  * Negative saturation erases any incoming score below 127. Positive
  * saturation of a local score triggers a full-width retry. */
 static inline __m512i scan_scores(__m512i value, __m512i incoming) {
+    /* Only suffixes starting at byte zero can inherit the previous block.
+     * Seed that byte before the scan; if it saturates, its local maximum
+     * remains visible to the full-width retry. */
+    value = _mm512_mask_adds_epi8(value, 1, value, incoming);
     __m512i best = _mm512_max_epi8(value, _mm512_setzero_si512());
     /* Four independent 16-byte scans use lane-local shifts. The two
      * merge steps broadcast only the preceding segment's last byte. */
@@ -193,9 +197,7 @@ static inline __m512i scan_scores(__m512i value, __m512i incoming) {
     __mmask64 high = UINT64_C(0xffffffff00000000);
     idx = _mm512_set1_epi8(31);
     left = _mm512_maskz_permutexvar_epi8(high, idx, best);
-    best = _mm512_max_epi8(best, _mm512_adds_epi8(value, left));
-    value = _mm512_adds_epi8(value, _mm512_maskz_permutexvar_epi8(high, idx, value));
-    return _mm512_max_epi8(best, _mm512_adds_epi8(value, incoming));
+    return _mm512_max_epi8(best, _mm512_adds_epi8(value, left));
 }
 
 static inline __m512i extension_values(__m512i q, __m512i t, const int8_t* matrix) {

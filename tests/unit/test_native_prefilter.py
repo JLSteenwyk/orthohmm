@@ -277,6 +277,20 @@ def test_extension_crosses_lane_boundary_then_resets(extension, split):
     assert extension(q.ctypes.data, len(q), t.ctypes.data, len(t), matrix.ctypes.data) == 125
 
 
+@pytest.mark.parametrize("boundary", [-128, -4, 0, 1, 2, 11, 127])
+def test_carry_into_first_byte(extension, boundary):
+    # The first block ends at 126. A score >= 127 must be recomputed
+    # without byte saturation, including for a one-residue final block.
+    q = np.zeros(65, dtype=np.uint8)
+    t = np.zeros_like(q)
+    t[0], t[64] = 1, 2
+    matrix = np.full((20, 20), -4, dtype=np.int8)
+    matrix[0, 0] = 2
+    matrix[0, 2] = matrix[2, 0] = boundary
+    actual = extension(q.ctypes.data, len(q), t.ctypes.data, len(t), matrix.ctypes.data)
+    assert actual == 126 + max(0, boundary)
+
+
 @pytest.mark.parametrize("peak", [126, 127, 128, 254])
 def test_extension_carry_and_reset(extension, peak):
     q = np.zeros(512, dtype=np.uint8)
