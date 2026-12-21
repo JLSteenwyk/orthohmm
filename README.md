@@ -98,6 +98,12 @@ comparisons by query and target species, preserving the order within each
 comparison. The default (`arrival`) follows worker completion order, which
 can affect how tied hits are resolved. Omit this option when restarting a run.
 
+Use `--metrics_json run.json` to record stage timings and resource use.
+On Linux, the monitor samples resident memory (RSS) at stage boundaries
+and after each 50 ms wait, including subprocesses launched by worker threads.
+The peak is a sampled sum: shared pages can count more than once and brief
+spikes can be missed. Sampling adds overhead and is off by default.
+
 MCL clustering and legacy sequence search remain available when their external
 programs are installed:
 
