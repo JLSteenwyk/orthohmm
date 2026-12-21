@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 
 from alignment_pilot import sample, validate, run
-from evaluate_replay import topology
+from evaluate_replay import gene_species, topology
 from profile_cli import digest, pin_cores
 from replay_orthobench import check_source
 from orthohmm import phylogeny_pipeline as phy
@@ -83,15 +83,7 @@ def main():
     folder = original/"orthohmm_phylogeny"
     tree_path = folder/"species_tree.rooted.nwk"
     tree = phy.parse_species_tree(tree_path, files).tree
-    species = {}
-    for filename in files:
-        with (source/filename).open() as f:
-            for line in f:
-                if line.startswith(">"):
-                    gene = line[1:].split()[0]
-                    if gene in species:
-                        raise ValueError("Duplicate gene")
-                    species[gene] = phy.canonical_species_name(filename)
+    species = gene_species(source, files)
     selected = sample(folder/"candidate_fastas", 48)
     orders = list(itertools.permutations(SETTINGS))
     args.out.mkdir()

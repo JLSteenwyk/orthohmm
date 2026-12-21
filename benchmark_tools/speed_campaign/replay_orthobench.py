@@ -6,7 +6,7 @@ import shutil
 import time
 
 from profile_cli import digest, inputs, pin_cores
-from alignment_screen import FAST_MAFFT, RETREE_TWO, POLICY, screen
+from alignment_screen import ALTERNATIVES, FAST_MAFFT, RETREE_TWO, POLICY, screen
 from orthohmm import phylogeny_pipeline as phy
 from orthohmm.phylogeny import PhylogenyConfig
 from benchmark_tools.run_membership_hillclimb import score_orthobench, validate_partition
@@ -53,7 +53,10 @@ def main():
     policy.add_argument("--adaptive", action="store_true")
     policy.add_argument("--fast-mafft", action="store_true")
     policy.add_argument("--retree-two", action="store_true")
+    policy.add_argument("--alternative", nargs=2, metavar=("NAME", "EXECUTABLE"))
     args = p.parse_args()
+    if args.alternative and args.alternative[0] not in ALTERNATIVES:
+        p.error("Alternative must be kalign or clustalo")
     cpus = pin_cores(32)
     source, original, files, candidates, constraints = check_source(args.archive)
     config = PhylogenyConfig(mode="reconcile", species_tree_mode="infer",
@@ -75,10 +78,12 @@ def main():
         receipt["policy"] = FAST_MAFFT
     if args.retree_two:
         receipt["policy"] = RETREE_TWO
+    if args.alternative:
+        receipt["policy"] = ALTERNATIVES[args.alternative[0]]
     (args.out/"inputs.json").write_text(json.dumps(receipt, indent=2))
     start = time.monotonic()
     with screen(args.adaptive, args.out, args.aligner, fast_mafft=args.fast_mafft,
-                retree_two=args.retree_two):
+                retree_two=args.retree_two, alternative=args.alternative):
         phy.run_phylogeny_stage(str(source), str(args.out), files, config,
                                 cpu=len(cpus), membership_constraints=constraints)
     receipt["stage_wall"] = time.monotonic() - start

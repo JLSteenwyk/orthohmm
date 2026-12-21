@@ -1,8 +1,49 @@
+import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from evaluate_replay import assessment, topology
+from evaluate_replay import assessment, topology, compare_pairs
+
+
+class PairTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.left, self.right = Path(temp.name)/"left", Path(temp.name)/"right"
+        self.left.mkdir()
+        self.right.mkdir()
+        self.owners = dict(a="A", b="B", c="C", d="D")
+        self.write(self.left, ["ab", "ac", "bc"])
+
+    def write(self, folder, keys, confidence="high"):
+        rows = ["gene_a\tspecies_a\tgene_b\tspecies_b"]
+        detailed = [rows[0] + "\tconfidence"]
+        for a, b in keys:
+            rows.append(f"{a}\t{a.upper()}\t{b}\t{b.upper()}")
+            detailed.append(rows[-1] + "\t" + confidence)
+        (folder/"orthohmm_pairwise_orthologs.tsv").write_text("\n".join(rows)+"\n")
+        (folder/"orthohmm_pairwise_orthologs_confidence.tsv").write_text("\n".join(detailed)+"\n")
+        (folder/"reconciliation_summary.json").write_text(json.dumps(dict(ortholog_pairs=len(keys))))
+
+    def test_shared_loss_gain_and_independent_confidence_change(self):
+        self.write(self.right, ["ac", "ad", "bd"], "medium")
+        self.assertEqual(compare_pairs(self.left, self.right, self.owners),
+                         dict(shared=1, lost=2, added=2, confidence_changes=1))
+
+    def test_reject_invalid_or_incomplete_tables(self):
+        for keys in (["ab", "ab"], ["ab", "ba"], ["ac", "ab"], ["cc"], ["ab", "az"]):
+            self.write(self.right, keys)
+            with self.assertRaises(ValueError):
+                compare_pairs(self.left, self.right, self.owners)
+        self.write(self.right, ["ab", "ac"])
+        (self.right/"reconciliation_summary.json").write_text('{"ortholog_pairs": 1}')
+        with self.assertRaisesRegex(ValueError, "Wrong pair count"):
+            compare_pairs(self.left, self.right, self.owners)
+        detail = self.right/"orthohmm_pairwise_orthologs_confidence.tsv"
+        detail.write_text(detail.read_text().splitlines()[0]+"\n")
+        with self.assertRaisesRegex(ValueError, "disagree"):
+            compare_pairs(self.left, self.right, self.owners)
 
 
 class GateTests(unittest.TestCase):

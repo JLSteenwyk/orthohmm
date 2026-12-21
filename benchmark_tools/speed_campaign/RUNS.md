@@ -1390,3 +1390,82 @@ Do not advance these changes. Fewer support resamples did not reduce time.
 The faster settings changed groups and pairs, and save a small fraction
 of current combined family work. Differences are not necessarily errors.
 Reconsider only if the final alignment strategy shifts the bottleneck.
+
+### Alternatives to iterative MAFFT
+
+97000: alignment_pilot.py ARCHIVE NEW_DIR --alternatives KALIGN CLUSTALO
+with 6948937e, same 48 midpoints and one-core setup as 96893. All six
+execution orders, one thread per aligner and FastTree -lg. Each alignment
+was checked for identifiers, widths and residues. Same fixed species
+tree, count groups and pairs before satellite constraints. All 144 runs
+completed. Sums in seconds, not end-to-end runtime. See alignment_97000.tsv.
+
+| Aligner | Alignment | Tree | Total CPU | Families with changed groups / pairs | Lost / added pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MAFFT 7.525 --auto | 157.19 | 45.34 | 200.67 | 0 / 0 | 0 / 0 |
+| Kalign 3.4.0 | 7.47 | 40.45 | 47.56 | 6 / 18 | 202 / 282 |
+| Clustal Omega 1.2.4 | 123.81 | 43.01 | 166.41 | 2 / 16 | 91 / 148 |
+
+Kalign combined alignment + tree time fell 76.3%, Clustal Omega 17.6%;
+only Kalign meets the screening threshold in d1e4d834. The threshold was
+set during this pilot and before any alternative OrthoBench truth score.
+The table measures disagreement with MAFFT, not accuracy.
+
+97001: run the same aligner commands on the shortest family by total
+residues for each set of nonstandard letters in run_24 (0019099, 0036591,
+0013582, 0018804, 0004807, 0016130) plus the first two sequences of
+0019099. Alignment validation failed for Kalign on 0013582 and 0018804,
+both containing stops. Other checks passed. 97003 checked actual commands
+on 0019099 and 0036591 plus MAFFT fallback on 0018804 and 0004807 for
+both tools. 97013 after 96998: replay_orthobench.py ARCHIVE NEW_DIR
+--aligner mafft --alternative kalign KALIGN. Same e55ea301 build as the
+control, not a CLI timing. Expected 8588 gene and 200 marker families
+eligible, 86 nonstandard and 7 long gene families for MAFFT fallback.
+Validate all outputs, not only those made by the alternative.
+
+evaluate_replay.py now verifies sorted unique pairs, species identities,
+matching confidence rows and counts against each reconciliation summary.
+Retrospective 96699 vs archived MAFFT: 901840 shared, 64599 lost, 56682
+gained, confidence changed for 54244 common pairs. Different predictions,
+not pair errors against truth; earlier rejection unchanged.
+
+### Control and executable audit
+
+Full stage control 96292 completed (3929.76 s, development replay only).
+evaluate_replay.py ARCHIVE replay-mafft-96292 rechecked all 70 reference
+groups. Archived and regenerated MAFFT partition, rooted species tree,
+orthologs, root HOGs and reconciliation event files were identical.
+All 966439 pairs shared, no confidence differences. F1 74.1061, precision
+81.7705, recall 67.7553 and 15 exact groups in both. No time comparison
+with archived output or other tools.
+
+96774 failed before any alignment (empty commands.jsonl). Production
+configuration resolves the command mafft to an absolute executable, while
+the research dispatcher only accepted the original string. Accept the
+configured spelling or its resolved path only. Also keep reference fallback
+commands out of the patched dispatcher to avoid recursion. 97027: all 64
+research tests passed under the actual replay build e55ea301, including
+the new single-core integration check with inferred species tree,
+reconciliation, FastTree, retree 1/0 and 2/2 and Kalign (TEST_KALIGN set).
+Retry in fresh directory fastma-97028, after 97013; no unsuccessful timing
+included. No change to the public application.
+
+### Supplementary perturbation and CPU checks
+
+96646 completed. Run simulation_audit.py ARCHIVE sim-96646
+--terminal-indels --case-table NEW_TSV. All 14 cases scored and retained
+historical completion status. Frozen 376c0a70 and earlier optimized
+1d464b4c MAFFT products matched exactly in every case: mean precision
+99.6377%, recall 88.5522%, F1 92.7133%. All 254 gene-family alignments
+contained gaps; 224 changed under FAMSA. FAMSA means were 99.6330%,
+88.5433%, 92.7071%, respectively. Four cases changed F1; largest absolute
+difference .0647 percentage points (uneven_taxa 20261102). No condition
+flagged. See sim_96646.tsv. This is sensitivity to terminal perturbation
+only, not independent evolutionary validation or a reversal of rejection.
+
+97011/97012, profile_cli.py ARCHIVE NEW_DIR 3 seq, 6948937e, respectively
+--cores 1 native and --cores 4 baseline. compare_profiles.py --require-raw
+matched 97011 to 96818 and 97012 to 97011. All 1458013 ordered candidates,
+20495 significant hits, expansion comparisons and 8 files identical.
+Native trace used multipair (max width 32), baseline scalar C, both
+scoring 113078 expansion pairs. Different CPU budgets, no timing claim.

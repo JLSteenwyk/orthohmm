@@ -1,12 +1,75 @@
 """Verify a fresh OrthoBench phylogeny replay and assess its primary gate."""
 import argparse
 from collections import Counter
+import csv
+from itertools import zip_longest
 import json
 from pathlib import Path
 
 from Bio import Phylo
 from profile_cli import digest
-from replay_orthobench import check_source, check_result, score_orthobench, validate_partition, MERGES, PRODUCTS
+from replay_orthobench import check_source, check_result, score_orthobench, validate_partition, MERGES, PRODUCTS, phy
+
+
+def gene_species(source, files):
+    species = {}
+    for filename in files:
+        taxon = phy.canonical_species_name(filename)
+        with (source/filename).open() as f:
+            for line in f:
+                if line.startswith(">"):
+                    gene = line[1:].split()[0]
+                    if gene in species:
+                        raise ValueError("Duplicate gene")
+                    species[gene] = taxon
+    return species
+
+
+def pair_rows(folder, species):
+    expected = json.loads((folder/"reconciliation_summary.json").read_text())["ortholog_pairs"]
+    header = ["gene_a", "species_a", "gene_b", "species_b"]
+    last = None
+    count = 0
+    with (folder/"orthohmm_pairwise_orthologs.tsv").open(newline="") as f, \
+            (folder/"orthohmm_pairwise_orthologs_confidence.tsv").open(newline="") as g:
+        left, right = (csv.reader(stream, delimiter="\t") for stream in (f, g))
+        if next(left, None) != header or next(right, None) != header + ["confidence"]:
+            raise ValueError("Wrong pair table header")
+        for row, detailed in zip_longest(left, right):
+            if (not row or not detailed or len(row) != 4 or row != detailed[:-1]
+                    or detailed[-1] not in ("high", "medium")):
+                raise ValueError("Pair and confidence tables disagree")
+            a, sa, b, sb = row
+            if sa == sb or species.get(a) != sa or species.get(b) != sb:
+                raise ValueError("Wrong pair participants")
+            key = a, b
+            if a >= b or (last is not None and key <= last):
+                raise ValueError("Unsorted or repeated pair")
+            last = key
+            count += 1
+            yield key, detailed[-1]
+    if count != expected or not count:
+        raise ValueError("Wrong pair count")
+
+
+def compare_pairs(before, after, species):
+    # Both production tables are sorted by (gene_a, gene_b). Merge without
+    # keeping two proteome-wide pair sets in memory.
+    left, right = pair_rows(before, species), pair_rows(after, species)
+    a, b = next(left, None), next(right, None)
+    shared = lost = added = changed = 0
+    while a is not None or b is not None:
+        if b is None or (a is not None and a[0] < b[0]):
+            lost += 1
+            a = next(left, None)
+        elif a is None or b[0] < a[0]:
+            added += 1
+            b = next(right, None)
+        else:
+            shared += 1
+            changed += a[1] != b[1]
+            a, b = next(left, None), next(right, None)
+    return dict(shared=shared, lost=lost, added=added, confidence_changes=changed)
 
 
 def topology(path):
@@ -47,7 +110,7 @@ def assessment(before, after):
 
 
 def evaluate(archive, folder):
-    _, original, _, candidates, _ = check_source(archive)
+    source, original, files, candidates, _ = check_source(archive)
     replay = json.loads((folder/"replay.json").read_text())
     if replay["merges"] != MERGES or replay["candidates"] != digest(candidates):
         raise ValueError("Changed candidate inputs")
@@ -68,6 +131,7 @@ def evaluate(archive, folder):
     if set.union(*(set(x) for x in trees[0])) != set.union(*(set(x) for x in trees[1])):
         raise ValueError("Species-tree participants changed")
     return dict(same_species_topology=trees[0]==trees[1],
+                pair_comparison=compare_pairs(old, new, gene_species(source, files)),
                 partitions=[digest(x) for x in (before,after)],
                 stage_wall=replay["stage_wall"], same_products=products,
                 **assessment(ref["details"],trial["details"]))
