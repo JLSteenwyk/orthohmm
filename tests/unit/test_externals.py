@@ -151,6 +151,26 @@ class TestExecuteLeiden:
         ]
         assert clusters == [["a", "b"], ["isolated"]]
 
+    @pytest.mark.parametrize("isolates", [True, False])
+    def test_sparse_ids_and_weak_edges(self, tmp_path, isolates):
+        wd = tmp_path / "orthohmm_working_res"
+        wd.mkdir()
+        edges = IndexedEdges(
+            gene_names=["a", "b", "unused", "c", "d"],
+            sources=np.array([0, 1, 3], dtype=np.int32),
+            targets=np.array([1, 3, 4], dtype=np.int32),
+            weights=np.array([1., .001, 1.]),
+        )
+        execute_leiden(.1, str(tmp_path), edges=edges, include_isolates=isolates, seed=4)
+        expected = ["a b", "c d"] + (["unused"] if isolates else [])
+        assert (wd / "orthohmm_edges_clustered.txt").read_text().splitlines() == expected
+
+    @pytest.mark.parametrize("a,b", [(-1, 1), (0, 2)])
+    def test_direct_ids_must_address_the_gene_table(self, tmp_path, a, b):
+        edges = IndexedEdges(["x", "y"], np.array([a]), np.array([b]), np.ones(1))
+        with pytest.raises(ValueError, match="outside gene table"):
+            execute_leiden(.1, str(tmp_path), edges=edges, include_isolates=True)
+
     def test_large_compact_edges_use_isolated_worker(self, tmp_path, monkeypatch):
         wd = os.path.join(tmp_path, "orthohmm_working_res")
         os.makedirs(wd)

@@ -230,14 +230,18 @@ def _execute_leiden_in_process(
     positive_weight_count = 0
     if edges is not None and hasattr(edges, "sources"):
         if include_isolates:
-            used_ids = np.arange(len(edges.gene_names), dtype=np.int32)
+            # Global IDs already index the complete vertex table.
+            id_to_name = edges.gene_names
+            for ids in (edges.sources, edges.targets):
+                if len(ids) and (np.min(ids) < 0 or np.max(ids) >= len(id_to_name)):
+                    raise ValueError("Edge index outside gene table")
+            graph_edges = np.column_stack((edges.sources, edges.targets))
         else:
             used_ids = np.unique(np.concatenate((edges.sources, edges.targets)))
-        local_sources = np.searchsorted(used_ids, edges.sources).astype(np.int32)
-        local_targets = np.searchsorted(used_ids, edges.targets).astype(np.int32)
-        graph_edges = np.column_stack((local_sources, local_targets))
+            graph_edges = np.column_stack((np.searchsorted(used_ids, edges.sources),
+                                           np.searchsorted(used_ids, edges.targets)))
+            id_to_name = [edges.gene_names[int(gene_id)] for gene_id in used_ids]
         weights = np.asarray(edges.weights, dtype=np.float64)
-        id_to_name = [edges.gene_names[int(gene_id)] for gene_id in used_ids]
         if use_auto_resolution:
             positive = weights[weights > 0]
             positive_weight_count = len(positive)
@@ -282,11 +286,11 @@ def _execute_leiden_in_process(
         gamma = float(cpm_resolution)
 
     g = igraph.Graph(n=len(id_to_name), edges=graph_edges, directed=False)
-    g.es["weight"] = weights
+    del graph_edges
 
     part = leidenalg.find_partition(
         g, leidenalg.CPMVertexPartition,
-        weights="weight", resolution_parameter=gamma,
+        weights=weights, resolution_parameter=gamma,
         seed=seed,
     )
 
