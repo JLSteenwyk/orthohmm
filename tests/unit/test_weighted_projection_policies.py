@@ -135,7 +135,7 @@ def test_unknown_residues_survive_real_alignment_before_existing_missing_value_w
 @pytest.mark.parametrize("weighting", WEIGHTED_PROJECTION_MODES)
 def test_joint_worker_construction_errors_propagate_instead_of_becoming_missing_profiles(monkeypatch, weighting):
     def fail(*args, **kwargs): raise ValueError("fixture construction failure")
-    monkeypatch.setattr(expansion, "build_msa_profile", fail)
+    monkeypatch.setattr(msa_profile, "build_msa_profile", fail)
     task = (7, ["a", "b"], [np.array([0, 1], dtype=np.uint8)] * 2,
             get_matrix("BLOSUM62"), get_background_freqs("BLOSUM62"),
             {"sequence_weighting": weighting, "projection_policy": "residue_preserving"})

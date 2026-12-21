@@ -14,12 +14,11 @@ from ..accuracy import deduplicate_undirected_edges
 from ..helpers import IndexedEdges
 from .evalue import batch_estimate_evalues
 from .matrices import (
-    ALPHABET,
     get_background_freqs,
     get_ka_params,
     get_matrix,
 )
-from .msa_profile import MSAProfile, build_msa_profile
+from .msa_profile import MSAProfile, _build_profile_worker, _decode_sequence
 from .msa_center_star import validate_profile_projection_policy, validate_profile_projection_combination
 from .sequence_weights import validate_profile_sequence_weighting
 from .prefilter import prefilter_candidates
@@ -100,36 +99,6 @@ def load_global_sequence_database(
         else np.empty(0, dtype=np.uint8)
     )
     return SpeciesSequences("all_genes", ids, flat, offsets, lengths)
-
-
-_DECODE_TABLE = ALPHABET.encode("ascii").ljust(256, b"X")
-
-
-def _decode_sequence(sequence: np.ndarray) -> str:
-    if isinstance(sequence, np.ndarray) and sequence.dtype == np.uint8 and sequence.ndim == 1:
-        return sequence.tobytes().translate(_DECODE_TABLE).decode("ascii")
-    return "".join(
-        ALPHABET[int(amino_acid)] if amino_acid < 20 else "X"
-        for amino_acid in sequence
-    )
-
-
-def _build_profile_worker(task):
-    cluster_id, member_ids, sequences, sub_matrix, background = task[:5]
-    options = task[5] if len(task) == 6 else {}
-    try:
-        profile = build_msa_profile(
-            [_decode_sequence(sequence) for sequence in sequences],
-            member_ids,
-            sub_matrix,
-            background,
-            **options,
-        )
-    except Exception as error:
-        raise RuntimeError(
-            f"Profile construction failed for cluster {cluster_id}: {error}"
-        ) from error
-    return cluster_id, profile
 
 
 def _execute_profile_build_tasks(tasks, task_count: int, cpu: int):

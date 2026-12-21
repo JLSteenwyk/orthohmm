@@ -15,7 +15,7 @@ from typing import List, Optional
 
 import numpy as np
 
-from .matrices import ALPHABET_SIZE
+from .matrices import ALPHABET, ALPHABET_SIZE
 from .sequences import encode_sequence
 from .msa_center_star import center_star_msa
 from .sequence_weights import (
@@ -36,6 +36,38 @@ class MSAProfile:
     member_species: Optional[list] = None
     effective_sequence_count: Optional[float] = None
     projection_policy: str = "legacy"
+
+
+# Spawn unpickles this function by module name. Keep it with the builder so
+# construction workers do not load the scoring engine or its JIT runtime.
+_DECODE_TABLE = ALPHABET.encode("ascii").ljust(256, b"X")
+
+
+def _decode_sequence(sequence: np.ndarray) -> str:
+    if isinstance(sequence, np.ndarray) and sequence.dtype == np.uint8 and sequence.ndim == 1:
+        return sequence.tobytes().translate(_DECODE_TABLE).decode("ascii")
+    return "".join(
+        ALPHABET[int(amino_acid)] if amino_acid < 20 else "X"
+        for amino_acid in sequence
+    )
+
+
+def _build_profile_worker(task):
+    cluster_id, member_ids, sequences, sub_matrix, background = task[:5]
+    options = task[5] if len(task) == 6 else {}
+    try:
+        profile = build_msa_profile(
+            [_decode_sequence(sequence) for sequence in sequences],
+            member_ids,
+            sub_matrix,
+            background,
+            **options,
+        )
+    except Exception as error:
+        raise RuntimeError(
+            f"Profile construction failed for cluster {cluster_id}: {error}"
+        ) from error
+    return cluster_id, profile
 
 
 def encode_alignment(aligned_seqs: List[str]) -> np.ndarray:

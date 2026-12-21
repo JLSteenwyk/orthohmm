@@ -1,7 +1,11 @@
+import pickle
+import subprocess
+import sys
+
 import numpy as np
 import pytest
 
-from orthohmm.search import profile_expansion
+from orthohmm.search import msa_profile, profile_expansion
 
 from orthohmm.search.profile_expansion import (
     ProfileHits,
@@ -32,8 +36,28 @@ def test_profile_decoding_preserves_unknowns_and_order(dtype):
 
 
 def test_profile_worker_preserves_expected_no_profile_result(monkeypatch):
-    monkeypatch.setattr(profile_expansion, "build_msa_profile", lambda *args: None)
+    monkeypatch.setattr(msa_profile, "build_msa_profile", lambda *args: None)
     assert profile_expansion._build_profile_worker((7, [], [], None, None)) == (7, None)
+
+
+def test_spawned_profile_entry_point_does_not_import_scoring_engine():
+    # Simulate the console script loading the CLI and spawn resolving its task.
+    script = """
+import pickle
+import sys
+before = set(sys.modules)
+from orthohmm.orthohmm import main
+worker = pickle.loads(sys.stdin.buffer.read())
+assert callable(worker)
+unexpected = (set(sys.modules) - before) & {"numba", "orthohmm.search.viterbi"}
+assert not unexpected, unexpected
+"""
+    subprocess.run(
+        [sys.executable, "-c", script],
+        input=pickle.dumps(profile_expansion._build_profile_worker),
+        check=True,
+        timeout=60,
+    )
 
 
 def test_missing_native_library_stops_serial_profile_build(monkeypatch):
@@ -42,7 +66,7 @@ def test_missing_native_library_stops_serial_profile_build(monkeypatch):
     def fail(*args):
         raise error
 
-    monkeypatch.setattr(profile_expansion, "build_msa_profile", fail)
+    monkeypatch.setattr(msa_profile, "build_msa_profile", fail)
     with pytest.raises(RuntimeError, match="cluster 7.*pair_align.so") as caught:
         profile_expansion._execute_profile_build_tasks([(7, [], [], None, None)], 1, 1)
     assert caught.value.__cause__ is error
