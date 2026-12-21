@@ -135,3 +135,48 @@ constraints, with fixed archived species tree (SHA256
 Changes are disagreements, not errors. Reject both as exact replacements.
 Prioritize FAMSA for full accuracy screening including marker-tree inference;
 retain MAFFT as default. One core is not representative of 32-core throughput.
+
+## Family scheduling and full-stage validation
+
+4-proteome frozen profile 96112 (original allocator settings, shared host):
+2,512.79 s CLI wall, 26,722.48 s user and 4,769.31 s system CPU, 4.695 GiB
+sampled peak process-tree RSS. Stages: search 802.58 s, profile expansion
+324.97 s, phylogeny 1,315.51 s. Inside search the 16 directed calls used
+7,753 CPU seconds for Viterbi and 4,251 for prefiltering. Summed durations
+of 3,951 gene alignments and tree builds were 29,274.57 s and 3,866.55 s;
+the 200 marker alignments and species-tree build were separate.
+
+Hypothesis: scheduling residue-heavy families first shortens the tail.
+Run schedule_replay.py PHY_DIR on fresh uncheckpointed phylogeny folders.
+Hold elapsed times from FASTA and checkpoint mtimes fixed; assume immediate
+dispatch on the next free core. Compare original order, descending residues
+and one large job per 16 starts. The oracle ranks by measured duration.
+
+| Run | Families | Observed span s | Original model s | Descending s | Interleave16 s | Oracle s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 96112 | 3951 | 1211.6 | 1211.0 | 1088.9 | 1088.9 | 1088.9 |
+| archived run_24 | 8681 | 1352.7 | 1352.3 | 1325.0 | 1377.9 | 1325.1 |
+
+Defer reordering. Descending increased maximum concurrent input residues
+from 959,497 to 1,543,712 and 2,092,233 to 4,513,293 respectively (a load
+proxy, not RSS); spreading out heavy starts regressed the larger case. The
+model ignores interference and is not an observed performance gain.
+
+To isolate the effect of the aligner, use a clean build of e55ea301, 32
+cores, 128 GiB, the environment above with OMP_NUM_THREADS=1, and separate
+new destinations. Set ALIGNER to the path to famsa (96291) or mafft (96292).
+RESEARCH is the research worktree containing benchmark_tools. Run the
+research test suite with the same PYTHONPATH:
+
+```sh
+export PYTHONPATH="$WORK/align-e55ea301:$RESEARCH"
+python -m unittest discover -s "$TOOLS" -v
+python "$TOOLS/replay_orthobench.py" "$ARCHIVE" "$DESTINATION" --aligner "$ALIGNER"
+```
+
+Freeze run_24 expanded candidate families and all 8,440 membership
+constraints. Infer marker and gene trees anew, reconcile, apply membership
+rules, check full partition, then compare independent and official scores.
+Verify the fresh MAFFT control against archived products before interpreting
+the FAMSA comparison. These replays exclude sequence inference and cannot
+be used as end-to-end timings.
