@@ -127,6 +127,28 @@ upstream candidates across aligners. Report joint failures and case-level
 precision, recall and F1. Flag changes above 0.005 for investigation rather
 than revising the primary gate. No reserved confirmation seeds in this screen.
 
+## Screen of a family-size policy
+
+After rejection of both all-family FAMSA and the length-only policy,
+screen one further hybrid hypothesis before examining its accuracy.
+Reserve MAFFT --auto for species markers, small families (up to 16
+sequences) and lengths above 8192. For larger families with no sequence
+over 8192 use single-thread FAMSA without refinement. Larger families
+have more sequences contributing to the guide tree and higher iterative
+alignment costs. This is a hypothesis, not a claim of better alignments.
+The 16 boundary is the upper edge of the small power-of-two bins used to
+profile work. These eligible families account for about 86% of archived
+12-proteome family alignment duration and only about 40% in the smaller
+4-proteome sample. Summed durations are not elapsed time.
+
+Use the completed MAFFT and 96699 partitions to construct a diagnostic
+only. Require identical rooted species topology, candidate ownership,
+sequence files, family-local constraints, and full partition coverage.
+Screen by the existing 0.5-point OrthoBench rule. No adjustment of the
+size threshold after scoring. This screen does not replace running the
+actual policy or validating fresh species and gene trees, pair calls and
+transfer to other datasets. No cached output is eligible for timing.
+
 ## Previous evidence and decisions
 
 - PERFORMANCE_OPTIMIZATION.md: numeric graph processing and pre-IPC filtering
