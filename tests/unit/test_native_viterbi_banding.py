@@ -219,6 +219,32 @@ def test_narrow_saturation_and_excluded_models(compiled_kernel, monkeypatch, len
     np.testing.assert_array_equal(actual, expected)
 
 
+@pytest.mark.parametrize("mi,md,im,dm", [
+    (-2, -5, -9, -3), (0, 0, 0, 0), (-32767, -4, -32767, -7),
+    (-6, -32767, -3, -32767), (-16384, -16384, -16384, -16385),
+])
+def test_gap_open_and_return_costs(compiled_kernel, monkeypatch, mi, md, im, dm):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    # Two conserved regions separated by an insertion or deletion. Very
+    # negative combined costs must not wrap into favorable transitions.
+    rng = np.random.default_rng(418)
+    query = rng.integers(0, 20, 96, dtype=np.uint8)
+    emit = np.full((len(query), 20), -20, dtype=np.int8)
+    emit[np.arange(len(query)), query] = 11
+    variants = (np.insert(query, 48, [20] * 7), np.delete(query, np.s_[48:55]))
+    targets = [variants[i % 2] for i in range(64)]
+    lengths = np.array([len(t) for t in targets], dtype=np.int32)
+    data = (emit, np.full(20, -1, dtype=np.int8),
+            np.array([0, mi, md, im, -2, dm, -3], dtype=np.int32),
+            np.zeros(1, dtype=np.int64), np.array([len(query)], dtype=np.int32),
+            np.concatenate(targets), lengths.cumsum(dtype=np.int64) - lengths,
+            lengths, np.array([(0, t) for t in range(len(targets))], dtype=np.int32))
+    expected = viterbi.batch_viterbi_c(*data, 16, n_threads=1)
+    actual = viterbi.batch_viterbi_multipair_c(*data, 16, n_threads=1)
+    np.testing.assert_array_equal(actual, expected)
+
+
 @pytest.mark.parametrize("band", [0, 1, 8, 16, 31, 64])
 @pytest.mark.parametrize("gap", [1, 15, 16, 17, 49])
 def test_column_scan_across_insertion_and_band_edges(compiled_kernel, monkeypatch, band, gap):

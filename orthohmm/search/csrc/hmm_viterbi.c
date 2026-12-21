@@ -1357,9 +1357,12 @@ static int hmm_viterbi_batch32(
         return 1;
     }
     const __m512i zero = _mm512_setzero_si512();
-    const __m512i mi = _mm512_set1_epi16(tr[1]-1), md = _mm512_set1_epi16(tr[2]);
-    const __m512i im = _mm512_set1_epi16(tr[3]), ii = _mm512_set1_epi16(tr[4]-1);
-    const __m512i dm = _mm512_set1_epi16(tr[5]), dd = _mm512_set1_epi16(tr[6]);
+    /* Carry I and D with their return-to-match costs already included.
+     * A combined penalty below INT16_MIN cannot beat the local restart
+     * even from INT16_MAX; clamp rather than wrap it on conversion. */
+    const __m512i mi = _mm512_set1_epi16(max2(INT16_MIN, tr[1]-1+tr[3]));
+    const __m512i md = _mm512_set1_epi16(max2(INT16_MIN, tr[2]+tr[5]));
+    const __m512i ii = _mm512_set1_epi16(tr[4]-1), dd = _mm512_set1_epi16(tr[6]);
     const __m512i limit = _mm512_loadu_si512(lengths);
     const __m512i quotient = _mm512_loadu_si512(quotients);
     const __m512i remainder = _mm512_loadu_si512(remainders);
@@ -1405,8 +1408,7 @@ static int hmm_viterbi_batch32(
             best = _mm512_max_epi16(best, m);
             diagonal = H[j];
             __m512i d = _mm512_maskz_mov_epi16(active, D[j]);
-            H[j] = _mm512_max_epi16(_mm512_max_epi16(m, zero),
-                _mm512_max_epi16(_mm512_adds_epi16(prev_i, im), _mm512_adds_epi16(d, dm)));
+            H[j] = _mm512_max_epi16(_mm512_max_epi16(m, zero), _mm512_max_epi16(prev_i, d));
             D[j] = _mm512_max_epi16(_mm512_adds_epi16(m, md), _mm512_adds_epi16(d, dd));
         }
     }
