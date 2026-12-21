@@ -20,6 +20,15 @@ def compiled(tmp_path_factory):
     output = tmp_path_factory.mktemp("extension") / "csrc" / "kmer_prefilter.so"
     output.parent.mkdir()
     wrapper = """
+    #include <stdlib.h>
+    static int fail_after = -1;
+    void fail_workspace(int n) { fail_after = n; }
+    static int fail(void) {
+        if (fail_after < 0) return 0;
+        return fail_after-- == 0;
+    }
+    #define calloc(n, s) (fail() ? NULL : calloc(n, s))
+    #define malloc(n) (fail() ? NULL : malloc(n))
     #include "kmer_prefilter.c"
     int32_t score(uint8_t *q, int32_t nq, uint8_t *t, int32_t nt, int8_t *m) {
         int8_t scores[256 * 256];
@@ -41,11 +50,36 @@ def extension(compiled):
     return score
 
 
-@pytest.mark.parametrize("threads", [1, 4])
-def test_tied_shortlist_and_extension_order(monkeypatch, compiled, threads):
+@pytest.fixture
+def native_filter(monkeypatch, compiled):
     monkeypatch.setattr(prefilter, "__file__", str(compiled.parents[1] / "prefilter.py"))
     monkeypatch.setattr(prefilter, "_c_pf_lib", None)
     monkeypatch.setattr(prefilter, "_c_pf_available", None)
+
+
+@pytest.mark.parametrize("allocation", [0, 1, 2])
+def test_workspace_failure_is_not_an_empty_candidate_list(native_filter, allocation):
+    data = np.zeros(8, dtype=np.uint8)
+    lengths = np.array([4, 4], dtype=np.int32)
+    offsets = np.array([0, 4], dtype=np.int64)
+    index = prefilter.build_kmer_index(data, offsets, lengths, k=1, alpha_size=2)
+    lib, available = prefilter._load_c_prefilter()
+    assert available
+    lib.fail_workspace.restype = None
+    lib.fail_workspace(allocation)
+    try:
+        with pytest.raises(MemoryError, match="candidate workspace"):
+            prefilter._prefilter_c(
+                data, offsets[:1], lengths[:1], 1, 2, *index, 100, 2, 1, 1, 6, 1,
+                phase_a_topk=1, n_threads=1, query_flat_original=data,
+                target_flat_original=data, target_offsets_original=offsets,
+                target_lengths_original=lengths, sub_matrix=np.ones((20, 20), dtype=np.int8))
+    finally:
+        lib.fail_workspace(-1)
+
+
+@pytest.mark.parametrize("threads", [1, 4])
+def test_tied_shortlist_and_extension_order(native_filter, threads):
     lengths = np.full(24, 10, dtype=np.int32)
     offsets = np.arange(len(lengths), dtype=np.int64) * 10
     data = np.zeros(240, dtype=np.uint8)
@@ -57,6 +91,38 @@ def test_tied_shortlist_and_extension_order(monkeypatch, compiled, threads):
         sub_matrix=np.ones((20, 20), dtype=np.int8))
     np.testing.assert_array_equal(ids, np.tile([0, 1, 2], len(lengths)))
     np.testing.assert_array_equal(pointers, 3 * np.arange(len(lengths) + 1))
+
+
+@pytest.mark.parametrize("topk, cap", [(1, 1), (4, 3), (15, 4), (32, 33), (60, 1), (60, 70)])
+def test_bounded_selection_matches_full_sort(native_filter, topk, cap):
+    rng = np.random.default_rng(2212)
+    queries = [np.zeros(201, np.uint8), np.full(8, 20, np.uint8)]
+    queries.extend(rng.integers(0, 5, n, dtype=np.uint8) for n in (1, 4, 9, 14, 35))
+    # Both first targets saturate their counts with query 0, even though
+    # target 1 has more matches. The smaller ID wins the Phase A tie.
+    targets = [np.zeros(188, np.uint8), np.zeros(200, np.uint8)]
+    targets.extend(rng.integers(0, 5, n, dtype=np.uint8) for n in range(1, 46))
+    matrix = rng.integers(-5, 7, (20, 20), dtype=np.int8)
+    matrix[0, 0] = 5
+
+    def pack(sequences):
+        lengths = np.array(list(map(len, sequences)), dtype=np.int32)
+        return np.concatenate(sequences), lengths.cumsum(dtype=np.int64)-lengths, lengths
+
+    query = pack(queries)
+    target = pack(targets)
+    index = prefilter.build_kmer_index(*target, k=1, alpha_size=5)
+    ids, offsets = prefilter._prefilter_c(
+        *query, 1, 5, *index, 100000, len(targets), 4, 1, 6, cap,
+        phase_a_topk=topk, n_threads=4, query_flat_original=query[0],
+        target_flat_original=target[0], target_offsets_original=target[1],
+        target_lengths_original=target[2], sub_matrix=matrix)
+    for i, q in enumerate(queries):
+        counts = [min(32767, np.count_nonzero(q[:, None] == t)) for t in targets]
+        passing = [t for t, count in enumerate(counts) if count >= 4]
+        shortlist = sorted(passing, key=lambda t: (-counts[t], t))[:topk]
+        expected = sorted(shortlist, key=lambda t: (-reference(q, targets[t], matrix), t))[:cap]
+        np.testing.assert_array_equal(ids[offsets[i]:offsets[i+1]], expected)
 
 
 def reference(query, target, matrix):

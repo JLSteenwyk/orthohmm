@@ -559,6 +559,9 @@ def _prefilter_c(
         qfo_ptr, tfo_ptr, too_ptr, tlo_ptr, sm_ptr,
     )
 
+    if np.any(out_counts < 0):
+        raise MemoryError("Native prefilter could not allocate candidate workspace")
+
     # Convert flat output to CSR format
     all_candidate_offsets = np.zeros(nq + 1, dtype=np.int64)
     np.cumsum(out_counts.astype(np.int64), out=all_candidate_offsets[1:])

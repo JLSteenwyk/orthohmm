@@ -132,6 +132,18 @@ static int32_t ungapped_extend_3diag(
 
 /* ─── Full pipeline: Phase A → extension re-rank → top-K ────────── */
 
+/* A min-heap keeps the weakest retained (score, inverted ID) at the root. */
+static inline void sift_down(int64_t* heap, int32_t size, int32_t pos, int64_t key) {
+    while (pos < size / 2) {
+        int32_t child = pos * 2 + 1;
+        if (child + 1 < size && heap[child + 1] < heap[child]) child++;
+        if (key <= heap[child]) break;
+        heap[pos] = heap[child];
+        pos = child;
+    }
+    heap[pos] = key;
+}
+
 static int32_t score_query_full(
     /* Remapped query (for k-mer lookup) */
     const uint8_t*  q_seq_remapped,
@@ -160,7 +172,7 @@ static int32_t score_query_full(
 
     /* Phase A: k-mer counting */
     int16_t* counts = (int16_t*)calloc(num_db, sizeof(int16_t));
-    if (!counts) return 0;
+    if (!counts) return -1;
 
     phase_a_score(q_seq_remapped, q_len, k, alpha_size,
                   kmer_offsets, kmer_entries, kmer_freqs,
@@ -171,50 +183,52 @@ static int32_t score_query_full(
     for (int32_t i = 0; i < num_db; i++)
         if (counts[i] >= min_total_hits) num_passing++;
 
-    if (num_passing == 0) { free(counts); return 0; }
+    if (num_passing == 0 || phase_a_topk <= 0) { free(counts); return 0; }
 
-    /* Select top phase_a_topk by k-mer count */
-    int32_t* pass_ids = (int32_t*)malloc(num_passing * sizeof(int32_t));
-    int32_t p = 0;
-    for (int32_t i = 0; i < num_db; i++)
-        if (counts[i] >= min_total_hits)
-            pass_ids[p++] = i;
-
+    /* Counts saturate at INT16_MAX. Find the cutoff without sorting all
+     * targets; visit tied IDs in ascending order to preserve the top-K. */
     int32_t topk = phase_a_topk < num_passing ? phase_a_topk : num_passing;
+    int32_t cutoff = min_total_hits, ties = topk;
     if (topk < num_passing) {
-        int64_t* pk = (int64_t*)malloc(num_passing * sizeof(int64_t));
-        for (int32_t i = 0; i < num_passing; i++)
-            pk[i] = ((int64_t)(uint16_t)counts[pass_ids[i]] << 32)
-                   | (uint32_t)(0x7FFFFFFF - pass_ids[i]);
-        qsort(pk, num_passing, sizeof(int64_t), cmp_score_desc);
-        for (int32_t i = 0; i < topk; i++)
-            pass_ids[i] = (int32_t)(0x7FFFFFFF - (pk[i] & 0xFFFFFFFF));
-        free(pk);
+        int32_t highest = 0;
+        for (int32_t i = 0; i < num_db; i++)
+            if (counts[i] > highest) highest = counts[i];
+        int32_t *hist = (int32_t*)calloc(highest + 1, sizeof(int32_t));
+        if (!hist) { free(counts); return -1; }
+        for (int32_t i = 0; i < num_db; i++) hist[counts[i]]++;
+        cutoff = highest;
+        while (hist[cutoff] < ties) ties -= hist[cutoff--];
+        free(hist);
+    }
+
+    int32_t nc = topk < max_cands ? topk : max_cands;
+    if (nc <= 0) { free(counts); return 0; }
+    int64_t* ext_packed = (int64_t*)malloc(nc * sizeof(int64_t));
+    if (!ext_packed) { free(counts); return -1; }
+    int32_t used = 0;
+    for (int32_t tid = 0; tid < num_db; tid++) {
+        if (counts[tid] < cutoff) continue;
+        if (counts[tid] == cutoff) {
+            if (!ties) continue;
+            ties--;
+        }
+        int32_t ext_score = ungapped_extend_3diag(
+            q_seq_original, q_len, t_flat_original + t_offsets[tid], t_lengths[tid], sub_matrix
+        );
+        int64_t key = ((int64_t)(uint32_t)ext_score << 32)
+                    | (uint32_t)(0x7FFFFFFF - tid);
+        if (used < nc) {
+            ext_packed[used++] = key;
+            if (used == nc && topk > nc) {
+                for (int32_t j = nc / 2; j > 0; j--)
+                    sift_down(ext_packed, nc, j - 1, ext_packed[j - 1]);
+            }
+        } else if (key > ext_packed[0]) {
+            sift_down(ext_packed, nc, 0, key);
+        }
     }
     free(counts);
-
-    /* Phase A.5: Ungapped extension re-ranking */
-    int64_t* ext_packed = (int64_t*)malloc(topk * sizeof(int64_t));
-    for (int32_t i = 0; i < topk; i++) {
-        int32_t tid = pass_ids[i];
-        const uint8_t* t_seq = t_flat_original + t_offsets[tid];
-        int32_t t_len = t_lengths[tid];
-
-        int32_t ext_score = ungapped_extend_3diag(
-            q_seq_original, q_len, t_seq, t_len, sub_matrix
-        );
-
-        /* Pack as (score << 32 | inverted_id) for descending sort */
-        ext_packed[i] = ((int64_t)(uint32_t)ext_score << 32)
-                       | (uint32_t)(0x7FFFFFFF - tid);
-    }
-    free(pass_ids);
-
-    /* Sort by extension score descending */
-    qsort(ext_packed, topk, sizeof(int64_t), cmp_score_desc);
-
-    /* Return top max_cands */
-    int32_t nc = topk < max_cands ? topk : max_cands;
+    qsort(ext_packed, nc, sizeof(int64_t), cmp_score_desc);
     for (int32_t i = 0; i < nc; i++)
         out_ids[i] = (int32_t)(0x7FFFFFFF - (ext_packed[i] & 0xFFFFFFFF));
 
@@ -280,7 +294,7 @@ void batch_prefilter_c(
 
             const uint8_t* q_seq = q_flat + q_offsets[qi];
             int16_t* counts = (int16_t*)calloc(num_db, sizeof(int16_t));
-            if (!counts) { out_counts[qi] = 0; continue; }
+            if (!counts) { out_counts[qi] = -1; continue; }
 
             phase_a_score(q_seq, q_len, k, alpha_size,
                           kmer_offsets, kmer_entries, kmer_freqs,
