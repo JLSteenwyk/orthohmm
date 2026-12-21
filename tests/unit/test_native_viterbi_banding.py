@@ -29,6 +29,8 @@ def compiled_kernel(tmp_path_factory, request):
     lib.hmm_have_avx2.restype = ctypes.c_int32
     if not lib.hmm_have_avx2():
         pytest.skip("Native host has no compiled AVX2 backend")
+    lib.hmm_multipair_width.restype = ctypes.c_int32
+    assert lib.hmm_multipair_width() in ({8} if request.param == "gather" else {8, 16})
     lib.hmm_set_num_threads.argtypes = [ctypes.c_int32]
     lib.hmm_set_num_threads.restype = None
     for name in ("batch_hmm_viterbi_c", "batch_hmm_viterbi_multipair_avx2_c", "batch_hmm_viterbi_multipair_recurrence_c"):
@@ -107,6 +109,31 @@ def test_signed_tables_and_wide_scores(compiled_kernel, monkeypatch):
     expected = viterbi.batch_viterbi_c(*data, 64, n_threads=1)
     assert expected[0] == 127 * length and expected[1] == 0
     actual = viterbi.batch_viterbi_multipair_c(*data, 64, n_threads=4)
+    np.testing.assert_array_equal(actual, expected)
+
+
+@pytest.mark.parametrize("band", [0, 1, 7, 64])
+@pytest.mark.parametrize("threads", [1, 4])
+def test_mixed_vector_widths_and_repeated_left_boundary(compiled_kernel, monkeypatch, band, threads):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    rng = np.random.default_rng(20261222)
+    lengths = np.array([0, 2, 49, 50, 51, 113, 281, 518, 701], dtype=np.int32)
+    # Shorter targets cause consecutive profile rows to share a left edge
+    # after it advances. Include zero-length lanes and a partial last group.
+    targets = np.array([0, 1, 3, 17, 19, 21, 28, 31, 32, 33, 41, 42, 48, 49, 50, 51,
+                        *range(61, 200, 6), 279, 552, 861], dtype=np.int32)
+    pairs = np.array([(q, t) for q in range(len(lengths)) for t in range(len(targets))],
+                     dtype=np.int32)
+    rng.shuffle(pairs)
+    data = (rng.integers(-5, 12, (int(lengths.sum()), 20), dtype=np.int8),
+            rng.integers(-5, 2, 20, dtype=np.int8),
+            np.array([0, -12, -12, -1, -3, -1, -3], dtype=np.int32),
+            lengths.cumsum(dtype=np.int64) - lengths, lengths,
+            rng.integers(0, 23, int(targets.sum()), dtype=np.uint8),
+            targets.cumsum(dtype=np.int64) - targets, targets, pairs)
+    expected = viterbi.batch_viterbi_c(*data, band, n_threads=1)
+    actual = viterbi.batch_viterbi_multipair_c(*data, band, n_threads=threads)
     np.testing.assert_array_equal(actual, expected)
 
 

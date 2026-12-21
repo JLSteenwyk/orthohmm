@@ -40,6 +40,12 @@ build, use `ORTHOHMM_CPU_TARGET=baseline python -m pip install .`.
 Built wheels remain platform-specific. CUDA compilation is optional when
 `nvcc` is available; GPU hardware is not required for CPU inference.
 
+Host-optimized CPU builds select the scoring kernel at compile time. With
+AVX-512 VBMI, VL and BW support they score up to 16 targets in parallel;
+AVX2 builds score up to eight. Short tails and baseline builds use scalar
+scoring. Rebuild on the destination machine or use a baseline build when
+moving between CPUs with different instruction sets.
+
 ## Run
 
 Choose sequence-only inference or optional phylogenetic refinement in the same

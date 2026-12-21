@@ -41,6 +41,17 @@ int32_t hmm_have_avx2(void) {
 #define HMM_VBMI_LOOKUP 0
 #endif
 
+#if HMM_VBMI_LOOKUP && !defined(HMM_DISABLE_BATCH16)
+#define HMM_BATCH16 1
+#else
+#define HMM_BATCH16 0
+#endif
+
+/* Maximum compiled width, not the number of active lanes in every call. */
+int32_t hmm_multipair_width(void) {
+    return HMM_BATCH16 ? 16 : HMM_HAVE_AVX2 ? 8 : 1;
+}
+
 static inline int32_t max3(int32_t a, int32_t b, int32_t c) {
     int32_t m = a;
     if (b > m) m = b;
@@ -1123,9 +1134,99 @@ static void hmm_viterbi_batch8_avx2(
 }
 
 
-/* Batch driver. Pairs are sorted by query_idx so consecutive pairs
- * share a profile and can be grouped into 8-wide SIMD batches. Any
- * trailing group of <8 pairs falls back to the scalar kernel.
+#if HMM_BATCH16
+/* A column stores only the transitions needed by the next row. H goes
+ * diagonally to M, D goes vertically to D. The horizontal I dependency
+ * stays in registers. Band edges move monotonically right: columns above
+ * the high edge are untouched, and only one column left of the low edge
+ * can be read as a diagonal predecessor. */
+static void hmm_viterbi_batch16(
+    const int8_t* match_emit, const int8_t* insert_emit, const int32_t* tr,
+    int32_t L, const uint8_t* const targets[16], const int32_t lens[16],
+    int32_t band_width, __m512i* H, __m512i* D, __m128i* packed, int32_t* scores
+) {
+    int32_t longest = 0, width[16];
+    for (int l = 0; l < 16; l++) {
+        int32_t dim = L > lens[l] ? L : lens[l];
+        width[l] = band_width <= 0 || dim <= 50 ? dim : band_width;
+        if (lens[l] > longest) longest = lens[l];
+    }
+    if (!L || !longest) {
+        memset(scores, 0, 16 * sizeof(int32_t));
+        return;
+    }
+    const __m512i zero = _mm512_setzero_si512();
+    const __m512i neg = _mm512_set1_epi32(NEG_INF);
+    const __m512i mm = _mm512_set1_epi32(tr[0]), mi = _mm512_set1_epi32(tr[1]);
+    const __m512i md = _mm512_set1_epi32(tr[2]), im = _mm512_set1_epi32(tr[3]);
+    const __m512i ii = _mm512_set1_epi32(tr[4]), dm = _mm512_set1_epi32(tr[5]);
+    const __m512i dd = _mm512_set1_epi32(tr[6]);
+    const __m512i empty_d = _mm512_add_epi32(neg, _mm512_max_epi32(md, dd));
+    const __m512i empty_h = _mm512_max_epi32(zero, _mm512_add_epi32(
+        neg, _mm512_max_epi32(mm, _mm512_max_epi32(im, dm))));
+    const __mmask64 aa = (1u << 20) - 1;
+    const __m512i insert_table = _mm512_mask_loadu_epi8(_mm512_set1_epi8(-1), aa, insert_emit);
+    const int uniform = !_mm512_cmpneq_epi8_mask(insert_table, _mm512_set1_epi8(-1));
+
+    H[0] = empty_h;
+    for (int32_t j = 1; j <= longest; j++) {
+        uint8_t letters[16];
+        for (int l = 0; l < 16; l++)
+            letters[l] = j <= lens[l] && targets[l][j-1] < 20 ? targets[l][j-1] : 20;
+        packed[j-1] = _mm_loadu_si128((const __m128i*)letters);
+        H[j] = empty_h;
+        D[j] = empty_d;
+    }
+
+    __m512i best = zero;
+    for (int32_t i = 1; i <= L; i++) {
+        const __m512i table = _mm512_maskz_loadu_epi8(aa, match_emit + (size_t)(i-1)*20);
+        int32_t starts[16], ends[16], lo = longest, hi = 0;
+        for (int l = 0; l < 16; l++) {
+            int32_t center = (int32_t)(((int64_t)i * lens[l]) / L);
+            starts[l] = center > width[l] ? center - width[l] : 1;
+            ends[l] = lens[l] - center < width[l] ? lens[l] : center + width[l];
+            if (lens[l] && starts[l] < lo) lo = starts[l];
+            if (ends[l] > hi) hi = ends[l];
+        }
+        const __m512i left = _mm512_loadu_si512(starts);
+        const __m512i right = _mm512_loadu_si512(ends);
+        __m512i diagonal = H[lo-1], prev_m = neg, prev_i = neg;
+        /* Consume the old diagonal first; if lo repeats, this column
+         * must be out of band on the next row. */
+        H[lo-1] = empty_h;
+        for (int32_t j = lo; j <= hi; j++) {
+            const __m512i col = _mm512_set1_epi32(j);
+            __mmask16 active = _mm512_cmple_epi32_mask(left, col) &
+                               _mm512_cmple_epi32_mask(col, right);
+            __m512i idx = _mm512_castsi128_si512(packed[j-1]);
+            __m512i emit = _mm512_cvtepi8_epi32(_mm512_castsi512_si128(
+                _mm512_permutexvar_epi8(idx, table)));
+            __m512i ins = uniform ? _mm512_set1_epi32(-1) :
+                _mm512_cvtepi8_epi32(_mm512_castsi512_si128(
+                    _mm512_permutexvar_epi8(idx, insert_table)));
+            __m512i m = _mm512_mask_add_epi32(neg, active, diagonal, emit);
+            __m512i from_i = _mm512_max_epi32(_mm512_add_epi32(prev_m, mi),
+                                              _mm512_add_epi32(prev_i, ii));
+            __mmask16 valid = active & _mm512_cmpgt_epi32_mask(
+                from_i, _mm512_set1_epi32(NEG_INF / 2));
+            prev_i = _mm512_mask_add_epi32(neg, valid, from_i, ins);
+            prev_m = m;
+            best = _mm512_max_epi32(best, m);
+            diagonal = H[j];
+            __m512i d = _mm512_mask_mov_epi32(neg, active, D[j]);
+            H[j] = _mm512_max_epi32(
+                _mm512_max_epi32(_mm512_add_epi32(m, mm), _mm512_add_epi32(prev_i, im)),
+                _mm512_max_epi32(_mm512_add_epi32(d, dm), zero));
+            D[j] = _mm512_max_epi32(_mm512_add_epi32(m, md), _mm512_add_epi32(d, dd));
+        }
+    }
+    _mm512_storeu_si512(scores, best);
+}
+#endif
+
+/* Consecutive pairs share a profile. Use 16 lanes when available for
+ * division mode, then 8 for remaining full groups and scalar for tails.
  * Each lane uses the scalar kernel's band-width and short-pair rules.
  */
 static void batch_hmm_viterbi_multipair_avx2_impl(
@@ -1161,14 +1262,16 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
         n_threads_actual = omp_get_num_threads();
     }
 
-    /* Per-thread workspace: 6 __m256i arrays of size ws_T + packed targets */
+    /* Align each row to 64 bytes. The 16-lane path reuses two pairs of
+     * adjacent AVX2 rows, so no separate wide workspace is needed. */
+    const size_t stride = ((size_t)ws_T + 1) & ~(size_t)1;
     __m256i** ws = (__m256i**)calloc(n_threads_actual * 6, sizeof(__m256i*));
     int32_t** packs = (int32_t**)calloc(n_threads_actual, sizeof(int32_t*));
     for (int32_t t = 0; t < n_threads_actual; t++) {
-        for (int32_t s = 0; s < 6; s++) {
-            ws[t * 6 + s] = (__m256i*)aligned_alloc(64, ws_T * sizeof(__m256i));
-        }
-        packs[t] = (int32_t*)aligned_alloc(64, max_T_all * 8 * sizeof(int32_t));
+        ws[t * 6] = (__m256i*)aligned_alloc(64, 6 * stride * sizeof(__m256i));
+        for (int32_t s = 1; s < 6; s++)
+            ws[t * 6 + s] = ws[t * 6] + s * stride;
+        packs[t] = (int32_t*)aligned_alloc(64, stride * 8 * sizeof(int32_t));
     }
 
     /* Pre-scan: collect (run_start, run_end) pairs so OpenMP can
@@ -1209,8 +1312,22 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
             int64_t p_off = prof_offsets[qi];
             const int8_t* emit = flat_match_emit + p_off * 20;
 
-            /* Process 8-batches within [run_start, run_end) */
             int32_t g = run_start;
+#if HMM_BATCH16
+            if (!center_recurrence) {
+                for (; g + 16 <= run_end; g += 16) {
+                    const uint8_t* tgt[16];
+                    int32_t tlens[16];
+                    for (int l = 0; l < 16; l++) {
+                        int32_t ti = pairs[(g + l) * 2 + 1];
+                        tgt[l] = target_flat + target_offsets[ti];
+                        tlens[l] = target_lengths[ti];
+                    }
+                    hmm_viterbi_batch16(emit, insert_emit, transitions, L, tgt, tlens,
+                        band_width, (__m512i*)Mp, (__m512i*)Ip, (__m128i*)pack, out_scores+g);
+                }
+            }
+#endif
             for (; g + 8 <= run_end; g += 8) {
                 const uint8_t* tgt[8];
                 int32_t tlens[8];
@@ -1250,7 +1367,7 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
     free(run_starts);
 
     for (int32_t t = 0; t < n_threads_actual; t++) {
-        for (int32_t s = 0; s < 6; s++) free(ws[t * 6 + s]);
+        free(ws[t * 6]);
         free(packs[t]);
     }
     free(ws); free(packs);

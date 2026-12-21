@@ -122,19 +122,18 @@ def batch_viterbi_multipair_c(
     target_flat, target_offsets, target_lengths,
     pairs, band_width, n_threads=4, band_center_mode="division",
 ):
-    """Inter-pair SIMD Viterbi (AVX2). Each AVX2 int32 lane runs an
-    independent DP for one pair — 8 pairs are processed in lockstep.
+    """Inter-pair SIMD Viterbi. Each int32 lane scores an independent pair.
 
     Pairs are auto-sorted by (query_idx, target_length) internally so
-    8-lane batches share a query profile AND have similar target
+    SIMD batches share a query profile AND have similar target
     lengths, keeping the per-lane band union tight. Scores are returned
     in the CALLER'S original pair order.
 
-    Expected speedup: ~2-3x over the scalar banded kernel on realistic
-    data (many pairs per query — the typical prefilter output pattern).
+    Native AVX-512 VBMI builds can process 16 targets per profile at a
+    time. Other AVX2 builds process eight. Short tails use scalar scoring.
 
-    The opt-in recurrence mode changes only exact integer band-center
-    arithmetic; the default division path remains unchanged.
+    The opt-in recurrence mode uses eight lanes and exact integer
+    band-center arithmetic instead of division.
     """
     if not isinstance(band_center_mode, str) or band_center_mode not in ("division", "recurrence"):
         raise ValueError("Band-center mode must be division or recurrence")
@@ -148,7 +147,7 @@ def batch_viterbi_multipair_c(
     M = len(pairs)
     pairs = np.ascontiguousarray(pairs, dtype=np.int32)
 
-    # Sort by (query_idx, target_length) so 8-lane batches share a
+    # Sort by (query_idx, target_length) so SIMD batches share a
     # profile and have similar target lengths.
     tlens_per_pair = np.ascontiguousarray(target_lengths, dtype=np.int32)[pairs[:, 1]]
     sort_key = pairs[:, 0].astype(np.int64) * (1 << 32) + tlens_per_pair.astype(np.int64)
