@@ -24,15 +24,18 @@ def source_code(prefix):
     return dict(package=str(package), code=code)
 
 
-def launch(archive, prefix, run, records):
+def launch(archive, prefix, run, records, *, mode="seq", path=None):
     source, = {Path(r["absolute_path"]).parent for r in records}
     cmd = [sys.executable, str(DRIVER), str(archive), str(run), str(len(records)),
-           "seq", "--cores", "4", "--prepared-input", str(source)]
+           mode, "--cores", "4", "--prepared-input", str(source)]
     env = dict(os.environ, PYTHONPATH=str(prefix), CUDA_VISIBLE_DEVICES="", PYTHONHASHSEED="0",
                MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="4",
                NUMBA_NUM_THREADS="4", NUMPY_MADVISE_HUGEPAGE="0")
+    if path is not None:
+        env.update(PATH=path, PYTHONNOUSERSITE="1")
     with run.with_suffix(".log").open("x") as log:
-        subprocess.run(cmd, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+        return subprocess.run(cmd, env=env, stdout=log, stderr=subprocess.STDOUT,
+                              check=mode == "seq").returncode
 
 
 def check_run(run, build, prepared):

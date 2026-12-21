@@ -3029,3 +3029,27 @@ Queued 97705 after 97597: replay_three.py ARCHIVE tkret-97705
 audit_transfer.py ARCHIVE three --folder tkret-97705 --arm retree_two
 --pilot spol-97110/manifest.json. Require both score and family checks.
 123 campaign tests and 37 replay-environment tests passed.
+
+### Four-arm confirmation workflow: development pilot only
+
+97721, four cores, PYTHONPATH graph10 plus the research tree:
+confirmation_cases.py ARCHIVE/benchmarks/work/publication_variable_simulation_panel_v2
+dev-inventory-97681.json confirm-dev-97721
+cb6337afe0ce151c34b924980bda7597b78555763429ccb4a9c413fcf82f506b
+--development base graph10 --indices 0 57. 97726 repeated with --read.
+Base 376c0a70 and native 6cb1dd05, MAFFT auto. Both cases matched
+through candidate scores, expansion, graph, Phy candidates and constraints
+across the applicable arms. compare_profiles.py --require-raw separately
+on each completed base/new pair found zero differences:
+
+- baseline_20261101: 64 comparisons, 42,702 candidates, 6,684 hits.
+  Seq F1 .994483 (8 files); Phy .999480 (56 checked files).
+- divergent_20261109: 64 comparisons, 40,400 candidates, 2,754 hits.
+  Seq F1 .592798 (8 files); no connected markers for either Phy arm.
+  Do not impute F1 for Phy or remove the Seq pair.
+
+130 research tests passed, including the paired readback of the
+previous 70-case Seq and 67-complete-case MAFFT auto vs retree_two
+development tables. The latter is an aggregation test, not a new
+comparison of frozen builds. Inapplicable projections, joint failures,
+new failures and recoveries are distinct. No reserved data generated.

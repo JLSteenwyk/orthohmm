@@ -375,6 +375,31 @@ both arms and report the denominator. Never redraw or impute that case.
 The --development switch only accepts the original variable-length v2
 manifest; it cannot switch off the freeze check on the confirmation panel.
 
+### Paired case execution
+
+For the exact MAFFT reference workflow, use the same immutable research
+checkout and Python as the timing freeze. In separate four-core jobs:
+
+```sh
+python "$TOOLS/confirmation_cases.py" "$PANEL/confirmation" "$PANEL/confirmation-inputs.json" "$RUNS" "$INPUTS_SHA256"
+python "$TOOLS/confirmation_cases.py" "$PANEL/confirmation" "$PANEL/confirmation-inputs.json" "$RUNS" "$INPUTS_SHA256" --read
+```
+
+RUNS is a fresh directory outside the source checkout. INPUTS_SHA256
+is the checksum printed by audit_simulation_inputs.py. Keep the panel,
+all builds and the inventory unchanged. Neither --development nor
+--indices is for confirmation. Run in seed-major, then condition order,
+alternating forward and reverse execution of base Seq, new Seq, base
+Phy, new Phy. The runs are instrumented for accuracy, not speed. Require
+the same search, expansion and graph evidence across all four arms and
+candidate families across Phy arms, including disconnected-marker cases.
+Recompute all completed scores and output inventories from disk. Inspect
+case-level and condition-level shifts, not just the overall F1 gate.
+The current exact readback rejects changed scientific outputs. If a
+non-equivalent aligner qualifies, first implement and test its frozen
+CLI settings and alignment verification; do not run confirmation on
+an experimental override or loosen the check after seeing the data.
+
 ## Previous evidence and decisions
 
 - PERFORMANCE_OPTIMIZATION.md: numeric graph processing and pre-IPC filtering
