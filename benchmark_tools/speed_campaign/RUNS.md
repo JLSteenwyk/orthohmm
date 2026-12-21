@@ -4101,3 +4101,99 @@ EC .96604433 (115518 vs 117460; 106855 shared). No shared serialized
 pair score changed. FAS .76292370, unseeded; just 4682 shared among
 172303 vs 175357 sampled pairs. No functional superiority inference.
 These are not results for protected markers or a new default.
+
+### Saturating k-mer counter trials (not adopted)
+
+Hypothesis: smaller random-write working sets or branchless increments
+might reduce prefilter CPU. Scratch only against f9c33800
+kmer_prefilter.c (15801a9d70ce224ac4836e22188be3a17f8adc05838ab121d77a2de4798769b3).
+As in 97849-50: filter_crossover.py ARCHIVE DEST REF ADD BYTE BOTH.
+Same production settings, direction offsets, paired blocks and adoption
+criterion (lower total and median within-input CPU ratio below .98 in
+both initial orders). Each variant compiles independently.
+
+- ADD b6c6f9180af701515d04dccf08845ef63688e67ffc61356b3c16c838a6aad848:
+  replace guarded increment with target_counts[tid] += (target_counts[tid] < 32767).
+- BYTE 8103d1c900b2cd4028348104058f8be7b212d4ffb64043df98b1a040467b308e:
+  specialize copies of phase_a_score and score_query_full for uint8_t
+  counts and clipping at 255, only for the extension path. Call the
+  unchanged full version instead above minimum 255 or when histogram
+  cutoff reaches 255; free histogram and counts before retry. Below
+  that cutoff clipping cannot change the shortlist or extension ranks.
+- BOTH 90b601c667b8fef6f2e42fb7106f5a5ee581f581501fe34ddeffea608b107e02:
+  as BYTE with ADD in the new loop only (threshold 255).
+
+| Job | Threads, order | Candidates | ADD | BYTE | BOTH |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 98222 | 1 forward | 910058 | .9946/.9996 | 1.0026/.9963 | 1.0018/1.0034 |
+| 98223 | 4 reverse | 911300 | 1.0055/1.0102 | .9826/.9908 | .9869/.9849 |
+
+All ordered IDs and pointers equal. Total CPU ratio / median directional
+CPU ratio; none met the gate. 98228, 3072 additional matching query
+comparisons across all variants using the 98222 libraries, one thread.
+Single residue repeated, k=1, alphabet 2, freq threshold 100000,
+all-ones int8 substitution matrix, cap 8, compact and packed postings.
+Query lengths 1,2,3,16,255,257,32767,32768; target lengths
+254,256,255,400,600,255,401,1,21,50,600. Minimum counts
+1,4,254,255,256,257,32767,32768 crossed with shortlist sizes
+1,2,3,7,8,10,11,30. No public code change.
+
+### 97596 crash isolation: not timing or accuracy evidence
+
+98241 compared partial traces to 96152 using profile_cli.summarize.
+All 144 raw score and ID/hit records and both expansion batches match.
+Identical SHA256 for graph, candidate superfamilies, seeds and merge
+trace, marker alignment matrix, raw and rooted species trees, all 200
+marker alignments, 8681 gene alignments and 26043 gene tree files.
+No completed output validation possible. Do not reuse partial files.
+
+Scratch copy debug-g25 of graph10 (6cb1dd05). Recompile each CPU
+kernel in search/csrc with GCC -O3 -g -march=native -fopenmp -fPIC
+-shared -fno-omit-frame-pointer -fsanitize=address,undefined
+-fno-sanitize-recover=all -o NAME.so NAME.c -lm. profile_cli.py
+ARCHIVE asan25-JOB N seq --cores 8. Same CPU environment as 97596,
+plus PYTHONMALLOC=malloc, PYTHONFAULTHANDLER=1, NUMBA_BOUNDSCHECK=1,
+ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:quarantine_size_mb=64:log_path=asan-JOB
+and UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1.
+Preload GCC libasan.so followed by /lib/x86_64-linux-gnu/libstdc++.so.6.
+Exclude 98214: ASan itself failed to resolve __cxa_throw during
+matplotlib import without preloading the C++ runtime.
+
+- 98215 (3 proteomes) vs frozen Seq 98225 tiny25-98225. 98226
+  compare_profiles.py --require-raw: all 9 comparisons, 1458013
+  candidates and 20495 hits matched.
+- 98216 (4) vs base-4-seq-raw. 98224 same check: all 16 comparisons,
+  29041192 candidates and 1315469 hits matched.
+- Both matched expansion and all eight checked files exactly; no
+  sanitizer reports. 98243 also rebuilt satellite_v2 on the 98216
+  Seq partition using prepare_partition and verified checkpoint arrays.
+  All candidate groups, seed and merge sidecars identical to
+  scheduled-4-phy-raw, 35242 seeds and 3768 merges.
+- 98234 (12) launched; 98244 matching the pre-Phy stages and
+  re-expanding the seed partition against base-12-phy-nohp queued.
+  Only custom CPU kernels compiled with sanitizers. Neither unchecked
+  third-party code nor the full phylogeny path is cleared by these tests.
+
+### Fresh protected QfO queue
+
+Three completed preliminary challenges in 98050: compared to historical
+auto, VGNC F1 -.00962, SwissTrees +.34776 and TreeFam-A +.73799 in
+percentage points. Wait for full score and coverage checks. Trigger
+98232 only after 98070 and 98051: as 97900 on first-clean18 but
+profile_protected.py ARCHIVE protected22-98232 78 phy --cores 32
+--prepared-input qsrc19-97898. 98233/98235 after 98232 and the
+reference checks, as for 98155/98170 but qcan23-98233 with
+--protected protected22-98232 --control-scores qcan23-98155.
+This is an accuracy diagnostic, not a timed comparator.
+
+### Four-proteome production application readback
+
+98185 strategy24-98185 (f9c33800) and 98187 --read completed.
+The real CLI reproduced the protected22-98077 diagnostic: 73266
+genes, 35571 groups, identical events, pairs, tree, partition and
+20174 scientific files (4f72cb4cb030fcae08f336ec479122026e930b50a4e12aa3d81ff03bd156b805).
+Wall 922.085 s, Phy 704.884 s and sampled peak RSS 1.983 GiB,
+eight physical cores. This is not an independent timing panel.
+98245/98246: strategy_pilot.py ARCHIVE pilot-p24 protected22-98103
+strategy25-98245 on 32 cores, 128 GiB, then --read on one core.
+After 98103, before 97705. 33 focused tests passed.
