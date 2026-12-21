@@ -380,3 +380,35 @@ Neither is an exact replacement: both changed pairs in every family.
 Differences from the reference are not biological errors. Timings are
 diagnostic, not matched ratios: the slowest families were intentionally
 selected and the MAFFT reference was collected under parallel load.
+
+### Production runner smoke tests, not primary timings
+
+Three bacterial proteomes, 6432 genes, one fresh run each in this order,
+32 physical cores / 128 GiB. Zero observed affinity violations or OOM kills.
+OF3.1.5 MCL hashes agree. Only group-only output matches its MCL partition;
+full OF logged MSA/trees, STRIDE and reconciliation. OH used wide16 and
+FAMSA, not the final candidate. Do not infer general speedups or memory
+differences from this single, heavily contended series.
+
+| Job | Configuration | Wall s | CPU s | Task peak bytes | Other busy cores |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 96390 | of-seq | 49.98 | 110.81 | 343564288 | 188.4 |
+| 96391 | of-phy | 103.29 | 337.62 | 566673408 | 186.9 |
+| 96392 | new-phy | 59.69 | 374.40 | 1667502080 | 182.2 |
+
+### QfO phylogeny-only screening
+
+Run replay_qfo.py ARCHIVE NEW_DIR --preflight (one core, 96497 and
+96504). Both validated the identical 78 proteomes, 40169 constraints
+and 704 local scorer records. Corrected factorial p1_c1_r1 archived
+precision/recall/F1: VGNC .999339/.821426/.901690, SwissTrees
+.955177/.739341/.833513 and supporting TreeFam-A .959110/.452464/.614864.
+
+Run with --aligner PATH instead (32 cores) to rebuild all trees without
+checkpoints, then --score REPLAY_DIR in another fresh directory (8 cores)
+for offline assessment. Use absolute archive and executable paths; each
+invocation runs inside a separate Slurm job. Reject mapping loss, mismatched
+participants, modified products or inputs. Review every primary precision
+and recall delta and reject F1 losses above 0.005 on either primary QfO
+endpoint, irrespective of supporting scores. These are development screens,
+not independent end-to-end validation. No aligner promoted.
