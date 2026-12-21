@@ -10,6 +10,7 @@ import subprocess
 from time import perf_counter
 
 from profile_cli import digest, inputs, pin_cores
+from schedule_replay import lengths
 from orthohmm import phylogeny_pipeline as phy
 
 
@@ -20,6 +21,13 @@ def sample(directory, n):
     return [paths[(2*i+1)*len(paths)//(2*n)] for i in range(n)]
 
 
+def longest_members(directory, count):
+    files = list(directory.glob("Family*.faa"))
+    if count < 2 or count % 2 or count > len(files):
+        raise ValueError("Expected an even number of families in range")
+    return sorted(files, key=lambda path: (-lengths(path)[1], path.name))[:count]
+
+
 def command(method, tools, path):
     if method == "mafft":
         return phy._aligner_command(tools["mafft"], path)
@@ -28,6 +36,8 @@ def command(method, tools, path):
                 "--maxiterate", "0", "--anysymbol", str(path)]
     if method == "famsa":
         return [tools["famsa"], "-t", "1", str(path), "STDOUT"]
+    if method == "unrefined":
+        return [tools["famsa"], "-t", "1", "-refine_mode", "off", str(path), "STDOUT"]
     raise ValueError(method)
 
 
@@ -126,7 +136,10 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("--famsa", required=True, type=Path)
     p.add_argument("--families", type=int, default=48)
-    p.add_argument("--slow-profile", type=Path, help="Four-proteome reference with alignment traces")
+    options = p.add_mutually_exclusive_group()
+    options.add_argument("--slow-profile", type=Path, help="Four-proteome reference with alignment traces")
+    options.add_argument("--refinement", action="store_true", help="Include unrefined FAMSA instead of fast MAFFT")
+    options.add_argument("--longest", action="store_true", help="MAFFT vs unrefined FAMSA on longest members")
     args = p.parse_args()
     cpus = pin_cores(1)
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -158,9 +171,13 @@ def main():
         names, archived = slow_families(args.slow_profile/"trace", args.families)
         selected = [folder/"candidate_fastas"/(name+".faa") for name in names]
         orders = [("mafft", "famsa", "fast_mafft"), ("mafft", "fast_mafft", "famsa")]
+    elif args.longest:
+        selected = longest_members(folder/"candidate_fastas", args.families)
+        orders = [("mafft", "unrefined"), ("unrefined", "mafft")]
     else:
         selected = sample(folder/"candidate_fastas", args.families)
-        orders = list(itertools.permutations(("mafft", "fast_mafft", "famsa")))
+        alternative = "unrefined" if args.refinement else "fast_mafft"
+        orders = list(itertools.permutations(("mafft", alternative, "famsa")))
     settings = dict(cpus=cpus, tree=digest(ref_tree), files=expected,
                     programs={k: [v, digest(Path(v))] for k, v in tools.items()},
                     selected=[path.name for path in selected], pipeline=digest(Path(phy.__file__)))

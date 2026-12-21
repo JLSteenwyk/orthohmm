@@ -12,6 +12,19 @@ class Task:
     residues: int
     seconds: float
     start: float
+    longest: int = 0
+
+
+def lengths(path):
+    sizes = []
+    for line in path.read_text().splitlines():
+        if line.startswith(">"):
+            sizes.append(0)
+        elif line:
+            sizes[-1] += len(line)
+    if not sizes or min(sizes) <= 0:
+        raise ValueError(f"Missing sequence: {path}")
+    return sum(sizes), max(sizes)
 
 
 def tasks(folder):
@@ -28,8 +41,8 @@ def tasks(folder):
         duration = checkpoint.stat().st_mtime - start
         if duration <= 0:
             raise ValueError(f"Invalid timestamps for {path}")
-        residues = sum(len(s) for s in path.read_text().splitlines() if not s.startswith(">"))
-        items.append(Task(path.stem, residues, duration, start))
+        residues, longest = lengths(path)
+        items.append(Task(path.stem, residues, duration, start, longest))
     return items
 
 
@@ -52,6 +65,11 @@ def simulate(items, workers):
 def schedules(items):
     yield "original", items
     yield "descending", sorted(items, key=lambda t: -t.residues)
+    # Keep most jobs in input order; only promote extreme protein lengths.
+    by_length = sorted(items, key=lambda t: -t.longest)
+    for count in (1, 4):
+        promoted = set(by_length[:count])
+        yield f"longest{count}", by_length[:count] + [t for t in items if t not in promoted]
     # Spread large families across worker starts; do not change the worker budget.
     for stride in (4, 8, 16):
         largest = sorted(items, key=lambda t: -t.residues)[:(len(items)+stride-1)//stride]

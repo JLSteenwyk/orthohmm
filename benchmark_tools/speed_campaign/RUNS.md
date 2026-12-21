@@ -663,3 +663,23 @@ stage alone, parent-only RSS not used to assess memory.
 Within each job the final partition and all 1413 FASTA, Newick and TSV
 files matched exactly. Mixed MAFFT timings. Await the 32-core pilot
 (96636); do not infer benefit on larger families or other aligners here.
+
+### Long proteins and refinement
+
+In 96291 a single six-member family with 188165 total residues and a
+35991-residue member outlasted the other 8680 families. This motivates
+an exploratory scheduling and alignment diagnostic, not a family-specific
+rule. schedule_replay.py now promotes one or four families by longest
+member while retaining the order of other jobs. MAFFT 96150 modeled
+1557.1 s original vs 1559.7/1562.4 s, run_24 modeled 1352.3 s for all
+three. Do not adopt for MAFFT.
+
+Repeat alignment_pilot.py with e55ea301 and the single-core replay
+environment. Job 96672 --refinement uses the same 48 file-size midpoints
+and six balanced orders as 96230, substituting FAMSA -refine_mode off
+for fast MAFFT. Job 96671 --longest --families 6 alternates MAFFT --auto
+and FAMSA -refine_mode off, selecting families by maximum member length,
+ties by filename. Deliberately enriched diagnostic; no extrapolation
+to the whole panel. Both use the archived species tree and FastTree -lg.
+Report timeouts (900 s per subprocess), failures and changes relative to
+MAFFT. Do not use agreement with MAFFT as a surrogate for accuracy.

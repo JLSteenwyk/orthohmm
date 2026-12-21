@@ -1,10 +1,25 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from replay_orthobench import check_result
-from schedule_replay import Task, schedules, simulate
+from schedule_replay import Task, lengths, schedules, simulate
 
 
 class ReplayChecks(unittest.TestCase):
+    def test_longest_member_is_not_total_residues(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder)/"a.faa"
+            path.write_text(">a\nAAA\n>b\nCC\nCCC\n")
+            self.assertEqual(lengths(path), (8, 5))
+            path.write_text(">a\n>b\nCC\n")
+            with self.assertRaises(ValueError):
+                lengths(path)
+        a = Task("a", 8, 1, 0, 5)
+        b = Task("b", 7, 1, 0, 6)
+        c = Task("c", 8, 1, 0, 6)
+        self.assertEqual(dict(schedules([a,b,c]))["longest1"], [b,a,c])
+
     def test_no_restarts_or_subsets(self):
         ref = dict(checkpoint_hits=0, species_tree_checkpoint_hit=False,
                    candidate_families=40, reconciled_families=16, species_tree_families=5)

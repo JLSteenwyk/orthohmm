@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from alignment_pilot import command, sample, slow_families, validate
+from alignment_pilot import command, longest_members, sample, slow_families, validate
 
 
 class AlignmentChecks(unittest.TestCase):
@@ -50,5 +50,15 @@ class AlignmentChecks(unittest.TestCase):
         self.assertNotIn("--auto", command("fast_mafft", tools, self.root))
         self.assertEqual(command("famsa", tools, self.root),
                          ["famsa", "-t", "1", str(self.root), "STDOUT"])
+        self.assertEqual(command("unrefined", tools, self.root),
+                         ["famsa", "-t", "1", "-refine_mode", "off", str(self.root), "STDOUT"])
         with self.assertRaises(ValueError):
             command("unknown", tools, self.root)
+
+    def test_longest_member_sample(self):
+        for name, data in (("C", "AAA\nAA"), ("B", "AAAAA"), ("A", "AAA\n>b\nAAA")):
+            (self.root/f"Family{name}.faa").write_text(">a\n"+data+"\n")
+        self.assertEqual([p.stem for p in longest_members(self.root, 2)], ["FamilyB", "FamilyC"])
+        for n in (0, 1, 3, 4):
+            with self.assertRaises(ValueError):
+                longest_members(self.root, n)
