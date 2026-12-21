@@ -3491,3 +3491,92 @@ count alone is insufficient. Independent of the historical-order
 97593 MAFFT treatment screen. Not a timing panel observation.
 145 campaign tests passed, including six canonical order/expansion
 tests and the staged-input tampering and duplicate-gene test.
+
+### Isolated-target Viterbi: more columns per scan
+
+97909 viterbi_breakdown.py ARCHIVE SOURCE DEST --count 480 on
+025fe44a. One core, BLOSUM62, band 64; measured CPU seconds for
+singletons and tails vs total instrumented scoring: .150/.605,
+.096/.513, .377/1.145 and .409/1.468, in the same four directions
+as local_restart.tsv. Totals include probe overhead. In the larger
+97128, parsing/encoding, indexing and profile generation together used
+about 138 CPU s vs 9830 scoring and 6377 filtering. Prioritize scoring
+over more cross-worker caching.
+
+viterbi_proteomes.py ARCHIVE REF CAND DEST --count N --threads T.
+Four alternating pairs per direction. See column_scan.tsv; reread
+compiled binary and source digests, matched all scalar scores,
+verified coincident hashes against local_restart.tsv. Query order:
+008931845, 025152405, Caenorhabditis, Canis. Median paired CPU ratios
+by direction, plus total candidate CPU / total reference CPU over
+all 16 comparisons within job. Shared host. Overlapping samples:
+do not pool jobs or generalize the kernel ratios to CLI runtime.
+
+| Job | Variant | T | N | Pairs | Direction ratios | Total |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| 97915 | lift | 1 | 240 | 83408 | .9663 .9733 .9475 .9627 | .9476 |
+| 97925 | shift | 1 | 240 | 83408 | .9169 .9387 .9011 .9108 | .9129 |
+| 97928 | perm | 4 | 480 | 166180 | .9189 .9448 .8976 .8846 | .8974 |
+| 97930 | perm | 1 | 480 | 166180 | .9299 .8973 .9047 .9119 | .9098 |
+| 97933 | plan | 4 | 480 | 166180 | .9199 .9343 .8537 .8838 | .8787 |
+| 97942 | aligned | 4 | 960 | 330024 | .9329 .9326 .8907 .9099 | .9113 |
+| 97945 | aa190722 | 4 | 480 | 166180 | .9134 .9314 .8623 .8975 | .9004 |
+| 97947 | planner only | 1 | 320 | 111673 | .9821 .9887 .9673 .9795 | .9788 |
+| 97948 | planner only | 4 | 480 | 166180 | .9281 .9884 .9530 .9797 | .9645 |
+
+97915-33 vs 025fe44a. Lift (1a5fad88) keeps 16 columns, adds lane
+times extension cost before the prefix maximum and subtracts it
+afterwards; reduces repeated adds but smaller gains. Shift (6b74ea1f)
+uses 32 signed int16 scores with a single permute and four alignr
+shifts. Perm (21392b73) uses five masked permutes, avoiding the
+immediate-shift macro. Plan (a8a7a585) adds 6 * ceil((2*bw+1)/32)
+rather than 5 * ceil((2*bw+1)/16) as the cost of a singleton in the
+planner, accounting for the extra scan depth. No scientific band
+changes. Do not use these experimental builds in production.
+
+97935 ASan/UBSan faulted on the temporary penalty table in perm
+(GCC 13.3.0, vmovdqa64 from stack). Align the table to 64 bytes
+explicitly. 97936 then exposed signed overflow at center + INT_MAX
+in the existing scalar reference. New regression before fix:
+46/78 scores differed at this width vs full band. 224ebf70 checks
+the remaining length before adding in affected CPU and CUDA loops;
+429 tests passed; CUDA compiled but not run. Ordinary widths such as
+64 on these proteins were not affected.
+
+97942/45 vs 224ebf70. Aligned = aa190722 with old 16-column
+planner costs (source 95fdaed897423c248afd8144f1c05de56bd6fc5fe14eb38e907d17fa451483ec).
+97947/48 compare aa190722 directly with aligned; keep the new costs.
+In aa190722 only compatible nonpositive gap models and lengths up
+to 32767 use the new path. Combine gap return with opening. No
+negative gap can beat restarting at zero. Clamp running contributions
+by unsigned saturating subtraction; costs above 32767 cannot be paid
+by a representable score. Positive saturation can only arise on a
+match; recompute that whole pair in scalar int32 using existing space.
+No extra dynamic allocations.
+
+narrow_stress.py matches all 20473 scores on 97929 perm, 97943
+aligned and 97946 aa190722. Compile column_scan_check.c against the
+specified source as in its header (also -no-pie, -fno-omit-frame-pointer).
+97940 aligned and 97949 aa190722: 3780 matching cases each including
+129 saturation cases under both sanitizers. 327 new or extended
+insertion and saturation cases on 224ebf70 and all 992 focused tests
+on the updated checkout (unit test_native_viterbi_banding.py,
+test_native_prefilter.py, test_native_pair_align.py, test_search*.py).
+
+97955-58 sample_search.py ARCHIVE DEST --count 960 on 48-51,
+4 threads, BLOSUM62, k4, cap 100. A=224ebf70 ref20, B=candidate20
+built before commit. A B B A. audit_sample_search.py checked 12
+directed comparisons at offset +5, 1137677 raw and normalized scores,
+E-values and candidate identities and 63974 hits; identical. Native
+width 32, Viterbi CPU 32.20, 27.62, 28.77, 34.63 s, adjacent B/A
+.858 and .831. Filtering CPU 18.91, 18.19, 19.16, 20.32 s; host load
+varied. No stage timing here includes alignment.
+
+97953 cb20-97953 bacterial Phy (candidate20, 4 physical cores)
+vs base-3-phy-raw: compare_profiles.py --require-raw, 1458013
+candidates, 20495 hits, both expansions, 620 selected files.
+panel_check.validate reproduced all 1424 files. Wall 78.33 s, CPU
+257.04 s, sampled RSS .598 GiB, search 9.57 s, expansion 2.35 s,
+Phy 64.93 s. Do not attribute differences in external inference to
+Viterbi. Clean aa190722 native-aa190722 rebuild matches candidate20
+hmm_viterbi.so SHA256 f2551ba662b81ef3674b0c7cc735ee9e87451873df8e51e25f4d2b96fe63f810.
