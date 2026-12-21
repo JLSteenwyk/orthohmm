@@ -168,6 +168,29 @@ def test_partial_groups_preserve_output_bounds_and_overflow(compiled_kernel):
             assert np.all(guarded[:32] == -1234) and np.all(guarded[-32:] == -1234)
 
 
+@pytest.mark.parametrize("band", [7, 64])
+def test_isolated_targets_between_packed_batches(compiled_kernel, monkeypatch, band):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    rng = np.random.default_rng(329)
+    length = 300
+    lengths = np.repeat([0, 100, 300, 550, 900], [1, 32, 1, 32, 1]).astype(np.int32)
+    offsets = lengths.cumsum(dtype=np.int64) - lengths
+    residues = rng.integers(0, 22, int(lengths.sum()), dtype=np.uint8)
+    residues[offsets[33]:offsets[34]] = 0
+    emissions = rng.integers(-7, 9, (length, 20), dtype=np.int8)
+    emissions[:, 0] = 127
+    data = (emissions, np.full(20, -1, dtype=np.int8),
+            np.array([0, -12, -12, -1, -3, -1, -3], dtype=np.int32),
+            np.zeros(1, dtype=np.int64), np.array([length], dtype=np.int32),
+            residues, offsets, lengths,
+            np.array([(0, i) for i in range(len(lengths))], dtype=np.int32))
+    expected = viterbi.batch_viterbi_c(*data, band, n_threads=1)
+    assert expected[33] == 127 * length
+    actual = viterbi.batch_viterbi_multipair_c(*data, band, n_threads=1)
+    np.testing.assert_array_equal(actual, expected)
+
+
 @pytest.mark.parametrize("length,target_length,penalty", [
     (257, 257, -12), (258, 258, -12), (300, 300, -12),  # crosses signed int16 maximum
     (71, 32767, -12), (71, 32768, -12), (32767, 78, -12), (32768, 78, -12),

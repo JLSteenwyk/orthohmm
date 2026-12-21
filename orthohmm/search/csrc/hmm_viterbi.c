@@ -1318,9 +1318,14 @@ static void plan_batches(const int32_t* pairs, const int32_t* lengths,
     int64_t cost[MAX_PLANNED_TARGETS + 1];
     cost[n] = 0;
     for (int i = n-1; i >= 0; --i) {
-        int64_t best = INT64_MAX;
         int64_t first = lengths[pairs[2*i+1]];
-        for (int j = i; j < n && j < i+32; ++j) {
+        /* An isolated target uses one 16-column scan per block instead
+         * of 16 inter-target steps. Charge extra for the gap scan and
+         * round the estimated band up to a whole block. */
+        int64_t blocks = (2LL*bw + 16) / 16;
+        int64_t best = cost[i+1] + 5*blocks;
+        plan[i] = 1;
+        for (int j = i+1; j < n && j < i+32; ++j) {
             int64_t last = lengths[pairs[2*j+1]];
             int64_t value = cost[j+1] + last - first + 4LL*bw + 2;
             if (value <= best) {
@@ -1513,9 +1518,16 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
                     const uint8_t* tgt[32];
                     int32_t tlens[32], tail_scores[32];
                     int count = planned ? plan[g-run_start] : 32;
-                    /* Leave small outliers to scalar scoring when the
-                     * remainder no longer fills even an AVX2 batch. */
-                    if (count > run_end-g || (count < 3 && run_end-g < 8)) break;
+                    if (count > run_end-g) break;
+                    if (count == 1) {
+                        int32_t ti = pairs[2*g+1];
+                        if (target_lengths[ti] > INT16_MAX) break;
+                        out_scores[g] = hmm_viterbi_columns(emit, transitions, L,
+                            target_flat + target_offsets[ti], target_lengths[ti], band_width,
+                            (int32_t*)Mp, (int32_t*)Dp);
+                        g++;
+                        continue;
+                    }
                     /* Preserve the band union by repeating the last real
                      * target. Never store the padding lanes in the output. */
                     for (int l = 0; l < 32; l++) {
