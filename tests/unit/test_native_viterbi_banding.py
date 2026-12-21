@@ -37,6 +37,10 @@ def compiled_kernel(tmp_path_factory, request):
         function = getattr(lib, name)
         function.argtypes = [ctypes.c_void_p] * 9 + [ctypes.c_int32, ctypes.c_int32, ctypes.c_void_p]
         function.restype = None
+    lib.batch_hmm_viterbi_avx2_c.argtypes = [ctypes.c_void_p] * 9 + [ctypes.c_int32] * 3 + [ctypes.c_void_p]
+    lib.batch_hmm_viterbi_avx2_c.restype = None
+    lib.batch_hmm_viterbi_int16_c.argtypes = lib.batch_hmm_viterbi_avx2_c.argtypes + [ctypes.c_void_p]
+    lib.batch_hmm_viterbi_int16_c.restype = None
     return lib
 
 
@@ -54,6 +58,23 @@ def boundary_data():
     targets = rng.integers(0, 21, int(target_lengths.sum()), dtype=np.uint8)
     pairs = np.array([(q, t) for q in range(len(lengths)) for t in range(len(target_lengths))], dtype=np.int32)
     return emissions, insert, transitions, offsets, lengths, targets, target_offsets, target_lengths, pairs
+
+
+def test_maximum_band_is_unrestricted(compiled_kernel, boundary_data, monkeypatch):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    width = np.iinfo(np.int32).max
+    expected = viterbi.batch_viterbi_c(*boundary_data, 0, n_threads=1)
+    assert expected.max() > 0
+    for avx2 in (False, True):
+        scores = viterbi.batch_viterbi_c(*boundary_data, width, n_threads=1, use_avx2=avx2)
+        np.testing.assert_array_equal(scores, expected)
+    scores, _ = viterbi.batch_viterbi_int16_c(*boundary_data, width, n_threads=1)
+    np.testing.assert_array_equal(scores, expected)
+    for mode in ("division", "recurrence"):
+        scores = viterbi.batch_viterbi_multipair_c(
+            *boundary_data, width, n_threads=1, band_center_mode=mode)
+        np.testing.assert_array_equal(scores, expected)
 
 
 @pytest.mark.parametrize("band", [0, 1, 8, 64, 128])

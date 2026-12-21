@@ -99,9 +99,8 @@ __global__ void hmm_viterbi_warp_kernel(
     for (int32_t i = 1; i <= L; i++) {
         int32_t j_center = (int32_t)(((int64_t)i * T) / L);
         int32_t j_lo = j_center - bw;
-        int32_t j_hi = j_center + bw;
+        int32_t j_hi = T - j_center < bw ? T : j_center + bw;
         if (j_lo < 1) j_lo = 1;
-        if (j_hi > T) j_hi = T;
 
         /* Clear current-row borders in band */
         int32_t clear_start = (j_lo - 1 > 0) ? j_lo - 1 : 0;

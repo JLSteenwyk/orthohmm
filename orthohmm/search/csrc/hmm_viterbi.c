@@ -126,9 +126,8 @@ static int32_t hmm_viterbi_one(
         /* Band bounds: proportional diagonal mapping */
         int32_t j_center = (int32_t)(((int64_t)i * T) / L);
         int32_t j_lo = j_center - bw;
-        int32_t j_hi = j_center + bw;
+        int32_t j_hi = T - j_center < bw ? T : j_center + bw;
         if (j_lo < 1) j_lo = 1;
-        if (j_hi > T) j_hi = T;
 
         /* Clear current row borders */
         for (int32_t j = j_lo - 1; j <= j_hi + 1 && j < cols; j++) {
@@ -271,9 +270,8 @@ static int32_t hmm_viterbi_one_avx2(
 
         int32_t j_center = (int32_t)(((int64_t)i * T) / L);
         int32_t j_lo = j_center - bw;
-        int32_t j_hi = j_center + bw;
+        int32_t j_hi = T - j_center < bw ? T : j_center + bw;
         if (j_lo < 1) j_lo = 1;
-        if (j_hi > T) j_hi = T;
 
         for (int32_t j = j_lo - 1; j <= j_hi + 1 && j < cols; j++) {
             if (j >= 0) {
@@ -451,9 +449,8 @@ static int32_t hmm_viterbi_one_avx2_i16(
 
         int32_t j_center = (int32_t)(((int64_t)i * T) / L);
         int32_t j_lo = j_center - bw;
-        int32_t j_hi = j_center + bw;
+        int32_t j_hi = T - j_center < bw ? T : j_center + bw;
         if (j_lo < 1) j_lo = 1;
-        if (j_hi > T) j_hi = T;
 
         for (int32_t j = j_lo - 1; j <= j_hi + 1 && j < cols; j++) {
             if (j >= 0) { Mc[j] = I16_NEG_INF; Ic[j] = I16_NEG_INF; Dc[j] = I16_NEG_INF; }
@@ -1055,7 +1052,7 @@ static void hmm_viterbi_batch8_avx2(
             }
             int32_t bw = lane_bw[l];
             int32_t jl = jc - bw; if (jl < 1) jl = 1;
-            int32_t jh = jc + bw; if (jh > tl) jh = tl;
+            int32_t jh = tl - jc < bw ? tl : jc + bw;
             jlo_arr[l] = jl; jhi_arr[l] = jh;
             if (jl < j_lo_min) j_lo_min = jl;
             if (jh > j_hi_max) j_hi_max = jh;
