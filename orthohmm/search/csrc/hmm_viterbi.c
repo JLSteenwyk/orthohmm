@@ -1334,9 +1334,9 @@ static int32_t hmm_viterbi_columns(
 
 enum { MAX_PLANNED_TARGETS = 256 };
 
-/* A common band covers roughly 2*bw columns plus half the length
- * spread, averaged over profile rows. Minimize the total across batches
- * of up to 32 sorted targets without changing any per-pair band. */
+/* Centered targets have an average band spread of about one quarter
+ * of their length spread (mean |i/L - 1/2|). Costs are in units of
+ * half a column. The plan changes grouping, never the per-pair band. */
 static void plan_batches(const int32_t* pairs, const int32_t* lengths,
                          int n, int bw, uint8_t* plan) {
     int64_t cost[MAX_PLANNED_TARGETS + 1];
@@ -1351,7 +1351,7 @@ static void plan_batches(const int32_t* pairs, const int32_t* lengths,
         plan[i] = 1;
         for (int j = i+1; j < n && j < i+32; ++j) {
             int64_t last = lengths[pairs[2*j+1]];
-            int64_t value = cost[j+1] + last - first + 4LL*bw + 2;
+            int64_t value = cost[j+1] + (last - first)/2 + 4LL*bw + 2;
             if (value <= best) {
                 best = value;
                 plan[i] = j-i+1;
@@ -1363,26 +1363,37 @@ static void plan_batches(const int32_t* pairs, const int32_t* lengths,
 
 /* Transpose two 16 x 16 byte tiles in parallel. Each unpack doubles the
  * number of adjacent targets grouped together at the same position.
- * Bytes past the end of a target are ignored by its band mask. */
+ * The band mask excludes both leading and trailing padding. */
 static inline void pack_target_columns(
     const uint8_t* const targets[32], const int32_t lens[32],
-    int32_t shortest, int32_t longest, __m256i* packed
+    int32_t shortest, int32_t longest, const uint16_t pad[32], __m256i* packed
 ) {
+    const int common_start = (longest - shortest) / 2;
     int32_t base = 0;
     for (; base + 16 <= longest; base += 16) {
         __m256i rows[16], next[16];
-        if (base + 16 <= shortest) {
+        if (base >= common_start && base + 16 <= common_start + shortest) {
             for (int l = 0; l < 16; ++l) {
-                __m128i a = _mm_loadu_si128((const __m128i*)(targets[l] + base));
-                __m128i b = _mm_loadu_si128((const __m128i*)(targets[16+l] + base));
+                __m128i a = _mm_loadu_si128((const __m128i*)(targets[l] + (base - pad[l])));
+                __m128i b = _mm_loadu_si128((const __m128i*)(targets[16+l] + (base - pad[16+l])));
                 rows[l] = _mm256_inserti128_si256(_mm256_castsi128_si256(a), b, 1);
             }
         } else {
             __m128i block[32];
             for (int l = 0; l < 32; ++l) {
-                int left = lens[l] - base;
-                block[l] = left <= 0 ? _mm_setzero_si128() :
-                    _mm_maskz_loadu_epi8(left >= 16 ? 0xffff : (1u << left)-1, targets[l] + base);
+                int off = base - pad[l];
+                if (off < 0) {
+                    /* Do not form a pointer before the start of a target. */
+                    block[l] = _mm_setzero_si128();
+                    if (off > -16 && lens[l] > 0) {
+                        int n = lens[l] < 16 + off ? lens[l] : 16 + off;
+                        memcpy((uint8_t*)&block[l] + (-off), targets[l], n);
+                    }
+                } else {
+                    int left = lens[l] - off;
+                    block[l] = left <= 0 ? _mm_setzero_si128() :
+                        _mm_maskz_loadu_epi8(left >= 16 ? 0xffff : (1u << left)-1, targets[l] + off);
+                }
             }
             for (int l = 0; l < 16; ++l)
                 rows[l] = _mm256_inserti128_si256(_mm256_castsi128_si256(block[l]), block[l+16], 1);
@@ -1412,8 +1423,10 @@ static inline void pack_target_columns(
     }
     for (int32_t j = base; j < longest; ++j) {
         uint8_t letters[32];
-        for (int l = 0; l < 32; ++l)
-            letters[l] = j < lens[l] && targets[l][j] < 20 ? targets[l][j] : 20;
+        for (int l = 0; l < 32; ++l) {
+            int off = j - pad[l];
+            letters[l] = off >= 0 && off < lens[l] && targets[l][off] < 20 ? targets[l][off] : 20;
+        }
         packed[j] = _mm256_loadu_si256((const __m256i*)letters);
     }
 }
@@ -1424,12 +1437,11 @@ static int hmm_viterbi_batch32(
     int32_t band_width, __m512i* H, __m512i* D, __m256i* packed, int32_t* scores
 ) {
     int32_t shortest = INT16_MAX, longest = 0;
-    uint16_t lengths[32], quotients[32], remainders[32];
+    uint16_t pad[32], ends[32], quotients[32], remainders[32];
     for (int l = 0; l < 32; l++) {
         if (lens[l] > INT16_MAX) return 0;
         if (lens[l] < shortest) shortest = lens[l];
         if (lens[l] > longest) longest = lens[l];
-        lengths[l] = lens[l];
         quotients[l] = lens[l] / L;
         remainders[l] = lens[l] % L;
     }
@@ -1437,6 +1449,14 @@ static int hmm_viterbi_batch32(
         memset(scores, 0, 32 * sizeof(int32_t));
         return 1;
     }
+    /* Translate each target and its band together. A packed column
+     * j represents residue j - pad[l] (1-based) in lane l. */
+    for (int l = 0; l < 32; l++) {
+        pad[l] = (longest - lens[l]) / 2;
+        ends[l] = pad[l] + lens[l];
+    }
+    const __m512i start = _mm512_loadu_si512(pad);
+    const __m512i first = _mm512_add_epi16(start, _mm512_set1_epi16(1));
     const __m512i zero = _mm512_setzero_si512();
     /* Carry I and D with their return-to-match costs already included.
      * A combined penalty below INT16_MIN cannot beat the local restart
@@ -1444,7 +1464,7 @@ static int hmm_viterbi_batch32(
     const __m512i mi = _mm512_set1_epi16(max2(INT16_MIN, tr[1]-1+tr[3]));
     const __m512i md = _mm512_set1_epi16(max2(INT16_MIN, tr[2]+tr[5]));
     const __m512i ii_cost = _mm512_set1_epi16(1-tr[4]), dd = _mm512_set1_epi16(tr[6]);
-    const __m512i limit = _mm512_loadu_si512(lengths);
+    const __m512i limit = _mm512_loadu_si512(ends);
     const __m512i quotient = _mm512_loadu_si512(quotients);
     const __m512i remainder = _mm512_loadu_si512(remainders);
     const __m512i divisor = _mm512_set1_epi16(L);
@@ -1452,19 +1472,25 @@ static int hmm_viterbi_batch32(
     const __m512i width = _mm512_set1_epi16(bw);
     memset(H, 0, (longest+1)*sizeof(*H));
     memset(D, 0, (longest+1)*sizeof(*D));
-    pack_target_columns(targets, lens, shortest, longest, packed);
-    __m512i center = zero, residual = zero, best = zero;
+    pack_target_columns(targets, lens, shortest, longest, pad, packed);
+    __m512i center = start, residual = zero, best = zero;
     for (int32_t i = 1; i <= L; i++) {
-        /* floor(i*T/L) exactly. The largest unsigned residual sum is
+        /* pad + floor(i*T/L) exactly. The largest unsigned residual sum is
          * 2*(L-1), which fits because L is bounded by INT16_MAX. */
         residual = _mm512_add_epi16(residual, remainder);
         __mmask32 carry = _mm512_cmpge_epu16_mask(residual, divisor);
         residual = _mm512_mask_sub_epi16(residual, carry, residual, divisor);
         center = _mm512_add_epi16(center, quotient);
         center = _mm512_mask_add_epi16(center, carry, center, _mm512_set1_epi16(1));
-        const __m512i left = _mm512_subs_epu16(center, width);
+        const __m512i left = _mm512_max_epu16(first, _mm512_subs_epu16(center, width));
         const __m512i right = _mm512_min_epu16(limit, _mm512_add_epi16(center, width));
-        int32_t lo = i * shortest / L - bw, hi = i * longest / L + bw;
+        /* The unrounded center is linear in target length, so its
+         * extrema are at the two endpoints. Flooring the two terms
+         * separately can move a center by one relative to floor(sum). */
+        int32_t a = i * shortest / L + (longest - shortest) / 2;
+        int32_t b = i * longest / L;
+        int32_t lo = (a < b ? a : b) - bw - 1;
+        int32_t hi = (a > b ? a : b) + bw + 1;
         if (lo < 1) lo = 1;
         if (hi > longest) hi = longest;
         const __m512i table = _mm512_maskz_loadu_epi8((1u<<20)-1, match_emit + (size_t)(i-1)*20);

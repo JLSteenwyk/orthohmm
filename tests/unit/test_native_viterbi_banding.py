@@ -221,6 +221,54 @@ def test_target_tiles_keep_position_and_lane_order(compiled_kernel, monkeypatch,
     np.testing.assert_array_equal(actual, expected)
 
 
+@pytest.mark.parametrize("band", [0, 1, 19, 64, 111])
+def test_centered_targets_ignore_padding_and_preserve_band_edges(compiled_kernel, monkeypatch, band):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    # Odd and even length spreads move the first and last residues across
+    # complete tiles, partial tiles and the scalar tail of the packed data.
+    rng = np.random.default_rng(6722)
+    lengths = np.array([0, 1, 2, 3, 15, 16, 17, 31, 32, 33, 46, 47, 48, 49, 50, 51,
+                        63, 64, 65, 79, 80, 81, 94, 95, 96, 97, 109, 110, 111, 112, 113, 114],
+                       dtype=np.int32)
+    residues = np.ones(lengths.sum(), dtype=np.uint8)
+    emissions = np.full((127, 20), -8, dtype=np.int8)
+    emissions[:, 0] = 120  # Even one unmasked zero in the padding changes the score.
+    data = (emissions, np.full(20, -1, dtype=np.int8),
+            np.array([0, -5, -9, -3, -2, -3, -1], dtype=np.int32),
+            np.zeros(1, dtype=np.int64), np.array([len(emissions)], dtype=np.int32),
+            residues, lengths.cumsum(dtype=np.int64) - lengths, lengths,
+            np.array([(0, i) for i in range(32)], dtype=np.int32))
+    masked = viterbi.batch_viterbi_multipair_c(*data, band, n_threads=1)
+    assert not masked.any()
+    residues[:] = rng.integers(0, 22, len(residues), dtype=np.uint8)
+    emissions[:] = rng.integers(-16, 24, emissions.shape, dtype=np.int8)
+    expected = viterbi.batch_viterbi_c(*data, band, n_threads=1)
+    actual = viterbi.batch_viterbi_multipair_c(*data, band, n_threads=1)
+    np.testing.assert_array_equal(actual, expected)
+
+
+def test_shifted_lane_saturation_retries_without_counting_padding(compiled_kernel, monkeypatch):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    lengths = np.arange(245, 277, dtype=np.int32)
+    # A single lane crosses INT16_MAX. Its neighbors must keep their
+    # scores when the batch retries with wider arithmetic.
+    offsets = lengths.cumsum(dtype=np.int64) - lengths
+    residues = np.ones(lengths.sum(), dtype=np.uint8)
+    residues[offsets[14]:offsets[15]] = 0
+    emissions = np.full((300, 20), 3, dtype=np.int8)
+    emissions[:, 0] = 127
+    data = (emissions, np.full(20, -1, dtype=np.int8),
+            np.array([0, -12, -12, -1, -3, -1, -3], dtype=np.int32),
+            np.zeros(1, dtype=np.int64), np.array([len(emissions)], dtype=np.int32),
+            residues, offsets, lengths, np.array([(0, i) for i in range(32)], dtype=np.int32))
+    expected = lengths * 3
+    expected[14] = 259 * 127
+    actual = viterbi.batch_viterbi_multipair_c(*data, 0, n_threads=1)
+    np.testing.assert_array_equal(actual, expected)
+
+
 def test_partial_groups_preserve_output_bounds_and_overflow(compiled_kernel):
     rng = np.random.default_rng(20261223)
     length = 300
