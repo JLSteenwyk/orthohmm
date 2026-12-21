@@ -1835,3 +1835,143 @@ group. A real discrepancy, not an accuracy determination. Do not infer
 its cause from these observations. The diagnostic 96391 also passed
 the expanded check (2487 pairs). No archived runs are eligible for the
 new timing panel.
+
+### Eight-proteome baseline completion
+
+96151, 376c0a70, base-8-phy-nohp. CPU-only, 32 cores, 128 GiB,
+canonical collection, shared Threadripper, instrumented diagnostics
+only. 3036.12 s wall, 77759.06 CPU s, 9.266 GiB sampled process-tree
+RSS. Search 1749.92 s, expansion 250.42 s, clustering 26.21 s, candidate
+expansion 6.90 s, phylogeny 988.11 s. Of expansion, 116.0 s in profile
+construction, 47.8 s filtering, 33.2 s scoring. compare_profiles.inspect
+reproduced 64 comparisons (130172247 search candidates, 6918235 hits),
+raw fingerprints and both expansion traces (3293929 and 126670 rows).
+panel_check.validate checked 36024 files, 165168 genes, 56918 groups
+and 340183 ortholog pairs. Reference inventory:
+9d5e8a0e882f9ee18ce655d5cfa6b3d0ee55a79f82fd5fad8e7f975272ea98fa.
+
+7121 gene-family tasks. Sums, not wall times: alignment 24634.2 s
+(84.3% of alignment + tree), tree inference 4581.4 s. The longest
+71 alignments consumed 21.3% of alignment time, longest 712 took 56.5%.
+Marker alignment 286.9 s across 200 families; species inference 46.7 s.
+schedule_replay.py on the phylogeny directory: observed span 924.3 s,
+modeled original 924.0, decreasing residues 916.6 and duration-first
+oracle 916.5. The residue sort nearly doubles the concurrent residue
+proxy from 1512215 to 2855631 for <1% modeled benefit. Do not adopt.
+
+### MAFFT serial and output controls
+
+mafft_serial.py PHY_DIR NEW_DIR --count N, 1 core, 7.525, b5435c1b.
+97236 used parity-97143/out/orthohmm_phylogeny (24 size midpoints);
+97237 used run_24/orthohmm_satellite_v2/orthohmm_phylogeny (48).
+Four-position balanced order; reference --thread 1 --auto --anysymbol.
+serial uses --thread 0; serial_progressive adds --threadit 1 to serial;
+quiet adds --quiet to reference. Raw paired data in mafft_serial.tsv.
+Re-read all 288 alignments and input and reference hashes, validate widths,
+identifiers and residues. CPU and wall sums in seconds; median within-family
+CPU ratio to reference, and byte differences vs archived alignment:
+
+| Sample | Mode | Wall | CPU | Ratio | Changed |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 24 | reference | 14.31 | 14.03 | 1 | 0 |
+| 24 | serial | 13.62 | 13.34 | .979 | 7 |
+| 24 | serial_progressive | 14.31 | 14.02 | 1.006 | 0 |
+| 24 | quiet | 14.22 | 14.07 | .987 | 0 |
+| 48 | reference | 135.70 | 134.55 | 1 | 0 |
+| 48 | serial | 119.40 | 118.36 | .953 | 26 |
+| 48 | serial_progressive | 132.33 | 131.14 | 1.010 | 0 |
+| 48 | quiet | 130.99 | 130.62 | .986 | 0 |
+
+Serial cannot be assumed exact. Reject as an exact change and do not
+promote to an algorithm screen for this small benefit. Neither alternative
+justifies a new command or losing diagnostic output.
+
+### Compact lookup in candidate reranking
+
+Hypothesis: two 64-byte registers can hold a symmetric 20-letter matrix
+with substitution scores from -4 to 11. Use the 210 lower-triangle
+entries biased by four, with entries 128-209 in the upper nibbles.
+One two-register lookup using the low seven index bits, then select
+the nibble by the high bit. Preserve unknown score -4, wider matrix
+lookup on any failed guard and exact scalar retry at saturation. One
+format byte per shared table. No extra data per sequence or score change.
+
+prefilter_trial.py on the b5435c1b native prefix with its own C source
+as reference. Compare a nonsymmetric-capable four-bit table (rows 0-9
+in low nibbles, rows 10-19 in high, two lookups), a symmetric prototype,
+and application 1f94bacb. Use recorded N and threads and --reverse for
+R, compact index, four alternating pairs; order and offsets identical.
+See packed_filter.tsv. Median paired CPU ratios (candidate/reference);
+overlapping subsets, not independent end-to-end replicates.
+
+| Job | Variant | N | Threads | Order | Bacterial | OrthoBench |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| 97241 | asymmetric | 480 | 1 | F | .9824 | .9563 |
+| 97242 | asymmetric | 960 | 4 | R | .9665 | .9877 |
+| 97243 | asymmetric | 1920 | 4 | F | 1.0229 | .9794 |
+| 97244 | asymmetric | 960 | 1 | R | .9877 | .9180 |
+| 97246 | triangle | 480 | 1 | F | .9953 | .9289 |
+| 97247 | triangle | 960 | 4 | R | .9423 | .9411 |
+| 97250 | triangle | 1920 | 4 | F | .9524 | .9640 |
+| 97251 | triangle | 960 | 1 | R | .9683 | .9611 |
+| 97252 | triangle | 3840 | 4 | R | .8999 | .9926 |
+| 97259 | application | 480 | 1 | F | .9605 | .9530 |
+| 97260 | application | 1920 | 4 | R | .9649 | .9498 |
+| 97266 | application | 960 | 1 | R | .9247 | .9594 |
+| 97267 | application | 1920 | 4 | F | .9933 | .9652 |
+
+97259-60 predate a comment correction; 97266-67 tested the committed
+source. Prefer the single lookup for symmetric matrices, not the two-
+lookup variant. extension_stress.py: initial asymmetric prototype 97240
+and both prototypes with the final --packed mix (97255-56) matched
+scalar. Earlier stress checks 97253-54 used elementwise max to symmetrize,
+overrepresenting high scores; replaced with triangle copying and mixed
+backgrounds. On 1f94bacb, 97261 --packed and 97262 standard: 50000
+matches each, including 15586 and 11374 saturated cases. 712 focused
+tests passed, 2 skipped.
+
+97270 native 4-core bacterial Phy vs base-3-phy-raw, --require-raw:
+all 1458013 scores, 20495 significant hits, expansion and 620 files
+matched; same full 1424-file panel_check inventory as 97143. Search
+10.63 s, expansion 2.64, Phy 80.85, total 95.48 s wall, 290.42 s CPU,
+.314 GiB peak process-tree RSS. 97272 native 1-core Seq vs 97086
+portable 4-core likewise matched all hits, expansion and eight files.
+97271 local portable test.coverage: 1878 unit, 3 skipped, 21 integration,
+5954/6468 lines. The single uncovered line vs 97144 was the scheduler
+break when all work finishes before the species tree. Test-only cb722fe3
+synchronizes this case and verifies late failure propagation. 19 focused
+tests passed, including a coverage readback of line 1158.
+
+97298 clean portable cb722fe3: 1879 unit passed, 3 skipped, 21 integration
+passed, 5955/6468 lines (92.07%). Remote Actions still queued at check.
+
+### Order sensitivity of archived families
+
+For O3/O14/O22 use benchmarks/results/threadripper_scaling_v1 runs
+03/14/22, orthohmm_satellite_v2; C is the canonical eight-proteome
+376c0a70 baseline (96151). Staged input digests match, as do the hit
+multisets including scores and multiplicity. Archived weighted graphs
+are byte identical to one another. C changes an endpoint at a tie
+(0.1646990045695685 for FBpp0308599); this gene remains a singleton.
+The exported pair and confidence files match. As unordered partitions,
+O14 and O22 match C, while O3 splits one three-gene group into two.
+
+Run order_replay.py DEST GRAPH O3 O14 O22 C from native 1f94bacb on one
+core, fixing GRAPH to O3 (97290) or C (97291). Discard 97288: it compared
+refinement to reconciled groups without candidate expansion. Under both
+graphs, the same initial Leiden partition (seed 4, CPM .1) and 58278
+refined groups yielded 51681 satellite_v2 families per order. Each
+replay reproduced its own source candidate partition. Relative to O3,
+O14 replaced four groups and O22 and C each replaced the same two.
+Thus hit order can affect expansion even with the graph held fixed.
+This does not establish a prediction error or explain the final split.
+
+97299: order_replay.py DEST O3 C O3 --canonical ARCHIVE. Reorder only
+the last input by filename pair, preserving within-comparison order.
+All three hit array payloads and the candidate, seed and merge files
+then matched C byte for byte. 97300: DEST O24 O24 --canonical ARCHIVE
+on the twelve-proteome run 24. Both orders had 62885 seed groups.
+Original order recovered the archive. Canonical replay replaced 14 of
+54445 candidate groups, covering the same 253 genes in the two affected
+sets. These fixed-graph diagnostics are neither end-to-end accuracy nor
+timing evidence. Recheck on fresh canonical inputs before promotion.

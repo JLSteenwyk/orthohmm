@@ -18,6 +18,14 @@ minimum-variance species tree, species-overlap root and positive-paralogy
 pair rule, MAFFT --auto and FastTree -lg as reference. Do not time a
 restart, reused checkpoint or unreported change to the biological pipeline.
 
+Archived arrival-order families may screen hypotheses only. Before
+promoting an aligner, regenerate candidates from fresh canonical runs
+and compare both the alternative and MAFFT on those same inputs. Verify
+family and seed inventories, not just family counts. A fixed-graph
+replay can isolate order effects but cannot validate the full pipeline.
+Changing the public ordering default also requires biological validation;
+do not attribute such a change to an exact computational optimization.
+
 Use the archived three bacterial proteomes (original speed experiment) and
 the nested OrthoBench inputs by hash, not the order of directory enumeration.
 Profiles and search microbenchmarks are development diagnostics, not outcomes.
