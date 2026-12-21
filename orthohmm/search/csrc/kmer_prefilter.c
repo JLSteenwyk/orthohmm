@@ -85,58 +85,48 @@ static void phase_a_score(
 
 /* ─── Ungapped extension (Kadane's algorithm) ───────────────────── */
 
-static int32_t ungapped_extend_diag(
-    const uint8_t*  q_seq, int32_t q_len,
-    const uint8_t*  t_seq, int32_t t_len,
-    int32_t         diag_offset,   /* t_start - q_start */
-    const int8_t*   sub_matrix     /* 20x20 row-major */
-) {
-    int32_t a_start, b_start;
-    if (diag_offset >= 0) {
-        a_start = 0;
-        b_start = diag_offset;
-    } else {
-        a_start = -diag_offset;
-        b_start = 0;
-    }
-
-    int32_t a_remain = q_len - a_start;
-    int32_t b_remain = t_len - b_start;
-    int32_t diag_len = a_remain < b_remain ? a_remain : b_remain;
-    if (diag_len <= 0) return 0;
-
-    int32_t max_score = 0;
-    int32_t curr_score = 0;
-    for (int32_t i = 0; i < diag_len; i++) {
-        uint8_t a = q_seq[a_start + i];
-        uint8_t b = t_seq[b_start + i];
-        int32_t s = (a < 20 && b < 20) ? (int32_t)sub_matrix[a * 20 + b] : -4;
-        curr_score += s;
-        if (curr_score > max_score) max_score = curr_score;
-        if (curr_score < 0) curr_score = 0;
-    }
-    return max_score;
+/* Cover every byte so noncanonical residues always score -4, without
+ * branching inside the extension loop. Shared read-only across all workers. */
+static void prepare_scores(int8_t* scores, const int8_t* matrix) {
+    memset(scores, -4, 256 * 256);
+    for (int i = 0; i < 20; i++)
+        memcpy(scores + 256 * i, matrix + 20 * i, 20);
 }
 
-/* Score query vs target on 3 representative diagonals, return best */
-static int32_t ungapped_extend_3diag(
-    const uint8_t*  q_seq, int32_t q_len,
-    const uint8_t*  t_seq, int32_t t_len,
-    const int8_t*   sub_matrix
+static inline int32_t extend_step(int32_t score, int8_t value) {
+    score += value;
+    return score > 0 ? score : 0;
+}
+
+/* All three diagonals span the shorter sequence. Interleave independent
+ * recurrences, preserving query-row/target-column order for asymmetric scores. */
+static inline int32_t extend_interleaved(
+    const uint8_t* shorter, const uint8_t* longer, int32_t length, int32_t delta,
+    int a_stride, int b_stride, const int8_t* scores
 ) {
-    /* Three diagonals: start-aligned, center-aligned, end-aligned */
-    int32_t diag_center = (t_len - q_len) / 2;
-    int32_t diag_start = 0;
-    int32_t diag_end = t_len - q_len;
+    int32_t start = 0, center = 0, end = 0;
+    int32_t first = 0, middle = 0, last = 0;
+    for (int32_t i = 0; i < length; i++) {
+        const int8_t* row = scores + shorter[i] * a_stride;
+        start = extend_step(start, row[longer[i] * b_stride]);
+        center = extend_step(center, row[longer[i + delta / 2] * b_stride]);
+        end = extend_step(end, row[longer[i + delta] * b_stride]);
+        if (start > first) first = start;
+        if (center > middle) middle = center;
+        if (end > last) last = end;
+    }
+    int32_t best = first > middle ? first : middle;
+    return last > best ? last : best;
+}
 
-    int32_t s1 = ungapped_extend_diag(q_seq, q_len, t_seq, t_len, diag_start, sub_matrix);
-    int32_t s2 = ungapped_extend_diag(q_seq, q_len, t_seq, t_len, diag_center, sub_matrix);
-    int32_t s3 = ungapped_extend_diag(q_seq, q_len, t_seq, t_len, diag_end, sub_matrix);
-
-    int32_t best = s1;
-    if (s2 > best) best = s2;
-    if (s3 > best) best = s3;
-    return best;
+static int32_t ungapped_extend_3diag(
+    const uint8_t* q_seq, int32_t q_len,
+    const uint8_t* t_seq, int32_t t_len,
+    const int8_t* scores
+) {
+    if (q_len <= t_len)
+        return extend_interleaved(q_seq, t_seq, q_len, t_len - q_len, 256, 1, scores);
+    return extend_interleaved(t_seq, q_seq, t_len, q_len - t_len, 1, 256, scores);
 }
 
 
@@ -263,6 +253,8 @@ void batch_prefilter_c(
     const int8_t*   sub_matrix
 ) {
     int use_extension = (q_flat_original != NULL && sub_matrix != NULL);
+    int8_t scores[256 * 256];
+    if (use_extension) prepare_scores(scores, sub_matrix);
 
     #pragma omp parallel for schedule(dynamic, 1)
     for (int32_t qi = 0; qi < nq; qi++) {
@@ -278,7 +270,7 @@ void batch_prefilter_c(
                 kmer_offsets, kmer_entries, kmer_freqs,
                 freq_thresh, num_db, min_total_hits, phase_a_topk,
                 q_orig, t_flat_original, t_offsets_original,
-                t_lengths_original, sub_matrix,
+                t_lengths_original, scores,
                 max_cands, row
             );
         } else {
