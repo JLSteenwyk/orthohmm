@@ -41,10 +41,12 @@ class TestParity(unittest.TestCase):
         shutil.copytree(self.left, self.right)
 
     @staticmethod
-    def write_trace(folder, score, expansion_score="expansion1"):
+    def write_trace(folder, score, expansion_score="expansion1", raw=None):
         rows = [dict(stage="batch_viterbi_c", seconds=1.0),
                 dict(stage="_filter_significant_indexed", seconds=0.2, query="a", target="a",
                      count=1, kept=1, hits={"scores": score}, candidates={"scores": score})]
+        if raw:
+            rows.insert(1, dict(stage="batch_estimate_evalues", seconds=0.1, raw=raw))
         if expansion_score:
             rows.append(dict(stage="expansion._score_profile_pairs", seconds=0.5,
                              expansion=dict(count=1, pairs="pairs", scores=expansion_score)))
@@ -55,6 +57,18 @@ class TestParity(unittest.TestCase):
 
     def test_complete(self):
         self.assertEqual(compare(self.left, self.right)["identical_files"], 20)
+
+    def test_raw_gate_and_drift_with_identical_normalized_arrays(self):
+        with self.assertRaisesRegex(ValueError, "Missing raw"):
+            compare(self.left,self.right,require_raw=True)
+        for root in (self.left,self.right):
+            self.write_trace(root, "score1", raw=dict(count=1,sha256="a"*64))
+        self.assertTrue(compare(self.left,self.right,require_raw=True)["raw_checked"])
+        self.write_trace(self.left,"score1",raw=dict(count=1,sha256="b"*64))
+        with self.assertRaisesRegex(ValueError, "Raw Viterbi"):
+            compare(self.left,self.right)
+        with self.assertRaisesRegex(ValueError, "Wrong raw"):
+            self.write_trace(self.left,"score1",raw=dict(count=2,sha256="a"*64))
 
     def test_score_drift(self):
         self.write_trace(self.right, "score2")

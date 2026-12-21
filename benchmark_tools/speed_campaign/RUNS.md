@@ -774,3 +774,42 @@ Overlap diagnostic 96636, FAMSA at 32 cores, same inputs as 96631:
 reference 17.28,17.07,18.28 s and candidate 14.51,10.61,12.03 s.
 201,198,198 raw trees completed early. Same partition and 1413 files
 throughout. Not evidence for a default aligner; MAFFT pilot 96717.
+
+### Pair output streaming (f61f74db)
+
+In 96291 root HOG, pair and confidence files ended approximately 12,
+27 and 46 seconds after the final family checkpoint. Hypothesis: avoid
+sorting twice and buffering two large text tables plus joined strings.
+One worker, output_trial.py REPLAY_PHY_DIR REF CAND NEW_DIR with 96291
+and the native a8b04649 prefix vs isolated f61f74db writer. All 955800
+actual confidence rows. Group by first gene as synthetic FamilyOutcomes;
+skip node annotation and membership. Each process reconstructs inputs
+before timing _write_stage_outputs. Verify both full-file digests against
+the retained products. Process high-water RSS includes input preparation.
+
+| Pair (96729) | Order | Reference wall / CPU s | Candidate wall / CPU s | Reference / candidate peak KiB |
+| --- | --- | --- | --- | --- |
+| 1 | reference first | 31.91 / 31.87 | 21.96 / 21.96 | 936872 / 424064 |
+| 2 | candidate first | 28.01 / 27.99 | 15.37 / 15.36 | 936864 / 424064 |
+| 3 | reference first | 27.83 / 27.81 | 17.68 / 17.66 | 936872 / 424064 |
+
+All six outputs matched both hashes. Isolated writer only, not total CLI
+peak or runtime. 16 local rescue tests initially failed due to a missing
+native library in the fresh checkout. After building the baseline CPU
+kernels all 132 focused tests passed, including empty and failed writes.
+
+### Exact checks and direct Viterbi evidence
+
+The 5484f6ca CLI (96667, 87.10 wall / 646.40 CPU s, 3.382 GiB RSS)
+and a8b04649 (96711, 100.60 / 655.51 s, 2.735 GiB) both matched 96376
+on 1458013 ordered candidates, 20495 hits, both expansion score arrays
+and 620 files. These are single contended diagnostics, not evidence of
+end-to-end speed improvement. Local test.coverage 96713 on a8b04649
+passed 1713 unit and 21 integration tests, three skipped, 91.99% coverage.
+
+Previously the initial search recorded normalized HMM scores and E-values
+for each candidate, but not a separate raw int32 score digest. From
+96735 onward also capture the raw array as it enters E-value calculation,
+before normalization. Use compare_profiles.py REF CAND --require-raw for
+new paired profiles. Legacy readback reports raw_checked=false. Also time
+membership constraints and phylogeny output generation directly.

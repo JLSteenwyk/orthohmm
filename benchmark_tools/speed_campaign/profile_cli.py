@@ -82,6 +82,11 @@ def instrument(directory):
                 record["cpu"] = process_time()-cpu
             if stage == "expansion._score_profile_pairs":
                 record["expansion"] = expansion_evidence(args[6], value)
+            if stage == "batch_estimate_evalues":
+                scores = args[0]
+                if scores.ndim != 1 or scores.dtype.name != "int32":
+                    raise ValueError("Expected int32 raw Viterbi scores")
+                record["raw"] = dict(count=len(scores), sha256=hashlib.sha256(scores).hexdigest())
             if stage == "_filter_significant_indexed":
                 record.update(query=value.query_species, target=value.target_species,
                               count=value.candidate_count, kept=len(value.scores),
@@ -94,9 +99,10 @@ def instrument(directory):
     cls.from_fasta = staticmethod(wrap(cls.from_fasta, "parse_encode"))
     for stage in ("prepare_kmer_index", "prefilter_candidates", "build_profiles_batch",
                   "batch_viterbi_score", "batch_viterbi_multipair_c", "batch_viterbi_c",
-                  "_filter_significant_indexed"):
+                  "batch_estimate_evalues", "_filter_significant_indexed"):
         setattr(engine, stage, wrap(getattr(engine, stage), stage))
-    for stage in ("_run_to_file", "reconcile_gene_tree", "_root_external_gene_tree"):
+    for stage in ("_run_to_file", "reconcile_gene_tree", "_root_external_gene_tree",
+                  "apply_satellite_membership_constraints", "_write_stage_outputs"):
         setattr(phy, stage, wrap(getattr(phy, stage), stage))
     for stage in ("load_global_sequence_database", "build_cluster_profiles", "_pack_profiles",
                   "prefilter_candidates", "_score_profile_pairs", "compute_profile_self_thresholds",
@@ -114,8 +120,10 @@ def expansion_evidence(pairs, scores):
 def summarize(directory, size):
     sums = defaultdict(lambda: dict(calls=0, seconds=0.0))
     pairs = {}
+    raw = {}
     expansion = []
     for path in sorted(directory.glob("*.jsonl")):
+        pending = None
         with path.open() as f:
             for line in f:
                 row = json.loads(line)
@@ -126,17 +134,31 @@ def summarize(directory, size):
                     entry["cpu"] = entry.get("cpu", 0) + row["cpu"]
                 if "expansion" in row:
                     expansion.append(row["expansion"])
+                if "raw" in row:
+                    if pending is not None:
+                        raise ValueError("Duplicate raw score batch")
+                    pending = row["raw"]
                 if "hits" in row:
                     key = (row["query"], row["target"])
                     if key in pairs:
                         raise ValueError("duplicate pair")
                     pairs[key] = {k: row[k] for k in ("count", "kept", "candidates", "hits")}
+                    if pending is not None:
+                        if pending["count"] != row["count"]:
+                            raise ValueError("Wrong raw score count")
+                        raw[key] = pending["sha256"]
+                        pending = None
+        if pending is not None:
+            raise ValueError("Orphaned raw score batch")
     names = {q for q, _ in pairs}
     if len(names) != size or set(pairs) != {(q, t) for q in names for t in names}:
         raise ValueError("missing directed comparisons")
     if not any(k.startswith("batch_viterbi") for k in sums):
         raise ValueError("no CPU scoring observed")
-    return dict(summed_worker_times=sums, expansion=expansion, comparisons=[
+    if raw and set(raw) != {key for key, row in pairs.items() if row["count"]}:
+        raise ValueError("Incomplete raw score traces")
+    raw_scores = [dict(query=q, target=t, sha256=raw[q,t]) for q,t in sorted(raw)]
+    return dict(summed_worker_times=sums, expansion=expansion, raw_scores=raw_scores, comparisons=[
         dict(query=q, target=t, **pairs[q, t]) for q, t in sorted(pairs)])
 
 

@@ -43,6 +43,8 @@ def inspect(root):
     trace = summarize(root / "trace", len(inputs))
     pairs = trace["comparisons"]
     saved = read(root / "profile.json")
+    if saved.get("raw_scores", []) != trace["raw_scores"]:
+        raise ValueError("Raw scores do not reproduce the profile")
     if saved["comparisons"] != pairs or saved.get("expansion", []) != trace["expansion"]:
         raise ValueError("trace does not reproduce the profile")
     expected = metrics["counts"].get("high_sensitivity_profile_candidates")
@@ -62,10 +64,11 @@ def inspect(root):
         for suffix in ("raw", "rooted", "reconciled"):
             if sum("/gene_trees/" in f and f.endswith(f".{suffix}.nwk") for f in files) != n:
                 raise ValueError(f"missing {suffix} trees")
-    return {"inputs": inputs, "pairs": pairs, "files": files, "expansion": trace["expansion"]}
+    return {"inputs": inputs, "pairs": pairs, "files": files, "expansion": trace["expansion"],
+            "raw_scores":trace["raw_scores"]}
 
 
-def compare(left, right, allow_legacy=False):
+def compare(left, right, allow_legacy=False, require_raw=False):
     if left.samefile(right):
         raise ValueError("need distinct output directories")
     a, b = inspect(left), inspect(right)
@@ -73,6 +76,11 @@ def compare(left, right, allow_legacy=False):
         raise ValueError("different inputs")
     if a["pairs"] != b["pairs"]:
         raise ValueError("candidate or significant hit arrays differ")
+    raw_checked = bool(a["raw_scores"] and b["raw_scores"])
+    if require_raw and not raw_checked:
+        raise ValueError("Missing raw Viterbi scores")
+    if raw_checked and a["raw_scores"] != b["raw_scores"]:
+        raise ValueError("Raw Viterbi scores differ")
     expansion_checked = bool(a["expansion"] and b["expansion"])
     if not expansion_checked and not allow_legacy:
         raise ValueError("missing expansion evidence")
@@ -83,7 +91,7 @@ def compare(left, right, allow_legacy=False):
     if mismatched:
         raise ValueError(f"{len(mismatched)} output differences: {mismatched[:10]}")
     return dict(comparisons=len(a["pairs"]), identical_files=len(a["files"]),
-                expansion_checked=expansion_checked,
+                expansion_checked=expansion_checked, raw_checked=raw_checked,
                 candidates=sum(row["count"] for row in a["pairs"]),
                 hits=sum(row["kept"] for row in a["pairs"]))
 
@@ -94,5 +102,6 @@ if __name__ == "__main__":
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--allow-legacy", action="store_true",
                         help="Permit a partial comparison without expansion trace data")
+    parser.add_argument("--require-raw", action="store_true", help="Require pre-normalization score digests")
     args = parser.parse_args()
-    print(json.dumps(compare(args.reference, args.candidate, args.allow_legacy), indent=2))
+    print(json.dumps(compare(args.reference, args.candidate, args.allow_legacy, args.require_raw), indent=2))
