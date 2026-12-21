@@ -95,7 +95,7 @@ def _adaptive_max_candidates(query_species, target_species, kmer_k, min_total_hi
     else:
         query_flat = query_species.flat_sequences
 
-    if prepared_index is None:
+    if prepared_index is None or prepared_index.kmer_entries.dtype == np.uint16:
         prepared_index = prepare_kmer_index(
             target_species,
             k=kmer_k,
@@ -198,6 +198,7 @@ def search_species_pair_indexed(
             target_species,
             k=kmer_k,
             use_reduced_alphabet=use_reduced_alphabet,
+            target_only=max_candidates_per_query > 0,
         )
 
     # Step 1: Determine adaptive mc if not specified

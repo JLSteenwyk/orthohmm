@@ -54,6 +54,7 @@ static void phase_a_score(
     int32_t         alpha_size,
     const int64_t*  kmer_offsets,
     const int64_t*  kmer_entries,
+    const uint16_t* target_ids,
     const int32_t*  kmer_freqs,
     int32_t         freq_thresh,
     int32_t         num_db,
@@ -84,12 +85,15 @@ static void phase_a_score(
                 if (r >= (uint8_t)alpha_size) { nv = 0; break; }
                 nk = nk * alpha_size + r;
             }
-            if (nv && kmer_freqs[nk] <= freq_thresh)
-                __builtin_prefetch(&kmer_entries[kmer_offsets[nk]], 0, 1);
+            if (nv && kmer_freqs[nk] <= freq_thresh) {
+                int64_t offset = kmer_offsets[nk];
+                if (target_ids) __builtin_prefetch(target_ids + offset, 0, 1);
+                else __builtin_prefetch(kmer_entries + offset, 0, 1);
+            }
         }
 
         for (int64_t h = s; h < e; h++) {
-            int32_t tid = (int32_t)(kmer_entries[h] >> 32);
+            int32_t tid = target_ids ? target_ids[h] : (int32_t)(kmer_entries[h] >> 32);
             if (target_counts[tid] < 32767)
                 target_counts[tid]++;
         }
@@ -247,6 +251,7 @@ static int32_t score_query_full(
     int32_t         alpha_size,
     const int64_t*  kmer_offsets,
     const int64_t*  kmer_entries,
+    const uint16_t* target_ids,
     const int32_t*  kmer_freqs,
     int32_t         freq_thresh,
     int32_t         num_db,
@@ -270,7 +275,7 @@ static int32_t score_query_full(
     if (!counts) return -1;
 
     phase_a_score(q_seq_remapped, q_len, k, alpha_size,
-                  kmer_offsets, kmer_entries, kmer_freqs,
+                  kmer_offsets, kmer_entries, target_ids, kmer_freqs,
                   freq_thresh, num_db, counts);
 
     /* Collect Phase A survivors */
@@ -334,7 +339,7 @@ static int32_t score_query_full(
 
 /* ─── Batch entry point (OpenMP parallel over queries) ───────────── */
 
-void batch_prefilter_c(
+void batch_prefilter_indexed_c(
     /* Remapped queries (for k-mer lookup) */
     const uint8_t*  q_flat,
     const int64_t*  q_offsets,
@@ -359,7 +364,8 @@ void batch_prefilter_c(
     const uint8_t*  t_flat_original,
     const int64_t*  t_offsets_original,
     const int32_t*  t_lengths_original,
-    const int8_t*   sub_matrix
+    const int8_t*   sub_matrix,
+    const uint16_t* target_ids  /* compact postings instead of packed positions */
 ) {
     int use_extension = (q_flat_original != NULL && sub_matrix != NULL);
     int8_t scores[SCORE_BYTES];
@@ -376,7 +382,7 @@ void batch_prefilter_c(
 
             out_counts[qi] = score_query_full(
                 q_remap, q_len, k, alpha_size,
-                kmer_offsets, kmer_entries, kmer_freqs,
+                kmer_offsets, kmer_entries, target_ids, kmer_freqs,
                 freq_thresh, num_db, min_total_hits, phase_a_topk,
                 q_orig, t_flat_original, t_offsets_original,
                 t_lengths_original, scores,
@@ -392,7 +398,7 @@ void batch_prefilter_c(
             if (!counts) { out_counts[qi] = -1; continue; }
 
             phase_a_score(q_seq, q_len, k, alpha_size,
-                          kmer_offsets, kmer_entries, kmer_freqs,
+                          kmer_offsets, kmer_entries, target_ids, kmer_freqs,
                           freq_thresh, num_db, counts);
 
             int32_t nc = 0;
@@ -404,4 +410,21 @@ void batch_prefilter_c(
             free(counts);
         }
     }
+}
+
+/* Retain the packed-position ABI for older Python clients. */
+void batch_prefilter_c(
+    const uint8_t* q_flat, const int64_t* q_offsets, const int32_t* q_lengths,
+    int32_t nq, int32_t k, int32_t alpha_size, const int64_t* kmer_offsets,
+    const int64_t* kmer_entries, const int32_t* kmer_freqs, int32_t freq_thresh,
+    int32_t num_db, int32_t min_total_hits, int32_t min_diag_hits,
+    int32_t diag_bin_width, int32_t max_cands, int32_t phase_a_topk,
+    int32_t* out_targets, int32_t* out_counts, const uint8_t* q_original,
+    const uint8_t* t_original, const int64_t* t_offsets, const int32_t* t_lengths,
+    const int8_t* sub_matrix
+) {
+    batch_prefilter_indexed_c(q_flat, q_offsets, q_lengths, nq, k, alpha_size,
+        kmer_offsets, kmer_entries, kmer_freqs, freq_thresh, num_db, min_total_hits,
+        min_diag_hits, diag_bin_width, max_cands, phase_a_topk, out_targets,
+        out_counts, q_original, t_original, t_offsets, t_lengths, sub_matrix, NULL);
 }

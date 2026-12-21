@@ -4,11 +4,13 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
-from orthohmm.search import prefilter
+from orthohmm.search import engine, prefilter
+from orthohmm.search.sequences import SpeciesSequences
 
 
 @pytest.fixture(scope="module", params=["portable", "native"])
@@ -56,6 +58,75 @@ def native_filter(monkeypatch, compiled):
     monkeypatch.setattr(prefilter, "__file__", str(compiled.parents[1] / "prefilter.py"))
     monkeypatch.setattr(prefilter, "_c_pf_lib", None)
     monkeypatch.setattr(prefilter, "_c_pf_available", None)
+
+
+@pytest.mark.parametrize("n", [65536, 65537])
+def test_short_index_capacity(native_filter, n):
+    offsets = np.zeros(n, dtype=np.int64)
+    lengths = np.zeros(n, dtype=np.int32)
+    lengths[-1] = 6
+    data = np.zeros(6, dtype=np.uint8)
+    indexed = prefilter.build_kmer_index(data, offsets, lengths, k=1, alpha_size=2,
+                                          target_only=True)
+    assert indexed[1].dtype == (np.uint16 if n == 65536 else np.int64)
+    ids, _ = prefilter._prefilter_c(data, offsets[-1:], lengths[-1:], 1, 2, *indexed,
+                                   100, n, 1, 1, 6, 2, n_threads=1)
+    assert ids.tolist() == [n-1]
+
+
+@pytest.mark.parametrize("extension", [False, True])
+def test_native_compact_index_matches_positions(native_filter, extension):
+    rng = np.random.default_rng(9829)
+    sizes = np.full(37, 171, dtype=np.int32)
+    data = rng.integers(0, 7, size=int(sizes.sum()), dtype=np.uint8)
+    data[:300] = 0
+    species = SpeciesSequences("input", list(map(str, range(37))), data,
+                               np.cumsum(sizes, dtype=np.int64)-sizes, sizes)
+    full = prefilter.prepare_kmer_index(species, k=3)
+    compact = prefilter.prepare_kmer_index(species, k=3, target_only=True)
+    assert compact.kmer_entries.nbytes * 4 == full.kmer_entries.nbytes
+    np.testing.assert_array_equal(compact.kmer_entries, full.kmer_entries >> 32)
+    kwargs = dict(k=3, max_candidates_per_query=10, min_total_hits=2,
+                  sub_matrix=rng.integers(-8, 7, (20, 20), dtype=np.int8) if extension else None)
+    reference = prefilter.prefilter_candidates(species, species, **kwargs, n_threads=1, prepared_index=full)
+    actual = prefilter.prefilter_candidates(species, species, **kwargs, n_threads=4, prepared_index=compact)
+    for a, b in zip(reference, actual):
+        np.testing.assert_array_equal(a, b)
+
+
+def test_compact_index_is_rebuilt_for_missing_native_backend(native_filter, monkeypatch):
+    data = np.zeros(24, dtype=np.uint8)
+    species = SpeciesSequences("input", ["a", "b"], data, np.array([0,12], dtype=np.int64),
+                               np.array([12,12], dtype=np.int32))
+    compact = prefilter.prepare_kmer_index(species, k=3, target_only=True)
+    assert compact.kmer_entries.dtype == np.uint16
+    monkeypatch.setattr(prefilter, "_load_c_prefilter", lambda: (None, False))
+    assert prefilter.prepare_kmer_index(species, k=3, target_only=True).kmer_entries.dtype == np.int64
+    def fallback(*args):
+        assert args[6].dtype == np.int64
+        return "legacy"
+    monkeypatch.setattr(prefilter, "batch_prefilter", fallback)
+    assert prefilter.prefilter_candidates(species, species, k=3, prepared_index=compact) == "legacy"
+
+
+def test_position_dependent_probe_and_legacy_library(native_filter, monkeypatch):
+    data = np.tile(np.arange(12, dtype=np.uint8), 2)
+    species = SpeciesSequences("input", ["a", "b"], data, np.array([0, 12], dtype=np.int64),
+                               np.array([12, 12], dtype=np.int32))
+    compact = prefilter.prepare_kmer_index(species, k=3, target_only=True)
+    assert compact.kmer_entries.dtype == np.uint16
+    probe_args = (species, species, 3, 1, True)
+    expected_probe = engine._adaptive_max_candidates(*probe_args)
+    assert engine._adaptive_max_candidates(*probe_args, prepared_index=compact) == expected_probe
+    expected = prefilter.prefilter_candidates(species, species, k=3, prepared_index=compact)
+    lib, _ = prefilter._load_c_prefilter()
+    old = SimpleNamespace(batch_prefilter_c=lib.batch_prefilter_c,
+                          prefilter_set_num_threads=lib.prefilter_set_num_threads)
+    monkeypatch.setattr(prefilter, "_load_c_prefilter", lambda: (old, True))
+    assert prefilter.prepare_kmer_index(species, k=3, target_only=True).kmer_entries.dtype == np.int64
+    actual = prefilter.prefilter_candidates(species, species, k=3, prepared_index=compact)
+    for a, b in zip(expected, actual):
+        np.testing.assert_array_equal(a, b)
 
 
 @pytest.mark.parametrize("allocation", [0, 1, 2])

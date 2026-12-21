@@ -97,6 +97,9 @@ def _load_c_prefilter():
             ctypes.c_void_p, ctypes.c_void_p,                    # t_offsets_orig, t_lengths_orig
             ctypes.c_void_p,                                      # sub_matrix
         ]
+        if hasattr(lib, "batch_prefilter_indexed_c"):
+            lib.batch_prefilter_indexed_c.argtypes = [*lib.batch_prefilter_c.argtypes, ctypes.c_void_p]
+            lib.batch_prefilter_indexed_c.restype = None
         lib.prefilter_set_num_threads.restype = None
         lib.prefilter_set_num_threads.argtypes = [ctypes.c_int32]
         _c_pf_lib = lib
@@ -167,8 +170,8 @@ def _count_kmers(flat_seqs, offsets, lengths, k, alpha_size, counts):
 
 @njit(cache=True)
 def _fill_entries(flat_seqs, offsets, lengths, k, alpha_size,
-                  kmer_offsets, entries, cursors):
-    """Pass 2: fill CSR entries with packed (seq_id << 32 | position)."""
+                  kmer_offsets, entries, cursors, target_only=False):
+    """Pass 2: retain one posting per occurrence, optionally without position."""
     n = len(lengths)
     for i in range(n):
         start = int64(offsets[i])
@@ -187,11 +190,11 @@ def _fill_entries(flat_seqs, offsets, lengths, k, alpha_size,
                 kmer_val = kmer_val * int64(alpha_size) + int64(r)
             if valid:
                 idx = cursors[kmer_val]
-                entries[idx] = (int64(i) << 32) | int64(pos)
+                entries[idx] = i if target_only else (int64(i) << 32) | int64(pos)
                 cursors[kmer_val] = idx + int64(1)
 
 
-def build_kmer_index(flat_sequences, offsets, lengths, k=5, alpha_size=9):
+def build_kmer_index(flat_sequences, offsets, lengths, k=5, alpha_size=9, *, target_only=False):
     """Build a CSR-format k-mer inverted index.
 
     Returns (kmer_offsets, kmer_entries, kmer_freqs).
@@ -208,11 +211,12 @@ def build_kmer_index(flat_sequences, offsets, lengths, k=5, alpha_size=9):
     np.cumsum(counts, out=kmer_offsets[1:])
     total = int(kmer_offsets[-1])
 
-    kmer_entries = np.empty(total, dtype=np.int64)
+    compact = target_only and len(lengths) <= 65536
+    kmer_entries = np.empty(total, dtype=np.uint16 if compact else np.int64)
     cursors = kmer_offsets[:-1].copy()
     _fill_entries(flat_sequences, offsets, lengths,
                   int32(k), int32(alpha_size),
-                  kmer_offsets, kmer_entries, cursors)
+                  kmer_offsets, kmer_entries, cursors, compact)
 
     return kmer_offsets, kmer_entries, kmer_freqs
 
@@ -241,8 +245,8 @@ class PreparedKmerIndex:
     freq_threshold: int
 
 
-def prepare_kmer_index(target_species, k=5, use_reduced_alphabet=True):
-    """Build the target index once for adaptive probing and filtering."""
+def prepare_kmer_index(target_species, k=5, use_reduced_alphabet=True, *, target_only=False):
+    """Omit positions only for native filtering without diagonal probes."""
     if use_reduced_alphabet:
         alpha_size = REDUCED_ALPHA_SIZE
         target_flat = _remap_flat(
@@ -254,12 +258,16 @@ def prepare_kmer_index(target_species, k=5, use_reduced_alphabet=True):
         alpha_size = 20
         target_flat = target_species.flat_sequences
 
+    if target_only:
+        lib, available = _load_c_prefilter()
+        target_only = available and hasattr(lib, "batch_prefilter_indexed_c")
     kmer_offsets, kmer_entries, kmer_freqs = build_kmer_index(
         target_flat,
         target_species.offsets,
         target_species.lengths,
         k=k,
         alpha_size=alpha_size,
+        target_only=target_only,
     )
     return PreparedKmerIndex(
         k=int(k),
@@ -526,7 +534,8 @@ def _prefilter_c(
     _qo = np.ascontiguousarray(query_offsets, dtype=np.int64)
     _ql = np.ascontiguousarray(query_lengths, dtype=np.int32)
     _ko = np.ascontiguousarray(kmer_offsets, dtype=np.int64)
-    _ke = np.ascontiguousarray(kmer_entries, dtype=np.int64)
+    compact = np.asarray(kmer_entries).dtype == np.uint16
+    _ke = np.ascontiguousarray(kmer_entries, dtype=np.uint16 if compact else np.int64)
     _kf = np.ascontiguousarray(kmer_freqs, dtype=np.int32)
 
     # Extension scoring arrays (NULL if not provided)
@@ -549,15 +558,19 @@ def _prefilter_c(
         tlo_ptr = None
         sm_ptr = None
 
-    lib.batch_prefilter_c(
+    args = (
         _qf.ctypes.data, _qo.ctypes.data, _ql.ctypes.data,
         nq, k, alpha_size,
-        _ko.ctypes.data, _ke.ctypes.data, _kf.ctypes.data,
+        _ko.ctypes.data, None if compact else _ke.ctypes.data, _kf.ctypes.data,
         freq_thresh, num_db, min_total_hits,
         min_diag_hits, diag_bin_width, max_cands, phase_a_topk,
         out_targets.ctypes.data, out_counts.ctypes.data,
         qfo_ptr, tfo_ptr, too_ptr, tlo_ptr, sm_ptr,
     )
+    if compact:
+        lib.batch_prefilter_indexed_c(*args, _ke.ctypes.data)
+    else:
+        lib.batch_prefilter_c(*args)
 
     if np.any(out_counts < 0):
         raise MemoryError("Native prefilter could not allocate candidate workspace")
@@ -625,7 +638,7 @@ def prefilter_candidates(
         raise ValueError("phase_a_topk must be a positive int32 integer") from exc
     if not 0 < phase_a_topk <= np.iinfo(np.int32).max:
         raise ValueError("phase_a_topk must be a positive int32 integer")
-    _, c_available = _load_c_prefilter()
+    lib, c_available = _load_c_prefilter()
     if phase_a_topk != 5000 and (not c_available or sub_matrix is None):
         raise ValueError("nondefault phase_a_topk requires C extension ranking")
 
@@ -634,12 +647,17 @@ def prefilter_candidates(
             target_species,
             k=k,
             use_reduced_alphabet=use_reduced_alphabet,
+            target_only=True,
         )
     elif (
         prepared_index.k != int(k)
         or prepared_index.use_reduced_alphabet != bool(use_reduced_alphabet)
     ):
         raise ValueError("prepared k-mer index does not match prefilter settings")
+    elif (prepared_index.kmer_entries.dtype == np.uint16 and
+          not (c_available and hasattr(lib, "batch_prefilter_indexed_c"))):
+        # A prepared index can be reused in a process with a different backend.
+        prepared_index = prepare_kmer_index(target_species, k, use_reduced_alphabet)
 
     alpha_size = prepared_index.alpha_size
     target_flat = prepared_index.target_flat
