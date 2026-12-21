@@ -731,3 +731,46 @@ overrides only alignment command choice. Use policy.json and commands.jsonl
 for actual commands, not the ordinary FAMSA field alone. Require one
 fresh alignment per marker and reconciled family, residue and ID checks,
 and the same accuracy gates. No application default changed.
+
+### Native target-only postings (application a8b04649)
+
+Hypothesis: the native filter must count every k-mer occurrence but does
+not need its position. Retain the 64-bit format for adaptive diagonal
+probes, older libraries and databases above 65536 targets. First prototype
+96682/96684 packed the high 32 bits into temporary uint16 arrays inside
+each native call (k=4). IDs and offsets matched in both directions.
+Discard the extra allocation and pack directly in the index builder.
+
+Run index_trial.py ARCHIVE REF CAND NEW_DIR with clean native prefixes
+5484f6ca and a8b04649. The trial build also contained an unrelated tree
+scheduling experiment; confirmed byte-identical engine.py, prefilter.py
+and kmer_prefilter.so against clean a8b04649. Four alternating pairs,
+fresh processes, warm each JIT with two targets before timing full index
+construction and filtering. Record whole-process peak RSS, including
+startup. See index_pairs.tsv. Ratios are medians of candidate/reference,
+not scaling estimates. No output mismatch (ordered IDs and offsets).
+
+| Job | Arguments | Panel | Queries | CPU | Wall | RSS |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 96696 | --threads 4 --reverse | bacteria | 480 | .650 | .390 | .991 |
+| 96696 | --threads 4 --reverse | OrthoBench | 480 | .790 | .620 | .825 |
+| 96697 | --threads 1 | bacteria | 480 | 1.086 | 1.096 | .974 |
+| 96697 | --threads 1 | OrthoBench | 480 | .831 | .834 | .780 |
+| 96706 | --threads 1 --bacteria --count 99999 | bacteria | 985 | .776 | .776 | .974 |
+| 96707 | as 96706 plus --reverse | bacteria | 2408 | .648 | .649 | .983 |
+
+The 96697 bacterial slowdown did not repeat on all queries. Retain
+for validation. Postings alone shrink by 75%, not total memory. All
+387 focused tests passed, including old-library and no-library use,
+adaptive probes and the 65536 boundary. Clean native CLI job 96711.
+
+Earlier CLI 96625 (bf731bd1) matched frozen 96376 on all 1458013
+candidates, 20495 hits, both expansion arrays and 620 files. Wall
+82.24 s, CPU 630.04 s and peak sampled RSS 3.372 GiB. Local test.coverage
+96673 on 5484f6ca passed 1701 unit and 21 integration tests, three
+skipped, 91.92% coverage.
+
+Overlap diagnostic 96636, FAMSA at 32 cores, same inputs as 96631:
+reference 17.28,17.07,18.28 s and candidate 14.51,10.61,12.03 s.
+201,198,198 raw trees completed early. Same partition and 1413 files
+throughout. Not evidence for a default aligner; MAFFT pilot 96717.
