@@ -4197,3 +4197,101 @@ eight physical cores. This is not an independent timing panel.
 98245/98246: strategy_pilot.py ARCHIVE pilot-p24 protected22-98103
 strategy25-98245 on 32 cores, 128 GiB, then --read on one core.
 After 98103, before 97705. 33 focused tests passed.
+
+### Fresh OrthoBench all-retree_two diagnostic
+
+97597 canon-retree_two-97597 on native 6cb1dd05 completed with
+144 directed comparisons, 298209630 HMM candidates and 18486508
+significant hits. 98294 checked check_trial with no fallback,
+canonical_alignment.matched_search vs 376c0a70 base-12-phy-nohp,
+validated both runs with panel_check.validate(new-phy), then
+score_orthobench on each final clustered file (both scorers,
+identical references) and evaluate_replay.assessment. All HMM
+evidence, expansion batches, graph, seeds, candidates and merges
+matched. 251378 genes, 59771 final groups, 974817 pairs, no reuse.
+43824 scientific files; digest
+f7b907ecb72de3aa3e09b83fe876a8fee1afe29056afa30ab7b7c98f3db4962e.
+
+Weighted F1 74.10607 to 74.28494%, precision 81.77045 to 82.35146%,
+recall 67.75534 to 67.65770%, exact groups 15 to 14. Family F1
+56 unchanged, 10 increased, 4 decreased. Reproduces the 96928
+trade-off, not an independent gain. Still require 98212 and 98213
+against fresh same-build auto and the marker-preserving strategy.
+
+Internal wall 1461.62 s; sampled peak process tree RSS 4.375 GiB.
+Search 562.14 s, Phy 659.18 s. Gene family alignment and tree
+calls summed to 12808.9 and 7005.1 worker seconds (64.6% alignment),
+excluding marker and species-tree calls. No formal comparison.
+
+### Center target coordinates in the AVX-512 Viterbi kernel
+
+At row fraction x = i/L, the previous unrounded band center for a
+target of length T was xT. Move the target and its entire band by
+floor((longest - T)/2) columns, adding no storage. Now the nominal
+spread is |x - 1/2| times the length spread, averaging about half
+the old spread. Evaluate each active cell at its original position.
+Use one extra column on each side of the common bounds for rounding:
+floor(xT) + floor((longest - T)/2) differs by at most one from the
+floor of the unrounded linear function. Both ends of each target
+are masked. No change to gap costs, restart, saturation handling,
+fallback, or band width. Try updating the planner's spread term to
+match, independently of the common-bound calculation.
+
+Use viterbi_proteomes.py ARCHIVE REF CAND DEST --count N --threads T.
+Reference c324393f, same kernel as f9c33800, SHA256
+7352984aa34629f5f26f0f9977b7138fe8e7143e5aee49e4f51a2680edaf316a.
+Native width 32, band 64, four alternating pairs. All scores checked
+against scalar and corresponding earlier tile_trials.tsv hashes. See
+centered_pairs.tsv for raw diagnostic observations. Center only leaves
+the planner unchanged; Plan halves its length spread term as well.
+Application cbd05ba7 uses Plan, simplifying the offset calculations.
+Samples overlap; do not treat as independent data.
+
+| Job | Variant | N | T | Pairs | Median paired CPU ratios (008931845, 025152405, Caenorhabditis, Canis) |
+| --- | --- | ---: | ---: | ---: | --- |
+| 98252 | Center only | 240 | 1 | 83408 | .8522 .8202 .8667 .8305 |
+| 98253 | Plan | 240 | 1 | 83408 | .8231 .7966 .8036 .7937 |
+| 98254 | Center only | 480 | 4 | 166180 | .8511 .8206 .8660 .8449 |
+| 98255 | Plan | 480 | 4 | 166180 | .8073 .7953 .7993 .7845 |
+| 98264 | cbd05ba7 | 960 | 4 | 330024 | .8077 .7946 .7980 .7903 |
+
+C source hashes in the same order (Center only, Plan, application):
+725f792740641d6000c05d2b966f49ee5c9c458a7056e161fca6ef0e68399c38,
+67597103bbe7b361d93cbc49c94e585b603b429eec98e1787192c6f071ae3433,
+eaa229c6b54a80f88a4335200359bc177ff7435ab1a5e4477e19b2e57078f3f5.
+98250/51/63 narrow_stress.py: 20473 matching pairs each. 98265
+kernel_trial.py: 9212 matching pairs, CPU ratios .745 to .999.
+Rebuild pack_columns_check.c with ASan and UBSan for both the old
+(-DLEFT_ALIGNED) and new source. Both passed 544 batches, including
+32 with INT16_MAX lengths and individually allocated targets.
+18 new regression cases passed on the reference (98258); 98266
+excluded, nonexistent test glob. Corrected 98268 ran native banding,
+kernels and search tests: 916 passes, two skips.
+
+Clean build 98281 (cbd05ba7): make test.coverage, 2180 unit passes,
+three skips, 21 integration passes; 5976/6485 lines (92.15%).
+23 focused research tests passed against this build. These are
+local checks, not hosted CI results.
+
+Fresh sample_search.py --count 240, four physical cores 49/59/60/61,
+16 GiB, A=c324393f, B=cbd05ba7 in ABBA order. Ratios are B/A.
+Each query proteome paired with the full proteome five positions
+ahead cyclically. audit_sample_search.py checked inputs, builds,
+candidates, raw/normalized scores, E-values and hits.
+
+| Panel | Jobs; audit | Candidates / hits | Paired Viterbi CPU | Paired summed stage CPU |
+| --- | --- | --- | --- | --- |
+| OrthoBench | 98271-74; 98275 | 284719 / 15696 | .8422, .7652 | 1.0707, .9044 |
+| QfO (--qfo) | 98276-79; 98280 | 1701908 / 13492 | .8668, .8012 | 1.0719, .9310 |
+
+Pooled Viterbi CPU ratios .8024 and .8332; pooled sum of seven
+stage CPU ratios .9851 and .9976. Other stages, including repeated
+encoding and index construction for only 240 queries, swamp much
+of this gain. Neither sum measures end-to-end wall time.
+
+Fresh profile_cli.py ARCHIVE sm26-98282 3 phy --cores 4 (16 GiB,
+MAFFT auto; 83.14 s, 0.595 GiB sampled process tree). 98283
+compare_profiles.py --require-raw vs base-3-phy-raw: nine comparisons,
+1458013 candidates, 20495 hits, expansion and 620 files identical.
+panel_check also matched all 1424 scientific files including alignments.
+Diagnostic runs only, not manuscript timings.
