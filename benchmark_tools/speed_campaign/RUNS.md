@@ -502,3 +502,31 @@ digests in pssm_pairs.tsv.
 
 259 tests passed, one skipped, including masks, all 11 matrices, ties
 and multi-block inputs. Retain pending complete pipeline check 96553.
+
+### Development simulations: paired CLI accuracy screen
+
+Use simulation_screen.py ARCHIVE BASE CAND FAMSA NEW_DIR with native
+376c0a70 and 1d464b4c build prefixes. One job with four physical cores
+and one CLI at a time. Not primary runtime data. Preserve all 70 cases
+of the historical variable-length development panel, ten seeds by seven
+conditions. No confirmation seeds here. In each case rotate original
+MAFFT, optimized MAFFT and optimized FAMSA. Check exact downstream
+products for the two MAFFT arms, identical graph and candidate inputs
+for FAMSA. Compare native cross-species pairs with the projected truth.
+
+Use simulation_audit.py ARCHIVE [SCREEN_DIR ...] to re-read native
+predictions and reconstruct metrics from counts. Without screen directories
+this preflights the archive. Verified all 70 inputs/truth files and
+reproduced all 67 historical scores. Three historical failures lacked
+connected single-copy marker families. Report failures explicitly, never
+impute their scores. Require matching status between arms, investigate
+departures from historical completion, and calculate the mean of matched
+case F1 values. Review each condition separately, including precision
+and recall. The final reserved panel is a separate requirement.
+
+Pilot 96563 only: index 0 matched across all arms, then the harness
+misread a buffered connectivity error. Handle the specific traceback
+independently of stdout ordering and support the derived input layout.
+Exclude the pilot. New 96582 uses --indices 57 59 66 followed by all
+remaining zero-based indices in ascending order. Index = 7 times
+(seed - 20261101) plus the offset in reproduce_simulation_panels.CONDITIONS.
