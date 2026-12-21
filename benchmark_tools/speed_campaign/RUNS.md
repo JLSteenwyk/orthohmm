@@ -1508,3 +1508,47 @@ Report precision, recall, coverage and exact groups. Do not tune on
 this supporting dataset. 68 tests passed on e55ea301 (97039) and
 6948937e. This preflight only checks the frozen reference, not a new
 policy or a runtime endpoint.
+
+### Four-proteome scheduled CLI and memory follow-up
+
+Job 96811, development snapshot 28d00dc3, scheduled-4-phy-raw, not
+the later profile and folding changes. compare_profiles.py
+base-4-phy-nohp scheduled-4-phy-raw --allow-legacy matched all 16 directed
+comparisons (29041192 candidates, 1315469 significant hits) and 11870
+files without reordering. Includes 3951 raw, rooted and reconciled trees
+each and all 51644 ortholog pairs and confidences. Legacy 96150 did not
+capture pre-normalization or expansion traces. This is partial parity.
+
+| Job | Wall s | CPU s | Search s | Expansion s | Phy s | Search RSS GiB | Expansion RSS GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 96150 | 2946.46 | 32922.10 | 901.26 | 348.98 | 1656.40 | 3.790 | 4.660 |
+| 96811 | 698.25 | 12868.75 | 75.09 | 28.86 | 575.55 | 2.163 | 5.148 |
+
+Both peak RSS values are process-tree sums. The 10.5% peak difference
+at expansion warrants investigation, not a regression conclusion. Even
+the unchanged MAFFT alignment of Family0000313 went from 1495.16 to
+533.69 s (61 proteins, 121211 residues), so do not infer speedup from
+this cross-load comparison.
+
+97047: mafft_threads.py base-4-phy-nohp NEW_DIR on four physical cores.
+Test whether allocating four threads to pairwise distances only shortens
+slow alignments while keeping progressive and iterative steps at one.
+Alternate the reference and trial order. Reject on any alignment hash
+change against the archived control, missing ID or sequence change.
+The 12 size midpoints matched in both arms. Summed elapsed 10.692 vs
+10.445 s, CPU 11.660 vs 12.353 s, median paired trial/control wall ratio
+1.013. No case for general-purpose parallelization from these controls.
+Six slow families underway. Even a benefit in this selected tail would
+require prospective scheduling within budget and repeated validation.
+
+97062 and 97065: expansion_trial.py PROFILE NEW_DIR --cores N with
+6948937e, replaying production hit checkpoints through two Leiden passes.
+Change only the number of spawned profile builders, N, N/2, N/2, N,
+in fresh processes. Count the full expansion phase, including workers
+and prefilter. Worker times are nested. Require ordered candidate and
+self-threshold hashes against the CLI, unchanged counts and identical
+weighted profile edges across replays. These are not primary timings.
+On base-3-phy-raw, N=4, all four runs agreed. Using two workers reduced
+RSS from 0.584-0.587 to 0.372 GiB but the two wall times were 4.103 and
+3.505 s vs 3.427 and 3.507 s. Keep four on this evidence. Test the
+same hypothesis at N=16 on scheduled-4-phy-raw (97065). 71 tests passed.
