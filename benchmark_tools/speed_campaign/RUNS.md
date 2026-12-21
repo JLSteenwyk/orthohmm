@@ -2120,3 +2120,119 @@ with four alternating pairs and exact ordered candidates/offsets:
 97361, 480 queries forward one thread, median paired CPU ratios
 1.0635 bacteria and .9966 OrthoBench; 97362, 960 reverse four threads,
 1.0345 and 1.0349. No consistent gain; leave application unchanged.
+
+### Candidate cap and sensitivity diagnostics
+
+Hypothesis: a smaller initial candidate cap could reduce HMM work.
+Check before changing any application setting. candidate_ranks.py
+ARCHIVE --count 960 under e8928e30, four cores. Jobs 97374 and 97375
+produced identical records. Same bidirectional, evenly spaced
+real-proteome samples as the 960-query scoring trials. Rerun the
+indexed search at cap 50 vs 100, k=4, minimum four hits, BLOSUM62,
+64 band. Verify retained target and query IDs, normalized scores and
+E-values are exactly the first 50 results per query or all if shorter.
+Count significant hits with E < 1e-4, not reference ortholog pairs.
+
+| Query | Scored | Skipped | Significant | Lost | Queries losing hits / all hits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 008931845 | 79072 | 36269 | 475 | 76 | 57 / 29 |
+| 025152405 | 61106 | 25028 | 314 | 62 | 42 / 18 |
+| Caenorhabditis | 94979 | 47273 | 1788 | 311 | 104 / 12 |
+| Canis | 94867 | 47047 | 1930 | 449 | 140 / 27 |
+
+Of 330024 candidate scores, 155617 would be skipped, but 898 of
+4507 significant hits would be lost, leaving 86 queries without any
+significant hit in that direction. Reject cap 50 as an exact speed
+change. These are candidate counts, not elapsed time savings or an
+estimate of orthology errors.
+
+Conversely, an earlier relaxed search (protected union of separately
+capped four-hit and one-hit lists, not the uncapped probe below) already
+failed the OrthoBench development gate. See benchmark_tools/results/
+protected_union_stage_diagnostic_20261016/readback.json: final F1
+-.6972, precision -1.0055 and recall -.4744 percentage points. This
+does not establish statistical inferiority (see independent_readback.json
+under protected_union_ob_uncertainty_20261016). Do not repeat that
+policy or infer better accuracy merely from broader exposure.
+
+candidate_limits.py ARCHIVE sim-96582 routes-97367.jsonl NEW_TABLE
+on one core, e8928e30. 97372 and 97376 reproduced limits-97376.tsv
+byte for byte. The 70 variable-length development simulations have much
+smaller target sets than real proteomes. With minimum four hits and
+unchanged frequency filtering, caps 50, 100 and all targets give the
+same work and true-pair exposure in every case. Total 2431149 candidate
+scores, including both directions and same-species searches. For
+one hit without a cap, 22950139 potential scores (9.44 times as many).
+This last count comes from the prefilter only; no relaxed scoring or
+downstream inference was run. No truth labels enter the filter.
+
+Among completed cases, the mean fraction of true ortholog pairs
+present in either direction at four hits versus one uncapped was
+83.16% vs 94.84% overall, 39.67% vs 80.10% for divergent, and 40.71%
+vs 81.13% for divergent plus turnover. Candidate exposure is not final
+recall. In particular the small simulations alone would not detect the
+large loss of significant hits with cap 50 in the real-data samples.
+
+### Repeated protein sequences
+
+Use profile_cli.inputs and SimpleFastaParser over each input filename.
+Count all uppercased sequences after the first exact occurrence,
+resetting the set at each file for within-proteome repeats and retaining
+it for panel-wide repeats. This is not a count of equal IDs or a bound
+on runtime. Do not remove distinct genes or change target frequencies.
+
+| Proteomes | Proteins | Residues | Within-file repeats / residues | Panel repeats / residues |
+| ---: | ---: | ---: | ---: | ---: |
+| 3 | 6432 | 2102883 | 0 / 0 | 0 / 0 |
+| 4 | 73266 | 36474860 | 1241 / 310177 | 1292 / 320379 |
+| 8 | 165168 | 81374087 | 3955 / 1250703 | 4327 / 1325789 |
+| 12 | 251378 | 127798408 | 7268 / 2556353 | 11755 / 3983394 |
+
+Defer caching entire query results by sequence identity: within-file
+repeats account for at most about 2% of residues on these inputs.
+This is separate from reuse of target indexes across queries.
+
+### Where simulated true pairs leave the pipeline
+
+97368 and 97367: simulation_routes.py ARCHIVE sim-96582 NEW_JSONL with
+376c0a70 (base) and e8928e30 (tiles7), one physical CPU each. Replay
+all searches for the 70 existing development cases, not the confirmation
+seeds. Recompute initial search results through the production indexed
+scorer at fixed settings. Confirm directed significant-hit indices
+and normalized scores against the four-core CLI checkpoints byte for
+byte, and total scored candidate counts against the metrics. Reaudit
+the earlier original/exact/FAMSA CLI outputs via read_case with legacy
+receipts. This is not another full CLI run with e8928e30.
+
+audit_routes.py ARCHIVE sim-96582 parity-97353 routes-97368.jsonl
+routes-97367.jsonl --table development_routes8.tsv checked identities
+of the builds and all case records, including digests of ordered
+candidate IDs, normalized scores and E-values. All matched. Direct
+evidence means either search direction. Together means membership
+in the same expanded pre-alignment family, not a prediction of orthology.
+Means over completed cases only, in percent:
+
+| Condition | Cases | Scored directly | Significant | Together | Final recall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All | 67 | 83.16 | 82.97 | 89.14 | 88.62 |
+| Divergent | 9 | 39.67 | 38.76 | 57.52 | 57.30 |
+| Divergent and turnover | 8 | 40.71 | 40.06 | 62.08 | 61.55 |
+
+Across 153776 true pairs in those cases, 131874 TP, 531 FP, 21902 FN.
+These pooled counts are descriptive, not independent observations or
+the denominator for case-mean recall. Of the FN, 21112 (96.4%) are
+between different expanded families: 20577 lack direct candidate
+evidence, 292 were directly scored but nonsignificant, 243 had a
+direct significant hit. Only 790 FN fall within a candidate family.
+No predicted pair crossed family boundaries. A different aligner alone
+cannot recover between-family misses under this reconciliation scheme.
+Direct hits are not necessary either: 11813 TP lacked one. Do not
+attribute all errors to a single stage or assume relaxed filtering
+would correct them.
+
+No scores for cases 57, 59 and 66. In 57 and 59 the two unplaced taxa
+shared 101 single-copy families but no family with any remaining taxon.
+In 66 one family bridged the unplaced taxon to others but was multicopy.
+No connected single-copy marker was available in any of the three.
+100 research tests passed, including missed-pair accounting, absent
+scores, placement evidence and a non-prefix cap change.
