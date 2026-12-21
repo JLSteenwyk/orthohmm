@@ -219,3 +219,49 @@ including asymmetric matrices, sentinel bytes, tied scores and both thread
 counts. Retain on branch pending whole-pipeline parity and memory checks.
 Job 96312 uses the normal native build from 93219dc2, without the optional
 boundary-only Viterbi flag, on the bacterial CLI profile.
+
+## Wider rolling Viterbi (application b8db5ff3)
+
+Hypothesis: 16 independent int32 targets in AVX-512 can share a profile
+and keep only two column states by precomputing the next diagonal match
+and next vertical deletion. Initial job 96348 failed exactness on 68 of
+1,000 band-1 pairs: an old diagonal survived when the left edge advanced
+and then repeated. Reject. Consume and invalidate the left boundary on
+each row, and add a regression with mixed lengths, signed nonuniform
+inserts, shuffled pairs and repeated band edges.
+
+Use the same environment and clean native build of e55ea301 for candidate
+preparation as the alignment replay, without changing prefilter settings
+between arms. REF is the C Viterbi source from 93219dc2 (eight lanes with
+VBMI); CAND is from b8db5ff3. One-core jobs 96349 and 96352 used the same
+scoring implementation before addition of the width query (C source SHA256
+d312fced88689daa1d9d6a6eb7c2472507768bc110d2ac84b2d0e56b451953d2).
+For the forced eight-lane control 96353 append --define HMM_DISABLE_BATCH16=1.
+Use distinct empty destinations for each command:
+
+```sh
+python "$TOOLS/kernel_trial.py" "$REF" "$CAND" "$SYNTHETIC"
+python "$TOOLS/viterbi_proteomes.py" "$ARCHIVE" "$REF" "$CAND" "$ONE"
+python "$TOOLS/viterbi_proteomes.py" "$ARCHIVE" "$REF" "$CAND" "$FOUR" --threads 4
+```
+
+Synthetic job 96349 matched scalar on all 9,212 pairs, median paired CPU
+ratios 0.424-0.859 by shape. Forced-eight control 96353 also matched.
+Real inputs: first two files alphabetically per panel, both directions,
+160 evenly spaced queries each against full targets. Use actual prefilter
+IDs, profiles and stable length order. Time only the scoring kernel, not
+candidate generation, sorting, Python dispatch or output. Each trial checks
+against single-thread scalar. Jobs 96352 and 96359 gave identical score
+hashes for all 64,000 pairs. See wide16_scores.tsv and wide16_pairs.tsv
+(seconds, zero-based replicate; alternate reference-first and candidate-first).
+
+| Query | 1 thread CPU ratio | 4 threads CPU ratio | 4 threads wall ratio |
+| --- | ---: | ---: | ---: |
+| 008931845.1 | 0.557 | 0.536 | 0.534 |
+| 025152405.1 | 0.548 | 0.581 | 0.550 |
+| Caenorhabditis | 0.591 | 0.567 | 0.561 |
+| Canis | 0.578 | 0.587 | 0.570 |
+
+The local native build reports width 16, forced fallback 8. Focused native
+and reference tests: 356 passed, 2 skipped. Keep on the feature branch,
+pending fresh whole-CLI profiles 96368 and 96369 and resource checks.
