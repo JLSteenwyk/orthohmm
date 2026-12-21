@@ -12,8 +12,8 @@ import numpy as np
 from profile_cli import digest, pin_cores
 
 
-def compile_kernel(source, output, flags):
-    argv = ["gcc", "-O3", "-march=native", "-mavx2", "-fopenmp", "-shared", "-fPIC",
+def compile_kernel(source, output, flags, *, arch="native"):
+    argv = ["gcc", "-O3", "-march="+arch, "-mavx2", "-fopenmp", "-shared", "-fPIC",
             *flags, str(source), "-o", str(output)]
     subprocess.run(argv, check=True)
     lib = ctypes.CDLL(str(output))
@@ -24,7 +24,12 @@ def compile_kernel(source, output, flags):
         f = getattr(lib, key)
         f.argtypes = [ctypes.c_void_p]*9 + [ctypes.c_int32]*2 + [ctypes.c_void_p]
         f.restype = None
-    return lib, dict(argv=argv, source=digest(source), binary=digest(output))
+    metadata = dict(argv=argv, source=digest(source), binary=digest(output))
+    if hasattr(lib, "hmm_multipair_width"):
+        metadata["width"] = lib.hmm_multipair_width()
+    if arch == "x86-64-v3" and metadata.get("width") != 8:
+        raise RuntimeError("AVX2 trial requires a verified eight-lane kernel")
+    return lib, metadata
 
 
 def batch(nq, lo, hi, nt, seed, varying_insert=False):
@@ -56,13 +61,14 @@ def main():
     p.add_argument("candidate", type=Path)
     p.add_argument("directory", type=Path)
     p.add_argument("--define", action="append", default=[])
+    p.add_argument("--arch", choices=("native", "x86-64-v3"), default="native")
     args = p.parse_args()
     cpus = pin_cores(1)
     out = args.directory.resolve()
     out.mkdir()
-    base, ref = compile_kernel(args.reference, out / "ref.so", [])
+    base, ref = compile_kernel(args.reference, out / "ref.so", [], arch=args.arch)
     variant, cand = compile_kernel(args.candidate, out / "candidate.so",
-                                   ["-D"+d for d in args.define])
+                                   ["-D"+d for d in args.define], arch=args.arch)
     kernels = [lib.batch_hmm_viterbi_multipair_avx2_c for lib in (base, variant)]
     trials = []
     for i, (nq, lo, hi, nt, band) in enumerate([

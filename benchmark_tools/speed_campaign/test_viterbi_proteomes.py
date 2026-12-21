@@ -5,11 +5,32 @@ import numpy as np
 
 from orthohmm.accuracy import resolve_accuracy_profile
 from orthohmm.search import engine
+from kernel_trial import compile_kernel
 from prefilter_trial import FILTER_OPTIONS
 from viterbi_proteomes import assemble, SpeciesSequences
 
 
 class TestAssembly(TestCase):
+    @patch("kernel_trial.digest", return_value="hash")
+    @patch("kernel_trial.ctypes.CDLL")
+    @patch("kernel_trial.subprocess.run")
+    def test_restricted_target_checks_width(self, run, load, digest):
+        width = load.return_value.hmm_multipair_width
+        width.return_value = 8
+        _, metadata = compile_kernel("test.c", "test.so", [], arch="x86-64-v3")
+        self.assertEqual(metadata["width"], 8)
+        self.assertIn("-march=x86-64-v3", run.call_args.args[0])
+        self.assertNotIn("-march=native", run.call_args.args[0])
+        width.return_value = 32
+        with self.assertRaisesRegex(RuntimeError, "eight-lane"):
+            compile_kernel("test.c", "test.so", [], arch="x86-64-v3")
+        del load.return_value.hmm_multipair_width
+        with self.assertRaisesRegex(RuntimeError, "eight-lane"):
+            compile_kernel("test.c", "test.so", [], arch="x86-64-v3")
+        # Original native sources predate width reporting.
+        _, metadata = compile_kernel("old.c", "test.so", [])
+        self.assertNotIn("width", metadata)
+
     def test_initial_settings_match_production_engine(self):
         profile = resolve_accuracy_profile("high_sensitivity")
         query = SpeciesSequences("q", ["a"], np.arange(6, dtype=np.uint8),

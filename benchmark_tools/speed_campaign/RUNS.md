@@ -2763,3 +2763,99 @@ Queued after 97128, sequential 32-core, 128 GiB inference jobs:
 
 115 campaign tests on 6cb1dd05; 32 focused tests also passed under
 the actual e55ea301 replay build.
+
+### Four-proteome raw Seq readback
+
+96997 and 96998 completed as specified above, 32 physical cores each,
+canonical collection, high sensitivity through infer, shared Threadripper.
+All 16 comparisons, 29,041,192 candidates and raw scores, 1,315,469 hits,
+two expansion score passes (1,459,858 and 43,684), eight checked files
+including final groups matched with no reordering. 73,266 genes, 111,201
+network edges, 35,242 groups. Additional Seq vs Phy check: summarize
+all three traces for base-4-seq-raw, scheduled-4-phy-raw, wide16-4-phy-nohp.
+Comparisons, raw scores and expansion matched; input hashes verified,
+checkpoint hit arrays (queries, targets, scores) and network edges
+byte-identical. Phy-specific outputs not compared to Seq.
+
+| Diagnostic | Frozen 376c0a70 | Combined 6948937e |
+| --- | ---: | ---: |
+| CLI wall seconds | 326.56 | 83.10 |
+| Search wall seconds | 236.80 | 52.20 |
+| Profile expansion wall seconds | 78.57 | 19.55 |
+| Clustering wall seconds | 7.48 | 7.55 |
+| CLI CPU seconds | 9033.83 | 1638.32 |
+| Search Viterbi worker CPU seconds | 4710.9 | 892.6 |
+| Search prefilter worker CPU seconds | 2236.7 | 516.7 |
+| Sampled process tree peak RSS GiB | 4.583 | 3.826 |
+| Starting 1-minute load | 108.5 | 97.6 |
+
+Single instrumented observation per revision. Observed ratio 3.93,
+not timing eligible, not attributable to any one code change and not
+an OrthoFinder comparison. Profile categories can be nested. Scoring
+and prefilter remain the two largest search CPU costs.
+
+### Eight-lane AVX2 lookup (f486dcca)
+
+Hypothesis: avoid two gathers per cell without requiring AVX-512.
+Pack two byte shuffle controls and one signed insert emission per lane,
+once per column, in the existing workspace. No change to arithmetic,
+banding, batching, the VBMI branch or scalar fallback. Read exactly
+the 20 match bytes, split at 16, masking both lookups on unknown input.
+AVX2 restriction applies to the Viterbi library only. This is not a
+different physical processor or a claim about all AVX2 machines.
+
+Use the same graph10 native 6cb1dd05 Python environment as above,
+REF and CAND pointing to the Viterbi C sources at 6cb1dd05 and
+f486dcca. Both compiled with GCC -O3 -march=x86-64-v3 -mavx2
+-fopenmp -shared -fPIC. Pin one or four physical cores. Run:
+
+```sh
+python "$TOOLS/kernel_trial.py" "$REF" "$CAND" "$OUT1" --arch x86-64-v3
+python "$TOOLS/viterbi_proteomes.py" "$ARCHIVE" "$REF" "$CAND" "$OUT2" --count 160 --threads 4 --arch x86-64-v3
+```
+
+Initial 32-byte stride prototype with _mm_loadu_si32 (97606, 97607)
+matched scalar scoring, median paired CPU ratios .534-.789 on synthetic
+shapes and .712-.759 on real directions. Prefer the 24-byte layout and
+memcpy of the final four bytes to avoid newer compiler intrinsics.
+97608 (one core): all 9,212 synthetic scores identical; eight alternating
+pairs per shape. Median paired CPU ratios .811, .761, .761, .788, .786,
+.762. 97609 (four cores): both report width 8; all 55,390 real scores
+identical to scalar, all four hashes match archived 96967. CPU ratios
+in folded_gaps.tsv query order .712, .692, .704, .594. No claim of a
+stride-only improvement. Scripts now reject --arch x86-64-v3 unless
+both widths can be verified; native trials still accept older sources.
+
+97620 repeated the real test on one core with --threads 1 and the
+width check. Same two binary digests and score hashes as 97609, median
+paired CPU ratios .572, .601, .777, .784. See avx2_packed.tsv for all
+real pairs, in seconds; measured direction order alternates by replicate.
+
+97611/97612: copy graph10 separately and install the 97609 ref.so or
+candidate.so as orthohmm/search/csrc/hmm_viterbi.so, respectively.
+No other manifested code difference. Use each as PYTHONPATH for
+profile_cli.py ARCHIVE NEW_DIR 3 phy --cores 4 in successive physical
+four-core allocations. Both dispatched nine comparisons, width eight.
+Compare each to base-3-phy-raw using compare_profiles.py --require-raw:
+1,458,013 candidates, 20,495 hits, raw scores, expansion and 620 files
+identical. panel_check.validate(..., "new-phy") on all three returned
+1,424 scientific files, SHA256
+3cc51bc78cf19f2cd88d499dda797a0e28e43a03019476489b8633e897d2e654.
+
+| Diagnostic | AVX2 reference | AVX2 packed |
+| --- | ---: | ---: |
+| CLI wall seconds | 101.73 | 87.90 |
+| CLI CPU seconds | 392.56 | 331.44 |
+| Sampled process tree peak RSS GiB | .587 | .576 |
+| Search wall seconds | 45.89 | 29.61 |
+| Search Viterbi worker CPU seconds | 174.37 | 112.12 |
+| Expansion wall seconds | 4.25 | 3.59 |
+| Phylogeny wall seconds | 50.56 | 53.65 |
+
+Retain for AVX2. Single shared-host diagnostic pair, not a primary
+measurement. Do not add these savings to the 32-lane native results.
+417 focused native tests and 116 research tests passed.
+
+97615 clean f486dcca checkout with baseline CPU libraries, make
+test.coverage: 1,896 unit tests passed, three skipped, 21 integration
+tests passed, 5,966 of 6,476 statements covered (92.12%).

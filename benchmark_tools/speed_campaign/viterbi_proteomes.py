@@ -37,16 +37,15 @@ def main():
     parser.add_argument("--count", type=int, default=160)
     parser.add_argument("--threads", type=int, choices=(1, 4), default=1)
     parser.add_argument("--define", action="append", default=[])
+    parser.add_argument("--arch", choices=("native", "x86-64-v3"), default="native")
     args = parser.parse_args()
     cpus = pin_cores(args.threads)
     out = args.dest.resolve()
     out.mkdir()
-    ref, baseline = compile_kernel(args.reference, out / "ref.so", [])
+    ref, baseline = compile_kernel(args.reference, out / "ref.so", [], arch=args.arch)
     new, candidate = compile_kernel(args.candidate, out / "candidate.so",
-                                    ["-D"+flag for flag in args.define])
-    for lib, meta in ((ref, baseline), (new, candidate)):
-        if hasattr(lib, "hmm_multipair_width"):
-            meta["width"] = lib.hmm_multipair_width()
+                                    ["-D"+flag for flag in args.define], arch=args.arch)
+    for lib in (ref, new):
         lib.hmm_set_num_threads(args.threads)
     kernels = [lib.batch_hmm_viterbi_multipair_avx2_c for lib in (ref, new)]
     trials = []
