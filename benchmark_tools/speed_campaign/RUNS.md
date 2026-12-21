@@ -2934,3 +2934,41 @@ labels in the intended confirmation panel. Separated check_panel
 collision check. 97681 repeated the inventory on this revision.
 Tested the distinction using label-only records, no reserved lengths
 or datasets created. 120 campaign tests passed.
+
+### One-pass MAFFT OrthoBench screen: reject
+
+97028 fastma-97028 (MAFFT --retree 1 --maxiterate 0), 97582 independent
+audit_family_replay.py readback as above, arm fast_mafft. 8,881 alignments,
+no fallback, different alignment in 8,482 of 8,681 gene families and
+all 200 markers. Same rooted species topology, 8,440 constraints, 2,604
+detached. 912,946 shared pairs, 53,493 lost and 57,721 added, 49,744
+confidence changes among shared pairs. Log SHA256
+094414b7180ecb11b996940247660cb04554c5fe9088ab30baa987d84f088383,
+trees 09d1d3154fbb27d1ebce01925ed18a1f6d58f8c991bf5e8ef3d33c33d674bf6e,
+alignments c0a14d1aac25e0c00adebfb9de3e4df751ff54756975a7797c143c76bc21af48.
+Stage wall 491.84 s. Unpaired diagnostic only.
+
+| OrthoBench | MAFFT auto | One-pass | Change (points) |
+| --- | ---: | ---: | ---: |
+| Weighted F1 | 74.1061 | 72.6696 | -1.4365 |
+| Precision | 81.7705 | 80.4219 | -1.3486 |
+| Recall | 67.7553 | 66.2805 | -1.4748 |
+
+Exact recoveries fell from 15 to 14, per-group F1 unchanged in 58,
+improved in 4 and worse in 8. Reject under the unchanged full-panel
+margin. Neither one-pass MAFFT nor Kalign advances to transfer. Do
+not select based on the relative timings or retune the iteration count.
+
+Reproduce all three sensitivity checks (e55ea301 environment):
+
+```sh
+python "$TOOLS/family_sensitivity.py" replay-mafft-96292 retree-96928 kalob-97013 fastma-97028
+```
+
+Recomputes weighted aggregates from the 70 group records and omits
+each paired contribution once. Does not remove genes from predictions
+or reassign false positives. One-pass F1 changes -2.502 to -.089
+points (69/70 below -.5); precision -4.113 to +2.034 (69/70 below
+-.5); recall -1.635 to -.933 (all below -.5). Reproduced the earlier
+Kalign and retree_two ranges. Diagnostic sensitivity, not confidence
+bounds. Tests: 121 campaign and 35 replay-environment tests passed.

@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from evaluate_replay import assessment, topology, compare_pairs
+from family_sensitivity import sensitivity
 
 
 class PairTests(unittest.TestCase):
@@ -47,6 +48,22 @@ class PairTests(unittest.TestCase):
 
 
 class GateTests(unittest.TestCase):
+    def test_paired_omission_recomputes_weighted_totals(self):
+        a = dict(refog="a", true_positive=1, false_positive=0, false_negative=0, genes=2)
+        b = dict(refog="b", true_positive=6, false_positive=0, false_negative=0, genes=4)
+        old = dict(f_score=100, precision=100, recall=100, exact_refogs=2,
+                   refogs=2, refog_records=[a, b])
+        new = dict(old, f_score=80, recall=200/3, exact_refogs=1,
+                   refog_records=[dict(b, true_positive=3, false_negative=3), a])
+        result = sensitivity(old, new)
+        self.assertTrue(result["rejected"])
+        omitted = result["omissions"]
+        self.assertEqual(omitted["recall"], dict(low=-50, high=0, below_margin=1))
+        self.assertAlmostEqual(omitted["f_score"]["low"], -100/3)
+        self.assertEqual(omitted["precision"]["below_margin"], 0)
+        with self.assertRaisesRegex(ValueError, "Wrong aggregate"):
+            sensitivity(old, dict(new, recall=75))
+
     def test_exact_boundary_and_per_family_direction(self):
         group = dict(refog="a", true_positive=5, false_positive=5, false_negative=5, genes=5)
         old = dict(f_score=50, precision=50, recall=50, exact_refogs=0, refogs=1, refog_records=[group])
