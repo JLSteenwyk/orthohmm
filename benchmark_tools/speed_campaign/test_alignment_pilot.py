@@ -59,6 +59,15 @@ class AlignmentChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             command("unknown", tools, self.root)
 
+    def test_alternative_aligners_emit_protein_fasta_on_one_thread(self):
+        tools = {"clustalo": "omega", "kalign": "kalign3"}
+        self.assertEqual(command("kalign", tools, self.root),
+                         ["kalign3", "-i", str(self.root), "--type", "protein", "--nthreads",
+                          "1", "--format", "fasta", "--quiet"])
+        self.assertEqual(command("clustalo", tools, self.root),
+                         ["omega", "-i", str(self.root), "--seqtype=Protein",
+                          "--threads=1", "--outfmt=fasta"])
+
     def test_longest_member_sample(self):
         for name, data in (("C", "AAA\nAA"), ("B", "AAAAA"), ("A", "AAA\n>b\nAAA")):
             (self.root/f"Family{name}.faa").write_text(">a\n"+data+"\n")

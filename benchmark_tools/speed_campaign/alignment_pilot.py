@@ -31,6 +31,12 @@ def longest_members(directory, count):
 def command(method, tools, path):
     if method == "mafft":
         return phy._aligner_command(tools["mafft"], path)
+    if method == "kalign":
+        return [tools["kalign"], "-i", str(path), "--type", "protein", "--nthreads", "1",
+                "--format", "fasta", "--quiet"]
+    if method == "clustalo":
+        return [tools["clustalo"], "-i", str(path), "--seqtype=Protein",
+                "--threads=1", "--outfmt=fasta"]
     if method == "fast_mafft":
         return [tools["mafft"], "--thread", "1", "--retree", "1",
                 "--maxiterate", "0", "--anysymbol", str(path)]
@@ -145,15 +151,20 @@ def main():
     options.add_argument("--refinement", action="store_true", help="Include unrefined FAMSA instead of fast MAFFT")
     options.add_argument("--longest", action="store_true", help="MAFFT vs unrefined FAMSA on longest members")
     options.add_argument("--mafft-only", action="store_true", help="Compare two bounded refinements with auto")
+    options.add_argument("--alternatives", type=Path, nargs=2, metavar=("KALIGN", "CLUSTALO"),
+                         help="Compare two alternate protein aligners with MAFFT")
     args = p.parse_args()
-    if not args.mafft_only and not args.famsa:
-        p.error("--famsa required unless --mafft-only")
+    if not (args.mafft_only or args.alternatives or args.famsa):
+        p.error("--famsa required unless --mafft-only or --alternatives")
     cpus = pin_cores(1)
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ[var] = "1"
     args.out.mkdir()
     tools = {tool: shutil.which(tool) for tool in ("mafft", "FastTree")}
-    if not args.mafft_only:
+    if args.alternatives:
+        for name, path in zip(("kalign", "clustalo"), args.alternatives):
+            tools[name] = str(path.resolve(strict=True))
+    elif not args.mafft_only:
         tools["famsa"] = str(args.famsa.resolve(strict=True))
     source, expected = inputs(args.archive, 4 if args.slow_profile else 12)
     if args.slow_profile:
@@ -185,6 +196,9 @@ def main():
     elif args.mafft_only:
         selected = sample(folder/"candidate_fastas", args.families)
         orders = list(itertools.permutations(("mafft", "local_two", "retree_two")))
+    elif args.alternatives:
+        selected = sample(folder/"candidate_fastas", args.families)
+        orders = list(itertools.permutations(("mafft", "kalign", "clustalo")))
     else:
         selected = sample(folder/"candidate_fastas", args.families)
         alternative = "unrefined" if args.refinement else "fast_mafft"

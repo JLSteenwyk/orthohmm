@@ -1360,3 +1360,33 @@ ARCHIVE NEW_DIR 4 seq for 96997 (376c0a70) and 96998 (6948937e), after
 Local test.coverage 96977 (6948937e, baseline CPU build) passed
 1860 unit and 21 integration tests, three skipped, line coverage
 92.07% (6468 statements, 513 missed).
+
+### FastTree parameters (96999)
+
+The four-proteome profile 96150 recorded 5007.74 s of gene-tree inference
+and 36378.09 s of gene-family alignment summed over 3951 families: about
+12.1% for trees, not an additive wall-time fraction. Test whether reducing
+support resampling, ML search rounds or site-rate categories saves enough
+time to investigate changed outputs. Retain local supports, since they can
+alter reconciliation annotations. No species-tree change in this pilot.
+
+Run tree_pilot.py ARCHIVE NEW_DIR, CPU-only production 6948937e, one core,
+FastTree 2.2.0 double, LG, archived MAFFT alignments, all 24 execution
+orders twice over the 48 size midpoints. Every fresh control tree matched
+the original SHA-256; check token identities and residue preservation.
+Recompute rooting, species-overlap groups and positive-paralogy pairs
+before satellite constraints, not benchmark scores. See trees_96999.tsv.
+Clades means tip sets at raw Newick nodes, not unrooted split distance.
+Confidence changes are among common pairs only.
+
+| Option | Wall sum | CPU sum | Changed tree files / clade sets | Families changed groups / pairs | Lost / added pairs | Changed confidence |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| default | 43.36 | 43.18 | 0 / 0 | 0 / 0 | 0 / 0 | 0 |
+| -boot 250 | 44.34 | 44.15 | 45 / 0 | 0 / 0 | 0 / 0 | 0 |
+| -mlnni 2 | 39.55 | 39.36 | 44 / 7 | 1 / 4 | 32 / 3 | 11 |
+| -cat 8 | 36.19 | 36.00 | 48 / 6 | 2 / 3 | 65 / 35 | 86 |
+
+Do not advance these changes. Fewer support resamples did not reduce time.
+The faster settings changed groups and pairs, and save a small fraction
+of current combined family work. Differences are not necessarily errors.
+Reconsider only if the final alignment strategy shifts the bottleneck.

@@ -149,6 +149,31 @@ size threshold after scoring. This screen does not replace running the
 actual policy or validating fresh species and gene trees, pair calls and
 transfer to other datasets. No cached output is eligible for timing.
 
+## Alternative aligner screen
+
+After the failed FAMSA screens, compare the installed Kalign 3.4.0
+and Clustal Omega 1.2.4 with MAFFT. The 48-family pilot is under way;
+no reference-group scores have been computed for these alternatives.
+Advance a method only if all 48 alignments preserve tokens and residues,
+trees reconcile without failure, and summed alignment + tree elapsed
+seconds are at least 25% below the matched MAFFT control. This selects
+trials worth the cost of wider validation, not a speed claim. Screen the
+faster qualifying option first; consider the other only if independently
+eligible and the first cannot advance. Pair changes relative to MAFFT
+are not errors against ground truth.
+
+For a full stage replay, use the selected aligner only on unaligned
+protein inputs with the 20 standard amino acids or X and maximum length
+8192, the same length cap used in the earlier FAMSA screen. Use the
+reference MAFFT command for everything else. In particular, 97001
+found residue changes with Kalign on both stop-containing test families.
+Never delete or replace input letters. Apply the policy to species-tree
+markers and gene families alike. Abort on any unexpected identifier,
+residue, width or execution failure. Keep LG FastTree with its default
+support, search and rate settings. Require the same fresh reconciliation,
+partition and pair audits and existing 0.5 percentage point primary F1
+gate as other algorithm changes. No threshold adjustment after scoring.
+
 ## Previous evidence and decisions
 
 - PERFORMANCE_OPTIMIZATION.md: numeric graph processing and pre-IPC filtering
