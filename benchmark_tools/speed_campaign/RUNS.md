@@ -823,3 +823,43 @@ One reversal and a median paired advantage within 10% of parity. Extend
 with three more pairs (96738), --candidate-first to balance order. Use
 all six paired ratios, not just the faster pilot. These are diagnostic
 stage comparisons, not part of the final matched timing panel.
+
+### Raw scores, build selection and isolated targets
+
+The 3-proteome CLI diagnostics 96735 (376c0a70) and 96736 (f61f74db)
+matched on all 1458013 ordered candidates, raw scores, normalized scores,
+20495 hits across nine comparisons, expansion scores and 620 files.
+122.34 vs 89.97 wall s, 971.38 vs 643.84 CPU s, 3.388 vs 3.399 GiB
+peak RSS, initial Viterbi 262.82 vs 58.46 CPU s. JIT cache state differs;
+do not use as matched speed estimates. Local test.coverage 96737 passed
+1715 unit, 21 integration tests, three skipped; 92.01% coverage.
+
+Hypothesis: isolated targets left after packing can use a 16-column
+int32 scan for the same affine recurrence without padding an entire batch.
+viterbi_breakdown.py ARCHIVE SOURCE NEW_DIR, one core, 480 queries per
+direction, band 64. Instrument the successful packed groups and remaining
+tails with thread CPU clocks; compare scores with the uninstrumented build.
+Discard 96741 (probe counting error). For f61f74db vs e2f5a1bf:
+
+| Query | Tail pairs | Tail CPU / total CPU s 96744 | Tail CPU / total CPU s 96751 |
+| --- | ---: | ---: | ---: |
+| 008931845 | 709 | 0.258 / 1.523 | 0.031 / 1.057 |
+| 025152405 | 324 | 0.114 / 1.359 | 0.015 / 1.054 |
+| C. elegans | 1451 | 0.702 / 3.325 | 0.089 / 2.448 |
+| C. familiaris | 1361 | 1.050 / 4.085 | 0.133 / 2.977 |
+
+For uninstrumented paired results see column_pairs.tsv. Run
+viterbi_proteomes.py ARCHIVE REF CAND NEW_DIR with --threads 4 --count 160
+(96746) and --threads 1 --count 320 (96750). All 64000 and 128000 scores
+matched scalar. Median paired candidate/reference CPU ratios in table
+order: 0.807, 0.945, 0.825, 0.875 and 0.830, 0.918, 0.787, 0.816.
+narrow_stress.py REF CAND NEW_DIR (96747) passed 20473 pairs;
+kernel_trial.py REF CAND NEW_DIR (96748) passed 9212 synthetic pairs
+without consistent gains (ratios 0.978-1.039). Retain e2f5a1bf for the
+real-proteome gains. These are kernel measurements only.
+
+Build safety c16fe86f: compiler acceptance of -mavx2 alone cannot
+establish runtime compatibility. Check native predefined macros and
+retain the scalar native kernel on older CPUs. Clean native and baseline
+builds reported 32 and 1 lanes respectively; 29 installer and packaging
+tests passed, including simulated lack of AVX2.
