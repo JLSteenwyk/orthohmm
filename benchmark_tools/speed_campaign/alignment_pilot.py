@@ -1,0 +1,140 @@
+"""Screen aligners on archived families; this is not an accuracy benchmark."""
+import argparse
+import itertools
+import json
+import os
+from pathlib import Path
+import resource
+import shutil
+import subprocess
+from time import perf_counter
+
+from profile_cli import digest, inputs, pin_cores
+from orthohmm import phylogeny_pipeline as phy
+
+
+def sample(directory, n):
+    paths = sorted(directory.glob("Family*.faa"), key=lambda p: (p.stat().st_size, p.name))
+    if n < 6 or n % 6 or n > len(paths):
+        raise ValueError("Need a multiple of six no larger than the number of families")
+    return [paths[(2*i+1)*len(paths)//(2*n)] for i in range(n)]
+
+
+def command(method, tools, path):
+    if method == "mafft":
+        return phy._aligner_command(tools["mafft"], path)
+    if method == "fast_mafft":
+        return [tools["mafft"], "--thread", "1", "--retree", "1",
+                "--maxiterate", "0", "--anysymbol", str(path)]
+    if method == "famsa":
+        return [tools["famsa"], "-t", "1", str(path), "STDOUT"]
+    raise ValueError(method)
+
+
+def cpu():
+    stats = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return stats.ru_utime + stats.ru_stime
+
+
+def run(cmd, output):
+    before = cpu()
+    start = perf_counter()
+    with output.open("xb") as f:
+        subprocess.run(cmd, stdout=f, stderr=subprocess.PIPE, check=True, timeout=900)
+    return dict(wall=perf_counter()-start, cpu=cpu()-before)
+
+
+def validate(original, aligned):
+    rows = phy._read_fasta(aligned)
+    with aligned.open() as file:
+        count = sum(line.startswith(">") for line in file)
+    if count != len(original) or set(original) != set(rows):
+        raise ValueError("identifier mismatch")
+    widths = {len(s) for s in rows.values()}
+    if len(widths) != 1 or 0 in widths:
+        raise ValueError("nonrectangular or empty alignment")
+    for token, s in rows.items():
+        if s.replace("-", "").upper() != original[token].replace("-", "").upper():
+            raise ValueError(f"residues changed in {token}")
+    return widths.pop()
+
+
+def analyze(path, out, methods, tools, species_tree, species):
+    family = path.stem
+    genes = json.loads((path.parents[1]/"checkpoints"/(family+".json")).read_text())["genes"]
+    tokens = phy._gene_tokens(genes)
+    raw = phy._read_fasta(path)
+    if set(raw) != set(tokens):
+        raise ValueError("source mismatch")
+    gene_species = {g: species[g] for g in genes}
+    row = dict(family=family, digest=digest(path), genes=len(raw),
+               residues=sum(map(len, raw.values())), order=methods, runs={})
+    groups, pairs = {}, {}
+    for method in methods:
+        result = row["runs"][method] = {}
+        alignment = out / f"{family}.{method}.faa"
+        tree = alignment.with_suffix(".nwk")
+        try:
+            result["alignment"] = run(command(method, tools, path), alignment)
+            result["width"] = validate(raw, alignment)
+            result["fasttree"] = run(phy._tree_command(tools["FastTree"], alignment), tree)
+            rooted = phy._root_external_gene_tree(tree.read_text(), tokens, species_tree, gene_species)
+            reconciled = phy.reconcile_gene_tree(
+                rooted, species_tree, gene_species, family_id=family,
+                root_duplication_rule="species_overlap", pair_orthology_rule="positive_paralogy")
+            groups[method] = {frozenset(x) for x in reconciled.root_groups}
+            pairs[method] = {tuple(sorted(x)) for x in reconciled.ortholog_pairs}
+            result["pairs"] = len(pairs[method])
+        except (subprocess.SubprocessError, ValueError, RuntimeError) as exc:
+            result["error"] = str(exc)[:250]
+    if "mafft" in pairs:
+        for method in pairs:
+            row["runs"][method].update(
+                lost=len(pairs["mafft"]-pairs[method]), added=len(pairs[method]-pairs["mafft"]),
+                same_groups=groups[method] == groups["mafft"])
+    return row
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("archive", type=Path)
+    p.add_argument("out", type=Path)
+    p.add_argument("--famsa", required=True, type=Path)
+    p.add_argument("--families", type=int, default=48)
+    args = p.parse_args()
+    cpus = pin_cores(1)
+    for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+        os.environ[var] = "1"
+    args.out.mkdir()
+    tools = {tool: shutil.which(tool) for tool in ("mafft", "FastTree")}
+    tools["famsa"] = str(args.famsa.resolve(strict=True))
+    source, expected = inputs(args.archive, 12)
+    folder = (args.archive / "benchmarks/results/threadripper_scaling_v1/run_24"
+              / "orthohmm_satellite_v2/orthohmm_phylogeny")
+    ref_tree = folder/"species_tree.rooted.nwk"
+    tree = phy.parse_species_tree(ref_tree, list(expected)).tree
+    species = {}
+    for filename in expected:
+        with (source / filename).open() as handle:
+            for line in handle:
+                if line.startswith(">"):
+                    gene = line[1:].split()[0]
+                    if gene in species:
+                        raise ValueError(f"ambiguous gene: {gene}")
+                    species[gene] = phy.canonical_species_name(filename)
+    selected = sample(folder/"candidate_fastas", args.families)
+    orders = list(itertools.permutations(("mafft", "fast_mafft", "famsa")))
+    settings = dict(cpus=cpus, tree=digest(ref_tree), files=expected,
+                    programs={k: [v, digest(Path(v))] for k, v in tools.items()},
+                    selected=[path.name for path in selected], pipeline=digest(Path(phy.__file__)))
+    (args.out/"settings.json").write_text(json.dumps(settings, indent=2))
+    with (args.out/"pilot.jsonl").open("x") as stream:
+        for i, path in enumerate(selected):
+            row = analyze(path, args.out, orders[i % len(orders)], tools, tree, species)
+            print(json.dumps(row), file=stream, flush=True)
+            print(path.name, [r.get("error") for r in row["runs"].values() if "error" in r],
+                  flush=True)
+
+
+if __name__ == "__main__":
+    main()

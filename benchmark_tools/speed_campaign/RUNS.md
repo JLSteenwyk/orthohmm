@@ -106,3 +106,32 @@ after each diagnostic. This requires exact directed comparisons and byte
 equality of hits, edges, clusters, proposed mergers, final groups, inferred
 species tree, gene trees, events and pairs. The standalone kernel trials
 do not establish CLI speed, full output equivalence or biological accuracy.
+
+## Single-core aligner screen (96230)
+
+Hypothesis: faster alignment can reduce total tree costs. Using base
+376c0a70 and the environment above (OMP_NUM_THREADS=1, one core), run:
+
+```sh
+PYTHONPATH="$WORK/base" python "$TOOLS/alignment_pilot.py" "$ARCHIVE" "$WORK/align" --famsa "$FAMSA"
+```
+
+Sample 48 midpoint ranks by input file size among archived reconciled
+families in the 12-proteome run 24. Cycle all six tool orders eight times.
+Use one thread, MAFFT 7.525, FAMSA 2.5.2 and the same FastTree -lg.
+All 144 runs passed token, rectangularity and ungapped residue checks.
+See alignment_96230.tsv (time in seconds, order within family). Summed
+wall times exclude reconciliation; no replicated or whole-pipeline claims.
+
+| Method | Alignment | FastTree | Families with changed groups | Families with changed pairs | Lost / added pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MAFFT --auto | 210.49 | 57.52 | 0 | 0 | 0 / 0 |
+| MAFFT --retree 1 --maxiterate 0 | 42.63 | 61.27 | 5 | 16 | 156 / 100 |
+| FAMSA | 29.80 | 58.51 | 5 | 13 | 128 / 191 |
+
+Compare raw reconciliations to the 4,054 MAFFT pairs, before satellite
+constraints, with fixed archived species tree (SHA256
+61ba4deadbc1f1e357b892bad11ac6b605e0495393816f077badaeb35b183878).
+Changes are disagreements, not errors. Reject both as exact replacements.
+Prioritize FAMSA for full accuracy screening including marker-tree inference;
+retain MAFFT as default. One core is not representative of 32-core throughput.
