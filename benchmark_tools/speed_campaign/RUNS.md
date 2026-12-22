@@ -4655,3 +4655,56 @@ and 99590 workspace_check.c ASan/UBSan and team probes passed at v3.
 passed after updating the old width-only assertion to cover both
 valid restricted widths and reject absent, scalar, 32 and 64.
 AVX2 and AVX-512 are alternative paths. Do not multiply these gains.
+
+### Full inference diagnostics for the new HMM kernels
+
+Native: profile_cli.py ARCHIVE sq30-ID 4 seq --cores 8 in separate
+32 GiB allocations on bizon, in BAAB order. A fast27 (91021813),
+B wide30 (1c28c96a), native host compilation. The production CPU
+HMM library is identical between B and 96270e43. Confirm no
+scientific cache reuse, match base-4-seq-raw with compare_profiles.py
+--require-raw, verify the partition and inventory via panel_check and
+check_cli_settings, input digests, executable code, CPUs, settings,
+and non-overlapping starts and finishes (99527). Search and total
+times are wall seconds through --stop infer; CPU columns are summed
+CPU seconds. RSS is sampled process-tree peak in GiB. Load = host
+one-minute load average at the start, not a count of competing jobs.
+
+v3: profile_cli.py ARCHIVE ap30-ID 3 phy --cores 4 (MAFFT auto)
+in successive 16 GiB allocations on identical cores 29,61,62,69.
+Two copies of native 96270e43 with just search/csrc/hmm_viterbi.so
+changed to ref.so (A, 1c28c96a) or candidate.so (B, 96270e43) from
+99571. This constrains Viterbi only; the machine supports AVX-512.
+99594: same compare_profiles and panel_check as 99545; both match
+base-3-phy-raw for 1458013 raw scores, 20495 hits, 113078 expansion
+scores and 1424 scientific outputs. Observed maximum widths 8 and 16.
+Phylogeny stages 116.24/122.71 s; a single diagnostic pair.
+
+| Job | Arm | Load | Total | Search | Total CPU | Search Viterbi CPU | Filter CPU | Expansion Viterbi CPU | RSS |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 99523 | native B | 108.3 | 223.68 | 174.65 | 1207.20 | 496.39 | 510.57 | 39.71 | 0.811 |
+| 99524 | native A | 109.1 | 245.84 | 190.38 | 1522.15 | 675.83 | 619.48 | 40.95 | 0.796 |
+| 99525 | native A | 138.5 | 222.13 | 172.28 | 1426.67 | 674.12 | 534.46 | 45.17 | 0.780 |
+| 99526 | native B | 145.3 | 204.76 | 146.76 | 1305.68 | 552.76 | 516.12 | 42.65 | 0.824 |
+| 99592 | v3 A | 143.8 | 173.45 | 49.41 | 418.66 | 128.63 | 2.89 | 10.54 | 0.591 |
+| 99593 | v3 B | 145.0 | 145.59 | 18.03 | 328.09 | 40.38 | 2.70 | 2.24 | 0.612 |
+
+99527 passed. Each Seq run matched 29041192 raw candidate scores,
+1315469 hits, 1503542 expansion scores, all eight checked files and
+35242 groups covering 73266 genes. Mean native Viterbi CPU fell from
+674.97 to 524.57 s (-22.3%); search wall 181.33 to 160.70 s (-11.4%),
+total wall 233.99 to 214.22 s (-8.4%). Native B/A adjacent wall
+ratios .910 and .922. Peak sampled RSS averaged .788 vs .817 GiB
+(+3.7%); the native worker scratch allocation did not increase.
+Unchanged prefilter CPU also varied substantially. Two runs per build
+on eight cores with competing work are not a frozen 32-core timing
+panel. Do not attribute all elapsed change to Viterbi, compare different
+datasets or extrapolate to superiority over other tools.
+
+99591 make test.coverage at 96270e43: 2351 unit passes, 3 skipped, 21
+integration passes, 5976/6485 lines. 99595 at 0f420f67: 2354 unit passes,
+3 skipped, 21 integration passes, 5990/6500 lines. Research suite 99602
+uncovered four failures with the trial's gene_strategy keyword in an
+alignment override. 5cd8cfc0 accepts auto, rejects conflicts. 99607
+and 99608 against trial30 and word30: 187 passes and 99 subtests each.
+These are local checks, not GitHub Actions results.
