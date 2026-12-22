@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-from profile_cli import evidence, expansion_evidence, inputs, prepared_inputs, summarize
+from profile_cli import evidence, expansion_evidence, graph_evidence, inputs, prepared_inputs, summarize
 
 
 class ProfileChecks(unittest.TestCase):
@@ -23,6 +23,20 @@ class ProfileChecks(unittest.TestCase):
         self.assertNotEqual(expected["scores"], evidence(hit)["scores"])
         hit.target_indices[:] = [1, 0]
         self.assertNotEqual(expected["target_indices"], evidence(hit)["target_indices"])
+
+    def test_graph_fingerprints_order_weights_and_partitions(self):
+        path = self.root / "clusters"
+        path.write_text("a b\nc\n")
+        edges = SimpleNamespace(gene_names=["a", "b", "c"], sources=np.array([0, 1]),
+                                targets=np.array([1, 2]), weights=np.array([1., .1]))
+        expected = graph_evidence(edges, path)
+        for field in ("gene_names", "sources", "targets", "weights"):
+            value = getattr(edges, field)
+            setattr(edges, field, value[::-1])
+            self.assertNotEqual(expected, graph_evidence(edges, path))
+            setattr(edges, field, value)
+        path.write_text("a\nb c\n")
+        self.assertNotEqual(expected, graph_evidence(edges, path))
 
     def test_expansion_arrays_and_order(self):
         pairs = np.arange(8, dtype=np.int32).reshape(4, 2)

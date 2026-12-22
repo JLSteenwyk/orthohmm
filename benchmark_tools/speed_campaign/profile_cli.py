@@ -62,6 +62,19 @@ def evidence(hit):
             for k in ("target_indices", "query_indices", "scores", "evalues")}
 
 
+def graph_evidence(edges, clusters):
+    """Fingerprint each pass before its partition is overwritten."""
+    columns = {}
+    for name in ("sources", "targets", "weights"):
+        array = getattr(edges, name)
+        data = memoryview(array)
+        columns[name] = [array.dtype.str, hashlib.sha256(
+            data if data.c_contiguous else data.tobytes()).hexdigest()]
+    return dict(genes=len(edges.gene_names), edges=len(edges.sources),
+                names=hashlib.sha256("\n".join(edges.gene_names).encode()).hexdigest(),
+                columns=columns, clusters=digest(clusters))
+
+
 def instrument(directory, pipeline=None):
     import orthohmm.search.engine as engine
     import orthohmm.search.profile_expansion as expansion
@@ -79,6 +92,14 @@ def instrument(directory, pipeline=None):
             start, cpu = perf_counter(), process_time()
             value = fn(*args, **kwargs)
             record = dict(stage=stage, seconds=perf_counter()-start)
+            if stage == "execute_leiden" and kwargs.get("edges") is not None:
+                clusters = Path(args[1]) / "orthohmm_working_res" / "orthohmm_edges_clustered.txt"
+                record["graph"] = graph_evidence(kwargs["edges"], clusters)
+                record.update(seed=kwargs.get("seed", 0), resolution=args[0],
+                              isolates=kwargs.get("include_isolates", False))
+                native = sys.modules.get("leidenalg._c_leiden")
+                if native:
+                    record["leiden_extension"] = digest(Path(native.__file__))
             if stage == "_run_to_file":
                 record.update(stage=args[2], family=args[1].stem, command=list(args[0]))
             elif stage not in ("reconcile_gene_tree", "_root_external_gene_tree",
