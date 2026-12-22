@@ -342,33 +342,65 @@ static inline __attribute__((always_inline)) void score_tile(
     }
 }
 
-/* Each target spans the whole query. The three diagonals use different
- * target offsets but share the query row at each step. Signed saturation
- * at -128 implements a restart at zero. Retry scores >= 255 exactly. */
+enum { LENGTH_BIN = 64, NUM_BINS = 32, MIN_BATCH = 24 };
+
+static inline int diagonal_start(int delta, int diagonal) {
+    return diagonal == 0 ? 0 : diagonal == 1 ? delta/2 : delta;
+}
+
+/* Targets spanning the query need no copies. For shorter targets in
+ * one length bin, align each diagonal in the longest target's query
+ * window. Padding outside the true interval scores -4: it cannot start
+ * a positive path or improve its maximum. */
 static void score_target_batch(
     const uint8_t* q, int qlen, const int8_t* scores, const uint8_t* flat,
     const int64_t* offsets, const int32_t* lengths, const int32_t ids[64],
-    int32_t result[64]
+    int count, uint8_t* padded, int32_t result[64]
 ) {
+    int span = qlen, stride = 0;
+    if (padded) {
+        span = 0;
+        for (int l = 0; l < count; ++l)
+            if (lengths[ids[l]] > span) span = lengths[ids[l]];
+        stride = span + LENGTH_BIN;
+        for (int l = 0; l < count; ++l) {
+            int tid = ids[l], n = lengths[tid], pad = span - n;
+            uint8_t* row = padded + l*stride;
+            memset(row, 20, pad);
+            memcpy(row + pad, flat + offsets[tid], n);
+            memset(row + span, 20, pad);
+        }
+    }
+
+    /* Bias by -128: lower saturation restarts at zero, upper
+     * saturation triggers an exact retry for that target only. */
     __m512i best = _mm512_set1_epi8(INT8_MIN);
     for (int d = 0; d < 3; ++d) {
         const uint8_t* targets[64];
-        for (int l = 0; l < 64; ++l) {
+        int start = diagonal_start(qlen - span, d);
+        for (int l = 0; l < count; ++l) {
             int tid = ids[l];
-            int delta = lengths[tid] - qlen;
-            int start = d == 0 ? 0 : d == 1 ? delta/2 : delta;
-            targets[l] = flat + offsets[tid] + start;
+            if (padded) {
+                int pad = span - lengths[tid];
+                /* Subtract the two rounded offsets, not half the
+                 * length difference: odd centers may differ by one. */
+                int before = diagonal_start(qlen - lengths[tid], d) - start;
+                targets[l] = padded + l*stride + (pad - before);
+            } else {
+                targets[l] = flat + offsets[tid] + diagonal_start(lengths[tid] - qlen, d);
+            }
         }
+        for (int l = count; l < 64; ++l) targets[l] = targets[0];
         __m512i carry = _mm512_set1_epi8(INT8_MIN);
         int k = 0;
-        for (; k <= qlen-16; k += 16)
-            score_tile(targets, k, q, scores, &carry, &best, 0);
-        if (k < qlen)
-            score_tile(targets, qlen-16, q, scores, &carry, &best, k-(qlen-16));
+        for (; k <= span-16; k += 16)
+            score_tile(targets, k, q + start, scores, &carry, &best, 0);
+        if (k < span)
+            score_tile(targets, span-16, q + start, scores, &carry, &best, k-(span-16));
     }
     int8_t values[64];
     _mm512_storeu_si512(values, best);
-    for (int l = 0; l < 64; ++l) {
+    for (int l = 0; l < count; ++l) {
         int tid = ids[l];
         result[l] = values[l] < INT8_MAX ? values[l] - INT8_MIN :
             ungapped_extend_3diag(q, qlen, flat + offsets[tid], lengths[tid], scores);
@@ -469,8 +501,14 @@ static int32_t score_query_full(
     if (!ext_packed) { free(counts); return -1; }
     int32_t used = 0;
 #if VECTOR_EXTENSION
-    int32_t ids[64], values[64];
-    int pending = 0;
+    /* Bin zero spans the query. Shorter targets use bins 1..31.
+     * At most 132 KiB per worker, shared between bins. On allocation
+     * failure the original per-target scorer handles shorter targets. */
+    int32_t ids[NUM_BINS][64], values[64];
+    int pending[NUM_BINS] = {0};
+    int max_span = q_len < NUM_BINS*LENGTH_BIN ? q_len : NUM_BINS*LENGTH_BIN;
+    uint8_t* scratch = q_len > LENGTH_BIN && topk >= MIN_BATCH
+        ? malloc(64 * (max_span + LENGTH_BIN)) : NULL;
 #endif
     for (int32_t tid = 0; tid < num_db; tid++) {
         if (counts[tid] < cutoff) continue;
@@ -479,14 +517,16 @@ static int32_t score_query_full(
             ties--;
         }
 #if VECTOR_EXTENSION
-        if (q_len >= 64 && t_lengths[tid] >= q_len) {
-            ids[pending++] = tid;
-            if (pending == 64) {
+        int bin = t_lengths[tid] >= q_len ? 0 : t_lengths[tid] / LENGTH_BIN;
+        if (q_len >= LENGTH_BIN && topk >= MIN_BATCH &&
+            (t_lengths[tid] >= q_len || (scratch && bin > 0 && bin < NUM_BINS))) {
+            ids[bin][pending[bin]++] = tid;
+            if (pending[bin] == 64) {
                 score_target_batch(q_seq_original, q_len, sub_matrix, t_flat_original,
-                                   t_offsets, t_lengths, ids, values);
+                                   t_offsets, t_lengths, ids[bin], 64, bin ? scratch : NULL, values);
                 for (int j = 0; j < 64; ++j)
-                    used = keep_score(ext_packed, nc, topk, used, ids[j], values[j]);
-                pending = 0;
+                    used = keep_score(ext_packed, nc, topk, used, ids[bin][j], values[j]);
+                pending[bin] = 0;
             }
             continue;
         }
@@ -496,12 +536,19 @@ static int32_t score_query_full(
         used = keep_score(ext_packed, nc, topk, used, tid, score);
     }
 #if VECTOR_EXTENSION
-    for (int j = 0; j < pending; ++j) {
-        int tid = ids[j];
-        int32_t score = ungapped_extend_3diag(
-            q_seq_original, q_len, t_flat_original + t_offsets[tid], t_lengths[tid], sub_matrix);
-        used = keep_score(ext_packed, nc, topk, used, tid, score);
+    for (int bin = 0; bin < NUM_BINS; ++bin) {
+        int n = pending[bin];
+        if (n >= MIN_BATCH)
+            score_target_batch(q_seq_original, q_len, sub_matrix, t_flat_original,
+                               t_offsets, t_lengths, ids[bin], n, bin ? scratch : NULL, values);
+        for (int j = 0; j < n; ++j) {
+            int tid = ids[bin][j];
+            int32_t score = n >= MIN_BATCH ? values[j] : ungapped_extend_3diag(
+                q_seq_original, q_len, t_flat_original + t_offsets[tid], t_lengths[tid], sub_matrix);
+            used = keep_score(ext_packed, nc, topk, used, tid, score);
+        }
     }
+    free(scratch);
 #endif
     free(counts);
     qsort(ext_packed, nc, sizeof(int64_t), cmp_score_desc);

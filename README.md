@@ -59,6 +59,13 @@ Unsupported tails and baseline builds
 use scalar scoring. Rebuild on the destination machine or use a baseline
 build when moving between CPUs with different instruction sets.
 
+The k-mer prefilter ranks candidates by ungapped extension on three
+diagonals. AVX-512 VBMI and BW builds can score 64 targets together.
+Shorter targets of similar length share a padded buffer of at most
+132 KiB per worker. If that buffer is unavailable, the prefilter scores
+those targets individually. Batching changes neither the candidate
+limits nor the target-ID tie break.
+
 During profile expansion, the center-star aligner retains two score rows
 and the traceback directions. AVX-512 F, BW and VL builds can process
 16 independent cells at once in full alignments of sequences at least

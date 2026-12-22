@@ -235,6 +235,38 @@ def test_batched_extension_matches_ordered_scores(native_filter, threads, cap):
         np.testing.assert_array_equal(ids[offsets[i]:offsets[i+1]], expected[:cap])
 
 
+@pytest.mark.parametrize("count", [23, 24, 63, 64, 65])
+def test_short_target_padding_and_optional_workspace(native_filter, count):
+    rng = np.random.default_rng(921)
+    query = rng.integers(0, 20, 257, dtype=np.uint8)
+    lengths = np.linspace(64, 127, count, dtype=np.int32)
+    offsets = lengths.cumsum(dtype=np.int64) - lengths
+    # Mix all three anchor positions, including both parities of the
+    # centered diagonal and a maximal length spread in one bin.
+    targets = []
+    for i, n in enumerate(lengths):
+        start = (len(query) - n) * (i % 3) // 2
+        targets.append(query[start:start+n])
+    matrix = np.full((20, 20), -4, dtype=np.int8)
+    np.fill_diagonal(matrix, 2)
+    seed = np.zeros(lengths.sum(), dtype=np.uint8)
+    index = prefilter.build_kmer_index(seed, offsets, lengths, k=1, alpha_size=1)
+    expected = sorted(range(count), key=lambda i: (-reference(query, targets[i], matrix), i))
+    lib, _ = prefilter._load_c_prefilter()
+    lib.fail_workspace.restype = None
+    for allocation in (-1, 2):  # After the required counts and heap.
+        lib.fail_workspace(allocation)
+        try:
+            ids, _ = prefilter._prefilter_c(
+                np.zeros_like(query), np.array([0]), np.array([len(query)]), 1, 1,
+                *index, 100000, count, 1, 1, 6, count, phase_a_topk=count, n_threads=1,
+                query_flat_original=query, target_flat_original=np.concatenate(targets),
+                target_offsets_original=offsets, target_lengths_original=lengths, sub_matrix=matrix)
+        finally:
+            lib.fail_workspace(-1)
+        np.testing.assert_array_equal(ids, expected)
+
+
 def reference(query, target, matrix):
     best = 0
     difference = len(target) - len(query)
