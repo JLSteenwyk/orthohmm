@@ -4468,3 +4468,39 @@ passes, 5976/6485 lines covered. 98678 profile_cli.py ARCHIVE DEST
 all 29041192 candidate scores and 1315469 hits, expansion and eight
 files identical. Wall 170.71 s, CPU 1153.12 s, RSS .798 GiB. Not a
 paired estimate of the latest filter change.
+
+### Combined build and adaptive refinement decision
+
+4a4270e2 combines the protected marker trial with 91021813. 98713:
+937 focused passes; 98708 clean suite: 2288 unit passes, three skips,
+21 integration passes, 5990/6500 lines. 98710 fresh 4 phy --cores 8
+--gene-strategy retree2; 98711 matched 29041192 raw scores, 1315469
+hits, expansion, graphs and 20174 files vs protected22-98077 and
+the corresponding output inventory vs strategy24-98185. 751.17 s,
+5293.62 CPU s, 1.963 GiB process tree. Diagnostic only.
+
+Research 428a6bb5, application 4a4270e2, one core, 12 GiB each,
+OMP_NUM_THREADS=1. Use adaptive_refinement.py ARCHIVE PROFILE DEST
+on protected22-98103 then protected22-98077. See PROTOCOL for the
+fixed thresholds. No species inference or group-dependent selection.
+Each fresh gene tree was rooted and reconciled against its panel's
+unchanged species tree. Timings below sum alignment + FastTree for
+48 paired families per panel. C=retree 2, maxiterate 2; P=same
+guide setting, maxiterate 0. Diagnostic elapsed seconds, not CLI time.
+
+| Job | Proteomes | Eligible | Eligible share | Selection s | C / P wall s | C / P CPU s | Projected saving |
+| --- | ---: | --- | ---: | ---: | --- | --- | ---: |
+| 98803 | 12 | 301 / 8681 | 1.61% | 2.413 | 35.47 / 27.33 | 34.63 / 26.91 | 0.357% |
+| 98804 | 4 | 232 / 3951 | 4.20% | .574 | 32.13 / 22.65 | 31.25 / 22.16 | 1.227% |
+
+98805 checked sample sizes, order, policy, inputs, tools, commands,
+alignment content, saved alignment and tree hashes, original control
+hashes and summaries. P faster in 46 and 47 of 48 respectively.
+Median paired wall ratios .837 and .769. Alignment and raw tree bytes
+differed in 31/48 and 39/48. No preliminary group changes. Pre-constraint
+pairs unchanged in the 12-proteome sample; two calls lost in a single
+four-proteome family, none added. Changes are not truth-based errors.
+Do not promote: even eliminating the eligible work entirely would
+miss the 12-proteome 2% gate. No threshold changes or further accuracy
+panels for this policy. Keep protected retree2 for ongoing validation,
+not as a new default. 19 focused research tests passed.
