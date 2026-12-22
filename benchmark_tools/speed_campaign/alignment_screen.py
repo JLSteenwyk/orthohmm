@@ -99,7 +99,9 @@ def screen(enabled, out, aligner, *, fast_mafft=False, retree_two=False, alterna
                 validated.add(source)
 
     with (out/"commands.jsonl").open("x") as log:
-        def dispatch(tool, path):
+        def dispatch(tool, path, *, gene_strategy="auto"):
+            if gene_strategy != "auto":
+                raise ValueError("Conflicting production and research alignment policies")
             if tool not in (aligner, resolved):
                 raise ValueError("Changed executable")
             if alternative is not None:

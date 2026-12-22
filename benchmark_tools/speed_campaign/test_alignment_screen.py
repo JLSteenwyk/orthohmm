@@ -106,6 +106,13 @@ class PolicyTests(unittest.TestCase):
                 with screen(False, self.path, "mafft", fast_mafft=True):
                     phy._aligner_command("mafft", self.fasta)
 
+    def test_screen_rejects_production_override(self):
+        with patch("alignment_screen.shutil.which", return_value=str(self.famsa)):
+            with self.assertRaisesRegex(ValueError, "Conflicting production"):
+                with screen(False, self.path, "mafft", fast_mafft=True):
+                    phy._aligner_command("mafft", self.fasta, gene_strategy="retree2")
+        self.assertEqual((self.path/"commands.jsonl").read_text(), "")
+
     def test_two_pass_policy_is_distinct_and_requires_checks(self):
         with self.assertRaisesRegex(ValueError, "Conflicting"):
             with screen(False, self.path, "mafft", retree_two=True, fast_mafft=True):
@@ -113,7 +120,7 @@ class PolicyTests(unittest.TestCase):
         with patch("alignment_screen.shutil.which", return_value=str(self.famsa)):
             with self.assertRaisesRegex(ValueError, "Missing alignment checks"):
                 with screen(False, self.path, "mafft", retree_two=True):
-                    cmd = phy._aligner_command("mafft", self.fasta)
+                    cmd = phy._aligner_command("mafft", self.fasta, gene_strategy="auto")
                     self.assertEqual(cmd[3:7], ["--retree", "2", "--maxiterate", "2"])
         policy = json.loads((self.path/"policy.json").read_text())
         self.assertEqual(policy["policy"], "mafft_retree2_maxiterate2_v1")
