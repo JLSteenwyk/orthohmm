@@ -68,13 +68,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("reference", "candidate", "dest"):
         parser.add_argument(arg, type=Path)
-    parser.add_argument("--byte", action="store_true", help="Also check 64-lane boundaries")
+    parser.add_argument("--arch", choices=("native", "x86-64-v3"), default="native")
+    parser.add_argument("--byte", action="store_true", help="Also check tile and lane boundaries")
     args = parser.parse_args()
     pin_cores(1)
     args.dest.mkdir()
-    ref, before = compile_kernel(args.reference, args.dest/"ref.so", [])
-    variant, after = compile_kernel(args.candidate, args.dest/"new.so", [])
-    if variant.hmm_multipair_width() not in (32, 64):
+    ref, before = compile_kernel(args.reference, args.dest/"ref.so", [], arch=args.arch)
+    variant, after = compile_kernel(args.candidate, args.dest/"new.so", [], arch=args.arch)
+    avx2 = args.arch == "x86-64-v3"
+    if variant.hmm_multipair_width() not in ((16,) if avx2 else (32, 64)):
         raise ValueError("Narrow backend missing")
     rng = np.random.default_rng(708325)
     total = 0
@@ -86,7 +88,7 @@ def main():
         np.testing.assert_array_equal(expected, actual, err_msg=f"trial {trial}, band {band}")
         total += len(actual)
     if args.byte:
-        if variant.hmm_multipair_width() != 64:
+        if not avx2 and variant.hmm_multipair_width() != 64:
             raise ValueError("Byte backend missing")
         for band, data in byte_cases():
             expected, _ = score(ref.batch_hmm_viterbi_c, data, band)

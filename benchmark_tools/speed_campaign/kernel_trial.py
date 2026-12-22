@@ -27,8 +27,8 @@ def compile_kernel(source, output, flags, *, arch="native"):
     metadata = dict(argv=argv, source=digest(source), binary=digest(output))
     if hasattr(lib, "hmm_multipair_width"):
         metadata["width"] = lib.hmm_multipair_width()
-    if arch == "x86-64-v3" and metadata.get("width") != 8:
-        raise RuntimeError("AVX2 trial requires a verified eight-lane kernel")
+    if arch == "x86-64-v3" and metadata.get("width") not in (8, 16):
+        raise RuntimeError("AVX2 trial requires an eight- or sixteen-lane kernel")
     return lib, metadata
 
 

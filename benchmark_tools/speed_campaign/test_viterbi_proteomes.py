@@ -16,16 +16,18 @@ class TestAssembly(TestCase):
     @patch("kernel_trial.subprocess.run")
     def test_restricted_target_checks_width(self, run, load, digest):
         width = load.return_value.hmm_multipair_width
-        width.return_value = 8
-        _, metadata = compile_kernel("test.c", "test.so", [], arch="x86-64-v3")
-        self.assertEqual(metadata["width"], 8)
+        for lanes in (8, 16):
+            width.return_value = lanes
+            _, metadata = compile_kernel("test.c", "test.so", [], arch="x86-64-v3")
+            self.assertEqual(metadata["width"], lanes)
         self.assertIn("-march=x86-64-v3", run.call_args.args[0])
         self.assertNotIn("-march=native", run.call_args.args[0])
-        width.return_value = 32
-        with self.assertRaisesRegex(RuntimeError, "eight-lane"):
-            compile_kernel("test.c", "test.so", [], arch="x86-64-v3")
+        for lanes in (1, 32, 64):
+            width.return_value = lanes
+            with self.assertRaisesRegex(RuntimeError, "AVX2 trial"):
+                compile_kernel("test.c", "test.so", [], arch="x86-64-v3")
         del load.return_value.hmm_multipair_width
-        with self.assertRaisesRegex(RuntimeError, "eight-lane"):
+        with self.assertRaisesRegex(RuntimeError, "AVX2 trial"):
             compile_kernel("test.c", "test.so", [], arch="x86-64-v3")
         # Original native sources predate width reporting.
         _, metadata = compile_kernel("old.c", "test.so", [])

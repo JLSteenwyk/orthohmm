@@ -4576,3 +4576,82 @@ passed, two skips. workspace_check.c native ASan/UBSan (99505 and
 99508 with allocation and worker probes) passed for 36 lengths, zero
 invalid allocation sizes or oversubscribed teams in 432 probed regions.
 11 research tests passed (viterbi_proteomes, sample_search, profile_cli).
+
+### Initial search and Phy readback (1c28c96a)
+
+sample_search.py ARCHIVE DEST --count 240 on OrthoBench (os30),
+then --qfo on 78 QfO proteomes (qs30), one directed comparison per
+proteome. Four physical cores with 16 GiB, in ABBA order for each.
+A = fast27 (91021813), B = wide30 (1c28c96a), native builds.
+audit_sample_search.py ARCHIVE A B B A with the same --qfo toggle
+(99516/99521) checked builds, inputs, comparisons, raw hashes,
+candidate and significant-hit arrays. OrthoBench 284719 pairs and
+15696 hits; QfO 1701908 pairs and 13492 hits, unchanged. All times
+below are summed worker CPU seconds for instrumented search calls.
+
+| Run | Arm | Max width | Viterbi | Prefilter | All calls |
+| --- | --- | ---: | ---: | ---: | ---: |
+| os30-99512 | A | 32 | 6.270 | 5.236 | 19.498 |
+| os30-99513 | B | 64 | 5.428 | 5.523 | 21.111 |
+| os30-99514 | B | 64 | 4.672 | 4.907 | 17.665 |
+| os30-99515 | A | 32 | 5.859 | 5.400 | 19.849 |
+| qs30-99517 | A | 32 | 28.680 | 14.933 | 73.250 |
+| qs30-99518 | B | 64 | 21.359 | 13.855 | 61.179 |
+| qs30-99519 | B | 64 | 21.206 | 13.492 | 59.606 |
+| qs30-99520 | A | 32 | 27.998 | 15.581 | 73.913 |
+
+B/A ratios of sums: Viterbi .833 and .751; all recorded calls
+.985 and .821. These small samples pay the startup and index costs
+for every comparison. There was variation in unmodified stages.
+Do not infer total wall-time savings from these figures.
+
+profile_cli.py ARCHIVE DEST 3 phy --cores 4, physical cores and
+16 GiB. MAFFT auto at 1c28c96a (sm30-99534) vs base-3-phy-raw,
+then --gene-strategy retree2 on a6b98ae2 (sm30-99536) vs protected22-98074.
+99535/99537 compare_profiles.py REF NEW --require-raw: nine directed
+comparisons, 1458013 scores, 20495 hits, expansion and 620 files
+identical in each. 99545 panel_check.validate(path, "new-phy") excluding
+stages_wall_s: all 1424 scientific files matched within each strategy,
+including alignments, event and pair tables. The two strategies differ;
+no cross-strategy equality assumed. Diagnostic CLI seconds / sampled
+process-tree peak GiB 73.31/.597 and 113.31/.601, not a timing pair.
+
+Clean make test.coverage: 99522 1c28c96a 2342 unit passes (3 skipped),
+21 integration passes, 5976/6485 lines as before. 99538 a6b98ae2
+2345 unit passes (3 skipped), 21 integration passes, 5990/6500 lines.
+
+### Sixteen-target AVX2 scoring (96270e43)
+
+For CPUs without AVX-512 VBMI, pack two 16-byte shuffle controls per
+column in the same 32 bytes used by the previous eight-target path.
+Reuse the centered band geometry, combine the return gap penalties,
+advance insertions and retain only two score rows. Saturated results
+retry in the original eight-target 32-bit kernel, also used for models
+outside the guarded range. No change to candidate limits, scores,
+the AVX-512 path or baseline builds. Native hmm_viterbi.so SHA256
+6e78fd7bb5b0dc617613fcb5c402ec24a1f7c56125c42cd294d75e1682dcc201
+at 1c28c96a, a6b98ae2, 96270e43 and 0f420f67.
+
+The same host with -march=x86-64-v3 for the scoring library only.
+The reference is 1c28c96a, maximum width eight; new width 16.
+viterbi_proteomes.py ARCHIVE REF.c CAND.c DEST --count 160
+--threads C --arch x86-64-v3. All 55390 real pairs in four directions
+matched scalar and avx2_packed.tsv digests, see avx2_words.tsv.
+Median paired CPU ratios, direction order as for byte_pairs.tsv:
+
+| Job | Candidate | C | CPU ratios |
+| --- | --- | ---: | --- |
+| 99563 | test version 805da2c9 | 4 | .3626 / .3486 / .2941 / .2514 |
+| 99571 | 96270e43 | 4 | .3321 / .3759 / .3117 / .2933 |
+| 99572 | 96270e43 | 1 | .2911 / .3331 / .2846 / .2590 |
+
+Candidate C SHA256 415ab75577a1b590f3df352243441a5385cea72fb3d154b7e5304fab3778661b.
+99573 kernel_trial.py REF.c CAND.c DEST --arch x86-64-v3 ratios
+.9908/.9873/.2978/.3047/.2934/.1557; the first two have nonstandard
+insert scores and retain the eight-lane path. 99587 narrow_stress.py
+REF.c CAND.c DEST --byte --arch x86-64-v3: 28880 exact scores. 99589
+and 99590 workspace_check.c ASan/UBSan and team probes passed at v3.
+99574 1003 focused application passes, two skips. 11 research tests
+passed after updating the old width-only assertion to cover both
+valid restricted widths and reject absent, scalar, 32 and 64.
+AVX2 and AVX-512 are alternative paths. Do not multiply these gains.
