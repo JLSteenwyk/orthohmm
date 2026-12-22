@@ -448,6 +448,41 @@ To exercise the CLI on the original development panel only, use
 --indices. Exercise auto as a negative control. Do not combine partial
 pilots with complete panels or treat development as independent evidence.
 
+## Development screen: selective MAFFT refinement
+
+Compare against the protected-marker retree2 trial, not the slower
+all-auto pipeline. Only for gene trees, try --retree 2 --maxiterate 0
+if ALL conditions hold: 3-32 proteins, all standard amino acids,
+minimum length at least 50 and at least 90% of maximum, at least
+half of each protein's overlapping tripeptides distinct, and every
+pair's set Dice coefficient for tripeptides at least 0.25. The last
+two checks are conservative proxies for complexity and similarity,
+not identity or evolutionary distance estimates. Bound pairwise work
+by family size. Otherwise retain --retree 2 --maxiterate 2. Always
+keep --auto on markers, one thread per alignment, --anysymbol,
+unchanged FastTree LG and reconciliation. No use of identifiers,
+truth, species, alignment scores or past timing in routing.
+
+First measure the fraction of protected family alignment + tree work
+eligible in the 4- and 12-proteome profiles. Subtract selection time.
+Use fresh paired MAFFT and tree calls on up to 48 eligible families
+per panel at evenly spaced midpoints by residue count, alternating
+order. If fewer, test all. Reproduce the original alignment and tree
+hashes in the control; validate tokens, residues and widths. Compare
+rooted groups and pairs before membership constraints, not accuracy.
+Estimate aggregate potential from eligible fraction times relative
+paired savings in combined elapsed sums less routing overhead. This
+is a diagnostic projection, not whole-pipeline timing.
+
+Advance only if the 12-proteome estimate exceeds 2% of total external
+family work, the four-proteome estimate is positive, both paired CPU
+sums improve and neither arm has any validation failure. This requires
+more than a few milliseconds saved in already cheap families. Do not
+relax the rule after observing results. For advancement require the
+existing matched fresh canonical tests and biological gates against
+auto as well as comparison to protected retree2. Keep the independent
+confirmation panel sealed and do not introduce a new public mode.
+
 ## Previous evidence and decisions
 
 - PERFORMANCE_OPTIMIZATION.md: numeric graph processing and pre-IPC filtering
