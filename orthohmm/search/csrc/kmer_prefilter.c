@@ -298,6 +298,116 @@ static int32_t ungapped_extend_3diag(
 
 /* ─── Full pipeline: Phase A → extension re-rank → top-K ────────── */
 
+#if VECTOR_EXTENSION
+/* Transpose four 16-by-16 tiles in parallel. Each output vector holds
+ * one residue from each of 64 targets, in the original target order.
+ * For a partial final tile, reload the last 16 valid residues and skip
+ * columns that have already contributed to the running scores. */
+static inline __attribute__((always_inline)) void score_tile(
+    const uint8_t* const targets[64], int k, const uint8_t* q,
+    const int8_t* scores, __m512i* carry, __m512i* best, int skip
+) {
+    __m512i a[16];
+    #pragma GCC unroll 16
+    for (int i = 0; i < 16; ++i) {
+        a[i] = _mm512_castsi128_si512(_mm_loadu_si128((const __m128i*)(targets[i]+k)));
+        a[i] = _mm512_inserti32x4(a[i], _mm_loadu_si128((const __m128i*)(targets[i+16]+k)), 1);
+        a[i] = _mm512_inserti32x4(a[i], _mm_loadu_si128((const __m128i*)(targets[i+32]+k)), 2);
+        a[i] = _mm512_inserti32x4(a[i], _mm_loadu_si128((const __m128i*)(targets[i+48]+k)), 3);
+    }
+#define TRANSPOSE(step, bits) do { \
+    _Pragma("GCC unroll 16") \
+    for (int i = 0; i < 16; ++i) { \
+        if (i & step) continue; \
+        __m512i x = a[i], y = a[i+step]; \
+        a[i] = _mm512_unpacklo_epi##bits(x, y); \
+        a[i+step] = _mm512_unpackhi_epi##bits(x, y); \
+    } \
+} while (0)
+    TRANSPOSE(1, 8);
+    TRANSPOSE(2, 16);
+    TRANSPOSE(4, 32);
+    TRANSPOSE(8, 64);
+#undef TRANSPOSE
+    /* The four unpack stages reverse the low four column bits. */
+    static const uint8_t column[16] = {0,8,4,12,2,10,6,14,1,9,5,13,3,11,7,15};
+    #pragma GCC unroll 16
+    for (int j = 0; j < 16; ++j) {
+        if (j < skip) continue;
+        __m512i letters = _mm512_min_epu8(a[column[j]], _mm512_set1_epi8(20));
+        __m512i row = _mm512_loadu_si512(scores + 256*q[k+j]);
+        __m512i values = _mm512_permutexvar_epi8(letters, row);
+        *carry = _mm512_adds_epi8(*carry, values);
+        *best = _mm512_max_epi8(*best, *carry);
+    }
+}
+
+enum { LENGTH_BIN = 64, NUM_BINS = 32, MIN_BATCH = 24 };
+
+static inline int diagonal_start(int delta, int diagonal) {
+    return diagonal == 0 ? 0 : diagonal == 1 ? delta/2 : delta;
+}
+
+/* Targets spanning the query need no copies. For shorter targets in
+ * one length bin, align each diagonal in the longest target's query
+ * window. Padding outside the true interval scores -4: it cannot start
+ * a positive path or improve its maximum. */
+static void score_target_batch(
+    const uint8_t* q, int qlen, const int8_t* scores, const uint8_t* flat,
+    const int64_t* offsets, const int32_t* lengths, const int32_t ids[64],
+    int count, uint8_t* padded, int32_t result[64]
+) {
+    int span = qlen, stride = 0;
+    if (padded) {
+        span = 0;
+        for (int l = 0; l < count; ++l)
+            if (lengths[ids[l]] > span) span = lengths[ids[l]];
+        stride = span + LENGTH_BIN;
+        for (int l = 0; l < count; ++l) {
+            int tid = ids[l], n = lengths[tid], pad = span - n;
+            uint8_t* row = padded + l*stride;
+            memset(row, 20, pad);
+            memcpy(row + pad, flat + offsets[tid], n);
+            memset(row + span, 20, pad);
+        }
+    }
+
+    /* Bias by -128: lower saturation restarts at zero, upper
+     * saturation triggers an exact retry for that target only. */
+    __m512i best = _mm512_set1_epi8(INT8_MIN);
+    for (int d = 0; d < 3; ++d) {
+        const uint8_t* targets[64];
+        int start = diagonal_start(qlen - span, d);
+        for (int l = 0; l < count; ++l) {
+            int tid = ids[l];
+            if (padded) {
+                int pad = span - lengths[tid];
+                /* Subtract the two rounded offsets, not half the
+                 * length difference: odd centers may differ by one. */
+                int before = diagonal_start(qlen - lengths[tid], d) - start;
+                targets[l] = padded + l*stride + (pad - before);
+            } else {
+                targets[l] = flat + offsets[tid] + diagonal_start(lengths[tid] - qlen, d);
+            }
+        }
+        for (int l = count; l < 64; ++l) targets[l] = targets[0];
+        __m512i carry = _mm512_set1_epi8(INT8_MIN);
+        int k = 0;
+        for (; k <= span-16; k += 16)
+            score_tile(targets, k, q + start, scores, &carry, &best, 0);
+        if (k < span)
+            score_tile(targets, span-16, q + start, scores, &carry, &best, k-(span-16));
+    }
+    int8_t values[64];
+    _mm512_storeu_si512(values, best);
+    for (int l = 0; l < count; ++l) {
+        int tid = ids[l];
+        result[l] = values[l] < INT8_MAX ? values[l] - INT8_MIN :
+            ungapped_extend_3diag(q, qlen, flat + offsets[tid], lengths[tid], scores);
+    }
+}
+#endif
+
 /* A min-heap keeps the weakest retained (score, inverted ID) at the root. */
 static inline void sift_down(int64_t* heap, int32_t size, int32_t pos, int64_t key) {
     while (pos < size / 2) {
@@ -308,6 +418,23 @@ static inline void sift_down(int64_t* heap, int32_t size, int32_t pos, int64_t k
         pos = child;
     }
     heap[pos] = key;
+}
+
+/* Batches can finish out of ID order. The inverted ID in the key
+ * ensures the same survivors and ties as a score-descending full sort. */
+static inline int32_t keep_score(int64_t* heap, int32_t nc, int32_t topk,
+                                 int32_t used, int32_t tid, int32_t score) {
+    int64_t key = ((int64_t)(uint32_t)score << 32) | (uint32_t)(INT32_MAX - tid);
+    if (used < nc) {
+        heap[used++] = key;
+        if (used == nc && topk > nc) {
+            for (int32_t j = nc / 2; j > 0; j--)
+                sift_down(heap, nc, j - 1, heap[j - 1]);
+        }
+    } else if (key > heap[0]) {
+        sift_down(heap, nc, 0, key);
+    }
+    return used;
 }
 
 static int32_t score_query_full(
@@ -373,27 +500,56 @@ static int32_t score_query_full(
     int64_t* ext_packed = (int64_t*)malloc(nc * sizeof(int64_t));
     if (!ext_packed) { free(counts); return -1; }
     int32_t used = 0;
+#if VECTOR_EXTENSION
+    /* Bin zero spans the query. Shorter targets use bins 1..31.
+     * At most 132 KiB per worker, shared between bins. On allocation
+     * failure the original per-target scorer handles shorter targets. */
+    int32_t ids[NUM_BINS][64], values[64];
+    int pending[NUM_BINS] = {0};
+    int max_span = q_len < NUM_BINS*LENGTH_BIN ? q_len : NUM_BINS*LENGTH_BIN;
+    uint8_t* scratch = q_len > LENGTH_BIN && topk >= MIN_BATCH
+        ? malloc(64 * (max_span + LENGTH_BIN)) : NULL;
+#endif
     for (int32_t tid = 0; tid < num_db; tid++) {
         if (counts[tid] < cutoff) continue;
         if (counts[tid] == cutoff) {
             if (!ties) continue;
             ties--;
         }
-        int32_t ext_score = ungapped_extend_3diag(
-            q_seq_original, q_len, t_flat_original + t_offsets[tid], t_lengths[tid], sub_matrix
-        );
-        int64_t key = ((int64_t)(uint32_t)ext_score << 32)
-                    | (uint32_t)(0x7FFFFFFF - tid);
-        if (used < nc) {
-            ext_packed[used++] = key;
-            if (used == nc && topk > nc) {
-                for (int32_t j = nc / 2; j > 0; j--)
-                    sift_down(ext_packed, nc, j - 1, ext_packed[j - 1]);
+#if VECTOR_EXTENSION
+        int bin = t_lengths[tid] >= q_len ? 0 : t_lengths[tid] / LENGTH_BIN;
+        if (q_len >= LENGTH_BIN && topk >= MIN_BATCH &&
+            (t_lengths[tid] >= q_len || (scratch && bin > 0 && bin < NUM_BINS))) {
+            ids[bin][pending[bin]++] = tid;
+            if (pending[bin] == 64) {
+                score_target_batch(q_seq_original, q_len, sub_matrix, t_flat_original,
+                                   t_offsets, t_lengths, ids[bin], 64, bin ? scratch : NULL, values);
+                for (int j = 0; j < 64; ++j)
+                    used = keep_score(ext_packed, nc, topk, used, ids[bin][j], values[j]);
+                pending[bin] = 0;
             }
-        } else if (key > ext_packed[0]) {
-            sift_down(ext_packed, nc, 0, key);
+            continue;
+        }
+#endif
+        int32_t score = ungapped_extend_3diag(
+            q_seq_original, q_len, t_flat_original + t_offsets[tid], t_lengths[tid], sub_matrix);
+        used = keep_score(ext_packed, nc, topk, used, tid, score);
+    }
+#if VECTOR_EXTENSION
+    for (int bin = 0; bin < NUM_BINS; ++bin) {
+        int n = pending[bin];
+        if (n >= MIN_BATCH)
+            score_target_batch(q_seq_original, q_len, sub_matrix, t_flat_original,
+                               t_offsets, t_lengths, ids[bin], n, bin ? scratch : NULL, values);
+        for (int j = 0; j < n; ++j) {
+            int tid = ids[bin][j];
+            int32_t score = n >= MIN_BATCH ? values[j] : ungapped_extend_3diag(
+                q_seq_original, q_len, t_flat_original + t_offsets[tid], t_lengths[tid], sub_matrix);
+            used = keep_score(ext_packed, nc, topk, used, tid, score);
         }
     }
+    free(scratch);
+#endif
     free(counts);
     qsort(ext_packed, nc, sizeof(int64_t), cmp_score_desc);
     for (int32_t i = 0; i < nc; i++)
