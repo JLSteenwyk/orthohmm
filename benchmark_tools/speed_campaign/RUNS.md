@@ -4504,3 +4504,75 @@ Do not promote: even eliminating the eligible work entirely would
 miss the 12-proteome 2% gate. No threshold changes or further accuracy
 panels for this policy. Keep protected retree2 for ongoing validation,
 not as a new default. 19 focused research tests passed.
+
+### Banded HMM scoring: running offsets and 64-target batches
+
+Native x86-64 on bizon. Viterbi only: viterbi_proteomes.py ARCHIVE
+REF.c CAND.c DEST --threads C --count N, default native compile,
+band 64, 4 alternating pairs per direction. One scalar result per
+direction required for both backends and every repeat. In byte_pairs.tsv
+the score digests also match centered_pairs.tsv for every shared sample.
+N=240/480/960 queries per direction give 83408/166180/330024 total pairs
+respectively. Median paired candidate/reference CPU ratios below in
+order 008931845, 025152405, Caenorhabditis, Canis. Shared host; these
+are diagnostic scores, not CLI or OrthoFinder timings.
+
+| Job | Ref source | Candidate | N | C | CPU ratios |
+| --- | --- | --- | ---: | ---: | --- |
+| 99457 | ffff14b9 | cf5612cc | 240 | 1 | 0.9451 / 0.9057 / 0.9660 / 0.9410 |
+| 99458 | ffff14b9 | f96c975b | 240 | 1 | 0.9967 / 0.9955 / 0.9965 / 0.9969 |
+| 99459 | ffff14b9 | cf5612cc | 480 | 4 | 0.9392 / 0.9464 / 0.9640 / 0.9332 |
+| 99460 | ffff14b9 | 4a763456 | 240 | 4 | 0.9522 / 0.9088 / 0.9229 / 0.9089 |
+| 99461 | ffff14b9 | 9c0dce5a | 240 | 4 | 0.9079 / 0.9177 / 0.9319 / 0.9261 |
+| 99464 | 4a763456 | 27f97202 | 240 | 4 | 0.8786 / 0.8035 / 0.8640 / 0.8947 |
+| 99469 | ffff14b9 | 87b6f8bf | 960 | 4 | 0.9102 / 0.9100 / 0.9355 / 0.9238 |
+| 99474 | ffff14b9 | 066de106 | 480 | 4 | 0.8181 / 0.7555 / 0.8078 / 0.7980 |
+| 99484 | 4a763456 | 066de106 | 240 | 1 | 0.8445 / 0.8191 / 0.9029 / 0.8639 |
+| 99495 | ffff14b9 | 066de106 | 960 | 4 | 0.7709 / 0.7535 / 0.8336 / 0.8083 |
+| 99502 | ffff14b9 | d5b4419c | 960 | 4 | 0.7979 / 0.7459 / 0.8116 / 0.7821 |
+| 99503 | 4a763456 | d5b4419c | 240 | 1 | 0.8285 / 0.8239 / 0.9009 / 0.8363 |
+| 99530 | 87b6f8bf | d5b4419c | 480 | 4 | 0.8377 / 0.8221 / 0.8661 / 0.8628 |
+
+Source hashes identify orthohmm/search/csrc/hmm_viterbi.c or a development
+variant. ffff14b9 = 91021813. For the other variants:
+
+- cf5612cc6928f6ba0a0543043ade890db50bdb38cd2b11919d2d053b0761f04e
+  One unsigned in-band comparison on a running relative column offset.
+- f96c975be06591c4e09be1200b09886b8246b029b136646ff5f621dbb05a504f
+  Just increment a broadcast column, keeping both comparisons. Negligible.
+- 4a7634563abb86580c428c7795a0ece308ab91e6ee66ac807ae067d19c8b13b9
+  Offset plus precompute next insertion from current match. Retain.
+- 9c0dce5a60a693d29d2421338335923052389a4c05cc9dab4a4325553e99e65d
+  Explicit four-way unroll on top. Mixed vs 99460; omit the pragma.
+- 87b6f8bfa3be5915aab77cb645ed3979071f2958cb99f5407d739e9591f86d54
+  7640a479, cleaned offset plus insertion. 99466: 18 added tests on old
+  implementation; 99467: 955 focused passes, two skips. 99468: 20473
+  narrow_stress.py pairs vs scalar passed.
+- 27f97202186ca63b905059f9e9c366289b5ffb91b18994cf8ab033adce35fea5
+  Prototype two 32-lane half tiles feeding one signed byte recurrence.
+- 066de1067cfa37a3087c621da545e1a1700c2ec841e9ee39358ae29b7ec773f0
+  Shared 32/64 geometry and bounded scratch space; retry every lane
+  reaching 255 independently in the column kernel. 99476 exact stress.
+  99477 instrumented 128962 of 166180 pairs in byte batches, 558 retries.
+  Reject unconditional individual retries: in kernel_trial.py, uniformly
+  sampled emissions from -4 to 11 create high-scoring profiles. CPU ratios
+  for four high-saturation cases: 3.6675/3.6416/3.1897/2.8299 (99486).
+- d5b4419c1cca0f836d699ff97290f48d0fd16161c98acfe1a28c926e9c72a2e0
+  1c28c96a. Every 32 rows and at the end, if at least 12 real lanes
+  have saturated, discard the attempted batch and replan the unprocessed
+  suffix of this query at 32 lanes. Otherwise retry saturated lanes only.
+  The cutoff affects work, not results. No lower threshold, narrower band,
+  loss of candidates, or altered search mode. Same synthetic cases
+  1.0158/.9746/.9374/.9389 (99500); all six cases exact. 99511:
+  viterbi_breakdown.py ARCHIVE SOURCE DEST on 480 queries per direction,
+  128411 of 166180 pairs completed at byte width; 407 individual retries,
+  seven suffix replans. Withdrawn attempts not counted as completions.
+
+99501 narrow_stress.py REF.c CAND.c DEST, 20473 pairs. 99528 adds
+--byte (28880 total) with transitions at byte boundaries, partial groups,
+mixed lengths up to 32768, ambiguous residues, tile boundaries, query
+runs of up to 257 targets. No score changes. 99504: 994 focused tests
+passed, two skips. workspace_check.c native ASan/UBSan (99505 and
+99508 with allocation and worker probes) passed for 36 lengths, zero
+invalid allocation sizes or oversubscribed teams in 432 probed regions.
+11 research tests passed (viterbi_proteomes, sample_search, profile_cli).

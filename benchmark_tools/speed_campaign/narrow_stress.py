@@ -36,16 +36,45 @@ def stress_data(rng, trial):
             np.array([length], dtype=np.int32), seqs, lens.cumsum(dtype=np.int64)-lens, lens, pairs)
 
 
+def byte_cases():
+    """Exercise full and partial tiles, replanning, and wide fallbacks."""
+    rng = np.random.default_rng(515325)
+    for n in (33, 47, 63, 64, 65, 96, 128, 192, 256, 257):
+        for width in (1, 64, 127, 128, 255, 256, 511):
+            length = int(rng.choice([51, 127, 255, 256, 401]))
+            lens = rng.integers(220, 800, n, dtype=np.int32)
+            lens[:13] = [0, 1, 253, 254, 255, 256, 509, 510, 511, 512, 764, 765, 766]
+            if width == 64:
+                lens[-2:] = [32767, 32768]
+            if n % 2 == 0 or width == 64:
+                lens.sort()
+            offsets = lens.cumsum(dtype=np.int64) - lens
+            seqs = rng.integers(0, 22, int(lens.sum()), dtype=np.uint8)
+            seqs[::53] = 255
+            seqs[::79] = 64
+            emissions = rng.integers(-8, 6, (length, 20), dtype=np.int8)
+            emissions[:, 0] = 3
+            if n >= 128:
+                seqs[offsets[64]:offsets[64 + (width % 3) + 11]] = 0
+            tr = np.array([0, -12, -12, -1, -3, -1, -3], dtype=np.int32)
+            tr[rng.choice([1, 2, 4, 6])] = rng.choice([-129, -128, -127, -126, -3])
+            pairs = np.column_stack((np.zeros(n, dtype=np.int32), np.arange(n, dtype=np.int32)))
+            yield width, (emissions, np.full(20, -1, dtype=np.int8), tr,
+                          np.zeros(1, dtype=np.int64), np.array([length], dtype=np.int32),
+                          seqs, offsets, lens, pairs)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("reference", "candidate", "dest"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument("--byte", action="store_true", help="Also check 64-lane boundaries")
     args = parser.parse_args()
     pin_cores(1)
     args.dest.mkdir()
     ref, before = compile_kernel(args.reference, args.dest/"ref.so", [])
     variant, after = compile_kernel(args.candidate, args.dest/"new.so", [])
-    if variant.hmm_multipair_width() != 32:
+    if variant.hmm_multipair_width() not in (32, 64):
         raise ValueError("Narrow backend missing")
     rng = np.random.default_rng(708325)
     total = 0
@@ -56,6 +85,14 @@ def main():
         actual, _ = score(variant.batch_hmm_viterbi_multipair_avx2_c, data, band)
         np.testing.assert_array_equal(expected, actual, err_msg=f"trial {trial}, band {band}")
         total += len(actual)
+    if args.byte:
+        if variant.hmm_multipair_width() != 64:
+            raise ValueError("Byte backend missing")
+        for band, data in byte_cases():
+            expected, _ = score(ref.batch_hmm_viterbi_c, data, band)
+            actual, _ = score(variant.batch_hmm_viterbi_multipair_avx2_c, data, band)
+            np.testing.assert_array_equal(expected, actual, err_msg=f"pairs {len(actual)}, band {band}")
+            total += len(actual)
     result = dict(pairs=total, reference=before["source"], candidate=after["source"])
     print(json.dumps(result))
 

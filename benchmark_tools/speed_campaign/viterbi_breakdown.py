@@ -12,20 +12,35 @@ from viterbi_proteomes import assemble, subset, SpeciesSequences
 
 
 def instrument(code):
+    wide = "hmm_viterbi_batch64(" in code
+    width = 64 if wide else 32
+    if wide:
+        retry = "scores[l] = result[l] < INT8_MAX ?"
+        if code.count(retry) != 1:
+            raise ValueError("Retry layout changed")
+        code = "double byte_retries, byte_replans;\n" + code.replace(
+            retry, "byte_retries += result[l] == INT8_MAX;\n" + retry)
+        replan = "if (!hmm_viterbi_batch64("
+        if replan in code:
+            marker = "plan_batches(pairs + 2*g, target_lengths, run_end-g, band_width,\n"
+            if code.count(marker) != 1:
+                raise ValueError("Replan layout changed")
+            code = code.replace(marker, "byte_replans++;\n" + marker)
+    batch = "int width = count > 32 ?" if wide else "if (!hmm_viterbi_batch32(emit"
     probes = [
         ("int32_t g = run_start;", "double start_cpu = now();"),
-        ("if (!hmm_viterbi_batch32(emit", "double started = now();"),
-        ("g += count;", """
-            if (count < 1 || count > 32) abort();
+        (batch, "double started = now();"),
+        ("g += count;", f"""
+            if (count < 1 || count > {width}) abort();
             time_by_width[count] += now() - started;
             pairs_by_width[count] += count;
-            if (tlens[0] != tlens[31]) heterogeneous[count]++;
+            if (tlens[0] != tlens[count-1]) heterogeneous[count]++;
             calls[count]++;
         """),
-        ("if (g < run_end) {", """
+        ("if (g < run_end) {", f"""
             time_by_width[0] += now() - start_cpu;
             pairs_by_width[0] += g - run_start;
-            pairs_by_width[33] += run_end - g;
+            pairs_by_width[{width+1}] += run_end - g;
             start_cpu = now();
         """),
     ]
@@ -46,12 +61,12 @@ def instrument(code):
     end = "            }\n        }\n    }\n    free(run_starts);"
     if body.count(end) != 1:
         raise ValueError("Tail layout changed")
-    body = body.replace(end, """
-                time_by_width[33] += now() - start_cpu;
+    body = body.replace(end, f"""
+                time_by_width[{width+1}] += now() - start_cpu;
 """ + end)
-    return head + """
+    return head + f"\n#define BINS {width+2}\n" + """
 #include <time.h>
-double time_by_width[34], pairs_by_width[34], calls[34], heterogeneous[34];
+double time_by_width[BINS], pairs_by_width[BINS], calls[BINS], heterogeneous[BINS];
 static double now(void) {
     struct timespec ts;
     clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
@@ -72,9 +87,12 @@ def main():
     src.write_text(instrument(args.source.read_text()))
     ref, _ = compile_kernel(args.source, args.out/"ref.so", [])
     probe, _ = compile_kernel(src, args.out/"probe.so", [])
-    if probe.hmm_multipair_width() != 32:
-        raise RuntimeError("Requires the 32-lane backend")
-    stats = {name:(ctypes.c_double*34).in_dll(probe, name)
+    width = probe.hmm_multipair_width()
+    if width not in (32, 64):
+        raise RuntimeError("Requires the 32- or 64-lane backend")
+    retries = ctypes.c_double.in_dll(probe, "byte_retries") if width == 64 else ctypes.c_double()
+    replans = ctypes.c_double.in_dll(probe, "byte_replans") if width == 64 else ctypes.c_double()
+    stats = {name:(ctypes.c_double*(width+2)).in_dll(probe, name)
              for name in ("time_by_width","pairs_by_width","calls","heterogeneous")}
     for size in (3, 12):
         source, files = inputs(args.archive, size)
@@ -86,13 +104,16 @@ def main():
             target = SpeciesSequences.from_fasta(str(source/second),second)
             data = assemble(query,target)
             expected, baseline = score(ref.batch_hmm_viterbi_multipair_avx2_c, data,64)
+            retries.value = replans.value = 0
             for buf in stats.values():
-                buf[:] = [0]*34
+                buf[:] = [0]*(width+2)
             actual, measured = score(probe.batch_hmm_viterbi_multipair_avx2_c, data,64)
             np.testing.assert_array_equal(actual, expected)
-            if sum(stats["pairs_by_width"][::33]) != len(actual):
+            pairs = stats["pairs_by_width"]
+            if pairs[0]+pairs[-1] != len(actual) or retries.value > sum(pairs[33:-1]):
                 raise ValueError("Incomplete counts")
             print(json.dumps(dict(query=first, size=size, baseline=baseline, measured=measured,
+                                  width=width, byte_retries=int(retries.value), byte_replans=int(replans.value),
                                   **{k:list(v) for k,v in stats.items()})),flush=True)
 
 
