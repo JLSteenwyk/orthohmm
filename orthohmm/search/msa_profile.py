@@ -71,6 +71,10 @@ def _build_profile_worker(task):
     return cluster_id, profile
 
 
+def _build_profile_batch(tasks):
+    return [_build_profile_worker(task) for task in tasks]
+
+
 def encode_alignment(aligned_seqs: List[str]) -> np.ndarray:
     """Encode aligned sequences as int8 array with 20=gap/unknown.
 

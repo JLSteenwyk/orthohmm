@@ -40,7 +40,8 @@ def test_profile_worker_preserves_expected_no_profile_result(monkeypatch):
     assert profile_expansion._build_profile_worker((7, [], [], None, None)) == (7, None)
 
 
-def test_spawned_profile_entry_point_does_not_import_scoring_engine():
+@pytest.mark.parametrize("entry", ["_build_profile_worker", "_build_profile_batch"])
+def test_spawned_profile_entry_point_does_not_import_scoring_engine(entry):
     # Simulate the console script loading the CLI and spawn resolving its task.
     script = """
 import pickle
@@ -54,7 +55,7 @@ assert not unexpected, unexpected
 """
     subprocess.run(
         [sys.executable, "-c", script],
-        input=pickle.dumps(profile_expansion._build_profile_worker),
+        input=pickle.dumps(getattr(profile_expansion, entry)),
         check=True,
         timeout=60,
     )
@@ -79,6 +80,30 @@ def test_unexpected_profile_error_propagates_from_serial_and_spawn_workers(cpu):
              (8, [], [], None, None)]
     with pytest.raises(RuntimeError, match="Profile construction failed for cluster 7"):
         profile_expansion._execute_profile_build_tasks(tasks, 2, cpu)
+
+
+def test_profile_batches_preserve_order_and_bound_residues():
+    sizes = [1, 1, 1, 16383, 16385, 10240, 8192, 1]
+    tasks = ((i, [], [range(n)]) for i, n in enumerate(sizes))
+    batches = profile_expansion._profile_batches(tasks, 2)
+    assert [[t[0] for t in batch] for batch in batches] == [[0, 1], [2, 3], [4], [5], [6, 7]]
+    assert list(profile_expansion._profile_batches(iter(()), 8)) == []
+
+
+def test_spawned_batches_match_serial_profiles(tmp_path):
+    records = [(f"g{i}_{j}", "XXXX" if i == 12 else seq)
+               for i in range(65) for j, seq in enumerate(("ACDE", "ACE", "ADE"))]
+    (tmp_path / "a.fa").write_text("".join(f">{name}\n{seq}\n" for name, seq in records))
+    names = [name for name, _ in records]
+    db = load_global_sequence_database(str(tmp_path), ["a.fa"], names)
+    clusters = [list(range(i, i+3)) for i in range(0, len(names), 3)]
+    args = (clusters, names, db, "BLOSUM62")
+    serial = build_cluster_profiles(*args, cpu=1)
+    parallel = build_cluster_profiles(*args, cpu=2)
+    assert serial.keys() == parallel.keys() == set(range(65)) - {12}
+    for key, profile in serial.items():
+        for name, value in vars(profile).items():
+            np.testing.assert_equal(value, getattr(parallel[key], name))
 
 
 def test_load_global_sequence_database_preserves_gene_table_order(tmp_path):
