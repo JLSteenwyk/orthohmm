@@ -30,7 +30,7 @@ def compiled_kernel(tmp_path_factory, request):
     if not lib.hmm_have_avx2():
         pytest.skip("Native host has no compiled AVX2 backend")
     lib.hmm_multipair_width.restype = ctypes.c_int32
-    assert lib.hmm_multipair_width() in ({8} if request.param == "shuffle" else {8, 16, 32})
+    assert lib.hmm_multipair_width() in ({8} if request.param == "shuffle" else {8, 16, 32, 64})
     lib.hmm_set_num_threads.argtypes = [ctypes.c_int32]
     lib.hmm_set_num_threads.restype = None
     for name in ("batch_hmm_viterbi_c", "batch_hmm_viterbi_multipair_avx2_c", "batch_hmm_viterbi_multipair_recurrence_c"):
@@ -342,6 +342,75 @@ def test_partial_groups_preserve_output_bounds_and_overflow(compiled_kernel):
                 *args, count, 7, guarded[32:].ctypes.data)
             np.testing.assert_array_equal(guarded[32:-32], expected[:count])
             assert np.all(guarded[:32] == -1234) and np.all(guarded[-32:] == -1234)
+
+
+@pytest.mark.parametrize("band", [1, 64, 127, 128, 255, 511])
+def test_byte_scores_retry_individual_lanes(compiled_kernel, monkeypatch, band):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    # Include simultaneous byte and word saturation. Positive runs cross
+    # a 255-column tile boundary and have a negative prefix and suffix.
+    length = 600
+    emissions = np.full((length, 20), -128, dtype=np.int8)
+    emissions[:, 0] = 1
+    emissions[:, 2] = 127
+    targets = np.ones((64, length), dtype=np.uint8)
+    expected = np.arange(64, dtype=np.int32)
+    expected[[0, 15, 16, 31, 32, 47, 48, 63]] = [0, 126, 127, 254, 255, 256, 257, 510]
+    for row, run in zip(targets, expected):
+        row[60:60+run] = 0
+    targets[9] = 2
+    expected[9] = 127 * length
+    data = (emissions, np.full(20, -1, dtype=np.int8),
+            np.array([0, -12, -12, -1, -3, -1, -3], dtype=np.int32),
+            np.zeros(1, dtype=np.int64), np.array([length], dtype=np.int32),
+            targets.ravel(), np.arange(64, dtype=np.int64)*length,
+            np.full(64, length, dtype=np.int32), np.array([(0, i) for i in range(64)], dtype=np.int32))
+    actual = viterbi.batch_viterbi_multipair_c(*data, band, n_threads=1)
+    np.testing.assert_array_equal(actual, expected)
+
+
+@pytest.mark.parametrize("saturated", [11, 12, 64])
+def test_dense_byte_retries_after_first_batch(compiled_kernel, monkeypatch, saturated):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    # Three equal-length batches per query. The second may force a new
+    # plan, which must preserve the first batch and the next query.
+    length, count = 270, 192
+    targets = np.ones((count, length), dtype=np.uint8)
+    targets[64:64+saturated] = 0
+    targets[-1, :254] = 0
+    emissions = np.full((2*length, 20), -1, dtype=np.int8)
+    emissions[:length, 0] = 1
+    emissions[length:, 0] = 127
+    data = (emissions, np.full(20, -1, dtype=np.int8),
+            np.array([0, -12, -12, -1, -3, -1, -3], dtype=np.int32),
+            np.array([0, length], dtype=np.int64), np.full(2, length, dtype=np.int32),
+            targets.ravel(), np.arange(count, dtype=np.int64)*length,
+            np.full(count, length, dtype=np.int32),
+            np.array([(q, i) for q in range(2) for i in range(count)], dtype=np.int32))
+    expected = (targets == 0).sum(axis=1)
+    actual = viterbi.batch_viterbi_multipair_c(*data, 64, n_threads=2)
+    np.testing.assert_array_equal(actual, np.concatenate([expected, expected*127]))
+
+
+@pytest.mark.parametrize("penalty", [-127, -128, -129, -32767])
+def test_byte_transition_bounds_and_partial_tiles(compiled_kernel, monkeypatch, penalty):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    rng = np.random.default_rng(2231)
+    lengths = np.array([0, 1, 2, 50, 126, 127, 128, 129, 254, 255, 256, 257,
+                        *range(480, 522), 764, 765, 766], dtype=np.int32)
+    data = (rng.integers(-9, 5, (119, 20), dtype=np.int8), np.full(20, -1, dtype=np.int8),
+            np.array([0, -1, -1, 0, -2, 0, penalty], dtype=np.int32),
+            np.zeros(1, dtype=np.int64), np.array([119], dtype=np.int32),
+            rng.integers(0, 22, lengths.sum(), dtype=np.uint8),
+            lengths.cumsum(dtype=np.int64) - lengths, lengths,
+            np.array([(0, i) for i in range(len(lengths))], dtype=np.int32))
+    for width in (255, np.iinfo(np.int32).max):
+        expected = viterbi.batch_viterbi_c(*data, width, n_threads=1)
+        actual = viterbi.batch_viterbi_multipair_c(*data, width, n_threads=4)
+        np.testing.assert_array_equal(actual, expected)
 
 
 @pytest.mark.parametrize("band", [7, 64])

@@ -129,10 +129,11 @@ def batch_viterbi_multipair_c(
     lengths, keeping the per-lane band union tight. Scores are returned
     in the CALLER'S original pair order.
 
-    Native AVX-512 VBMI builds process up to 32 targets with saturating
-    int16 and retry saturated groups in wider arithmetic. For banded
-    runs of up to 256 targets, narrow batches minimize estimated work
-    across the union of the individual bands. Other AVX2 builds process
+    Native AVX-512 VBMI builds process up to 32 targets with int16 or
+    64 with int8 when folded gap costs fit. Saturated scores are retried
+    in wider arithmetic. For banded runs of up to 256 targets, narrow
+    batches minimize estimated work across the union of the individual
+    bands. Other AVX2 builds process
     eight. Compatible AVX-512 builds use a 32-column int16 scan for
     isolated targets, retrying saturated scores with the scalar int32
     kernel. Other tails retain scalar scoring.

@@ -41,11 +41,15 @@ Built wheels remain platform-specific. CUDA compilation is optional when
 `nvcc` is available; GPU hardware is not required for CPU inference.
 
 Host-optimized CPU builds select the scoring kernel at compile time. With
-AVX-512 VBMI, VL and BW support they score up to 32 targets in parallel.
+AVX-512 VBMI, VL and BW support they score up to 64 targets in parallel.
 The kernel centers targets of different lengths within each batch to
 reduce unused columns while preserving each target's alignment band.
 The 16-bit path requires the standard insertion score, nonpositive gap
-transitions and compatible lengths. Saturated batches are rescored with
+transitions and compatible lengths. For banded searches with up to 256
+targets per query and compatible gap costs, batches of 33 to 64 targets
+use 8-bit arithmetic. Scores reaching 255 are recomputed at higher
+precision. Frequent saturation switches the remaining work for that
+query to 16-bit batches. Saturated 16-bit batches are rescored with
 32-bit arithmetic, also used for other models. Compatible targets left
 over after batching can use a 32-column, 16-bit scan on AVX-512, with a
 32-bit scalar retry if the score saturates. AVX2
