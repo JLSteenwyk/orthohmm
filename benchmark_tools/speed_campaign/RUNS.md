@@ -5335,3 +5335,56 @@ not affect membership. If a job fails, review jobs/JOB.log and native.log
 and preserve the ledger; after dependent jobs are terminal, use the
 explicit retry procedure from the frozen checkout and submit a new
 readback after the last successful dependency.
+
+## Independent transfer diagnostics (2026-12-22)
+
+Dispatch only, not a claim of equivalence. Timing jobs 101903-07 completed;
+four-proteome 101905 Phy reported no differences across 20,174 scientific
+files and 35,560 groups. The 8- and 12-proteome comparisons are pending.
+Do not count the external diagnostics below as timing observations.
+
+Frozen research e366d8b9 at head35/research36; use the same head35/panel
+freeze as above. The old and new production builds are 376c0a70 (stock
+Leiden cd22f76a) and e5c44d89 (release Leiden 194d0b06). No experimental
+alignment strategy. Each pair runs from FASTAs in two fresh directories,
+not from archived hits or candidate families. Verified input inventories
+and checksums against the three original phylogeny provenance manifests.
+The comparison is between builds under canonical ordering, not against
+historical publication scores that may have used different settings.
+
+From WORK with PYTHONPATH set to head35/research36 (absolute), TOOLS set
+to its benchmark_tools/speed_campaign, and ROOT set to head35/verify36:
+
+    python "$TOOLS/transfer_stability.py" prepare "$ROOT" PANEL_SHA head35/panel/freeze.json
+    python "$TOOLS/transfer_stability.py" run "$ROOT" TRANSFER_SHA DATASET MODE
+    python "$TOOLS/transfer_stability.py" summarize "$ROOT" TRANSFER_SHA
+
+PANEL_SHA a42b5fcfedfd5ba7d7b9b68aaf58e66b5049d3401496bda7f28007b4e73ba8f7.
+TRANSFER_SHA b4ffc5455762b777eb94103414fcb453561c47c18b2836bc9fe32ab019527350.
+Use the digest printed by prepare for a new destination. 196 local
+research tests passed with head35/new before submission.
+
+| Dataset | Proteomes | Proteins | Seq pair | Phy pair |
+| --- | ---: | ---: | ---: | ---: |
+| ygob | 16 | 83,404 | 102107 | 102108 |
+| three | 12 | 443,217 | 102109 | 102110 |
+| qfo | 78 | 984,137 | 102111 | 102112 |
+
+Verified Slurm dependencies: all jobs require afterok:101939. From
+102108 onward also require afterany on the preceding job so an error
+cannot suppress independent evidence. Each paired job uses one task on
+bizon, 32 physical cores, 128 GiB, 24 h (48 h for QfO). 102113 rereads
+all six pairs on two cores with 64 GiB, stdout report-102113.json. Require
+successful exits, passed=true, all comparisons and no differences. Review
+timing stability separately: a successful timing audit can report drift.
+Inspect jobs/JOB.err and DATASET-MODE/ARM/native.log for failures.
+Preserve failed directories and use a new root for retries; do not reuse
+partial runs. If 101939 is replaced, check all descendants are terminal
+and rebind the chain to the new audit before submitting.
+
+Require exact candidates, raw scores, normalized scores, E-values, hit
+sets, profile expansion, all four ordered Leiden graphs and partitions,
+membership and scientific files. Phy includes alignments, gene and
+species trees, events and ortholog pairs. Elapsed times, paths and
+provenance metadata are not scientific output. Any discrepancy needs
+investigation before reusing earlier accuracy estimates.
