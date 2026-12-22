@@ -42,8 +42,11 @@ Built wheels remain platform-specific. CUDA compilation is optional when
 
 Host-optimized CPU builds select the scoring kernel at compile time. With
 AVX-512 VBMI, VL and BW support they score up to 64 targets in parallel.
-The kernel centers targets of different lengths within each batch to
-reduce unused columns while preserving each target's alignment band.
+The kernel centers targets of different lengths within each batch.
+For sufficiently long profiles and varied target lengths, the 8-bit
+kernel recenters targets in four or eight blocks of profile rows.
+It moves the existing scores along with the targets to skip unused
+columns without changing any target's alignment band.
 The 16-bit path requires the standard insertion score, nonpositive gap
 transitions and compatible lengths. For banded searches with up to 256
 targets per query and compatible gap costs, batches of 33 to 64 targets

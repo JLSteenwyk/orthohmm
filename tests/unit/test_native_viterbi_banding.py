@@ -372,6 +372,34 @@ def test_partial_groups_preserve_output_bounds_and_overflow(compiled_kernel):
             assert np.all(guarded[:32] == -1234) and np.all(guarded[-32:] == -1234)
 
 
+@pytest.mark.parametrize("length", [79, 80, 159, 319, 320, 641])
+@pytest.mark.parametrize("band", [3, 64, 128])
+def test_moving_bands_preserve_paths(compiled_kernel, monkeypatch, length, band):
+    """Keep matches and gaps live across row blocks, including odd midpoints."""
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    rng = np.random.default_rng(403)
+    lengths = np.linspace(length // 2, length + 97, 61, dtype=np.int32)
+    offsets = lengths.cumsum(dtype=np.int64) - lengths
+    targets = rng.integers(0, 23, int(lengths.sum()), dtype=np.uint8)
+    emissions = rng.integers(-6, 4, (length, 20), dtype=np.int8)
+    emissions[:, 0] = 1
+    emissions[:, 1] = 6
+    # Include long runs, unknown letters near the midpoint and high scores.
+    for lane in (6, 29, 40):
+        targets[offsets[lane]:offsets[lane+1]] = 0
+    targets[offsets[29]+length//2:offsets[29]+length//2+3] = 255
+    targets[offsets[40]:offsets[41]] = 1
+    tr = np.array([0, -3, -3, 0, -1, 0, -1], dtype=np.int32)
+    data = (emissions, np.full(20, -1, dtype=np.int8), tr,
+            np.zeros(1, dtype=np.int64), np.array([length], dtype=np.int32),
+            targets, offsets, lengths, np.array([(0, i) for i in range(len(lengths))], dtype=np.int32))
+    expected = viterbi.batch_viterbi_c(*data, band, n_threads=1)
+    for threads in (1, 4):
+        actual = viterbi.batch_viterbi_multipair_c(*data, band, n_threads=threads)
+        np.testing.assert_array_equal(actual, expected)
+
+
 @pytest.mark.parametrize("band", [1, 64, 127, 128, 255, 511])
 def test_byte_scores_retry_individual_lanes(compiled_kernel, monkeypatch, band):
     monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
