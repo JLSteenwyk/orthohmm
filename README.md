@@ -80,6 +80,30 @@ arithmetic if a score reaches either limit. Shorter or banded alignments
 use the row-wise algorithm on every CPU. This does not replace the
 phylogenetic stage's aligner.
 
+### Optional Faster Leiden Build (Linux)
+
+OrthoHMM streams indexed graphs into igraph in the original edge order.
+For repeated runs on Linux CPython, a release build of the native Leiden
+optimizer can further reduce clustering time. It uses the same Leiden
+algorithm, weights, seed and iteration count. Skip this step to keep the
+standard installation.
+
+Run these commands in the activated virtual environment after installing
+OrthoHMM. The build needs a C and C++ toolchain, Make, Python development
+headers and internet access. The helper downloads checksum-pinned sources
+for igraph 1.0.0, libleidenalg 0.12.0 and leidenalg 0.11.0, and builds a
+local wheel without installing it. Use the wheel only on compatible systems.
+
+```sh
+python -m pip install 'cmake>=3.23,<4'
+python scripts/build_leiden_wheel.py --jobs 4
+python -m pip install --force-reinstall --no-deps dist/leiden/leidenalg-0.11.0-*.whl
+python -m pip check
+```
+
+Use this wheel with Python igraph 1.0.0. To restore the standard package,
+run `python -m pip install --force-reinstall --no-deps --only-binary=:all: leidenalg==0.11.0`.
+
 ## Run
 
 Choose sequence-only inference or optional phylogenetic refinement in the same
