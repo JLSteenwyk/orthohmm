@@ -197,6 +197,44 @@ def test_bounded_selection_matches_full_sort(native_filter, topk, cap):
         np.testing.assert_array_equal(ids[offsets[i]:offsets[i+1]], expected)
 
 
+@pytest.mark.parametrize("threads, cap", [(1, 300), (4, 57)])
+def test_batched_extension_matches_ordered_scores(native_filter, threads, cap):
+    rng = np.random.default_rng(3847)
+    matrix = rng.integers(-11, 9, (20, 20), dtype=np.int8)
+    matrix[0, :3] = [1, 2, 127]
+    queries = [rng.integers(0, 21, n, dtype=np.uint8) for n in (63, 64, 65, 78, 79, 80, 129)]
+    queries.append(np.zeros(257, dtype=np.uint8))
+    targets = [rng.integers(0, 21, n, dtype=np.uint8)
+               for n in rng.permutation([*range(64, 160), *range(257, 397), 19, 39])]
+    for t in targets:
+        t[::31] = 255
+    # Exercise tied scores and the byte retry boundary in different lanes.
+    for i, length in zip((0, 15, 31, 63, 127, 191), (254, 255, 256, 255, 254, 257)):
+        targets[i] = np.zeros(length, dtype=np.uint8)
+    targets[62] = np.full(270, 2, dtype=np.uint8)
+    targets[67] = targets[1].copy()
+
+    def pack(sequences):
+        lengths = np.array(list(map(len, sequences)), dtype=np.int32)
+        offsets = lengths.cumsum(dtype=np.int64) - lengths
+        # Exactly one valid posting per sequence makes all counts equal.
+        remapped = np.full(lengths.sum(), 20, dtype=np.uint8)
+        remapped[offsets] = 0
+        return remapped, offsets, lengths
+
+    query, target = pack(queries), pack(targets)
+    index = prefilter.build_kmer_index(*target, k=1, alpha_size=20, target_only=True)
+    topk = len(targets) - 1
+    ids, offsets = prefilter._prefilter_c(
+        *query, 1, 20, *index, 1000, len(targets), 1, 1, 6, cap,
+        phase_a_topk=topk, n_threads=threads, query_flat_original=np.concatenate(queries),
+        target_flat_original=np.concatenate(targets), target_offsets_original=target[1],
+        target_lengths_original=target[2], sub_matrix=matrix)
+    for i, q in enumerate(queries):
+        expected = sorted(range(topk), key=lambda t: (-reference(q, targets[t], matrix), t))
+        np.testing.assert_array_equal(ids[offsets[i]:offsets[i+1]], expected[:cap])
+
+
 def reference(query, target, matrix):
     best = 0
     difference = len(target) - len(query)
