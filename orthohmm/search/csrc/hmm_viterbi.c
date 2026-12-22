@@ -55,7 +55,7 @@ int32_t hmm_have_avx2(void) {
 
 /* Maximum compiled width, not the number of active lanes in every call. */
 int32_t hmm_multipair_width(void) {
-    return HMM_BATCH32 ? 32 : HMM_BATCH16 ? 16 : HMM_HAVE_AVX2 ? 8 : 1;
+    return HMM_BATCH32 ? 64 : HMM_BATCH16 ? 16 : HMM_HAVE_AVX2 ? 8 : 1;
 }
 
 static inline int32_t max3(int32_t a, int32_t b, int32_t c) {
@@ -1341,7 +1341,7 @@ enum { MAX_PLANNED_TARGETS = 256 };
  * of their length spread (mean |i/L - 1/2|). Costs are in units of
  * half a column. The plan changes grouping, never the per-pair band. */
 static void plan_batches(const int32_t* pairs, const int32_t* lengths,
-                         int n, int bw, uint8_t* plan) {
+                         int n, int bw, int lanes, uint8_t* plan) {
     int64_t cost[MAX_PLANNED_TARGETS + 1];
     cost[n] = 0;
     for (int i = n-1; i >= 0; --i) {
@@ -1352,7 +1352,7 @@ static void plan_batches(const int32_t* pairs, const int32_t* lengths,
         int64_t blocks = (2LL*bw + 32) / 32;
         int64_t best = cost[i+1] + 6*blocks;
         plan[i] = 1;
-        for (int j = i+1; j < n && j < i+32; ++j) {
+        for (int j = i+1; j < n && j < i+lanes; ++j) {
             int64_t last = lengths[pairs[2*j+1]];
             int64_t value = cost[j+1] + (last - first)/2 + 4LL*bw + 2;
             if (value <= best) {
@@ -1434,32 +1434,144 @@ static inline void pack_target_columns(
     }
 }
 
-static int hmm_viterbi_batch32(
-    const int8_t* match_emit, const int32_t* tr, int32_t L,
-    const uint8_t* const targets[32], const int32_t lens[32],
-    int32_t band_width, __m512i* H, __m512i* D, __m256i* packed, int32_t* scores
+/* Each lane keeps its original band in translated target coordinates.
+ * Share the geometry and packing between the word and byte kernels. */
+typedef struct {
+    __m512i first, limit, quotient, remainder, center, residual;
+} Band32;
+
+static inline Band32 prepare_band(
+    const uint8_t* const targets[32], const int32_t lens[32], int32_t L,
+    int32_t shortest, int32_t longest, __m256i* packed
 ) {
-    int32_t shortest = INT16_MAX, longest = 0;
     _Alignas(64) uint16_t pad[32], ends[32], quotients[32], remainders[32];
-    for (int l = 0; l < 32; l++) {
-        if (lens[l] > INT16_MAX) return 0;
-        if (lens[l] < shortest) shortest = lens[l];
-        if (lens[l] > longest) longest = lens[l];
-        quotients[l] = lens[l] / L;
-        remainders[l] = lens[l] % L;
-    }
-    if (!longest) {
-        memset(scores, 0, 32 * sizeof(int32_t));
-        return 1;
-    }
-    /* Translate each target and its band together. A packed column
-     * j represents residue j - pad[l] (1-based) in lane l. */
     for (int l = 0; l < 32; l++) {
         pad[l] = (longest - lens[l]) / 2;
         ends[l] = pad[l] + lens[l];
+        quotients[l] = lens[l] / L;
+        remainders[l] = lens[l] % L;
     }
+    pack_target_columns(targets, lens, shortest, longest, pad, packed);
     const __m512i start = _mm512_load_si512(pad);
-    const __m512i first = _mm512_add_epi16(start, _mm512_set1_epi16(1));
+    return (Band32){
+        .first = _mm512_add_epi16(start, _mm512_set1_epi16(1)),
+        .limit = _mm512_load_si512(ends),
+        .quotient = _mm512_load_si512(quotients),
+        .remainder = _mm512_load_si512(remainders),
+        .center = start, .residual = _mm512_setzero_si512()
+    };
+}
+
+static inline void advance_band(Band32* band, __m512i divisor, __m512i width,
+                                __m512i* left, __m512i* right) {
+    /* pad + floor(i*T/L) exactly. The largest unsigned residual sum is
+     * 2*(L-1), which fits because L is bounded by INT16_MAX. */
+    band->residual = _mm512_add_epi16(band->residual, band->remainder);
+    __mmask32 carry = _mm512_cmpge_epu16_mask(band->residual, divisor);
+    band->residual = _mm512_mask_sub_epi16(band->residual, carry, band->residual, divisor);
+    band->center = _mm512_add_epi16(band->center, band->quotient);
+    band->center = _mm512_mask_add_epi16(band->center, carry, band->center, _mm512_set1_epi16(1));
+    *left = _mm512_max_epu16(band->first, _mm512_subs_epu16(band->center, width));
+    *right = _mm512_min_epu16(band->limit, _mm512_add_epi16(band->center, width));
+}
+
+static inline void band_union(int i, int L, int shortest, int longest, int bw,
+                              int* lo, int* hi) {
+    /* The unrounded center is linear in target length, so its extrema
+     * are at the endpoints. Flooring the two terms separately can move
+     * a center by one relative to floor(sum). */
+    int a = i * shortest / L + (longest - shortest) / 2;
+    int b = i * longest / L;
+    *lo = (a < b ? a : b) - bw - 1;
+    *hi = (a > b ? a : b) + bw + 1;
+    if (*lo < 1) *lo = 1;
+    if (*hi > longest) *hi = longest;
+}
+
+/* Scores 0..255 are represented as signed bytes -128..127.
+ * Negative paths cannot beat a local restart. Any lane reaching the
+ * upper limit is recomputed independently, including exact ties. */
+static int hmm_viterbi_batch64(
+    const int8_t* match_emit, const int8_t* insert, const int32_t* tr, int32_t L,
+    const uint8_t* const targets[64], const int32_t lens[64], int shortest, int longest,
+    int bw, __m512i* H, __m512i* D, __m512i* packed, int count, int32_t* scores
+) {
+    /* Use the not-yet-initialized score rows for two temporary half-tiles. */
+    __m256i* lower = (__m256i*)H;
+    __m256i* upper = (__m256i*)D;
+    Band32 bands[2];
+    bands[0] = prepare_band(targets, lens, L, shortest, longest, lower);
+    bands[1] = prepare_band(targets+32, lens+32, L, shortest, longest, upper);
+    for (int j = 0; j < longest; ++j)
+        packed[j] = _mm512_inserti64x4(_mm512_castsi256_si512(lower[j]), upper[j], 1);
+    const __m512i zero = _mm512_set1_epi8(INT8_MIN);
+    const __m512i mi = _mm512_set1_epi8(tr[1]-1+tr[3]), md = _mm512_set1_epi8(tr[2]+tr[5]);
+    const __m512i ii = _mm512_set1_epi8(tr[4]-1), dd = _mm512_set1_epi8(tr[6]);
+    const __m512i divisor = _mm512_set1_epi16(L), width = _mm512_set1_epi16(bw);
+    const uint64_t valid = UINT64_MAX >> (64-count);
+    memset(H, 0x80, (longest+1)*sizeof(*H));
+    memset(D, 0x80, (longest+1)*sizeof(*D));
+    __m512i best = zero;
+    for (int i = 1; i <= L; ++i) {
+        __m512i left[2], right[2];
+        for (int h = 0; h < 2; ++h)
+            advance_band(&bands[h], divisor, width, &left[h], &right[h]);
+        int lo, hi;
+        band_union(i, L, shortest, longest, bw, &lo, &hi);
+        const __m512i table = _mm512_maskz_loadu_epi8((1u<<20)-1, match_emit + (size_t)(i-1)*20);
+        __m512i diagonal = H[lo-1], insertion = zero;
+        H[lo-1] = zero;
+        /* Clip the half-open intervals to 255-column tiles. This keeps
+         * both endpoints representable in bytes, even for long targets.
+         * Carry the DP state unchanged across tile boundaries. */
+        for (int base = lo; base <= hi; base += 255) {
+            __m512i offset = _mm512_set1_epi16(base);
+            __m256i starts[2], stops[2];
+            for (int h = 0; h < 2; ++h) {
+                __m512i end = _mm512_add_epi16(right[h], _mm512_set1_epi16(1));
+                starts[h] = _mm512_cvtusepi16_epi8(_mm512_subs_epu16(left[h], offset));
+                stops[h] = _mm512_cvtusepi16_epi8(_mm512_subs_epu16(end, offset));
+            }
+            __m512i start = _mm512_inserti64x4(_mm512_castsi256_si512(starts[0]), starts[1], 1);
+            __m512i stop = _mm512_inserti64x4(_mm512_castsi256_si512(stops[0]), stops[1], 1);
+            __m512i span = _mm512_sub_epi8(stop, start);
+            __m512i delta = _mm512_sub_epi8(_mm512_setzero_si512(), start);
+            int last = base+254 < hi ? base+254 : hi;
+            for (int j = base; j <= last; ++j) {
+                __mmask64 active = _mm512_cmplt_epu8_mask(delta, span);
+                delta = _mm512_add_epi8(delta, _mm512_set1_epi8(1));
+                __m512i emit = _mm512_permutexvar_epi8(packed[j-1], table);
+                __m512i m = _mm512_mask_adds_epi8(zero, active, diagonal, emit);
+                best = _mm512_max_epi8(best, m);
+                diagonal = H[j];
+                __m512i d = D[j];
+                H[j] = _mm512_max_epi8(m, _mm512_mask_max_epi8(zero, active, insertion, d));
+                insertion = _mm512_max_epi8(_mm512_adds_epi8(m, mi), _mm512_adds_epi8(insertion, ii));
+                D[j] = _mm512_max_epi8(_mm512_adds_epi8(m, md), _mm512_adds_epi8(d, dd));
+            }
+        }
+        /* Many independent retries cost more than a word batch. Stop
+         * early and replan this profile at 32 lanes in that case. */
+        if ((i & 31) == 0 || i == L) {
+            __mmask64 saturated = _mm512_cmpeq_epi8_mask(best, _mm512_set1_epi8(INT8_MAX));
+            if (__builtin_popcountll(saturated & valid) >= 12) return 0;
+        }
+    }
+    _Alignas(64) int8_t result[64];
+    _mm512_store_si512(result, best);
+    for (int l = 0; l < count; ++l) {
+        scores[l] = result[l] < INT8_MAX ? result[l] - INT8_MIN :
+            hmm_viterbi_columns(match_emit, insert, tr, L, targets[l], lens[l], bw, (int32_t*)H);
+    }
+    return 1;
+}
+
+static int hmm_viterbi_batch32(
+    const int8_t* match_emit, const int32_t* tr, int32_t L,
+    const uint8_t* const targets[32], const int32_t lens[32], int shortest, int longest,
+    int bw, __m512i* H, __m512i* D, __m256i* packed, int32_t* scores
+) {
+    Band32 band = prepare_band(targets, lens, L, shortest, longest, packed);
     const __m512i zero = _mm512_setzero_si512();
     /* Carry I and D with their return-to-match costs already included.
      * A combined penalty below INT16_MIN cannot beat the local restart
@@ -1467,60 +1579,42 @@ static int hmm_viterbi_batch32(
     const __m512i mi = _mm512_set1_epi16(max2(INT16_MIN, tr[1]-1+tr[3]));
     const __m512i md = _mm512_set1_epi16(max2(INT16_MIN, tr[2]+tr[5]));
     const __m512i ii_cost = _mm512_set1_epi16(1-tr[4]), dd = _mm512_set1_epi16(tr[6]);
-    const __m512i limit = _mm512_load_si512(ends);
-    const __m512i quotient = _mm512_load_si512(quotients);
-    const __m512i remainder = _mm512_load_si512(remainders);
-    const __m512i divisor = _mm512_set1_epi16(L);
-    int32_t bw = (band_width <= 0 || band_width > longest) ? longest : band_width;
-    const __m512i width = _mm512_set1_epi16(bw);
+    const __m512i divisor = _mm512_set1_epi16(L), width = _mm512_set1_epi16(bw);
     memset(H, 0, (longest+1)*sizeof(*H));
     memset(D, 0, (longest+1)*sizeof(*D));
-    pack_target_columns(targets, lens, shortest, longest, pad, packed);
-    __m512i center = start, residual = zero, best = zero;
+    __m512i best = zero;
     for (int32_t i = 1; i <= L; i++) {
-        /* pad + floor(i*T/L) exactly. The largest unsigned residual sum is
-         * 2*(L-1), which fits because L is bounded by INT16_MAX. */
-        residual = _mm512_add_epi16(residual, remainder);
-        __mmask32 carry = _mm512_cmpge_epu16_mask(residual, divisor);
-        residual = _mm512_mask_sub_epi16(residual, carry, residual, divisor);
-        center = _mm512_add_epi16(center, quotient);
-        center = _mm512_mask_add_epi16(center, carry, center, _mm512_set1_epi16(1));
-        const __m512i left = _mm512_max_epu16(first, _mm512_subs_epu16(center, width));
-        const __m512i right = _mm512_min_epu16(limit, _mm512_add_epi16(center, width));
-        /* The unrounded center is linear in target length, so its
-         * extrema are at the two endpoints. Flooring the two terms
-         * separately can move a center by one relative to floor(sum). */
-        int32_t a = i * shortest / L + (longest - shortest) / 2;
-        int32_t b = i * longest / L;
-        int32_t lo = (a < b ? a : b) - bw - 1;
-        int32_t hi = (a > b ? a : b) + bw + 1;
-        if (lo < 1) lo = 1;
-        if (hi > longest) hi = longest;
+        __m512i left, right;
+        advance_band(&band, divisor, width, &left, &right);
+        int lo, hi;
+        band_union(i, L, shortest, longest, bw, &lo, &hi);
         const __m512i table = _mm512_maskz_loadu_epi8((1u<<20)-1, match_emit + (size_t)(i-1)*20);
-        __m512i diagonal = H[lo-1], prev_m = zero, prev_i = zero;
+        __m512i diagonal = H[lo-1], insertion = zero;
         H[lo-1] = zero;
+        /* Test left <= j <= right with one unsigned comparison per cell.
+         * Before entry, j-left wraps above every possible span (<=32767).
+         * An empty target has right+1 == left and never becomes active. */
+        const __m512i one = _mm512_set1_epi16(1);
+        const __m512i span = _mm512_sub_epi16(_mm512_add_epi16(right, one), left);
+        __m512i delta = _mm512_sub_epi16(_mm512_set1_epi16(lo), left);
         for (int32_t j = lo; j <= hi; j++) {
-            const __m512i col = _mm512_set1_epi16(j);
-            __mmask32 active = _mm512_cmple_epu16_mask(left, col) &
-                               _mm512_cmple_epu16_mask(col, right);
+            __mmask32 active = _mm512_cmplt_epu16_mask(delta, span);
+            delta = _mm512_add_epi16(delta, one);
             __m512i idx = _mm512_castsi256_si512(packed[j-1]);
             __m512i emit = _mm512_cvtepi8_epi16(_mm512_castsi512_si256(
                 _mm512_permutexvar_epi8(idx, table)));
             __m512i m = _mm512_maskz_adds_epi16(active, diagonal, emit);
-            /* Each lane's band is contiguous in both axes. Gaps before
-             * entry cannot beat zero (nonpositive costs), and after exit
-             * cannot re-enter. Mask their joint contribution to H once. */
-            /* Clamp I to zero on extension. It starts at zero and cannot
-             * exceed INT16_MAX; unsigned saturation also supplies the
-             * local restart to H. Nonpositive gaps never recover a loss. */
-            prev_i = _mm512_max_epi16(_mm512_adds_epi16(prev_m, mi),
-                                      _mm512_subs_epu16(prev_i, ii_cost));
-            prev_m = m;
             best = _mm512_max_epi16(best, m);
             diagonal = H[j];
             __m512i d = D[j];
+            /* Gaps cannot recover a loss before band entry or re-enter
+             * after exit. Mask their joint contribution only once. */
             H[j] = _mm512_max_epi16(m,
-                                    _mm512_maskz_max_epi16(active, prev_i, d));
+                                    _mm512_maskz_max_epi16(active, insertion, d));
+            /* Prepare I for the next column from this match. Unsigned
+             * saturation clamps the extension to the local restart. */
+            insertion = _mm512_max_epi16(_mm512_adds_epi16(m, mi),
+                                         _mm512_subs_epu16(insertion, ii_cost));
             D[j] = _mm512_max_epi16(_mm512_adds_epi16(m, md), _mm512_adds_epi16(d, dd));
         }
     }
@@ -1531,7 +1625,7 @@ static int hmm_viterbi_batch32(
 }
 #endif
 
-/* Consecutive pairs share a profile. Use 32 or 16 lanes when available for
+/* Consecutive pairs share a profile. Use up to 64 lanes when available for
  * division mode, then 8 for remaining full groups and scalar for tails.
  * Each lane uses the scalar kernel's band-width and short-pair rules.
  */
@@ -1573,6 +1667,10 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
     const size_t stride = ((size_t)ws_T + 1) & ~(size_t)1;
 #if HMM_BATCH32
     const int narrow = !center_recurrence && supports_narrow(insert_emit, transitions);
+    /* All folded transition costs must fit a signed byte. */
+    const int lanes = narrow && transitions[1]-1+transitions[3] >= INT8_MIN &&
+        transitions[2]+transitions[5] >= INT8_MIN && transitions[4]-1 >= INT8_MIN &&
+        transitions[6] >= INT8_MIN ? 64 : 32;
 #endif
     __m256i** ws = (__m256i**)calloc(n_threads_actual * 6, sizeof(__m256i*));
     int32_t** packs = (int32_t**)calloc(n_threads_actual, sizeof(int32_t*));
@@ -1627,10 +1725,10 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
                 uint8_t plan[MAX_PLANNED_TARGETS];
                 int planned = band_width > 0 && run_end - g <= MAX_PLANNED_TARGETS;
                 if (planned)
-                    plan_batches(pairs + 2*g, target_lengths, run_end-g, band_width, plan);
+                    plan_batches(pairs + 2*g, target_lengths, run_end-g, band_width, lanes, plan);
                 while (run_end - g >= 3) {
-                    const uint8_t* tgt[32];
-                    int32_t tlens[32], tail_scores[32];
+                    const uint8_t* tgt[64];
+                    int32_t tlens[64], tail_scores[32];
                     int count = planned ? plan[g-run_start] : 32;
                     if (count > run_end-g) break;
                     if (count == 1) {
@@ -1642,18 +1740,38 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
                         g++;
                         continue;
                     }
-                    /* Preserve the band union by repeating the last real
-                     * target. Never store the padding lanes in the output. */
-                    for (int l = 0; l < 32; l++) {
+                    /* Pad only the last lanes. The extra copies never
+                     * contribute to the output or extend the union. */
+                    int width = count > 32 ? 64 : 32;
+                    int shortest = INT16_MAX, longest = 0;
+                    for (int l = 0; l < width; ++l) {
                         int32_t ti = pairs[(g + (l < count ? l : count-1)) * 2 + 1];
                         tgt[l] = target_flat + target_offsets[ti];
                         tlens[l] = target_lengths[ti];
+                        if (tlens[l] < shortest) shortest = tlens[l];
+                        if (tlens[l] > longest) longest = tlens[l];
                     }
-                    if (!hmm_viterbi_batch32(emit, transitions, L, tgt, tlens, band_width,
-                            (__m512i*)Mp, (__m512i*)Ip, (__m256i*)pack,
-                            count == 32 ? out_scores+g : tail_scores)) break;
-                    if (count < 32)
-                        memcpy(out_scores+g, tail_scores, count * sizeof(int32_t));
+                    if (longest > INT16_MAX) break;
+                    int bw = band_width <= 0 || band_width > longest ? longest : band_width;
+                    if (!longest) {
+                        memset(out_scores+g, 0, count*sizeof(int32_t));
+                    } else if (count > 32) {
+                        /* Each adjacent pair of AVX2 rows holds one
+                         * aligned AVX-512 row: H, D and packed letters. */
+                        if (!hmm_viterbi_batch64(emit, insert_emit, transitions, L, tgt, tlens,
+                            shortest, longest, bw, (__m512i*)Mp, (__m512i*)Ip, (__m512i*)Dp,
+                            count, out_scores+g)) {
+                            plan_batches(pairs + 2*g, target_lengths, run_end-g, band_width,
+                                         32, plan + (g-run_start));
+                            continue;
+                        }
+                    } else {
+                        if (!hmm_viterbi_batch32(emit, transitions, L, tgt, tlens, shortest, longest,
+                                bw, (__m512i*)Mp, (__m512i*)Ip, (__m256i*)pack,
+                                count == 32 ? out_scores+g : tail_scores)) break;
+                        if (count < 32)
+                            memcpy(out_scores+g, tail_scores, count * sizeof(int32_t));
+                    }
                     g += count;
                 }
             }
