@@ -52,3 +52,34 @@ def test_noncontiguous_retained_columns_span_multiple_blocks():
     msa[:3, ::12] = 20
     pssm, mask, consensus = compare(msa)
     assert len(pssm) == mask.sum() == len(consensus) > 2048
+
+
+@pytest.mark.parametrize("n", [1, 3, 199, 200, 201])
+def test_histogram_skips_unknowns_without_counting_neighbor_columns(n):
+    rng = np.random.default_rng(411)
+    msa = rng.integers(0, 21, size=(n, 51), dtype=np.int8)
+    msa[:, ::5] = 20
+    msa[::2, 1::3] = -1
+    msa[1::2, 1::3] = 127
+    compare(msa[::-1, ::-1], gap_fraction_threshold=1.1)
+
+
+def test_substitution_prior_tracks_matrix_and_background_changes():
+    matrix = MATRICES["BLOSUM62"].copy()
+    bg = get_background_freqs("BLOSUM62")
+    msa = encode_alignment(["ACDE", "ACGE", "ACDF"])
+
+    def calculate():
+        result = compute_pssm(msa, matrix, bg)
+        # Exercise the generic, uncached path with the same values.
+        expected = compute_pssm(msa, matrix.astype(np.int32), bg)
+        for actual, reference in zip(result, expected):
+            np.testing.assert_array_equal(actual, reference)
+        return result[0]
+
+    initial = calculate()
+    matrix[0, 3] = 21
+    updated = calculate()
+    assert not np.array_equal(initial, updated)
+    bg[[1, 3]] = bg[[3, 1]]
+    assert not np.array_equal(updated, calculate())

@@ -11,6 +11,7 @@ Pipeline:
 """
 
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import List, Optional
 
 import numpy as np
@@ -91,9 +92,16 @@ def encode_alignment(aligned_seqs: List[str]) -> np.ndarray:
 
 def _unweighted_columns(columns, sub_pseudo, bg_freqs, alpha):
     """Score a block of retained columns in the scalar accumulation order."""
-    counts = np.empty((columns.shape[1], 20), dtype=np.float64)
-    for a in range(20):
-        counts[:, a] = (columns == a).sum(axis=0)
+    if columns.dtype == np.int8 and columns.shape[0] <= 200:
+        # One histogram per column, with a spare bin for gaps and unknowns.
+        keys = np.where((columns >= 0) & (columns < 20), columns, 20)
+        bins = keys + 21 * np.arange(columns.shape[1], dtype=np.intp)
+        hist = np.bincount(bins.ravel(order="K"), minlength=21*columns.shape[1])
+        counts = hist.reshape(-1, 21)[:, :20].astype(np.float64)
+    else:
+        counts = np.empty((columns.shape[1], 20), dtype=np.float64)
+        for a in range(20):
+            counts[:, a] = (columns == a).sum(axis=0)
     totals = counts.sum(axis=1, keepdims=True)
     empty = totals[:, 0] == 0
     totals[empty] = 1
@@ -114,6 +122,28 @@ def _unweighted_columns(columns, sub_pseudo, bg_freqs, alpha):
     scores = 2.0 * np.log2(odds)
     scores[~positive] = -10
     return np.clip(np.rint(scores), -128, 127).astype(np.int8), np.argmax(probs, axis=1)
+
+
+def _substitution_prior(sub_matrix, bg_freqs):
+    # Keep scalar powers and row normalization: vectorized powers can
+    # perturb floating-point ties in the consensus.
+    prior = np.empty((20, 20), dtype=np.float64)
+    for a in range(20):
+        for b in range(20):
+            prior[a, b] = (2.0 ** (sub_matrix[a, b] / 2.0)) * bg_freqs[b]
+        total = prior[a].sum()
+        if total > 0:
+            prior[a] /= total
+    return prior
+
+
+@lru_cache(maxsize=8)
+def _cached_prior(matrix_bytes, background_bytes):
+    matrix = np.frombuffer(matrix_bytes, dtype=np.int8).reshape(20, 20)
+    background = np.frombuffer(background_bytes, dtype=np.float64)
+    prior = _substitution_prior(matrix, background)
+    prior.flags.writeable = False
+    return prior
 
 
 def compute_pssm(
@@ -170,17 +200,14 @@ def compute_pssm(
     pssm = np.zeros((L_match, 20), dtype=np.int8)
     consensus = np.zeros(L_match, dtype=np.uint8)
 
-    # Convert sub_matrix to conditional probability-like pseudocount:
-    # For each observed AA a, pseudocount for AA b is 2^(sub_matrix[a,b]/2) * bg[b]
-    # This is BLOSUM pseudocount formulation
-    sub_pseudo = np.zeros((20, 20), dtype=np.float64)
-    for a in range(20):
-        for b in range(20):
-            sub_pseudo[a, b] = (2.0 ** (sub_matrix[a, b] / 2.0)) * bg_freqs[b]
-        # Normalize row
-        s = sub_pseudo[a].sum()
-        if s > 0:
-            sub_pseudo[a] /= s
+    # Spawned workers receive new arrays for each family. Cache by value,
+    # not identity, so changes to either input invalidate the prior.
+    if (type(sub_matrix) is np.ndarray and sub_matrix.dtype == np.int8
+            and sub_matrix.shape == (20, 20) and type(bg_freqs) is np.ndarray
+            and bg_freqs.dtype == np.float64 and bg_freqs.shape == (20,)):
+        sub_pseudo = _cached_prior(sub_matrix.tobytes(), bg_freqs.tobytes())
+    else:
+        sub_pseudo = _substitution_prior(sub_matrix, bg_freqs)
 
     if (sequence_weights is None and pseudocount_weight >= 0
             and np.all(np.asarray(bg_freqs) > 0) and np.isfinite(sub_pseudo).all()):
