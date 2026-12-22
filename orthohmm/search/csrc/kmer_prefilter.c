@@ -303,10 +303,12 @@ static int32_t ungapped_extend_3diag(
 
 #if VECTOR_EXTENSION
 #define TARGET_LANES 64
+#define SCORE_RESTART _mm512_set1_epi8(INT8_MIN)
 typedef __m512i ScoreVector;
 #define UNPACK(half, bits, x, y) _mm512_unpack##half##_epi##bits(x, y)
 #elif defined(__AVX2__)
 #define TARGET_LANES 32
+#define SCORE_RESTART _mm256_set1_epi8(INT8_MIN)
 typedef __m256i ScoreVector;
 #define UNPACK(half, bits, x, y) _mm256_unpack##half##_epi##bits(x, y)
 #endif
@@ -408,9 +410,7 @@ static void score_target_batch(
 
     /* Bias by -128: lower saturation restarts at zero, upper
      * saturation triggers an exact retry for that target only. */
-    ScoreVector restart;
-    memset(&restart, 0x80, sizeof(restart));
-    ScoreVector best = restart;
+    ScoreVector best = SCORE_RESTART;
     for (int d = 0; d < 3; ++d) {
         const uint8_t* targets[TARGET_LANES];
         int start = diagonal_start(qlen - span, d);
@@ -427,7 +427,7 @@ static void score_target_batch(
             }
         }
         for (int l = count; l < TARGET_LANES; ++l) targets[l] = targets[0];
-        ScoreVector carry = restart;
+        ScoreVector carry = SCORE_RESTART;
         int k = 0;
         for (; k <= span-16; k += 16)
             score_tile(targets, k, q + start, scores, &carry, &best, 0);
@@ -435,7 +435,11 @@ static void score_target_batch(
             score_tile(targets, span-16, q + start, scores, &carry, &best, k-(span-16));
     }
     int8_t values[TARGET_LANES];
-    memcpy(values, &best, sizeof(values));
+#if VECTOR_EXTENSION
+    _mm512_storeu_si512(values, best);
+#else
+    _mm256_storeu_si256((__m256i*)values, best);
+#endif
     for (int l = 0; l < count; ++l) {
         int tid = ids[l];
         result[l] = values[l] < INT8_MAX ? values[l] - INT8_MIN :
