@@ -4708,3 +4708,114 @@ uncovered four failures with the trial's gene_strategy keyword in an
 alignment override. 5cd8cfc0 accepts auto, rejects conflicts. 99607
 and 99608 against trial30 and word30: 187 passes and 99 subtests each.
 These are local checks, not GitHub Actions results.
+
+## Exact k-mer prefilter: batch the ungapped extensions
+
+100972: prefilter_breakdown.py ARCHIVE CSRC/kmer_prefilter.c DEST
+at 96270e43. One core, 480 queries in each direction, indexed k=4,
+cap 100. Instrumented ordered IDs and offsets agreed with control.
+Extension plus heap took .0712/.0312 s on bacteria (148181/62271
+extensions), .6393/.7902 s on OrthoBench (1477088/1425063), or 86-88%
+of the OrthoBench stage sums. Hypothesis: share each query score row
+across many targets rather than changing which candidates get scored.
+
+Same crossover design and CPU gate as 97829/30: filter_crossover.py
+ARCHIVE DEST REF ARM1 ARM2 ARM3 --threads T [--reverse for R].
+Each run covered 12 OrthoBench proteomes x 8 blocks x 96 queries,
+target offset +5 (F) or -5 (R). Ordered results identical in every
+block (910058 candidates F, 911300 R). Source SHA256 prefixes and
+CPU ratios vs row reference (total / median within proteome); see
+prefilter_batches.tsv for individual times. Require total below 1 and
+median below .98 in both directions and complementary thread settings.
+
+| Job | T Dir | Ref | Arm 1 | Arm 2 | Arm 3 | Ratio 1 | Ratio 2 | Ratio 3 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 100977 | 1 F | 2cd51345 | 3fa68a76 | 7aea3f52 | 77a70e18 | 0.9862/0.9693 | 0.9810/0.9724 | 0.9850/0.9738 |
+| 100978 | 4 R | 2cd51345 | 3fa68a76 | 7aea3f52 | 77a70e18 | 0.9882/0.9838 | 1.0002/1.0004 | 0.9879/0.9769 |
+| 100990 | 4 F | 2cd51345 | 3fa68a76 | 7aea3f52 | 77a70e18 | 0.9812/0.9837 | 0.9938/1.0018 | 0.9750/0.9839 |
+| 100991 | 1 R | 2cd51345 | 3fa68a76 | 7aea3f52 | 77a70e18 | 0.9769/0.9781 | 0.9894/0.9918 | 0.9722/0.9775 |
+| 100994 | 4 R | 2cd51345 | 42a7fa36 | a3e89a0e | de879f60 | 0.6104/0.5943 | 0.6042/0.5873 | 0.6224/0.6031 |
+| 100995 | 1 F | 2cd51345 | 42a7fa36 | a3e89a0e | de879f60 | 0.6319/0.6275 | 0.6315/0.6211 | 0.6859/0.6836 |
+| 101002 | 4 F | 2cd51345 | 42a7fa36 | d0818f5a | de879f60 | 0.6367/0.6366 | 0.6326/0.6291 | 0.6592/0.6581 |
+| 101003 | 1 R | 2cd51345 | 42a7fa36 | d0818f5a | de879f60 | 0.6064/0.6027 | 0.6042/0.5984 | 0.6260/0.6175 |
+| 100996 | 4 F | a3e89a0e | 2803c7ba | e8213f6c | 89b24bc3 | 0.8106/0.8218 | 0.7740/0.7704 | 0.7724/0.7748 |
+| 100997 | 1 R | a3e89a0e | 2803c7ba | e8213f6c | 89b24bc3 | 0.7848/0.7857 | 0.7422/0.7434 | 0.7408/0.7498 |
+| 101010 | 4 R | d0818f5a | 2803c7ba | e8213f6c | c2f0fbfc | 0.8492/0.8395 | 0.7995/0.7968 | 0.7788/0.7705 |
+| 101011 | 1 F | d0818f5a | 2803c7ba | e8213f6c | c2f0fbfc | 0.8081/0.8032 | 0.7625/0.7498 | 0.7371/0.7331 |
+
+- 2cd51345 = 96270e43. Full-byte table lookups, prefetching eight
+  targets ahead and a separate shortlist compaction pass each missed
+  the gate in at least one setting. Discarded.
+- Targets at least as long as the query: full shortlist workspace,
+  fixed 64-target buffer, or additional diagonal reordering. Keep
+  the bounded buffer (a3e89a0e, cleaned up as d0818f5a = 7b942cd6):
+  37-40% less CPU without the full workspace or reordering.
+- Shorter targets: 64-residue bins with full batches only, 128 with
+  at least 32 lanes, or 64 with at least 24. Keep the last (89b24bc3,
+  cleaned up as c2f0fbfc = 0dd3ab1b). Another 22-26% less CPU.
+  Negative padding preserves all three query intervals, including odd
+  centers. Retry saturating scores (>=255) individually. No threshold,
+  tie rule, candidate limit or HMM change.
+- 41ac6c3d added 32-lane AVX2. e2396f3c restored byte-identical
+  native AVX-512 output to the timed 0dd3ab1b build (prefilter .so
+  SHA256 4811839bd07a94f052d3268060faef87336afcb1167140964c5bd68415b2ab44,
+  also on phy merges 1b3ec287 and 420071de). No extra speedup assumed.
+  prefilter_trial.py ARCHIVE REF CAND DEST --arch x86-64-v3 --threads T
+  --count N [--reverse] restricted just the prefilter on this host.
+  101053/54 vs 0dd3ab1b: median of four paired CPU ratios for bacteria /
+  OrthoBench .415/.155 (T=4 N=480 reverse), .249/.161 (T=1 N=240
+  forward); identical ordered outputs. Exclude native 101037/38 from
+  AVX2 results. These are not measurements on a different machine.
+
+101060-62: gcc -I CSRC -O2 -fopenmp -march=ARCH -g -no-pie
+-fno-omit-frame-pointer -fsanitize=address,undefined
+-fno-sanitize-recover=all batch_extension_check.c -o check
+then ./check (ARCH x86-64-v3, native, x86-64). Each matched scalar
+rankings for 76126 targets in 612 shortlists (16809 scores >=255).
+Both vector builds also matched 64240 individual scores each. No
+sanitizer findings. Unit tests include scratch allocation failure.
+
+### Production CLI and transfer checks
+
+profile_cli.py ARCHIVE sq31-ID 4 seq --cores 32, fresh runs through
+--stop infer, A=96270e43, B=0dd3ab1b. Sequential, 32 physical cores,
+128 GiB each, shared Threadripper. Load is starting one-minute average;
+wall and summed CPU in seconds; peak sampled process-tree RSS in GiB.
+
+| Job | Arm | Load | Total | Search | Total CPU | Search Viterbi CPU | Filter CPU | Expansion Viterbi CPU | RSS |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 101018 | A | 85.9 | 61.20 | 35.02 | 1102.98 | 455.50 | 458.86 | 37.67 | 2.183 |
+| 101019 | B | 78.2 | 54.54 | 26.38 | 840.94 | 454.95 | 224.96 | 38.44 | 2.184 |
+| 101020 | B | 72.1 | 55.42 | 27.51 | 851.61 | 470.56 | 217.16 | 40.24 | 2.177 |
+| 101021 | A | 79.0 | 75.08 | 39.25 | 1245.49 | 494.06 | 515.63 | 43.00 | 2.109 |
+| 101022 | A | 100.2 | 64.91 | 37.58 | 1179.06 | 469.44 | 517.87 | 38.66 | 2.106 |
+| 101023 | B | 81.3 | 57.87 | 25.67 | 814.65 | 446.75 | 207.02 | 38.40 | 2.168 |
+
+101024: panel_check and compare_profiles.py --require-raw against
+base-4-seq-raw. All six matched across 16 directed searches: 29041192
+raw scores, 1315469 hits, 1503542 expansion scores, eight scientific
+outputs and 35242 groups covering 73266 genes. Median filter CPU
+515.63 to 217.16 s (-57.9%); search wall 37.58 to 26.38 s (-29.8%);
+total wall 64.91 to 55.42 s (-14.6% by medians). Adjacent B/A wall
+ratios .8911, .7381, .8916. Median peak RSS 2.109 to 2.177 GiB
+(+3.2%), maxima 2.183 and 2.184. Concurrent jobs and load differed;
+these are development timings, not a significance test or comparison
+to another method.
+
+101026-29 ABBA, sample_search.py ARCHIVE qs31-ID --count 240 --qfo.
+101030 verified 78 directed comparisons, 1701908 candidates and 13492
+hits per run with identical IDs, offsets and scores. Mean prefilter CPU
+13.710 to 6.395 s (-53.4%); instrumented stages combined 60.15 to
+52.81 s. Sample only, not a full QfO accuracy or runtime measurement.
+
+101032/33: profile_cli.py ARCHIVE sm31-ID 3 phy --cores 4, 0dd3ab1b
+MAFFT auto vs base-3-phy-raw and 1b3ec287 --gene-strategy retree2
+vs protected22-98074. 101034 verified raw and expansion scores and
+all 1424 scientific files including trees, events and pairs within
+each strategy. No cross-strategy equivalence implied.
+
+Local make test.coverage: 101058 at e2396f3c, 2472 unit passes,
+3 skipped, 21 integrations, 5976/6485 lines. 101059 at 420071de,
+2475 unit passes, 3 skipped, 21 integrations, 5990/6500 lines.
+101063/64 research pytest: 187 passes plus 99 subtests per build.
+GitHub Actions results are separate.

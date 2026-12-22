@@ -19,11 +19,11 @@ FILTER_OPTIONS = dict(**INDEX_OPTIONS, min_total_hits=4, min_diag_hits=1,
                       diag_bin_width=10, max_candidates_per_query=100)
 
 
-def compile_lib(source, dest):
+def compile_lib(source, dest, *, arch="native"):
     prototype, native = pf._load_c_prefilter()
     if not native:
         raise RuntimeError("Native argument definitions missing")
-    subprocess.run(["gcc", "-O3", "-fopenmp", "-shared", "-fPIC", "-march=native",
+    subprocess.run(["gcc", "-O3", "-fopenmp", "-shared", "-fPIC", "-march="+arch,
                     str(source), "-o", str(dest)], check=True)
     lib = ctypes.CDLL(str(dest.resolve()))
     names = ["batch_prefilter_c", "prefilter_set_num_threads"]
@@ -57,15 +57,16 @@ def main():
     parser.add_argument("--count", type=int, default=256)
     parser.add_argument("--threads", type=int, default=1, choices=(1, 4))
     parser.add_argument("--reverse", action="store_true")
+    parser.add_argument("--arch", choices=("native", "x86-64-v3"), default="native")
     args = parser.parse_args()
     cpus = pin_cores(args.threads)
     args.dest.mkdir()
-    libs = {name: compile_lib(getattr(args, name), args.dest/(name+".so"))
+    libs = {name: compile_lib(getattr(args, name), args.dest/(name+".so"), arch=args.arch)
             for name in ("reference", "candidate")}
     matrix = get_matrix("BLOSUM62")
     compact = all(hasattr(lib, "batch_prefilter_indexed_c") for lib in libs.values())
     print(json.dumps(dict(sources={k: digest(getattr(args, k)) for k in libs}, cpus=cpus,
-                          settings=FILTER_OPTIONS, compact=compact)))
+                      settings=FILTER_OPTIONS, compact=compact, arch=args.arch)))
     for size in (3, 12):
         source, files = inputs(args.archive, size)
         a, b = sorted(files)[:2]
