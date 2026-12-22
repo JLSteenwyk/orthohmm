@@ -4962,3 +4962,100 @@ stages_wall_s, matched all 1424 scientific files within each strategy,
 including alignments, trees, reconciliation events and pairs. Do not
 compare the two strategies' outputs or infer a Phy speedup from one
 run each.
+
+## Exact profile expansion experiments (2026-12-22)
+
+Development on the shared local Threadripper. Starting point bands32
+(09733aef); no changes to expansion eligibility, profile definition,
+alignment bands, score thresholds, clustering or phylogenetic strategy.
+The 4-proteome sq32-101152 run spent 16.08 s in profile_expansion
+(including clustering), with 3.94 s building profiles and 1.68 s in
+expansion Viterbi. Replayed the seed graph with expansion_trial.py
+SOURCE REPLAY --cores 32 --workers 32 (4: sq32-101152 / prof33-101225;
+8: lean-8-phy-raw / eight33-101226). Use these replays for seed counts
+and exact checks, not timings from instrumented Python.
+
+### Center-star alignment and profile column costs
+
+Families below refer to out/orthohmm_phylogeny/candidate_fastas from
+base-3-phy-raw, scheduled-4-phy-raw, lean-8-phy-raw and lean-12-phy-raw.
+These are saved inputs for microbenchmarks, not new Phy measurements.
+pair_trial.py REF.c CAND.c OUT --threads 1 --families DIR --count 180,
+gcc -O3 -march=native -fopenmp; 4 alternating pairs of fresh processes.
+diagonal_words.tsv includes hashes over inputs, aligned buffers, lengths
+and scores (required equal). 101234/35: exploratory 4/8 at count 120,
+101236: synthetic stress, before final cleanup. a6932878 (align33)
+uses 32 signed word lanes on compatible AVX-512 VBMI CPUs for eligible
+full center-star pairs, retrying in wide arithmetic if needed. No MAFFT
+changes. Median candidate/reference CPU on the final kernel:
+101243/44/45/47 (4/8/3/12) 0.486/0.448/0.463/0.443. No clear gain on
+101246, four-thread synthetic stress without --families (0.994 CPU,
+1.023 wall). diagonal_words_check.c (101268, flags in header plus -g)
+matched scalar scores and all 17892900 trace cells over 1089 cases,
+including 543 wide retries; no ASan or UBSan findings.
+
+pssm_trial.py DIR OUT --count 240 --repeats 2 [--reference REF/orthohmm/search/msa_profile.py],
+alternating order, one core. 4 then 8 in each pair of jobs, 142816
+and 128882 profile columns. Baseline 101230/31 spent 2.943/3.755 s CPU
+in center-star alignment, 1.187/1.079 in PSSM, 4.168/4.878 total.
+101250/51 align33 vs bands32; 101262/63 cache-only prototype vs
+align33; 101264/65 counts33 (0d6f76d8) vs align33 with the same
+bounded value-keyed prior cache plus one blocked column histogram.
+Kept scalar prior arithmetic to preserve ties. Same alignments and
+profile fields. CPU seconds summed over both repeats (nested timers).
+
+| Job | MSA ref / new | PSSM ref / new | Build ref / new |
+| --- | ---: | ---: | ---: |
+| 101250 | 3.8984 / 1.6353 | 1.6313 / 1.6237 | 5.5784 / 3.3067 |
+| 101251 | 3.3574 / 1.7877 | 1.0362 / 1.0334 | 4.4348 / 2.8621 |
+| 101262 | 1.7193 / 1.7216 | 1.6532 / 0.9679 | 3.4275 / 2.7438 |
+| 101263 | 2.3086 / 2.3349 | 1.3904 / 0.8399 | 3.7597 / 3.2348 |
+| 101264 | 1.4867 / 1.458 | 1.2139 / 0.52 | 2.7442 / 2.0209 |
+| 101265 | 2.0813 / 2.0995 | 1.2105 / 0.5087 | 3.3459 / 2.6625 |
+
+### Worker overhead
+
+expansion_build_trial.py SOURCE REPLAY OUT BUILD... --cores 32,
+fresh processes, listed order then reverse. Measures profile creation
+including worker startup, excluding initial database and seed loading.
+expansion_builds.tsv: each sample with hashes of seeds and all profile
+fields sorted by cluster. One identical result per input. Means below
+in arm order; RSS is sampled process-tree sum and may count shared pages
+more than once.
+
+| Job | Profiles | Arms | Wall s | CPU s | Peak RSS GiB |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 101252 | 8294 | bands32 / align33 | 4.621 / 4.18 | 58.672 / 45.833 | 1.402 / 1.379 |
+| 101256 | 14475 | align33 / bands32 | 9.135 / 10.061 | 107.514 / 162.922 | 2.361 / 2.3 |
+| 101261 | 8294 | align33 / queue33 | 4.974 / 4.251 | 46.055 / 48.063 | 1.387 / 1.381 |
+| 101269 | 14475 | counts33 / align33 / queue33 | 6.75 / 6.079 / 5.724 | 75.092 / 89.343 / 89.653 | 2.386 / 2.473 / 2.454 |
+| 101276 | 8294 | counts33 / qplus33 / qpacks33 | 3.427 / 3.042 / 1.696 | 31.991 / 31.865 / 27.373 | 1.409 / 1.425 / 1.432 |
+| 101277 | 14475 | qpacks33 / qplus33 / counts33 | 3.772 / 5.214 / 5.629 | 63.01 / 68.834 / 69.47 | 2.644 / 2.545 / 2.449 |
+| 101283 | 14475 | bands32 / bound33 / qpacks33 | 12.457 / 5.623 / 5.013 | 169.169 / 82.319 / 77.297 | 2.335 / 2.588 / 2.639 |
+
+queue33 / qplus33: completion callbacks instead of repeated wait on
+all futures, applied to align33 / counts33, respectively. qpacks33
+(789e5282): qplus33 with at most eight small families per submission,
+16384 residue budget, larger jobs alone, two submissions per worker
+allowed in flight. Faster with some extra worker RSS on 8. Halving
+the queue depth (bound33) saved little RSS and took longer. The
+callback-only changes were insufficient on their own. 101308 used a
+pre-batching import for new tests and failed collection; corrected
+in 101313 (940 passed).
+
+### Expansion Viterbi
+
+expansion_score_trial.py SOURCE REF.c CAND.c OUT --cores 32 using
+qpacks33 and native kernels from 09733aef and 947c8de1. Long runs
+missed the bounded fast planner. Process them in blocks of at most
+256, retaining every pair in the original band. 916084/1459858 and
+2453485/3293929 candidates belonged to runs over 256. Four alternating
+paired calls per phase; every score identical. Mean candidate kernel
+wall times 1.351 to 0.554 s (4, 101280), 3.174 to 1.511 s (8, 101309).
+No such long runs in the member threshold phase. See expansion_scores.tsv.
+Replay score and edge digests matched the corresponding original replays
+(5157 and 13529 weighted edges). narrow_stress.py --byte 101310:
+28880 exact comparisons. Combined targeted application tests 101314:
+1121 passed. Benchmark suite 101328/29: 187 tests, 99 subtests passed
+on each build. These are development comparisons, not independent
+speed or biological accuracy claims.
