@@ -48,11 +48,12 @@ kernel recenters targets in four or eight blocks of profile rows.
 It moves the existing scores along with the targets to skip unused
 columns without changing any target's alignment band.
 The 16-bit path requires the standard insertion score, nonpositive gap
-transitions and compatible lengths. For banded searches with up to 256
-targets per query and compatible gap costs, batches of 33 to 64 targets
-use 8-bit arithmetic. Scores reaching 255 are recomputed at higher
-precision. Frequent saturation switches the remaining work for that
-query to 16-bit batches. Saturated 16-bit batches are rescored with
+transitions and compatible lengths. Banded searches split long candidate
+lists into blocks of at most 256 targets per profile. With compatible
+gap costs, batches of 33 to 64 targets use 8-bit arithmetic. Scores
+reaching 255 are recomputed at higher precision. Frequent saturation
+switches the remainder of that block to 16-bit batches. Saturated
+16-bit batches are rescored with
 32-bit arithmetic, also used for other models. Compatible targets left
 over after batching can use a 32-column, 16-bit scan on AVX-512, with a
 32-bit scalar retry if the score saturates. AVX2 builds without AVX-512

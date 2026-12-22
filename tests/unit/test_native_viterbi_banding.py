@@ -450,6 +450,31 @@ def test_dense_byte_retries_after_first_batch(compiled_kernel, monkeypatch, satu
     np.testing.assert_array_equal(actual, np.concatenate([expected, expected*127]))
 
 
+def test_long_profile_runs_keep_order_and_retry_independently(compiled_kernel, monkeypatch):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    rng = np.random.default_rng(6045)
+    lengths = np.sort(rng.integers(70, 204, size=545, dtype=np.int32))
+    offsets = lengths.cumsum(dtype=np.int64) - lengths
+    targets = rng.integers(1, 22, size=int(lengths.sum()), dtype=np.uint8)
+    # Force a dense retry in one block and isolated retries at its boundaries.
+    for i in (255, *range(256, 288), 511, 512, 544):
+        targets[offsets[i]:offsets[i]+lengths[i]] = 0
+    emissions = rng.integers(-8, 4, (256, 20), dtype=np.int8)
+    emissions[:, 0] = 7
+    pairs = np.array([(q, i) for q, n in enumerate((545, 257)) for i in range(n)], dtype=np.int32)
+    rng.shuffle(pairs)
+    data = (emissions, np.full(20, -1, dtype=np.int8),
+            np.array([0, -12, -12, -1, -3, -1, -3], dtype=np.int32),
+            np.array([0, 128], dtype=np.int64), np.full(2, 128, dtype=np.int32),
+            targets, offsets, lengths, pairs)
+    expected = viterbi.batch_viterbi_c(*data, 64, n_threads=1)
+    assert (expected > 255).sum() >= 36
+    for threads in (1, 4):
+        actual = viterbi.batch_viterbi_multipair_c(*data, 64, n_threads=threads)
+        np.testing.assert_array_equal(actual, expected)
+
+
 @pytest.mark.parametrize("penalty", [-127, -128, -129, -32767])
 def test_byte_transition_bounds_and_partial_tiles(compiled_kernel, monkeypatch, penalty):
     monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)

@@ -1846,7 +1846,15 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
             run_starts[n_runs++] = s;
             int32_t qi = pairs[s * 2];
             int32_t e = s + 1;
-            while (e < M && pairs[e * 2] == qi) e++;
+            int32_t end = M;
+#if HMM_BATCH32
+            /* Expansion can assign thousands of candidates to one profile.
+             * Split sorted runs at the planner bound so these pairs can
+             * still use narrow batches, and share the work across threads. */
+            if (narrow && band_width > 0 && M-s > MAX_PLANNED_TARGETS)
+                end = s + MAX_PLANNED_TARGETS;
+#endif
+            while (e < end && pairs[e * 2] == qi) e++;
             s = e;
         }
         run_starts[n_runs] = M;  /* sentinel */
