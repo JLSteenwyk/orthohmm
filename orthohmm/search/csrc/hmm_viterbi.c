@@ -1497,30 +1497,32 @@ static int hmm_viterbi_batch32(
         if (lo < 1) lo = 1;
         if (hi > longest) hi = longest;
         const __m512i table = _mm512_maskz_loadu_epi8((1u<<20)-1, match_emit + (size_t)(i-1)*20);
-        __m512i diagonal = H[lo-1], prev_m = zero, prev_i = zero;
+        __m512i diagonal = H[lo-1], insertion = zero;
         H[lo-1] = zero;
+        /* Test left <= j <= right with one unsigned comparison per cell.
+         * Before entry, j-left wraps above every possible span (<=32767).
+         * An empty target has right+1 == left and never becomes active. */
+        const __m512i one = _mm512_set1_epi16(1);
+        const __m512i span = _mm512_sub_epi16(_mm512_add_epi16(right, one), left);
+        __m512i delta = _mm512_sub_epi16(_mm512_set1_epi16(lo), left);
         for (int32_t j = lo; j <= hi; j++) {
-            const __m512i col = _mm512_set1_epi16(j);
-            __mmask32 active = _mm512_cmple_epu16_mask(left, col) &
-                               _mm512_cmple_epu16_mask(col, right);
+            __mmask32 active = _mm512_cmplt_epu16_mask(delta, span);
+            delta = _mm512_add_epi16(delta, one);
             __m512i idx = _mm512_castsi256_si512(packed[j-1]);
             __m512i emit = _mm512_cvtepi8_epi16(_mm512_castsi512_si256(
                 _mm512_permutexvar_epi8(idx, table)));
             __m512i m = _mm512_maskz_adds_epi16(active, diagonal, emit);
-            /* Each lane's band is contiguous in both axes. Gaps before
-             * entry cannot beat zero (nonpositive costs), and after exit
-             * cannot re-enter. Mask their joint contribution to H once. */
-            /* Clamp I to zero on extension. It starts at zero and cannot
-             * exceed INT16_MAX; unsigned saturation also supplies the
-             * local restart to H. Nonpositive gaps never recover a loss. */
-            prev_i = _mm512_max_epi16(_mm512_adds_epi16(prev_m, mi),
-                                      _mm512_subs_epu16(prev_i, ii_cost));
-            prev_m = m;
             best = _mm512_max_epi16(best, m);
             diagonal = H[j];
             __m512i d = D[j];
+            /* Gaps cannot recover a loss before band entry or re-enter
+             * after exit. Mask their joint contribution only once. */
             H[j] = _mm512_max_epi16(m,
-                                    _mm512_maskz_max_epi16(active, prev_i, d));
+                                    _mm512_maskz_max_epi16(active, insertion, d));
+            /* Prepare I for the next column from this match. Unsigned
+             * saturation clamps the extension to the local restart. */
+            insertion = _mm512_max_epi16(_mm512_adds_epi16(m, mi),
+                                         _mm512_subs_epu16(insertion, ii_cost));
             D[j] = _mm512_max_epi16(_mm512_adds_epi16(m, md), _mm512_adds_epi16(d, dd));
         }
     }

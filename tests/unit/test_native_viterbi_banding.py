@@ -242,6 +242,30 @@ def test_target_tiles_keep_position_and_lane_order(compiled_kernel, monkeypatch,
     np.testing.assert_array_equal(actual, expected)
 
 
+@pytest.mark.parametrize("band", [0, 1, 64, 127, 128, 255])
+def test_packed_interval_enters_and_leaves_exactly_once(compiled_kernel, monkeypatch, band):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    # In the unbanded batch the longest right endpoint + 1 is 32768.
+    # Empty lanes have a zero span; shorter lanes start left of their
+    # first valid cell and must not restart after their last cell.
+    lengths = np.array([0, 1, 2, 3, 7, 10, 11, 13, 23, 31, 32, 33, 47, 48, 49, 50,
+                        51, 52, 53, 54, 63, 64, 65, 66, 95, 96, 97, 126, 127, 128, 129,
+                        267 if band else 32767], dtype=np.int32)
+    rng = np.random.default_rng(1709)
+    residues = rng.integers(0, 20, lengths.sum(), dtype=np.uint8)
+    # Positive emissions make any extra cell at an edge observable.
+    data = (rng.integers(1, 12, (57, 20), dtype=np.int8), np.full(20, -1, dtype=np.int8),
+            np.array([0, -12, -12, -1, -3, -1, -3], dtype=np.int32),
+            np.zeros(1, dtype=np.int64), np.array([57], dtype=np.int32),
+            residues, lengths.cumsum(dtype=np.int64) - lengths, lengths,
+            np.array([(0, i) for i in range(len(lengths))], dtype=np.int32))
+    expected = viterbi.batch_viterbi_c(*data, band, n_threads=1)
+    assert expected[0] == 0
+    actual = viterbi.batch_viterbi_multipair_c(*data, band, n_threads=1)
+    np.testing.assert_array_equal(actual, expected)
+
+
 @pytest.mark.parametrize("band", [0, 1, 19, 64, 111])
 def test_centered_targets_ignore_padding_and_preserve_band_edges(compiled_kernel, monkeypatch, band):
     monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
