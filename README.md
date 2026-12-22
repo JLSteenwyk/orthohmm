@@ -52,9 +52,10 @@ precision. Frequent saturation switches the remaining work for that
 query to 16-bit batches. Saturated 16-bit batches are rescored with
 32-bit arithmetic, also used for other models. Compatible targets left
 over after batching can use a 32-column, 16-bit scan on AVX-512, with a
-32-bit scalar retry if the score saturates. AVX2
-builds score up to eight targets, packing the insert scores and match
-lookup indices once per target column. Unsupported tails and baseline builds
+32-bit scalar retry if the score saturates. AVX2 builds without AVX-512
+VBMI can score 16 compatible targets at a time using 16-bit arithmetic.
+Saturated batches and other models use the eight-target 32-bit kernel.
+Unsupported tails and baseline builds
 use scalar scoring. Rebuild on the destination machine or use a baseline
 build when moving between CPUs with different instruction sets.
 

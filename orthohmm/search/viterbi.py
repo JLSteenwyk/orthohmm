@@ -133,8 +133,9 @@ def batch_viterbi_multipair_c(
     64 with int8 when folded gap costs fit. Saturated scores are retried
     in wider arithmetic. For banded runs of up to 256 targets, narrow
     batches minimize estimated work across the union of the individual
-    bands. Other AVX2 builds process
-    eight. Compatible AVX-512 builds use a 32-column int16 scan for
+    bands. Other AVX2 builds process 16 compatible targets with int16
+    and fall back to eight with int32 on saturation or unsupported
+    models. Compatible AVX-512 builds use a 32-column int16 scan for
     isolated targets, retrying saturated scores with the scalar int32
     kernel. Other tails retain scalar scoring.
 
