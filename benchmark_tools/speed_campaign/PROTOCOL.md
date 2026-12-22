@@ -44,6 +44,48 @@ full OF time / Phy > 1. Flag >5% median peak memory increase vs own baseline.
 
 ## Production timing design
 
+### Four-way production comparison (2026-12-22)
+
+For the requested head-to-head comparison use panel_queue.py prepare
+ROOT ARCHIVE BASE NEW OF --head-to-head --references REFERENCE_ROOT.
+This is a separate 36-run design, not a subset selected from a timed
+six-arm panel. No timed baseline runs or baseline timing claims. Keep
+all other resource, input, timing and repeat rules. Use a clean e5c44d89
+build with the locally built Leiden 0.11.0 release wheel installed at
+the root of NEW alongside orthohmm. Check the package and loaded
+extension, not just the version. Use production MAFFT auto for both
+gene families and markers, not the retree2 experiment. OrthoFinder 3.1.5
+uses DIAMOND for both modes; -og --no-fix-files stops after initial
+groups, while the full arm must complete tree inference and reconciliation.
+
+Three blocks at each size, rotating size order. Within size, cycle rows
+of a four-treatment Williams square, offsetting by size; each method
+occupies three distinct positions in three repeats. Primary paired
+ratios: of-phy / new-phy, of-seq / new-seq and of-phy / new-seq. Retain
+the three-more-block rule if close or reversing; do not pool sizes.
+
+Compare all repeats against each other and independently against
+376c0a70 canonical outputs. Freeze the four-proteome Seq result and all
+three Phy results before submission. Recover pre-expansion Seq groups
+from untouched families and single-seed endpoints of the recorded
+satellite merges, requiring complete disjoint coverage and consistency
+with every expanded family. Cross-check with standalone Seq at four.
+For eight and twelve this tests membership, graph edges and saved hits
+but not historical group numbering or every rejected raw HMM score.
+For Phy check final membership, alignments, gene trees, species tree,
+reconciliation events, pairs and the scientific file digest. These
+are stability tests, not new estimates of biological accuracy. Report
+differences rather than excluding valid timings. Do not transfer
+accuracy claims to a changed prediction set without rescoring it.
+
+Dispatch through panel_queue.py dispatch ROOT --submit. Summarize with
+panel_design.py --summarize ARCHIVE ROOT; inspect baseline_differences,
+varying_outputs, mismatched_blocks, and need_three_more. For scheduling
+or validation failures retain receipts and use the existing explicit
+retry procedure.
+
+### Original six-arm design
+
 Use panel_design.py to print the ordered plan. The default is 54 jobs:
 three complete blocks per size, six methods. Rotate size order. Within
 each size use alternating rows of a six-treatment Williams design. On

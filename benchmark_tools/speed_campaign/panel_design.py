@@ -1,4 +1,4 @@
-"""Balanced six-arm blocks and descriptive, within-block timing contrasts."""
+"""Balanced timing blocks and descriptive, within-block contrasts."""
 import argparse
 import json
 from pathlib import Path
@@ -6,31 +6,38 @@ from statistics import median
 
 from panel_run import METHODS, MEMORY, CORES, resources, check_timing_settings, command_for
 from panel_check import validate
+from panel_stability import differences
 from profile_cli import digest, inputs
 
 
 SIZES = (4, 8, 12)
+HEAD_TO_HEAD = ("new-seq", "of-seq", "of-phy", "new-phy")
 CONTRASTS = (("of-phy", "new-seq"), ("of-phy", "new-phy"),
              ("base-seq", "new-seq"), ("base-phy", "new-phy"))
 OUTPUT_KEYS = ("partition", "mcl", "pairs", "events", "tree", "scientific_files",
                "pair_set", "rooted_topology")
 
 
-def order(size, block):
+def order(size, block, head_to_head=False):
+    if head_to_head:
+        # Four-treatment Williams square. Rotate the missing position
+        # over sizes for the three-replicate design.
+        shift = (block + SIZES.index(size)) % 4
+        return [HEAD_TO_HEAD[(i+shift) % 4] for i in (0, 1, 3, 2)]
     # Williams rows. Use alternating rows in the first three blocks, and
     # complementary rows in blocks 4-6 to cover every position if extended.
     shift = ((0, 2, 4, 1, 3, 5)[block] + SIZES.index(size)) % 6
     return [METHODS[(index+shift) % 6] for index in (0, 1, 5, 2, 4, 3)]
 
 
-def schedule(blocks):
+def schedule(blocks, head_to_head=False):
     if blocks not in (3, 6):
         raise ValueError("Expect three initial blocks or six after extension")
     plan = []
     for block in range(blocks):
         for i in range(len(SIZES)):
             size = SIZES[(i+block) % len(SIZES)]
-            for method in order(size, block):
+            for method in order(size, block, head_to_head):
                 plan.append(dict(size=size, block=block+1, method=method,
                                  directory=f"b{block+1}-{size:02d}-{method}"))
     return plan
@@ -41,7 +48,10 @@ def stats(values):
                 mad=median(abs(x-median(values)) for x in values), observations=values)
 
 
-def summarize(rows):
+def summarize(rows, head_to_head=False):
+    methods = HEAD_TO_HEAD if head_to_head else METHODS
+    contrasts = (("of-phy", "new-seq"), ("of-phy", "new-phy"),
+                 ("of-seq", "new-seq")) if head_to_head else CONTRASTS
     keys = {(r["size"], r["block"], r["method"]): r for r in rows}
     if len(rows) != len(keys) or not rows:
         raise ValueError("Empty or duplicate runs")
@@ -49,12 +59,12 @@ def summarize(rows):
     sizes = sorted({r["size"] for r in rows})
     if blocks not in ([1, 2, 3], [1, 2, 3, 4, 5, 6]):
         raise ValueError("Unbalanced replicates")
-    if set(keys) != {(s, b, m) for s in sizes for b in blocks for m in METHODS}:
+    if set(keys) != {(s, b, m) for s in sizes for b in blocks for m in methods}:
         raise ValueError("Incomplete timing block")
     results = {}
     for size in sizes:
         metrics, ratios = {}, {}
-        for method in METHODS:
+        for method in methods:
             values = [keys[size, b, method] for b in blocks]
             metrics[method] = {k: stats([r[k] for r in values]) for k in
                                ("wall_s", "cpu_s", "peak_anon_bytes", "peak_rss_bytes",
@@ -64,13 +74,16 @@ def summarize(rows):
             metrics[method]["consistent_outputs"] = len(signatures) == 1
             metrics[method]["varying_outputs"] = [
                 key for key in OUTPUT_KEYS if len({r.get(key) for r in values}) > 1]
+            if head_to_head and method.startswith("new-"):
+                metrics[method]["baseline_differences"] = {
+                    r["block"]: r["baseline_differences"] for r in values}
             if "distinct_pairs" in values[0]:
                 metrics[method]["distinct_pairs"] = stats([r["distinct_pairs"] for r in values])
             for key in ("stages_elapsed_s", "stages_wall_s"):
                 if key in values[0]:
                     metrics[method][key] = {stage: stats([r[key][stage] for r in values])
                                             for stage in values[0][key]}
-        for ref, candidate in CONTRASTS:
+        for ref, candidate in contrasts:
             def relative(field):
                 return [keys[size, b, ref][field] / keys[size, b, candidate][field]
                         for b in blocks]
@@ -85,6 +98,8 @@ def summarize(rows):
         checks = {}
         for ref, candidate in (("base-seq", "new-seq"), ("base-phy", "new-phy"),
                                ("of-seq", "of-phy")):
+            if ref not in methods:
+                continue
             fields = ("mcl",) if ref == "of-seq" else OUTPUT_KEYS
             checks[f"{ref}/{candidate}"] = {
                 k: [b for b in blocks if keys[size, b, ref].get(k) != keys[size, b, candidate].get(k)]
@@ -133,6 +148,11 @@ def verify_frozen_run(folder, meta, freeze):
     if family != "of" and (meta["package"] != str(prefix/"orthohmm")
                             or meta["environment"]["PYTHONPATH"] != str(prefix)):
         raise ValueError("Different application prefix")
+    if family == "new" and spec.get("head_to_head"):
+        core, = (prefix/"leidenalg").glob("_c_leiden*.so")
+        if meta.get("leiden") != dict(extension=str(core), sha256=identity["builds"]["leiden"][core.name],
+                                      versions=["0.11.0", "1.0.0", "1.0.0"]):
+            raise ValueError("Different Leiden runtime")
 
 
 def read_runs(archive, root, blocks):
@@ -150,7 +170,7 @@ def read_runs(archive, root, blocks):
         raise ValueError("Proteomes are not nested")
     rows, builds, settings, jobs = [], {}, {}, set()
     last = 0
-    for index, row in enumerate(schedule(blocks)):
+    for index, row in enumerate(schedule(blocks, freeze["spec"].get("head_to_head", False))):
         folder = root / row["directory"]
         def read(name):
             return json.loads((folder / (name+".json")).read_text())
@@ -170,6 +190,11 @@ def read_runs(archive, root, blocks):
         recheck_resources(folder, timing, meta)
         recheck(folder, row["method"], meta["inputs"], evidence)
         check_timing_settings(folder, meta)
+        if freeze["spec"].get("head_to_head") and row["method"].startswith("new-"):
+            drift = differences(freeze["references"], row, folder)
+            if read("stability") != {"differences": drift}:
+                raise ValueError("Changed baseline comparison")
+            evidence["baseline_differences"] = drift
         job = meta["job"]
         jobs.add(job)
         last = meta["launch_time"] + timing["wall_s"]
@@ -192,9 +217,11 @@ def read_runs(archive, root, blocks):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--blocks", type=int, default=3, choices=(3, 6))
+    p.add_argument("--head-to-head", action="store_true")
     p.add_argument("--summarize", type=Path, nargs=2, metavar=("ARCHIVE", "ROOT"))
     args = p.parse_args()
-    data = schedule(args.blocks)
+    data = schedule(args.blocks, args.head_to_head)
     if args.summarize:
-        data = summarize(read_runs(*args.summarize, args.blocks))
+        head = json.loads((args.summarize[1]/"freeze.json").read_text())["spec"].get("head_to_head", False)
+        data = summarize(read_runs(*args.summarize, args.blocks), head)
     print(json.dumps(data, indent=2))

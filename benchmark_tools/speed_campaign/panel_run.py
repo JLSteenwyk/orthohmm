@@ -257,6 +257,20 @@ def files_in(directory):
             if p.is_file() and (p.suffix in (".py", ".so", ".json") or "bin" in p.parts)}
 
 
+def check_leiden(prefix, env, expected, root):
+    if files_in(prefix/"leidenalg") != expected:
+        raise ValueError("Changed local Leiden package")
+    probe = ("import json,igraph,leidenalg,orthohmm;"
+             "print(json.dumps([orthohmm.__file__,leidenalg._c_leiden.__file__,"
+             "leidenalg.__version__,igraph.__version__,igraph.__igraph_version__]))")
+    app, lib, *versions = json.loads(subprocess.check_output(
+        [sys.executable, "-c", probe], env=env, cwd=root, text=True))
+    if (Path(app).parent != prefix/"orthohmm" or Path(lib).parent != prefix/"leidenalg"
+            or versions != ["0.11.0", "1.0.0", "1.0.0"] or digest(Path(lib)) != expected[Path(lib).name]):
+        raise ValueError("Unexpected OrthoHMM or Leiden runtime")
+    return dict(extension=lib, sha256=expected[Path(lib).name], versions=versions)
+
+
 def run(args):
     root = args.dest.resolve()
     task, group = scope()
@@ -305,8 +319,11 @@ def run(args):
                     kernel=platform.release(), memory_limit=MEMORY, command=command,
                     inputs=expected, package=str(package), code=code, tools=tools, environment=env,
                     task=str(task), launch_time=time.time(), runner=digest(Path(__file__)))
+    child_env = {**os.environ, **env}
+    if getattr(args, "frozen_leiden", None) and args.method.startswith("new-"):
+        manifest["leiden"] = check_leiden(prefix, child_env, args.frozen_leiden, root)
     save(root/"manifest.json", manifest)
-    result = measure(root, command, {**os.environ, **env}, task, group, set(cpus), peers)
+    result = measure(root, command, child_env, task, group, set(cpus), peers)
     save(root/"resources.json", result)
     print(result, flush=True)
     if result["exit"] or result["oom_kills"] or result["affinity_violations"]:
@@ -315,6 +332,8 @@ def run(args):
         raise ValueError("CLI changed input")
     if files_in(package) != code or any(digest(Path(k)) != v for k, v in tools.items()):
         raise ValueError("Program changed during timing")
+    if "leiden" in manifest and files_in(prefix/"leidenalg") != args.frozen_leiden:
+        raise ValueError("Leiden changed during timing")
     evidence = validate(root, args.method)
     check_timing_settings(root, manifest)
     save(root/"validation.json", evidence)

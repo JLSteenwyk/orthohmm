@@ -86,6 +86,24 @@ class QueueTest(unittest.TestCase):
                 q.worker(self.root, 0, self.checksum)
             self.assertEqual(run.call_count, 6)
 
+    def test_four_way_freeze_controls_dispatch_and_resume(self):
+        freeze = q.read(self.root/"freeze.json")
+        freeze["spec"]["head_to_head"] = True
+        (self.root/"freeze.json").write_text(json.dumps(freeze))
+        self.call.side_effect = [str(i) for i in range(100, 136)]
+        q.dispatch(self.args)
+        self.assertEqual(self.call.call_count, 36)
+        self.assertIn("b1-04-new-seq", self.out.getvalue())
+        self.assertNotIn("base-", self.out.getvalue())
+        self.assertIn("afterok:134", str(self.call.call_args))
+        self.call.side_effect = ["100|COMPLETED|0:0\n" + "".join(
+            f"{i}|CANCELLED|0:0\n" for i in range(101, 136))]
+        folder = self.root/"b1-04-new-seq"
+        folder.mkdir()
+        q.save(folder/"manifest.json", dict(job="100"))
+        q.save(folder/"validation.json", {})
+        self.assertEqual(q.resume(self.root, q.digest(self.root/"freeze.json"), "101"), (1, 36))
+
     def test_retry_preserves_failed_attempt_and_skips_cancelled_children(self):
         self.args.limit = 3
         self.call.side_effect = ["11", "12", "13"]

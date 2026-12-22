@@ -13,6 +13,7 @@ import sys
 from panel_design import SIZES, read_runs, schedule, summarize
 from panel_run import files_in, run, save
 from profile_cli import digest, inputs
+from panel_stability import baseline, differences
 
 
 HERE = Path(__file__).resolve()
@@ -26,11 +27,12 @@ def read(path):
 def fingerprint(spec):
     scripts = [HERE.with_name(name + ".py") for name in
                ("panel_queue", "panel_design", "panel_run", "panel_check",
-                "compare_profiles", "profile_cli")]
+                "compare_profiles", "profile_cli", "panel_stability")]
     scripts.extend(RESEARCH/"benchmark_tools"/(name + ".py") for name in
                    ("audit_ob_orthofinder_provenance", "orthofinder_mcl_to_orthogroups",
                     "restore_orthofinder_ids", "audit_orthofinder_pair_tables",
-                    "orthofinder_to_pairwise", "prepare_ob_candidate_neighborhood"))
+                    "orthofinder_to_pairwise", "prepare_ob_candidate_neighborhood",
+                    "summarize_matched_resources"))
     prefix = Path(spec["of"])
     package, = prefix.glob("lib/python*/site-packages/orthofinder")
     tools = [Path(spec["python"]), prefix/"bin/orthofinder",
@@ -46,6 +48,11 @@ def fingerprint(spec):
                 raise ValueError(f"Missing native {kernel} in {package}")
     if not builds["of"] or builds["base"] == builds["new"]:
         raise ValueError("Expected distinct baseline and candidate, and installed OrthoFinder")
+    if spec.get("head_to_head"):
+        leiden = Path(spec["new"])/"leidenalg"
+        builds["leiden"] = files_in(leiden)
+        if len(list(leiden.glob("_c_leiden*.so"))) != 1:
+            raise ValueError("Expected a local frozen native Leiden build")
     return dict(builds=builds, files={str(p): digest(p) for p in scripts + tools})
 
 
@@ -57,7 +64,14 @@ def prepare(args):
     sources = {str(n): inputs(args.archive, n)[1] for n in SIZES}
     if not sources["4"].items() < sources["8"].items() < sources["12"].items():
         raise ValueError("Non-nested inputs")
+    references = {}
+    if args.head_to_head:
+        if not args.references or args.gene_strategy != "auto" or args.famsa:
+            raise ValueError("The four-arm panel needs baseline outputs and MAFFT auto")
+        spec.update(head_to_head=True, references=str(args.references.resolve()))
     identity = fingerprint(spec)
+    if args.head_to_head:
+        references = baseline(args.references, sources, identity["builds"]["base"])
     widths = {}
     for key in ("base", "new"):
         lib = ctypes.CDLL(str(Path(spec[key])/"orthohmm/search/csrc/hmm_viterbi.so"))
@@ -67,7 +81,8 @@ def prepare(args):
             raise ValueError(f"Scalar build: {key}")
     args.root.mkdir()
     (args.root/"jobs").mkdir()
-    save(args.root/"freeze.json", dict(spec=spec, identity=identity, inputs=sources, widths=widths))
+    save(args.root/"freeze.json", dict(spec=spec, identity=identity, inputs=sources, widths=widths,
+                                      references=references))
     print(digest(args.root/"freeze.json"), widths)
 
 
@@ -85,14 +100,14 @@ def worker(root, index, checksum):
     # This process must be the allocation's only launcher at the first sample.
     freeze = checked(root, checksum)
     spec = freeze["spec"]
-    row = schedule(6)[index]
+    row = schedule(6, spec.get("head_to_head", False))[index]
     method = row["method"]
     family = method.split("-")[0]
     args = argparse.Namespace(archive=Path(spec["archive"]), dest=root/row["directory"],
                               prefix=Path(spec[family]), method=method, size=row["size"],
                               famsa=Path(spec["famsa"]) if spec["famsa"] else None,
                               gene_strategy=spec["gene_strategy"] if method == "new-phy" else "auto",
-                              diagnostic=False)
+                              diagnostic=False, frozen_leiden=freeze["identity"]["builds"].get("leiden"))
     if inputs(args.archive, args.size)[1] != freeze["inputs"][str(args.size)]:
         raise ValueError("Frozen inputs changed")
     os.environ["PATH"] = spec["path"]
@@ -101,6 +116,10 @@ def worker(root, index, checksum):
         run(args)
         if read(args.dest/"manifest.json")["code"] != freeze["identity"]["builds"][family]:
             raise ValueError("Measured different software")
+        if spec.get("head_to_head") and family == "new":
+            drift = differences(freeze["references"], row, args.dest)
+            save(args.dest/"stability.json", dict(differences=drift))
+            print("Differences from baseline:", drift, flush=True)
 
 
 def command(root, python, checksum, index, after):
@@ -142,7 +161,7 @@ def resume(root, checksum, retry):
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate submitted job")
     ok = terminal(ids)
-    plan = schedule(6)
+    plan = schedule(6, read(root/"freeze.json")["spec"].get("head_to_head", False))
     completed, failed = 0, None
     for entry in attempts:
         job, index = entry["job"], entry["index"]
@@ -181,9 +200,10 @@ def dispatch(args):
         checksum = digest(root/"freeze.json")
         spec = checked(root, checksum)["spec"]
         start, count = resume(root, checksum, args.retry)
-        plan = schedule(args.blocks)
+        head = spec.get("head_to_head", False)
+        plan = schedule(args.blocks, head)
         if args.blocks == 6:
-            initial = summarize(read_runs(Path(spec["archive"]), root, 3))
+            initial = summarize(read_runs(Path(spec["archive"]), root, 3), head)
             if not any(c["need_three_more"] for s in initial.values() for c in s["contrasts"].values()):
                 raise ValueError("Extension not indicated")
         if start >= len(plan):
@@ -225,6 +245,8 @@ def main():
         if name == "prepare":
             for key in ("archive", "base", "new", "of"):
                 p.add_argument(key, type=Path)
+            p.add_argument("--head-to-head", action="store_true")
+            p.add_argument("--references", type=Path)
             alignment = p.add_mutually_exclusive_group()
             alignment.add_argument("--famsa", type=Path)
             alignment.add_argument("--gene-strategy", choices=("auto", "retree2"), default="auto")

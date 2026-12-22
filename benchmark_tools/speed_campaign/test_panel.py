@@ -68,6 +68,28 @@ class PanelTest(unittest.TestCase):
                 self.assertEqual(len(set(positions[:3])), 3)
                 self.assertIn(sum(positions[:3]), (7, 8))
 
+    def test_four_way_schedule_and_stability(self):
+        plan = schedule(3, True)
+        self.assertEqual(len(plan), 36)
+        self.assertEqual(schedule(6, True)[:36], plan)
+        methods = {"new-seq", "new-phy", "of-seq", "of-phy"}
+        for size in SIZES:
+            for block in range(3):
+                self.assertEqual(set(order(size, block, True)), methods)
+            for m in methods:
+                self.assertEqual(len({order(size, b, True).index(m) for b in range(3)}), 3)
+        rows = [dict(r, wall_s=2. if r["method"].startswith("of-") else 1.,
+                     cpu_s=1., peak_anon_bytes=1, peak_rss_bytes=1, task_memory_peak_bytes=1,
+                     other_busy_cores=2., busy_siblings=0., utilization=.5, partition="same",
+                     baseline_differences=[]) for r in plan]
+        rows[0].update(partition="different", baseline_differences=["partition"])
+        result = summarize(rows, True)[4]
+        self.assertEqual(result["contrasts"]["of-seq/new-seq"]["wall"]["median"], 2.)
+        self.assertEqual(result["methods"]["new-seq"]["varying_outputs"], ["partition"])
+        self.assertEqual(result["methods"]["new-seq"]["baseline_differences"][1], ["partition"])
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            summarize(rows[1:], True)
+
     def test_within_block_ratios(self):
         rows = [dict(r, wall_s=20., cpu_s=1., peak_anon_bytes=6, peak_rss_bytes=8,
                      task_memory_peak_bytes=10, other_busy_cores=0., busy_siblings=0.,
