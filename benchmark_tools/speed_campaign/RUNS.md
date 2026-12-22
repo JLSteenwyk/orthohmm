@@ -5059,3 +5059,94 @@ Replay score and edge digests matched the corresponding original replays
 1121 passed. Benchmark suite 101328/29: 187 tests, 99 subtests passed
 on each build. These are development comparisons, not independent
 speed or biological accuracy claims.
+
+### Matched development CLI and output audit
+
+A = bands32 (09733aef), B = expand33 (947c8de1), profile_cli.py ARCHIVE
+sq33-ID 4 seq --cores 32. AB BA AB, one fresh output per job through
+--stop infer, pinned to 32 distinct physical cores, 128 GiB, shared
+Threadripper. expansion_cli.tsv records per-run metrics with initial
+one-minute load average and expansion subcalls from the parent trace.
+The CLI timer includes inference but not optional exports. RSS is
+sampled process-tree peak, not cgroup memory. Nested wall timers must
+not be added. Medians of three, with B/A ratios by adjacent pair:
+
+| Metric | A | B | B/A (1, 2, 3) |
+| --- | ---: | ---: | ---: |
+| cli_wall_s | 51.0395 | 43.4467 | 0.946, 0.853, 0.790 |
+| cli_cpu_s | 716.3633 | 625.5717 | 0.917, 0.873, 0.829 |
+| cli_rss_gib | 2.1566 | 2.1709 | 1.053, 0.999, 1.003 |
+| expansion_wall_s | 16.9933 | 12.4258 | 0.807, 0.731, 0.661 |
+| expansion_cpu_s | 131.2154 | 79.2856 | 0.629, 0.606, 0.530 |
+| expansion_rss_gib | 1.5239 | 1.6259 | 1.044, 1.073, 1.021 |
+| search_wall_s | 21.2489 | 20.6062 | 1.026, 0.970, 0.914 |
+| build_wall_s | 4.644 | 1.5905 | 0.437, 0.343, 0.266 |
+| viterbi_wall_s | 1.7724 | 0.8992 | 0.544, 0.544, 0.476 |
+| viterbi_cpu_s | 38.9219 | 18.5302 | 0.488, 0.479, 0.463 |
+| prefilter_wall_s | 1.4196 | 1.3341 | 0.919, 0.940, 0.802 |
+| database_wall_s | 0.6535 | 0.6119 | 0.905, 0.936, 0.715 |
+
+Expansion wall -26.9% (14.97-18.84 vs 12.08-12.46 s), CPU -39.6%.
+Overall wall -14.9% (45.80-55.00 vs 43.35-43.54 s), CPU -12.7%.
+Median expansion peak increased 0.102 GiB (+6.7%); whole-run peak
+increased 0.014 GiB (+0.7%). Do not attribute the whole wall delta to
+these changes: unrelated activity and test loads varied, including
+during the unchanged search. These are instrumented OrthoBench subset
+runs, not an independent final panel or a comparison to OrthoFinder.
+
+101321 checked build hashes, command equivalence, CPU count, nonoverlap,
+native width, panel_check.validate (new-seq, excluding stages_wall_s)
+and compare_profiles with require_raw against base-4-seq-raw for every
+run. Identical 16 comparisons, 29041192 candidates and raw scores,
+1315469 significant hits, 1503542 expansion scores, 8 scientific
+files, 73266 genes, 35242 groups.
+
+101325/26: profile_cli.py ARCHIVE sm33-ID 3 phy --cores 4, 16 GiB.
+947c8de1 MAFFT auto vs base-3-phy-raw and e45fa98a --gene-strategy
+retree2 vs protected22-98074. 101327 checked each against its own
+reference, not against one another: 9 comparisons, 1458013 scores,
+20495 hits, 113078 expansion scores, 620 identical files in
+compare_profiles, all 1424 files in panel_check (new-phy) including
+alignments, gene and species trees, events and ortholog pairs.
+Correctness checks only; no timing claims for Phy.
+
+Local clean CPU builds and make test.coverage 101323/24:
+2550/2553 unit tests passed, 3 skipped each, 21 integration tests
+passed each, 6016/6524 and 6030/6539 lines covered respectively.
+The checkout kernels intentionally target the scalar baseline. Skips:
+unavailable retained recovery receipts, CUDA and multipair SIMD. The
+multipair vs scalar test passed separately against the two native
+builds (101334/35).
+
+### Eight-proteome replay and remaining costs
+
+101322 builder_memory.py lean-8-phy-raw memory33-101322 bands32 expand33
+--cores 32 (48 GiB). Four fresh ABBA children; seed clustering from
+the hits checkpoint, expand_profiles only for time, not the subsequent
+Leiden passes. Worker and expansion RSS samplers are independent.
+Anonymous memory is sampled from job task memory.stat every ~0.1 s
+throughout replay, including preparation. Same complete result as
+eight33-101226 after excluding the module digest: 14475 profiles,
+3293929 candidate scores, 126670 member scores, 372376 profile hits
+and 13529 weighted edges. Arm means: 17.679 to 12.910 s (-27.0%),
+293.440 to 195.272 CPU s (-33.5%). Peak anonymous memory 2.230 to
+2.392 GiB (+7.2%). Diagnostic only; not whole-pipeline memory.
+
+| Arm | Wall s | CPU s | Expansion RSS GiB | Workers s | Workers RSS GiB | Anon GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 17.787917 | 291.882629 | 2.717979 | 7.608821 | 2.722374 | 2.226563 |
+| B | 12.746585 | 195.737394 | 2.909851 | 4.443437 | 2.921570 | 2.372124 |
+| B | 13.072998 | 194.807281 | 2.835819 | 4.632753 | 2.835819 | 2.411804 |
+| A | 17.570929 | 294.998333 | 2.769825 | 7.506307 | 2.784473 | 2.234047 |
+
+After the six comparisons, added wall timers around expand_profiles
+and execute_leiden in profile_cli.py. Repeated B once with the same
+4-proteome command (post33-101330). Not pooled: new timers and not
+paired. CLI 50.105 s; expansion stage 15.178 s, including 7.289 s in
+expand_profiles and 3.637 + 3.770 s (48.8%) in the two following
+execute_leiden calls. The first two calls (3.590 + 4.067) belong to
+the earlier clustering stage. Read these in order in the parent trace,
+not from the total for all four. Do not drop any pass without verifying
+identical partitions and graph updates. Audit 101331 reproduced the
+same 16 comparisons and scientific files. Updated benchmark suite
+101332/33 passed on both builds (187 tests and 99 subtests each).

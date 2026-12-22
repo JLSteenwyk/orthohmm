@@ -62,7 +62,7 @@ def evidence(hit):
             for k in ("target_indices", "query_indices", "scores", "evalues")}
 
 
-def instrument(directory):
+def instrument(directory, pipeline=None):
     import orthohmm.search.engine as engine
     import orthohmm.search.profile_expansion as expansion
     import orthohmm.search.viterbi as viterbi
@@ -81,7 +81,8 @@ def instrument(directory):
             record = dict(stage=stage, seconds=perf_counter()-start)
             if stage == "_run_to_file":
                 record.update(stage=args[2], family=args[1].stem, command=list(args[0]))
-            elif stage not in ("reconcile_gene_tree", "_root_external_gene_tree"):
+            elif stage not in ("reconcile_gene_tree", "_root_external_gene_tree",
+                               "execute_leiden", "expand_profiles"):
                 record["cpu"] = process_time()-cpu
             if stage == "expansion._score_profile_pairs":
                 record["expansion"] = expansion_evidence(args[6], value)
@@ -108,6 +109,11 @@ def instrument(directory):
             return value
         return measure
 
+    if pipeline is not None:
+        # The CLI's profile_expansion timer also includes two graph passes.
+        # Keep these calls in trace order; process_time misses child CPU.
+        pipeline.execute_leiden = wrap(pipeline.execute_leiden, "execute_leiden")
+        expansion.expand_profiles = wrap(expansion.expand_profiles, "expand_profiles")
     cls = engine.SpeciesSequences
     cls.from_fasta = staticmethod(wrap(cls.from_fasta, "parse_encode"))
     for stage in ("prepare_kmer_index", "prefilter_candidates", "build_profiles_batch",
@@ -251,9 +257,9 @@ def main():
         (root / "input" / name).symlink_to(source / name)
     os.environ["CUDA_VISIBLE_DEVICES"] = ""
     import orthohmm
-    from orthohmm.orthohmm import main as cli
+    import orthohmm.orthohmm as pipeline
 
-    instrument(root / "trace")
+    instrument(root / "trace", pipeline)
     package = Path(orthohmm.__file__).resolve().parent
     flags = [str(root / "input"), "-o", str(root / "out"), "-c", str(args.cores),
              "--threads_per_worker", "4", "--accuracy_profile", "high_sensitivity",
@@ -279,7 +285,7 @@ def main():
     sys.argv = ["orthohmm", *flags]
     with trial:
         try:
-            cli(flags)
+            pipeline.main(flags)
         except SystemExit as exc:
             if exc.code not in (0, None):
                 raise
