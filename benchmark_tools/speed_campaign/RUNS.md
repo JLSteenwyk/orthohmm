@@ -4819,3 +4819,146 @@ Local make test.coverage: 101058 at e2396f3c, 2472 unit passes,
 2475 unit passes, 3 skipped, 21 integrations, 5990/6500 lines.
 101063/64 research pytest: 187 passes plus 99 subtests per build.
 GitHub Actions results are separate.
+
+## Recenter active 64-lane Viterbi bands (09733aef)
+
+Hypothesis: the shared column loop grows as the alignment bands for
+targets of different lengths drift apart. In each block of profile rows
+at midpoint x, put target T at floor(x * (longest-T)). This reduces
+the mean unrounded spread from (longest-shortest)/4 to approximately
+(longest-shortest)/(4 * blocks). Move live H and D and future letters
+together, in place. Per-pair bounds, candidate order, local restart,
+emissions, gaps, score saturation checks and wider retries are unchanged.
+The update requires AVX-512 VBMI, VL and BW. No new allocations.
+
+viterbi_breakdown.py ARCHIVE SOURCE DEST, one physical core, 480
+queries in each direction. 101090 (e2396f3c) vs 101147 (09733aef).
+Of 166180 pairs, 128411 vs 159555 completed in byte batches. The
+planner sent 17473 vs 2577 to individual column scans before tails.
+There were 407 vs 451 individual byte retries and 7 vs 8 suffix replans.
+Instrumentation matched each uninstrumented build.
+
+### Scorer trials
+
+viterbi_proteomes.py ARCHIVE REF.c CAND.c DEST --threads T --count N.
+Native GCC, band 64, four alternating pairs for each query source.
+All scores matched scalar and the corresponding earlier byte_pairs.tsv
+hashes. moving_bands.tsv contains raw times. SHA256 prefixes for
+hmm_viterbi.c, median paired CPU ratios in order 008931845, 025152405,
+Caenorhabditis, Canis; last column is ratio of sums over all timings.
+Samples overlap. These are diagnostic observations on a shared host.
+
+| Job | Ref | Cand | T | N | Direction ratios | Overall |
+| --- | --- | --- | ---: | ---: | --- | ---: |
+| 101097 | 415ab755 | 4609b7de | 4 | 240 | 0.7612 / 0.8092 / 0.8547 / 0.8386 | 0.8212 |
+| 101098 | 415ab755 | feac85ac | 4 | 240 | 0.8139 / 0.7812 / 0.8269 / 0.7741 | 0.7983 |
+| 101099 | 415ab755 | e63d80f4 | 4 | 240 | 0.8290 / 0.8168 / 0.8226 / 0.7369 | 0.7913 |
+| 101126 | 415ab755 | 181177a0 | 4 | 240 | 0.7527 / 0.8016 / 0.7322 / 0.7214 | 0.7442 |
+| 101127 | 415ab755 | d3ff37f0 | 4 | 240 | 0.7564 / 0.7064 / 0.6729 / 0.6450 | 0.6770 |
+| 101128 | 415ab755 | e68337f4 | 4 | 240 | 0.7754 / 0.7740 / 0.7761 / 0.7514 | 0.7589 |
+| 101129 | 415ab755 | 6062d377 | 4 | 240 | 0.7159 / 0.7151 / 0.6688 / 0.6509 | 0.6716 |
+| 101143 | 415ab755 | 0c5bac67 | 1 | 240 | 0.7052 / 0.7095 / 0.6593 / 0.6334 | 0.6654 |
+| 101144 | 415ab755 | 0c5bac67 | 4 | 480 | 0.6945 / 0.7073 / 0.6463 / 0.6192 | 0.6533 |
+| 101186 | 415ab755 | 9302350b | 1 | 240 | 0.7914 / 0.7510 / 0.7755 / 0.7735 | 0.7718 |
+| 101187 | 415ab755 | d2b4eb80 | 1 | 240 | 1.1123 / 1.0757 / 1.1991 / 1.1641 | 1.1460 |
+| 101188 | 9302350b | 0c5bac67 | 1 | 240 | 0.8817 / 0.9403 / 0.8732 / 0.8342 | 0.8757 |
+| 101189 | d2b4eb80 | 0c5bac67 | 1 | 240 | 0.6535 / 0.6622 / 0.5608 / 0.5603 | 0.5945 |
+| 101194 | 415ab755 | 0c5bac67 | 4 | 960 | 0.7269 / 0.7224 / 0.6897 / 0.6576 | 0.6877 |
+
+- 415ab755 = e2396f3c. 101097 used four blocks and the existing
+  planner; 101098 four blocks and a 3x spread discount; 101099 eight
+  and 6x. These variants blended whole vectors and moved all letters.
+- 101126-29: move only letters from the previous band onward, discount
+  only batches over 32 targets. 101126 used four blocks with 4x and
+  masked stores. 101127 used eight with 6x. 101128 replaced masked
+  stores with blends; slower than 101127. 101129 kept masked stores
+  but used four blocks below 320 rows and eight otherwise. Retain that
+  variant with a single block below 80 rows or 48 columns of spread
+  or when the band covers the longest target (0c5bac67 = 09733aef).
+- 101143/44 and 101194 test the final source. For the ablations, move
+  only sets divisor=2 in 09733aef; group only substitutes the new
+  divisor (j-i >= 32 ? 12 : 2) for 2 in the e2396f3c planner.
+  101186/87 test each alone vs e2396f3c. 101188/89 compare the
+  combined version against move only and group only, respectively.
+  Moving alone cut summed CPU by 22.8%; grouping alone increased it
+  by 14.6%. The combination saved 12.4% against moving alone. Do
+  not use the grouping cost independently of the new recurrence layout.
+
+101145 kernel_trial.py REF.c CAND.c DEST: 9212 matches in six synthetic
+cases. Median paired CPU ratios 1.0044, .9759, 1.0241, .9770, .9999,
+.9873. No clear gain for these high-scoring workloads. narrow_stress.py
+REF.c CAND.c DEST --byte: 101125 four-block prototype and 101146
+09733aef each matched 28880 scalar scores. 101195 --arch x86-64-v3
+instead of --byte, 20473 matches. 101166: compile moving_bands_check.c
+as in its header with -no-pie -fno-omit-frame-pointer -g, then run.
+9312 scalar matches in 192 direct batches with 183 wide retries, no
+ASan/UBSan findings. Tests include arbitrary lane order, empty targets,
+length 32767, partial batches and profile block thresholds.
+
+101132: 54 new tests passed on reference; 101148: 1356 focused passes
+after change. Local make test.coverage (fresh CPU-only checkout kernels,
+exclude nvcc from the kernel build PATH to avoid an extra CUDA library):
+101160 at 09733aef, 2526 unit passes, 3 skipped, 21 integrations,
+5976/6485 lines. 101161 at phy merge 4b6aefe3, 2529 unit passes,
+3 skipped, 21 integrations, 5990/6500 lines. 101190/91 research
+pytest: 187 passes plus 99 subtests each. Separate from hosted CI.
+
+### Four-proteome production CLI
+
+profile_cli.py ARCHIVE sq32-ID 4 seq --cores 32. Fresh serial runs
+through --stop infer on the shared Threadripper; 32 physical cores
+and 128 GiB each. A = e2396f3c, B = 09733aef. Load is host one-minute
+average at start. Wall and summed CPU times in seconds; RSS is sampled
+process-tree peak GiB. These are not cgroup memory peaks.
+
+| Job | Arm | Load | Total | Search | Total CPU | Search Viterbi CPU | Filter CPU | Expansion Viterbi CPU | RSS |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 101149 | B | 81.3 | 46.82 | 19.93 | 658.46 | 291.92 | 206.03 | 37.63 | 2.267 |
+| 101150 | A | 85.3 | 55.48 | 25.83 | 852.77 | 459.55 | 216.05 | 41.84 | 2.180 |
+| 101151 | A | 101.2 | 57.22 | 29.19 | 941.60 | 508.36 | 263.55 | 39.09 | 2.158 |
+| 101152 | B | 126.8 | 48.37 | 21.78 | 690.24 | 301.83 | 228.59 | 38.21 | 2.116 |
+| 101153 | B | 114.2 | 49.97 | 21.02 | 680.40 | 303.23 | 220.04 | 38.42 | 2.177 |
+| 101154 | A | 115.6 | 55.82 | 28.15 | 853.25 | 470.55 | 220.73 | 39.77 | 2.137 |
+
+101183 compared to base-4-seq-raw with compare_profiles (require_raw),
+panel_check and CLI/resource/build checks. Identical results across all
+six: 16 directed searches, 29041192 raw scores, 1315469 hits, 1503542
+expansion scores, eight scientific outputs, 35242 groups covering
+73266 genes. Median search Viterbi CPU 470.55 to 301.83 s (-35.9%),
+search wall 28.15 to 21.02 s (-25.3%), total wall 55.82 to 48.37 s
+(-13.4% by medians). Paired B/A wall ratios .8439, .8454, .8952.
+Median sampled peak RSS 2.158 to 2.177 GiB (+0.9%); maxima 2.180 and
+2.267 GiB. Other workloads, local tests and prefilter times varied.
+This is a development comparison, not a significance test, final
+scaling panel or comparison with OrthoFinder.
+
+### QfO transfer sample
+
+101155-58 ABBA, sample_search.py ARCHIVE qs32-ID --count 240 --qfo.
+Four physical cores and 16 GiB. audit_sample_search.py with the same
+--qfo switch (101185) verified 78 directed comparisons, 1701908
+candidates and 13492 hits per arm and repetition. Exact ordered
+candidates, raw and normalized scores, E-values and retained hits.
+Mean Viterbi CPU 24.420 to 16.768 s (-31.3%); paired ratios .677
+and .696. Mean CPU across instrumented calls 61.643 to 54.671 s.
+Not an end-to-end QfO timing or a new accuracy estimate.
+
+| Run | Arm | Viterbi CPU | Filter CPU | All calls CPU |
+| --- | --- | ---: | ---: | ---: |
+| qs32-101155 | A | 24.820 | 8.054 | 62.829 |
+| qs32-101156 | B | 16.806 | 7.990 | 53.588 |
+| qs32-101157 | B | 16.730 | 8.830 | 55.754 |
+| qs32-101158 | A | 24.020 | 8.023 | 60.457 |
+
+### Phylogeny readback
+
+101162/63: profile_cli.py ARCHIVE sm32-ID 3 phy --cores 4 with 16 GiB,
+native AVX-512. 09733aef MAFFT auto vs base-3-phy-raw, then 4b6aefe3
+--gene-strategy retree2 vs protected22-98074. Audit 101184 verified
+builds, flags, nonoverlap and compare_profiles (require_raw): each
+matched nine comparisons, 1458013 scores, 20495 hits, 113078 expansion
+scores and 620 files. panel_check.validate with new-phy, removing
+stages_wall_s, matched all 1424 scientific files within each strategy,
+including alignments, trees, reconciliation events and pairs. Do not
+compare the two strategies' outputs or infer a Phy speedup from one
+run each.
