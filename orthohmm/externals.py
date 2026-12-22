@@ -229,24 +229,33 @@ def _execute_leiden_in_process(
     min_positive_weight = None
     positive_weight_count = 0
     if edges is not None and hasattr(edges, "sources"):
+        sources, targets = np.asarray(edges.sources), np.asarray(edges.targets)
+        weights = np.asarray(edges.weights, dtype=np.float64)
+        if sources.ndim != 1 or not (sources.shape == targets.shape == weights.shape):
+            raise ValueError("Expected one source, target and weight per edge")
         if include_isolates:
             # Global IDs already index the complete vertex table.
             id_to_name = edges.gene_names
-            for ids in (edges.sources, edges.targets):
+            for ids in (sources, targets):
                 if len(ids) and (np.min(ids) < 0 or np.max(ids) >= len(id_to_name)):
                     raise ValueError("Edge index outside gene table")
-            graph_edges = np.column_stack((edges.sources, edges.targets))
         else:
-            used_ids = np.unique(np.concatenate((edges.sources, edges.targets)))
-            graph_edges = np.column_stack((np.searchsorted(used_ids, edges.sources),
-                                           np.searchsorted(used_ids, edges.targets)))
+            used_ids = np.unique(np.concatenate((sources, targets)))
+            sources = np.searchsorted(used_ids, sources)
+            targets = np.searchsorted(used_ids, targets)
             id_to_name = [edges.gene_names[int(gene_id)] for gene_id in used_ids]
-        weights = np.asarray(edges.weights, dtype=np.float64)
+        # Yield Python integers in edge order without packing a two-column
+        # matrix or allocating one NumPy scalar per endpoint.
+        if all(a.dtype.isnative and a.dtype.kind in "iu" for a in (sources, targets)):
+            graph_edges = zip(memoryview(sources), memoryview(targets))
+        else:
+            graph_edges = np.column_stack((sources, targets))
         if use_auto_resolution:
             positive = weights[weights > 0]
             positive_weight_count = len(positive)
             if len(positive) > 0:
                 min_positive_weight = float(positive.min())
+        weights = memoryview(weights)
     else:
         with open(edges_path, "r") as f:
             for line in f:

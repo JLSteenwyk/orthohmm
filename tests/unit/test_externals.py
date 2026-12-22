@@ -171,6 +171,37 @@ class TestExecuteLeiden:
         with pytest.raises(ValueError, match="outside gene table"):
             execute_leiden(.1, str(tmp_path), edges=edges, include_isolates=True)
 
+    @pytest.mark.parametrize("isolates", [True, False])
+    @pytest.mark.parametrize("dtype", [np.int32, np.int64, ">i4"])
+    def test_preserve_pair_order_weights_and_seed(self, tmp_path, monkeypatch, isolates, dtype):
+        import leidenalg
+
+        (tmp_path / "orthohmm_working_res").mkdir()
+        # Non-contiguous columns, repeated edges, a loop and an unused vertex.
+        pairs = np.array([(2, 3), (0, 3), (3, 3), (2, 3)], dtype=dtype)
+        weights = np.array([.25, 0., .125, .5])[::-1]
+        edges = IndexedEdges(list("abcd"), pairs[:, 0], pairs[:, 1], weights)
+        partition = leidenalg.find_partition
+        captured = []
+
+        def check(graph, method, **kwargs):
+            captured.append((graph.vcount(), graph.get_edgelist(), list(kwargs["weights"]),
+                             kwargs["resolution_parameter"], kwargs["seed"]))
+            return partition(graph, method, **kwargs)
+
+        monkeypatch.setattr(leidenalg, "find_partition", check)
+        execute_leiden("auto", str(tmp_path), edges=edges, include_isolates=isolates, seed=4)
+        upper = 3 if isolates else 2
+        expected = [(upper-1, upper), (0, upper), (upper, upper), (upper-1, upper)]
+        assert captured == [(upper+1, expected, weights.tolist(), .5, 4)]
+
+    @pytest.mark.parametrize("bad_column", ["sources", "targets", "weights"])
+    def test_mismatched_edges_are_not_truncated(self, tmp_path, bad_column):
+        edges = IndexedEdges(["a", "b"], np.array([0]), np.array([1]), np.ones(1))
+        setattr(edges, bad_column, np.empty(0))
+        with pytest.raises(ValueError, match="per edge"):
+            execute_leiden(.1, str(tmp_path), edges=edges, include_isolates=True)
+
     def test_large_compact_edges_use_isolated_worker(self, tmp_path, monkeypatch):
         wd = os.path.join(tmp_path, "orthohmm_working_res")
         os.makedirs(wd)
