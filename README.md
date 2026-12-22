@@ -73,8 +73,11 @@ limits nor the target-ID tie break.
 During profile expansion, the center-star aligner retains two score rows
 and the traceback directions. AVX-512 F, BW and VL builds can process
 16 independent cells at once in full alignments of sequences at least
-64 residues long. Shorter or banded alignments use the row-wise algorithm
-on every CPU. This does not replace the phylogenetic stage's aligner.
+64 residues long. With VBMI, the aligner processes 32 cells at a time
+using 16-bit scores and recomputes the full traceback in 32-bit
+arithmetic if a score reaches either limit. Shorter or banded alignments
+use the row-wise algorithm on every CPU. This does not replace the
+phylogenetic stage's aligner.
 
 ## Run
 
