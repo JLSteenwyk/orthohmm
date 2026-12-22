@@ -30,7 +30,7 @@ def compiled_kernel(tmp_path_factory, request):
     if not lib.hmm_have_avx2():
         pytest.skip("Native host has no compiled AVX2 backend")
     lib.hmm_multipair_width.restype = ctypes.c_int32
-    assert lib.hmm_multipair_width() in ({8} if request.param == "shuffle" else {8, 16, 32, 64})
+    assert lib.hmm_multipair_width() in ({16} if request.param == "shuffle" else {8, 16, 32, 64})
     lib.hmm_set_num_threads.argtypes = [ctypes.c_int32]
     lib.hmm_set_num_threads.restype = None
     for name in ("batch_hmm_viterbi_c", "batch_hmm_viterbi_multipair_avx2_c", "batch_hmm_viterbi_multipair_recurrence_c"):
@@ -150,6 +150,34 @@ def test_eight_lane_table_boundaries(compiled_kernel, monkeypatch):
     expected = viterbi.batch_viterbi_c(*data, 0, n_threads=1)
     np.testing.assert_array_equal(expected, [65, 80, 81, 82, 83, 84, 79, 79, 79])
     actual = viterbi.batch_viterbi_multipair_c(*data, 0, n_threads=1)
+    np.testing.assert_array_equal(actual, expected)
+
+
+@pytest.mark.parametrize("score", [32766, 32767, 32768])
+def test_word_overflow_after_complete_group(compiled_kernel, monkeypatch, score):
+    monkeypatch.setattr(viterbi, "_c_hmm_lib", compiled_kernel)
+    monkeypatch.setattr(viterbi, "_c_hmm_available", True)
+    # Saturation in the second AVX2 group must retry from that group,
+    # preserving the first group and the following partial group.
+    length = 259
+    emissions = np.full((length, 20), -128, dtype=np.int8)
+    emissions[:, 0] = 127
+    emissions[-1, 0] = score - 127 * (length-1)
+    emissions[:, 19] = 1
+    targets = np.full((41, length), 19, dtype=np.uint8)
+    targets[31] = 0
+    targets[5] = 255
+    targets[32] = 64
+    targets[40] = 20
+    data = (emissions, np.full(20, -1, dtype=np.int8),
+            np.array([0, -12, -12, -1, -3, -1, -3], dtype=np.int32),
+            np.zeros(1, dtype=np.int64), np.array([length], dtype=np.int32),
+            targets.ravel(), np.arange(41, dtype=np.int64)*length,
+            np.full(41, length, dtype=np.int32), np.array([(0, i) for i in range(41)], dtype=np.int32))
+    expected = np.full(41, length, dtype=np.int32)
+    expected[31] = score
+    expected[[5, 32, 40]] = 0
+    actual = viterbi.batch_viterbi_multipair_c(*data, 64, n_threads=1)
     np.testing.assert_array_equal(actual, expected)
 
 

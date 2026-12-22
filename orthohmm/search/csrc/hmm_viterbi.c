@@ -55,7 +55,9 @@ int32_t hmm_have_avx2(void) {
 
 /* Maximum compiled width, not the number of active lanes in every call. */
 int32_t hmm_multipair_width(void) {
-    return HMM_BATCH32 ? 64 : HMM_BATCH16 ? 16 : HMM_HAVE_AVX2 ? 8 : 1;
+    if (HMM_BATCH32) return 64;
+    if (HMM_BATCH16 || (HMM_HAVE_AVX2 && !HMM_VBMI_LOOKUP)) return 16;
+    return HMM_HAVE_AVX2 ? 8 : 1;
 }
 
 static inline int32_t max3(int32_t a, int32_t b, int32_t c) {
@@ -1247,7 +1249,7 @@ static void hmm_viterbi_batch16(
 }
 #endif
 
-#if HMM_BATCH32
+#if HMM_BATCH32 || !HMM_VBMI_LOOKUP
 /* Only M can increase a score when transitions and inserts are nonpositive.
  * Negative paths cannot beat the local restart at zero, so signed lower
  * saturation is harmless. Any upper saturation in M requires a wide retry. */
@@ -1260,6 +1262,114 @@ static int supports_narrow(const int8_t* insert, const int32_t* tr) {
     return 1;
 }
 
+static inline void band_union(int i, int L, int shortest, int longest, int bw,
+                              int* lo, int* hi) {
+    /* The unrounded center is linear in target length, so its extrema
+     * are at the endpoints. Flooring the two terms separately can move
+     * a center by one relative to floor(sum). */
+    int a = i * shortest / L + (longest - shortest) / 2;
+    int b = i * longest / L;
+    *lo = (a < b ? a : b) - bw - 1;
+    *hi = (a > b ? a : b) + bw + 1;
+    if (*lo < 1) *lo = 1;
+    if (*hi > longest) *hi = longest;
+}
+
+#endif
+
+#if !HMM_VBMI_LOOKUP
+/* Two 16-byte shuffle controls per column, one for letters 0..15 and
+ * one for 16..19. This uses the same space as the eight-lane pack.
+ * Saturation or an oversized target returns the batch to 32-bit scoring. */
+static int hmm_viterbi_words_avx2(
+    const int8_t* emit, const int32_t* tr, int L, const uint8_t* const targets[16],
+    const int32_t lens[16], int bw, __m256i* H, __m256i* D, uint8_t* packed,
+    int32_t* scores
+) {
+    int shortest = INT16_MAX, longest = 0;
+    for (int l = 0; l < 16; ++l) {
+        if (lens[l] > INT16_MAX) return 0;
+        if (lens[l] < shortest) shortest = lens[l];
+        if (lens[l] > longest) longest = lens[l];
+    }
+    if (!longest) {
+        memset(scores, 0, 16 * sizeof(*scores));
+        return 1;
+    }
+    if (bw <= 0 || bw > longest) bw = longest;
+    _Alignas(32) uint16_t pad[16], end[16], quot[16], rem[16];
+    for (int l = 0; l < 16; ++l) {
+        pad[l] = (longest - lens[l])/2;
+        end[l] = pad[l] + lens[l];
+        quot[l] = lens[l] / L;
+        rem[l] = lens[l] % L;
+    }
+    for (int j = 0; j < longest; ++j) {
+        uint8_t* col = packed + 32*j;
+        for (int l = 0; l < 16; ++l) {
+            int k = j-pad[l];
+            uint8_t a = k >= 0 && k < lens[l] ? targets[l][k] : 20;
+            col[l] = a < 16 ? a : 0x80;
+            col[l+16] = a >= 16 && a < 20 ? a-16 : 0x80;
+        }
+    }
+    const __m256i zero = _mm256_setzero_si256(), one = _mm256_set1_epi16(1);
+    const __m256i mi = _mm256_set1_epi16(max2(INT16_MIN, tr[1]-1+tr[3]));
+    const __m256i md = _mm256_set1_epi16(max2(INT16_MIN, tr[2]+tr[5]));
+    const __m256i ii = _mm256_set1_epi16(1-tr[4]), dd = _mm256_set1_epi16(tr[6]);
+    const __m256i divisor = _mm256_set1_epi16(L), width = _mm256_set1_epi16(bw);
+    const __m256i quotient = _mm256_load_si256((const __m256i*)quot);
+    const __m256i remainder = _mm256_load_si256((const __m256i*)rem);
+    const __m256i limit = _mm256_load_si256((const __m256i*)end);
+    __m256i center = _mm256_load_si256((const __m256i*)pad);
+    const __m256i first = _mm256_add_epi16(center, one);
+    memset(H, 0, (longest+1)*sizeof(*H));
+    memset(D, 0, (longest+1)*sizeof(*D));
+    __m256i best = zero, residual = zero;
+    for (int i = 1; i <= L; ++i) {
+        residual = _mm256_add_epi16(residual, remainder);
+        /* The carry mask is -1 exactly when residual >= L (unsigned). */
+        __m256i carry = _mm256_cmpeq_epi16(_mm256_min_epu16(residual, divisor), divisor);
+        residual = _mm256_sub_epi16(residual, _mm256_and_si256(carry, divisor));
+        center = _mm256_sub_epi16(_mm256_add_epi16(center, quotient), carry);
+        __m256i left = _mm256_max_epu16(first, _mm256_subs_epu16(center, width));
+        __m256i right = _mm256_min_epu16(limit, _mm256_add_epi16(center, width));
+        int lo, hi;
+        band_union(i, L, shortest, longest, bw, &lo, &hi);
+        const int8_t* row = emit + (i-1)*20;
+        const __m128i low = _mm_loadu_si128((const __m128i*)row);
+        int32_t last;
+        memcpy(&last, row+16, sizeof(last));
+        const __m128i high = _mm_cvtsi32_si128(last);
+        /* Bias both sides of the unsigned interval test for signed AVX2 compare. */
+        __m256i span = _mm256_add_epi16(_mm256_sub_epi16(right, left), _mm256_set1_epi16(INT16_MIN+1));
+        __m256i delta = _mm256_sub_epi16(_mm256_set1_epi16(INT16_MIN+lo), left);
+        __m256i diagonal = H[lo-1], insertion = zero;
+        H[lo-1] = zero;
+        for (int j = lo; j <= hi; ++j) {
+            const __m128i* col = (const __m128i*)(packed + 32*(j-1));
+            __m128i a = _mm_shuffle_epi8(low, _mm_load_si128(col));
+            __m128i b = _mm_shuffle_epi8(high, _mm_load_si128(col+1));
+            __m256i value = _mm256_cvtepi8_epi16(_mm_or_si128(a, b));
+            __m256i active = _mm256_cmpgt_epi16(span, delta);
+            delta = _mm256_add_epi16(delta, one);
+            __m256i m = _mm256_and_si256(active, _mm256_adds_epi16(diagonal, value));
+            best = _mm256_max_epi16(best, m);
+            diagonal = H[j];
+            __m256i d = D[j];
+            H[j] = _mm256_max_epi16(m, _mm256_and_si256(active, _mm256_max_epi16(insertion, d)));
+            insertion = _mm256_max_epi16(_mm256_adds_epi16(m, mi), _mm256_subs_epu16(insertion, ii));
+            D[j] = _mm256_max_epi16(_mm256_adds_epi16(m, md), _mm256_adds_epi16(d, dd));
+        }
+    }
+    if (_mm256_movemask_epi8(_mm256_cmpeq_epi16(best, _mm256_set1_epi16(INT16_MAX)))) return 0;
+    _mm256_storeu_si256((__m256i*)scores, _mm256_cvtepi16_epi32(_mm256_castsi256_si128(best)));
+    _mm256_storeu_si256((__m256i*)(scores+8), _mm256_cvtepi16_epi32(_mm256_extracti128_si256(best, 1)));
+    return 1;
+}
+#endif
+
+#if HMM_BATCH32
 /* Scan a single outlier across 32 columns instead of padding a target batch.
  * H carries the best transition to the next diagonal match. Fold gap return
  * costs into I and D, as in batch32. Only supports_narrow() models enter. */
@@ -1475,19 +1585,6 @@ static inline void advance_band(Band32* band, __m512i divisor, __m512i width,
     *right = _mm512_min_epu16(band->limit, _mm512_add_epi16(band->center, width));
 }
 
-static inline void band_union(int i, int L, int shortest, int longest, int bw,
-                              int* lo, int* hi) {
-    /* The unrounded center is linear in target length, so its extrema
-     * are at the endpoints. Flooring the two terms separately can move
-     * a center by one relative to floor(sum). */
-    int a = i * shortest / L + (longest - shortest) / 2;
-    int b = i * longest / L;
-    *lo = (a < b ? a : b) - bw - 1;
-    *hi = (a > b ? a : b) + bw + 1;
-    if (*lo < 1) *lo = 1;
-    if (*hi > longest) *hi = longest;
-}
-
 /* Scores 0..255 are represented as signed bytes -128..127.
  * Negative paths cannot beat a local restart. Any lane reaching the
  * upper limit is recomputed independently, including exact ties. */
@@ -1665,8 +1762,10 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
     /* Align each row to 64 bytes. The 16-lane path reuses two pairs of
      * adjacent AVX2 rows, so no separate wide workspace is needed. */
     const size_t stride = ((size_t)ws_T + 1) & ~(size_t)1;
-#if HMM_BATCH32
+#if HMM_BATCH32 || !HMM_VBMI_LOOKUP
     const int narrow = !center_recurrence && supports_narrow(insert_emit, transitions);
+#endif
+#if HMM_BATCH32
     /* All folded transition costs must fit a signed byte. */
     const int lanes = narrow && transitions[1]-1+transitions[3] >= INT8_MIN &&
         transitions[2]+transitions[5] >= INT8_MIN && transitions[4]-1 >= INT8_MIN &&
@@ -1773,6 +1872,21 @@ static void batch_hmm_viterbi_multipair_avx2_impl(
                             memcpy(out_scores+g, tail_scores, count * sizeof(int32_t));
                     }
                     g += count;
+                }
+            }
+#endif
+#if !HMM_VBMI_LOOKUP
+            if (narrow && L > 50 && L <= INT16_MAX) {
+                for (; g + 16 <= run_end; g += 16) {
+                    const uint8_t* tgt[16];
+                    int32_t tlens[16];
+                    for (int l = 0; l < 16; ++l) {
+                        int ti = pairs[(g+l)*2+1];
+                        tgt[l] = target_flat + target_offsets[ti];
+                        tlens[l] = target_lengths[ti];
+                    }
+                    if (!hmm_viterbi_words_avx2(emit, transitions, L, tgt, tlens, band_width,
+                                                 Mp, Ip, (uint8_t*)pack, out_scores+g)) break;
                 }
             }
 #endif
