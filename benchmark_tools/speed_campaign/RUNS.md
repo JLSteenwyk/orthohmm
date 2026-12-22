@@ -5150,3 +5150,138 @@ not from the total for all four. Do not drop any pass without verifying
 identical partitions and graph updates. Audit 101331 reproduced the
 same 16 comparisons and scientific files. Updated benchmark suite
 101332/33 passed on both builds (187 tests and 99 subtests each).
+
+## Exact Leiden clustering (2026-12-22)
+
+Hypothesis: native build choices dominate repeated optimization, with
+additional avoidable endpoint conversion at the Python igraph boundary.
+Keep all four high-sensitivity CPM passes in order; no component splits,
+warm starts, early convergence or iteration changes. In particular the
+third graph replaces singleton edges with profile edges and cannot use
+the second partition as its result.
+
+### Builds and controls
+
+A: 947c8de1 (expand33) and the installed Linux PyPI leidenalg 0.11.0.
+B: 099b4f7a (view34) with the release wheel built using e5c44d89;
+the latter adds the build helper, docs and tests, not inference changes.
+Both Python igraph and its C core reported 1.0.0; Python 3.10. The
+three native search kernels had identical digests across application
+builds. Stock and local release _c_leiden.abi3.so SHA256 respectively:
+
+- cd22f76ac006ec5273b8177f0f1326019c0e750450114f727f552bce9e44bc7d
+- 194d0b064503655b77cd8eb18c183807371a1efbbe650dc86493f6c22ad44c36
+
+Build B with python scripts/build_leiden_wheel.py --jobs 12 in an
+isolated Linux build environment (101746: GCC/G++ 13.3.0, CMake 3.31.10,
+CMAKE_GENERATOR=Ninja); install the resulting wheel with pip --no-deps
+--target DIR and prepend DIR to PYTHONPATH for this arm only. Helper
+pins three source archive digests, links the two native libraries
+statically with CMake Release, no fast math. No copies of upstream
+libraries in Git. Original pilot used a full libleidenalg git history
+(101714/16); shallow tag failed version detection (101715). The helper
+uses the commit archive's exported version instead. Rebuilt extension
+matched pilot byte for byte. These controls test complete builds, not
+the effect of any one compiler flag. Stock packages may differ elsewhere.
+
+Initial check 101719/20: identical application with stock then local
+release, 14.111 to 5.484 s across four calls. Not pooled with the later
+paired trials. 101727/28/31: on leiden-97511 timing graph construction
+from the same ordered arrays, int64 casting or passing the complete
+two-column memoryview did not clearly help. Zipping iterators over
+one-dimensional native integer memoryviews avoided the temporary matrix
+and NumPy scalars (~0.12 vs 0.45 s process time, 101731); zipping full
+Python lists added allocation. Kept views over the original numeric
+columns, with length/shape checks and non-native endpoint fallback.
+Passing a float64 view preserves weight order.
+
+### Isolated single-graph checks
+
+leiden_replays.tsv: leiden_trial.py --trial BUILD/orthohmm/externals.py
+GRAPH OUT with pinned physical core, 6 GiB, one thread. GRAPH:
+leiden-97511 (8) or leiden-97507 (12) as prepared by leiden_trial.py
+from the corresponding OrthoBench checkpoint. Times include the first
+igraph/leidenalg imports, clustering and cluster file output. Peak
+is process VmHWM, not whole-pipeline memory. Every file matched its
+reference partition hash. g34 are exploratory single runs, excluded.
+Other groups use two fresh children per arm; means in seconds:
+
+| Series | Proteomes | Change | Old | New | New / old |
+| --- | ---: | --- | ---: | ---: | ---: |
+| big34 | 8 | Both | 11.8373 | 3.3754 | 0.285 |
+| big34 | 12 | Both | 24.1786 | 6.0214 | 0.249 |
+| stream34 | 8 | Loader with release | 2.8568 | 2.4595 | 0.861 |
+| stream34 | 12 | Loader with release | 5.8706 | 4.814 | 0.820 |
+| stock34 | 8 | Loader with stock | 10.2127 | 9.8219 | 0.962 |
+
+These are initial graphs (595751 / 1803122 edges), not 8/12-proteome
+CLI comparisons. Median of two peaks fell 457336 to 407356 KiB for 12
+in big34. The small stock34 difference is not a general speed claim.
+Do not combine nonconcurrent series into an additive cost model.
+
+### Four-proteome CLI
+
+leiden_cli.tsv: profile_cli.py ARCHIVE sq34-ID 4 seq --cores 32,
+fresh directories, canonical order, through --stop infer on the shared
+Threadripper; 32 physical cores, 128 GiB. Initial one-minute load average
+43.5-55.0; other activity including tests on the host. 101747-52 AB BA
+AB, sequential. Three per arm; medians and adjacent paired B/A ratios.
+Leiden totals are per-run sums of the first two calls in clustering and
+last two in profile_expansion. They are nested, not additional time.
+
+| Metric | A | B | Paired B/A |
+| --- | ---: | ---: | ---: |
+| cli_wall_s | 39.9420 | 30.7017 | 0.789, 0.758, 0.783 |
+| cli_cpu_s | 586.8357 | 577.0067 | 0.979, 0.985, 0.983 |
+| peak_process_tree_rss_gib | 2.2107 | 2.2120 | 1.051, 0.999, 0.999 |
+| clustering_stage_s | 6.1285 | 1.9751 | 0.322, 0.320, 0.348 |
+| expansion_stage_s | 11.6924 | 6.6090 | 0.550, 0.585, 0.611 |
+| search_s | 18.8279 | 18.4928 | 1.056, 0.974, 0.982 |
+| pass1_s | 2.9581 | 0.9945 | 0.336, 0.334, 0.366 |
+| pass2_s | 2.8770 | 0.6587 | 0.228, 0.228, 0.244 |
+| pass3_s | 3.3014 | 0.7511 | 0.220, 0.228, 0.264 |
+| pass4_s | 3.3958 | 0.7396 | 0.213, 0.222, 0.253 |
+| leiden_total_s | 12.5213 | 3.1476 | 0.247, 0.251, 0.283 |
+
+All Leiden calls combined -74.9% (11.58-12.64 vs 3.13-3.27 s), Seq
+wall -23.1% (39.20-41.03 vs 30.29-32.39). Smaller aggregate CPU change
+(-1.7%) is consistent with serial clustering between parallel stages.
+Median sampled process-tree RSS +0.06%. Search now takes about 18.5 s
+and remains the largest stage. Development timings only, not a frozen
+comparison against OrthoFinder or a measure of full Phy speed.
+
+101769 verified manifests, CPU allocations, settings, non-overlap,
+panel_check.validate new-seq and compare_profiles --require-raw vs
+base-4-seq-raw: every run matched on 16 directed comparisons, 29041192
+candidate and raw scores, 1315469 significant hits, 1503542 expansion
+scores, 73266 genes, 35242 groups and 8 files. 101782 compared all
+runs including pilot vs sq34-101747 with --require-raw --require-leiden:
+same name table, source IDs, target IDs, weights, settings and exact
+cluster file at each pass (79054, 110023, 83679, 111201 edges).
+Verified the native extension digest from each trace.
+
+101774-76 leiden_stress.py: A, stock with new loader, release with new
+loader (Phy branch). Same ordered partition digest across 240 cases,
+including loops, ties, isolated vertices, empty graphs, auto and fixed
+resolution and three seeds. SHA256
+9c14bf8b9a5bd567cc017be1d44d9010c6ab9e270d90ba0d7e5713dc4ed3bf03.
+Research suite 101778/97/98: 189 tests and 99 subtests passed each.
+
+### Phy readback and tests
+
+101766/67 profile_cli.py ARCHIVE sm34-ID 3 phy --cores 4 (16 GiB)
+with release, e5c44d89 MAFFT auto vs base-3-phy-raw, then 2839892a
+--gene-strategy retree2 vs protected22-98074. Audit 101768 matched
+each to its own original strategy: 1458013 raw scores, 20495 hits,
+113078 expansion scores and all 1424 scientific files in panel_check
+(new-phy, excluding stages_wall_s), including alignments, species and
+gene trees, reconciliation outcomes and ortholog pairs. No inference
+about runtime from these two correctness runs.
+
+Clean make test.coverage CPU checkouts 101755 (e5c44d89, stock)
+and 101756 (2839892a, release): 2562/2565 unit and 21/21 integration
+tests passed; 6027/6531 and 6041/6546 lines covered. Three skips
+each for missing retained receipts, SIMD on the scalar checkout build
+and CUDA. Diagnostic CLI runs above used the native search kernels.
+For future frozen timings record which Leiden binary is in use; the
+version string alone cannot distinguish these configurations.

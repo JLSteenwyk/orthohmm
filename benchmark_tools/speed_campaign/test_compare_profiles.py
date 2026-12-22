@@ -60,6 +60,26 @@ class TestParity(unittest.TestCase):
     def test_complete(self):
         self.assertEqual(compare(self.left, self.right)["identical_files"], 20)
 
+    def test_leiden_requires_all_four_graphs_and_intermediate_partitions(self):
+        with self.assertRaisesRegex(ValueError, "four ordered"):
+            compare(self.left, self.right, require_leiden=True)
+        rows = [dict(stage="execute_leiden", seed=4, isolates=True, resolution=.1, seconds=1.,
+                     graph=dict(clusters=str(i), names="genes",
+                                columns=dict(sources="a", targets="b", weights="w")))
+                for i in range(4)]
+
+        def write(root):
+            (root / "trace/2.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+
+        write(self.left)
+        rows[2]["seconds"] = 2.
+        write(self.right)
+        compare(self.left, self.right, require_leiden=True)
+        rows[1]["graph"]["clusters"] = "different"
+        write(self.right)
+        with self.assertRaisesRegex(ValueError, "partition differs"):
+            compare(self.left, self.right, require_leiden=True)
+
     def test_raw_gate_and_drift_with_identical_normalized_arrays(self):
         with self.assertRaisesRegex(ValueError, "Missing raw"):
             compare(self.left,self.right,require_raw=True)

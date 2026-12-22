@@ -82,7 +82,27 @@ def sorted_hit_rows(root):
     return [(x.dtype.str, x[order].tobytes()) for x in arrays]
 
 
-def compare(left, right, allow_legacy=False, require_raw=False, *, sort_hits=False):
+def leiden_passes(root):
+    """Require four high-sensitivity passes, in order in the parent trace."""
+    passes = []
+    for path in (root / "trace").glob("*.jsonl"):
+        with path.open() as stream:
+            for row in map(json.loads, stream):
+                if row["stage"] == "execute_leiden":
+                    passes.append((path, row))
+    if len(passes) != 4 or len({path for path, _ in passes}) != 1:
+        raise ValueError("Expected four ordered Leiden passes")
+    result = []
+    for _, row in passes:
+        graph = row.get("graph", {})
+        if not (graph.get("clusters") and graph.get("names")
+                and set(graph.get("columns", {})) == {"sources", "targets", "weights"}):
+            raise ValueError("Missing Leiden graph evidence")
+        result.append((row["seed"], row["resolution"], row["isolates"], graph))
+    return result
+
+
+def compare(left, right, allow_legacy=False, require_raw=False, *, sort_hits=False, require_leiden=False):
     if left.samefile(right):
         raise ValueError("need distinct output directories")
     a, b = inspect(left), inspect(right)
@@ -100,6 +120,8 @@ def compare(left, right, allow_legacy=False, require_raw=False, *, sort_hits=Fal
         raise ValueError("missing expansion evidence")
     if expansion_checked and a["expansion"] != b["expansion"]:
         raise ValueError("expansion pairs or scores differ")
+    if require_leiden and leiden_passes(left) != leiden_passes(right):
+        raise ValueError("Leiden configuration, graph or partition differs")
     mismatched = [f for f in sorted(a["files"].keys() | b["files"].keys())
                   if a["files"].get(f) != b["files"].get(f)]
     reordered = []
@@ -124,8 +146,10 @@ if __name__ == "__main__":
     parser.add_argument("--allow-legacy", action="store_true",
                         help="Permit a partial comparison without expansion trace data")
     parser.add_argument("--require-raw", action="store_true", help="Require pre-normalization score digests")
+    parser.add_argument("--require-leiden", action="store_true",
+                        help="Compare all four high-sensitivity graphs and partitions")
     parser.add_argument("--sort-hits", action="store_true",
                         help="Allow only a joint permutation of the checkpoint hit rows")
     args = parser.parse_args()
     print(json.dumps(compare(args.reference, args.candidate, args.allow_legacy, args.require_raw,
-                             sort_hits=args.sort_hits), indent=2))
+                             sort_hits=args.sort_hits, require_leiden=args.require_leiden), indent=2))
