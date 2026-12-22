@@ -89,3 +89,41 @@ def test_scores_directions_and_reused_workspace(compiled, band, ties):
         assert left[p, :sizes[p]].tolist() == lseq
         assert right[p, :sizes[p]].tolist() == rseq
         assert left[p, sizes[p]] == right[p, sizes[p]] == 251
+
+
+@pytest.mark.parametrize("a_len,b_len,opening,extend,match", [
+    (95, 97, -12, -3, 3),
+    (96, 65, 0, 0, 0),
+    (97, 64, -128, -512, -127),  # boundary outside the narrow range
+    (97, 99, 300, 1, -128),  # internal positive gap overflow
+    (259, 260, -12, -3, 127),  # internal match overflow
+    (97, 96, -32768, 0, -128),
+])
+def test_diagonal_score_range_and_tails(compiled, a_len, b_len, opening, extend, match):
+    a = np.arange(a_len, dtype=np.uint8) % 20
+    b = np.arange(b_len, dtype=np.uint8) % 20
+    matrix = np.full((20, 20), match, dtype=np.int8)
+    if match == 3:
+        # Exercise all matrix regions and neutral unknown residues.
+        matrix[:] = np.random.default_rng(406).integers(-128, 128, matrix.shape, dtype=np.int8)
+        a[31::32], b[::33] = 255, 20
+    flat = np.concatenate((a, b))
+    lens = np.array([a_len, b_len], dtype=np.int32)
+    offsets = np.array([0, a_len], dtype=np.int64)
+    pairs = np.array([(0, 1), (1, 0)], dtype=np.int32)
+    width = a_len + b_len + 1
+    left = np.full((2, width), 252, dtype=np.uint8)
+    right = left.copy()
+    sizes = np.zeros(2, dtype=np.int32)
+    scores = np.zeros_like(sizes)
+    compiled.pair_align_set_num_threads(1)
+    compiled.batch_pair_align_c(flat.ctypes.data, offsets.ctypes.data, lens.ctypes.data,
+                                matrix.ctypes.data, opening, extend, pairs.ctypes.data, 2, 0,
+                                left.ctypes.data, right.ctypes.data, sizes.ctypes.data, width,
+                                scores.ctypes.data)
+    for p, (x, y) in enumerate(((a, b), (b, a))):
+        score, lseq, rseq = reference(x, y, matrix, opening, extend, 0)
+        assert scores[p] == score and sizes[p] == len(lseq)
+        assert left[p, :sizes[p]].tolist() == lseq
+        assert right[p, :sizes[p]].tolist() == rseq
+        assert left[p, sizes[p]] == right[p, sizes[p]] == 252

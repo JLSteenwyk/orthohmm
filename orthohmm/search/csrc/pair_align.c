@@ -58,6 +58,93 @@ static inline int64_t diag_base(int32_t d, int32_t la, int32_t lb) {
     return triangle(d) - triangle(d-la-1) - triangle(d-lb-1) - (d > la ? d-la : 0);
 }
 
+#if defined(__AVX512VBMI__)
+/* The low seven bits select one of 128 matrix entries. Bits 7 and 8
+ * select the table pair. Only the low byte of each word is a score. */
+static inline __m512i substitution_words(__m256i a, __m256i b, const __m512i table[7]) {
+    const __m512i twenty = _mm512_set1_epi16(20);
+    __m512i x = _mm512_cvtepu8_epi16(a);
+    __m512i y = _mm512_cvtepu8_epi16(b);
+    __mmask32 known = _mm512_cmplt_epi16_mask(_mm512_max_epi16(x, y), twenty);
+    __m512i idx = _mm512_add_epi16(_mm512_mullo_epi16(x, twenty), y);
+    __m512i low = _mm512_permutex2var_epi8(table[0], idx, table[1]);
+    __m512i mid = _mm512_permutex2var_epi8(table[2], idx, table[3]);
+    __m512i high = _mm512_permutex2var_epi8(table[4], idx, table[5]);
+    __m512i tail = _mm512_permutexvar_epi8(idx, table[6]);
+    __mmask32 odd = _mm512_test_epi16_mask(idx, _mm512_set1_epi16(128));
+    __mmask32 half = _mm512_test_epi16_mask(idx, _mm512_set1_epi16(256));
+    __m512i pick = _mm512_mask_blend_epi16(half, _mm512_mask_blend_epi16(odd, low, mid),
+                                                 _mm512_mask_blend_epi16(odd, high, tail));
+    return _mm512_maskz_srai_epi16(known, _mm512_slli_epi16(pick, 8), 8);
+}
+
+/* Return false to rebuild the complete traceback at full precision.
+ * An underflowing alternative cannot win against a representable score
+ * above INT16_MIN. Any winning score at either limit triggers a retry. */
+static int fill_diagonal_words(
+    const uint8_t* a, int32_t la, const uint8_t* b, int32_t lb,
+    const int8_t* matrix, int32_t gap_open, int32_t gap_extend,
+    int32_t* workspace, uint8_t* tb, int32_t* result
+) {
+    if (gap_open < INT16_MIN || gap_open > INT16_MAX ||
+        gap_extend < INT16_MIN || gap_extend > INT16_MAX) return 0;
+    int64_t last = gap_open + (int64_t)((la > lb ? la : lb)-1)*gap_extend;
+    if (last < INT16_MIN || last > INT16_MAX) return 0;
+    const __m512i opening = _mm512_set1_epi16(gap_open);
+    const __m512i extend = _mm512_set1_epi16(gap_extend);
+    const __m256i rev = _mm256_set_epi8(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,
+                                        16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31);
+    __m512i table[7];
+    for (int i = 0; i < 6; ++i) table[i] = _mm512_loadu_si512(matrix + i*64);
+    table[6] = _mm512_maskz_loadu_epi8(0xffff, matrix + 384);
+    int16_t* prev = (int16_t*)workspace;
+    int16_t* curr = prev + lb + 1;
+    uint8_t* above = tb;
+    prev[0] = 0;
+    tb[0] = TB_STOP;
+    __m512i extremes = _mm512_setzero_si512();
+    for (int32_t d = 1; d <= la + lb; ++d) {
+        uint8_t* dirs = tb + diag_base(d, la, lb);
+        int32_t lo = d > la ? d-la : 1;
+        for (int32_t j = d > lb ? lb : d-1; j >= lo; j -= 32) {
+            /* Reverse only the valid prefix of a short diagonal. */
+            int k = j-lo >= 31 ? j-31 : lo;
+            int n = j-k+1;
+            __mmask32 valid = UINT32_MAX >> (32-n);
+            __m256i order = _mm256_sub_epi8(rev, _mm256_set1_epi8(32-n));
+            __m256i x = _mm256_permutexvar_epi8(order, _mm256_maskz_loadu_epi8(valid, a+(d-j-1)));
+            __m256i y = _mm256_maskz_loadu_epi8(valid, b+k-1);
+            __m512i sub = substitution_words(x, y, table);
+            __m512i best = _mm512_adds_epi16(_mm512_maskz_loadu_epi16(valid, curr+k-1), sub);
+            __mmask32 u = _mm256_cmpeq_epi8_mask(_mm256_maskz_loadu_epi8(valid, above+k),
+                                                  _mm256_set1_epi8(TB_UP));
+            __mmask32 l = _mm256_cmpeq_epi8_mask(_mm256_maskz_loadu_epi8(valid, above+k-1),
+                                                  _mm256_set1_epi8(TB_LEFT));
+            __m512i up = _mm512_adds_epi16(_mm512_maskz_loadu_epi16(valid, prev+k),
+                                           _mm512_mask_blend_epi16(u, opening, extend));
+            __m512i left = _mm512_adds_epi16(_mm512_maskz_loadu_epi16(valid, prev+k-1),
+                                             _mm512_mask_blend_epi16(l, opening, extend));
+            __m256i dir = _mm256_mask_blend_epi8(_mm512_cmpgt_epi16_mask(up, best),
+                                                 _mm256_set1_epi8(TB_DIAG), _mm256_set1_epi8(TB_UP));
+            best = _mm512_max_epi16(best, up);
+            dir = _mm256_mask_mov_epi8(dir, _mm512_cmpgt_epi16_mask(left, best), _mm256_set1_epi8(TB_LEFT));
+            best = _mm512_max_epi16(best, left);
+            extremes = _mm512_max_epu16(extremes, _mm512_abs_epi16(best));
+            _mm512_mask_storeu_epi16(curr+k, valid, best);
+            _mm256_mask_storeu_epi8(dirs+k, valid, dir);
+        }
+        if (d <= la) { curr[0] = gap_open + (d-1)*gap_extend; dirs[0] = TB_UP; }
+        if (d <= lb) { curr[d] = gap_open + (d-1)*gap_extend; dirs[d] = TB_LEFT; }
+        int16_t* swap = prev;
+        prev = curr;
+        curr = swap;
+        above = dirs;
+    }
+    *result = prev[lb];
+    return !_mm512_cmpge_epu16_mask(extremes, _mm512_set1_epi16(INT16_MAX));
+}
+#endif
+
 static int32_t fill_diagonals(
     const uint8_t* a, int32_t la, const uint8_t* b, int32_t lb,
     const int8_t* matrix, int32_t gap_open, int32_t gap_extend,
@@ -233,8 +320,13 @@ static int32_t pair_align_one(
     int32_t score;
 #if PA_DIAGONALS
     int diagonal = band_width <= 0 && la >= 64 && lb >= 64 && la < INT32_MAX-lb;
-    if (diagonal)
-        score = fill_diagonals(seq_a, la, seq_b, lb, sub_matrix, gap_open, gap_extend, score_ws, tb_ws);
+    if (diagonal) {
+#if defined(__AVX512VBMI__)
+        if (!fill_diagonal_words(seq_a, la, seq_b, lb, sub_matrix, gap_open, gap_extend,
+                                 score_ws, tb_ws, &score))
+#endif
+            score = fill_diagonals(seq_a, la, seq_b, lb, sub_matrix, gap_open, gap_extend, score_ws, tb_ws);
+    }
     else
 #endif
         score = fill_rows(seq_a, la, seq_b, lb, sub_matrix, gap_open, gap_extend, band_width, score_ws, tb_ws);

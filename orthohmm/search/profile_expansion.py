@@ -6,6 +6,7 @@ import multiprocessing
 import os
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, ThreadPoolExecutor, wait
 from dataclasses import dataclass
+from queue import SimpleQueue
 from typing import Collection, Mapping, Sequence
 
 import numpy as np
@@ -18,7 +19,7 @@ from .matrices import (
     get_ka_params,
     get_matrix,
 )
-from .msa_profile import MSAProfile, _build_profile_worker, _decode_sequence
+from .msa_profile import MSAProfile, _build_profile_batch, _build_profile_worker, _decode_sequence
 from .msa_center_star import validate_profile_projection_policy, validate_profile_projection_combination
 from .sequence_weights import validate_profile_sequence_weighting
 from .prefilter import prefilter_candidates
@@ -101,6 +102,22 @@ def load_global_sequence_database(
     return SpeciesSequences("all_genes", ids, flat, offsets, lengths)
 
 
+def _profile_batches(tasks, limit):
+    """Bound per-submission serialization; keep large families on their own."""
+    batch = []
+    residues = 0
+    for task in tasks:
+        size = sum(map(len, task[2]))
+        if batch and (len(batch) >= limit or residues + size > 16384):
+            yield batch
+            batch = []
+            residues = 0
+        batch.append(task)
+        residues += size
+    if batch:
+        yield batch
+
+
 def _execute_profile_build_tasks(tasks, task_count: int, cpu: int):
     """Build a bounded stream of profiles serially or with spawn workers."""
     task_iter = iter(tasks)
@@ -119,23 +136,25 @@ def _execute_profile_build_tasks(tasks, task_count: int, cpu: int):
         max_workers=workers,
         mp_context=context,
     ) as executor:
-        pending = {
-            executor.submit(_build_profile_worker, next(task_iter))
-            for _ in range(min(max_pending, task_count))
-        }
-        while pending:
-            completed, pending = wait(
-                pending, return_when=FIRST_COMPLETED
-            )
-            for future in completed:
-                cluster_id, profile = future.result()
+        # Only the parent touches this queue. Waiting on every outstanding
+        # future after each completion repeatedly locks the whole pool.
+        completed = SimpleQueue()
+        limit = min(8, max(1, task_count // (4 * workers)))
+        batches = _profile_batches(task_iter, limit)
+        pending = 0
+        while True:
+            while pending < max_pending:
+                batch = next(batches, None)
+                if batch is None:
+                    break
+                executor.submit(_build_profile_batch, batch).add_done_callback(completed.put)
+                pending += 1
+            if not pending:
+                break
+            for cluster_id, profile in completed.get().result():
                 if profile is not None:
                     profiles[cluster_id] = profile
-                try:
-                    task = next(task_iter)
-                except StopIteration:
-                    continue
-                pending.add(executor.submit(_build_profile_worker, task))
+            pending -= 1
     return profiles
 
 
