@@ -5285,3 +5285,53 @@ each for missing retained receipts, SIMD on the scalar checkout build
 and CUDA. Diagnostic CLI runs above used the native search kernels.
 For future frozen timings record which Leiden binary is in use; the
 version string alone cannot distinguish these configurations.
+
+## Four-way timing panel dispatch (2026-12-22)
+
+Started the requested 36 measurements. This is a dispatch record, not
+a completed comparison. Frozen research c86e4b8f in head35/research,
+application e5c44d89 from a clean detached worktree, native build via
+setup.py build_py --build-lib head35/new. Added the 101746 release
+Leiden wheel with pip --no-index --no-deps --target head35/new.
+All CPU search kernels match view34, width 64 verified (reference 8).
+OrthoFinder --version v3.1.5. Local workflow suite 193 passed and 99
+subtests passed. All following paths are relative to speed_20261221.
+
+    export PYTHONPATH="$PWD/head35/research"
+    TOOLS="$PYTHONPATH/benchmark_tools/speed_campaign"
+    python "$TOOLS/panel_queue.py" prepare head35/panel "$ARCHIVE" base head35/new "$OF" --head-to-head --references .
+    python "$TOOLS/panel_queue.py" dispatch head35/panel
+    python "$TOOLS/panel_queue.py" dispatch head35/panel --submit
+
+Freeze SHA256 a42b5fcfedfd5ba7d7b9b68aaf58e66b5049d3401496bda7f28007b4e73ba8f7.
+Pre-optimization canonical references (376c0a70, MAFFT auto) checked
+before dispatch. Seq seed counts 35242/58278/62885; Phy final counts
+35560/56918/59770. The four-proteome seeds match base-4-seq-raw
+exactly. Each run has a fresh directory, no scientific cache, 32
+physical cores, 128 GiB and a single job dependency chain. All 36
+receipts have the same freeze. new = OrthoHMM2; of = OrthoFinder.
+
+| Block | Proteomes | Methods and Slurm jobs in launch order |
+| --- | ---: | --- |
+| 1 | 4 | new-seq 101903, of-seq 101904, new-phy 101905, of-phy 101906 |
+| 1 | 8 | of-seq 101907, of-phy 101908, new-seq 101909, new-phy 101910 |
+| 1 | 12 | of-phy 101911, new-phy 101912, of-seq 101913, new-seq 101914 |
+| 2 | 8 | of-phy 101915, new-phy 101916, of-seq 101917, new-seq 101918 |
+| 2 | 12 | new-phy 101919, new-seq 101920, of-phy 101921, of-seq 101922 |
+| 2 | 4 | of-seq 101923, of-phy 101924, new-seq 101925, new-phy 101926 |
+| 3 | 12 | new-seq 101927, of-seq 101928, new-phy 101929, of-phy 101930 |
+| 3 | 4 | of-phy 101931, new-phy 101932, of-seq 101933, new-seq 101934 |
+| 3 | 8 | new-phy 101935, new-seq 101936, of-phy 101937, of-seq 101938 |
+
+101903 passed validation and the baseline comparison (eight identical
+scientific files). Do not report single runs as speed estimates.
+101939 follows successful completion of 101938, running
+panel_design.py --summarize ARCHIVE ROOT, stdout to
+head35/panel/report-101939.json and stderr to jobs/101939.log.
+Require successful job exit and JSON with three sizes, four methods
+and all three blocks before interpreting. Inspect every stability.json
+and the readback for prediction drift, including differences that do
+not affect membership. If a job fails, review jobs/JOB.log and native.log
+and preserve the ledger; after dependent jobs are terminal, use the
+explicit retry procedure from the frozen checkout and submit a new
+readback after the last successful dependency.
