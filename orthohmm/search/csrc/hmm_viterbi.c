@@ -1262,12 +1262,12 @@ static int supports_narrow(const int8_t* insert, const int32_t* tr) {
     return 1;
 }
 
-static inline void band_union(int i, int L, int shortest, int longest, int bw,
+static inline void band_union(int i, int L, int shortest, int longest, int bw, int pad,
                               int* lo, int* hi) {
     /* The unrounded center is linear in target length, so its extrema
      * are at the endpoints. Flooring the two terms separately can move
      * a center by one relative to floor(sum). */
-    int a = i * shortest / L + (longest - shortest) / 2;
+    int a = i * shortest / L + pad;
     int b = i * longest / L;
     *lo = (a < b ? a : b) - bw - 1;
     *hi = (a > b ? a : b) + bw + 1;
@@ -1335,7 +1335,7 @@ static int hmm_viterbi_words_avx2(
         __m256i left = _mm256_max_epu16(first, _mm256_subs_epu16(center, width));
         __m256i right = _mm256_min_epu16(limit, _mm256_add_epi16(center, width));
         int lo, hi;
-        band_union(i, L, shortest, longest, bw, &lo, &hi);
+        band_union(i, L, shortest, longest, bw, (longest - shortest) / 2, &lo, &hi);
         const int8_t* row = emit + (i-1)*20;
         const __m128i low = _mm_loadu_si128((const __m128i*)row);
         int32_t last;
@@ -1447,9 +1447,10 @@ static int32_t hmm_viterbi_columns(
 
 enum { MAX_PLANNED_TARGETS = 256 };
 
-/* Centered targets have an average band spread of about one quarter
- * of their length spread (mean |i/L - 1/2|). Costs are in units of
- * half a column. The plan changes grouping, never the per-pair band. */
+/* Centering once leaves a mean spread of |i/L - 1/2| times the length
+ * spread, about one quarter. Byte batches can recenter during scoring:
+ * estimate six blocks, between the short and long profile cases. Costs
+ * are in half columns. The plan changes grouping, never per-pair bands. */
 static void plan_batches(const int32_t* pairs, const int32_t* lengths,
                          int n, int bw, int lanes, uint8_t* plan) {
     int64_t cost[MAX_PLANNED_TARGETS + 1];
@@ -1464,7 +1465,8 @@ static void plan_batches(const int32_t* pairs, const int32_t* lengths,
         plan[i] = 1;
         for (int j = i+1; j < n && j < i+lanes; ++j) {
             int64_t last = lengths[pairs[2*j+1]];
-            int64_t value = cost[j+1] + (last - first)/2 + 4LL*bw + 2;
+            int divisor = j-i >= 32 ? 12 : 2;
+            int64_t value = cost[j+1] + (last - first)/divisor + 4LL*bw + 2;
             if (value <= best) {
                 best = value;
                 plan[i] = j-i+1;
@@ -1481,7 +1483,9 @@ static inline void pack_target_columns(
     const uint8_t* const targets[32], const int32_t lens[32],
     int32_t shortest, int32_t longest, const uint16_t pad[32], __m256i* packed
 ) {
-    const int common_start = (longest - shortest) / 2;
+    int common_start = 0;
+    for (int l = 0; l < 32; ++l)
+        common_start = max2(common_start, pad[l]);
     int32_t base = 0;
     for (; base + 16 <= longest; base += 16) {
         __m256i rows[16], next[16];
@@ -1552,11 +1556,11 @@ typedef struct {
 
 static inline Band32 prepare_band(
     const uint8_t* const targets[32], const int32_t lens[32], int32_t L,
-    int32_t shortest, int32_t longest, __m256i* packed
+    int32_t shortest, int32_t longest, __m256i* packed, int blocks
 ) {
     _Alignas(64) uint16_t pad[32], ends[32], quotients[32], remainders[32];
     for (int l = 0; l < 32; l++) {
-        pad[l] = (longest - lens[l]) / 2;
+        pad[l] = (longest - lens[l]) / (2*blocks);
         ends[l] = pad[l] + lens[l];
         quotients[l] = lens[l] / L;
         remainders[l] = lens[l] % L;
@@ -1585,6 +1589,47 @@ static inline void advance_band(Band32* band, __m512i divisor, __m512i width,
     *right = _mm512_min_epu16(band->limit, _mm512_add_epi16(band->center, width));
 }
 
+/* At the midpoint x of each row block, pad each target by floor(x*(Tmax-T)).
+ * As x advances, all lanes move right or stay put. Shift the letters and
+ * live DP columns in place, from right to left, one bit of the distance
+ * at a time. A target's own coordinates and band never change. */
+static void recenter_bytes(Band32 bands[2], const int32_t lens[64], int longest,
+                           int shortest, int block, int blocks, int lo, int hi,
+                           __m512i* H, __m512i* D, __m512i* packed) {
+    __m512i shift[2];
+    for (int h = 0; h < 2; ++h) {
+        _Alignas(64) uint16_t first[32];
+        for (int l = 0; l < 32; ++l)
+            first[l] = 1 + (longest - lens[32*h+l]) * (2*block+1) / (2*blocks);
+        __m512i next = _mm512_load_si512(first);
+        shift[h] = _mm512_sub_epi16(next, bands[h].first);
+        bands[h].first = next;
+        bands[h].limit = _mm512_add_epi16(bands[h].limit, shift[h]);
+        bands[h].center = _mm512_add_epi16(bands[h].center, shift[h]);
+    }
+    const int max_shift = (longest - shortest + blocks-1) / blocks;
+    const __m512i zero = _mm512_set1_epi8(INT8_MIN);
+    for (int bit = 1; bit <= max_shift; bit *= 2) {
+        __m512i mask = _mm512_set1_epi16(bit);
+        __mmask64 lanes = _mm512_test_epi16_mask(shift[0], mask) |
+                          ((uint64_t)_mm512_test_epi16_mask(shift[1], mask) << 32);
+        if (!lanes) continue;
+        hi = hi + bit < longest ? hi + bit : longest;
+        int j = hi;
+        for (; j >= lo + bit; --j) {
+            _mm512_mask_storeu_epi8(H+j, lanes, H[j-bit]);
+            _mm512_mask_storeu_epi8(D+j, lanes, D[j-bit]);
+        }
+        for (; j >= lo; --j) {
+            _mm512_mask_storeu_epi8(H+j, lanes, zero);
+            _mm512_mask_storeu_epi8(D+j, lanes, zero);
+        }
+        /* No lane reads a letter left of its previous band again. */
+        for (j = longest-1; j >= lo-1 + bit; --j)
+            _mm512_mask_storeu_epi8(packed+j, lanes, packed[j-bit]);
+    }
+}
+
 /* Scores 0..255 are represented as signed bytes -128..127.
  * Negative paths cannot beat a local restart. Any lane reaching the
  * upper limit is recomputed independently, including exact ties. */
@@ -1597,8 +1642,11 @@ static int hmm_viterbi_batch64(
     __m256i* lower = (__m256i*)H;
     __m256i* upper = (__m256i*)D;
     Band32 bands[2];
-    bands[0] = prepare_band(targets, lens, L, shortest, longest, lower);
-    bands[1] = prepare_band(targets+32, lens+32, L, shortest, longest, upper);
+    /* Amortize relocation over enough rows and skipped columns. */
+    const int blocks = L < 80 || longest-shortest < 48 || bw >= longest ? 1 :
+                       L < 320 ? 4 : 8;
+    bands[0] = prepare_band(targets, lens, L, shortest, longest, lower, blocks);
+    bands[1] = prepare_band(targets+32, lens+32, L, shortest, longest, upper, blocks);
     for (int j = 0; j < longest; ++j)
         packed[j] = _mm512_inserti64x4(_mm512_castsi256_si512(lower[j]), upper[j], 1);
     const __m512i zero = _mm512_set1_epi8(INT8_MIN);
@@ -1609,12 +1657,19 @@ static int hmm_viterbi_batch64(
     memset(H, 0x80, (longest+1)*sizeof(*H));
     memset(D, 0x80, (longest+1)*sizeof(*D));
     __m512i best = zero;
+    int block = 0, last_row = L / blocks, pad = (longest - shortest) / (2*blocks);
+    int lo = 1, hi = 0;
     for (int i = 1; i <= L; ++i) {
+        if (i > last_row) {
+            ++block;
+            recenter_bytes(bands, lens, longest, shortest, block, blocks, lo, hi, H, D, packed);
+            last_row = (block+1) * L / blocks;
+            pad = (longest - shortest) * (2*block+1) / (2*blocks);
+        }
         __m512i left[2], right[2];
         for (int h = 0; h < 2; ++h)
             advance_band(&bands[h], divisor, width, &left[h], &right[h]);
-        int lo, hi;
-        band_union(i, L, shortest, longest, bw, &lo, &hi);
+        band_union(i, L, shortest, longest, bw, pad, &lo, &hi);
         const __m512i table = _mm512_maskz_loadu_epi8((1u<<20)-1, match_emit + (size_t)(i-1)*20);
         __m512i diagonal = H[lo-1], insertion = zero;
         H[lo-1] = zero;
@@ -1668,7 +1723,7 @@ static int hmm_viterbi_batch32(
     const uint8_t* const targets[32], const int32_t lens[32], int shortest, int longest,
     int bw, __m512i* H, __m512i* D, __m256i* packed, int32_t* scores
 ) {
-    Band32 band = prepare_band(targets, lens, L, shortest, longest, packed);
+    Band32 band = prepare_band(targets, lens, L, shortest, longest, packed, 1);
     const __m512i zero = _mm512_setzero_si512();
     /* Carry I and D with their return-to-match costs already included.
      * A combined penalty below INT16_MIN cannot beat the local restart
@@ -1684,7 +1739,7 @@ static int hmm_viterbi_batch32(
         __m512i left, right;
         advance_band(&band, divisor, width, &left, &right);
         int lo, hi;
-        band_union(i, L, shortest, longest, bw, &lo, &hi);
+        band_union(i, L, shortest, longest, bw, (longest - shortest) / 2, &lo, &hi);
         const __m512i table = _mm512_maskz_loadu_epi8((1u<<20)-1, match_emit + (size_t)(i-1)*20);
         __m512i diagonal = H[lo-1], insertion = zero;
         H[lo-1] = zero;
