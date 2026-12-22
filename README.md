@@ -60,7 +60,8 @@ use scalar scoring. Rebuild on the destination machine or use a baseline
 build when moving between CPUs with different instruction sets.
 
 The k-mer prefilter ranks candidates by ungapped extension on three
-diagonals. AVX-512 VBMI and BW builds can score 64 targets together.
+diagonals. AVX-512 VBMI and BW builds can score 64 targets together;
+AVX2 builds without those instructions can score 32.
 Shorter targets of similar length share a padded buffer of at most
 132 KiB per worker. If that buffer is unavailable, the prefilter scores
 those targets individually. Batching changes neither the candidate

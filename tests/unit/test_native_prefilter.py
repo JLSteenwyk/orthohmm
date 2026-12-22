@@ -1,6 +1,7 @@
 """Verify individual extension scores even when a ranking would be unchanged."""
 import ctypes
 from pathlib import Path
+import platform
 import shutil
 import subprocess
 import sys
@@ -13,7 +14,7 @@ from orthohmm.search import engine, prefilter
 from orthohmm.search.sequences import SpeciesSequences
 
 
-@pytest.fixture(scope="module", params=["portable", "native"])
+@pytest.fixture(scope="module", params=["portable", "native", "no_avx512"])
 def compiled(tmp_path_factory, request):
     compiler = shutil.which("gcc")
     if sys.platform != "linux" or compiler is None:
@@ -39,6 +40,12 @@ def compiled(tmp_path_factory, request):
     }
     """
     flags = ["-march=native"] if request.param == "native" else []
+    if request.param == "no_avx512":
+        if platform.machine() != "x86_64":
+            pytest.skip("AVX2 comparison requires an x86 host")
+        # Keep the host's capabilities but exercise the AVX2 fallback
+        # even on systems that normally select the wider kernel.
+        flags = ["-march=native", "-mno-avx512f"]
     subprocess.run([compiler, "-O3", *flags, "-shared", "-fPIC", "-fopenmp", "-I", str(directory),
                     "-x", "c", "-", "-o", str(output)], input=wrapper, text=True, check=True)
     return output
@@ -235,7 +242,7 @@ def test_batched_extension_matches_ordered_scores(native_filter, threads, cap):
         np.testing.assert_array_equal(ids[offsets[i]:offsets[i+1]], expected[:cap])
 
 
-@pytest.mark.parametrize("count", [23, 24, 63, 64, 65])
+@pytest.mark.parametrize("count", [11, 12, 23, 24, 31, 32, 33, 63, 64, 65])
 def test_short_target_padding_and_optional_workspace(native_filter, count):
     rng = np.random.default_rng(921)
     query = rng.integers(0, 20, 257, dtype=np.uint8)
