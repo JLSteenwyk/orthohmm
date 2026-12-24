@@ -2,7 +2,7 @@ About
 =====
 
 **Ortho**\logy inference using **H**\idden **M**\arkov **M**\odels (**OrthoHMM**) was developed as
-part of `Jacob L. Steenwyk <https://jlsteenwyk.github.io/>`_'s post-doctoral work. 
+part of `Jacob L. Steenwyk <https://jlsteenwyk.com/>`_'s post-doctoral work. 
 
 Inferring orthology (shared ancestry through speciation rather than duplication) is a major challenge in bioinformatics.
 This challenge is exacerbated when sequence divergence is high -- for example, among organisms that
@@ -26,7 +26,7 @@ and uncertainty estimates.
 The Developers
 --------------
 
-OrthoHMM is developed and maintained by `Jacob L. Steenwyk <https://jlsteenwyk.github.io/>`_
+OrthoHMM is developed and maintained by `Jacob L. Steenwyk <https://jlsteenwyk.com/>`_
 and `Thomas J. Buida III <http://tjbiii.com/>`__.
 
 |
@@ -35,9 +35,10 @@ and `Thomas J. Buida III <http://tjbiii.com/>`__.
 
 |GoogleScholarSteenwyk| |GitHubSteenwyk| |BlueSkySteenwyk| |TwitterSteenwyk| 
 
-`Jacob L. Steenwyk <https://jlsteenwyk.github.io/>`_ is a Howard Hughes Medical Institute
-awardee of the Life Science Research Foundation at the University of California, Berkeley.
-Find out more information at his `personal website <http://jlsteenwyk.github.io/>`__.
+`Jacob L. Steenwyk <https://jlsteenwyk.com/>`__ is an independent researcher. An
+evolutionary biologist and bioinformatician, Steenwyk studies genome evolution, evaluates
+AI for science and builds open-source research tools. Find publications, software and contact details on the
+`Steenwyk website <https://jlsteenwyk.com/>`__.
 
 .. |JLSteenwyk| image:: ../_static/img/Steenwyk.jpg 
    :width: 35%
@@ -102,7 +103,7 @@ More Team Members
 and Professor of Molecular and Cell Biology at the University of California, Berkeley.
 Find out more information at her `laboratory’s website <https://kinglab.berkeley.edu/>`__.
 
-.. |NKing| image:: ../_static/img/Nking.jpg
+.. |NKing| image:: ../_static/img/nicole_king.jpg
    :width: 35%
 
 .. |GoogleScholarKing| image:: ../_static/img/GoogleScholar.png
@@ -115,14 +116,14 @@ Find out more information at her `laboratory’s website <https://kinglab.berkel
 
 |GoogleScholarRokas| |TwitterRokas| 
 
-`Antonis Rokas <https://as.vanderbilt.edu/rokaslab/>`_ is the Cornelius Vanderbilt Chair in 
+`Antonis Rokas <https://lab.vanderbilt.edu/rokaslab/>`_ is the Cornelius Vanderbilt Chair in 
 Biological Sciences and Director of the `Evolutionary Studies Initiative 
 <https://www.vanderbilt.edu/evolution/>`_ at `Vanderbilt University <https://www.vanderbilt.edu/>`_.
 Research in his laboratory focuses on the study of the DNA record to gain insight into the patterns and 
 processes of evolution. Using a combination of computational and experimental approaches, his lab’s current
 research aims to understand the molecular foundations of the fungal lifestyle, the reconstruction of the
 tree of life, and the evolution of human pregnancy. Find out more information at his 
-`laboratory’s website <https://as.vanderbilt.edu/rokaslab/>`__.
+`laboratory’s website <https://lab.vanderbilt.edu/rokaslab/>`__.
 
 .. |ARokas| image:: ../_static/img/Rokas.jpeg
    :width: 35%
