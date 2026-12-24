@@ -17,11 +17,11 @@ from __future__ import annotations
 
 import ctypes
 from pathlib import Path as _Path
-from typing import List, Optional, Tuple
+from typing import List, Optional
 
 import numpy as np
 
-from .matrices import FULL_CHAR_TO_IDX
+from .sequences import encode_sequence as _encode_sequence
 
 
 _pa_lib = None
@@ -75,14 +75,6 @@ def _load_pair_align():
     lib.pair_align_set_num_threads.argtypes = [ctypes.c_int32]
     _pa_lib = lib
     return _pa_lib
-
-
-def _encode_sequence(seq: str) -> np.ndarray:
-    """Encode a protein string to uint8 with 20 for unknown."""
-    out = np.empty(len(seq), dtype=np.uint8)
-    for i, c in enumerate(seq):
-        out[i] = FULL_CHAR_TO_IDX.get(ord(c), 20)
-    return out
 
 
 def center_star_msa(
@@ -174,91 +166,56 @@ def center_star_msa(
     # "inserted" (non-center) residues appear there across all pairs.
     L_center = int(lens[center_idx])
 
-    # For each pair, walk the alignment and compute insert counts per center pos.
-    # center_gaps[k] = number of insertions BEFORE center residue k (or after last, for k=L_center)
+    # Distances between consecutive non-gap positions give the number of
+    # insertions before each center residue, including the trailing sentinel.
     max_insert = np.zeros(L_center + 1, dtype=np.int32)
-    pair_walks: List[List[Tuple[int, int]]] = []  # per pair: list of (center_pos_before, kind)
-    for p in range(M):
-        L = int(out_lens[p])
-        if L == 0:
-            return None  # alignment overflow — give up gracefully
-        a = out_a[p * max_align_len : p * max_align_len + L]
-        b = out_b[p * max_align_len : p * max_align_len + L]
-        center_col = 0  # position in center seq
-        inserts_here = 0
-        walk = []
-        for col in range(L):
-            if b[col] == 20:
-                # center has gap here → 'other' residue is an insertion
-                inserts_here += 1
-                walk.append((center_col, 1))  # 1 = insertion column (other has AA)
-            else:
-                # center has a residue
-                if inserts_here > max_insert[center_col]:
-                    max_insert[center_col] = inserts_here
-                inserts_here = 0
-                walk.append((center_col, 0))  # 0 = match column
-                center_col += 1
-        # Handle trailing insertions (past end of center)
-        if inserts_here > max_insert[center_col]:
-            max_insert[center_col] = inserts_here
-        pair_walks.append(walk)
+    for p, length in enumerate(out_lens):
+        if length == 0:
+            return None
+        start = p * max_align_len
+        matches = np.flatnonzero(out_b[start:start + length] != 20)
+        runs = np.diff(matches, prepend=-1, append=length) - 1
+        np.maximum(max_insert[:len(runs)], runs, out=max_insert[:len(runs)])
 
-    # Merged MSA length = L_center + sum(max_insert)
     msa_len = L_center + int(max_insert.sum())
-
-    # Fixed center residue k follows all insertion slots through k. Retain the
-    # historical offset only in legacy mode for matched-control reproducibility.
-    insert_start = np.zeros(L_center + 1, dtype=np.int32)
+    # Legacy offsets exclude the current insertion span, even when that
+    # makes an insertion collide with a preceding residue.
+    insert_start = np.arange(L_center + 1, dtype=np.int32)
     if preserve_residues:
-        insert_start[0] = max_insert[0]
-    for k in range(1, L_center + 1):
-        insert_start[k] = insert_start[k - 1] + 1 + max_insert[k if preserve_residues else k - 1]
-    # center residue k lands at column: insert_start[k]
+        insert_start += np.cumsum(max_insert, dtype=np.int32)
+    else:
+        insert_start[1:] += np.cumsum(max_insert[:-1], dtype=np.int32)
 
-    # Build aligned sequences
     aligned = [None] * n
-    GAP_CHAR = ord('-')
+    center = np.full(msa_len, ord("-"), dtype=np.uint8)
+    center[insert_start[:L_center]] = _AA_CHARS[encoded[center_idx]]
+    aligned[center_idx] = center.tobytes().decode("ascii")
 
-    # Center sequence: residues at fixed columns, gaps everywhere else
-    center_enc = encoded[center_idx]
-    center_aligned = np.full(msa_len, GAP_CHAR, dtype=np.uint8)
-    for k in range(L_center):
-        # Convert encoded byte back to ASCII
-        aa = center_enc[k]
-        center_aligned[insert_start[k]] = _aa_to_char(aa)
-    aligned[center_idx] = bytes(center_aligned).decode("ascii")
+    for p, member in enumerate(other_idx):
+        start = p * max_align_len
+        span = slice(start, start + out_lens[p])
+        residues = out_a[span]
+        gaps = out_b[span] == 20
+        positions = np.arange(len(residues), dtype=np.int32)
+        center_pos = positions - np.cumsum(gaps, dtype=np.int32) + gaps
+        slots = insert_start[center_pos]
+        if gaps.any():
+            previous = np.maximum.accumulate(np.where(gaps, -1, positions))
+            insertion = positions[gaps] - previous[gaps] - 1
+            slots[gaps] += insertion - max_insert[center_pos[gaps]]
 
-    # Each non-center member
-    for w_idx, pair_idx in enumerate(other_idx):
-        L = int(out_lens[w_idx])
-        a = out_a[w_idx * max_align_len : w_idx * max_align_len + L]
-        b = out_b[w_idx * max_align_len : w_idx * max_align_len + L]
-        walk = pair_walks[w_idx]
-
-        member_aligned = np.full(msa_len, GAP_CHAR, dtype=np.uint8)
-
-        # Track: for each center residue we've seen, how many insertions did we write?
-        center_col = 0
-        insert_count = 0
-        for col in range(L):
-            a_aa = a[col]
-            if walk[col][1] == 0:
-                # Match column: place a_aa at insert_start[center_col]
-                if a_aa < 20 or (preserve_residues and a_aa == 21):
-                    member_aligned[insert_start[center_col]] = _aa_to_char(a_aa)
-                # else: a had a gap here — leave as '-'
-                center_col += 1
-                insert_count = 0
-            else:
-                # Insertions precede the next center residue (or the end sentinel).
-                slot = insert_start[center_col] - max_insert[center_col] + insert_count
-                # insert_start[center_col] points to center residue col; insertions
-                # sit in columns [insert_start[center_col] - max_insert[center_col], insert_start[center_col])
-                if 0 <= slot < msa_len and (a_aa < 20 or (preserve_residues and a_aa == 21)):
-                    member_aligned[slot] = _aa_to_char(a_aa)
-                insert_count += 1
-        aligned[pair_idx] = bytes(member_aligned).decode("ascii")
+        valid = residues < 20
+        if preserve_residues:
+            valid |= residues == 21
+        valid &= (slots >= 0) & (slots < msa_len)
+        # The legacy walk overwrites a slot with its last non-gap residue.
+        # Explicitly select that position; repeated fancy indices are unordered.
+        last = np.full(msa_len, -1, dtype=np.int32)
+        np.maximum.at(last, slots[valid], positions[valid])
+        filled = last >= 0
+        row = np.full(msa_len, ord("-"), dtype=np.uint8)
+        row[filled] = _AA_CHARS[residues[last[filled]]]
+        aligned[member] = row.tobytes().decode("ascii")
 
     # Every position should be filled. Anything still None → fallback.
     for k in range(n):

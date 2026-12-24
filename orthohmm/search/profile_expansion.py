@@ -6,6 +6,7 @@ import multiprocessing
 import os
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, ThreadPoolExecutor, wait
 from dataclasses import dataclass
+from queue import SimpleQueue
 from typing import Collection, Mapping, Sequence
 
 import numpy as np
@@ -14,12 +15,11 @@ from ..accuracy import deduplicate_undirected_edges
 from ..helpers import IndexedEdges
 from .evalue import batch_estimate_evalues
 from .matrices import (
-    ALPHABET,
     get_background_freqs,
     get_ka_params,
     get_matrix,
 )
-from .msa_profile import MSAProfile, build_msa_profile
+from .msa_profile import MSAProfile, _build_profile_batch, _build_profile_worker, _decode_sequence
 from .msa_center_star import validate_profile_projection_policy, validate_profile_projection_combination
 from .sequence_weights import validate_profile_sequence_weighting
 from .prefilter import prefilter_candidates
@@ -102,29 +102,20 @@ def load_global_sequence_database(
     return SpeciesSequences("all_genes", ids, flat, offsets, lengths)
 
 
-def _decode_sequence(sequence: np.ndarray) -> str:
-    return "".join(
-        ALPHABET[int(amino_acid)] if amino_acid < 20 else "X"
-        for amino_acid in sequence
-    )
-
-
-def _build_profile_worker(task):
-    cluster_id, member_ids, sequences, sub_matrix, background = task[:5]
-    options = task[5] if len(task) == 6 else {}
-    try:
-        profile = build_msa_profile(
-            [_decode_sequence(sequence) for sequence in sequences],
-            member_ids,
-            sub_matrix,
-            background,
-            **options,
-        )
-    except Exception as error:
-        raise RuntimeError(
-            f"Profile construction failed for cluster {cluster_id}: {error}"
-        ) from error
-    return cluster_id, profile
+def _profile_batches(tasks, limit):
+    """Bound per-submission serialization; keep large families on their own."""
+    batch = []
+    residues = 0
+    for task in tasks:
+        size = sum(map(len, task[2]))
+        if batch and (len(batch) >= limit or residues + size > 16384):
+            yield batch
+            batch = []
+            residues = 0
+        batch.append(task)
+        residues += size
+    if batch:
+        yield batch
 
 
 def _execute_profile_build_tasks(tasks, task_count: int, cpu: int):
@@ -145,23 +136,25 @@ def _execute_profile_build_tasks(tasks, task_count: int, cpu: int):
         max_workers=workers,
         mp_context=context,
     ) as executor:
-        pending = {
-            executor.submit(_build_profile_worker, next(task_iter))
-            for _ in range(min(max_pending, task_count))
-        }
-        while pending:
-            completed, pending = wait(
-                pending, return_when=FIRST_COMPLETED
-            )
-            for future in completed:
-                cluster_id, profile = future.result()
+        # Only the parent touches this queue. Waiting on every outstanding
+        # future after each completion repeatedly locks the whole pool.
+        completed = SimpleQueue()
+        limit = min(8, max(1, task_count // (4 * workers)))
+        batches = _profile_batches(task_iter, limit)
+        pending = 0
+        while True:
+            while pending < max_pending:
+                batch = next(batches, None)
+                if batch is None:
+                    break
+                executor.submit(_build_profile_batch, batch).add_done_callback(completed.put)
+                pending += 1
+            if not pending:
+                break
+            for cluster_id, profile in completed.get().result():
                 if profile is not None:
                     profiles[cluster_id] = profile
-                try:
-                    task = next(task_iter)
-                except StopIteration:
-                    continue
-                pending.add(executor.submit(_build_profile_worker, task))
+            pending -= 1
     return profiles
 
 

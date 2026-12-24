@@ -17,7 +17,6 @@ from .files import fetch_fasta_files
 from .accuracy import resolve_accuracy_profile, resolve_search_candidate_cap, validate_search_result_order, resolve_search_min_total_hits, validate_singleton_tie_policy
 from .accuracy import resolve_search_candidate_policy
 from .search.sequence_weights import validate_profile_sequence_weighting
-from .search.profile_spans import validate_profile_alignment_policy
 from .refinement import PHYLOGENY_CANDIDATE_REFINEMENT_PROFILES
 from .phylogeny import (
     PhylogenyConfig,
@@ -33,6 +32,8 @@ def process_args(args) -> dict:
     """
     Process args from argparser and set defaults
     """
+    from .search.profile_spans import validate_profile_alignment_policy
+
     # required argument
     fasta_directory = args.fasta_directory
 

@@ -14,11 +14,13 @@ from .helpers import (
 )
 from .version import __version__
 from .search.sequence_weights import PROFILE_SEQUENCE_WEIGHTING
-from .search.profile_spans import PROFILE_ALIGNMENT_POLICIES
 from .search.msa_center_star import PROFILE_PROJECTION_POLICIES
 
 
 def create_parser() -> ArgumentParser:
+    # Console-script imports also run in spawned profile workers.
+    from .search.profile_spans import PROFILE_ALIGNMENT_POLICIES
+
     parser = ArgumentParser(
         add_help=False,
         formatter_class=RawDescriptionHelpFormatter,
@@ -121,7 +123,7 @@ def create_parser() -> ArgumentParser:
         --species_tree_mode <supplied, infer>       tree source (default: infer unless
                                                     --species_tree is provided)
 
-        --aligner <command>                         protein aligner command or path
+        --aligner <command>                         mafft, famsa or protein aligner path
                                                     (default: mafft)
 
         --tree_builder <command>                    protein tree-builder command or path

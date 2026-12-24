@@ -24,18 +24,21 @@ def _process_rss_bytes(pid: int) -> int:
 
 
 def _child_pids(pid: int) -> list[int]:
+    # Linux tracks children per calling thread. In particular, alignment and
+    # tree subprocesses are launched by pool threads, not the thread leader.
+    tasks = Path(f"/proc/{pid}/task")
     try:
-        text = Path(f"/proc/{pid}/task/{pid}/children").read_text().strip()
-    except (FileNotFoundError, PermissionError, OSError):
-        return []
-    if not text:
+        threads = os.listdir(tasks)
+    except OSError:
         return []
     children = []
-    for token in text.split():
+    for tid in threads:
         try:
-            children.append(int(token))
-        except ValueError:
+            text = (tasks / tid / "children").read_text()
+        except OSError:
+            # A thread may exit between enumeration and sampling.
             continue
+        children.extend(int(token) for token in text.split() if token.isdecimal())
     return children
 
 

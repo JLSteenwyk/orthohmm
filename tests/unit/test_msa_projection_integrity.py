@@ -39,6 +39,15 @@ def test_default_legacy_projection_is_unchanged_even_when_lossy(position):
     assert default != align(sequences, projection_policy="residue_preserving")
 
 
+def test_overlapping_legacy_slots_keep_last_valid_residue():
+    base = "ACDEFGHIKLMNPQRST"
+    family = [base, base, "ACDEFGHIWWWKLMNPQRST"]
+    assert align(family) == ["ACDEFGHIK---LMNPQRST"] * 2 + ["ACDEFWWWK---LMNPQRST"]
+    assert align(family, projection_policy="residue_preserving") == (
+        ["ACDEFGHI---KLMNPQRST"] * 2 + [family[-1]]
+    )
+
+
 @pytest.mark.parametrize("sequences", [
     [BASE, BASE, "XXX" + BASE + "XX"],
     [BASE[:20] + "XXX" + BASE[20:], BASE[:20] + "X" + BASE[20:],

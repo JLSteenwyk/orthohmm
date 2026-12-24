@@ -95,7 +95,7 @@ def _adaptive_max_candidates(query_species, target_species, kmer_k, min_total_hi
     else:
         query_flat = query_species.flat_sequences
 
-    if prepared_index is None:
+    if prepared_index is None or prepared_index.kmer_entries.dtype == np.uint16:
         prepared_index = prepare_kmer_index(
             target_species,
             k=kmer_k,
@@ -198,6 +198,7 @@ def search_species_pair_indexed(
             target_species,
             k=kmer_k,
             use_reduced_alphabet=use_reduced_alphabet,
+            target_only=max_candidates_per_query > 0,
         )
 
     # Step 1: Determine adaptive mc if not specified
@@ -251,13 +252,89 @@ def search_species_pair_indexed(
             candidate_count=0,
         )
 
-    pairs = np.empty((len(cand_ids), 2), dtype=np.int32)
-    pairs[:, 0] = np.repeat(
-        np.arange(N_query, dtype=np.int32), np.diff(cand_offsets)
-    )
-    pairs[:, 1] = cand_ids
+    query_ids = np.repeat(np.arange(N_query, dtype=np.int32), np.diff(cand_offsets))
+    target_ids = np.asarray(cand_ids, dtype=np.int32)
+    scores = np.empty(len(cand_ids), dtype=np.int32)
+    use_gpu = is_cuda_available()
+    for first, end in _query_blocks(query_species, cand_offsets, use_gpu):
+        span = slice(cand_offsets[first], cand_offsets[end])
+        if span.start == span.stop:
+            continue
+        query = query_species
+        if first or end != N_query:
+            start = query_species.offsets[first]
+            stop = query_species.offsets[end-1] + query_species.lengths[end-1]
+            query = SpeciesSequences(
+                query_species.species_file, query_species.ids[first:end],
+                query_species.flat_sequences[start:stop],
+                query_species.offsets[first:end] - start, query_species.lengths[first:end],
+            )
+        pairs = np.column_stack((query_ids[span] - first, target_ids[span]))
+        scores[span] = _score_block(query, target_species, pairs, sub_matrix, bg_freqs,
+                                    band_width, n_threads, use_gpu)
+        del pairs
 
-    # Step 2: Build profiles for all queries
+    # Step 4: Compute E-values
+    db_total_residues = int(target_species.lengths.sum())
+    query_lens_for_pairs = query_species.lengths[query_ids]
+    evalues = batch_estimate_evalues(
+        scores, query_lens_for_pairs,
+        db_total_residues, lam, K,
+    )
+
+    # Step 5: Geometric-mean length normalization divides each Viterbi raw score by
+    # sqrt(L_q * L_t). This matches the bacterial-scaling driver and the
+    # OrthoBench paper benchmarks. Downstream helpers (helpers.process_pair_
+    # edge_thresholds, helpers.process_pair_network_edges) skip their
+    # length-correction step when these search results are present, so the
+    # normalization is applied exactly once.
+    target_lens_for_pairs = target_species.lengths[target_ids].astype(np.float64)
+    norm_denom = np.sqrt(query_lens_for_pairs.astype(np.float64) * target_lens_for_pairs)
+    norm_denom = np.where(norm_denom == 0, 1.0, norm_denom)
+    normalized_scores = scores.astype(np.float64) / norm_denom
+
+    return IndexedSpeciesPairResults(
+        query_species=query_species.species_file,
+        target_species=target_species.species_file,
+        target_indices=target_ids,
+        query_indices=query_ids,
+        evalues=evalues,
+        scores=normalized_scores,
+        candidate_count=len(cand_ids),
+    )
+
+
+# About 40 MiB of int8 emissions per worker, plus sorting workspace.
+# A single oversized query is always kept intact.
+_BLOCK_RESIDUES = 1 << 21
+_BLOCK_PAIRS = 1 << 19
+
+
+def _query_blocks(query, candidate_offsets, use_gpu):
+    """Bound temporary CPU profiles and sorting space without splitting a query."""
+    n = query.num_sequences
+    if use_gpu or (len(query.flat_sequences) <= _BLOCK_RESIDUES and
+                   candidate_offsets[-1] <= _BLOCK_PAIRS):
+        yield 0, n
+        return
+    ends = query.offsets + query.lengths
+    if not np.array_equal(ends[:-1], query.offsets[1:]):
+        # Callers may supply a noncontiguous selection from a larger database.
+        yield 0, n
+        return
+    first = 0
+    while first < n:
+        by_length = np.searchsorted(ends, query.offsets[first] + _BLOCK_RESIDUES, side="right")
+        by_pairs = np.searchsorted(candidate_offsets, candidate_offsets[first] + _BLOCK_PAIRS,
+                                   side="right") - 1
+        end = int(max(first + 1, min(by_length, by_pairs)))
+        yield first, end
+        first = end
+
+
+def _score_block(query_species, target_species, pairs, sub_matrix, bg_freqs,
+                 band_width, n_threads, use_gpu):
+    # Build only the profiles needed for this slice.
     flat_match_emit, insert_emit, transitions, profile_offsets, profile_lengths = \
         build_profiles_batch(query_species, sub_matrix, bg_freqs)
 
@@ -274,7 +351,6 @@ def search_species_pair_indexed(
     scores = np.empty(len(pairs), dtype=np.int32)
 
     # Determine per-pair target lengths and partition into GPU-eligible / CPU-only
-    use_gpu = is_cuda_available()
     if use_gpu:
         pair_t_lens = target_species.lengths[pairs[:, 1]]
         gpu_mask = pair_t_lens <= CUDA_T_MAX
@@ -333,34 +409,7 @@ def search_species_pair_indexed(
         # No eligible GPU pairs, CUDA unavailable, or a failed GPU batch.
         scores = _run_cpu(pairs)
 
-    # Step 4: Compute E-values
-    db_total_residues = int(target_species.lengths.sum())
-    query_lens_for_pairs = query_species.lengths[pairs[:, 0]]
-    evalues = batch_estimate_evalues(
-        scores, query_lens_for_pairs,
-        db_total_residues, lam, K,
-    )
-
-    # Step 5: Geometric-mean length normalization divides each Viterbi raw score by
-    # sqrt(L_q * L_t). This matches the bacterial-scaling driver and the
-    # OrthoBench paper benchmarks. Downstream helpers (helpers.process_pair_
-    # edge_thresholds, helpers.process_pair_network_edges) skip their
-    # length-correction step when these search results are present, so the
-    # normalization is applied exactly once.
-    target_lens_for_pairs = target_species.lengths[pairs[:, 1]].astype(np.float64)
-    norm_denom = np.sqrt(query_lens_for_pairs.astype(np.float64) * target_lens_for_pairs)
-    norm_denom = np.where(norm_denom == 0, 1.0, norm_denom)
-    normalized_scores = scores.astype(np.float64) / norm_denom
-
-    return IndexedSpeciesPairResults(
-        query_species=query_species.species_file,
-        target_species=target_species.species_file,
-        target_indices=pairs[:, 1].copy(),
-        query_indices=pairs[:, 0].copy(),
-        evalues=evalues,
-        scores=normalized_scores,
-        candidate_count=len(pairs),
-    )
+    return scores
 
 
 def search_species_pair(

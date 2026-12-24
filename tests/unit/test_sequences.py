@@ -26,6 +26,18 @@ class TestEncodeSequence:
         assert enc.shape == (0,)
         assert enc.dtype == np.uint8
 
+    def test_all_byte_values_and_non_ascii_keep_one_position_per_residue(self):
+        seq = "".join(map(chr, range(256))) + "\u03b1\U00010000"
+        expected = [ALPHABET.index(c.upper()) if c.isascii() and c.upper() in ALPHABET
+                    else ALPHABET_SIZE for c in seq]
+        np.testing.assert_array_equal(encode_sequence(seq), expected)
+
+    def test_encoding_is_writable_and_independent(self):
+        first = encode_sequence("aC")
+        second = encode_sequence("aC")
+        first[0] = 19
+        assert second.tolist() == [0, 1]
+
 
 class TestSpeciesSequencesFromFasta:
     def test_two_record_file(self, tmp_path):

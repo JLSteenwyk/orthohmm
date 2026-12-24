@@ -40,6 +40,70 @@ build, use `ORTHOHMM_CPU_TARGET=baseline python -m pip install .`.
 Built wheels remain platform-specific. CUDA compilation is optional when
 `nvcc` is available; GPU hardware is not required for CPU inference.
 
+Host-optimized CPU builds select the scoring kernel at compile time. With
+AVX-512 VBMI, VL and BW support they score up to 64 targets in parallel.
+The kernel centers targets of different lengths within each batch.
+For sufficiently long profiles and varied target lengths, the 8-bit
+kernel recenters targets in four or eight blocks of profile rows.
+It moves the existing scores along with the targets to skip unused
+columns without changing any target's alignment band.
+The 16-bit path requires the standard insertion score, nonpositive gap
+transitions and compatible lengths. Banded searches split long candidate
+lists into blocks of at most 256 targets per profile. With compatible
+gap costs, batches of 33 to 64 targets use 8-bit arithmetic. Scores
+reaching 255 are recomputed at higher precision. Frequent saturation
+switches the remainder of that block to 16-bit batches. Saturated
+16-bit batches are rescored with
+32-bit arithmetic, also used for other models. Compatible targets left
+over after batching can use a 32-column, 16-bit scan on AVX-512, with a
+32-bit scalar retry if the score saturates. AVX2 builds without AVX-512
+VBMI can score 16 compatible targets at a time using 16-bit arithmetic.
+Saturated batches and other models use the eight-target 32-bit kernel.
+Unsupported tails and baseline builds
+use scalar scoring. Rebuild on the destination machine or use a baseline
+build when moving between CPUs with different instruction sets.
+
+The k-mer prefilter ranks candidates by ungapped extension on three
+diagonals. AVX-512 VBMI and BW builds can score 64 targets together;
+AVX2 builds without those instructions can score 32.
+Shorter targets of similar length share a padded buffer of at most
+132 KiB per worker. If that buffer is unavailable, the prefilter scores
+those targets individually. Batching changes neither the candidate
+limits nor the target-ID tie break.
+
+During profile expansion, the center-star aligner retains two score rows
+and the traceback directions. AVX-512 F, BW and VL builds can process
+16 independent cells at once in full alignments of sequences at least
+64 residues long. With VBMI, the aligner processes 32 cells at a time
+using 16-bit scores and recomputes the full traceback in 32-bit
+arithmetic if a score reaches either limit. Shorter or banded alignments
+use the row-wise algorithm on every CPU. This does not replace the
+phylogenetic stage's aligner.
+
+### Optional Faster Leiden Build (Linux)
+
+OrthoHMM streams indexed graphs into igraph in the original edge order.
+For repeated runs on Linux CPython, a release build of the native Leiden
+optimizer can further reduce clustering time. It uses the same Leiden
+algorithm, weights, seed and iteration count. Skip this step to keep the
+standard installation.
+
+Run these commands in the activated virtual environment after installing
+OrthoHMM. The build needs a C and C++ toolchain, Make, Python development
+headers and internet access. The helper downloads checksum-pinned sources
+for igraph 1.0.0, libleidenalg 0.12.0 and leidenalg 0.11.0, and builds a
+local wheel without installing it. Use the wheel only on compatible systems.
+
+```sh
+python -m pip install 'cmake>=3.23,<4'
+python scripts/build_leiden_wheel.py --jobs 4
+python -m pip install --force-reinstall --no-deps dist/leiden/leidenalg-0.11.0-*.whl
+python -m pip check
+```
+
+Use this wheel with Python igraph 1.0.0. To restore the standard package,
+run `python -m pip install --force-reinstall --no-deps --only-binary=:all: leidenalg==0.11.0`.
+
 ## Run
 
 Choose sequence-only inference or optional phylogenetic refinement in the same
@@ -49,7 +113,7 @@ application. Phylogenetics is never enabled automatically.
 | --- | --- | --- | --- | --- |
 | Standard sequence-only (default) | `standard` | `off` | No | None |
 | High-sensitivity sequence-only | `high_sensitivity` | `off` | Yes | None |
-| High sensitivity with phylogenetics | `high_sensitivity` | `reconcile` | Yes | MAFFT and FastTree |
+| High sensitivity with phylogenetics | `high_sensitivity` | `reconcile` | Yes | MAFFT or FAMSA, and FastTree |
 
 Sequence-only inference still produces orthogroups: HMM-based sequence search,
 clustering, and refinement are retained. It omits gene-tree inference and
@@ -72,8 +136,21 @@ building trees:
 
 ```sh
 mkdir results-sensitive
-orthohmm proteomes/ -o results-sensitive/ -c 8 --accuracy_profile high_sensitivity --phylogeny off
+orthohmm proteomes/ -o results-sensitive/ -c 8 \
+  --accuracy_profile high_sensitivity --search_result_order canonical --phylogeny off
 ```
+
+For reproducible hit order, use `--search_result_order canonical` on fresh
+built-in high-sensitivity runs, with or without phylogeny. It collects
+comparisons by query and target species, preserving the order within each
+comparison. The default (`arrival`) follows worker completion order, which
+can affect how tied hits are resolved. Omit this option when restarting a run.
+
+Use `--metrics_json run.json` to record stage timings and resource use.
+On Linux, the monitor samples resident memory (RSS) at stage boundaries
+and after each 50 ms wait, including subprocesses launched by worker threads.
+The peak is a sampled sum: shared pages can count more than once and brief
+spikes can be missed. Sampling adds overhead and is off by default.
 
 MCL clustering and legacy sequence search remain available when their external
 programs are installed:
@@ -94,7 +171,7 @@ tree-parser dependency and provide MAFFT and FastTree on PATH.
 python -m pip install '.[phylogeny]'
 mkdir results-phylogeny
 orthohmm proteomes/ -o results-phylogeny/ -c 8 \
-  --accuracy_profile high_sensitivity --phylogeny reconcile
+  --accuracy_profile high_sensitivity --search_result_order canonical --phylogeny reconcile
 ```
 
 To use a known rooted Newick tree, add `--species_tree species_tree.nwk`.
@@ -103,6 +180,12 @@ explicit modes `--species_tree_mode supplied` and `--species_tree_mode infer`
 remain available to require a file or forbid one, respectively. Report the
 tree source recorded in `orthohmm_phylogeny/provenance_manifest.json`.
 Without `--phylogeny reconcile`, inference remains sequence-only.
+
+MAFFT remains the default aligner. To evaluate FAMSA instead, install
+FAMSA separately and pass `--aligner famsa` or a path to the `famsa`
+executable. Each alignment uses one thread. This selection applies to both
+species-tree markers and gene families. Switching aligners can change the
+trees, orthogroups and ortholog pairs; it is not a result-preserving shortcut.
 
 By default, each sequence-derived group is a separate candidate family
 (`--phylogeny_candidates seed`). With high sensitivity, add

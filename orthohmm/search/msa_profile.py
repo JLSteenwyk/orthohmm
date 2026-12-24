@@ -11,11 +11,13 @@ Pipeline:
 """
 
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import List, Optional
 
 import numpy as np
 
-from .matrices import ALPHABET, ALPHABET_SIZE, FULL_CHAR_TO_IDX
+from .matrices import ALPHABET, ALPHABET_SIZE
+from .sequences import encode_sequence
 from .msa_center_star import center_star_msa
 from .sequence_weights import (
     profile_sequence_weights, validate_profile_sequence_weighting,
@@ -37,6 +39,42 @@ class MSAProfile:
     projection_policy: str = "legacy"
 
 
+# Spawn unpickles this function by module name. Keep it with the builder so
+# construction workers do not load the scoring engine or its JIT runtime.
+_DECODE_TABLE = ALPHABET.encode("ascii").ljust(256, b"X")
+
+
+def _decode_sequence(sequence: np.ndarray) -> str:
+    if isinstance(sequence, np.ndarray) and sequence.dtype == np.uint8 and sequence.ndim == 1:
+        return sequence.tobytes().translate(_DECODE_TABLE).decode("ascii")
+    return "".join(
+        ALPHABET[int(amino_acid)] if amino_acid < 20 else "X"
+        for amino_acid in sequence
+    )
+
+
+def _build_profile_worker(task):
+    cluster_id, member_ids, sequences, sub_matrix, background = task[:5]
+    options = task[5] if len(task) == 6 else {}
+    try:
+        profile = build_msa_profile(
+            [_decode_sequence(sequence) for sequence in sequences],
+            member_ids,
+            sub_matrix,
+            background,
+            **options,
+        )
+    except Exception as error:
+        raise RuntimeError(
+            f"Profile construction failed for cluster {cluster_id}: {error}"
+        ) from error
+    return cluster_id, profile
+
+
+def _build_profile_batch(tasks):
+    return [_build_profile_worker(task) for task in tasks]
+
+
 def encode_alignment(aligned_seqs: List[str]) -> np.ndarray:
     """Encode aligned sequences as int8 array with 20=gap/unknown.
 
@@ -50,12 +88,66 @@ def encode_alignment(aligned_seqs: List[str]) -> np.ndarray:
     enc = np.full((n, L), ALPHABET_SIZE, dtype=np.int8)  # 20 = gap/unknown
 
     for i, seq in enumerate(aligned_seqs):
-        for j, c in enumerate(seq):
-            if c == "-" or c == ".":
-                enc[i, j] = 20  # gap
-            else:
-                enc[i, j] = FULL_CHAR_TO_IDX.get(ord(c), 20)
+        if len(seq) > L:
+            raise IndexError("Alignment row exceeds first row length")
+        enc[i, :len(seq)] = encode_sequence(seq)
     return enc
+
+
+def _unweighted_columns(columns, sub_pseudo, bg_freqs, alpha):
+    """Score a block of retained columns in the scalar accumulation order."""
+    if columns.dtype == np.int8 and columns.shape[0] <= 200:
+        # One histogram per column, with a spare bin for gaps and unknowns.
+        keys = np.where((columns >= 0) & (columns < 20), columns, 20)
+        bins = keys + 21 * np.arange(columns.shape[1], dtype=np.intp)
+        hist = np.bincount(bins.ravel(order="K"), minlength=21*columns.shape[1])
+        counts = hist.reshape(-1, 21)[:, :20].astype(np.float64)
+    else:
+        counts = np.empty((columns.shape[1], 20), dtype=np.float64)
+        for a in range(20):
+            counts[:, a] = (columns == a).sum(axis=0)
+    totals = counts.sum(axis=1, keepdims=True)
+    empty = totals[:, 0] == 0
+    totals[empty] = 1
+    empirical = counts / totals
+
+    # A matrix product can reorder the additions and change consensus ties.
+    pseudo = np.zeros_like(counts)
+    for a in range(20):
+        pseudo += empirical[:, a:a+1] * sub_pseudo[a]
+    pseudo[pseudo.sum(axis=1) == 0] = bg_freqs
+    probs = (totals * empirical + alpha * pseudo) / (totals + alpha)
+    np.divide(probs, probs.sum(axis=1, keepdims=True), out=probs, where=~empty[:, None])
+    probs[empty] = bg_freqs
+
+    positive = probs > 0
+    odds = np.ones_like(probs)
+    np.divide(probs, bg_freqs, out=odds, where=positive)
+    scores = 2.0 * np.log2(odds)
+    scores[~positive] = -10
+    return np.clip(np.rint(scores), -128, 127).astype(np.int8), np.argmax(probs, axis=1)
+
+
+def _substitution_prior(sub_matrix, bg_freqs):
+    # Keep scalar powers and row normalization: vectorized powers can
+    # perturb floating-point ties in the consensus.
+    prior = np.empty((20, 20), dtype=np.float64)
+    for a in range(20):
+        for b in range(20):
+            prior[a, b] = (2.0 ** (sub_matrix[a, b] / 2.0)) * bg_freqs[b]
+        total = prior[a].sum()
+        if total > 0:
+            prior[a] /= total
+    return prior
+
+
+@lru_cache(maxsize=8)
+def _cached_prior(matrix_bytes, background_bytes):
+    matrix = np.frombuffer(matrix_bytes, dtype=np.int8).reshape(20, 20)
+    background = np.frombuffer(background_bytes, dtype=np.float64)
+    prior = _substitution_prior(matrix, background)
+    prior.flags.writeable = False
+    return prior
 
 
 def compute_pssm(
@@ -112,17 +204,25 @@ def compute_pssm(
     pssm = np.zeros((L_match, 20), dtype=np.int8)
     consensus = np.zeros(L_match, dtype=np.uint8)
 
-    # Convert sub_matrix to conditional probability-like pseudocount:
-    # For each observed AA a, pseudocount for AA b is 2^(sub_matrix[a,b]/2) * bg[b]
-    # This is BLOSUM pseudocount formulation
-    sub_pseudo = np.zeros((20, 20), dtype=np.float64)
-    for a in range(20):
-        for b in range(20):
-            sub_pseudo[a, b] = (2.0 ** (sub_matrix[a, b] / 2.0)) * bg_freqs[b]
-        # Normalize row
-        s = sub_pseudo[a].sum()
-        if s > 0:
-            sub_pseudo[a] /= s
+    # Spawned workers receive new arrays for each family. Cache by value,
+    # not identity, so changes to either input invalidate the prior.
+    if (type(sub_matrix) is np.ndarray and sub_matrix.dtype == np.int8
+            and sub_matrix.shape == (20, 20) and type(bg_freqs) is np.ndarray
+            and bg_freqs.dtype == np.float64 and bg_freqs.shape == (20,)):
+        sub_pseudo = _cached_prior(sub_matrix.tobytes(), bg_freqs.tobytes())
+    else:
+        sub_pseudo = _substitution_prior(sub_matrix, bg_freqs)
+
+    if (sequence_weights is None and pseudocount_weight >= 0
+            and np.all(np.asarray(bg_freqs) > 0) and np.isfinite(sub_pseudo).all()):
+        indices = np.flatnonzero(match_mask)
+        # Bound the temporary frequency and probability tables on long MSAs.
+        for start in range(0, L_match, 1024):
+            block = slice(start, start + 1024)
+            pssm[block], consensus[block] = _unweighted_columns(
+                encoded_msa[:, indices[block]], sub_pseudo, bg_freqs, pseudocount_weight
+            )
+        return pssm, match_mask, consensus
 
     match_idx = 0
     for col in range(L):

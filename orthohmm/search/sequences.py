@@ -11,10 +11,11 @@ from typing import Dict, List, Tuple
 
 import numpy as np
 
-from .matrices import ALPHABET_SIZE, FULL_CHAR_TO_IDX
+from .matrices import FULL_CHAR_TO_IDX
 
 
 FASTA_EXTENSIONS = (".fa", ".faa", ".fas", ".fasta", ".pep", ".prot")
+_RESIDUE_TABLE = bytes(FULL_CHAR_TO_IDX[i] for i in range(256))
 
 
 def encode_sequence(seq_str: str) -> np.ndarray:
@@ -23,10 +24,9 @@ def encode_sequence(seq_str: str) -> np.ndarray:
     Uses ACDEFGHIKLMNPQRSTVWY alphabet (0-19).
     Unknown residues map to 20.
     """
-    encoded = np.empty(len(seq_str), dtype=np.uint8)
-    for i, c in enumerate(seq_str):
-        encoded[i] = FULL_CHAR_TO_IDX.get(ord(c), ALPHABET_SIZE)
-    return encoded
+    # ASCII replacement preserves one unknown residue per non-ASCII code point.
+    encoded = bytearray(seq_str, "ascii", "replace").translate(_RESIDUE_TABLE)
+    return np.frombuffer(encoded, dtype=np.uint8)
 
 
 @dataclass

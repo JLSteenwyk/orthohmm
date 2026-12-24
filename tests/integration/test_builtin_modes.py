@@ -85,20 +85,21 @@ def test_high_sensitivity_modes(tmp_path, native_alignment, options):
 
 @pytest.mark.parametrize("tree_mode", ["supplied", "infer"])
 @pytest.mark.parametrize("explicit_mode", [False, True])
-def test_phylogeny_cli(tmp_path, native_alignment, tree_mode, explicit_mode):
+@pytest.mark.parametrize("aligner_name", ["mafft", "famsa"])
+def test_phylogeny_cli(tmp_path, native_alignment, tree_mode, explicit_mode, aligner_name):
     pytest.importorskip("dendropy")
-    aligner = shutil.which("mafft")
+    aligner = shutil.which(aligner_name)
     tree_builder = shutil.which("FastTree") or shutil.which("fasttree")
     if not aligner or not tree_builder:
-        pytest.skip("Phylogeny integration requires MAFFT and FastTree")
+        pytest.skip(f"Phylogeny integration requires {aligner_name} and FastTree")
     tools = tmp_path / "tools"
     tools.mkdir()
-    (tools / "mafft").symlink_to(aligner)
+    (tools / aligner_name).symlink_to(aligner)
     (tools / "FastTree").symlink_to(tree_builder)
     options = dict(accuracy_profile="high_sensitivity", phylogeny="reconcile",
                    phylogeny_candidates="satellite_v2",
                    phylogeny_root_rule="species_overlap", phylogeny_pair_rule="positive_paralogy",
-                   aligner=str(tools / "mafft"), tree_builder=str(tools / "FastTree"))
+                   aligner=str(tools / aligner_name), tree_builder=str(tools / "FastTree"))
     if explicit_mode:
         options["species_tree_mode"] = tree_mode
     if tree_mode == "supplied":

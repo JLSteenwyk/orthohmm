@@ -1,4 +1,7 @@
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+from threading import Barrier, Event
 import json
 
 import pytest
@@ -7,11 +10,70 @@ from orthohmm.phylogeny import PhylogenyConfig, PhylogenyConfigurationError
 from orthohmm.phylogeny_pipeline import (
     FamilyOutcome,
     _aligner_command,
+    _check_famsa_alignment,
+    _infer_with_family_work,
+    _read_fasta,
     apply_satellite_membership_constraints,
     family_requires_reconciliation,
     run_phylogeny_stage,
     select_species_tree_families,
 )
+
+
+def test_prefetch_after_markers_uses_remaining_slots_once():
+    aligned = Event()
+    started = Barrier(3, timeout=10)
+    def infer(ready):
+        aligned.set()
+        ready.set()
+        started.wait()
+        return "species"
+    def prepare(record):
+        assert aligned.is_set()
+        started.wait()
+        return record[0]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        result, prepared = _infer_with_family_work(pool, 3, infer, prepare, [("x",), ("y",)])
+    assert result == "species"
+    assert {k: v.result() for k, v in prepared.items()} == {"x": "x", "y": "y"}
+
+
+@pytest.mark.parametrize("cpu, families", [(1, [("x",)]), (4, []), (4, [("x",)])])
+def test_no_prefetch_on_serial_empty_or_cached_tree(cpu, families):
+    def fail(record):
+        pytest.fail("unexpected speculative work")
+    with ThreadPoolExecutor(max_workers=cpu) as pool:
+        result, prepared = _infer_with_family_work(pool, cpu, lambda ready: "cached", fail, families)
+    assert result == "cached"
+    assert prepared == {}
+
+
+def test_failed_marker_selection_propagates_without_starting_families():
+    def infer(ready):
+        raise ValueError("no markers")
+    with ThreadPoolExecutor(max_workers=2) as pool, pytest.raises(ValueError, match="no markers"):
+        _infer_with_family_work(pool, 2, infer, lambda r: pytest.fail(), [("x",)])
+
+
+def test_late_species_tree_error_after_all_families_finish():
+    exhausted = Event()
+    prepared = []
+
+    def families():
+        yield ("x",)
+        # With one spare slot, the scheduler requests another record
+        # only after collecting the first family's completed future.
+        assert prepared == [("x",)]
+        exhausted.set()
+
+    def infer(ready):
+        ready.set()
+        assert exhausted.wait(timeout=10)
+        raise ValueError("species tree failed")
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        with pytest.raises(ValueError, match="species tree failed"):
+            _infer_with_family_work(pool, 2, infer, prepared.append, families())
 
 
 def test_satellite_membership_requires_high_confidence_cross_seed_pair():
@@ -125,6 +187,45 @@ def test_family_reconciliation_bypass_rules():
 def test_mafft_backend_accepts_nonstandard_protein_symbols(tmp_path):
     command = _aligner_command("/tools/mafft", tmp_path / "family.faa")
     assert "--anysymbol" in command
+
+
+def test_famsa_alignment_validation(tmp_path):
+    original = {"a": "AUX*", "b": "BY"}
+    tokens = {"g1": "a", "g2": "b"}
+    _check_famsa_alignment({"g2": "b--y", "g1": "AUX*"}, tokens, original)
+    for invalid in ({"g1": "AUX*"}, {"g1": "AUX*", "g2": "BY"},
+                    {"g1": "AXX*", "g2": "B--Y"}, {"g1": "", "g2": ""}):
+        with pytest.raises(PhylogenyConfigurationError):
+            _check_famsa_alignment(invalid, tokens, original)
+    path = tmp_path / "duplicate.faa"
+    path.write_text(">g1\nAUX*\n>g1\nAUX*\n")
+    with pytest.raises(PhylogenyConfigurationError, match="Duplicate"):
+        _read_fasta(path)
+    assert _aligner_command("custom-famsa-wrapper", path) == ["custom-famsa-wrapper", str(path)]
+
+
+def test_switch_to_famsa_invalidates_both_checkpoints(tmp_path):
+    inputs, output, clusters, original, supplied = _make_fixture(tmp_path, "switch")
+    famsa = _write_executable(
+        tmp_path / "famsa",
+        "#!/usr/bin/env python3\n"
+        "import pathlib, sys\n"
+        "if sys.argv[1:] == ['-h']:\n"
+        "    print('FAMSA\\n  version 2.5.2-test', file=sys.stderr)\n"
+        "else:\n"
+        "    assert sys.argv[1:3] == ['-t', '1'] and sys.argv[4:] == ['STDOUT']\n"
+        "    print(pathlib.Path(sys.argv[3]).read_text(), end='')\n",
+    )
+    files = ["A.faa", "B.faa", "C.faa"]
+    config = replace(supplied, species_tree_mode="infer", species_tree=None)
+    for aligner, cached in ((supplied.aligner, False), (famsa, False), (famsa, True)):
+        clusters.write_text(original)
+        report = run_phylogeny_stage(str(inputs), str(output), files,
+                                     replace(config, aligner=aligner), cpu=2)
+        assert report.species_tree_checkpoint_hit is cached
+        assert report.checkpoint_hits == int(cached)
+    manifest = json.loads((output / "orthohmm_phylogeny/provenance_manifest.json").read_text())
+    assert manifest["tools"]["aligner"]["version"] == "version 2.5.2-test"
 
 
 def test_species_tree_family_selection_is_ranked_and_requires_all_taxa():

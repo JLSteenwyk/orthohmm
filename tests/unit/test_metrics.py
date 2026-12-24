@@ -1,6 +1,9 @@
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
@@ -11,6 +14,17 @@ from orthohmm import metrics as module
 @pytest.mark.skipif(not Path("/proc/self/statm").exists(), reason="Native Linux /proc RSS observation")
 def test_process_tree_rss_includes_current_process():
     assert process_tree_rss_bytes(os.getpid()) > 0
+
+
+@pytest.mark.skipif(not Path("/proc/thread-self/children").exists(), reason="Linux task children")
+def test_worker_thread_subprocess_is_in_process_tree():
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        child = pool.submit(subprocess.Popen, [sys.executable, "-c", "input()"],
+                            stdin=subprocess.PIPE).result()
+        try:
+            assert child.pid in module._child_pids(os.getpid())
+        finally:
+            child.communicate(b"\n", timeout=10)
 
 
 def test_pipeline_metrics_writes_stage_counts_and_metadata(tmp_path):
@@ -136,5 +150,18 @@ def test_process_tree_counts_each_reachable_pid_once(monkeypatch):
 
 
 def test_child_reader_ignores_non_pid_tokens(monkeypatch):
+    monkeypatch.setattr(os, "listdir", lambda _: ["42"])
     monkeypatch.setattr(Path, "read_text", lambda _: "43 invalid 44 43")
     assert module._child_pids(42) == [43, 44, 43]
+
+
+def test_exited_thread_does_not_hide_other_children(monkeypatch):
+    monkeypatch.setattr(os, "listdir", lambda _: ["42", "43", "44"])
+
+    def read(path):
+        if path.parent.name == "43":
+            raise FileNotFoundError
+        return {"42": "50", "44": "51 52"}[path.parent.name]
+
+    monkeypatch.setattr(Path, "read_text", read)
+    assert module._child_pids(42) == [50, 51, 52]

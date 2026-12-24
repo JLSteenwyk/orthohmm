@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from threading import Event
 from dataclasses import asdict, dataclass, replace
 import hashlib
+from itertools import pairwise
 import json
 import math
 import os
@@ -230,12 +232,29 @@ def _read_fasta(path: Path) -> dict[str, str]:
                 if header is not None:
                     records[header] = "".join(parts)
                 header = line[1:].split()[0]
+                if header in records:
+                    raise PhylogenyConfigurationError(f"Duplicate alignment identifier {header}.")
                 parts = []
             elif header is not None:
                 parts.append(line)
     if header is not None:
         records[header] = "".join(parts)
     return records
+
+
+def _alignment_mode(executable: str) -> str:
+    if Path(executable).name.lower() == "famsa":
+        return "famsa_single_thread"
+    return "auto_single_thread_anysymbol"
+
+
+def _check_famsa_alignment(aligned, token_to_gene, sequences):
+    widths = {len(seq) for seq in aligned.values()}
+    if set(aligned) != set(token_to_gene) or len(widths) != 1 or 0 in widths:
+        raise PhylogenyConfigurationError("FAMSA returned invalid identifiers or alignment widths.")
+    for token, gene in token_to_gene.items():
+        if aligned[token].replace("-", "").upper() != sequences[gene].replace("-", "").upper():
+            raise PhylogenyConfigurationError(f"FAMSA changed residues for {gene}.")
 
 
 def _infer_species_tree(
@@ -246,6 +265,7 @@ def _infer_species_tree(
     config: PhylogenyConfig,
     phylogeny_directory: Path,
     cpu: int,
+    markers_done=None,
 ):
     expected_species = tuple(sorted(canonical_species_name(name) for name in files))
     selected = select_species_tree_families(
@@ -275,7 +295,7 @@ def _infer_species_tree(
         "taxa": list(expected_species),
         "aligner": config.aligner,
         "tree_builder": config.tree_builder,
-        "alignment_mode": "auto_single_thread_anysymbol",
+        "alignment_mode": _alignment_mode(config.aligner),
         "tree_model": "LG",
         "rooting": config.species_tree_rooting,
         "marker_selection": {
@@ -319,6 +339,8 @@ def _infer_species_tree(
             "species-tree family alignment",
         )
         aligned_tokens = _read_fasta(alignment_path)
+        if _alignment_mode(config.aligner) == "famsa_single_thread":
+            _check_famsa_alignment(aligned_tokens, token_to_gene, sequences)
         if set(aligned_tokens) != set(token_to_gene):
             raise PhylogenyConfigurationError(
                 f"Aligner changed or omitted identifiers for {family_id}."
@@ -356,6 +378,8 @@ def _infer_species_tree(
     supermatrix_path = species_directory / "species_tree_alignment.faa"
     _atomic_write(supermatrix_path, "\n".join(supermatrix_lines) + "\n")
     raw_tree_path = species_directory / "species_tree.raw.nwk"
+    if markers_done is not None:
+        markers_done.set()
     _run_to_file(
         _tree_command(config.tree_builder, supermatrix_path),
         raw_tree_path,
@@ -453,6 +477,8 @@ def _run_to_file(command: list[str], output_path: Path, role: str) -> None:
 
 
 def _aligner_command(executable: str, input_path: Path) -> list[str]:
+    if _alignment_mode(executable) == "famsa_single_thread":
+        return [executable, "-t", "1", str(input_path), "STDOUT"]
     if "mafft" in Path(executable).name.lower():
         return [
             executable,
@@ -532,6 +558,8 @@ def _root_external_gene_tree(
 def _tool_version(executable: str) -> str:
     basename = Path(executable).name.lower()
     command = [executable, "--version"] if "mafft" in basename else [executable]
+    if basename == "famsa":
+        command = [executable, "-h"]
     try:
         completed = subprocess.run(
             command,
@@ -546,6 +574,10 @@ def _tool_version(executable: str) -> str:
         return f"version unavailable: {exc}"
     text = "\n".join(part.strip() for part in (completed.stdout, completed.stderr))
     lines = [line for line in text.splitlines() if line.strip()]
+    if basename == "famsa":
+        for line in lines:
+            if line.strip().lower().startswith("version "):
+                return line.strip()[:500]
     return lines[0][:500] if lines else "version unavailable"
 
 
@@ -565,7 +597,7 @@ def _family_tree_input_hash(
         ],
         "aligner": config.aligner,
         "tree_builder": config.tree_builder,
-        "alignment_mode": "auto_single_thread_anysymbol",
+        "alignment_mode": _alignment_mode(config.aligner),
         "tree_model": "LG",
     }
     return _sha256_text(json.dumps(payload, sort_keys=True, separators=(",", ":")))
@@ -609,24 +641,17 @@ def _load_reusable_raw_trees(
     return reusable
 
 
-def _reconcile_family(
+def _prepare_family_tree(
     family_id: str,
     genes: tuple[str, ...],
     sequences: dict[str, str],
-    gene_species: dict[str, str],
-    species_tree,
-    species_tree_sha256: str,
     config: PhylogenyConfig,
     phylogeny_directory: Path,
     reusable_raw_trees: dict[tuple[str, ...], _ReusableRawTree],
-) -> FamilyOutcome:
+) -> tuple[str, bool, bool]:
     candidate_path = phylogeny_directory / "candidate_fastas" / f"{family_id}.faa"
     alignment_path = phylogeny_directory / "alignments" / f"{family_id}.faa"
     raw_tree_path = phylogeny_directory / "gene_trees" / f"{family_id}.raw.nwk"
-    rooted_tree_path = phylogeny_directory / "gene_trees" / f"{family_id}.rooted.nwk"
-    annotated_tree_path = (
-        phylogeny_directory / "gene_trees" / f"{family_id}.reconciled.nwk"
-    )
     checkpoint_path = phylogeny_directory / "checkpoints" / f"{family_id}.json"
     tree_input_hash = _family_tree_input_hash(
         family_id,
@@ -663,7 +688,6 @@ def _reconcile_family(
                 checkpoint_hit = True
                 remapped_checkpoint_hit = cached.family_id != family_id
 
-    token_to_gene = _gene_tokens(genes)
     if not checkpoint_hit:
         token_to_gene = _write_token_fasta(candidate_path, genes, sequences)
         _run_to_file(
@@ -671,11 +695,39 @@ def _reconcile_family(
             alignment_path,
             "alignment",
         )
+        if _alignment_mode(config.aligner) == "famsa_single_thread":
+            _check_famsa_alignment(_read_fasta(alignment_path), token_to_gene, sequences)
         _run_to_file(
             _tree_command(config.tree_builder, alignment_path),
             raw_tree_path,
             "gene-tree inference",
         )
+
+    return tree_input_hash, checkpoint_hit, remapped_checkpoint_hit
+
+
+def _reconcile_family(
+    family_id: str,
+    genes: tuple[str, ...],
+    sequences: dict[str, str],
+    gene_species: dict[str, str],
+    species_tree,
+    species_tree_sha256: str,
+    config: PhylogenyConfig,
+    phylogeny_directory: Path,
+    reusable_raw_trees: dict[tuple[str, ...], _ReusableRawTree],
+    prepared: tuple[str, bool, bool] | None = None,
+) -> FamilyOutcome:
+    if prepared is None:
+        prepared = _prepare_family_tree(
+            family_id, genes, sequences, config, phylogeny_directory, reusable_raw_trees
+        )
+    tree_input_hash, checkpoint_hit, remapped_checkpoint_hit = prepared
+    token_to_gene = _gene_tokens(genes)
+    raw_tree_path = phylogeny_directory / "gene_trees" / f"{family_id}.raw.nwk"
+    rooted_tree_path = phylogeny_directory / "gene_trees" / f"{family_id}.rooted.nwk"
+    annotated_tree_path = phylogeny_directory / "gene_trees" / f"{family_id}.reconciled.nwk"
+    checkpoint_path = phylogeny_directory / "checkpoints" / f"{family_id}.json"
 
     # Rooting and reconciliation depend on the species tree and are cheap
     # relative to alignment and gene-tree inference, so always recompute them.
@@ -905,6 +957,52 @@ def apply_satellite_membership_constraints(
     return refined, audit
 
 
+def _ordered_pair_rows(outcomes: Sequence[FamilyOutcome]) -> list[tuple[str, str, str]]:
+    # Reconciliation and bypass both emit parallel, unique records. Sort
+    # references to the existing rows instead of rebuilding millions of keys.
+    rows = []
+    for outcome in outcomes:
+        for pair, row in zip(outcome.ortholog_pairs, outcome.ortholog_pair_confidence, strict=True):
+            if pair[0] != row[0] or pair[1] != row[1]:
+                raise ValueError("Pair and confidence records disagree")
+            rows.append(row)
+    rows.sort()
+    if any(a[0] == b[0] and a[1] == b[1] for a, b in pairwise(rows)):
+        # Preserve last-confidence-wins for overlapping inputs. Normal
+        # disjoint family partitions never require this lookup.
+        by_pair = {row[:2]: row for outcome in outcomes for row in outcome.ortholog_pair_confidence}
+        return sorted(by_pair.values())
+    return rows
+
+
+def _write_pair_tables(directory, rows, gene_species):
+    """Stream both tables in the same order without buffering all rows."""
+    plain = directory / "orthohmm_pairwise_orthologs.tsv"
+    detailed = directory / "orthohmm_pairwise_orthologs_confidence.tsv"
+    plain_tmp = plain.with_suffix(".tsv.tmp")
+    detailed_tmp = detailed.with_suffix(".tsv.tmp")
+    try:
+        with plain_tmp.open("w", encoding="utf-8") as left, detailed_tmp.open(
+            "w", encoding="utf-8"
+        ) as right:
+            header = "gene_a\tspecies_a\tgene_b\tspecies_b"
+            left.write(header + "\n")
+            right.write(header + "\tconfidence\n")
+            if not rows:
+                # The original writer emits one blank row for empty tables.
+                left.write("\n")
+                right.write("\n")
+            for a, b, confidence in rows:
+                row = "\t".join((a, gene_species[a], b, gene_species[b]))
+                left.write(row + "\n")
+                right.write(row + "\t" + confidence + "\n")
+        os.replace(plain_tmp, plain)
+        os.replace(detailed_tmp, detailed)
+    finally:
+        plain_tmp.unlink(missing_ok=True)
+        detailed_tmp.unlink(missing_ok=True)
+
+
 def _write_stage_outputs(
     outcomes: Sequence[FamilyOutcome],
     cluster_path: Path,
@@ -914,8 +1012,7 @@ def _write_stage_outputs(
 ) -> PhylogenyStageResult:
     root_rows = []
     replacement_clusters = []
-    pairs = set()
-    pair_confidence = {}
+    pair_rows = _ordered_pair_rows(outcomes)
     annotations = []
     hierarchical = []
     root_index = 0
@@ -930,13 +1027,6 @@ def _write_stage_outputs(
             root_rows.append(
                 "\t".join((root_id, outcome.family_id, ",".join(group)))
             )
-        pairs.update(outcome.ortholog_pairs)
-        pair_confidence.update(
-            {
-                (gene_a, gene_b): confidence
-                for gene_a, gene_b, confidence in outcome.ortholog_pair_confidence
-            }
-        )
         result = outcome.reconciliation
         if result is None:
             hierarchical.append(
@@ -998,36 +1088,7 @@ def _write_stage_outputs(
         phylogeny_directory / "orthohmm_root_hogs.tsv",
         "root_hog\tsource_family\tgenes\n" + "\n".join(root_rows) + "\n",
     )
-    pair_rows = [
-        "\t".join(
-            (gene_a, gene_species[gene_a], gene_b, gene_species[gene_b])
-        )
-        for gene_a, gene_b in sorted(pairs)
-    ]
-    _atomic_write(
-        phylogeny_directory / "orthohmm_pairwise_orthologs.tsv",
-        "gene_a\tspecies_a\tgene_b\tspecies_b\n"
-        + "\n".join(pair_rows)
-        + "\n",
-    )
-    confidence_rows = [
-        "\t".join(
-            (
-                gene_a,
-                gene_species[gene_a],
-                gene_b,
-                gene_species[gene_b],
-                pair_confidence[(gene_a, gene_b)],
-            )
-        )
-        for gene_a, gene_b in sorted(pairs)
-    ]
-    _atomic_write(
-        phylogeny_directory / "orthohmm_pairwise_orthologs_confidence.tsv",
-        "gene_a\tspecies_a\tgene_b\tspecies_b\tconfidence\n"
-        + "\n".join(confidence_rows)
-        + "\n",
-    )
+    _write_pair_tables(phylogeny_directory, pair_rows, gene_species)
     _atomic_write(
         phylogeny_directory / "orthohmm_reconciliation_nodes.tsv",
         "source_family\tnode_id\tparent_node_id\tevent\tspecies_tree_node\t"
@@ -1054,7 +1115,7 @@ def _write_stage_outputs(
         bypassed_families=len(outcomes) - reconciled,
         checkpoint_hits=checkpoint_hits,
         root_hogs=len(replacement_clusters),
-        ortholog_pairs=len(pairs),
+        ortholog_pairs=len(pair_rows),
         duplications=duplications,
         speciations=speciations,
         uncertain_events=uncertain_events,
@@ -1081,6 +1142,35 @@ def _write_stage_outputs(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n",
     )
     return result
+
+
+def _infer_with_family_work(pool, cpu, infer, prepare, families):
+    """Use idle workers during the single-threaded species tree search."""
+    if cpu <= 1 or not families:
+        return infer(None), {}
+    markers_done = Event()
+    species = pool.submit(infer, markers_done)
+    # Cached trees and configuration errors skip the alignment step.
+    species.add_done_callback(lambda _: markers_done.set())
+    markers_done.wait()
+    records = iter(families)
+    prepared = {}
+    pending = set()
+    while not species.done():
+        while len(pending) < cpu - 1 and not species.done():
+            record = next(records, None)
+            if record is None:
+                break
+            future = pool.submit(prepare, record)
+            prepared[record[0]] = future
+            pending.add(future)
+        if not pending:
+            break
+        finished, _ = wait(pending | {species}, return_when=FIRST_COMPLETED)
+        for future in finished:
+            future.result()
+        pending.difference_update(finished)
+    return species.result(), prepared
 
 
 def run_phylogeny_stage(
@@ -1118,59 +1208,65 @@ def run_phylogeny_stage(
     family_records = [
         (f"Family{index:07d}", cluster) for index, cluster in enumerate(clusters)
     ]
-    species_tree_inference = {"families": 0, "checkpoint_hit": False}
-    if config.species_tree_mode == "supplied":
-        validated_tree = parse_species_tree(str(config.species_tree), files)
-        normalized_species_tree = validated_tree.tree.as_string(
-            schema="newick",
-            suppress_rooting=False,
-            preserve_spaces=True,
-        ).strip()
-        species_tree_path = phylogeny_directory / "species_tree.rooted.nwk"
-        _atomic_write(species_tree_path, normalized_species_tree + "\n")
-        species_tree_source = str(validated_tree.path)
-    else:
-        validated_tree, species_tree_inference = _infer_species_tree(
-            family_records,
-            sequences,
-            gene_species,
-            files,
-            config,
-            phylogeny_directory,
-            cpu,
-        )
-        species_tree_path = validated_tree.path
-        species_tree_source = "internally_inferred_from_orthohmm_single_copy_families"
-    species_tree_sha256 = _sha256_file(species_tree_path)
     reusable_raw_trees = _load_reusable_raw_trees(phylogeny_directory)
     ambiguous = [
         record
         for record in family_records
         if family_requires_reconciliation(record[1], gene_species)
     ]
+
+    def prepare(record):
+        family_id, genes = record
+        return _prepare_family_tree(
+            family_id, genes, sequences, config, phylogeny_directory, reusable_raw_trees
+        )
+
+    def infer(markers_done):
+        return _infer_species_tree(
+            family_records, sequences, gene_species, files, config,
+            phylogeny_directory, cpu, markers_done,
+        )
+
+    prepared = {}
+    with ThreadPoolExecutor(max_workers=max(1, int(cpu))) as pool:
+        species_tree_inference = {"families": 0, "checkpoint_hit": False}
+        if config.species_tree_mode == "supplied":
+            validated_tree = parse_species_tree(str(config.species_tree), files)
+            normalized_species_tree = validated_tree.tree.as_string(
+                schema="newick",
+                suppress_rooting=False,
+                preserve_spaces=True,
+            ).strip()
+            species_tree_path = phylogeny_directory / "species_tree.rooted.nwk"
+            _atomic_write(species_tree_path, normalized_species_tree + "\n")
+            species_tree_source = str(validated_tree.path)
+        else:
+            inferred, prepared = _infer_with_family_work(pool, cpu, infer, prepare, ambiguous)
+            validated_tree, species_tree_inference = inferred
+            species_tree_path = validated_tree.path
+            species_tree_source = "internally_inferred_from_orthohmm_single_copy_families"
+        species_tree_sha256 = _sha256_file(species_tree_path)
+
+        def worker(record):
+            family_id, genes = record
+            task = prepared.get(family_id)
+            return _reconcile_family(
+                family_id, genes, sequences, gene_species, validated_tree.tree,
+                species_tree_sha256, config, phylogeny_directory, reusable_raw_trees,
+                prepared=task.result() if task is not None else None,
+            )
+
+        # Don't occupy workers waiting for long alignments still in flight.
+        pending = {name for name, future in prepared.items() if not future.done()}
+        ordered = sorted(ambiguous, key=lambda record: record[0] in pending)
+        reconciled_outcomes = list(pool.map(worker, ordered))
+
     ambiguous_ids = {family_id for family_id, _ in ambiguous}
     outcomes_by_id = {
         family_id: _bypass_family(family_id, genes, gene_species)
         for family_id, genes in family_records
         if family_id not in ambiguous_ids
     }
-
-    def worker(record):
-        family_id, genes = record
-        return _reconcile_family(
-            family_id,
-            genes,
-            sequences,
-            gene_species,
-            validated_tree.tree,
-            species_tree_sha256,
-            config,
-            phylogeny_directory,
-            reusable_raw_trees,
-        )
-
-    with ThreadPoolExecutor(max_workers=max(1, min(int(cpu), len(ambiguous) or 1))) as pool:
-        reconciled_outcomes = list(pool.map(worker, ambiguous))
     outcomes_by_id.update(
         {outcome.family_id: outcome for outcome in reconciled_outcomes}
     )
