@@ -1,4 +1,5 @@
 .. image:: _static/img/logo_condensed.png
+   :alt: OrthoHMM logo
    :width: 55%
    :align: center
    :target: https://jlsteenwyk.com/orthohmm

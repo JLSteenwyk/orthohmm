@@ -1,0 +1,28 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "SoftwareApplication",
+    "SoftwareSourceCode"
+  ],
+  "@id": "https://jlsteenwyk.com/orthohmm/#software",
+  "name": "OrthoHMM",
+  "url": "https://jlsteenwyk.com/orthohmm/",
+  "description": "OrthoHMM infers orthogroups from protein FASTA files using profile hidden Markov models and Leiden clustering. Install it and run it on your proteomes.",
+  "applicationCategory": "ScienceApplication",
+  "codeRepository": "https://github.com/JLSteenwyk/orthohmm",
+  "isAccessibleForFree": true,
+  "maintainer": {
+    "@type": "Person",
+    "@id": "https://jlsteenwyk.com/#person",
+    "name": "Jacob L. Steenwyk",
+    "url": "https://jlsteenwyk.com/"
+  },
+  "programmingLanguage": [
+    "Python",
+    "C"
+  ],
+  "runtimePlatform": "Python 3.10 or newer",
+  "license": "https://github.com/JLSteenwyk/orthohmm/blob/main/LICENSE.md",
+  "citation": "https://doi.org/10.1101/2024.12.07.627370",
+  "image": "https://jlsteenwyk.com/orthohmm/_static/img/logo.png"
+}

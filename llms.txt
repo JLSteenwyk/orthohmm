@@ -1,0 +1,20 @@
+# OrthoHMM
+
+> OrthoHMM infers orthogroups from protein FASTA files using profile hidden Markov models and Leiden clustering. Install it and run it on your proteomes.
+
+## Documentation
+
+- [OrthoHMM — Orthogroup inference with hidden Markov models](https://jlsteenwyk.com/orthohmm/): OrthoHMM infers orthogroups from protein FASTA files using profile hidden Markov models and Leiden clustering. Install it and run it on your proteomes.
+- [OrthoHMM options and output files](https://jlsteenwyk.com/orthohmm/advanced/): Look up OrthoHMM output files and set the search mode, E-value threshold, substitution matrix, single-copy threshold and clustering method.
+- [OrthoHMM benchmarks, evidence and limitations](https://jlsteenwyk.com/orthohmm/performance_assessment/): Find the archived OrthoHMM evaluation scripts and results, and read what the OrthoBench and Quest for Orthologs benchmarks can and cannot show.
+- [OrthoHMM FAQ — Sequence types and installation](https://jlsteenwyk.com/orthohmm/frequently_asked_questions/): Does OrthoHMM accept nucleotide sequences? Is there a web version? Find short answers and get help with installation problems.
+- [About OrthoHMM — Orthology inference and developers](https://jlsteenwyk.com/orthohmm/about/): Learn how OrthoHMM approaches orthology inference among divergent species, what its benchmarks do not establish and who develops it.
+- [OrthoHMM release notes](https://jlsteenwyk.com/orthohmm/change_log/): Follow changes to OrthoHMM clustering, CPM resolution and dependencies, including the move from MCL to Leiden clustering as the default.
+- [Related tools for orthology and phylogenomics — OrthoHMM](https://jlsteenwyk.com/orthohmm/other_software/): Compare OrthoHMM with orthofisher and OrthoSNAP, then find tools for trimming alignments and analyzing the phylogenies built from orthologs.
+
+## Software and citation
+
+- [Source code](https://github.com/JLSteenwyk/orthohmm)
+- [Preprint: Steenwyk et al. (2024), bioRxiv](https://doi.org/10.1101/2024.12.07.627370)
+- [Citation metadata](https://github.com/JLSteenwyk/orthohmm/blob/main/CITATION.cff)
+- [Software metadata](https://jlsteenwyk.com/orthohmm/software.jsonld)
