@@ -50,15 +50,29 @@ def new_edges(d,groups,pre,can,h,mode):
     return data
 
 
+def supplement(d,source):
+    base=read_extra(d,source)
+    if source in ("R025","R052","R053"):
+        return base,(1,3)
+    if source!="R042":
+        raise ValueError("Unrecognized extension")
+    earlier=read_extra(d,"R025")
+    if np.any(earlier["representative"]>=3) or np.any(base["representative"]<3):
+        raise ValueError("Unexpected pilot coverage")
+    if np.intersect1d(earlier["x"],base["x"]).size:
+        raise ValueError("Overlapping query sets")
+    return {k:np.concatenate([earlier[k],base[k]]) for k in base},(4,5)
+
+
 def run(d,dest,clock,source):
     with timed(clock,"base"):
         pre,seq,can,phy,before=controls(d)
         lca=mapping(d)
         lengths=np.load(REC/f"results/R003-{d.name}/trace.npz")["lengths"]
         h=get_hits(d)
-        sparse=read_extra(d,source)
+        sparse,amounts=supplement(d,source)
     rows=[]
-    for amount in (1,3):
+    for amount in amounts:
         with timed(clock,f"extra{amount}"):
             union=augment(sparse,h,amount)
         for mode,groups in (("seq",seq),("phy",phy)):

@@ -506,3 +506,72 @@ SwissTrees, versus 134 net gained without cuts; prefer no cuts for now.
 Do not conflate the disjoint joins (assuming a speciation node joining
 already reconciled subtrees) with a de novo realignment. Test support
 and fidelity in an end-to-end implementation.
+
+## R041-R055. Secondary search, independent evidence and simulation replay
+
+As of 23:54 UTC. Research parent b4b1a4dd, application native selector
+cbf58d76 (trial01, compiled CPU_TARGET=native; flags as in R000), CI
+trigger e9239d19 only on this development branch. The selector is internal
+and does not change production CLI outputs. Added to the existing CPU
+scorer, preserving the full search-space E-value and band. R048 counted
+81647/174836/802108 significant hits in OB/Three/QfO, of which
+64084/134288/637139 novel. All new hits and scores match R025 exactly.
+Overlap scores also unchanged. R048f portable positional selector on OB
+matches too. R048 costs are for the separate verification harness, not CLI
+deltas. Search suites: 992 passed, one skipped. The initial workstation
+coverage check failed due to 7.13.4 vs 7.16.2; isolated test dependency
+directory on PYTHONPATH, not a system change: 13 passed. Research suite:
+44 passed with trial01 imported before pytest (legacy collection may
+import a checkout without secondary.py). CI 51858308447 succeeded;
+51860993810, 51863626889 and 51866296167 to follow.
+
+- R041: 15/264 point passes, no benefit to suppressing all but the
+  largest descendant or testing clade occupancy at higher levels.
+- R042/43 extend over true singletons and remaining members where taxa
+  are absent. More Three recovery but none of 66 Phy variants holds OB
+  precision. On Three 5_either_strong adds 713 vs 614 from R026.
+- R044: midpoint:same__inside gives net VGNC +4 TP, Swiss -23 TP/-3 FP,
+  TF +166 TP/-36 FP. R045 midpoint:equal swaps whole-family rooting only
+  where root-group partition unchanged; net +5/0, -9/-3, +31/-26. In
+  contrast to R033c, no change to membership. R046 average_ordinary_matched
+  uses the less stringent link criterion if combined membership is at most
+  1.5 genes per represented species; gains 44/0 VGNC, 56/0 Swiss, 418 TF
+  TP, 669 Three TP. Check agreement before combining.
+- R049 first 14 dev cases: mean Phy F1 +0.0162 and no new FP with that
+  rule, +0.0136 and mean 1.07 extra FP with either_strong. Conditional
+  midpoint alone costs 0.00007 mean F1. R034/R049 tables incomplete until
+  both batches are validated. Regenerate with python dev_report.py; full
+  interaction rows retained with scratch receipts. No holdout access.
+- R051 starts with all calls between previously isolated genes. R009
+  sequence-isolated genes assigned by satellite expansion excluded.
+  Test support from independent alignments, HMM guides and within-copy
+  ambiguity. See negative results.
+- R052/53 require two ordered reduced-alphabet words, at most one new
+  target, unchanged full HMM scoring. R054/55 apply identical R026 rules.
+  At three representatives, either_strong improves Three 614 to 653 or
+  629 with no FP; OB +209/20 and +209/19 vs +209/28 with the full alphabet.
+  Results are development only. All times use UTC, not log-local timestamps.
+
+Reproduction (per dataset d, plus qfo-only variants, subject to R000
+environment; B=campaign, T=trial01, REC as in common.py):
+
+    python screen_boundaries.py d R041-d
+    python sparse_search.py d R042-d --extend
+    python screen_sparse.py d R043-d --source R042
+    python root_decisions.py R044-qfo
+    python root_family.py R045-qfo
+    python screen_adaptive.py d R046-d
+    python tree_experiment.py qfo R047-qfo --aligner $B/fast_align --minimum 501 --limit 1000
+    python score_shadow.py qfo R050-qfo --input R047
+    python consensus.py R051-qfo --include-large
+    # With trial01 first on PYTHONPATH:
+    python check_secondary.py d R048-d
+    python check_secondary.py ob R048f-ob --fallback
+    python sim_replay.py R034b-dev R049-dev
+    python sim_replay.py R034c-dev R049c-dev
+    gcc -shared -O3 -fopenmp -fPIC -std=c11 -Wall -Wextra -Werror maskpilot.c -o $REC/mask1.so
+    python maskpilot.py d R052-d 7
+    python maskpilot.py d R053-d 6 --cap 32
+    # With frozen implementation again:
+    python screen_sparse.py d R054-d --source R052
+    python screen_sparse.py d R055-d --source R053

@@ -1,0 +1,5 @@
+run	experiment	mode	mean_F1	mean_rank	primary_mean_F1	dataset_balanced_F1	primary_joint_frontier	precision_gate	f1_gate	min_dp	min_df	substantive	historical_p
+R033c	control	phy	0.7924774851015112	5.4	0.8248254016179773	0.7987528016467381	True	True	True	0.0	0.0	False	False
+R033c	midpoint	phy	0.7865990308364845	5.6	0.8176678746260101	0.791963569347356	True	True	False	0.0	-0.014799934924243807	False	True
+R033c	min_variance	phy	0.7804605980201457	6.0	0.8098443640683826	0.7819059600863554	False	False	False	-0.0016711399999999044	-0.02953332457054947	False	False
+R033c	species_midpoint	phy	0.7864531153191539	5.6	0.8152827320059894	0.7906028980512608	False	False	False	-0.049075389464047325	-0.020227736689694686	False	False

@@ -53,14 +53,29 @@ def representatives(groups,sp,lengths,number):
     return genes.astype(np.int32),priority[chosen].astype(np.int32),masks[groups[genes]]
 
 
-def search(d,dest,number,cap,lib,clock):
+def remainder(groups,pre,sp,lengths,number):
+    """Complete the R025 search at unchanged parameters, excluding shattered families."""
+    size,taxa,_,masks=composition(groups,sp)
+    single=(size[groups]==1)&(np.bincount(pre)[pre]==1)
+    multi=(size[groups]>1)&(taxa[groups]<sp.max()+1)
+    earlier,_,_=representatives(groups,sp,lengths,number)
+    multi[earlier]=False
+    genes=np.flatnonzero(single|multi).astype(np.int32)
+    return genes,number+multi[genes].astype(np.int32),masks[groups[genes]]
+
+
+def search(d,dest,number,cap,lib,clock,*,extend=False):
     fn=bind(lib)
     cpus=task_cpus()
     with timed(clock,"representatives"):
         groups=np.load(REC/f"results/R001-{d.name}/seq.npy")
         trace=checked(REC/f"results/R003-{d.name}","trace.npz","trace")
         lengths=trace["lengths"]
-        genes,priority,masks=representatives(groups,d.sp,lengths,number)
+        if extend:
+            pre=np.load(REC/f"results/R001-{d.name}/pre_refine.npy")
+            genes,priority,masks=remainder(groups,pre,d.sp,lengths,number)
+        else:
+            genes,priority,masks=representatives(groups,d.sp,lengths,number)
         inputs=sorted((d.root/"input").iterdir())
         selected=np.full(d.n,-1,np.int32)
         selected[genes]=np.arange(len(genes),dtype=np.int32)
@@ -131,7 +146,7 @@ def search(d,dest,number,cap,lib,clock):
         print("total",len(kk),"novel",len(novel["x"]))
     write(dest/"verified.json",dict(job=os.environ["SLURM_JOB_ID"],dataset=d.name,clock=clock,
             lib=digest(lib),code=digest(__file__),kernel=digest(HERE/"sparse_seed.c"),cpus=cpus,
-            representatives=number,cap=cap,stats=times,files={"novel.npz":digest(dest/"novel.npz")}))
+            representatives=number,extend=extend,cap=cap,stats=times,files={"novel.npz":digest(dest/"novel.npz")}))
 
 
 if __name__=="__main__":
@@ -140,6 +155,7 @@ if __name__=="__main__":
     p.add_argument("run")
     p.add_argument("--number",type=int,default=3)
     p.add_argument("--cap",type=int,default=64)
+    p.add_argument("--extend",action="store_true")
     p.add_argument("--lib",type=Path,default=REC/"sp1.so")
     args=p.parse_args()
     dest=REC/f"results/{args.run}"
@@ -148,4 +164,4 @@ if __name__=="__main__":
     clock={}
     with timed(clock,"dataset"):
         d=Dataset(args.dataset)
-    search(d,dest,args.number,args.cap,args.lib,clock)
+    search(d,dest,args.number,args.cap,args.lib,clock,extend=args.extend)

@@ -52,3 +52,13 @@ recovery 2805/81 VGNC, 3100/297 TF (direct) and 2687/54 VGNC,
 3531/300 TF (profile similarity). Requiring RBH with diffusion yields
 2596/1 VGNC but 1562/105 TF. Combining the diffusion guide with
 R010 tree calls still gives 5 extra VGNC and 95 TF errors.
+R027/28 (2..500) fast MAFFT + FastTree loses less precision than
+FAMSA for TF, still adds 55 VGNC FP for 1893 TP and 335 TF FP for
+3392 TP. R036/37 (501..1000) FAMSA 469/4 VGNC, 1434/89 TF TP/FP.
+R047/50 fast MAFFT 471/4, 1508/124. R051 either_all: 2393/59 and
+5699/648. Even HMM-guide agreement on both raw and diffusion scores
+plus reciprocity (guides_rbh) gives 2577/1 and 1440/82; too many
+TF errors. The passing high_supported adds only 1567/1 and 1003/42
+despite new trees. R033c guard verification complete: full midpoint
+mean F1 0.78660, gene minimum variance 0.78046, species midpoint
+0.78645 vs 0.79248. R041 no reason to bypass intact candidates.
