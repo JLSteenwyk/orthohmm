@@ -1,0 +1,2 @@
+dataset	experiment	mode	endpoint	precision	recall	f1	tp	fp	fn	fnr_raw	retained_tp	retained_fp	added_tp	added_fp	lost_tp	removed_fp	marginal_precision	delta_precision	delta_recall	delta_f1	groups	singletons	largest	size_p95	all_pairs	cross_pairs	cross_coverage
+three	union1	seq	Three Kingdoms	1.0	0.8022306855277476	0.8902641509433963	5898	0	1454	0.19776931447225246	5036	0	862	0	140	0	1.0	0.0	0.09820457018498374	0.0639550832550182	153225	101651	147	11.0	2996772	1880604	0.5686875729044689

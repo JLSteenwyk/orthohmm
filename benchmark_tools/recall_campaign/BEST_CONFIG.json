@@ -1,8 +1,8 @@
 {
   "state": "development_only",
   "screen_leaders": {
-    "seq": "R009:mutual",
-    "phy": "R009:30copy-0-clique"
+    "seq": "R040:3:margin_similar:mutual:none",
+    "phy": "R040:3:either_strong:d100g05c15l75:none"
   },
   "production_candidate": null,
   "app": "e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb",
@@ -46,5 +46,10 @@
   "validation_seeds": [
     73261101,
     73261105
+  ],
+  "caveats": [
+    "No joint Phy rank gain",
+    "Below historical SwissTrees precision",
+    "No transfer, compute or final confirmation yet"
   ]
 }

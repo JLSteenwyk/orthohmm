@@ -38,3 +38,17 @@ R023: relaxing weak single-species duplication events adds 222/47 VGNC,
 13/3 SwissTrees and 841/117 TreeFam-A. Requiring mutual best hits
 keeps 139/0, 2/0, 208/15: TF still fails. Stronger close-copy checks
 recovered almost no benchmark pairs. Do not adopt globally.
+
+R029 0/180 pass. A third-species discordance alone over-prunes. Even
+three much closer distinct reciprocal winners and no corroborating
+winners at >30% margin cost one VGNC, nine SwissTrees and 41 TF true
+pairs, only removing one TF error. R031 0/72: best worst P decrement
+0.0000914. R032 CPM 0.05 reduces Seq F1 on OB 70.36 to 61.93%, raises
+Three F1 to 85.78%; 0.2 reduces both to 65.97/75.16%. Not appropriate.
+R033 OB midpoint P 90.28% but R 61.89%, F1 73.44%, min variance
+F1 71.15%, species midpoint 72.08%. All reduce Three F1. Reject
+wholesale replacement. R038/39 0/48 each gate. Unconstrained guide
+recovery 2805/81 VGNC, 3100/297 TF (direct) and 2687/54 VGNC,
+3531/300 TF (profile similarity). Requiring RBH with diffusion yields
+2596/1 VGNC but 1562/105 TF. Combining the diffusion guide with
+R010 tree calls still gives 5 extra VGNC and 95 TF errors.

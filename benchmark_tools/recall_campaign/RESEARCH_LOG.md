@@ -417,3 +417,92 @@ Commands after R016, use each d=ob,three,qfo unless indicated:
 k=0 or 1, use screen_report.py for three-dataset runs; other_reports.py
 for partials. 1 physical core except R017 (4), R025 QfO (4), R027 (8).
 Each configuration is a screen, not a statistically independent test.
+
+## R029-R040: 25 December, 23:20 UTC, development
+
+R019-R028 source 6890628c. CI passed on 0d98a751. R017b1-three
+recovered 862 TP, lost 140, zero FP. R025 all overlaps bit-exact on
+scores; novel directed significant hits OB 64,084, Three 134,288, QfO
+637,139. CPU s (search block only) 95.51/363.76/3047.25; whole jobs
+in R025_jobs. R026 16/66 Seq, 7/66 Phy pass. Top 3_margin_similar Seq
+mean F1 0.724348, mean rank 7.6. Phy 3_either_strong mean 0.806619,
+rank worsens to 5.6. No go on either alone. 1_either_matched adds
+427/20 TF, delta P -0.0000866; do not round this away. Comparisons
+of modes use both corresponding experimental arms if the design is
+paired, otherwise only the indicated mode changes.
+
+R029 is about possible paralogy: for each pair, count the third taxa in
+which both have different preferred hits and compare with the same-hit
+count. Test support by independent reciprocal hits and margin from a
+runner-up, and by high edge weight relative to direct match. R030
+applies corroboration to new restored tree pairs only. Specific_0
+(reciprocal, stronger cross-species match than either same-species
+competitor in absolute score) gives VGNC +1679/1, TreeFam-A +1053/44
+and no SwissTrees change. Specific_5 +1572/0 and +1013/41. 33 of 160
+settings pass the three QfO point gates (includes redundant controls).
+R031 length-coherent islands: 72 variants still sharp TF precision
+constraint. R032 measures upstream resolution effects at 0.05 and 0.2.
+R033 recomputes the root, tree reconciliation and satellite rule on
+the original input trees, does not realign. R033check 106917 validates
+a small slice. Raw alternative runs 106918-20 and 106921 stopped on
+unresolved stars (no eligible min variance edge) or midpoint loss of
+a leaf. On a three-leaf tree of form (a:t,(b:0,c:0):t), midpoint
+returns (b:0,c:0) without a in this environment; confirmed on both
+OB and Three. Defined experimental fallback to the control root for
+those exact exception classes, no family exclusion, strict control
+replay and audit via logs/r33c*.log, jobs 106923 (OB, 31 fallbacks),
+106924 (Three, 101) and 106932 QfO. Main control matches all groups and
+native pairs on OB and Three. R034 first job 106925 refused to run at
+package check due to old research import path. Fixed by preloading
+verified production build before simulation imports. Fresh runs 106926
+and 106929 cover all 70 *development* simulations, 4 physical CPUs.
+Inputs and truth checked against published development hashes.
+
+R035 TreeFam-A isolated losses 9,832. Above size 500: 2,828
+(1,982 in just one family; highly dependent). Of remaining 7,004,
+3,426 recovered by FAMSA/FastTree, 3,543 discarded at duplication,
+35 at root. VGNC 1,128/3,137 above 500, 119 apparent duplications below.
+R036/37 quantify 501..1000 without changing lower-bound inclusion.
+R038/39 score alternative guides for isolated groups only, up to 4000.
+Use average linkage with maximum directed normalized HMM score, or
+equal blend with cosine similarity of local HMM score vectors scaled by
+the lesser of the strongest local HMM matches. Diagnostic upper bound
+at species-disjoint nodes. Not classified as standalone phylogenetic
+inference; assess concordance with genuine R010 tree support. R040
+combines representative cross-species joins with single-copy islands;
+the two sets must be disjoint. Sequence copy splits are applied only
+to groups unaffected by any join. Screen costs reuse cached evidence.
+
+    python screen_witness.py R029-qfo
+    python screen_witness.py R030-qfo --source R010
+    python screen_coherent.py $d R031-$d
+    python screen_graph.py $d R032l-$d resl --resolution 0.05
+    python screen_graph.py $d R032h-$d resh --resolution 0.2
+    python reroot_guard.py $d R033c-$d
+    python sim_cli.py R034b-dev --end 14
+    python sim_cli.py R034c-dev --start 14
+    python opportunity.py R035-qfo
+    python tree_experiment.py qfo R036-qfo --minimum 501 --limit 1000
+    python score_shadow.py qfo R037-qfo --input R036
+    python screen_guide.py R038-qfo direct
+    python screen_guide.py R039-qfo diffusion
+    python screen_combine.py $d R040-$d
+
+1 core unless stated. R032 only OB (2) and Three (3), R033 2/2/4 for
+OB/Three/QfO, R034 4, R036 5. Keep full method code, job receipts and
+alternative outcomes; do not tune to particular families or taxa.
+
+R040: 48/80 Seq, 18/50 Phy pass per-endpoint frozen precision/F1.
+Run python screen_report.py R040 for individual arms; python checkpoints.py
+for replacing *both* arms after report.py. Full precision joint ranks matter.
+R040-additive: Seq 0.74528 rank 7.2, Phy 0.81904 rank 5.4. Phy gains OB
+209/28 TP/FP, VGNC 2007/0, SwissTrees 56/0, TF 1000/38 and Three 631/0.
+No call removals. Important: rank improvement vs fixed second arm
+(5.2) disappears jointly because Seq passes Phy in TF. SwissTrees
+precision 0.95480424 above canonical 0.95464765 but below historical
+0.95517675. Neither an overall release nor independent validation.
+R040-with-cuts raises Seq to 0.75725 but loses 156 net true pairs in
+SwissTrees, versus 134 net gained without cuts; prefer no cuts for now.
+Do not conflate the disjoint joins (assuming a speciation node joining
+already reconciled subtrees) with a de novo realignment. Test support
+and fidelity in an end-to-end implementation.
