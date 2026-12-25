@@ -1,0 +1,901 @@
+dataset	mode	endpoint	kind	scope	raw	total
+ob	seq	OrthoBench	FN	same_candidate	0	19591
+ob	seq	OrthoBench	FN	different	19591	19591
+ob	seq	OrthoBench	FN	same_pre	0	19591
+ob	seq	OrthoBench	FN	same_pre_isolated	0	19591
+ob	seq	OrthoBench	FN	same_pre_split	0	19591
+ob	seq	OrthoBench	FN	disjoint	2574	19591
+ob	seq	OrthoBench	FN	disjoint_both_unique	582	19591
+ob	seq	OrthoBench	FN	disjoint_both_unique_new	582	19591
+ob	seq	OrthoBench	FN	disjoint_both_unique_prior_free	529	19591
+ob	seq	OrthoBench	FN	disjoint_isolated	141	19591
+ob	seq	OrthoBench	FN	disjoint_satellite	1425	19591
+ob	seq	OrthoBench	FN	disjoint_both_multi	1008	19591
+ob	seq	OrthoBench	FN	shared_taxa	17017	19591
+ob	seq	OrthoBench	FN	shared_taxa_singleton	2196	19591
+ob	seq	OrthoBench	FN	size_1	242	19591
+ob	seq	OrthoBench	FN	size_2_10	3379	19591
+ob	seq	OrthoBench	FN	size_11_24	8959	19591
+ob	seq	OrthoBench	FN	size_25_59	3213	19591
+ob	seq	OrthoBench	FN	size_60_99	3751	19591
+ob	seq	OrthoBench	FN	size_100_150	47	19591
+ob	seq	OrthoBench	FN	size_above150	0	19591
+ob	seq	OrthoBench	FN	onecopy	1561	19591
+ob	seq	OrthoBench	FN	twocopy	3402	19591
+ob	seq	OrthoBench	FN	oligocopy	6651	19591
+ob	seq	OrthoBench	FN	six_to_ten	7483	19591
+ob	seq	OrthoBench	FN	overten	494	19591
+ob	seq	OrthoBench	FN	genes_per_taxon_gt2	11656	19591
+ob	seq	OrthoBench	FN	genes_per_taxon_gt3	6060	19591
+ob	seq	OrthoBench	FN	final_same	0	19591
+ob	seq	OrthoBench	FN	final_large	4091	19591
+ob	seq	OrthoBench	FP	same_candidate	4320	4320
+ob	seq	OrthoBench	FP	different	0	4320
+ob	seq	OrthoBench	FP	same_pre	3871	4320
+ob	seq	OrthoBench	FP	same_pre_isolated	0	4320
+ob	seq	OrthoBench	FP	same_pre_split	0	4320
+ob	seq	OrthoBench	FP	disjoint	0	4320
+ob	seq	OrthoBench	FP	disjoint_both_unique	0	4320
+ob	seq	OrthoBench	FP	disjoint_both_unique_new	0	4320
+ob	seq	OrthoBench	FP	disjoint_both_unique_prior_free	0	4320
+ob	seq	OrthoBench	FP	disjoint_isolated	0	4320
+ob	seq	OrthoBench	FP	disjoint_satellite	0	4320
+ob	seq	OrthoBench	FP	disjoint_both_multi	0	4320
+ob	seq	OrthoBench	FP	shared_taxa	0	4320
+ob	seq	OrthoBench	FP	shared_taxa_singleton	0	4320
+ob	seq	OrthoBench	FP	size_1	0	4320
+ob	seq	OrthoBench	FP	size_2_10	213	4320
+ob	seq	OrthoBench	FP	size_11_24	571	4320
+ob	seq	OrthoBench	FP	size_25_59	2395	4320
+ob	seq	OrthoBench	FP	size_60_99	1036	4320
+ob	seq	OrthoBench	FP	size_100_150	105	4320
+ob	seq	OrthoBench	FP	size_above150	0	4320
+ob	seq	OrthoBench	FP	onecopy	110	4320
+ob	seq	OrthoBench	FP	twocopy	233	4320
+ob	seq	OrthoBench	FP	oligocopy	908	4320
+ob	seq	OrthoBench	FP	six_to_ten	2752	4320
+ob	seq	OrthoBench	FP	overten	317	4320
+ob	seq	OrthoBench	FP	genes_per_taxon_gt2	3659	4320
+ob	seq	OrthoBench	FP	genes_per_taxon_gt3	2732	4320
+ob	seq	OrthoBench	FP	final_same	4320	4320
+ob	seq	OrthoBench	FP	final_large	2184	4320
+ob	seq	OrthoBench	TP	same_candidate	19651	19651
+ob	seq	OrthoBench	TP	different	0	19651
+ob	seq	OrthoBench	TP	same_pre	18166	19651
+ob	seq	OrthoBench	TP	same_pre_isolated	0	19651
+ob	seq	OrthoBench	TP	same_pre_split	0	19651
+ob	seq	OrthoBench	TP	disjoint	0	19651
+ob	seq	OrthoBench	TP	disjoint_both_unique	0	19651
+ob	seq	OrthoBench	TP	disjoint_both_unique_new	0	19651
+ob	seq	OrthoBench	TP	disjoint_both_unique_prior_free	0	19651
+ob	seq	OrthoBench	TP	disjoint_isolated	0	19651
+ob	seq	OrthoBench	TP	disjoint_satellite	0	19651
+ob	seq	OrthoBench	TP	disjoint_both_multi	0	19651
+ob	seq	OrthoBench	TP	shared_taxa	0	19651
+ob	seq	OrthoBench	TP	shared_taxa_singleton	0	19651
+ob	seq	OrthoBench	TP	size_1	0	19651
+ob	seq	OrthoBench	TP	size_2_10	805	19651
+ob	seq	OrthoBench	TP	size_11_24	4097	19651
+ob	seq	OrthoBench	TP	size_25_59	12015	19651
+ob	seq	OrthoBench	TP	size_60_99	2734	19651
+ob	seq	OrthoBench	TP	size_100_150	0	19651
+ob	seq	OrthoBench	TP	size_above150	0	19651
+ob	seq	OrthoBench	TP	onecopy	595	19651
+ob	seq	OrthoBench	TP	twocopy	1503	19651
+ob	seq	OrthoBench	TP	oligocopy	4939	19651
+ob	seq	OrthoBench	TP	six_to_ten	8783	19651
+ob	seq	OrthoBench	TP	overten	3831	19651
+ob	seq	OrthoBench	TP	genes_per_taxon_gt2	16665	19651
+ob	seq	OrthoBench	TP	genes_per_taxon_gt3	10973	19651
+ob	seq	OrthoBench	TP	final_same	19651	19651
+ob	seq	OrthoBench	TP	final_large	4115	19651
+ob	phy	OrthoBench	FN	same_candidate	1480	17082
+ob	phy	OrthoBench	FN	different	15602	17082
+ob	phy	OrthoBench	FN	same_pre	40	17082
+ob	phy	OrthoBench	FN	same_pre_isolated	0	17082
+ob	phy	OrthoBench	FN	same_pre_split	0	17082
+ob	phy	OrthoBench	FN	disjoint	1348	17082
+ob	phy	OrthoBench	FN	disjoint_both_unique	274	17082
+ob	phy	OrthoBench	FN	disjoint_both_unique_new	274	17082
+ob	phy	OrthoBench	FN	disjoint_both_unique_prior_free	267	17082
+ob	phy	OrthoBench	FN	disjoint_isolated	92	17082
+ob	phy	OrthoBench	FN	disjoint_satellite	770	17082
+ob	phy	OrthoBench	FN	disjoint_both_multi	486	17082
+ob	phy	OrthoBench	FN	shared_taxa	14254	17082
+ob	phy	OrthoBench	FN	shared_taxa_singleton	1727	17082
+ob	phy	OrthoBench	FN	size_1	164	17082
+ob	phy	OrthoBench	FN	size_2_10	1393	17082
+ob	phy	OrthoBench	FN	size_11_24	3480	17082
+ob	phy	OrthoBench	FN	size_25_59	7074	17082
+ob	phy	OrthoBench	FN	size_60_99	408	17082
+ob	phy	OrthoBench	FN	size_100_150	4563	17082
+ob	phy	OrthoBench	FN	size_above150	0	17082
+ob	phy	OrthoBench	FN	onecopy	710	17082
+ob	phy	OrthoBench	FN	twocopy	1191	17082
+ob	phy	OrthoBench	FN	oligocopy	2711	17082
+ob	phy	OrthoBench	FN	six_to_ten	6270	17082
+ob	phy	OrthoBench	FN	overten	6200	17082
+ob	phy	OrthoBench	FN	genes_per_taxon_gt2	14155	17082
+ob	phy	OrthoBench	FN	genes_per_taxon_gt3	12237	17082
+ob	phy	OrthoBench	FN	final_same	0	17082
+ob	phy	OrthoBench	FN	final_large	4278	17082
+ob	phy	OrthoBench	FP	same_candidate	5889	5889
+ob	phy	OrthoBench	FP	different	0	5889
+ob	phy	OrthoBench	FP	same_pre	2747	5889
+ob	phy	OrthoBench	FP	same_pre_isolated	0	5889
+ob	phy	OrthoBench	FP	same_pre_split	0	5889
+ob	phy	OrthoBench	FP	disjoint	0	5889
+ob	phy	OrthoBench	FP	disjoint_both_unique	0	5889
+ob	phy	OrthoBench	FP	disjoint_both_unique_new	0	5889
+ob	phy	OrthoBench	FP	disjoint_both_unique_prior_free	0	5889
+ob	phy	OrthoBench	FP	disjoint_isolated	0	5889
+ob	phy	OrthoBench	FP	disjoint_satellite	0	5889
+ob	phy	OrthoBench	FP	disjoint_both_multi	0	5889
+ob	phy	OrthoBench	FP	shared_taxa	0	5889
+ob	phy	OrthoBench	FP	shared_taxa_singleton	0	5889
+ob	phy	OrthoBench	FP	size_1	0	5889
+ob	phy	OrthoBench	FP	size_2_10	135	5889
+ob	phy	OrthoBench	FP	size_11_24	737	5889
+ob	phy	OrthoBench	FP	size_25_59	2724	5889
+ob	phy	OrthoBench	FP	size_60_99	762	5889
+ob	phy	OrthoBench	FP	size_100_150	1531	5889
+ob	phy	OrthoBench	FP	size_above150	0	5889
+ob	phy	OrthoBench	FP	onecopy	60	5889
+ob	phy	OrthoBench	FP	twocopy	122	5889
+ob	phy	OrthoBench	FP	oligocopy	869	5889
+ob	phy	OrthoBench	FP	six_to_ten	2292	5889
+ob	phy	OrthoBench	FP	overten	2546	5889
+ob	phy	OrthoBench	FP	genes_per_taxon_gt2	5356	5889
+ob	phy	OrthoBench	FP	genes_per_taxon_gt3	5081	5889
+ob	phy	OrthoBench	FP	final_same	5889	5889
+ob	phy	OrthoBench	FP	final_large	3303	5889
+ob	phy	OrthoBench	TP	same_candidate	22160	22160
+ob	phy	OrthoBench	TP	different	0	22160
+ob	phy	OrthoBench	TP	same_pre	18126	22160
+ob	phy	OrthoBench	TP	same_pre_isolated	0	22160
+ob	phy	OrthoBench	TP	same_pre_split	0	22160
+ob	phy	OrthoBench	TP	disjoint	0	22160
+ob	phy	OrthoBench	TP	disjoint_both_unique	0	22160
+ob	phy	OrthoBench	TP	disjoint_both_unique_new	0	22160
+ob	phy	OrthoBench	TP	disjoint_both_unique_prior_free	0	22160
+ob	phy	OrthoBench	TP	disjoint_isolated	0	22160
+ob	phy	OrthoBench	TP	disjoint_satellite	0	22160
+ob	phy	OrthoBench	TP	disjoint_both_multi	0	22160
+ob	phy	OrthoBench	TP	shared_taxa	0	22160
+ob	phy	OrthoBench	TP	shared_taxa_singleton	0	22160
+ob	phy	OrthoBench	TP	size_1	0	22160
+ob	phy	OrthoBench	TP	size_2_10	474	22160
+ob	phy	OrthoBench	TP	size_11_24	3524	22160
+ob	phy	OrthoBench	TP	size_25_59	13075	22160
+ob	phy	OrthoBench	TP	size_60_99	3292	22160
+ob	phy	OrthoBench	TP	size_100_150	1795	22160
+ob	phy	OrthoBench	TP	size_above150	0	22160
+ob	phy	OrthoBench	TP	onecopy	421	22160
+ob	phy	OrthoBench	TP	twocopy	1017	22160
+ob	phy	OrthoBench	TP	oligocopy	4837	22160
+ob	phy	OrthoBench	TP	six_to_ten	8806	22160
+ob	phy	OrthoBench	TP	overten	7079	22160
+ob	phy	OrthoBench	TP	genes_per_taxon_gt2	19505	22160
+ob	phy	OrthoBench	TP	genes_per_taxon_gt3	14453	22160
+ob	phy	OrthoBench	TP	final_same	22160	22160
+ob	phy	OrthoBench	TP	final_large	6351	22160
+three	seq	Three Kingdoms	FN	same_candidate	0	2176
+three	seq	Three Kingdoms	FN	different	2176	2176
+three	seq	Three Kingdoms	FN	same_pre	112	2176
+three	seq	Three Kingdoms	FN	same_pre_isolated	63	2176
+three	seq	Three Kingdoms	FN	same_pre_split	49	2176
+three	seq	Three Kingdoms	FN	disjoint	2039	2176
+three	seq	Three Kingdoms	FN	disjoint_both_unique	388	2176
+three	seq	Three Kingdoms	FN	disjoint_both_unique_new	304	2176
+three	seq	Three Kingdoms	FN	disjoint_both_unique_prior_free	225	2176
+three	seq	Three Kingdoms	FN	disjoint_isolated	171	2176
+three	seq	Three Kingdoms	FN	disjoint_satellite	962	2176
+three	seq	Three Kingdoms	FN	disjoint_both_multi	906	2176
+three	seq	Three Kingdoms	FN	shared_taxa	137	2176
+three	seq	Three Kingdoms	FN	shared_taxa_singleton	1	2176
+three	seq	Three Kingdoms	FN	size_1	171	2176
+three	seq	Three Kingdoms	FN	size_2_10	1045	2176
+three	seq	Three Kingdoms	FN	size_11_24	814	2176
+three	seq	Three Kingdoms	FN	size_25_59	146	2176
+three	seq	Three Kingdoms	FN	size_60_99	0	2176
+three	seq	Three Kingdoms	FN	size_100_150	0	2176
+three	seq	Three Kingdoms	FN	size_above150	0	2176
+three	seq	Three Kingdoms	FN	onecopy	389	2176
+three	seq	Three Kingdoms	FN	twocopy	450	2176
+three	seq	Three Kingdoms	FN	oligocopy	676	2176
+three	seq	Three Kingdoms	FN	six_to_ten	429	2176
+three	seq	Three Kingdoms	FN	overten	232	2176
+three	seq	Three Kingdoms	FN	genes_per_taxon_gt2	509	2176
+three	seq	Three Kingdoms	FN	genes_per_taxon_gt3	161	2176
+three	seq	Three Kingdoms	FN	final_same	0	2176
+three	seq	Three Kingdoms	FN	final_large	0	2176
+three	seq	Three Kingdoms	FP	same_candidate	0	0
+three	seq	Three Kingdoms	FP	different	0	0
+three	seq	Three Kingdoms	FP	same_pre	0	0
+three	seq	Three Kingdoms	FP	same_pre_isolated	0	0
+three	seq	Three Kingdoms	FP	same_pre_split	0	0
+three	seq	Three Kingdoms	FP	disjoint	0	0
+three	seq	Three Kingdoms	FP	disjoint_both_unique	0	0
+three	seq	Three Kingdoms	FP	disjoint_both_unique_new	0	0
+three	seq	Three Kingdoms	FP	disjoint_both_unique_prior_free	0	0
+three	seq	Three Kingdoms	FP	disjoint_isolated	0	0
+three	seq	Three Kingdoms	FP	disjoint_satellite	0	0
+three	seq	Three Kingdoms	FP	disjoint_both_multi	0	0
+three	seq	Three Kingdoms	FP	shared_taxa	0	0
+three	seq	Three Kingdoms	FP	shared_taxa_singleton	0	0
+three	seq	Three Kingdoms	FP	size_1	0	0
+three	seq	Three Kingdoms	FP	size_2_10	0	0
+three	seq	Three Kingdoms	FP	size_11_24	0	0
+three	seq	Three Kingdoms	FP	size_25_59	0	0
+three	seq	Three Kingdoms	FP	size_60_99	0	0
+three	seq	Three Kingdoms	FP	size_100_150	0	0
+three	seq	Three Kingdoms	FP	size_above150	0	0
+three	seq	Three Kingdoms	FP	onecopy	0	0
+three	seq	Three Kingdoms	FP	twocopy	0	0
+three	seq	Three Kingdoms	FP	oligocopy	0	0
+three	seq	Three Kingdoms	FP	six_to_ten	0	0
+three	seq	Three Kingdoms	FP	overten	0	0
+three	seq	Three Kingdoms	FP	genes_per_taxon_gt2	0	0
+three	seq	Three Kingdoms	FP	genes_per_taxon_gt3	0	0
+three	seq	Three Kingdoms	FP	final_same	0	0
+three	seq	Three Kingdoms	FP	final_large	0	0
+three	seq	Three Kingdoms	TP	same_candidate	5176	5176
+three	seq	Three Kingdoms	TP	different	0	5176
+three	seq	Three Kingdoms	TP	same_pre	5176	5176
+three	seq	Three Kingdoms	TP	same_pre_isolated	0	5176
+three	seq	Three Kingdoms	TP	same_pre_split	0	5176
+three	seq	Three Kingdoms	TP	disjoint	0	5176
+three	seq	Three Kingdoms	TP	disjoint_both_unique	0	5176
+three	seq	Three Kingdoms	TP	disjoint_both_unique_new	0	5176
+three	seq	Three Kingdoms	TP	disjoint_both_unique_prior_free	0	5176
+three	seq	Three Kingdoms	TP	disjoint_isolated	0	5176
+three	seq	Three Kingdoms	TP	disjoint_satellite	0	5176
+three	seq	Three Kingdoms	TP	disjoint_both_multi	0	5176
+three	seq	Three Kingdoms	TP	shared_taxa	0	5176
+three	seq	Three Kingdoms	TP	shared_taxa_singleton	0	5176
+three	seq	Three Kingdoms	TP	size_1	0	5176
+three	seq	Three Kingdoms	TP	size_2_10	628	5176
+three	seq	Three Kingdoms	TP	size_11_24	3893	5176
+three	seq	Three Kingdoms	TP	size_25_59	654	5176
+three	seq	Three Kingdoms	TP	size_60_99	1	5176
+three	seq	Three Kingdoms	TP	size_100_150	0	5176
+three	seq	Three Kingdoms	TP	size_above150	0	5176
+three	seq	Three Kingdoms	TP	onecopy	205	5176
+three	seq	Three Kingdoms	TP	twocopy	1050	5176
+three	seq	Three Kingdoms	TP	oligocopy	2232	5176
+three	seq	Three Kingdoms	TP	six_to_ten	1129	5176
+three	seq	Three Kingdoms	TP	overten	560	5176
+three	seq	Three Kingdoms	TP	genes_per_taxon_gt2	861	5176
+three	seq	Three Kingdoms	TP	genes_per_taxon_gt3	63	5176
+three	seq	Three Kingdoms	TP	final_same	5176	5176
+three	seq	Three Kingdoms	TP	final_large	1	5176
+three	phy	Three Kingdoms	FN	same_candidate	41	1667
+three	phy	Three Kingdoms	FN	different	1626	1667
+three	phy	Three Kingdoms	FN	same_pre	139	1667
+three	phy	Three Kingdoms	FN	same_pre_isolated	55	1667
+three	phy	Three Kingdoms	FN	same_pre_split	52	1667
+three	phy	Three Kingdoms	FN	disjoint	1480	1667
+three	phy	Three Kingdoms	FN	disjoint_both_unique	240	1667
+three	phy	Three Kingdoms	FN	disjoint_both_unique_new	185	1667
+three	phy	Three Kingdoms	FN	disjoint_both_unique_prior_free	143	1667
+three	phy	Three Kingdoms	FN	disjoint_isolated	124	1667
+three	phy	Three Kingdoms	FN	disjoint_satellite	723	1667
+three	phy	Three Kingdoms	FN	disjoint_both_multi	633	1667
+three	phy	Three Kingdoms	FN	shared_taxa	146	1667
+three	phy	Three Kingdoms	FN	shared_taxa_singleton	6	1667
+three	phy	Three Kingdoms	FN	size_1	124	1667
+three	phy	Three Kingdoms	FN	size_2_10	621	1667
+three	phy	Three Kingdoms	FN	size_11_24	732	1667
+three	phy	Three Kingdoms	FN	size_25_59	167	1667
+three	phy	Three Kingdoms	FN	size_60_99	23	1667
+three	phy	Three Kingdoms	FN	size_100_150	0	1667
+three	phy	Three Kingdoms	FN	size_above150	0	1667
+three	phy	Three Kingdoms	FN	onecopy	241	1667
+three	phy	Three Kingdoms	FN	twocopy	265	1667
+three	phy	Three Kingdoms	FN	oligocopy	492	1667
+three	phy	Three Kingdoms	FN	six_to_ten	448	1667
+three	phy	Three Kingdoms	FN	overten	221	1667
+three	phy	Three Kingdoms	FN	genes_per_taxon_gt2	498	1667
+three	phy	Three Kingdoms	FN	genes_per_taxon_gt3	184	1667
+three	phy	Three Kingdoms	FN	final_same	0	1667
+three	phy	Three Kingdoms	FN	final_large	15	1667
+three	phy	Three Kingdoms	FP	same_candidate	0	0
+three	phy	Three Kingdoms	FP	different	0	0
+three	phy	Three Kingdoms	FP	same_pre	0	0
+three	phy	Three Kingdoms	FP	same_pre_isolated	0	0
+three	phy	Three Kingdoms	FP	same_pre_split	0	0
+three	phy	Three Kingdoms	FP	disjoint	0	0
+three	phy	Three Kingdoms	FP	disjoint_both_unique	0	0
+three	phy	Three Kingdoms	FP	disjoint_both_unique_new	0	0
+three	phy	Three Kingdoms	FP	disjoint_both_unique_prior_free	0	0
+three	phy	Three Kingdoms	FP	disjoint_isolated	0	0
+three	phy	Three Kingdoms	FP	disjoint_satellite	0	0
+three	phy	Three Kingdoms	FP	disjoint_both_multi	0	0
+three	phy	Three Kingdoms	FP	shared_taxa	0	0
+three	phy	Three Kingdoms	FP	shared_taxa_singleton	0	0
+three	phy	Three Kingdoms	FP	size_1	0	0
+three	phy	Three Kingdoms	FP	size_2_10	0	0
+three	phy	Three Kingdoms	FP	size_11_24	0	0
+three	phy	Three Kingdoms	FP	size_25_59	0	0
+three	phy	Three Kingdoms	FP	size_60_99	0	0
+three	phy	Three Kingdoms	FP	size_100_150	0	0
+three	phy	Three Kingdoms	FP	size_above150	0	0
+three	phy	Three Kingdoms	FP	onecopy	0	0
+three	phy	Three Kingdoms	FP	twocopy	0	0
+three	phy	Three Kingdoms	FP	oligocopy	0	0
+three	phy	Three Kingdoms	FP	six_to_ten	0	0
+three	phy	Three Kingdoms	FP	overten	0	0
+three	phy	Three Kingdoms	FP	genes_per_taxon_gt2	0	0
+three	phy	Three Kingdoms	FP	genes_per_taxon_gt3	0	0
+three	phy	Three Kingdoms	FP	final_same	0	0
+three	phy	Three Kingdoms	FP	final_large	0	0
+three	phy	Three Kingdoms	TP	same_candidate	5685	5685
+three	phy	Three Kingdoms	TP	different	0	5685
+three	phy	Three Kingdoms	TP	same_pre	5149	5685
+three	phy	Three Kingdoms	TP	same_pre_isolated	0	5685
+three	phy	Three Kingdoms	TP	same_pre_split	0	5685
+three	phy	Three Kingdoms	TP	disjoint	0	5685
+three	phy	Three Kingdoms	TP	disjoint_both_unique	0	5685
+three	phy	Three Kingdoms	TP	disjoint_both_unique_new	0	5685
+three	phy	Three Kingdoms	TP	disjoint_both_unique_prior_free	0	5685
+three	phy	Three Kingdoms	TP	disjoint_isolated	0	5685
+three	phy	Three Kingdoms	TP	disjoint_satellite	0	5685
+three	phy	Three Kingdoms	TP	disjoint_both_multi	0	5685
+three	phy	Three Kingdoms	TP	shared_taxa	0	5685
+three	phy	Three Kingdoms	TP	shared_taxa_singleton	0	5685
+three	phy	Three Kingdoms	TP	size_1	0	5685
+three	phy	Three Kingdoms	TP	size_2_10	534	5685
+three	phy	Three Kingdoms	TP	size_11_24	4052	5685
+three	phy	Three Kingdoms	TP	size_25_59	1095	5685
+three	phy	Three Kingdoms	TP	size_60_99	3	5685
+three	phy	Three Kingdoms	TP	size_100_150	1	5685
+three	phy	Three Kingdoms	TP	size_above150	0	5685
+three	phy	Three Kingdoms	TP	onecopy	150	5685
+three	phy	Three Kingdoms	TP	twocopy	1019	5685
+three	phy	Three Kingdoms	TP	oligocopy	2219	5685
+three	phy	Three Kingdoms	TP	six_to_ten	1383	5685
+three	phy	Three Kingdoms	TP	overten	914	5685
+three	phy	Three Kingdoms	TP	genes_per_taxon_gt2	1394	5685
+three	phy	Three Kingdoms	TP	genes_per_taxon_gt3	195	5685
+three	phy	Three Kingdoms	TP	final_same	5685	5685
+three	phy	Three Kingdoms	TP	final_large	4	5685
+qfo	seq	VGNC	FN	same_candidate	0	3942
+qfo	seq	VGNC	FN	different	3942	3942
+qfo	seq	VGNC	FN	same_pre	3176	3942
+qfo	seq	VGNC	FN	same_pre_isolated	3174	3942
+qfo	seq	VGNC	FN	same_pre_split	2	3942
+qfo	seq	VGNC	FN	disjoint	3556	3942
+qfo	seq	VGNC	FN	disjoint_both_unique	3379	3942
+qfo	seq	VGNC	FN	disjoint_both_unique_new	205	3942
+qfo	seq	VGNC	FN	disjoint_both_unique_prior_free	67	3942
+qfo	seq	VGNC	FN	disjoint_isolated	3206	3942
+qfo	seq	VGNC	FN	disjoint_satellite	268	3942
+qfo	seq	VGNC	FN	disjoint_both_multi	82	3942
+qfo	seq	VGNC	FN	shared_taxa	386	3942
+qfo	seq	VGNC	FN	shared_taxa_singleton	213	3942
+qfo	seq	VGNC	FN	size_1	3206	3942
+qfo	seq	VGNC	FN	size_2_10	265	3942
+qfo	seq	VGNC	FN	size_11_24	181	3942
+qfo	seq	VGNC	FN	size_25_59	160	3942
+qfo	seq	VGNC	FN	size_60_99	86	3942
+qfo	seq	VGNC	FN	size_100_150	40	3942
+qfo	seq	VGNC	FN	size_above150	4	3942
+qfo	seq	VGNC	FN	onecopy	3395	3942
+qfo	seq	VGNC	FN	twocopy	138	3942
+qfo	seq	VGNC	FN	oligocopy	204	3942
+qfo	seq	VGNC	FN	six_to_ten	132	3942
+qfo	seq	VGNC	FN	overten	73	3942
+qfo	seq	VGNC	FN	genes_per_taxon_gt2	285	3942
+qfo	seq	VGNC	FN	genes_per_taxon_gt3	164	3942
+qfo	seq	VGNC	FN	final_same	0	3942
+qfo	seq	VGNC	FN	final_large	149	3942
+qfo	seq	VGNC	FP	same_candidate	16039	16039
+qfo	seq	VGNC	FP	different	0	16039
+qfo	seq	VGNC	FP	same_pre	16037	16039
+qfo	seq	VGNC	FP	same_pre_isolated	0	16039
+qfo	seq	VGNC	FP	same_pre_split	0	16039
+qfo	seq	VGNC	FP	disjoint	0	16039
+qfo	seq	VGNC	FP	disjoint_both_unique	0	16039
+qfo	seq	VGNC	FP	disjoint_both_unique_new	0	16039
+qfo	seq	VGNC	FP	disjoint_both_unique_prior_free	0	16039
+qfo	seq	VGNC	FP	disjoint_isolated	0	16039
+qfo	seq	VGNC	FP	disjoint_satellite	0	16039
+qfo	seq	VGNC	FP	disjoint_both_multi	0	16039
+qfo	seq	VGNC	FP	shared_taxa	0	16039
+qfo	seq	VGNC	FP	shared_taxa_singleton	0	16039
+qfo	seq	VGNC	FP	size_1	0	16039
+qfo	seq	VGNC	FP	size_2_10	36	16039
+qfo	seq	VGNC	FP	size_11_24	675	16039
+qfo	seq	VGNC	FP	size_25_59	6370	16039
+qfo	seq	VGNC	FP	size_60_99	5209	16039
+qfo	seq	VGNC	FP	size_100_150	3467	16039
+qfo	seq	VGNC	FP	size_above150	282	16039
+qfo	seq	VGNC	FP	onecopy	0	16039
+qfo	seq	VGNC	FP	twocopy	667	16039
+qfo	seq	VGNC	FP	oligocopy	5627	16039
+qfo	seq	VGNC	FP	six_to_ten	6759	16039
+qfo	seq	VGNC	FP	overten	2986	16039
+qfo	seq	VGNC	FP	genes_per_taxon_gt2	13388	16039
+qfo	seq	VGNC	FP	genes_per_taxon_gt3	8618	16039
+qfo	seq	VGNC	FP	final_same	16039	16039
+qfo	seq	VGNC	FP	final_large	10376	16039
+qfo	seq	VGNC	TP	same_candidate	19990	19990
+qfo	seq	VGNC	TP	different	0	19990
+qfo	seq	VGNC	TP	same_pre	19990	19990
+qfo	seq	VGNC	TP	same_pre_isolated	0	19990
+qfo	seq	VGNC	TP	same_pre_split	0	19990
+qfo	seq	VGNC	TP	disjoint	0	19990
+qfo	seq	VGNC	TP	disjoint_both_unique	0	19990
+qfo	seq	VGNC	TP	disjoint_both_unique_new	0	19990
+qfo	seq	VGNC	TP	disjoint_both_unique_prior_free	0	19990
+qfo	seq	VGNC	TP	disjoint_isolated	0	19990
+qfo	seq	VGNC	TP	disjoint_satellite	0	19990
+qfo	seq	VGNC	TP	disjoint_both_multi	0	19990
+qfo	seq	VGNC	TP	shared_taxa	0	19990
+qfo	seq	VGNC	TP	shared_taxa_singleton	0	19990
+qfo	seq	VGNC	TP	size_1	0	19990
+qfo	seq	VGNC	TP	size_2_10	2162	19990
+qfo	seq	VGNC	TP	size_11_24	5872	19990
+qfo	seq	VGNC	TP	size_25_59	7818	19990
+qfo	seq	VGNC	TP	size_60_99	2826	19990
+qfo	seq	VGNC	TP	size_100_150	1183	19990
+qfo	seq	VGNC	TP	size_above150	129	19990
+qfo	seq	VGNC	TP	onecopy	3604	19990
+qfo	seq	VGNC	TP	twocopy	4805	19990
+qfo	seq	VGNC	TP	oligocopy	7034	19990
+qfo	seq	VGNC	TP	six_to_ten	3481	19990
+qfo	seq	VGNC	TP	overten	1066	19990
+qfo	seq	VGNC	TP	genes_per_taxon_gt2	6853	19990
+qfo	seq	VGNC	TP	genes_per_taxon_gt3	3149	19990
+qfo	seq	VGNC	TP	final_same	19990	19990
+qfo	seq	VGNC	TP	final_large	5310	19990
+qfo	seq	SwissTrees	FN	same_candidate	0	1191
+qfo	seq	SwissTrees	FN	different	1191	1191
+qfo	seq	SwissTrees	FN	same_pre	105	1191
+qfo	seq	SwissTrees	FN	same_pre_isolated	3	1191
+qfo	seq	SwissTrees	FN	same_pre_split	102	1191
+qfo	seq	SwissTrees	FN	disjoint	776	1191
+qfo	seq	SwissTrees	FN	disjoint_both_unique	145	1191
+qfo	seq	SwissTrees	FN	disjoint_both_unique_new	142	1191
+qfo	seq	SwissTrees	FN	disjoint_both_unique_prior_free	106	1191
+qfo	seq	SwissTrees	FN	disjoint_isolated	32	1191
+qfo	seq	SwissTrees	FN	disjoint_satellite	490	1191
+qfo	seq	SwissTrees	FN	disjoint_both_multi	254	1191
+qfo	seq	SwissTrees	FN	shared_taxa	415	1191
+qfo	seq	SwissTrees	FN	shared_taxa_singleton	137	1191
+qfo	seq	SwissTrees	FN	size_1	32	1191
+qfo	seq	SwissTrees	FN	size_2_10	120	1191
+qfo	seq	SwissTrees	FN	size_11_24	59	1191
+qfo	seq	SwissTrees	FN	size_25_59	741	1191
+qfo	seq	SwissTrees	FN	size_60_99	96	1191
+qfo	seq	SwissTrees	FN	size_100_150	118	1191
+qfo	seq	SwissTrees	FN	size_above150	25	1191
+qfo	seq	SwissTrees	FN	onecopy	146	1191
+qfo	seq	SwissTrees	FN	twocopy	132	1191
+qfo	seq	SwissTrees	FN	oligocopy	716	1191
+qfo	seq	SwissTrees	FN	six_to_ten	187	1191
+qfo	seq	SwissTrees	FN	overten	10	1191
+qfo	seq	SwissTrees	FN	genes_per_taxon_gt2	456	1191
+qfo	seq	SwissTrees	FN	genes_per_taxon_gt3	30	1191
+qfo	seq	SwissTrees	FN	final_same	0	1191
+qfo	seq	SwissTrees	FN	final_large	411	1191
+qfo	seq	SwissTrees	FP	same_candidate	1708	1708
+qfo	seq	SwissTrees	FP	different	0	1708
+qfo	seq	SwissTrees	FP	same_pre	1708	1708
+qfo	seq	SwissTrees	FP	same_pre_isolated	0	1708
+qfo	seq	SwissTrees	FP	same_pre_split	0	1708
+qfo	seq	SwissTrees	FP	disjoint	0	1708
+qfo	seq	SwissTrees	FP	disjoint_both_unique	0	1708
+qfo	seq	SwissTrees	FP	disjoint_both_unique_new	0	1708
+qfo	seq	SwissTrees	FP	disjoint_both_unique_prior_free	0	1708
+qfo	seq	SwissTrees	FP	disjoint_isolated	0	1708
+qfo	seq	SwissTrees	FP	disjoint_satellite	0	1708
+qfo	seq	SwissTrees	FP	disjoint_both_multi	0	1708
+qfo	seq	SwissTrees	FP	shared_taxa	0	1708
+qfo	seq	SwissTrees	FP	shared_taxa_singleton	0	1708
+qfo	seq	SwissTrees	FP	size_1	0	1708
+qfo	seq	SwissTrees	FP	size_2_10	7	1708
+qfo	seq	SwissTrees	FP	size_11_24	43	1708
+qfo	seq	SwissTrees	FP	size_25_59	954	1708
+qfo	seq	SwissTrees	FP	size_60_99	563	1708
+qfo	seq	SwissTrees	FP	size_100_150	129	1708
+qfo	seq	SwissTrees	FP	size_above150	12	1708
+qfo	seq	SwissTrees	FP	onecopy	0	1708
+qfo	seq	SwissTrees	FP	twocopy	102	1708
+qfo	seq	SwissTrees	FP	oligocopy	1356	1708
+qfo	seq	SwissTrees	FP	six_to_ten	250	1708
+qfo	seq	SwissTrees	FP	overten	0	1708
+qfo	seq	SwissTrees	FP	genes_per_taxon_gt2	1408	1708
+qfo	seq	SwissTrees	FP	genes_per_taxon_gt3	131	1708
+qfo	seq	SwissTrees	FP	final_same	1708	1708
+qfo	seq	SwissTrees	FP	final_large	870	1708
+qfo	seq	SwissTrees	TP	same_candidate	3122	3122
+qfo	seq	SwissTrees	TP	different	0	3122
+qfo	seq	SwissTrees	TP	same_pre	3122	3122
+qfo	seq	SwissTrees	TP	same_pre_isolated	0	3122
+qfo	seq	SwissTrees	TP	same_pre_split	0	3122
+qfo	seq	SwissTrees	TP	disjoint	0	3122
+qfo	seq	SwissTrees	TP	disjoint_both_unique	0	3122
+qfo	seq	SwissTrees	TP	disjoint_both_unique_new	0	3122
+qfo	seq	SwissTrees	TP	disjoint_both_unique_prior_free	0	3122
+qfo	seq	SwissTrees	TP	disjoint_isolated	0	3122
+qfo	seq	SwissTrees	TP	disjoint_satellite	0	3122
+qfo	seq	SwissTrees	TP	disjoint_both_multi	0	3122
+qfo	seq	SwissTrees	TP	shared_taxa	0	3122
+qfo	seq	SwissTrees	TP	shared_taxa_singleton	0	3122
+qfo	seq	SwissTrees	TP	size_1	0	3122
+qfo	seq	SwissTrees	TP	size_2_10	51	3122
+qfo	seq	SwissTrees	TP	size_11_24	172	3122
+qfo	seq	SwissTrees	TP	size_25_59	1521	3122
+qfo	seq	SwissTrees	TP	size_60_99	376	3122
+qfo	seq	SwissTrees	TP	size_100_150	672	3122
+qfo	seq	SwissTrees	TP	size_above150	330	3122
+qfo	seq	SwissTrees	TP	onecopy	42	3122
+qfo	seq	SwissTrees	TP	twocopy	460	3122
+qfo	seq	SwissTrees	TP	oligocopy	1573	3122
+qfo	seq	SwissTrees	TP	six_to_ten	995	3122
+qfo	seq	SwissTrees	TP	overten	52	3122
+qfo	seq	SwissTrees	TP	genes_per_taxon_gt2	1910	3122
+qfo	seq	SwissTrees	TP	genes_per_taxon_gt3	62	3122
+qfo	seq	SwissTrees	TP	final_same	3122	3122
+qfo	seq	SwissTrees	TP	final_large	1832	3122
+qfo	seq	TreeFam-A	FN	same_candidate	0	21633
+qfo	seq	TreeFam-A	FN	different	21633	21633
+qfo	seq	TreeFam-A	FN	same_pre	10393	21633
+qfo	seq	TreeFam-A	FN	same_pre_isolated	9855	21633
+qfo	seq	TreeFam-A	FN	same_pre_split	538	21633
+qfo	seq	TreeFam-A	FN	disjoint	15307	21633
+qfo	seq	TreeFam-A	FN	disjoint_both_unique	11157	21633
+qfo	seq	TreeFam-A	FN	disjoint_both_unique_new	1295	21633
+qfo	seq	TreeFam-A	FN	disjoint_both_unique_prior_free	482	21633
+qfo	seq	TreeFam-A	FN	disjoint_isolated	10425	21633
+qfo	seq	TreeFam-A	FN	disjoint_satellite	2550	21633
+qfo	seq	TreeFam-A	FN	disjoint_both_multi	2332	21633
+qfo	seq	TreeFam-A	FN	shared_taxa	6326	21633
+qfo	seq	TreeFam-A	FN	shared_taxa_singleton	1331	21633
+qfo	seq	TreeFam-A	FN	size_1	10425	21633
+qfo	seq	TreeFam-A	FN	size_2_10	859	21633
+qfo	seq	TreeFam-A	FN	size_11_24	1732	21633
+qfo	seq	TreeFam-A	FN	size_25_59	4697	21633
+qfo	seq	TreeFam-A	FN	size_60_99	2354	21633
+qfo	seq	TreeFam-A	FN	size_100_150	1299	21633
+qfo	seq	TreeFam-A	FN	size_above150	267	21633
+qfo	seq	TreeFam-A	FN	onecopy	11323	21633
+qfo	seq	TreeFam-A	FN	twocopy	1915	21633
+qfo	seq	TreeFam-A	FN	oligocopy	3883	21633
+qfo	seq	TreeFam-A	FN	six_to_ten	3265	21633
+qfo	seq	TreeFam-A	FN	overten	1247	21633
+qfo	seq	TreeFam-A	FN	genes_per_taxon_gt2	4986	21633
+qfo	seq	TreeFam-A	FN	genes_per_taxon_gt3	2151	21633
+qfo	seq	TreeFam-A	FN	final_same	0	21633
+qfo	seq	TreeFam-A	FN	final_large	4928	21633
+qfo	seq	TreeFam-A	FP	same_candidate	5564	5564
+qfo	seq	TreeFam-A	FP	different	0	5564
+qfo	seq	TreeFam-A	FP	same_pre	5564	5564
+qfo	seq	TreeFam-A	FP	same_pre_isolated	0	5564
+qfo	seq	TreeFam-A	FP	same_pre_split	0	5564
+qfo	seq	TreeFam-A	FP	disjoint	0	5564
+qfo	seq	TreeFam-A	FP	disjoint_both_unique	0	5564
+qfo	seq	TreeFam-A	FP	disjoint_both_unique_new	0	5564
+qfo	seq	TreeFam-A	FP	disjoint_both_unique_prior_free	0	5564
+qfo	seq	TreeFam-A	FP	disjoint_isolated	0	5564
+qfo	seq	TreeFam-A	FP	disjoint_satellite	0	5564
+qfo	seq	TreeFam-A	FP	disjoint_both_multi	0	5564
+qfo	seq	TreeFam-A	FP	shared_taxa	0	5564
+qfo	seq	TreeFam-A	FP	shared_taxa_singleton	0	5564
+qfo	seq	TreeFam-A	FP	size_1	0	5564
+qfo	seq	TreeFam-A	FP	size_2_10	4	5564
+qfo	seq	TreeFam-A	FP	size_11_24	122	5564
+qfo	seq	TreeFam-A	FP	size_25_59	1852	5564
+qfo	seq	TreeFam-A	FP	size_60_99	2145	5564
+qfo	seq	TreeFam-A	FP	size_100_150	1190	5564
+qfo	seq	TreeFam-A	FP	size_above150	251	5564
+qfo	seq	TreeFam-A	FP	onecopy	48	5564
+qfo	seq	TreeFam-A	FP	twocopy	256	5564
+qfo	seq	TreeFam-A	FP	oligocopy	1725	5564
+qfo	seq	TreeFam-A	FP	six_to_ten	2384	5564
+qfo	seq	TreeFam-A	FP	overten	1151	5564
+qfo	seq	TreeFam-A	FP	genes_per_taxon_gt2	4320	5564
+qfo	seq	TreeFam-A	FP	genes_per_taxon_gt3	2771	5564
+qfo	seq	TreeFam-A	FP	final_same	5564	5564
+qfo	seq	TreeFam-A	FP	final_large	4125	5564
+qfo	seq	TreeFam-A	TP	same_candidate	21317	21317
+qfo	seq	TreeFam-A	TP	different	0	21317
+qfo	seq	TreeFam-A	TP	same_pre	21317	21317
+qfo	seq	TreeFam-A	TP	same_pre_isolated	0	21317
+qfo	seq	TreeFam-A	TP	same_pre_split	0	21317
+qfo	seq	TreeFam-A	TP	disjoint	0	21317
+qfo	seq	TreeFam-A	TP	disjoint_both_unique	0	21317
+qfo	seq	TreeFam-A	TP	disjoint_both_unique_new	0	21317
+qfo	seq	TreeFam-A	TP	disjoint_both_unique_prior_free	0	21317
+qfo	seq	TreeFam-A	TP	disjoint_isolated	0	21317
+qfo	seq	TreeFam-A	TP	disjoint_satellite	0	21317
+qfo	seq	TreeFam-A	TP	disjoint_both_multi	0	21317
+qfo	seq	TreeFam-A	TP	shared_taxa	0	21317
+qfo	seq	TreeFam-A	TP	shared_taxa_singleton	0	21317
+qfo	seq	TreeFam-A	TP	size_1	0	21317
+qfo	seq	TreeFam-A	TP	size_2_10	64	21317
+qfo	seq	TreeFam-A	TP	size_11_24	1802	21317
+qfo	seq	TreeFam-A	TP	size_25_59	10576	21317
+qfo	seq	TreeFam-A	TP	size_60_99	5066	21317
+qfo	seq	TreeFam-A	TP	size_100_150	2851	21317
+qfo	seq	TreeFam-A	TP	size_above150	958	21317
+qfo	seq	TreeFam-A	TP	onecopy	1293	21317
+qfo	seq	TreeFam-A	TP	twocopy	5140	21317
+qfo	seq	TreeFam-A	TP	oligocopy	8214	21317
+qfo	seq	TreeFam-A	TP	six_to_ten	5355	21317
+qfo	seq	TreeFam-A	TP	overten	1315	21317
+qfo	seq	TreeFam-A	TP	genes_per_taxon_gt2	6491	21317
+qfo	seq	TreeFam-A	TP	genes_per_taxon_gt3	2696	21317
+qfo	seq	TreeFam-A	TP	final_same	21317	21317
+qfo	seq	TreeFam-A	TP	final_large	11666	21317
+qfo	phy	VGNC	FN	same_candidate	482	4257
+qfo	phy	VGNC	FN	different	3775	4257
+qfo	phy	VGNC	FN	same_pre	3632	4257
+qfo	phy	VGNC	FN	same_pre_isolated	3137	4257
+qfo	phy	VGNC	FN	same_pre_split	18	4257
+qfo	phy	VGNC	FN	disjoint	3421	4257
+qfo	phy	VGNC	FN	disjoint_both_unique	3302	4257
+qfo	phy	VGNC	FN	disjoint_both_unique_new	165	4257
+qfo	phy	VGNC	FN	disjoint_both_unique_prior_free	54	4257
+qfo	phy	VGNC	FN	disjoint_isolated	3168	4257
+qfo	phy	VGNC	FN	disjoint_satellite	201	4257
+qfo	phy	VGNC	FN	disjoint_both_multi	52	4257
+qfo	phy	VGNC	FN	shared_taxa	354	4257
+qfo	phy	VGNC	FN	shared_taxa_singleton	184	4257
+qfo	phy	VGNC	FN	size_1	3168	4257
+qfo	phy	VGNC	FN	size_2_10	219	4257
+qfo	phy	VGNC	FN	size_11_24	217	4257
+qfo	phy	VGNC	FN	size_25_59	330	4257
+qfo	phy	VGNC	FN	size_60_99	192	4257
+qfo	phy	VGNC	FN	size_100_150	100	4257
+qfo	phy	VGNC	FN	size_above150	31	4257
+qfo	phy	VGNC	FN	onecopy	3309	4257
+qfo	phy	VGNC	FN	twocopy	180	4257
+qfo	phy	VGNC	FN	oligocopy	327	4257
+qfo	phy	VGNC	FN	six_to_ten	256	4257
+qfo	phy	VGNC	FN	overten	185	4257
+qfo	phy	VGNC	FN	genes_per_taxon_gt2	490	4257
+qfo	phy	VGNC	FN	genes_per_taxon_gt3	268	4257
+qfo	phy	VGNC	FN	final_same	481	4257
+qfo	phy	VGNC	FN	final_large	376	4257
+qfo	phy	VGNC	FP	same_candidate	13	13
+qfo	phy	VGNC	FP	different	0	13
+qfo	phy	VGNC	FP	same_pre	11	13
+qfo	phy	VGNC	FP	same_pre_isolated	0	13
+qfo	phy	VGNC	FP	same_pre_split	0	13
+qfo	phy	VGNC	FP	disjoint	0	13
+qfo	phy	VGNC	FP	disjoint_both_unique	0	13
+qfo	phy	VGNC	FP	disjoint_both_unique_new	0	13
+qfo	phy	VGNC	FP	disjoint_both_unique_prior_free	0	13
+qfo	phy	VGNC	FP	disjoint_isolated	0	13
+qfo	phy	VGNC	FP	disjoint_satellite	0	13
+qfo	phy	VGNC	FP	disjoint_both_multi	0	13
+qfo	phy	VGNC	FP	shared_taxa	0	13
+qfo	phy	VGNC	FP	shared_taxa_singleton	0	13
+qfo	phy	VGNC	FP	size_1	0	13
+qfo	phy	VGNC	FP	size_2_10	0	13
+qfo	phy	VGNC	FP	size_11_24	1	13
+qfo	phy	VGNC	FP	size_25_59	11	13
+qfo	phy	VGNC	FP	size_60_99	1	13
+qfo	phy	VGNC	FP	size_100_150	0	13
+qfo	phy	VGNC	FP	size_above150	0	13
+qfo	phy	VGNC	FP	onecopy	0	13
+qfo	phy	VGNC	FP	twocopy	0	13
+qfo	phy	VGNC	FP	oligocopy	1	13
+qfo	phy	VGNC	FP	six_to_ten	7	13
+qfo	phy	VGNC	FP	overten	5	13
+qfo	phy	VGNC	FP	genes_per_taxon_gt2	12	13
+qfo	phy	VGNC	FP	genes_per_taxon_gt3	12	13
+qfo	phy	VGNC	FP	final_same	13	13
+qfo	phy	VGNC	FP	final_large	1	13
+qfo	phy	VGNC	TP	same_candidate	19675	19675
+qfo	phy	VGNC	TP	different	0	19675
+qfo	phy	VGNC	TP	same_pre	19534	19675
+qfo	phy	VGNC	TP	same_pre_isolated	0	19675
+qfo	phy	VGNC	TP	same_pre_split	0	19675
+qfo	phy	VGNC	TP	disjoint	0	19675
+qfo	phy	VGNC	TP	disjoint_both_unique	0	19675
+qfo	phy	VGNC	TP	disjoint_both_unique_new	0	19675
+qfo	phy	VGNC	TP	disjoint_both_unique_prior_free	0	19675
+qfo	phy	VGNC	TP	disjoint_isolated	0	19675
+qfo	phy	VGNC	TP	disjoint_satellite	0	19675
+qfo	phy	VGNC	TP	disjoint_both_multi	0	19675
+qfo	phy	VGNC	TP	shared_taxa	0	19675
+qfo	phy	VGNC	TP	shared_taxa_singleton	0	19675
+qfo	phy	VGNC	TP	size_1	0	19675
+qfo	phy	VGNC	TP	size_2_10	1545	19675
+qfo	phy	VGNC	TP	size_11_24	5054	19675
+qfo	phy	VGNC	TP	size_25_59	8092	19675
+qfo	phy	VGNC	TP	size_60_99	3136	19675
+qfo	phy	VGNC	TP	size_100_150	1463	19675
+qfo	phy	VGNC	TP	size_above150	385	19675
+qfo	phy	VGNC	TP	onecopy	2763	19675
+qfo	phy	VGNC	TP	twocopy	4342	19675
+qfo	phy	VGNC	TP	oligocopy	7061	19675
+qfo	phy	VGNC	TP	six_to_ten	3857	19675
+qfo	phy	VGNC	TP	overten	1652	19675
+qfo	phy	VGNC	TP	genes_per_taxon_gt2	7448	19675
+qfo	phy	VGNC	TP	genes_per_taxon_gt3	3599	19675
+qfo	phy	VGNC	TP	final_same	19675	19675
+qfo	phy	VGNC	TP	final_large	6076	19675
+qfo	phy	SwissTrees	FN	same_candidate	110	1051
+qfo	phy	SwissTrees	FN	different	941	1051
+qfo	phy	SwissTrees	FN	same_pre	150	1051
+qfo	phy	SwissTrees	FN	same_pre_isolated	0	1051
+qfo	phy	SwissTrees	FN	same_pre_split	48	1051
+qfo	phy	SwissTrees	FN	disjoint	697	1051
+qfo	phy	SwissTrees	FN	disjoint_both_unique	129	1051
+qfo	phy	SwissTrees	FN	disjoint_both_unique_new	129	1051
+qfo	phy	SwissTrees	FN	disjoint_both_unique_prior_free	93	1051
+qfo	phy	SwissTrees	FN	disjoint_isolated	23	1051
+qfo	phy	SwissTrees	FN	disjoint_satellite	420	1051
+qfo	phy	SwissTrees	FN	disjoint_both_multi	254	1051
+qfo	phy	SwissTrees	FN	shared_taxa	244	1051
+qfo	phy	SwissTrees	FN	shared_taxa_singleton	118	1051
+qfo	phy	SwissTrees	FN	size_1	23	1051
+qfo	phy	SwissTrees	FN	size_2_10	111	1051
+qfo	phy	SwissTrees	FN	size_11_24	54	1051
+qfo	phy	SwissTrees	FN	size_25_59	612	1051
+qfo	phy	SwissTrees	FN	size_60_99	160	1051
+qfo	phy	SwissTrees	FN	size_100_150	63	1051
+qfo	phy	SwissTrees	FN	size_above150	28	1051
+qfo	phy	SwissTrees	FN	onecopy	130	1051
+qfo	phy	SwissTrees	FN	twocopy	104	1051
+qfo	phy	SwissTrees	FN	oligocopy	595	1051
+qfo	phy	SwissTrees	FN	six_to_ten	173	1051
+qfo	phy	SwissTrees	FN	overten	49	1051
+qfo	phy	SwissTrees	FN	genes_per_taxon_gt2	415	1051
+qfo	phy	SwissTrees	FN	genes_per_taxon_gt3	45	1051
+qfo	phy	SwissTrees	FN	final_same	106	1051
+qfo	phy	SwissTrees	FN	final_large	430	1051
+qfo	phy	SwissTrees	FP	same_candidate	4	4
+qfo	phy	SwissTrees	FP	different	0	4
+qfo	phy	SwissTrees	FP	same_pre	3	4
+qfo	phy	SwissTrees	FP	same_pre_isolated	0	4
+qfo	phy	SwissTrees	FP	same_pre_split	0	4
+qfo	phy	SwissTrees	FP	disjoint	0	4
+qfo	phy	SwissTrees	FP	disjoint_both_unique	0	4
+qfo	phy	SwissTrees	FP	disjoint_both_unique_new	0	4
+qfo	phy	SwissTrees	FP	disjoint_both_unique_prior_free	0	4
+qfo	phy	SwissTrees	FP	disjoint_isolated	0	4
+qfo	phy	SwissTrees	FP	disjoint_satellite	0	4
+qfo	phy	SwissTrees	FP	disjoint_both_multi	0	4
+qfo	phy	SwissTrees	FP	shared_taxa	0	4
+qfo	phy	SwissTrees	FP	shared_taxa_singleton	0	4
+qfo	phy	SwissTrees	FP	size_1	0	4
+qfo	phy	SwissTrees	FP	size_2_10	4	4
+qfo	phy	SwissTrees	FP	size_11_24	0	4
+qfo	phy	SwissTrees	FP	size_25_59	0	4
+qfo	phy	SwissTrees	FP	size_60_99	0	4
+qfo	phy	SwissTrees	FP	size_100_150	0	4
+qfo	phy	SwissTrees	FP	size_above150	0	4
+qfo	phy	SwissTrees	FP	onecopy	0	4
+qfo	phy	SwissTrees	FP	twocopy	0	4
+qfo	phy	SwissTrees	FP	oligocopy	4	4
+qfo	phy	SwissTrees	FP	six_to_ten	0	4
+qfo	phy	SwissTrees	FP	overten	0	4
+qfo	phy	SwissTrees	FP	genes_per_taxon_gt2	3	4
+qfo	phy	SwissTrees	FP	genes_per_taxon_gt3	0	4
+qfo	phy	SwissTrees	FP	final_same	4	4
+qfo	phy	SwissTrees	FP	final_large	0	4
+qfo	phy	SwissTrees	TP	same_candidate	3262	3262
+qfo	phy	SwissTrees	TP	different	0	3262
+qfo	phy	SwissTrees	TP	same_pre	3077	3262
+qfo	phy	SwissTrees	TP	same_pre_isolated	0	3262
+qfo	phy	SwissTrees	TP	same_pre_split	0	3262
+qfo	phy	SwissTrees	TP	disjoint	0	3262
+qfo	phy	SwissTrees	TP	disjoint_both_unique	0	3262
+qfo	phy	SwissTrees	TP	disjoint_both_unique_new	0	3262
+qfo	phy	SwissTrees	TP	disjoint_both_unique_prior_free	0	3262
+qfo	phy	SwissTrees	TP	disjoint_isolated	0	3262
+qfo	phy	SwissTrees	TP	disjoint_satellite	0	3262
+qfo	phy	SwissTrees	TP	disjoint_both_multi	0	3262
+qfo	phy	SwissTrees	TP	shared_taxa	0	3262
+qfo	phy	SwissTrees	TP	shared_taxa_singleton	0	3262
+qfo	phy	SwissTrees	TP	size_1	0	3262
+qfo	phy	SwissTrees	TP	size_2_10	34	3262
+qfo	phy	SwissTrees	TP	size_11_24	136	3262
+qfo	phy	SwissTrees	TP	size_25_59	1046	3262
+qfo	phy	SwissTrees	TP	size_60_99	988	3262
+qfo	phy	SwissTrees	TP	size_100_150	728	3262
+qfo	phy	SwissTrees	TP	size_above150	330	3262
+qfo	phy	SwissTrees	TP	onecopy	19	3262
+qfo	phy	SwissTrees	TP	twocopy	482	3262
+qfo	phy	SwissTrees	TP	oligocopy	1206	3262
+qfo	phy	SwissTrees	TP	six_to_ten	1179	3262
+qfo	phy	SwissTrees	TP	overten	376	3262
+qfo	phy	SwissTrees	TP	genes_per_taxon_gt2	2141	3262
+qfo	phy	SwissTrees	TP	genes_per_taxon_gt3	47	3262
+qfo	phy	SwissTrees	TP	final_same	3262	3262
+qfo	phy	SwissTrees	TP	final_large	2369	3262
+qfo	phy	TreeFam-A	FN	same_candidate	3287	23208
+qfo	phy	TreeFam-A	FN	different	19921	23208
+qfo	phy	TreeFam-A	FN	same_pre	13110	23208
+qfo	phy	TreeFam-A	FN	same_pre_isolated	9832	23208
+qfo	phy	TreeFam-A	FN	same_pre_split	450	23208
+qfo	phy	TreeFam-A	FN	disjoint	13118	23208
+qfo	phy	TreeFam-A	FN	disjoint_both_unique	10762	23208
+qfo	phy	TreeFam-A	FN	disjoint_both_unique_new	930	23208
+qfo	phy	TreeFam-A	FN	disjoint_both_unique_prior_free	337	23208
+qfo	phy	TreeFam-A	FN	disjoint_isolated	10371	23208
+qfo	phy	TreeFam-A	FN	disjoint_satellite	1830	23208
+qfo	phy	TreeFam-A	FN	disjoint_both_multi	917	23208
+qfo	phy	TreeFam-A	FN	shared_taxa	6803	23208
+qfo	phy	TreeFam-A	FN	shared_taxa_singleton	1368	23208
+qfo	phy	TreeFam-A	FN	size_1	10371	23208
+qfo	phy	TreeFam-A	FN	size_2_10	581	23208
+qfo	phy	TreeFam-A	FN	size_11_24	1207	23208
+qfo	phy	TreeFam-A	FN	size_25_59	4124	23208
+qfo	phy	TreeFam-A	FN	size_60_99	3376	23208
+qfo	phy	TreeFam-A	FN	size_100_150	2513	23208
+qfo	phy	TreeFam-A	FN	size_above150	1036	23208
+qfo	phy	TreeFam-A	FN	onecopy	10819	23208
+qfo	phy	TreeFam-A	FN	twocopy	1333	23208
+qfo	phy	TreeFam-A	FN	oligocopy	3899	23208
+qfo	phy	TreeFam-A	FN	six_to_ten	4228	23208
+qfo	phy	TreeFam-A	FN	overten	2929	23208
+qfo	phy	TreeFam-A	FN	genes_per_taxon_gt2	6815	23208
+qfo	phy	TreeFam-A	FN	genes_per_taxon_gt3	3336	23208
+qfo	phy	TreeFam-A	FN	final_same	3038	23208
+qfo	phy	TreeFam-A	FN	final_large	7880	23208
+qfo	phy	TreeFam-A	FP	same_candidate	835	835
+qfo	phy	TreeFam-A	FP	different	0	835
+qfo	phy	TreeFam-A	FP	same_pre	807	835
+qfo	phy	TreeFam-A	FP	same_pre_isolated	0	835
+qfo	phy	TreeFam-A	FP	same_pre_split	0	835
+qfo	phy	TreeFam-A	FP	disjoint	0	835
+qfo	phy	TreeFam-A	FP	disjoint_both_unique	0	835
+qfo	phy	TreeFam-A	FP	disjoint_both_unique_new	0	835
+qfo	phy	TreeFam-A	FP	disjoint_both_unique_prior_free	0	835
+qfo	phy	TreeFam-A	FP	disjoint_isolated	0	835
+qfo	phy	TreeFam-A	FP	disjoint_satellite	0	835
+qfo	phy	TreeFam-A	FP	disjoint_both_multi	0	835
+qfo	phy	TreeFam-A	FP	shared_taxa	0	835
+qfo	phy	TreeFam-A	FP	shared_taxa_singleton	0	835
+qfo	phy	TreeFam-A	FP	size_1	0	835
+qfo	phy	TreeFam-A	FP	size_2_10	3	835
+qfo	phy	TreeFam-A	FP	size_11_24	43	835
+qfo	phy	TreeFam-A	FP	size_25_59	358	835
+qfo	phy	TreeFam-A	FP	size_60_99	246	835
+qfo	phy	TreeFam-A	FP	size_100_150	117	835
+qfo	phy	TreeFam-A	FP	size_above150	68	835
+qfo	phy	TreeFam-A	FP	onecopy	31	835
+qfo	phy	TreeFam-A	FP	twocopy	142	835
+qfo	phy	TreeFam-A	FP	oligocopy	314	835
+qfo	phy	TreeFam-A	FP	six_to_ten	252	835
+qfo	phy	TreeFam-A	FP	overten	96	835
+qfo	phy	TreeFam-A	FP	genes_per_taxon_gt2	318	835
+qfo	phy	TreeFam-A	FP	genes_per_taxon_gt3	135	835
+qfo	phy	TreeFam-A	FP	final_same	835	835
+qfo	phy	TreeFam-A	FP	final_large	532	835
+qfo	phy	TreeFam-A	TP	same_candidate	19742	19742
+qfo	phy	TreeFam-A	TP	different	0	19742
+qfo	phy	TreeFam-A	TP	same_pre	18600	19742
+qfo	phy	TreeFam-A	TP	same_pre_isolated	0	19742
+qfo	phy	TreeFam-A	TP	same_pre_split	0	19742
+qfo	phy	TreeFam-A	TP	disjoint	0	19742
+qfo	phy	TreeFam-A	TP	disjoint_both_unique	0	19742
+qfo	phy	TreeFam-A	TP	disjoint_both_unique_new	0	19742
+qfo	phy	TreeFam-A	TP	disjoint_both_unique_prior_free	0	19742
+qfo	phy	TreeFam-A	TP	disjoint_isolated	0	19742
+qfo	phy	TreeFam-A	TP	disjoint_satellite	0	19742
+qfo	phy	TreeFam-A	TP	disjoint_both_multi	0	19742
+qfo	phy	TreeFam-A	TP	shared_taxa	0	19742
+qfo	phy	TreeFam-A	TP	shared_taxa_singleton	0	19742
+qfo	phy	TreeFam-A	TP	size_1	0	19742
+qfo	phy	TreeFam-A	TP	size_2_10	20	19742
+qfo	phy	TreeFam-A	TP	size_11_24	1373	19742
+qfo	phy	TreeFam-A	TP	size_25_59	9744	19742
+qfo	phy	TreeFam-A	TP	size_60_99	5097	19742
+qfo	phy	TreeFam-A	TP	size_100_150	1948	19742
+qfo	phy	TreeFam-A	TP	size_above150	1560	19742
+qfo	phy	TreeFam-A	TP	onecopy	844	19742
+qfo	phy	TreeFam-A	TP	twocopy	4268	19742
+qfo	phy	TreeFam-A	TP	oligocopy	8520	19742
+qfo	phy	TreeFam-A	TP	six_to_ten	4525	19742
+qfo	phy	TreeFam-A	TP	overten	1585	19742
+qfo	phy	TreeFam-A	TP	genes_per_taxon_gt2	5569	19742
+qfo	phy	TreeFam-A	TP	genes_per_taxon_gt3	2246	19742
+qfo	phy	TreeFam-A	TP	final_same	19742	19742
+qfo	phy	TreeFam-A	TP	final_large	11670	19742

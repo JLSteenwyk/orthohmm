@@ -12,7 +12,7 @@ from orthohmm.accuracy import load_accuracy_checkpoint
 from orthohmm.search import profile_expansion as pe
 
 
-def replay(dataset, dest):
+def replay(dataset, dest, trial=None):
     pins = verify()
     cpu = task_cpus()
     seq = frozen(dataset, "seq")
@@ -37,10 +37,13 @@ def replay(dataset, dest):
         paths = [chk / "manifest.json", seq / "metrics.json", run / "metrics.json",
                  base / "orthohmm_edges_clustered.txt", seq / "out/orthohmm_orthogroups.txt"]
         provenance = {str(p.relative_to(seq.parents[3])): digest(p) for p in paths}
+        if trial is not None:
+            q,t,s = trial.hits(q,t,s,sp,provenance)
 
     def cluster(stage, edges):
         with timed(timings, stage):
-            app.execute_leiden(.1, str(dest), edges=edges, include_isolates=True, seed=4)
+            resolution=.1 if trial is None else trial.resolution
+            app.execute_leiden(resolution, str(dest), edges=edges, include_isolates=True, seed=4)
             result = app.read_index_clusters(working / "orthohmm_edges_clustered.txt", names)
             save(stage, result, len(edges))
             return result
@@ -56,7 +59,8 @@ def replay(dataset, dest):
         np.savez(dest / f"{stage}.npz", x=edges.sources, y=edges.targets, weight=edges.weights)
 
     with timed(timings, "rbnh"):
-        rb = app.build_rbnh_edges(names, sp, q, t, s)
+        rb = app.build_rbnh_edges(names, sp, q, t, s,
+                                  threshold_factor=1. if trial is None else trial.factor)
         edge_trace("rbnh", rb)
     first = cluster("initial", rb)
     with timed(timings, "first_singletons"):
@@ -101,16 +105,29 @@ def replay(dataset, dest):
                     high_sensitivity_profile_hits=expansion.significant_profile_hits,
                     high_sensitivity_profile_edges=len(expansion.edges),
                     high_sensitivity_final_singleton_edges=len(last), network_edges=len(final))
-    if any(counts[k] != v for k, v in observed.items()):
+    if trial is None and any(counts[k] != v for k, v in observed.items()):
         raise ValueError((observed, counts))
     expected = labels(read_groups(paths[-2], ids), n)
     materialized = labels(read_groups(paths[-1], ids, named=True), n)
-    if not np.array_equal(expected, actual) or not equivalent(materialized, actual):
+    matches=np.array_equal(expected, actual) and equivalent(materialized, actual)
+    if trial is None and not matches:
         raise ValueError("Replay failed to recover frozen sequence membership")
+    if trial is not None:
+        with timed(timings,"candidates"):
+            with (working/"orthohmm_edges_clustered.txt").open("w") as stream:
+                for family in post:
+                    stream.write(" ".join(sorted(names[i] for i in family))+"\n")
+            info=app._expand_phylogeny_candidates(str(dest),names,sp,(q,t,s),"satellite_v2")
+            candidates=app.read_index_clusters(working/"orthohmm_edges_clustered.txt",names)
+            save("candidate",candidates,info["merges"])
+            provenance["trace"]=digest(info["merge_trace_sidecar"])
+        del info,candidates
     files = {p.name: digest(p) for p in dest.glob("*.np*")}
     result = dict(dataset=dataset, job=os.environ["SLURM_JOB_ID"], cpus=cpu, genes=n,
                   pins=pins, inputs=provenance, counts=observed, stages=stages, times=timings,
-                  membership_verified=True, files=files, script=digest(__file__))
+                  membership_verified=matches, files=files, script=digest(__file__))
+    if trial is not None:
+        result["trial"]=vars(trial)
     write(dest / "replay.json", result)
     print(stages)
 

@@ -299,3 +299,60 @@ isolated genes rather than one gene per species. Cap at 500 initially
 to bound worst-case tree work. Keep previously selected marker tree fixed.
 R011 is orthogonal validation of search hits. R012 will address dispersed
 fragments already supported by significant HMM edges without new search.
+
+## R012-R018. Occupancy, overmerging and direct-evidence interventions
+
+R011 Three confirms 3,034,892 exact hits, 2,719,273 new directed hits
+and 11,053 reference probes checked. 2,178 vs 2,304 new direct positives
+with 1 vs 4 additional places. Test both (R017) before optimizing cost.
+
+R012 restricts the miss counts to cross-species eligible positives for
+QfO. Of 1,667 missing BUSCO pairs, 1,480 have disjoint candidate species,
+but only 240 have two unique-copy groups. OB misses: 14,254 of 17,082
+already share species across candidate boundaries. VGNC: 3,302/4,257
+disjoint single-copy, only 165 if the same pre-refinement group is
+excluded. SwissTrees and TreeFam-A: 129/1,051 and 10,762/23,208, dropping
+to 129 and 930 if same prior groups excluded. These are ceilings, not
+evidence that all such joins are correct. For Phy, 12/13 VGNC FP and
+4,838/5,889 OB FP involve candidates with >=6 copies in one species.
+
+R013: for each group pair use unopposed or reciprocal best HMM hits
+between different species. Rank by summed margin-weighted support over
+the geometric mean group size; require disjoint species on each join.
+No Phy improvement clears both point gates. Best passing Seq mean
+0.69924 (rbh_margin). R014 only removes native pairs so only QfO
+can change. Counterfactual removal rules based on normalized score
+deficit, best-runner-up gap, reciprocal support, same-family alternatives,
+and medium confidence. See REJECTED_EXPERIMENTS.md for both screens.
+
+R015 evaluates R010 disjoint restored candidates with real trees. Sum
+of per-family wall time is not a command runtime. R016 uses average
+linkage on symmetric HMM similarities restricted to high-copy families
+and isolated subsets. Evaluate splitting retained groups, restoring
+shattered groups, and both. R017 recomputes RBNH, both singleton and
+profile passes, Leiden and refinement and satellite candidates using
+the additional scores (initial hit order first; earlier hits win ties).
+Candidate closure here is never a Phy prediction. R018 attempts to graft
+intact, disjoint families with distinct ancestral locations, retaining
+their original calls and adding cross-child pairs. Diagnostic unconstrained
+variant removes the location requirement but not disjointness. For Seq
+the paired comparison instead reduces maximum join size 200 to 100.
+
+Reproduction (all paths relative to CAMPAIGN except scratch data):
+
+    python scope.py $d R012-$d
+    python other_reports.py R012 scope
+    python screen_bridge.py $d R013-$d
+    python screen_report.py R013
+    python screen_conflicts.py qfo R014-qfo
+    python other_reports.py R014 scores --datasets qfo
+    python score_shadow.py $d R015-$d
+    python screen_partition.py $d R016-$d
+    python screen_graph.py ob R017z-ob control
+    python screen_graph.py $d R017$k-$d union$k --extra $k
+    python screen_graft.py $d R018$k-$d --extra $k
+
+1 core except R017 (4). k=1,4 for R017 and 0,1 for R018. Trials with
+one updated mode hold the other mode at the frozen control for rank.
+Timing of replay excludes inference stages not recomputed. Input hash,
+job and resource receipts remain in REC. No candidate selected yet.
