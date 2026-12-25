@@ -1,0 +1,45 @@
+{
+  "state": "baseline_only",
+  "app": "e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb",
+  "research_parent": "44d8e6f5b29ffd4018b5fb1b822b5ee12ddce004",
+  "panel_sha256": "a42b5fcfedfd5ba7d7b9b68aaf58e66b5049d3401496bda7f28007b4e73ba8f7",
+  "transfer_sha256": "b4ffc5455762b777eb94103414fcb453561c47c18b2836bc9fe32ab019527350",
+  "seq": [
+    "--accuracy_profile",
+    "high_sensitivity",
+    "--clustering",
+    "leiden",
+    "--cpm_resolution",
+    "0.1",
+    "--search_result_order",
+    "canonical",
+    "--stop",
+    "infer"
+  ],
+  "phy_add": [
+    "--phylogeny",
+    "reconcile",
+    "--species_tree_mode",
+    "infer",
+    "--aligner",
+    "mafft",
+    "--tree_builder",
+    "FastTree",
+    "--phylogeny_candidates",
+    "satellite_v2",
+    "--phylogeny_root_rule",
+    "species_overlap",
+    "--phylogeny_pair_rule",
+    "positive_paralogy",
+    "--species_tree_rooting",
+    "min_variance"
+  ],
+  "final_seeds": [
+    73261201,
+    73261210
+  ],
+  "validation_seeds": [
+    73261101,
+    73261105
+  ]
+}

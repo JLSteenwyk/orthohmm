@@ -1,0 +1,2 @@
+id	hypothesis	app	research	configuration	inputs	dataset	wall_s	cpu_s	memory	precision	recall	f1	deltas	decision	reason	next
+R000	order matters	e5c44d89	44d8e6f5	canonical Phy	head35/verify36+qcanread23-98170	QfO	28091.740101	406439.501965	see metrics.json	see audit	see audit	see audit	vs historical in log	control	verified identical native SHA256	R001
