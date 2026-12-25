@@ -1,0 +1,17 @@
+dataset	endpoint	stage	fragmented	pieces	ref_groups	max_pieces
+ob	OrthoBench	initial	56	329	70	24
+ob	OrthoBench	multipass	55	301	70	22
+ob	OrthoBench	profile	56	328	70	24
+ob	OrthoBench	pre_refine	54	303	70	22
+ob	OrthoBench	seq	54	300	70	22
+ob	OrthoBench	candidate	52	247	70	19
+ob	OrthoBench	root	53	251	70	19
+ob	OrthoBench	final	53	261	70	22
+three	Three Kingdoms	initial	142	543	255	6
+three	Three Kingdoms	multipass	140	539	255	6
+three	Three Kingdoms	profile	143	544	255	6
+three	Three Kingdoms	pre_refine	140	537	255	6
+three	Three Kingdoms	seq	142	572	255	8
+three	Three Kingdoms	candidate	115	488	255	8
+three	Three Kingdoms	root	118	493	255	8
+three	Three Kingdoms	final	118	494	255	8

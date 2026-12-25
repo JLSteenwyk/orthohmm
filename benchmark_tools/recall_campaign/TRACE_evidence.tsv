@@ -1,0 +1,111 @@
+dataset	endpoint	block	stage	before	available	raw_fraction	lost	gained	negative_support
+ob	OrthoBench	search	present	39242	39242	1.0	0	0	NA
+ob	OrthoBench	search	eligible	39242	39242	1.0	0	0	NA
+ob	OrthoBench	search	shared	39242	36327	0.9257173436624025	2915	0	NA
+ob	OrthoBench	search	four	36327	30761	0.7838795168441975	5566	0	NA
+ob	OrthoBench	search	usable	30761	29945	0.7630854696498649	816	0	NA
+ob	OrthoBench	search	shortlist	29945	29598	0.7542429030120789	347	0	NA
+ob	OrthoBench	search	selected	29598	16701	0.4255899291575353	12897	0	NA
+ob	OrthoBench	search	positive_score	16701	16701	0.4255899291575353	0	0	NA
+ob	OrthoBench	search	significant	16701	15936	0.4060955099128485	765	0	NA
+ob	OrthoBench	edge	significant	39242	15936	0.4060955099128485	23306	0	NA
+ob	OrthoBench	edge	edge	15936	10507	0.2677488405280057	5429	0	NA
+ob	OrthoBench	edge	connected	10507	29544	0.7528668263595127	0	19037	NA
+ob	OrthoBench	best	significant	39242	15936	0.4060955099128485	23306	0	NA
+ob	OrthoBench	best	top	15936	8754	0.22307731512155343	7182	0	NA
+ob	OrthoBench	best	reciprocal	8754	4841	0.12336272361245604	3913	0	NA
+ob	OrthoBench	other	bidirectional	39242	14729	0.3753376484378982	24513	0	NA
+ob	OrthoBench	other	would_pass	39242	31749	0.809056623005963	7493	0	NA
+ob	OrthoBench	other	first_singletons	39242	457	0.011645685744865195	38785	0	NA
+ob	OrthoBench	other	profile_hit	39242	19928	0.5078232505988481	19314	0	NA
+ob	OrthoBench	other	profile_floor	39242	17239	0.43929972988124966	22003	0	NA
+ob	OrthoBench	other	expansion	39242	75	0.0019112175730085113	39167	0	NA
+ob	OrthoBench	other	last_singletons	39242	437	0.011136027725396258	38805	0	NA
+three	Three Kingdoms	search	present	7352	7352	1.0	0	0	NA
+three	Three Kingdoms	search	eligible	7352	7352	1.0	0	0	NA
+three	Three Kingdoms	search	shared	7352	7232	0.9836779107725789	120	0	NA
+three	Three Kingdoms	search	four	7232	6707	0.9122687704026116	525	0	NA
+three	Three Kingdoms	search	usable	6707	6664	0.9064200217627857	43	0	NA
+three	Three Kingdoms	search	shortlist	6664	6650	0.9045157780195865	14	0	NA
+three	Three Kingdoms	search	selected	6650	3713	0.5050326441784548	2937	0	NA
+three	Three Kingdoms	search	positive_score	3713	3713	0.5050326441784548	0	0	NA
+three	Three Kingdoms	search	significant	3713	3660	0.49782372143634385	53	0	NA
+three	Three Kingdoms	edge	significant	7352	3660	0.49782372143634385	3692	0	NA
+three	Three Kingdoms	edge	edge	3660	3535	0.4808215451577802	125	0	NA
+three	Three Kingdoms	edge	connected	3535	6421	0.8733677910772579	0	2886	NA
+three	Three Kingdoms	best	significant	7352	3660	0.49782372143634385	3692	0	NA
+three	Three Kingdoms	best	top	3660	3652	0.4967355821545158	8	0	NA
+three	Three Kingdoms	best	reciprocal	3652	3233	0.4397442872687704	419	0	NA
+three	Three Kingdoms	other	bidirectional	7352	3259	0.4432807399347116	4093	0	NA
+three	Three Kingdoms	other	would_pass	7352	6991	0.9508977149075082	361	0	NA
+three	Three Kingdoms	other	first_singletons	7352	45	0.006120783460282916	7307	0	NA
+three	Three Kingdoms	other	profile_hit	7352	4679	0.6364254624591947	2673	0	NA
+three	Three Kingdoms	other	profile_floor	7352	4499	0.6119423286180631	2853	0	NA
+three	Three Kingdoms	other	expansion	7352	4	0.000544069640914037	7348	0	NA
+three	Three Kingdoms	other	last_singletons	7352	46	0.006256800870511426	7306	0	NA
+qfo	VGNC	search	present	23934	23934	1.0	0	0	NA
+qfo	VGNC	search	eligible	23934	23932	0.9999164368680538	2	0	NA
+qfo	VGNC	search	shared	23932	23904	0.9987465530208072	28	0	NA
+qfo	VGNC	search	four	23904	23889	0.9981198295312108	15	0	NA
+qfo	VGNC	search	usable	23889	23885	0.9979527032673184	4	0	NA
+qfo	VGNC	search	shortlist	23885	23884	0.9979109217013453	1	0	NA
+qfo	VGNC	search	selected	23884	22940	0.9584691234227459	944	0	NA
+qfo	VGNC	search	positive_score	22940	22940	0.9584691234227459	0	0	NA
+qfo	VGNC	search	significant	22940	22930	0.958051307763015	10	0	NA
+qfo	VGNC	edge	significant	23934	22930	0.958051307763015	1004	0	NA
+qfo	VGNC	edge	edge	22930	22825	0.9536642433358402	105	0	NA
+qfo	VGNC	edge	connected	22825	23805	0.994610177989471	0	980	NA
+qfo	VGNC	best	significant	23934	22930	0.958051307763015	1004	0	NA
+qfo	VGNC	best	top	22930	22817	0.9533299908080555	113	0	NA
+qfo	VGNC	best	reciprocal	22817	21780	0.9100025068939583	1037	0	NA
+qfo	VGNC	other	bidirectional	23934	22848	0.9546252193532213	1086	0	NA
+qfo	VGNC	other	would_pass	23934	23832	0.9957382802707445	102	0	NA
+qfo	VGNC	other	first_singletons	23934	37	0.0015459179410044288	23897	0	NA
+qfo	VGNC	other	profile_hit	23934	17598	0.7352719979944848	6336	0	NA
+qfo	VGNC	other	profile_floor	23934	17543	0.7329740118659648	6391	0	NA
+qfo	VGNC	other	expansion	23934	52	0.002172641430600819	23882	0	NA
+qfo	VGNC	other	last_singletons	23934	34	0.0014205732430851508	23900	0	NA
+qfo	SwissTrees	search	present	4316	4316	1.0	0	0	4771
+qfo	SwissTrees	search	eligible	4316	4313	0.9993049119555144	3	0	4771
+qfo	SwissTrees	search	shared	4313	4004	0.927710843373494	309	0	4574
+qfo	SwissTrees	search	four	4004	3532	0.8183503243744208	472	0	3644
+qfo	SwissTrees	search	usable	3532	3521	0.8158016682113067	11	0	3501
+qfo	SwissTrees	search	shortlist	3521	3516	0.8146431881371641	5	0	3501
+qfo	SwissTrees	search	selected	3516	2411	0.5586190917516218	1105	0	1622
+qfo	SwissTrees	search	positive_score	2411	2411	0.5586190917516218	0	0	1622
+qfo	SwissTrees	search	significant	2411	2377	0.5507414272474513	34	0	1559
+qfo	SwissTrees	edge	significant	4316	2377	0.5507414272474513	1939	0	1559
+qfo	SwissTrees	edge	edge	2377	2326	0.5389249304911955	51	0	1337
+qfo	SwissTrees	edge	connected	2326	3754	0.8697868396663577	0	1428	4100
+qfo	SwissTrees	best	significant	4316	2377	0.5507414272474513	1939	0	1559
+qfo	SwissTrees	best	top	2377	2220	0.5143651529193698	157	0	339
+qfo	SwissTrees	best	reciprocal	2220	1540	0.3568118628359592	680	0	17
+qfo	SwissTrees	other	bidirectional	4316	2238	0.5185356811862836	2078	0	1442
+qfo	SwissTrees	other	would_pass	4316	3818	0.8846153846153846	498	0	3765
+qfo	SwissTrees	other	first_singletons	4316	10	0.0023169601482854493	4306	0	6
+qfo	SwissTrees	other	profile_hit	4316	2986	0.6918443002780352	1330	0	1892
+qfo	SwissTrees	other	profile_floor	4316	2908	0.6737720111214087	1408	0	1804
+qfo	SwissTrees	other	expansion	4316	0	0.0	4316	0	3
+qfo	SwissTrees	other	last_singletons	4316	10	0.0023169601482854493	4306	0	3
+qfo	TreeFam-A	search	present	43542	43542	1.0	0	0	26544
+qfo	TreeFam-A	search	eligible	43542	42950	0.9864039318359286	592	0	26544
+qfo	TreeFam-A	search	shared	42950	41707	0.9578567819576501	1243	0	25520
+qfo	TreeFam-A	search	four	41707	38137	0.8758669790087731	3570	0	22779
+qfo	TreeFam-A	search	usable	38137	37878	0.8699186991869918	259	0	22560
+qfo	TreeFam-A	search	shortlist	37878	37833	0.8688852142758716	45	0	22522
+qfo	TreeFam-A	search	selected	37833	22064	0.506729135087961	15769	0	9522
+qfo	TreeFam-A	search	positive_score	22064	22064	0.506729135087961	0	0	9522
+qfo	TreeFam-A	search	significant	22064	21805	0.5007808552661798	259	0	9320
+qfo	TreeFam-A	edge	significant	43542	21805	0.5007808552661798	21737	0	9320
+qfo	TreeFam-A	edge	edge	21805	21232	0.4876211473979147	573	0	7970
+qfo	TreeFam-A	edge	connected	21232	41726	0.9582931422534564	0	20494	26169
+qfo	TreeFam-A	best	significant	43542	21805	0.5007808552661798	21737	0	9320
+qfo	TreeFam-A	best	top	21805	18553	0.4260943456892196	3252	0	3207
+qfo	TreeFam-A	best	reciprocal	18553	13174	0.30255844931330667	5379	0	885
+qfo	TreeFam-A	other	bidirectional	43542	20419	0.4689495200036746	23123	0	8677
+qfo	TreeFam-A	other	would_pass	43542	38313	0.8799090533278214	5229	0	23398
+qfo	TreeFam-A	other	first_singletons	43542	50	0.0011483165679114418	43492	0	44
+qfo	TreeFam-A	other	profile_hit	43542	19686	0.4521151991180929	23856	0	6630
+qfo	TreeFam-A	other	profile_floor	43542	19210	0.44118322539157595	24332	0	5857
+qfo	TreeFam-A	other	expansion	43542	11	0.0002526296449405172	43531	0	6
+qfo	TreeFam-A	other	last_singletons	43542	61	0.001400946212851959	43481	0	44

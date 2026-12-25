@@ -1,0 +1,6 @@
+dataset	endpoint	identities	total	present	references
+ob	OrthoBench	1895	39242	39242	39242
+three	Three Kingdoms	2035	7352	7352	7352
+qfo	VGNC	36986	23934	23934	23934
+qfo	SwissTrees	563	10765	10765	4316
+qfo	TreeFam-A	11130	79320	79320	43542

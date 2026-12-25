@@ -151,3 +151,98 @@ Assess tree conflicts and network agreement separately, informed by
 [version 3](https://www.nature.com/articles/s41592-026-03126-6) and
 [Broccoli](https://doi.org/10.1093/molbev/msaa159). These motivate
 experiments, not assumed benefits or substitutions for native HMM search.
+
+## R004-R006. Where relationships disappear
+
+R001 QfO passed: 90,687,327 hits, exact four-pass reconstruction of
+391,680 final groups. Pre-refinement there were 306,048 groups (217,263
+singletons); after refinement 302,469 singletons. R004 independently
+recovered native cross-species pair identities from the postorder event
+stream for **every** family, with unambiguous bypass intact. Checked
+complete native equality and root-HOG count and removed-pair accounting.
+R005 linked the 21 requested steps; R006 added biological strata and
+verified the competing inputs by full membership and source hashes.
+
+    python tree_layers.py $d R004-$d
+    python stages.py $d R005-$d
+    python strata.py $d R006-$d
+    python collect_stages.py
+
+One core each, 8-22 GiB. TRACE_inventory.tsv records allocations by job
+and receipt hashes, inclusive diagnostic GNU time cost (peak individual
+process RSS, not sum across workers). All 18 jobs passed. BASE_RESOURCES
+records separate original production stages. No per-decision timing is
+inferred from whole-stage timing. Run tiny tests with pytest on
+test_campaign.py, test_scoring.py and test_stages.py.
+
+| Reference | Present positives | Direct hit | Initial Leiden | Seq | Candidate | Final | Missed after co-clustering before refinement |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| OrthoBench | 39,242 | 15,936 | 17,150 | 19,651 | 23,640 | 22,160 | 0 |
+| VGNC | 23,934 | 22,930 | 23,138 | 19,990 | 20,157 | 19,675 | 3,155 |
+| SwissTrees | 4,316 | 2,377 | 3,222 | 3,122 | 3,372 | 3,262 | 48 |
+| TreeFam-A | 43,542 | 21,805 | 31,618 | 21,317 | 23,029 | 19,742 | 10,282 |
+| Three Kingdoms | 7,352 | 3,660 | 5,260 | 5,176 | 5,726 | 5,685 | 107 |
+
+Raw counts, **not** the official weighted or prior-adjusted percentages.
+The last column requires disconnection by refinement, not rejoined by
+candidate expansion. It is not a causal estimate. TRACE_lost.tsv is a
+mutually exclusive latest-opportunity attribution, not a waterfall of
+irreversible errors. 2,774 of those VGNC pairs are reciprocal best hits.
+Simply undoing refinement would give 125,289 eligible VGNC false calls
+from cross-species group closure, versus 16,039 Seq and 13 native Phy.
+
+**How to read the diagnostics**
+
+- TRACE_coverage: number of genes and scored relations incl. negatives
+  where applicable. All parsed and encoded and all 563 corrected SwissTrees
+  identities present. Within-species QfO positives cannot be emitted.
+- TRACE_evidence: presence, eligibility, shared occurrences, minimum 4,
+  frequency mask, shortlist 5000, top 100 by ungapped extension, positive
+  Viterbi score (not a separate CLI gate), E < 1e-4, top and mutual best,
+  thresholded RBNH edge and connected component. In each block before/lost/
+  gained compare to previous row, except independent "other" probes
+  vs all positives. "would_pass" is *counterfactual* direct significance.
+  Counts include evidence in either direction. An RBNH edge requires
+  an endpoint threshold, not necessarily a reciprocal pair. Non-prediction
+  stages have no official precision; explicit negative support is shown
+  for the two tree references only. Connectivity includes unannotated genes.
+- TRACE_flow: initial grouping; singleton-assisted grouping; re-clustering
+  with profile edges on RBNH (not on the previous singleton edges); last
+  singleton pass; refined Seq; broader candidate families; events; root-HOG
+  filter; final satellite constraints. Candidate/earlier closure is a
+  diagnostic, not a native prediction. For OB/Three tree event labels do not
+  define OG membership: root splitting first changes those group scores.
+  All counts before weighting or priors; OB marginal precision uses its
+  weights, all others use raw eligible additions without priors. The
+  alternative earlier grouping may disappear and reappear. Pair IDs,
+  LCA type, high/medium duplication support and per-stage indicators are
+  retained in R005-*/<endpoint>.npz. Bypass=5, high/medium duplication=4/3,
+  uncertain=2, speciation=1, no cross-species LCA=0. MSA, tree estimation,
+  marker selection and rooting have no intermediate calls: attribution to
+  these requires counterfactual replay, not labeling each loss a tree error.
+- TRACE_groups, TRACE_fragmentation, TRACE_controls: group distributions,
+  pieces per reference and verified OrthoFinder3 MCL and official groups
+  (not later N0 HOGs; neither is its native QfO pair submission). Final
+  OB split 53/70 vs 39/70; BUSCO 118/255 vs 15/255. Smaller groups alone
+  are not proof of a worse assignment: OB precision is much higher.
+- TRACE_strata: descriptive raw fractions within overlapping strata,
+  not benchmark scores or independent samples. Species distances are
+  from inferred marker tree lengths; tied cutpoints make VGNC near/far
+  uninformative. Length asymmetry does not establish fragmentation;
+  residue entropy is a composition proxy. SwissTrees Pfam order differences
+  are annotation differences, not verified domain rearrangements. Raw Phy
+  recovery 64.4% vs 80.9% with different vs matching Pfam orders; TreeFam-A
+  5.2% at length ratio <0.5 vs 45.3% overall. Duplication strata concern
+  mapped families; true loss and timing require simulations.
+
+## Follow-up hypotheses (development, not release gates)
+
+R007: start/middle/end diagonal ranking can miss shifted homologs.
+Compare raw postings, length-normalized count, distinct query positions,
+coherent diagonals and combined priority on three full reference traces.
+R008: finish full label-free top-four combined search separately, retaining
+the baseline HMM and E-value; do not assume acceptable cost. R009: test
+whether unambiguous reciprocal subgroups with compatible third-species
+support can replace some high-copy singleton splits without displacing
+any accepted calls. Screen both individually before combining. A group
+closure on extra data does not constitute fresh Phy validation.

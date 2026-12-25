@@ -1,0 +1,56 @@
+dataset	endpoint	reason	count	fraction	direct	would_pass	reciprocal	edge	profile
+ob	OrthoBench	not_in_input	0	0.0	0	0	0	0	0
+ob	OrthoBench	within_species	0	0.0	0	0	0	0	0
+ob	OrthoBench	membership	1346	0.07879639386488702	248	1140	8	68	446
+ob	OrthoBench	root_split	134	0.007844514693829763	35	93	19	33	32
+ob	OrthoBench	duplication	0	0.0	0	0	0	0	0
+ob	OrthoBench	copy_or_refinement	0	0.0	0	0	0	0	0
+ob	OrthoBench	transient_cluster	125	0.007317644303945674	109	125	2	23	107
+ob	OrthoBench	different_leiden	7723	0.4521133356749795	1302	5373	65	366	1559
+ob	OrthoBench	discarded_edge	175	0.010244702025523944	175	175	0	0	48
+ob	OrthoBench	missed_candidate_passes_hmm	2997	0.17544783983140147	0	2997	0	0	312
+ob	OrthoBench	insufficient_direct_score	4582	0.2682355696054326	0	0	0	0	9
+three	Three Kingdoms	not_in_input	0	0.0	0	0	0	0	0
+three	Three Kingdoms	within_species	0	0.0	0	0	0	0	0
+three	Three Kingdoms	membership	8	0.004799040191961607	1	8	1	1	0
+three	Three Kingdoms	root_split	33	0.01979604079184163	19	33	15	19	27
+three	Three Kingdoms	duplication	0	0.0	0	0	0	0	0
+three	Three Kingdoms	copy_or_refinement	107	0.06418716256748651	64	106	59	64	89
+three	Three Kingdoms	transient_cluster	23	0.013797240551889621	9	23	8	8	12
+three	Three Kingdoms	different_leiden	602	0.36112777444511096	87	538	51	70	67
+three	Three Kingdoms	discarded_edge	37	0.022195560887822437	37	37	0	0	12
+three	Three Kingdoms	missed_candidate_passes_hmm	596	0.35752849430113975	0	596	0	0	38
+three	Three Kingdoms	insufficient_direct_score	261	0.15656868626274745	0	0	0	0	1
+qfo	VGNC	not_in_input	0	0.0	0	0	0	0	0
+qfo	VGNC	within_species	2	0.00046959380136182204	2	2	1	1	0
+qfo	VGNC	membership	1	0.00023479690068091102	1	1	1	1	0
+qfo	VGNC	root_split	0	0.0	0	0	0	0	0
+qfo	VGNC	duplication	481	0.1129373092275182	444	477	290	438	427
+qfo	VGNC	copy_or_refinement	3155	0.7407842216482743	3060	3155	2774	3032	274
+qfo	VGNC	transient_cluster	22	0.005165531814980042	18	22	16	18	8
+qfo	VGNC	different_leiden	483	0.11340690302888001	206	442	145	189	109
+qfo	VGNC	discarded_edge	13	0.0030523597088518433	13	13	0	0	5
+qfo	VGNC	missed_candidate_passes_hmm	66	0.015496595444940127	0	66	0	0	0
+qfo	VGNC	insufficient_direct_score	36	0.008452688424512796	0	0	0	0	0
+qfo	SwissTrees	not_in_input	0	0.0	0	0	0	0	0
+qfo	SwissTrees	within_species	3	0.0028462998102466793	0	0	0	0	0
+qfo	SwissTrees	membership	2	0.0018975332068311196	0	2	0	0	0
+qfo	SwissTrees	root_split	0	0.0	0	0	0	0	0
+qfo	SwissTrees	duplication	108	0.10246679316888045	56	105	7	49	92
+qfo	SwissTrees	copy_or_refinement	48	0.04554079696394687	36	48	0	36	41
+qfo	SwissTrees	transient_cluster	0	0.0	0	0	0	0	0
+qfo	SwissTrees	different_leiden	342	0.32447817836812143	37	270	7	29	47
+qfo	SwissTrees	discarded_edge	5	0.004743833017077799	5	5	0	0	0
+qfo	SwissTrees	missed_candidate_passes_hmm	157	0.14895635673624288	0	157	0	0	0
+qfo	SwissTrees	insufficient_direct_score	389	0.36907020872865276	0	0	0	0	0
+qfo	TreeFam-A	not_in_input	0	0.0	0	0	0	0	0
+qfo	TreeFam-A	within_species	592	0.024873949579831932	202	501	31	167	151
+qfo	TreeFam-A	membership	100	0.004201680672268907	38	94	17	38	25
+qfo	TreeFam-A	root_split	9	0.00037815126050420167	5	9	5	5	7
+qfo	TreeFam-A	duplication	3178	0.13352941176470587	1523	3129	547	1477	2228
+qfo	TreeFam-A	copy_or_refinement	10282	0.43201680672268905	6494	10259	2022	6170	933
+qfo	TreeFam-A	transient_cluster	82	0.0034453781512605044	25	81	4	25	24
+qfo	TreeFam-A	different_leiden	8370	0.3516806722689076	648	4940	157	513	552
+qfo	TreeFam-A	discarded_edge	2	8.403361344537815e-05	2	2	0	0	1
+qfo	TreeFam-A	missed_candidate_passes_hmm	158	0.006638655462184874	0	158	0	0	8
+qfo	TreeFam-A	insufficient_direct_score	1027	0.04315126050420168	0	0	0	0	0
