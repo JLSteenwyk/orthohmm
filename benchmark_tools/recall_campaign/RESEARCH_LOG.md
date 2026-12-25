@@ -82,3 +82,72 @@ traces and jobs in place. Do not publish binaries or raw data.
   identical to the 5,953,050 pairs audited by qcanread23-98170.json.
   The prior matched panel instead used 5,959,560 pairs. Never attribute
   the difference to search acceleration.
+
+## R001-R003. Diagnostic record
+
+Run Python 3.10 outside both code trees with PYTHONPATH in this order:
+SPEED/head35/new, research root, benchmark_tools/recall_campaign (absolute).
+Pin PYTHONHASHSEED=0, OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=
+NUMBA_NUM_THREADS=1, PYTHONDONTWRITEBYTECODE=PYTHONNOUSERSITE=1,
+NUMPY_MADVISE_HUGEPAGE=0, CUDA_VISIBLE_DEVICES empty. Use REC/tmp and
+REC/cache for TMPDIR and NUMBA_CACHE_DIR. See logs under REC/logs, one
+per job. For each d in ob, three, qfo, use the commands below, each in a
+new Slurm allocation (--hint=nomultithread, one task, bizon). Names below
+are directories relative to REC/results. Never replace a previous receipt.
+
+    python replay.py $d R001-$d
+    python baseline.py $d R002-$d
+    python search_trace.py $d R003-$d
+    python report.py
+
+R001 (07b2e659): 106653/106655/106654, 8/8/12 physical cores, 32/32/72
+GiB. Captures RBNH, singleton and profile edges, all significant profile
+hits and thresholds, four successive partitions, and the refinement.
+Require complete numeric-cluster index equality with Seq plus equality
+of the materialized partition. Timings include tracing. OB and Three
+passed; QfO pending. Nothing in this step reads reference annotations.
+
+R002: 106660/106661/106659, 1 core, 8/8/18 GiB. All passed, including
+official OB script and unrounded independent counts, independent and
+native BUSCO and exact QfO Phy raw categories for every annotated pair
+including VGNC eligible negative identities. The native QfO score receipt
+uses the same pair-file digest as the frozen Phy run. For QfO Seq use
+cross-species closure and the identical native eligibility and prior
+conventions; calculated locally, not a fresh Nextflow assessment.
+The 14 absent SwissTrees identities in SWISS_SEQUENCE_ALIAS_AUDIT_20260917.md
+refer to earlier input material, not proof of absence on the corrected
+inputs. All SwissTrees positive pairs map here, with 3 within-species;
+2 VGNC and 592 TreeFam-A positives are also within-species. Retain them
+in denominators. BASE_RESOURCES.tsv is one run per mode, descriptive,
+not matched timing effects. For Phy group closure pairs are NOT native
+ortholog predictions. Use native_pairs for the latter.
+
+At canonical order Phy mean F1 0.7924774851, mean rank 5.4; Seq mean
+0.6975056296, mean rank 8.2. The candidate family ceiling already misses
+3,777/4,259 VGNC, 944/1,054 SwissTrees, 20,513/23,800 TreeFam-A,
+1,626/1,667 BUSCO, and 15,602/17,082 OB final false negatives (raw,
+unweighted). A candidate family is a search space, not a prediction.
+For example, if its cross-species closure were used on VGNC, 18,065
+eligible negatives would be predicted instead of 13. Do not broaden
+pair acceptance indiscriminately. Mechanism localization follows.
+
+R003: 106664/106665/106663, 2/2/4 cores, 10/10/18 GiB. All input genes
+are encoded using the native reader. For the designated pair universe
+run both directions with the intact target proteome, target frequency
+filter and full background. Verify ranked 5000 prefixes against native
+cap 100; diagnostic HMM scores outside the cap are counterfactual only.
+Require exact membership AND scores of all retained directed hits.
+OB 30,665/78,484 and Three 6,919/14,704 directed significant hits, both
+matched. QfO 123,105/227,870 likewise matched. No default or manuscript change.
+
+## Prior methods reviewed
+
+Length sensitivity and reciprocal evidence motivate score calibration
+checks ([Emms and Kelly 2015](https://doi.org/10.1186/s13059-015-0721-2)).
+Differential loss makes reciprocals alone unsafe; independent taxon
+evidence is a possible veto ([OMA](https://pmc.ncbi.nlm.nih.gov/articles/PMC2639434/)).
+Assess tree conflicts and network agreement separately, informed by
+[OrthoFinder](https://doi.org/10.1186/s13059-019-1832-y),
+[version 3](https://www.nature.com/articles/s41592-026-03126-6) and
+[Broccoli](https://doi.org/10.1093/molbev/msaa159). These motivate
+experiments, not assumed benefits or substitutions for native HMM search.
