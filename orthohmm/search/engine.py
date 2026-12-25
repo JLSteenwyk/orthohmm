@@ -241,6 +241,16 @@ def search_species_pair_indexed(
             relaxed_ids, relaxed_offsets, N_target, max_candidates_per_query)
     del prepared_index
 
+    return _score_candidates(
+        query_species, target_species, cand_ids, cand_offsets, sub_matrix, bg_freqs,
+        lam, K, band_width, n_threads,
+    )
+
+
+def _score_candidates(query_species, target_species, cand_ids, cand_offsets, sub_matrix,
+                      bg_freqs, lam, K, band_width, n_threads, *, use_gpu=None):
+    """Score a CSR list of candidates with the same calibration in both searches."""
+    N_query = query_species.num_sequences
     if len(cand_ids) == 0:
         return IndexedSpeciesPairResults(
             query_species=query_species.species_file,
@@ -255,7 +265,8 @@ def search_species_pair_indexed(
     query_ids = np.repeat(np.arange(N_query, dtype=np.int32), np.diff(cand_offsets))
     target_ids = np.asarray(cand_ids, dtype=np.int32)
     scores = np.empty(len(cand_ids), dtype=np.int32)
-    use_gpu = is_cuda_available()
+    if use_gpu is None:
+        use_gpu = is_cuda_available()
     for first, end in _query_blocks(query_species, cand_offsets, use_gpu):
         span = slice(cand_offsets[first], cand_offsets[end])
         if span.start == span.stop:

@@ -43,6 +43,75 @@ void prefilter_set_num_threads(int32_t n) {
     omp_set_num_threads(n);
 }
 
+/* Late search against an absent species: keep at most one coherent target.
+ * Positions in each full-alphabet posting list are sorted by sequence and
+ * offset. Count one match per query position (the earliest target offset). */
+typedef struct {
+    int32_t last_query, last_target, coherent, positions;
+} seed_run;
+
+int32_t coherent_targets_c(
+    int32_t nq, const uint8_t *query, const int64_t *offsets, const int32_t *lengths,
+    int32_t nt, const int32_t *target_lengths, const int64_t *index_offsets,
+    const int64_t *entries, int32_t cap, int32_t threads, int32_t *out
+) {
+    if (nq < 0 || nt < 1 || cap < 1 || threads < 1) return 1;
+    int failed = 0;
+    #pragma omp parallel num_threads(threads) reduction(|:failed)
+    {
+        seed_run *runs = calloc((size_t)nt, sizeof(*runs));
+        int32_t *seen = malloc((size_t)nt * sizeof(*seen));
+        if (!runs || !seen) failed = 1;
+        #pragma omp for schedule(dynamic,64)
+        for (int32_t i = 0; i < nq; i++) {
+            out[i] = -1;
+            if (!runs || !seen || lengths[i] < 6) continue;
+            const uint8_t *s = query + offsets[i];
+            int32_t used = 0, code = 0, span = 0;
+            for (int32_t j = 0; j < lengths[i]; j++) {
+                if (s[j] >= 20) {
+                    span = code = 0;
+                    continue;
+                }
+                code = (code % 160000) * 20 + s[j];
+                if (++span < 5) continue;
+                int64_t begin = index_offsets[code], end = index_offsets[code + 1];
+                if (end - begin > cap) continue;
+                for (int64_t k = begin; k < end; k++) {
+                    int32_t t = (int32_t)(entries[k] >> 32);
+                    int32_t pos = (int32_t)entries[k];
+                    seed_run *r = &runs[t];
+                    if (r->last_query == j) continue;
+                    if (!r->positions) seen[used++] = t;
+                    else if (pos > r->last_target &&
+                             abs((j - r->last_query) - (pos - r->last_target)) <= 8)
+                        r->coherent++;
+                    r->positions++;
+                    r->last_query = j;
+                    r->last_target = pos;
+                }
+            }
+            double best = 0;
+            for (int32_t j = 0; j < used; j++) {
+                int32_t t = seen[j];
+                seed_run *r = &runs[t];
+                if (r->coherent) {
+                    double support = 4. * r->coherent + r->positions;
+                    double value = support * support / (target_lengths[t] + 40.);
+                    if (value > best || (value == best && t < out[i])) {
+                        out[i] = t;
+                        best = value;
+                    }
+                }
+                *r = (seed_run){0};
+            }
+        }
+        free(runs);
+        free(seen);
+    }
+    return failed;
+}
+
 static int cmp_score_desc(const void* a, const void* b) {
     int64_t va = *(const int64_t*)a;
     int64_t vb = *(const int64_t*)b;

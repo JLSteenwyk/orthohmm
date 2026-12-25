@@ -100,6 +100,10 @@ def _load_c_prefilter():
         if hasattr(lib, "batch_prefilter_indexed_c"):
             lib.batch_prefilter_indexed_c.argtypes = [*lib.batch_prefilter_c.argtypes, ctypes.c_void_p]
             lib.batch_prefilter_indexed_c.restype = None
+        if hasattr(lib, "coherent_targets_c"):
+            i, p = ctypes.c_int32, ctypes.c_void_p
+            lib.coherent_targets_c.argtypes = [i, p, p, p, i, p, p, p, i, i, p]
+            lib.coherent_targets_c.restype = i
         lib.prefilter_set_num_threads.restype = None
         lib.prefilter_set_num_threads.argtypes = [ctypes.c_int32]
         _c_pf_lib = lib
