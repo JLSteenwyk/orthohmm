@@ -1,5 +1,10 @@
 {
-  "state": "baseline_only",
+  "state": "development_only",
+  "screen_leaders": {
+    "seq": "R009:mutual",
+    "phy": "R009:30copy-0-clique"
+  },
+  "production_candidate": null,
   "app": "e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb",
   "research_parent": "44d8e6f5b29ffd4018b5fb1b822b5ee12ddce004",
   "panel_sha256": "a42b5fcfedfd5ba7d7b9b68aaf58e66b5049d3401496bda7f28007b4e73ba8f7",

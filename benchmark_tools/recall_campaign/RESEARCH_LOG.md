@@ -246,3 +246,56 @@ whether unambiguous reciprocal subgroups with compatible third-species
 support can replace some high-copy singleton splits without displacing
 any accepted calls. Screen both individually before combining. A group
 closure on extra data does not constitute fresh Phy validation.
+
+## R007-R011. Seed and singleton tests
+
+Site setup and standard single-thread numerical environment as above.
+Run from REC with the compiled frozen application first on PYTHONPATH:
+
+    gcc -std=c11 -O3 -march=native -Wall -Wextra -Werror -shared -fPIC -fopenmp $CAMPAIGN/rescue_rank.c -lm -o rank1.so
+    python $CAMPAIGN/rank_probe.py $d R007-$d
+    python $CAMPAIGN/rescue_search.py $d R008-$d
+    python $CAMPAIGN/screen_islands.py $d R009-$d
+    python $CAMPAIGN/tree_experiment.py $d R010-$d
+    python $CAMPAIGN/check_rescue.py $d R011-$d
+    python $CAMPAIGN/collect_stages.py
+    python $CAMPAIGN/screen_report.py R009
+
+R007, R009 and R011 use one core; R008 uses 12/12/24 for OB/Three/QfO,
+R010 uses 5/8/14 respectively. R011 follows R008; the latter filters
+before ranking while R007 ranks before filtering, so R007 is a lower
+bound. R007 (TRACE_ranking) combined = (4 times coherent adjacent
+position count + distinct query position count) / sqrt(target length+40),
+with monotone displacement tolerance 8. Four places, >=4 postings:
++7,179 OB, +2,301 Three, +895 VGNC, +851 Swiss and +11,097 TreeFam-A
+direct positives, also +823 and +6,127 explicit negatives for the two
+tree references. Not estimates of final orthology. R008 OB emitted
+5,533,643 hits (3,139,890 identical control hits; 2,393,753 novel;
+36,534 probes independently checked); R011 confirms 7,182 additional
+direct positives. At 12 cores the extra search alone costs 623 s plus
+I/O and preparation, driven by 455 s ranking. A production version would
+need to avoid reranking every query vs each target separately.
+
+R009 (28 paired screens): restore only singleton genes separated from
+a prior nonsingleton component. Require reciprocal best normalized HMM
+hits against all targets, union in evidence order, prohibit repeated
+taxa. Vary alignment score, best-vs-second margin, same-species competitor
+veto, witnesses, conflict and density. Phy tests only genes still alone at
+candidate stage; no other pairs removed and no marker update in this screen.
+Eligible single-copy outcomes match the existing bypass rule conditional
+on an unchanged backbone. These are screens, not production times or proofs
+of unchanged marker selection. Job costs include scorer and I/O. Per-rule
+wall and CPU are grouping only; HWM is cumulative in the process.
+
+All Seq trials pass point gates (lower starting precision); mutual
+increases five-way mean F1 from 0.69751 to 0.71894, rank 8.2 to 8.0.
+Only 30copy-0-clique passes Phy: require every cross-pair, minimum
+normalized score 1, gap >=0.30 and no stronger same-species paralog.
+It adds 1,540/0 VGNC TP/FP, 572/24 TreeFam-A and 17/0 Three; other
+two unchanged. Phy mean 0.79248 to 0.80266, rank 5.4 unchanged.
+TreeFam-A precision margin only 0.00001126. R009 is not a release.
+R010 hypothesis: use actual alignments and inferred gene trees for these
+isolated genes rather than one gene per species. Cap at 500 initially
+to bound worst-case tree work. Keep previously selected marker tree fixed.
+R011 is orthogonal validation of search hits. R012 will address dispersed
+fragments already supported by significant HMM edges without new search.

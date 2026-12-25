@@ -1,0 +1,151 @@
+dataset	endpoint	method	k	min_hits	direct	possible	replace	union	added	added_negative
+ob	OrthoBench	count	1	4	15936	31749	5706	16782	846	NA
+ob	OrthoBench	count	4	4	15936	31749	14135	19640	3704	NA
+ob	OrthoBench	count	8	4	15936	31749	16531	20571	4635	NA
+ob	OrthoBench	count	16	4	15936	31749	17857	21191	5255	NA
+ob	OrthoBench	count	100	4	15936	31749	20971	22860	6924	NA
+ob	OrthoBench	normalized	1	4	15936	31749	8561	17897	1961	NA
+ob	OrthoBench	normalized	4	4	15936	31749	18547	21737	5801	NA
+ob	OrthoBench	normalized	8	4	15936	31749	21051	22811	6875	NA
+ob	OrthoBench	normalized	16	4	15936	31749	22523	23614	7678	NA
+ob	OrthoBench	normalized	100	4	15936	31749	24032	24605	8669	NA
+ob	OrthoBench	distinct_position	1	4	15936	31749	9304	18304	2368	NA
+ob	OrthoBench	distinct_position	4	4	15936	31749	20028	22608	6672	NA
+ob	OrthoBench	distinct_position	8	4	15936	31749	21971	23463	7527	NA
+ob	OrthoBench	distinct_position	16	4	15936	31749	22902	23969	8033	NA
+ob	OrthoBench	distinct_position	100	4	15936	31749	24073	24678	8742	NA
+ob	OrthoBench	diagonal	1	4	15936	31749	9518	18388	2452	NA
+ob	OrthoBench	diagonal	4	4	15936	31749	20505	22944	7008	NA
+ob	OrthoBench	diagonal	8	4	15936	31749	22683	23888	7952	NA
+ob	OrthoBench	diagonal	16	4	15936	31749	23505	24365	8429	NA
+ob	OrthoBench	diagonal	100	4	15936	31749	24470	25034	9098	NA
+ob	OrthoBench	combined	1	2	15936	31749	9554	18475	2539	NA
+ob	OrthoBench	combined	1	4	15936	31749	9529	18450	2514	NA
+ob	OrthoBench	combined	4	2	15936	31749	20886	23307	7371	NA
+ob	OrthoBench	combined	4	4	15936	31749	20692	23115	7179	NA
+ob	OrthoBench	combined	8	2	15936	31749	23155	24375	8439	NA
+ob	OrthoBench	combined	8	4	15936	31749	22885	24105	8169	NA
+ob	OrthoBench	combined	16	2	15936	31749	24115	24956	9020	NA
+ob	OrthoBench	combined	16	4	15936	31749	23742	24583	8647	NA
+ob	OrthoBench	combined	100	2	15936	31749	25521	26019	10083	NA
+ob	OrthoBench	combined	100	4	15936	31749	24671	25169	9233	NA
+three	Three Kingdoms	count	1	4	3660	6991	2359	4410	750	NA
+three	Three Kingdoms	count	4	4	3660	6991	3257	4783	1123	NA
+three	Three Kingdoms	count	8	4	3660	6991	3770	5017	1357	NA
+three	Three Kingdoms	count	16	4	3660	6991	4193	5202	1542	NA
+three	Three Kingdoms	count	100	4	3660	6991	5246	5751	2091	NA
+three	Three Kingdoms	normalized	1	4	3660	6991	4393	5285	1625	NA
+three	Three Kingdoms	normalized	4	4	3660	6991	5037	5605	1945	NA
+three	Three Kingdoms	normalized	8	4	3660	6991	5276	5744	2084	NA
+three	Three Kingdoms	normalized	16	4	3660	6991	5456	5840	2180	NA
+three	Three Kingdoms	normalized	100	4	3660	6991	5896	6086	2426	NA
+three	Three Kingdoms	distinct_position	1	4	3660	6991	5007	5599	1939	NA
+three	Three Kingdoms	distinct_position	4	4	3660	6991	5307	5766	2106	NA
+three	Three Kingdoms	distinct_position	8	4	3660	6991	5444	5837	2177	NA
+three	Three Kingdoms	distinct_position	16	4	3660	6991	5564	5900	2240	NA
+three	Three Kingdoms	distinct_position	100	4	3660	6991	5924	6101	2441	NA
+three	Three Kingdoms	diagonal	1	4	3660	6991	5358	5819	2159	NA
+three	Three Kingdoms	diagonal	4	4	3660	6991	5585	5935	2275	NA
+three	Three Kingdoms	diagonal	8	4	3660	6991	5695	5989	2329	NA
+three	Three Kingdoms	diagonal	16	4	3660	6991	5804	6053	2393	NA
+three	Three Kingdoms	diagonal	100	4	3660	6991	6071	6210	2550	NA
+three	Three Kingdoms	combined	1	2	3660	6991	5444	5839	2179	NA
+three	Three Kingdoms	combined	1	4	3660	6991	5439	5834	2174	NA
+three	Three Kingdoms	combined	4	2	3660	6991	5689	5977	2317	NA
+three	Three Kingdoms	combined	4	4	3660	6991	5672	5961	2301	NA
+three	Three Kingdoms	combined	8	2	3660	6991	5814	6053	2393	NA
+three	Three Kingdoms	combined	8	4	3660	6991	5788	6027	2367	NA
+three	Three Kingdoms	combined	16	2	3660	6991	5926	6133	2473	NA
+three	Three Kingdoms	combined	16	4	3660	6991	5880	6088	2428	NA
+three	Three Kingdoms	combined	100	2	3660	6991	6191	6313	2653	NA
+three	Three Kingdoms	combined	100	4	3660	6991	6089	6211	2551	NA
+qfo	VGNC	count	1	4	22930	23832	22973	23644	714	NA
+qfo	VGNC	count	4	4	22930	23832	23680	23790	860	NA
+qfo	VGNC	count	8	4	22930	23832	23750	23805	875	NA
+qfo	VGNC	count	16	4	22930	23832	23772	23810	880	NA
+qfo	VGNC	count	100	4	22930	23832	23814	23822	892	NA
+qfo	VGNC	normalized	1	4	22930	23832	23683	23792	862	NA
+qfo	VGNC	normalized	4	4	22930	23832	23807	23820	890	NA
+qfo	VGNC	normalized	8	4	22930	23832	23819	23824	894	NA
+qfo	VGNC	normalized	16	4	22930	23832	23824	23825	895	NA
+qfo	VGNC	normalized	100	4	22930	23832	23827	23828	898	NA
+qfo	VGNC	distinct_position	1	4	22930	23832	23724	23806	876	NA
+qfo	VGNC	distinct_position	4	4	22930	23832	23817	23825	895	NA
+qfo	VGNC	distinct_position	8	4	22930	23832	23823	23827	897	NA
+qfo	VGNC	distinct_position	16	4	22930	23832	23825	23827	897	NA
+qfo	VGNC	distinct_position	100	4	22930	23832	23827	23828	898	NA
+qfo	VGNC	diagonal	1	4	22930	23832	23725	23806	876	NA
+qfo	VGNC	diagonal	4	4	22930	23832	23814	23823	893	NA
+qfo	VGNC	diagonal	8	4	22930	23832	23824	23828	898	NA
+qfo	VGNC	diagonal	16	4	22930	23832	23826	23828	898	NA
+qfo	VGNC	diagonal	100	4	22930	23832	23827	23828	898	NA
+qfo	VGNC	combined	1	2	22930	23832	23731	23808	878	NA
+qfo	VGNC	combined	1	4	22930	23832	23731	23808	878	NA
+qfo	VGNC	combined	4	2	22930	23832	23817	23825	895	NA
+qfo	VGNC	combined	4	4	22930	23832	23817	23825	895	NA
+qfo	VGNC	combined	8	2	22930	23832	23825	23828	898	NA
+qfo	VGNC	combined	8	4	22930	23832	23825	23828	898	NA
+qfo	VGNC	combined	16	2	22930	23832	23827	23828	898	NA
+qfo	VGNC	combined	16	4	22930	23832	23827	23828	898	NA
+qfo	VGNC	combined	100	2	22930	23832	23827	23828	898	NA
+qfo	VGNC	combined	100	4	22930	23832	23827	23828	898	NA
+qfo	SwissTrees	count	1	4	2377	3818	1304	2646	269	5
+qfo	SwissTrees	count	4	4	2377	3818	1761	2736	359	145
+qfo	SwissTrees	count	8	4	2377	3818	1961	2786	409	240
+qfo	SwissTrees	count	16	4	2377	3818	2163	2855	478	416
+qfo	SwissTrees	count	100	4	2377	3818	2733	3073	696	841
+qfo	SwissTrees	normalized	1	4	2377	3818	2018	2827	450	61
+qfo	SwissTrees	normalized	4	4	2377	3818	2603	3003	626	501
+qfo	SwissTrees	normalized	8	4	2377	3818	2735	3071	694	769
+qfo	SwissTrees	normalized	16	4	2377	3818	2860	3138	761	1021
+qfo	SwissTrees	normalized	100	4	2377	3818	3139	3286	909	1479
+qfo	SwissTrees	distinct_position	1	4	2377	3818	2498	3007	630	107
+qfo	SwissTrees	distinct_position	4	4	2377	3818	2845	3133	756	718
+qfo	SwissTrees	distinct_position	8	4	2377	3818	2936	3193	816	1021
+qfo	SwissTrees	distinct_position	16	4	2377	3818	2999	3221	844	1227
+qfo	SwissTrees	distinct_position	100	4	2377	3818	3174	3299	922	1524
+qfo	SwissTrees	diagonal	1	4	2377	3818	2620	3070	693	105
+qfo	SwissTrees	diagonal	4	4	2377	3818	2988	3209	832	772
+qfo	SwissTrees	diagonal	8	4	2377	3818	3031	3237	860	1069
+qfo	SwissTrees	diagonal	16	4	2377	3818	3073	3255	878	1304
+qfo	SwissTrees	diagonal	100	4	2377	3818	3170	3289	912	1598
+qfo	SwissTrees	combined	1	2	2377	3818	2649	3091	714	115
+qfo	SwissTrees	combined	1	4	2377	3818	2645	3087	710	115
+qfo	SwissTrees	combined	4	2	2377	3818	3032	3243	866	823
+qfo	SwissTrees	combined	4	4	2377	3818	3017	3228	851	823
+qfo	SwissTrees	combined	8	2	2377	3818	3103	3286	909	1141
+qfo	SwissTrees	combined	8	4	2377	3818	3075	3258	881	1135
+qfo	SwissTrees	combined	16	2	2377	3818	3164	3318	941	1395
+qfo	SwissTrees	combined	16	4	2377	3818	3118	3272	895	1381
+qfo	SwissTrees	combined	100	2	2377	3818	3291	3385	1008	1669
+qfo	SwissTrees	combined	100	4	2377	3818	3223	3317	940	1638
+qfo	TreeFam-A	count	1	4	21805	38313	11312	24206	2401	256
+qfo	TreeFam-A	count	4	4	21805	38313	19224	26997	5192	1806
+qfo	TreeFam-A	count	8	4	21805	38313	22163	28315	6510	2824
+qfo	TreeFam-A	count	16	4	21805	38313	24613	29548	7743	3966
+qfo	TreeFam-A	count	100	4	21805	38313	29509	32204	10399	7535
+qfo	TreeFam-A	normalized	1	4	21805	38313	20427	27688	5883	1026
+qfo	TreeFam-A	normalized	4	4	21805	38313	27038	30703	8898	4348
+qfo	TreeFam-A	normalized	8	4	21805	38313	29366	32006	10201	6263
+qfo	TreeFam-A	normalized	16	4	21805	38313	30869	32866	11061	8040
+qfo	TreeFam-A	normalized	100	4	21805	38313	33158	34223	12418	10052
+qfo	TreeFam-A	distinct_position	1	4	21805	38313	24000	29486	7681	1521
+qfo	TreeFam-A	distinct_position	4	4	21805	38313	29109	31864	10059	5601
+qfo	TreeFam-A	distinct_position	8	4	21805	38313	30799	32831	11026	7519
+qfo	TreeFam-A	distinct_position	16	4	21805	38313	31694	33384	11579	8901
+qfo	TreeFam-A	distinct_position	100	4	21805	38313	33362	34343	12538	10181
+qfo	TreeFam-A	diagonal	1	4	21805	38313	24845	29956	8151	1614
+qfo	TreeFam-A	diagonal	4	4	21805	38313	30261	32572	10767	5886
+qfo	TreeFam-A	diagonal	8	4	21805	38313	31945	33590	11785	8151
+qfo	TreeFam-A	diagonal	16	4	21805	38313	32767	34078	12273	9655
+qfo	TreeFam-A	diagonal	100	4	21805	38313	34106	34846	13041	10689
+qfo	TreeFam-A	combined	1	2	21805	38313	25369	30237	8432	1728
+qfo	TreeFam-A	combined	1	4	21805	38313	25329	30197	8392	1725
+qfo	TreeFam-A	combined	4	2	21805	38313	30966	33009	11204	6151
+qfo	TreeFam-A	combined	4	4	21805	38313	30858	32902	11097	6127
+qfo	TreeFam-A	combined	8	2	21805	38313	32731	34113	12308	8486
+qfo	TreeFam-A	combined	8	4	21805	38313	32542	33925	12120	8437
+qfo	TreeFam-A	combined	16	2	21805	38313	33560	34636	12831	10066
+qfo	TreeFam-A	combined	16	4	21805	38313	33284	34360	12555	9956
+qfo	TreeFam-A	combined	100	2	21805	38313	34928	35514	13709	11098
+qfo	TreeFam-A	combined	100	4	21805	38313	34437	35023	13218	10849

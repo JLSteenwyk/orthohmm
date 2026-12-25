@@ -6,7 +6,7 @@ from common import HERE, REC, digest, read
 from report import table
 
 
-def collect(limit=6):
+def collect(limit=7):
     datasets = ["ob", "three", "qfo"]
     out, inventory = {}, []
     for i in range(1, limit+1):
