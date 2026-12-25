@@ -356,3 +356,64 @@ Reproduction (all paths relative to CAMPAIGN except scratch data):
 one updated mode hold the other mode at the frozen control for rank.
 Timing of replay excludes inference stages not recomputed. Input hash,
 job and resource receipts remain in REC. No candidate selected yet.
+
+## R015-R028: 2026-12-25 22:58 UTC, experimental stage
+
+CI for 4a745513 passed. Source for R012-R018 in 9b147ded;
+R017 needs the follow-up import fix here. Pending R008 QfO;
+the extra=1 tables are partial. Tables are identified by experiment
+and optional last digit for number of secondary hits. Job receipts
+record resources, jobid and hashes, not whole-pipeline performance.
+
+R015 measured actual FAMSA + FastTree root and pair responses, with
+the frozen species tree. All family restoration adds 1890/55 TP/FP
+VGNC, 3426/457 TreeFam-A, 0/0 SwissTrees, 0/2 OB, 55/0 Three.
+Average Phy F1 0.8154271 but precision fails. R027-28 assess fast
+MAFFT instead without changing the tree model (QfO only initially).
+R016,19,22 ask how to focus Seq duplication cuts. At least 45 recurring
+taxon-pair anchors with 15% gaps and >=60% coverage in the weaker
+child (45_certain_contained) adds 0.00865 mean F1 but loses 3.84 pp
+SwissTrees recall. Anchors are not statistically independent. Such a
+threshold has a taxon-count floor. Seek evidence for generalization.
+R017 control 106822 and Three rank1 106823 failed: spawned worker
+imported the legacy package via a research helper. Pin new build before
+imports and postpone reference loading. Retry 106864 reproduces OB
+Seq + candidate exactly. Retry Three 106865. Successful other arms
+106824-6. R0180 Phy no rules pass. R0200 3/60 pass. Best either_many
+improves mean F1 by 0.00528. R0210 1/54 passes Seq. R023 tests
+whether a close same-species copy shares native orthologs, conditional
+on the inferred duplication. R024 maps each actual multipass profile
+to a strict final majority (>=80% pure) then uses strongest external
+votes to bridge disjoint memberships. 13/27 Seq, 11/27 Phy pass. Best
+Seq matched_0.0 adds 66/3 OB, 8/2 VGNC, 24/0 SwissTrees, 349/9 TreeFam-A
+and 255/0 Three, mean F1 0.704018. Best Phy twoway_0.0 0.793076.
+
+R025-26 ask whether one to three representatives per non-singleton
+incomplete Seq group suffice in a late search. Choose nearest to upper
+median length (deterministic ID tie); only query unrepresented species.
+Rank exact full-alphabet 5-mers at posting frequency <=64 by (positions
++ 4*coherent)^2/(target length+40); at least one increasing coordinate
+pair with diagonal shift <=8. Only best target to original HMM pipeline.
+Check overlapping scores exactly; never change existing significant hits.
+OB and Three preliminary: one representative, Phy either_matched
+adds 240/28 and 703/0, three adds 240/29 and 730/0. No promotion.
+
+Commands after R016, use each d=ob,three,qfo unless indicated:
+
+    python screen_graph.py ob R017bz-ob control
+    python screen_graph.py three R017b1-three union1 --extra 1
+    python screen_balanced.py $d R019-$d
+    python screen_support.py $d R020$k-$d --extra $k
+    python screen_support.py $d R021$k-$d --extra $k --mode seq
+    python screen_paired.py $d R022-$d
+    python screen_inparalogs.py R023-qfo
+    python screen_profiles.py $d R024-$d
+    gcc -std=c11 -O3 -march=native -Wall -Wextra -Werror -shared -fPIC -fopenmp sparse_seed.c -lm -o $REC/sp1.so
+    python sparse_search.py $d R025-$d
+    python screen_sparse.py $d R026-$d
+    python tree_experiment.py qfo R027-qfo --aligner $CAMPAIGN/fast_align
+    python score_shadow.py qfo R028-qfo --input R027
+
+k=0 or 1, use screen_report.py for three-dataset runs; other_reports.py
+for partials. 1 physical core except R017 (4), R025 QfO (4), R027 (8).
+Each configuration is a screen, not a statistically independent test.

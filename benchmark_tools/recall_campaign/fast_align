@@ -1,0 +1,3 @@
+#!/bin/sh
+# Development only: fixed fast MAFFT strategy, one thread per family.
+exec mafft --thread 1 --retree 1 --maxiterate 0 --anysymbol "$1"

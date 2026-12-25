@@ -22,3 +22,19 @@ R014: dropping pairs if a stronger HMM match exists costs real positives;
 one_25 removes 3 SwissTrees FP but also 107 TP. both_rbh_10 removes 1
 VGNC FP along with 2 true pairs, but harms both tree references. No
 standalone adoption. Competitors are not necessarily paralogs.
+
+R015: not one of 23 policies preserves precision/F1. High-confidence
+calls alone recover less and still add 21 VGNC and 136 TreeFam-A FP.
+R016: 0/30 pass. Repartition costs ~34 pp recall OB. Cutting pre-existing
+calls aggressively is hazardous. R019 2/80 pass, best +0.000108 mean F1.
+R017: extra top 1 or 4 in the full graph raises OB Seq recall from
+63.45% to 67.98% or 70.36% but precision falls from 78.95% to 75.14%
+or 68.07%. Unacceptable, irrespective of Three (+942 TP, -143 TP,
+0 FP with four). Also expensive. R0180 0/24 Phy and only 1/24 Seq
+pass. R0200 margin_matched adds 102/0 OB but TreeFam-A 336/16
+does not preserve precision. R0210 very limited gains. R022 has 7/72
+passes but loss of recall warrants additional investigation.
+R023: relaxing weak single-species duplication events adds 222/47 VGNC,
+13/3 SwissTrees and 841/117 TreeFam-A. Requiring mutual best hits
+keeps 139/0, 2/0, 208/15: TF still fails. Stronger close-copy checks
+recovered almost no benchmark pairs. Do not adopt globally.

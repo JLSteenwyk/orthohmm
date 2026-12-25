@@ -3,15 +3,16 @@ import argparse
 from dataclasses import dataclass
 import os
 from pathlib import Path
+import sys
 
 import numpy as np
 
-from common import REC,digest,read,timed,write
+from common import BUILD,REC,digest,read,timed,write
+# Spawned profile workers inherit the parent's path but not its modules.
+# Bind the frozen build before importing any legacy scoring helpers.
+sys.path.insert(0,str(BUILD))
 from replay import replay
 from report import table
-from reference import Dataset
-from scores import Outcome, group_stats
-from screen_islands import controls
 
 
 @dataclass
@@ -43,6 +44,8 @@ class Trial:
 
 
 def assess(d,source,dest,clock,experiment):
+    from scores import Outcome, group_stats
+    from screen_islands import controls
     pre,seq,can,phy,before=controls(d)
     stages,rows=[],[]
     for stage in ("pre_refine","seq","candidate"):
@@ -85,5 +88,6 @@ if __name__=="__main__":
     with timed(clock,"replay"):
         replay(args.dataset,dest,trial)
     with timed(clock,"data"):
+        from reference import Dataset
         d=Dataset(args.dataset)
     assess(d,dest,dest,clock,args.experiment)

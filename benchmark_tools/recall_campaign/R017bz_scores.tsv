@@ -1,0 +1,2 @@
+dataset	experiment	mode	endpoint	precision	recall	f1	tp	fp	fn	fnr_raw	retained_tp	retained_fp	added_tp	added_fp	lost_tp	removed_fp	marginal_precision	delta_precision	delta_recall	delta_f1	groups	singletons	largest	size_p95	all_pairs	cross_pairs	cross_coverage
+ob	control	seq	OrthoBench	0.7894954395226098	0.6345447853618141	0.7035899765495244	19651	4320	19591	0.4992355129707966	19651	4320	0	0	0	0	NA	0.0	0.0	0.0	62885	43358	140	18.0	2405058	2080656	0.7689296597156473
