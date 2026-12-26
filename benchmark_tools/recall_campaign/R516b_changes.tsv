@@ -1,0 +1,14 @@
+dataset	axis	mode	left	right	shared	changed_membership	lost	gained
+qfo	guide	groups	178963	175728	170423	139864	NA	NA
+qfo	guide	reference	10061769	10072408	9429261	NA	632508	643147
+qfo	OF3_native_to_cross_of	reference	14215382	10061769	9575600	NA	4639782	486169
+qfo	guide	guarded	9690596	9672921	9301997	NA	388599	370924
+qfo	OF3_native_to_cross_of	guarded	14215382	9690596	9092380	NA	5123002	598216
+qfo	guide	reference_filtered	9686559	9804414	9109870	NA	576689	694544
+qfo	OF3_native_to_cross_of	reference_filtered	14215382	9686559	9424987	NA	4790395	261572
+qfo	guide	guarded_filtered	9309520	9402772	8982525	NA	326995	420247
+qfo	OF3_native_to_cross_of	guarded_filtered	14215382	9309520	8939648	NA	5275734	369872
+qfo	of	reference_to_guarded	10061769	9690596	9211196	NA	850573	479400
+qfo	of	reference_to_guarded_filtered	9686559	9309520	8848275	NA	838284	461245
+qfo	oh	reference_to_guarded	10072408	9672921	9198070	NA	874338	474851
+qfo	oh	reference_to_guarded_filtered	9804414	9402772	8946578	NA	857836	456194

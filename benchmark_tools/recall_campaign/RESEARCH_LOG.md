@@ -8602,3 +8602,120 @@ dataset-specific selection. If feasible R557 split pilot, remaining
 trees, R558 audit, R559 new calls only with R169, protecting against
 prior losses. No tuning on transfer. Bound <6 GiB storage with
 442 GiB free; job cost not a matched end-to-end comparison.
+
+### 23:17 UTC. QfO guide transfer and segmentation trials
+
+R517b all 16 independent shards verified 109057. R516b 109081
+QfO counterpart to R516 (same R330 controls, matched predictions).
+This is **not** a new inference method: use OF3 MCL families AND
+raw OF3 gene trees, compare OH reconciliations and the effect of
+changing only the guide. Multiple inputs differ from R135; no
+attribution of the whole shift to clustering alone. On the OH
+guide, within-root guarded native calls: of 1487/469/9557 OF-only
+true positives for VGNC/SwissTrees/TreeFam-A, 1138/420/7903 were
+outside the OH candidate family; the conditional recovered totals
+are 1208/389/5529. Net TP changes 1211-272, 389-525 and 5750-1813.
+P falls on all three and dF is +.01933/-.01223/+.07341 vs R135.
+For comparison swapping OF to OH guide with OF input and guarded
+raw calls changes 388599 lost and 370924 gained native QfO calls;
+the measured VGNC endpoints stay identical. Do not infer unchanged
+calls from equality of scores. Three recovers 842 of 884 with the
+OH guide and 858 with OF; OB the guides agree on results.
+
+    python tree_blocks.py qfo R517b-qfo oh
+    python other_reports.py R517b roots manifest --datasets qfo
+    python tree_transfer.py qfo R516b-qfo --of R515b --oh R517b
+    python other_reports.py R516b allocation changes scores --datasets qfo
+
+R555 109078..80, R556 109082..84 done. Sources exceeding cap supply
+context only as single genes, never an intact source. R556 verified
+all 30 endpoint-parent opportunities before segmentation. Relative200
+retains 54295/111580 genes in intact eligible QfO roots vs 37367
+without contraction. Upper bounds from intact sources +1447 TreeFam-A
+and +449 VGNC, zero other, mean +.00782047. Relative1000 upper
++.012614 for nearly 5x workload. Follow the precommit, only test
+relative200. R557a 109085..87 scheduled 24 QfO, 24 OB, 23 Three.
+R557p re-audit 109088..90. If reasonable, R557b 485 QfO, 25 OB,
+none Three. R558 verify all assignment files; R559 apply the same
+intact and protected, guarded/both/high, raw/calibrated-eligible,
+HMM-vote comparisons as R546 but one combined <=200 stratum only,
+42 policies. No other changes or use of hidden labels.
+
+    python giant_forest.py D R555-D
+    python other_reports.py R555 census
+    python giant_capacity.py D R556-D
+    python other_reports.py R556 bounds
+    python giant_trees.py D R557a-D pilot
+    python giant_replay.py D R557p-D pilot
+
+R560..561: quantify opportunity remaining in each substrate, not a
+selector. Begin from R135 and include every true scorable pair on
+the same current group, same original satellite_v2 candidate or
+connected through unions of those memberships. Extend to alternative
+additional layers, including pre-refinement families, R524b and
+the external OF3-MCL control. Connected-component closure erases
+constraints, never an inference or a claimed endpoint score. Include
+an even more optimistic zero-FP bound and retain all original TP.
+Compare actual R516/b guide-swap outcomes vs R135 using within-root
+pairs and native memberships; count exact overlap on scorable TP
+only, verify against R330 and R516/b. Do not rank diagnostic
+swaps as methods. New tables <50 MiB; 441 GiB free.
+
+### 2026-12-26 23:34 UTC. R557 and R560..562 verification
+
+R557a/R557p: all 71 prespecified pilot trees replayed. QfO
+weighted estimate 42,533 summed family seconds plus the upstream
+R523/R524b cost (about 10,783 CPU s). This puts the projected
+extra work in the vicinity of 13% of R139 CPU; unlike direct
+end-to-end wall timing, this mixes resource units, so use only to
+budget the diagnostic. The experiment distinguishes missing links
+in large components from reconciliation failures and has not been
+promoted. R557b complement 25 OB and 485 QfO, all Three in pilot.
+
+    python giant_trees.py D R557b-D rest   # ob and qfo
+    python giant_replay.py D R558-D full
+    python giant_screen.py D R559-D
+
+R560 QfO pass 109091. R560a 109092/3 refused OB/Three because
+tree_transfer.py changed after R516 to support sharded QfO. Input
+check worked. Retain initial script digest
+07476bdb018433eb86147da97411a94bc8e468d532712b987b78010f886f4fe6
+and logs. R516c 109094/5 replayed the original inputs with the
+updated script. Confirmed byte identity for scores, changes and
+allocation; R560b explicitly requires both receipts and identity.
+All three rerun, including independent QfO copy. For R561 use
+frozen01, not e5c import context. Initial local reporting stopped
+before accepting output (allow non-applicable padded tn/fpr);
+all required metrics and QfO tables rechecked. R562 reconstructs
+candidate+membership reach with a bipartite graph from CLI products
+and verifies precision, recall and F1 separately via rational
+contingencies, not the R560b graph labels. Maximum disagreement
+1.11e-16. 716 research tests passed, 4 warnings.
+
+    python tree_transfer.py D R516c-D  # ob and three
+    python other_reports.py R516c allocation changes scores --datasets ob three
+    python substrate_limits.py D R560b-D
+    python other_reports.py R560b bounds counterfactual
+    python substrate_report.py
+    python limit_check.py D R562-D
+    python other_reports.py R562 check
+
+Grant every eligible positive inside the connected union of current
+candidate families and final memberships, losing no previous true
+pair. Reachable raw misses OB 1480/16842, VGNC 477/1817, Swiss
+119/987, TreeFam-A 3256/22186, Three 41/991. Indirect reach adds
+zero over candidate reach. Keeping existing FP, five-way F1 at most
+.84973947. Erasing all FP raises it to .86533374, still below the
+.868965 comparator. This is an oracle, not a method. It ignores
+transitivity, conflicts and coupling; endpoint weighting and
+smoothing still apply. Minimum new true pairs OUTSIDE even this
+region needed for individual targets: TreeFam-A 2054 (1515 with
+all old errors removed), Three 250. This explicitly does not bound
+changes to candidate formation. Adding pre-refinement links or the
+calibrated graph to closure gives .890458 and .920470 respectively
+under the same unrealistically perfect add-only assumption. Even
+the latter falls short of .95 on Three. Actual OF3 family/tree
+control + OH guide and guarded reconciliation .858489 with four
+precision losses and a Swiss F1 loss (R561_swaps); diagnosis only,
+not a plausible drop-in or a scored method. No independent labels
+used to choose these diagnostic scenarios.

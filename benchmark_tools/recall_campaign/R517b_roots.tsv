@@ -1,0 +1,6 @@
+dataset	guide	choice	families	n	reference	guarded	changed
+qfo	oh	midpoint	12461	537897	6834790	6435303	5913
+qfo	oh	reference	1128	177564	3107106	3107106	0
+qfo	oh	reference_unresolved_midpoint	2	7	7	7	0
+qfo	oh	single_copy	8096	34630	130505	130505	0
+qfo	oh	single_taxon	145522	234039	NA	NA	NA

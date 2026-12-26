@@ -1,0 +1,4 @@
+dataset	experiment	genes	blocks	trees	root_groups	native_calls	tree_calls	cache	shared_blocks	family_sum_s
+ob	global	3921	24	24	67	22241	22241	0	0	346.00696173962206
+three	global	4132	23	23	323	12459	12459	0	0	1071.5855815419927
+qfo	global	4266	24	24	48	31782	31782	0	0	2022.672707865946

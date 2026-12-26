@@ -6,13 +6,13 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 23:08 UTC
+Updated 2026-12-26 23:34 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
   tuning sets. R273b matched comparison, R330 paired OrthoFinder.
   Hold publication updates for final independent validation.
-- R179 AB audited 24/36; C active 108103..114; audit 108115.
+- R179 AB audited 24/36; C 8/12 finished; active 108103..114; audit 108115.
   Do not duplicate. Use timing_statistics.py ABC once verified.
 - R338 failed R355. R379 passed R384 on 92/120, but
   R385 YGOB dP -.000185485. Reject. R399b 167/168 direct.
@@ -58,10 +58,8 @@ Updated 2026-12-26 23:08 UTC
   R514 60768 raw trees checked; R515 108938..940 & R517
   108941..942,108991 (replaces 108943 pending). 108940 failed
   signal 11. R515b sharded OF-guide rerun QfO 109014, OB control
-  exact 109015. R516 OB/Three verified 108962/108984. Collect
-  108991 signal 11. 109056 refused missing row. R517b 109057
-  active. Collect roots manifest QfO for R517b first, then launch
-  R516b tree_transfer.py qfo R516b-qfo --of R515b --oh R517b.
+  exact 109015. R516 OB/Three verified 108962/108984. 108991 signal 11.
+  R517b 109057, R516b 109081 complete; see R516b_allocation.
 - R518..522b: unmodified real trees R519, mid01 R520a, all
   verified; R520a pushed b541d049. R521b isolated timings only,
   R522b passed. R537..9 verified; pushed app 023f9fd4 docs f9409c9d.
@@ -75,10 +73,12 @@ Updated 2026-12-26 23:08 UTC
   in log 23:00, use verified R545 for each dataset only.
 - R526..529 complete. R529 rejected. R553 OB Three done 109075/6,
   qfo 109077 after R545; collect capacity before deciding R554.
-  R555/556 as in log (23:08) for above-cap contexts. R530..531 full module audit
+  R555/556 verified. R557a/p verified; R557b 109102 QfO
+  active, R558/9 QfO afterok others done. R516c, R560b..562
+  verified. R530..531 full module audit
   verified; keep all. R169+ gates and no tuning on holdouts.
 - R532..535b gap signals insufficient. R536 recorded log statuses
-  1269 success, 10 explicitly failed through 109013. 701 tests.
+  1269 success, 10 explicitly failed through 109013. 716 tests.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and
