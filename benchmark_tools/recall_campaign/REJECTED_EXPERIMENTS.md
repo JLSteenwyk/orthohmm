@@ -148,3 +148,7 @@ R194, R195b: branch agreement on aligned trees, even controlling for
 external competing HMM evidence, does not resolve co-orthology. All
 improvements >=.002 attributable to QfO pair calls lose precision.
 R195 superseded by corrected full partition lookup R195b.
+
+R186 winner_0.75_any Seq clears five points and R198 new paired
+challenge, but fails the prospectively specified YGOB transfer guard
+(R199b dP -.000501; 972/691 additions). No port or retuning.

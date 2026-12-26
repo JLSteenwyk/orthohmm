@@ -2009,3 +2009,55 @@ search CPU and memory across all three real panels vs existing CLI,
 and measure opportunities for exact filtering before integrating.
 R138 remains frozen and Phy unchanged. Additional confirmation reserved
 as in R169. <1 GiB for transfer expected, 801 GiB available.
+
+### R199-200: reject further spaced search for release (04:59 UTC)
+
+R199 107420 failed at score interface: YGOB membership keys must be
+strings. R199b 107421 unchanged memberships; R199c 107425 checked
+all four arrays and re-enumerated every added pillar pair. Both
+original CLI and R138 controls reproduced. Of 146 new joins, 53 have
+errors, 39 only errors; 7 account for half of 691 FP. 46 joins with
+duplicated taxa account for 649 FP. Overall +972 TP/691 FP and no
+removals. dF +.000370 and dR +.001628 but dP -.000501
+[-.000658,-.000360] vs R138; fails precommitted gate. R199c descriptive
+only. **No new selection on YGOB** and no redesign using R196-199
+challenges, which remain the validation record for this one policy.
+No port; do not replace R138.
+
+R200 107422-24 measures the limits of avoiding directional questions
+when a target taxon is already present after R135, or the source is no
+longer eligible (6.58%, 1.93%, 4.33% OB/Three/QfO). No discarded query
+could supply a join or reverse rival in the existing stored feature set.
+The oversize column counts representatives in size-ineligible groups
+*before* applying the size filter. R098 + R185 measured search CPU vs
+e5c internal baseline totals 2.93/5.68/8.17%. Runs not matched, no
+extrapolation to wall time, no implementation of that pruning. Column
+pre_search_process_peak_gib is maximum process RSS through the end of
+each diagnostic search, not a stage increment or process-tree RSS.
+
+    python spaced_yeast.py R199b-ygob
+    python spaced_attribution.py R199c-ygob
+    python spaced_cost.py DATASET R200-DATASET
+    python other_reports.py R199b scores contrast --datasets ygob
+    python other_reports.py R199c concentration --datasets ygob
+    python other_reports.py R200 summary search
+
+### R201 prospective: parallel orthology evidence after R135
+
+Sequence FP are substantial (14,201 VGNC after R135 vs 13 Phy).
+R090 unweighted connected components are sensitive to even one bridge.
+Diagnose whether *repeated parallel matches* support nontrivial splits
+within remaining mixed groups. A parallel match requires two or more
+distinct reciprocal best matches between the same two taxa inside one
+R135 group. Test supported triangles vs isolated pair votes. Measure
+scoreable TP and FP that are inseparable inside a supported component,
+ambiguous assignments and between-component opportunity, not just the
+number of edges or F1. No tree and no benchmark identifiers in graph
+construction. R202 eligible only as a split step; a standalone patch
+would have to remove measurable errors without any TP losses; only
+consider it as part of a combined method if full endpoint P, R and F1
+are maintained versus R135 in addition to R169 gates (including +.002
+mean) and independent transfer. No use of the R185-199 search. For
+evaluation use the exposed five development endpoints and R034/R102
+only. Raw R090 edges cross-checked against the full search. Estimate
+<1 GiB new compact arrays; 796 GiB available.

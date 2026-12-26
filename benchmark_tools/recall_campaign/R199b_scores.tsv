@@ -1,0 +1,2 @@
+dataset	experiment	f1	precision	recall	tp	fp	fn	joins	extra_cross_pairs	novel_hits	groups	singletons	exact	fragmented	merged	retained_tp	retained_fp	added_tp	added_fp	lost_tp	removed_fp	marginal_precision
+ygob	winner_0.75_any	0.8763541152809927	0.8012712334850671	0.966963104389623	577364	143196.0	19726	146	1663	5849	7744	2459	5095	706	1072	576392	142505	972	691	0	0	0.5844858689116055

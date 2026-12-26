@@ -1,0 +1,4 @@
+dataset	channel	parents	tp	fp	marginal_precision	with_error	mixed	error_only	worst	top5	top10	for_half_errors
+ygob	all	146	972	691	0.5844858689116055	53	14	39	126	298	410	7
+ygob	multi	46	126	649	0.1625806451612903	42	8	34	126	298	410	6
+ygob	single	100	846	42	0.9527027027027027	11	6	5	13	31	41	2
