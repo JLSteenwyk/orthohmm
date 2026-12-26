@@ -116,6 +116,18 @@ def test_reduced_nomination_uses_full_residues_for_hmm_and_portable_fallback(mon
     assert secondary.coherent_targets(q, t, 1, reduced_codes=codes).tolist() == expected
 
 
+def test_saturated_index_exactly_retains_rare_word_positions():
+    # Include both sides of the cap, counters that would wrap a byte,
+    # ambiguous residues, and adjacent sequences with partial words.
+    t = batch([[0]*37, [1]*38, [2]*270, [3]*5, [3]*5, [3, 3, 20, 2, 3, 4, 0, 1, 0, 2]])
+    offsets, records = secondary._limited_index(t.flat_sequences, t.offsets, t.lengths)
+    x, y, freq = prefilter.build_kmer_index(t.flat_sequences, t.offsets, t.lengths, k=6)
+    np.testing.assert_array_equal(np.diff(offsets), np.where(freq <= 32, freq, 0))
+    assert offsets[1] == 32
+    assert offsets[-1] == 34
+    np.testing.assert_array_equal(records, y[np.repeat(freq <= 32, np.diff(x))])
+
+
 def test_empty_short_and_invalid_inputs():
     empty, short, protein = batch([]), batch([[1]*5]), batch([list(range(10))])
     for q, t in ((empty, protein), (protein, empty), (short, protein), (protein, short)):

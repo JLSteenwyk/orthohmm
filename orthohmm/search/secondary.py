@@ -72,6 +72,41 @@ def _check_layout(batch):
         raise ValueError("Invalid sequence offsets or lengths")
 
 
+@njit(cache=True)
+def _limited_index(flat, offsets, lengths):
+    """Order by gene then position, omitting overrepresented words entirely."""
+    counts = np.zeros(9**6, np.uint8)
+    for i in range(len(lengths)):
+        code = span = 0
+        for j in range(lengths[i]):
+            aa = flat[offsets[i] + j]
+            if aa > 8:
+                code = span = 0
+                continue
+            code = (code % (9**5)) * 9 + int(aa)
+            span += 1
+            if span >= 6 and counts[code] <= 32:
+                counts[code] += 1
+    starts = np.zeros(len(counts) + 1, np.int64)
+    for k in range(len(counts)):
+        starts[k + 1] = starts[k] + (counts[k] if counts[k] <= 32 else 0)
+    records = np.empty(starts[-1], np.int64)
+    cursor = starts[:-1].copy()
+    for i in range(len(lengths)):
+        code = span = 0
+        for j in range(lengths[i]):
+            aa = flat[offsets[i] + j]
+            if aa > 8:
+                code = span = 0
+                continue
+            code = (code % (9**5)) * 9 + int(aa)
+            span += 1
+            if span >= 6 and counts[code] <= 32:
+                records[cursor[code]] = (i << 32) | (j - 5)
+                cursor[code] += 1
+    return starts, records
+
+
 def coherent_targets(query, target, n_threads, *, reduced_codes=None):
     """Nominate one target using full 5-mers or pre-encoded nine-class 6-mers."""
     if (not isinstance(n_threads, Integral) or isinstance(n_threads, (bool, np.bool_))
@@ -88,10 +123,16 @@ def coherent_targets(query, target, n_threads, *, reduced_codes=None):
     nq, nt = query.num_sequences, target.num_sequences
     if not nq or not nt or query.lengths.max() <= k or target.lengths.max() <= k:
         return np.full(nq, -1, np.int32)
-    index = prefilter.prepare_kmer_index(target, k=k, use_reduced_alphabet=reduced)
+    if reduced:
+        target_flat = prefilter._remap_flat(
+            target.flat_sequences, prefilter.REDUCED_ALPHA, len(target.flat_sequences)
+        )
+        starts, records = _limited_index(target_flat, target.offsets, target.lengths)
+    else:
+        index = prefilter.prepare_kmer_index(target, k=k, use_reduced_alphabet=False)
+        starts, records = index.kmer_offsets, index.kmer_entries
     flat = reduced_codes if reduced else query.flat_sequences
-    args = (flat, query.offsets, query.lengths, target.lengths, index.kmer_offsets,
-            index.kmer_entries)
+    args = (flat, query.offsets, query.lengths, target.lengths, starts, records)
     lib, available = prefilter._load_c_prefilter()
     symbol = "coherent_reduced_targets_c" if reduced else "coherent_targets_c"
     fn = getattr(lib, symbol, None) if available else None
