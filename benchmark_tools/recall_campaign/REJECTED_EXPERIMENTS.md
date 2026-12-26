@@ -270,3 +270,5 @@ the bridge's gains here, despite higher precision. Do not proceed
 to R317 or select using the additional transfer data.
 R329: 0/96 protected, many-to-many matching does not support the
 assumption of equal accuracy for co-orthologs with common partners.
+R332 0/72 point-qualified over 14 exposed strata, no R333. Specific
+links leave dP failures in divergent histories despite HMM evidence.

@@ -4452,3 +4452,145 @@ additional non-bilateral yield +0/0, +1/0, +56/16. 0/96 protect
 all native points. Even the largest dMean +.002442 loses SwissTrees
 precision .005677 and F1 .001330. No deployment. 349 research tests
 passed in frozen01. Timing A05 running, marker transfer 6/8 shards.
+
+### R330 | 12:08 UTC, comparator error decomposition
+
+Hypothesis: the relative deficit is concentrated at different stages
+than the largest raw FN counts. Before another inference change, use
+the matched OrthoFinder3 v3.1.5 predictions solely as a paired
+diagnostic. OF-Seq is the MCL checkpoint, OF-Phy the reported groups
+for OB/Three and native ortholog pairs on QfO. Source checksum and
+universe validation via R005/strata. Check the 14,215,382 retained
+native calls against the admission receipt and existing score triples;
+allow 1e-11 for decimal rounding only. Sum common and unique true/
+false calls, use the R135 mutually exclusive cause order on each
+unique miss, split native OF positives by stage, and compare paired
+changes. Include direct HMM support and the earlier diagnostic
+would-pass flag (does not imply that a call was scored in production).
+Bootstrap the established families, omit TreeFam-A (pooled) and VGNC
+(endpoint-specific dependence; show connected-label omissions);
+exploratory, not an independent test. No comparator or reference
+prediction will be an input to inference. No change to R169 gates.
+Estimate <16 GiB RAM, <0.25 GiB outputs; 594 GiB free.
+
+    python paired_competitor.py D R330-D
+
+### R330 measured, R331 | 12:13 UTC
+
+107983..5, all ten comparator score triples reproduced from
+sets, including the 14,215,382 native QfO pairs; all R135 causes
+reproduced. R330_scores uses retained=both, added=R135 only,
+lost=OF only, counts on eligible relation universe. Phy common TP /
+R135 only / OF only / both missed: OB 20378/2022/9615/7227,
+Three 6302/59/884/107, VGNC 22032/85/1487/330, Swiss
+3173/156/469/518 and TreeFam-A 20600/756/9557/12629.
+Paired family F1 difference intervals vs full OF overlap zero for
+OB and Swiss, not Three. No pooling raw TP counts across endpoints.
+5384/9557 unique OF TreeFam-A and 670/1487 VGNC TP lie in
+a shared pre-refinement parent; 8093/9615 OB pairs are between
+different species-overlapping groups. 423/884 Three and 175/469
+Swiss TP lack primary direct or positive profile evidence, lie in
+disjoint groups, and counterfactually pass HMM significance.
+
+R331: split these disjoint calls into direct/indirect and unsupported
+at each nested search channel. First primary + actual representative
+recovery, then add prior exploratory all remaining non-shattered query
+search, R185 spaced words, and R230 scored profile proposals. Test
+whether a different seed still has meaningful upside or whether
+family evidence is already there. Include both sets of misses; do
+not condition downstream inference on the comparator. <500 MiB
+outputs, 16 GiB RAM budget. R135-Phy, comparator native only.
+
+    python missed_channels.py D R331-D
+
+R331 107994/95/97 failed on stale clock argument before comparison
+(script SHA256 69115eef58276aabc9989986cbd77ff3b954e75487addbf79c8891074ab4abb1).
+R331b remove final clock in inspected(...) call only, add dispatch
+test. Same source inputs, no inference jobs. Preserve originals.
+
+### R331b and R332-333 prospective | 12:19 UTC
+
+108002..4 Three disjoint_uncalled OF-only 423: 133 some primary
+family evidence, 147 including R053 (16 direct), 232 adding R061,
+332 adding R185 (148 direct), unchanged by R230. Only 91 entirely
+unsupported. Swiss 12/175 primary, R053 unchanged; 26 with R061,
+117 with R185, unchanged by R230. R061 is an exploratory remainder
+and R185 is NOT conditional on applying it. These are availability
+counts over a union, not realized gain from a proposed algorithm.
+R330 and R331b only use OF output for attribution.
+
+Distinct from R188 and R190-192: do NOT grant or veto the entire
+cross product. Reuse all significant hits from complete bilateral
+HMM rescoring of the 3 R190 proposed matchings. Test whether R135
+internal orthology can extend direct evidence between disjoint
+families. Two direct matrices D: E<1e-4 both directions, or additionally
+no better-scoring R135 leader for either partner taxon. Let L and R
+be native adjacency of each side, diagonal excluded. On the boolean
+semiring compare D alone; D union (LD intersection DR); D union LD
+union DR; latter plus LDR. No iterative closure. Admit a membership
+join only with supported cross calls, additionally require either
+taxon coverage or all endpoints in two stricter branches. Report
+only explicitly selected cross pairs. 72 variants plus 3 control
+closures; preserve all existing calls. No comparator information.
+Test empty, tied and ambiguous copies, orientation, missing coverage,
+partial calls and explicit matrix identities before launch.
+
+R332 replay exposed simulations 67 dev/31 validation successes of
+105 (no automatic rescue). Verify R187c control counts
+and explicit cross sets against full product closure. Require nonnegative
+mean changes in P, R, F1 per condition in BOTH exposed sets, positive
+TP gain in both sets. R333 only for survivors: require R169 plus
+nonnegative dR per endpoint against R135; retain controls. Any
+promotion requires further stress, transfer and prospective cost
+review first. 588 GiB free, expected <1 GiB new files and per job
+16 GiB RAM or less.
+R332 job 108021. If any R333 pass the panel and simulation gates,
+preselect a single rule with highest dMean then lowest total extra
+native pairs then label. No searching alternative rules on transfer.
+If none pass, localize the mismatches before another design.
+
+    python path_challenge.py R332-dev
+    python other_reports.py R332 strata summary --datasets dev
+R332 completed 108021. Reproduced every R187c control count across
+98 eligible simulated phylogenies (105 attempted, 7 prior failures).
+Zero of 72 pass all strata. Every rule decreases average precision
+in divergent and divergent_turnover development inputs. Least worst
+dP -.000251 for signal:direct:genes. No R333. R334 use R287 event
+classification and true alternatives as a diagnostic only, for the
+three matched projections, unrestricted and bilateral-gene coverage
+(with and without leader constraint). Measure whether a true
+alternative exists on either side, belongs to the same source,
+is supported by existing HMM hits, or is missing after loss.
+Also measure which failures are mixed TP/FP versus entirely incorrect
+joins, and how many already span a primary recovery operation.
+Reproduce all TP/FP deltas before interpretation. 98 simulations,
+<8 GiB RAM and <0.1 GiB of tabular data.
+
+    python path_diagnosis.py R334-exposed
+R334 108028 reproduced 882 changes. Winner_0.75_any dev Phy
+51 FP: 29 from mixed joins and 22 from wholly erroneous joins.
+32 with both ancestral copies retained and 19 one-sided losses.
+None require invoking reciprocal loss; at least one direction has
+a true alternative on all 51. Only six have any prior primary
+undirected significant hit or secondary leader link to a true
+alternative. Of 33 remaining wrong calls in the same
+signal:direct:genes rule, 31 lack these links. Four validation FP
+in the original variant, all with copies on both sides, three of
+four lack prior links. Counts here refer to this specific probe,
+not all errors made by R138. 359 research tests passed.
+
+### R335 prospective, 12:28 UTC
+
+For every proposed x--y in the three Phy R190 lists, enumerate
+ALL x against y's taxon and y against x's taxon. No use of
+reference data, check both orientations by simple enumeration
+and band-64 HMM scores and E-values against R185 overlaps. Keep
+even nonsignificant scores, no cutoff selected using histories.
+Verify full R332 gross counts. Then examine whether an alternative
+ever reaches significance, is stronger than the proposed copy or
+is close (at least 85% of directed HMM score), and how often it
+would suppress correct observations. R287 and R334 post hoc only.
+Do not transfer a brute-force method to full sets without cost
+evaluation. Simulation dev/validation only, 105 exposed attempts
+(98 eligible), same bridge rules. Limit 12 GiB RAM and estimate
+<2 GiB additional disk, 581 GiB free.

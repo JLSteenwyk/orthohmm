@@ -1,0 +1,81 @@
+dataset	endpoint	mode	scope	missed	also_missing	of_unique	of_mcl_groups	of_reported_groups	families	direct	reciprocal	profile	potential
+ob	OrthoBench	seq	ineligible	0	0	0	0	0	0	0	0	0	0
+ob	OrthoBench	seq	shattered	0	0	0	0	0	0	0	0	0	0
+ob	OrthoBench	seq	taxon_overlap	17241	6840	10401	10401	10358	39	1715	71	2415	8652
+ob	OrthoBench	seq	disjoint_direct	67	17	50	50	50	13	50	10	10	50
+ob	OrthoBench	seq	disjoint_profile	19	1	18	18	18	3	0	0	18	18
+ob	OrthoBench	seq	disjoint_uncalled	803	80	723	723	720	24	0	0	0	723
+ob	OrthoBench	seq	disjoint_weak	1151	668	483	483	469	14	0	0	0	0
+ob	OrthoBench	phy	ineligible	0	0	0	0	0	0	0	0	0	0
+ob	OrthoBench	phy	same_root	0	0	0	0	0	0	0	0	0	0
+ob	OrthoBench	phy	reconciliation	1480	693	787	787	787	7	144	24	241	761
+ob	OrthoBench	phy	shattered	0	0	0	0	0	0	0	0	0	0
+ob	OrthoBench	phy	taxon_overlap	14078	5985	8093	8137	8093	33	1286	55	1791	6359
+ob	OrthoBench	phy	disjoint_direct	41	4	37	37	37	9	37	3	2	37
+ob	OrthoBench	phy	disjoint_profile	24	11	13	13	13	2	0	0	13	12
+ob	OrthoBench	phy	disjoint_uncalled	365	43	322	324	322	22	0	0	0	322
+ob	OrthoBench	phy	disjoint_weak	854	491	363	377	363	13	0	0	0	0
+three	Three Kingdoms	seq	ineligible	0	0	0	0	0	0	0	0	0	0
+three	Three Kingdoms	seq	shattered	63	0	63	63	63	10	40	36	60	62
+three	Three Kingdoms	seq	taxon_overlap	177	16	161	161	155	19	27	15	22	149
+three	Three Kingdoms	seq	disjoint_direct	49	4	45	45	45	22	45	26	6	45
+three	Three Kingdoms	seq	disjoint_profile	48	2	46	46	46	13	0	0	46	46
+three	Three Kingdoms	seq	disjoint_uncalled	576	24	552	552	543	71	0	0	0	552
+three	Three Kingdoms	seq	disjoint_weak	228	30	198	198	182	40	0	0	0	0
+three	Three Kingdoms	phy	ineligible	0	0	0	0	0	0	0	0	0	0
+three	Three Kingdoms	phy	same_root	0	0	0	0	0	0	0	0	0	0
+three	Three Kingdoms	phy	reconciliation	41	0	41	41	41	5	20	16	27	41
+three	Three Kingdoms	phy	shattered	87	0	87	87	87	12	45	40	77	86
+three	Three Kingdoms	phy	taxon_overlap	131	47	84	103	84	11	12	1	13	72
+three	Three Kingdoms	phy	disjoint_direct	39	0	39	39	39	20	39	15	2	39
+three	Three Kingdoms	phy	disjoint_profile	26	0	26	26	26	9	0	0	26	26
+three	Three Kingdoms	phy	disjoint_uncalled	445	22	423	427	423	55	0	0	0	423
+three	Three Kingdoms	phy	disjoint_weak	222	38	184	192	184	33	0	0	0	0
+qfo	VGNC	seq	ineligible	2	2	0	0	0	0	0	0	0	0
+qfo	VGNC	seq	shattered	357	4	353	353	353	218	285	57	30	353
+qfo	VGNC	seq	taxon_overlap	476	67	409	409	408	245	207	135	131	390
+qfo	VGNC	seq	disjoint_direct	110	2	108	108	108	63	108	89	50	108
+qfo	VGNC	seq	disjoint_profile	2	0	2	2	2	2	0	0	2	2
+qfo	VGNC	seq	disjoint_uncalled	68	0	68	68	68	39	0	0	0	68
+qfo	VGNC	seq	disjoint_weak	13	6	7	7	7	4	0	0	0	0
+qfo	VGNC	phy	ineligible	2	2	0	0	0	0	0	0	0	0
+qfo	VGNC	phy	same_root	476	128	348	473	469	249	324	230	304	346
+qfo	VGNC	phy	reconciliation	1	0	1	1	1	1	1	1	0	1
+qfo	VGNC	phy	shattered	762	92	670	758	758	401	591	373	25	670
+qfo	VGNC	phy	taxon_overlap	359	87	272	298	297	159	118	85	74	258
+qfo	VGNC	phy	disjoint_direct	101	8	93	96	96	60	93	69	31	93
+qfo	VGNC	phy	disjoint_profile	4	0	4	4	4	3	0	0	4	4
+qfo	VGNC	phy	disjoint_uncalled	98	6	92	97	97	53	0	0	0	92
+qfo	VGNC	phy	disjoint_weak	14	7	7	8	8	4	0	0	0	0
+qfo	SwissTrees	seq	ineligible	3	3	0	0	0	0	0	0	0	0
+qfo	SwissTrees	seq	shattered	133	0	133	133	133	2	80	15	126	133
+qfo	SwissTrees	seq	taxon_overlap	420	81	339	339	332	9	60	6	55	309
+qfo	SwissTrees	seq	disjoint_direct	4	0	4	4	4	2	4	0	2	4
+qfo	SwissTrees	seq	disjoint_profile	29	0	29	29	29	1	0	0	29	26
+qfo	SwissTrees	seq	disjoint_uncalled	180	0	180	180	180	4	0	0	0	180
+qfo	SwissTrees	seq	disjoint_weak	324	290	34	34	34	4	0	0	0	0
+qfo	SwissTrees	phy	ineligible	3	3	0	0	0	0	0	0	0	0
+qfo	SwissTrees	phy	same_root	115	68	47	110	91	8	31	7	41	47
+qfo	SwissTrees	phy	reconciliation	4	2	2	2	2	1	0	0	0	2
+qfo	SwissTrees	phy	shattered	48	0	48	48	48	1	36	0	41	48
+qfo	SwissTrees	phy	taxon_overlap	258	126	132	179	179	5	20	1	0	111
+qfo	SwissTrees	phy	disjoint_direct	5	2	3	5	5	2	3	0	2	3
+qfo	SwissTrees	phy	disjoint_profile	29	0	29	29	29	1	0	0	29	26
+qfo	SwissTrees	phy	disjoint_uncalled	199	24	175	199	199	4	0	0	0	175
+qfo	SwissTrees	phy	disjoint_weak	326	293	33	36	36	4	0	0	0	0
+qfo	TreeFam-A	seq	ineligible	592	592	0	0	0	0	0	0	0	0
+qfo	TreeFam-A	seq	shattered	7979	20	7959	7959	7936	1	4540	414	898	7942
+qfo	TreeFam-A	seq	taxon_overlap	8588	3361	5227	5227	5141	1	662	191	602	4526
+qfo	TreeFam-A	seq	disjoint_direct	110	11	99	99	98	1	99	24	26	99
+qfo	TreeFam-A	seq	disjoint_profile	41	10	31	31	29	1	0	0	31	29
+qfo	TreeFam-A	seq	disjoint_uncalled	785	23	762	762	759	1	0	0	0	762
+qfo	TreeFam-A	seq	disjoint_weak	541	270	271	271	270	1	0	0	0	0
+qfo	TreeFam-A	phy	ineligible	592	592	0	0	0	0	0	0	0	0
+qfo	TreeFam-A	phy	same_root	3007	1507	1500	2942	2850	1	776	391	1081	1482
+qfo	TreeFam-A	phy	reconciliation	249	95	154	248	209	1	63	37	54	147
+qfo	TreeFam-A	phy	shattered	9039	3655	5384	9018	8987	1	3278	748	697	5374
+qfo	TreeFam-A	phy	taxon_overlap	7072	5358	1714	3960	3906	1	178	56	178	1501
+qfo	TreeFam-A	phy	disjoint_direct	206	114	92	194	192	1	92	23	15	92
+qfo	TreeFam-A	phy	disjoint_profile	85	52	33	81	72	1	0	0	33	33
+qfo	TreeFam-A	phy	disjoint_uncalled	1225	679	546	1173	1163	1	0	0	0	546
+qfo	TreeFam-A	phy	disjoint_weak	711	577	134	233	221	1	0	0	0	0
