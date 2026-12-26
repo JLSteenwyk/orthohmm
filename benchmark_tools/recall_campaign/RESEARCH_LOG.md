@@ -5706,3 +5706,79 @@ best-child and balanced affinities, requiring optional taxon overlap
 with A as evidence of duplication. R405 then tests copy caps and
 corroboration, same R169+ criteria including frozen controls and
 .002 vs R135. No evaluation of holdouts unless qualified.
+R403 108562 (python copy_capacity.py R403-qfo): of 8,603 missed
+TF-A calls in R400, 5,878 both endpoints have other positive
+partners in the opposite species, 1,957 one endpoint, 768 neither.
+Only 571 have another R135 prediction to one or both opposite
+taxa. For VGNC 7/565 meet this positive multiplicity definition,
+35/565 native. 7,749 TF-A calls lie outside BOTH unfiltered R401
+answers, 2,182 of those have a competing partner assigned to the
+same taxon by at least one and 962 of those have a FastTree call.
+Ceiling +.14232 TF-A F1 outside R401 alone (assuming no error;
+not a prediction). Labels strictly for audit. R404 warranted.
+### R404..407 | 2026-12-26 15:35 UTC
+
+R404 (108565..567) QfO: 636,395 to 1,242,937 proposals, including
+369,279 to 901,697 pairs on steps involving an additional copy.
+R405 (108569..571) uses caps 1,2,4, no/local/floor .10 gap and
+any/direct/tree/tree-or-mutual. 0/144 preserve either VGNC or
+TF-A precision vs R135. Peak_open:all:any:4 adds 34/0 Three,
+314/17 VGNC, 2173/364 TF-A. +.009766 mean but -.01054312 TF-A
+P. Smallest worst deficit -.00010806 (59/5, VGNC 55/1).
+No changing margins. R403,404 and 405 reproducible via
+copy_capacity.py R403-qfo, co_lineage.py D R404-D,
+co_policy.py D R405-D, followup.py R405.
+
+R406 prospective: change the inferred event itself, not just
+the subsequent assignment. A weak internal edge can separate the
+wrong copies and force overlap. Inspired by Notung's binary
+resolution of uncertain gene trees under duplication-loss parsimony
+(https://www.cs.cmu.edu/~durand/Notung/Manual-2.8.pdf ch.4) and
+related work on non-apparent duplications
+https://pubmed.ncbi.nlm.nih.gov/25161242/ (different objective).
+Not running either tool. Re-map measured FastTree support by raw
+bipartition onto saved rooted gene trees, never by node ID. Keep
+the frozen root split and species guide. Collapse internal splits
+with known support below .7 or .9, preserving stronger and unmeasured
+branches. For 3..7 boundary subtrees solve all rooted binary local
+refinements by subset DP. Use duplication costs 1 or 2 and unit loss
+cost, uniform within each variant; keep original topology for
+larger ambiguous components. Respect every equal optimum through
+pairwise intersections and unions, never colon or leaf order.
+Report inability to resolve. Strict mode requires no LCA mapping
+conflict; less strict uses overlap as R400. Retain root-duplication
+barrier over descendant events. First reproduce every original call
+with no contraction incl. bypass. R407 accuracy: inspect overall,
+unchanged and novel pair support. Only test equivalent full R169+
+criteria, do not relax precision, no holdouts.
+R406 after zero contraction: 1,533/1,533 same assignments incl.
+bypasses. Four-tip solver verified by all 15 binary resolutions x
+81 taxon assignments x two cost functions. QfO 11,444 weak70 local
+regions solved / 125 oversized retained, 11,838 weak90 solved /
+1,063 retained. Weak90 d1: 3,676 have multiple optima, 190,460
+novel unanimous calls compared to R400, 1,257,136 unanimous retained.
+R407 108576..578 6/120 protect P and F; none clears .002.
+weak90_d1:strict:novel:4 +214/3 TF-A and 8/0 VGNC; +.00090594
+five-score mean. In contrast, weak90_d1:unanimous:all:4 adds
+2250/234 TF-A, 426/65 VGNC and two OB false positives, +.0106154
+mean. No deployment. R407_strata.tsv additionally evaluates the
+unconstrained direct predictions, not a deployable change. Run
+local_reconcile.py D R406-D then local_score.py D R407-D,
+followup.py R407, verify R407-qfo/strata.tsv from receipt and
+export its TSV unchanged.
+
+### R179 A | 15:43 UTC
+
+First 12 commands 107487..498, audit 107499 passed. Offline
+summarizer originally rejected duplicate 'dataset' in generic
+collector; timing_statistics.audited_blocks now separates block
+from biological dataset, checks hashes, plan and audit program;
+covered by test. No timing, scoring or inclusion change.
+timing_statistics.py A: both candidate 12-taxon outputs exact
+against prior 8-core production confirmations. A-only descriptive
+recovery/baseline wall ratios 4 Seq 1.140 Phy 1.126; 8 .977 .949;
+12 1.060 1.002, with CPU ratios .948..1.029, peak anonymous
+.861..1.021. Uplifts >10% at 4 taxa require examining B/C and
+the stage-level times, not assumed intrinsic because of host load.
+Ratio files R179_* will be extended only after complete B and C
+audits. B01 started 15:38:55 UTC. 460 tests passing before push.

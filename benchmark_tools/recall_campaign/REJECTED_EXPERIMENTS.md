@@ -317,3 +317,9 @@ R398/9 script launch pre-scoring import errors; R398b/399b verified.
 R402: single-copy species-clade matching fails. The highest
 protected gain (+.0008333) is below .002 mean vs R135. Unrestricted
 peak affinity adds VGNC +2 and TF-A +36 FP; rank alone misleading.
+R405: explicit duplicate recruitment increases scope but loses
+VGNC and TreeFam-A precision in every case. Reject all 144.
+R407 alone: 6/120 protected, gain <=.000906. Broadest recall gains
+lose OB, VGNC and TreeFam-A precision. Test complementarity only.
+R179 offline generic block collector failed (duplicate dataset);
+rerun verified with block-aware summary. No timed run was discarded.

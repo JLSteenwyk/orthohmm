@@ -35,3 +35,22 @@ def test_mad_and_resource_share():
     assert [s["median"] for s in stats if s["metric"]=="wall_share"]==[.65]
     with pytest.raises(ValueError,match="Duplicated"):
         stages(c,[trace,trace])
+
+
+def test_block_and_biological_dataset_do_not_collide(tmp_path,monkeypatch):
+    import timing_statistics as t
+    from common import write
+    root=tmp_path/"results/R179-A"
+    root.mkdir(parents=True)
+    t.table(root/"records.tsv",[dict(run="r",block="A",dataset="ob4")])
+    t.table(root/"stages.tsv",[dict(run="r",stage="search")])
+    write(root/"verified.json",dict(dataset="A",source=t.digest(t.paired_timing.__file__),
+          plan=t.paired_timing.PLAN,files={p.name:t.digest(p) for p in root.iterdir()}))
+    monkeypatch.setattr(t,"REC",tmp_path)
+    monkeypatch.setattr(t,"cost",lambda p:dict(job=17))
+    data,trace,receipts=t.audited_blocks("A")
+    assert data==[dict(run="r",block="A",dataset="ob4")]
+    assert trace[0]["block"]==receipts[0]["block"]=="A"
+    t.table(root/"stages.tsv",[dict(run="r",stage="changed")])
+    with pytest.raises(ValueError,match="changed"):
+        t.audited_blocks("A")

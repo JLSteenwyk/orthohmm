@@ -6,15 +6,15 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 15:28 UTC
+Updated 2026-12-26 15:43 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
   tuning sets. R273b matched comparison, R330 paired OrthoFinder.
   Hold publication updates for final independent validation.
-- R179 A12 107498, audit 107499. Complete B,C including
+- R179 A audited, B active since 15:38. Complete B,C including
   controls already queued, 108090..101, 108103..114, audits
-  108102/108115. Do not duplicate. Use timing_statistics.py.
+  108102/108115. Do not duplicate. Use timing_statistics.py AB then ABC.
 - R338 failed R355. R379 passed R384 on 92/120, but
   R385 YGOB dP -.000185485. Reject. R399b 167/168 direct.
 - R351 failed R367 dP on 20 taxa, skip R368. R398b 51 FP.
@@ -26,8 +26,9 @@ Updated 2026-12-26 15:28 UTC
 - R391..396 simulation-calibrated FastTree rejected on
   TreeFam-A. R392b unresolved branches exact in prior seven.
   No R397.
-- R400..402 32 protected, 0 advancing. Next R403..405 conditional
-  co-orthology. Read through 15:28. 518 GiB free.
+- R400..407 single-copy, duplicate-aware and weak-edge resolution:
+  0/354 advance. R408 test complementarity of R407 and guarded
+  R396, R402, no refitting. Read through 15:43 UTC.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and

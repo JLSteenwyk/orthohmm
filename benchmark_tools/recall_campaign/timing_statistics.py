@@ -7,7 +7,8 @@ from statistics import median
 from common import HERE,REC,digest,read
 from panel import rows
 from report import table
-from other_reports import collect
+from screen_report import cost
+import paired_timing
 from paired_timing import consistency,plan
 
 
@@ -140,11 +141,30 @@ def crosscheck(records):
     return links
 
 
+def audited_blocks(blocks):
+    fresh,times,jobs=[],[],[]
+    for block in blocks:
+        root=REC/f"results/R179-{block}"
+        receipt=root/"verified.json"
+        proof=read(receipt)
+        if (proof["dataset"]!=block or proof["source"]!=digest(paired_timing.__file__)
+                or proof["plan"]!=paired_timing.PLAN):
+            raise ValueError("Timing block has a different plan or auditor")
+        for file in ("records.tsv","stages.tsv"):
+            if digest(root/file)!=proof["files"][file]:
+                raise ValueError("Timing block changed")
+        data=list(rows(root/"records.tsv"))
+        if not data or any(r["block"]!=block for r in data):
+            raise ValueError("Mismatched block")
+        fresh.extend(data)
+        times.extend(dict(block=block,**r) for r in rows(root/"stages.tsv"))
+        jobs.append(dict(run="R179",block=block,**cost(receipt)))
+    return fresh,times,jobs
+
+
 def compare(blocks):
-    collect("R179",list(blocks),["records","stages"])
-    fresh=list(rows(HERE/"R179_records.tsv"))
+    fresh,times,jobs=audited_blocks(blocks)
     prior=list(rows(HERE/"R178b_controls.tsv"))
-    times=list(rows(HERE/"R179_stages.tsv"))
     planned=[r for r in plan() if r["block"] in blocks]
     observed={r["run"] for r in fresh}
     if any(r["run"] not in observed and not r["optional_control"] for r in planned):
@@ -157,7 +177,8 @@ def compare(blocks):
         raise ValueError("Missing accuracy controls")
     stats=summaries(fresh,prior)
     details,ratios=contrasts(fresh)
-    for stem,out in (("across_cpus",links),("summary",stats),("paired",details),("ratios",ratios),
+    for stem,out in (("jobs",jobs),("records",fresh),("stages",times),
+                     ("across_cpus",links),("summary",stats),("paired",details),("ratios",ratios),
                      ("historical",historical(stats)),("breakdown",stages(fresh,times))):
         table(HERE/("R179_"+stem+".tsv"),out)
     print(len(fresh),"timed commands",len(links),"accuracy links",len(details)//5,"pairs")
