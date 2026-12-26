@@ -6360,3 +6360,134 @@ D in ob/three/qfo, I in 0..5. Use other_reports.collect on
 scores and attempts between prediction and independent audit,
 then gates/intervals/strata/origins/audit on transfer; preserve
 job receipts. No estimate of the original CLI timing from these.
+### 17:10 UTC R439..442 paired site contrasts (new screen)
+
+R248 jackknifed whole trees in a different pool. R114b/R119
+used the difference of two identity scores, not the variability
+of the same sites under an alternative assignment. Hypothesis:
+a pair with a stronger competing copy is suspect, but a tiny
+difference supported by one segment is not convincing. Conversely
+two young copies may both match an outgroup. In already inferred
+shattered parent alignments and retained ambiguous trees compare
+XY, XZ, YZ using only columns unambiguous in all three, Z each
+other copy in Y's taxon; repeat the other direction. Symmetric
+self-adjusted BLOSUM62, 2*Mxy-Mxx-Myy; no new alignment, tree
+or search. Group sites by 32 consecutive alignment columns,
+sandwich-style scale of paired differences (residual block sums,
+finite-block correction, denominator floor one score unit). A
+descriptive stability index, not a p-value. At least four covered
+blocks and 48 common sites to judge a competitor. Missing and
+absent competitors are distinct. Young-copy explanation requires
+YZ to beat both XY and XZ on the same columns. Require agreement
+against each alternative; also record strongest contradiction.
+
+R439 label-blind observation over R424 tree calls and all R430
+possible new internal pairs. R440 adjudicate by copy evidence,
+compute opportunities. R441 compare simple reciprocal and young
+copy protections with independent HMM leaders and local rate or
+parsimony, zero/1/2/3 block-scale units; no label-dependent branch.
+R442 only across disjoint components that clear every point
+requirement separately; R169+ still binds, rank by five-score F1.
+No choices on previously exposed transfer, new independent
+confirmation required. No editing completed experiments. Scratch
+estimate <1 GiB, 497 GiB available.
+### 17:14 UTC R441e/i choices, before R440
+
+Treat extant opportunity classes separately to avoid any compensation.
+Strict speciation for external A-like joins, budget four copies as
+before, with local 1.5x (narrow), 2x (band), no rate control and
+reciprocal, any direct HMM or no direct requirement. For internal
+use inferred speciation with .7/.9 contraction in both optimal-cost
+solutions (strict vs universal mixtures), without contradictory HMM
+or crossed quartet, with/without the original identity-lead condition.
+Prospective site guards: all competing copies tested, only direct
+wins or allowing young duplicates, >0/1/2/3 block units, with and
+without abstention for unopposed pairs with >=48 common residues.
+A veto-only variant rejects measured negative alternative beyond these
+margins. Include no-filter controls, including exact AB. Separate
+R441 (external) and R441i (internal, QfO). R442 combination only when
+both components individually point-pass, all R135 P/R/F nonnegative,
+and site rule has at least one unit margin with positive evidence
+(no pure veto). Rank each component on its five-endpoint mean,
+tie by stricter required margin, fewer extra pair calls then label.
+Preserve both strongest rules. No re-selection after transfer; WAG/LG
+and previous 7 conditions now exposed; any advance still needs fresh
+challenges. B means an assignment exclusively inside a preexisting
+orthogroup. Actual family memberships unchanged by every B.
+### 17:19 UTC R439..442 results and R443..445
+
+R439 108681-3 79,863,550/80,349,831 usable competitor contrasts.
+1,337,095 QfO external and 327,240 internal candidate scores.
+561.59 CPU s on QfO for both, plus prior alignment/tree cost.
+R440 108689. Shattered strict TreeFam-A 955/152 TP/FP opportunities,
+241/12 direct positive (>1), 545/52 with young conservative
+support at >1, 252/9 at >3, before HMM ranking, conflict or cap.
+For internal same tests 126/20, 27/0, 66/2, 40/0. The finding
+predates no locked threshold; R441 policies registered above.
+R441 108690..2 50/225 point-compatible, 14 advance; best
+narrow_tree:young.1.all +.00275071. R441i 108693 88/200 point,
+none advance; weak70_certain:young.1.all +.00133143. Both
+require a measured advantage over all copies OR a clearly
+younger sister pair; no-competitor case requires 48 shared
+residues. R442 108694..6 .82817707 rank 4.7, dMean .00407318.
+Additional 134/0 VGNC, 6/0 Swiss, 608/20 TF-A, 35/0 Three, OB
+unchanged, all marginal dP>=0. Preserve full rank and resource
+limitations. The result is not independent. No altered scorer.
+
+R443: lock the R442 winner as specified, exercise under 4 sizes
+(16,56 WAG; 20,48 LG+G4) and two rates each on 48 exposed histories;
+recompute A and B from inferred trees. Use isolated and retained
+layers, distinct membership vs native. R444 read back all sets and
+strata independently; R435 gates per each size, any negative overall
+mean dP/dR/dF1 per condition+product rejects; investigate subset
+and individual differences. Same requirements as R434-437. No
+falling back to an alternative on these cases. R445 (diagnostic):
+reproduce every external and within-group choice using independent
+direct logic from input features and summarize site scoring costs.
+Resume the same guards on any other cases, genuinely unseen
+validation required before release.
+### 17:24 UTC R443-445 complete; R446-451 design lock
+
+R443 108697..702 and R444 108705 verify all 48 exposed simulations,
+both products and all denominators. 45241/11 additional native TP/FP,
+zero extra ancestral FP. No stratum has a mean precision loss; no
+case had a drop in F1. Individual dP -.00000627 (73263203) and
+-.00003410 (73263205), both accelerated, 1 and 3 errors; all 11
+errors across all four sizes from different tracks, not unrelated
+families. dP intervals positive in all 8 overall native strata.
+Limited to these six paired seeds in each setting. R445 108706..8
+reproduced every R442 group and additional call directly. Retain the
+10,038-row R439 per-alignment file as scratch (regenerate via
+other_reports.collect). R445_costs contains source digests and totals
+instead. QfO shortlist reduces need for triplets from >60 million
+to 27,343,850. R443 uses the reduced search, not all contrast cells.
+
+R446 prospective before generation: R442 fixed policy only, 18
+and 52 taxa. Previously unused 73264101..106 and 73264201..206,
+six paired trees per size, same 72-locus heterogeneous chronology
+and paired .35/.85 rates but JTT+gamma, alpha .75, four categories.
+After sequence evolution 10% probability per gene of losing one
+terminal segment (10-30% of length), next 10% of losing a contiguous
+internal 5-15% by label-blind independent RNG, same coordinates across
+paired rates. These are synthetic challenges, not experimentally
+validated protein properties. No other settings chosen using these
+data. R447 four-core fresh pinned R138 CLI Phy per case. Independently
+project A+B on actual induced families (FAMSA/FastTree for shattered
+parents), no inherited alignments/trees on these cases. R448: audit
+every native and ancestral set. Same R435 point gates, >=4 complete
+pairs at each size and >=2 active seeds, require paired controls for
+both rates for interpretation, no negative mean dP/R/F throughout
+sizes/rates/products, investigate every adverse case and subset.
+If too many marker failures, count them, no imputation or supplied
+guide. No escalation to final confirmation on failure.
+
+R449/450 concurrently evaluate the fixed candidate on the exposed
+seven-condition R034/R102 small panels (105 attempts including
+original seven no-marker cases). Exact R133 control counts required
+before judging. Require native P/R/F nonnegative by condition and
+panel. No prediction claim on marker failures. R451 yeast change
+conditional on prior gates; do not adjust decisions on R158. Any
+new candidate still needs production implementation, fresh validation
+and the never-exposed final reserves. Finite budget: respect previous
+cost targets, and with ~500 GiB free gate new large runs on scratch
+inventory. New small panel budget <15 GiB.

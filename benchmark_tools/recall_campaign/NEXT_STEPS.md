@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 17:09 UTC
+Updated 2026-12-26 17:24 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -36,8 +36,9 @@ Updated 2026-12-26 17:09 UTC
   weak resolution 179/187 new FP. No retuning. R430 verified.
   R431-2 42/408 point only. R433 AB passes R435 WAG but
   rejected R437 LG at 20 taxa moderate. R438 diagnostic. Next
-  R439: align site contrasts for competing copies. R388 p0..3
-  85/326 by 17:08. Keep final validation seeds unused.
+  R439..445 site contrasts. R442 passed exposed 48/48 and exact
+  projection. Execute R446..451; no deployment without new gates.
+  R388 104/326 by 17:16. Keep final validation seeds unused.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and
