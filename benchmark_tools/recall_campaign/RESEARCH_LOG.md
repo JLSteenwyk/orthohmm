@@ -3645,3 +3645,47 @@ evidence. Do not reoptimize against yeast. No R138 change. Expected
     python consensus_corner.py d R292-d
     python consensus_transfer.py ygob R293-ygob
     python consensus_transfer.py partial R294-partial
+
+### R292-296 | 10:00 UTC
+107732-4 are the R292 checks: graph keys and weights read from actual
+output; sharded MCL 22-282, 8 bins and 1/1/3 workers. R293/4 require
+three exact R292 matches AND verify R255/R267 frozen inputs. Pass R294
+the R253 manifest digest as final argument. Research suite 294 passed.
+
+R296: R287 suggests an actionable issue with endpoint competitors.
+Decompose all pair additions/removals on the same 105 exposed cases,
+not R150/R152. Discriminate same-original-root calls (conditional
+midpoint Phy), bridges and Seq core splits. Identify whether a true
+alternative exists in each sampled taxon, whether within the source
+or outside the recovered group, and whether HMM leaders support that
+alternative, our issued pair, another paralog or neither. Include
+bridge multiplicity and co-orthology structure. Reconcile all deltas
+against R287. No labels for model fitting. Use R169/R000 before
+trying any intervention; identify misclassification stage first.
+
+    python copy_diagnosis.py R296-exposed
+
+### R297-299 | 10:03 UTC, prospective
+R296 job 107736. Suite 295 passed. Independently, R218b shows a gap
+of 1,988 candidate TreeFam-A positives under H2 between the 300 cap
+and the unrestricted intact-source upper. Test coverage in the expensive
+tail separately, not just the known small fragments. R297: estimate
+opportunity and input burden at >300..1,500 leaves, intact sources,
+all caps on output merges kept at 300. No benchmark-family exclusions.
+H2, C2, G2 and initial parent (only 1,001..1,500 in the latter,
+smaller actual parents already in R010/036). Give separate upper
+bounds for any relationship, and a restricted direct dual-HMM edge.
+Require any-relationship mean F1 opportunity >=.002 across all five
+before inference. This upper is *optimistic*, permitting all missing
+positives between different sources without increasing FP; not a
+claim of attainability. R298 for individually qualifying treatments:
+same FAMSA v2.5.2 + FastTree and reconciliation as R223; collapse
+identical ordered member sets before inference, reuse frozen guide,
+never alter production trees. Retain compressed trees and per-family
+resource reports. R299 evaluate strict within-source compatibility
+vs local checks, controls on direct HMM support. Lock rule list before
+R298 readback; only advance R169 passing add-ons, with independent
+transfer and complete runtime required. No rollout by index or data
+source. Additional disk estimate <2 GiB per dataset. No new dependencies.
+
+    python tail_capacity.py d R297-d
