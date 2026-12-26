@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 19:03 UTC
+Updated 2026-12-26 19:14 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -39,13 +39,16 @@ Updated 2026-12-26 19:03 UTC
   errors. R457 A+L frozen; R458..463 protocol in log.
   R458/9 WAG LG 37/48 active pass; R460 exact. R462/3 verified, R461 rejects, R467 audit.
   R464-466 complete. R138 precision loss in accelerated cases.
-  R484 trace decisions. No re-selection on any of these.
+  R484 HMM complement 7584/7630 FP. No re-selection on any of these.
   Use JTT as validation only, not a fresh holdout or for tuning.
   Keep final validation seeds unused.
 - R468..475 Seq fails 40-taxon dP. No R474. R476-7b AN+guards fail. R478-80
   nested evidence no activity. R481 triplicate agreement insufficient.
   Keep R169 and transfer gates unchanged. R482/483 verified.
-  R485-487 plan fixed in log. All new histories are evaluation only.
+  R485 complete. R486 108839..846 x24p0..7 queued or active.
+  Collect R486 attempts, then order_review.py R487-order with 1p.
+  Collect attempts,scores,contrasts,intervals. Evaluation only.
+  R488-490 new four-species score protocol in log, no transfer tuning.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and

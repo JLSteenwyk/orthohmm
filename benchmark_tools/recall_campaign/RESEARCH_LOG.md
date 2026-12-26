@@ -7082,3 +7082,57 @@ of the fixed interventions with paired resampling over histories. Compare
 ortholog calls with cross-species truth, not membership. Same R000
 non-regression flags. No retuning. At most 4 simultaneous 4p jobs.
 Budget <20 GiB of 486 GiB free, preserve all. R169 reserved seeds untouched.
+### 19:14 UTC. R484 verified. R485-487 in execution. R488-490 design
+
+R484 108827 matches every addition and removal in R466. Classify
+by treatment manifest and prior family. Additional TP/FP are
+77576/7584 from HMM complementary families, 4346/42 from isolated
+copies, 51/4 within-source. All 1072/26 removed TP/FP within-source.
+Of 7584 complement FP, 6784 at short .03 and 800 at .30 ancestral
+stems. Of 7617 wrong-ancestry errors, 6976 from previously unmixed
+sources. Purity of the parts does not guarantee purity of the whole.
+No selection or parameter changes on this challenge.
+R485 108830-7, all validations match; 4500/23112 sequences shifted
+in 24-taxon treatments and 2341/11624 in the subsets. R486
+108839..846 queued at 19:09 UTC with at most four four-core jobs,
+R487 independent raw parsers and shared-pair denominators. 560
+tests passed, including the fixed R484 and R485-7 design checks.
+
+    python founder_trace.py R484-challenge
+    python other_reports.py R484 attribution artifacts --datasets challenge
+    python order_panel.py R485-x24p$i 24 $i
+    python other_reports.py R485 studies events --datasets x24p0 ... x24p7
+    python order_controls.py R486-x24p$i 24 $i
+
+R488 (postvalidation research only). The R338 etc contact-veto
+experiments compared multiple genes in the same taxon or in a
+third taxon. Instead, ask what is identifiable using only **four
+different species of the two source groups themselves**. Given
+disjoint A,B sample one deterministic median-length gene per
+species to avoid counting copies as independent. Use only within-A
+and within-B pairs already called orthologs. If the unrooted
+species quartet splits AA|BB, the source split is uninformative:
+it could be due to speciation or pre-root duplication with loss.
+For informative crossed quartets, ask whether geometric mean
+two-direction HMM scores support the intended species bipartition,
+the grouping by original source, or neither. Compare products for
+the three perfect matchings: any multiplicative query and target
+scales cancel. This is an affinity contrast, not a model-derived
+likelihood or biological clock. Keep tied or nonpositive scores
+unresolved. Count at zero and 15% separation. Record dissent at
+each source-pair level, as well as representation and no evidence.
+Apply to both newly proposed R186 matched pairs and the current
+R135 complementary joins (every pair of roots within completed
+merges, no arbitrary partition). Native calls and actual guides.
+Count unresolved splits; do not force a species dichotomy. No
+reference annotations in candidate generation. Validate all shared
+R190 scores. Cost control: fewer than 10M unordered comparisons
+per input, avoid duplicated tree work, forecast <2 GiB on 486 GiB.
+R489: oppose HMM evidence for the source split vs require affirmative
+support of the species split; test conservative abstention and
+combine only disjoint interventions. Restore original groups on
+veto, do not silently keep their induced relationships. R490
+exposed 105 histories, R169 and R477 gates before escalation. If
+there is no measurable support or useful headroom, report the
+diagnostic bound instead. Do not use the R464 or R485 outcomes
+to rank rules. R138 remains frozen.
