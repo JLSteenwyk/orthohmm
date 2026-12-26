@@ -71,7 +71,43 @@ def _unite(a, b, sizes, masks):
     return roots
 
 
-def _join(groups, sp, links, lengths, intact, phy):
+def _support(groups, leaders):
+    """Keep cross-candidate votes, without retaining all hits during tree inference."""
+    edges = []
+    for start in range(0, len(groups), 16384):
+        end = min(start + 16384, len(groups))
+        offsets = leaders.offsets[start:end + 1]
+        rows = slice(offsets[0], offsets[-1])
+        q = np.repeat(np.arange(start, end, dtype=np.int32), np.diff(offsets))
+        t = leaders.target[rows]
+        strong = (groups[q] != groups[t]) & (leaders.runner_up[rows] <= .85 * leaders.score[rows])
+        edges.append(np.stack((q[strong], t[strong])))
+    return np.concatenate(edges, axis=1) if edges else np.empty((2, 0), np.int32)
+
+
+def _guard_duplicates(groups, sp, new, sizes, richness, votes):
+    """Reject a weak bridge between two or more internally duplicated roots."""
+    # Intact sources are disjoint in species, so their taxon counts add.
+    dest = np.empty(len(sizes), np.int32)
+    dest[groups] = new
+    duplicated = np.bincount(dest[sizes > richness], minlength=len(sizes))
+    risky = duplicated >= 2
+    if not risky.any():
+        return
+    present = sizes > 0
+    taxa = np.bincount(dest[present], weights=richness[present], minlength=len(sizes))
+    q, t = votes
+    q = q[risky[new[q]] & (new[q] == new[t])]
+    count = np.bincount(new[q], minlength=len(sizes))
+    width = int(sp.max()) + 1
+    keys = np.unique(new[q].astype(np.int64) * width + sp[q])
+    represented = np.bincount(keys // width, minlength=len(sizes))
+    weak = risky & (count < taxa) & (2 * represented < taxa)
+    revert = weak[new]
+    new[revert] = groups[revert]
+
+
+def _join(groups, sp, links, lengths, intact, phy, votes):
     sizes, richness, masks = composition(groups, sp)
     x, y = links.left, links.right
     eligible = intact[x] & intact[y] & (links.gap >= .15)
@@ -97,7 +133,10 @@ def _join(groups, sp, links, lengths, intact, phy):
     merge = _unite
     if len(order) <= 4096 and len(sizes) <= 2**17:
         merge = getattr(merge, "py_func", merge)
-    return merge(a[order], b[order], sizes, masks)[groups]
+    new = merge(a[order], b[order], sizes.copy() if phy else sizes, masks)[groups]
+    if phy:
+        _guard_duplicates(groups, sp, new, sizes, richness, votes)
+    return new
 
 
 @njit(cache=True)
@@ -169,12 +208,14 @@ class RecoveryPlan:
     links: evidence.Links
     copies: tuple
     phylogenetic: bool
+    votes: np.ndarray
 
     @classmethod
     def prepare(cls, sp, previous, candidates, lengths, leaders, *, phylogenetic):
         size, _, masks = composition(candidates, sp)
         links, copies = evidence.collect(sp, leaders, candidates, previous, size, masks)
-        return cls(sp, candidates, lengths, links, copies, phylogenetic)
+        votes = _support(candidates, leaders) if phylogenetic else np.empty((2, 0), np.int32)
+        return cls(sp, candidates, lengths, links, copies, phylogenetic, votes)
 
     def recover(self, groups):
         """Only combine whole candidates, never pieces separated by a tree."""
@@ -185,7 +226,7 @@ class RecoveryPlan:
         if np.any(parent[groups] != self.candidates):
             raise ValueError("Reconciliation crossed candidate families")
         intact = size[self.candidates] == result_size[groups]
-        new = _join(groups, self.species, self.links, self.lengths, intact, self.phylogenetic)
+        new = _join(groups, self.species, self.links, self.lengths, intact, self.phylogenetic, self.votes)
         roots, active = _copies(self.species, self.copies, self.phylogenetic)
         new[active] = groups[roots[active]]
         return new, active

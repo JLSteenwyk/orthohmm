@@ -109,6 +109,45 @@ def test_do_not_use_isolated_copies_as_ordinary_bridges():
     assert not copies.any()
 
 
+def test_multicopy_join_requires_support_across_species_or_repeated_votes():
+    taxa = [0, 0, 1, 2, 3, 3, 4, 5]
+    groups = [0] * 4 + [3] * 4
+    edge = [(0, 4, 9.)]
+    joined, _ = result(taxa, edge, groups=groups, phy=True)
+    assert joined.tolist() == groups
+    # Four votes across four of six species give sufficient breadth.
+    joined, _ = result(taxa, edge + [(2, 6, 7.)], groups=groups, phy=True)
+    assert not joined.any()
+    # Only two query taxa but six independent query-by-taxon votes.
+    sp = np.asarray(taxa, np.int32)
+    g = np.asarray(groups, np.int32)
+    votes = np.array([[0, 0, 0, 4, 4, 4], [4, 6, 7, 0, 2, 3]], np.int32)
+    for n in (5, 6):
+        new = np.zeros_like(g)
+        rec._guard_duplicates(g, sp, new, *rec.composition(g, sp)[:2], votes[:, :n])
+        assert np.array_equal(new, g) == (n < 6)
+
+
+def test_multicopy_support_excludes_competing_copies_and_other_parents():
+    taxa = np.array([0, 0, 1, 2, 3, 3, 4, 5, 6], np.int32)
+    groups = np.array([0] * 4 + [1] * 4 + [2], np.int32)
+    h = rec.evidence.leaders(taxa, ([0, 2, 2, 2, 2], [4, 4, 5, 8, 3], [10., 8., 7., 9., 4.]))
+    votes = rec._support(groups, h)
+    assert votes.tolist() == [[0, 2], [4, 8]]
+    new = np.array([0] * 8 + [2], np.int32)
+    rec._guard_duplicates(groups, taxa, new, *rec.composition(groups, taxa)[:2], votes)
+    assert np.array_equal(groups, new)
+
+
+def test_multicopy_guard_rolls_back_transitive_parent_only():
+    g = np.array([0, 0, 0, 1, 2, 2, 2, 3, 4], np.int32)
+    sp = np.array([0, 0, 1, 2, 3, 3, 4, 0, 4], np.int32)
+    new = np.array([0] * 7 + [3, 3], np.int32)
+    votes = np.array([[0, 4, 7], [3, 3, 8]], np.int32)
+    rec._guard_duplicates(g, sp, new, *rec.composition(g, sp)[:2], votes)
+    assert new.tolist() == [0, 0, 0, 1, 2, 2, 2, 3, 3]
+
+
 def test_tied_competitor_does_not_bridge():
     ids, _ = result([0, 1, 1], [(0, 1, 9.), (0, 2, 9.)], phy=True)
     assert ids.tolist() == [0, 1, 2]

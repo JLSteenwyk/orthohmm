@@ -72,6 +72,11 @@ Keep the default gene-tree support and high-confidence satellite rule.
 For unrooted gene trees, midpoint rooting can change pair decisions only
 when it preserves all leaves and the reconciled groups after satellite
 filtering. A candidate split by reconciliation cannot be rejoined.
+When two or more source families each have repeated copies in a species,
+a complementary join needs additional support. A vote is a cross-source
+best HMM hit for a query and target species, with the runner-up scoring
+at most 85% as high. Require as many votes as taxa in the proposed parent,
+or votes originating from at least half its taxa.
 The source trees retain their own annotations. The recovery table
 (``orthohmm_phylogeny/orthohmm_recovery.tsv``) maps intact sources to a
 new parent labeled ``hmm_island`` or ``hmm_complement``. Cross-source
