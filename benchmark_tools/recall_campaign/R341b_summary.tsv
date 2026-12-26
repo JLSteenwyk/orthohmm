@@ -1,0 +1,13 @@
+dataset	taxa	active	worst	experiment	condition	seeds	cases	metric	control	candidate	delta	low	high	declines	improvements	tp_added	fp_added	marginal_precision	advance
+stress	24	0	0.0	all_general_base_best	turnover	10	10	precision	0.6696869155688745	0.6696869155688745	0.0	0.0	0.0	0	0	0	0	NA	False
+stress	24	0	0.0	all_general_base_best	turnover	10	10	recall	0.9712030026340207	0.9712030026340207	0.0	0.0	0.0	0	0	0	0	NA	False
+stress	24	0	0.0	all_general_base_best	turnover	10	10	f1	0.7912650425880636	0.7912650425880636	0.0	0.0	0.0	0	0	0	0	NA	False
+stress	24	0	0.0	all_general_base_best	divergent_turnover	10	10	precision	0.8639435499062845	0.8639435499062845	0.0	0.0	0.0	0	0	0	0	NA	False
+stress	24	0	0.0	all_general_base_best	divergent_turnover	10	10	recall	0.38139072105987204	0.38139072105987204	0.0	0.0	0.0	0	0	0	0	NA	False
+stress	24	0	0.0	all_general_base_best	divergent_turnover	10	10	f1	0.495811483395422	0.495811483395422	0.0	0.0	0.0	0	0	0	0	NA	False
+stress	40	0	0.0	all_general_base_best	turnover	10	10	precision	0.6774240049968608	0.6774240049968608	0.0	0.0	0.0	0	0	0	0	NA	False
+stress	40	0	0.0	all_general_base_best	turnover	10	10	recall	0.9913709108721406	0.9913709108721406	0.0	0.0	0.0	0	0	0	0	NA	False
+stress	40	0	0.0	all_general_base_best	turnover	10	10	f1	0.8022456667048232	0.8022456667048232	0.0	0.0	0.0	0	0	0	0	NA	False
+stress	40	0	0.0	all_general_base_best	divergent_turnover	10	10	precision	0.8757445843504048	0.8757445843504048	0.0	0.0	0.0	0	0	0	0	NA	False
+stress	40	0	0.0	all_general_base_best	divergent_turnover	10	10	recall	0.18092593128028786	0.18092593128028786	0.0	0.0	0.0	0	0	0	0	NA	False
+stress	40	0	0.0	all_general_base_best	divergent_turnover	10	10	f1	0.2911871074133486	0.2911871074133486	0.0	0.0	0.0	0	0	0	0	NA	False

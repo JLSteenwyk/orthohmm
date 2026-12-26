@@ -1,0 +1,5 @@
+dataset	taxa	condition	attempted	strict	eligible	recovered	abstain	coverage_before	coverage_after	min_split_recall	mean_d_precision	lower_d_precision	upper_d_precision	mean_d_recall	lower_d_recall	upper_d_recall	mean_d_f1	lower_d_f1	upper_d_f1	result
+stress	32	turnover	10	3	7	7	0	0.3	1.0	0.9655172413793104	0.25707859585827597	0.25707859585827597	0.25707859585827597	-0.02017147623543612	-0.02017147623543612	-0.02017147623543612	0.14059609687643604	0.14059609687643604	0.14059609687643604	conditional_pass
+stress	32	divergent_turnover	10	2	0	0	8	0.2	0.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	unknown
+stress	64	turnover	10	0	10	10	0	0.0	1.0	0.9508196721311475	0.27483705399033115	0.27483705399033115	0.27483705399033115	-0.019420069089251514	-0.019420069089251514	-0.019420069089251514	0.14463073541706026	0.14463073541706026	0.14463073541706026	conditional_pass
+stress	64	divergent_turnover	10	0	0	0	10	0.0	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	unknown

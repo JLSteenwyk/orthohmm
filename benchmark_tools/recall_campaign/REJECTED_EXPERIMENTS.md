@@ -276,3 +276,15 @@ R337: none of the 54 rival controls with only the union of R186
 cross pairs qualify. No external rivals observed without a search.
 R313: reject 41/50 real variants including the unconstrained F1
 winner. No tests of new thresholds on the confirmation datasets.
+R341b: no transfers of R313 all_general_base_best in 40 uncensored
+turnover challenges. Reject as a general improvement. Do not interpret
+no activation as evidence for robustness to terminal truncation.
+R291b cannot demonstrate general guide recovery. Keep the 18 divergent
+abstentions in denominators; rescued ordinary cases gained F1 over Seq
+but individually lost recall in every case. Experimental marker only.
+R342: the cap did not cause the residual failures. Even the uncapped
+pool has at most one independent family across a critical taxon split
+in 23/23. No R343.
+R345/6: composite masked-profile trees did not qualify for inference.
+The same critical cuts remain; do not pool link purity with actual
+orthology calls or claim improvement on otherwise withheld trees.

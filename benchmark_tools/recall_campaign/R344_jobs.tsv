@@ -1,0 +1,2 @@
+run	dataset	job	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R344	stress	108133	224.28	336.38	452236	bb345d49c16d3488fdb31553cc686fd1a87e2081bca9a1325bc18b33b1d4a4f8

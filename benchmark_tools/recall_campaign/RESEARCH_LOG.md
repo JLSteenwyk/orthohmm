@@ -4719,3 +4719,202 @@ jobs and unrelated host activity concurrent. No filtering on load.
     python other_reports.py R338 search
     python other_reports.py R340 cost stages
     python other_reports.py R341b scores summary stages --datasets stress
+### R291 independent marker study and R341b transfer | 12:52 UTC
+
+R291 40 fresh attempts. R291b 107822 multi-shard verified readback
+all 40. Strict Phy 5/40. Apply the development-locked mask ONLY on
+marker failure: 22/40. 32 taxa turnover 3->10, divergent 2->2; 64
+taxa turnover 0->10, divergent 0->0. Min unrooted split recall
+on the rescues .966/.951. Average paired precision +.257/.275 and
+F1 +.141/.145 vs R138 Seq among rescued ordinary histories, BUT
+recall -.0202/-.0194 (all 17 losses). See R291b_intervals for the
+bootstrap intervals and exact strata; the summary lower/upper fields
+are unconditional bounds over all strict failures, not bootstrap
+CIs. No inference to divergence (18 still failed); a conditional
+proof, not a new production policy or effect on R138 success rates.
+No parameter tuning on these histories.
+
+R341b 108085: 40 out of 40 Seq closures reproduced. Zero actions;
+127112 candidates, 68 retained after E<.05, none pass the remaining
+mutual selection/disjoint/E steps. R341 transfer fails (no improvements),
+despite R313. No release or new selection using these inputs.
+R344 diagnostic: quantify structural opportunity per missed pair
+before any scores: disjoint groups, eligible profile, query group
+representation, then admissible query to actual profile length
+ratio for *some* representative. Compare these bounds and group
+sizes on 40 histories. Controls reconstruct R341b R135 identity,
+same nominations and every final call. No tuning.
+
+R342/R343 prospective, exposed 23 R288 remaining abstentions only:
+how much of marker disconnection comes from the 200-family cap?
+Compare the R266 list and all eligible sources to a list constructed
+by building three edge-disjoint spanning hypertrees in greedy
+occupancy/length order, then filling up to 200 in the old order.
+The spanning procedure is not claimed optimal. A unit-capacity
+directed cut checks every surviving list, not a connectivity proxy.
+No reuse of genes or source families. Estimate a species tree using
+the frozen aligner for every extra admissible input only if any
+such cases, require every split recall >=.80. No strict successes
+or previous rescues replaced. R291b excluded. <=1 GiB estimate.
+### R342 negative coverage result and R345-346 | 12:56 UTC
+
+R342 108130 all 23 exposed controls matched. Even every eligible
+part gives cut=0 for 20, cut=1 for 3. No R343 by protocol. R344
+108133 diagnosing observed Seq limits, not changing settings.
+
+R345 from these 23 only (not R291): disjoint masked profiles may
+supply independent cross-clade evidence. One source per existing
+candidate superfamily; retain taxa appearing once and allow a sole
+representative to meet a larger group or another sole representative.
+Use R233 species-weighted center-star HMM versus the other profile's
+consensus, BLOSUM62 single-sequence emissions where no alignment is
+needed. Score both ways with 64 band, no prefilter. Include all
+disjoint eligible profiles as competitors, not just disconnected taxa.
+Reciprocal maximum normalized scores (divide by sqrt(length product)),
+margin >=.15, lengths within factor two, both heuristic E<1e-4 using
+the entire consensus library size. Combine each profile at most once;
+no source reused, labels only in evaluation. Rank prior and joined
+sets by occupancy, median length, source ID; use R342 taxon-spanning
+order before the 200 cap. Require cut >=3; R346 infer guide with
+original MAFFT/FastTree for all new eligible sets, verify only after
+inference, minimum .80 split recall for each and report bridge purity
+vs simulation; no relaxation for failed or unrescued sets.
+Not a new membership or pair call, no use of true species trees in
+inference. Est. <1 GiB local; 4 cores, 16 GiB. Preserve every absence.
+
+    python marker_span.py R342-exposed
+    python terminal_limits.py R344-stress   # weight01
+    python marker_profiles.py R345-exposed  # weight01
+### R344 and R345/346 | 13:00 UTC
+
+R344 108133 all 40 output partitions and nomination counts reproduced.
+1,015,378 missing true pairs; 966801 disjoint, 944124 with an eligible
+model and representative on opposite sides; only 297 reached the
+length contrast (all divergent 40 taxa), six nominations and zero
+scored survivors. This is absence of opportunity for the mechanism,
+not a failed experiment on controlled fragments or justification for
+an automatic deployment.
+
+R345 108138 24,365,076 directional alignments. 3027 profile links,
+1179 kept as composite markers in hypothetical selections; same
+critical cuts 0 x 20 and 1 x 3 (none admitted). R346 108147 no
+tree inference, independent verification of origin and taxon masks,
+22/1179 impure joins (11,830/140 true/false cross-marker pairs).
+Even nearly pure matches fail to connect the last remote clades.
+No deployment or change to the minimum-cut barrier.
+
+R347-348 prospective, separate development diagnostic: test if
+aggregate HMM affinity can infer taxon splits in 23 otherwise
+uncallable cases. This does NOT waive the R266 gate or turn an
+abstention into a result. Score the entire protein pairs matrix
+(BLOSUM62, band 64 R138 compiled CPU) plus one target-only
+permutation control preserving length/composition per protein;
+check every known primary HMM score. Per direction take each query's
+best normalized score by target species; symmetrize means, compare
+plain similarity, log transform, geometric normalization by self vs
+query alone. Include a mean-permutation correction and the primary
+sparse-only and null controls. Neighbor joining with a deterministic
+ordering independent of names/reference, fixed minimum-variance
+rooting. R348 assess unrooted and rooted recovery only AFTER estimate.
+Require >=.80 split recall on every exposed case and leave-one-locus
+stability before considering an independent test; no treating an
+inaccurate tree as successful. Report the distribution and worst
+cases even on failure, and evidence of saturation. Not a replacement
+of the normal alignment pipeline. Estimated <5 GiB extra, ~569 GiB
+free; four 3-core shards, <=12 GiB RAM per shard.
+
+    python profile_guide.py R346-exposed   # frozen01
+    python guide_matrix.py R347-pI I      # frozen01, i=0..3
+R347 108157..160 exited in receipt check after the first full
+matrix per shard: the saved hit_scores are normalized by geometric
+length, not raw Viterbi scores. Compare raw/sqrt(query length *
+target length) in float64 exactly as engine.py, including zero
+denominator guard. Preserve failures. R347b same protocol, only
+the units in this assertion change. Add explicit regression for
+long lengths and zero denominators. Four shards R347b-p0..3.
+R347b 108164..167. R348 108169 afterok all four; 16 conditions,
+including sparse and permuted controls. Use the mean of directional
+per-query maxima (clipped to [0,1]) normalized by self or geometric
+mean self, linear and negative-log distance floored at 1e-6, adjusted
+by subtracting control and rescaling by remaining range. Clip negative
+branch lengths before existing min-variance rooting. No change to R138.
+
+### R349-351 delayed evidence from larger source trees | 13:06 UTC
+
+QfO: 395 pre-refinement clusters each have >=2 subsequent singleton
+candidate families but 343 also retain clustered copies. R010/R036
+restored only the singleton subset. R223/R298 instead used MCL
+partitions of those fragments. Ask if the intact pre-refinement
+family gives a better tree by including the retained copies as
+anchors and competing subfamilies. R349 choose by size and initial
+partition only (no reference access in nomination). Require at least
+two singleton candidate genes, at least one remaining non-singleton
+candidate gene, 2+ taxa and family length <=1000 as in R010/R036.
+Do not recompute unchanged trees. Use FAMSA + FastTree and the
+same species tree and production reconciliation on every eligible
+parent. Existing calls immutable; experiments are pure additions.
+
+R350 contrast with the isolated reconstruction on the same parents,
+separate contribution of new members, lost and gained true calls,
+agreement and compatibility with native calls. Inspect opportunity
+before testing filters. R351 candidate rules must pass full R169,
+including no primary regression, demonstrable recall boost and
+generalization gate. Include recruitment of unassigned genes, addition
+of individual well-supported co-orthologs, confidence, reciprocal
+support and full/partial source consistency. Do not use controls,
+reference or case names as prediction features. If signal but
+uncertain branches, consider independent ML gene-tree search on
+identical alignments after a label-free size and cost pilot. Keep
+G2/H2 subset status, larger families >1000, unchanged and refused
+parents explicit. Estimate <5 GiB, 20 GiB per job, 569 GiB free.
+Use e5c for R349 exactly like R010, prior R135 for comparisons.
+
+    python guide_distance.py R348-exposed
+    python intact_context.py d R349-d
+
+### R338 selection lock and R339 prospective | 13:14 UTC
+
+R338 108086..88. Of 162 policies, 78 preserve all five P/R/F
+relative to R135, 26 also clear dMean>=.002. The best unconstrained
+(.8295391) fails. Freeze the unique admissible dMean leader exactly:
+
+    contiguous:dominant_0.5_any:original:observed:local
+
+This uses all three R186 search pools for veto evidence, not other
+channel results. Preserve all native predictions, exclude individual
+new links with a significant external alternative and require complete
+member coverage on both ends. R135 .824103889 / rank 5.0 becomes
+.829187508 / 4.8; primary .850856585. OB unchanged; +211/0 scored
+TP/FP on Three, +2/0 VGNC, +79/0 SwissTrees, +12/0 TreeFam-A.
+All are development screens. Real cost in R338_search excludes
+the earlier R185 expansion path and includes two competing searches;
+R338_jobs is a multi-policy run, not an end-to-end runtime.
+
+R339 next: no further tuning, independently reconstruct R138 Phy
+on the two previously exposed 16-taxon stress cohorts R173b, R215.
+Include the full denominator of attempts and preserve refusals; no
+imputation for failed tree inference. Require exact parent P/R counts
+before accepting overlays; compare per cohort and per condition,
+no drop in mean P/R/F, additional TP and paired 20k uncertainty.
+Compare with R337 for implementation identity. If all pass,
+prospectively test fresh matched seeds (not R149..152 or the reserved
+holdout), then evaluate transfer to yeast with no further selection.
+No additional loss of P vs R138 permitted; R000 applies to release
+vs e5c44d89. Do not promote without independent validation and timing.
+
+### R348 and R352 guide stability | 13:14 UTC
+
+108164..167,108169. 403,183,188 exhaustive HMM comparisons and as
+many shuffled, 410,563 stored scores reproduced. R348 observed query
+normalization linear NJ averages .98512 unrooted split recall and
+.96294 clade recall (minimum unrooted .85714). Sparse query linear
+achieves .95888 (.80 minimum); shuffled admits 0/23. See full 16
+conditions incl. adjustment/log failures. Advance query linear
+(observed, with sparse as cost control, no shuffled correction).
+R352: for every case remove one entire source family at a time
+from the query and target sides. Family IDs only for sensitivity
+testing, never as estimator input. Require min .80 split recovery vs
+full tree and report vs truth, root sensitivity and worst-case
+stability separately. Use no external guide in R138 or rescue
+unresolved cases as valid results until reconstruction and transfer
+tested. No R339 data may affect R352 tree scoring or vice versa.
