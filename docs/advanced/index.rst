@@ -79,10 +79,22 @@ at most 85% as high. Require as many votes as taxa in the proposed parent,
 or votes originating from at least half its taxa.
 The source trees retain their own annotations. The recovery table
 (``orthohmm_phylogeny/orthohmm_recovery.tsv``) maps intact sources to a
-new parent labeled ``hmm_island`` or ``hmm_complement``. Cross-source
-pairs are medium-confidence HMM predictions. They are not inferred
-from a tree spanning both families. The provenance manifest reports
-these counts separately from the rooting decisions.
+new parent labeled ``hmm_island`` or ``hmm_complement``.
+
+The HMM evidence supports the join at the family level. Joining sources
+of two and three genes adds all six cross-source pairs, even when only a
+subset has direct HMM hits. These are medium-confidence predictions, not
+speciation events inferred from a tree spanning both sources. Pairs
+within a source still follow that source's tree. The provenance manifest
+reports cross-source counts separately from the rooting decisions.
+
+After an ancestral duplication, different lineages can lose different
+copies. The remaining copies can then look complementary even though
+they are paralogs. For analyses sensitive to this error, inspect the
+source assignments in the recovery table. To identify cross-source
+pairs, match genes assigned to the same recovery parent but different
+sources. Confidence alone does not distinguish these pairs from other
+medium-confidence calls.
 
 .. _`Input Directory`:
 

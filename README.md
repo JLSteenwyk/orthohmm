@@ -231,7 +231,10 @@ With phylogeny, the settings above are required. Reconciliation still uses
 the inferred species tree. Joins between intact families are recorded in
 `orthohmm_phylogeny/orthohmm_recovery.tsv`. The added cross-family pairs
 carry medium confidence and HMM evidence, not a speciation event inferred
-from a joint gene tree.
+from a joint gene tree. The evidence supports the family join, not
+necessarily each pair. Different lineages can retain different copies
+after a duplication, so use the recovery table to distinguish these
+calls from within-tree predictions.
 
 ## Development
 
