@@ -1125,3 +1125,41 @@ Report GO/EC/FAS separately; FAS subsampling not user seeded.
     python official_recall.py seq control R153 --freeze $FREEZE
     python official_recall.py seq candidate R154 --freeze $FREEZE
     python official_recall.py phy candidate R155 --freeze $FREEZE
+
+## R151/R152, R156. Larger transfer and error attribution
+
+10/10 paired cases, both modes, no failures. Five independent seeds with
+16 species under baseline and turnover; these conditions do not cover the
+full range of divergences. Macro changes, not pooled pair estimates:
+Seq dP +0.036586, dR -0.003543, dF1 +0.020554. Adds 47 TP, no FP;
+splitting removes 7,709 FP (4,914 internal, 2,795 stem paralogs), but also
+524 TP (430 later internal copies, 94 in families with earlier duplication).
+Phy dP +0.000118, dR +0.000762, dF1 +0.000443, 99 TP added, no FP
+added, 15 stem paralogs removed by rooting, no TP lost. Positive mean
+F1 in both conditions and both modes. Not a universal recall improvement.
+Decompose simulation truth by dated *relative order* of branching in
+the generating tree, not inferred gene trees. Confirm against independent
+pair counts before reporting; retained TP/FP = control counts minus
+removed. All 17 R137 new Phy errors were cross-family complements joining
+paralogs that diverged before the first simulated species split.
+No threshold changes in response. Source cases and tree histories stay
+in REC/simulation. Jobs R156 107302-304; see R156_history.
+
+    python simulation_report.py additional_large R152 frozen01.json --baseline R151 --sha 07283470fe0aa4492e2632040e975548d42a86d5b03abdd82f27821ad9bfadd5
+    # each STAGE = validation recheck additional_large
+    python simulation_errors.py $STAGE R156-$STAGE
+
+## R149/R150, R157-160. Verification sequence
+
+Submitted the complete 70 histories per arm, 14 per block; provenance
+and Slurm IDs in EXPERIMENTS. Plan R157 attribution as R156 for final.
+Fresh non-timing jobs R142-146 now queued (8p, QfO-Seq 12p). R158 after
+YGOB; R159 after Seq; R160 after Phy. Verify full-set equivalence,
+not merely aggregate scores. Recorded commands, d in ob, three, qfo:
+
+    python accuracy_cli.py $d $mode $folder --freeze $REC/frozen01.json
+    python ygob_confirmation.py R158-ygob
+    python fresh_verify.py $folder R159-$d
+    python fresh_verify.py $phyfolder R160-$d   # add --matched for R139
+    python simulation_report.py final R150 frozen01.json --baseline R149 --sha d38d85e8892ae52e9525c07524df55e0b79d6be4c7b8e6afe83efdd7aa745a9d
+    python simulation_errors.py final R157-final

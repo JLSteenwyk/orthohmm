@@ -63,9 +63,10 @@
     "Development exposures only, joint gate met in replay but below research targets",
     "Check runtime, transfer, partition and pair consistency on actual CLI before confirmation",
     "Alternative rooting can lose as well as gain TP",
-    "R108 validation examined, development-exposed. Recheck is new. No final exposures.",
+    "R108 development-exposed; R137 recheck only. Final runs started after freeze; no further tuning.",
     "R134-selected before recheck, exploratory R108 not counted as confirmation.",
-    "35/35 recheck completed; two seed-level P declines. No promotion. Caution on generalization."
+    "35/35 recheck completed; two seed-level P declines. No promotion. Caution on generalization.",
+    "R152 16-taxon F1 gates pass. Sequence core splits improve precision but can remove true pairs."
   ],
   "additional_large_seeds": [
     73261301,
