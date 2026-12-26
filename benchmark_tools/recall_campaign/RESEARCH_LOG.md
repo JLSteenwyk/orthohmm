@@ -3998,3 +3998,15 @@ within simulations require nonnegative mean precision and F1 in
 every mode/context/condition considered for advancement, and
 >=.02 recall on censored divergent affected pairs. Results only in
 research until independent tests. Budget <1 GiB for diagnostics.
+### R309 first audit | 10:57 UTC
+R309 107829 stopped on an overstrict reader assertion. Of 38
+completed Phy results, baseline_20261108 censored contains 9 native
+cross-root calls among 2,854. This is the R176 case; the assertion
+is valid only for Seq. All 38 native call sets already match R304.
+No changes to the calls, scores or input. Preserve the driver at this
+commit for real R310 (107830..2). R309b correct only this assertion
+and record observed cross-root calls; rerun diagnostic all 20 pairs.
+Use --family_recovery evidence, not membership closure, for Phy.
+
+    python fragment_space.py dev R309-dev  # failed on cross-root assertion
+    python fragment_space.py d R310-d
