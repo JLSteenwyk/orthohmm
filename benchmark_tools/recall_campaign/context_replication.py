@@ -1,6 +1,5 @@
 """R367. Conditional replication of R351 with novel LG+G4 draws and species counts."""
 from collections import Counter
-from contextlib import contextmanager
 import os
 import sys
 from unittest.mock import patch
@@ -17,6 +16,8 @@ study = audit.study
 panel = study.panel
 SEEDS = {20:tuple(range(73263401,73263407)),48:tuple(range(73263501,73263507))}
 TRIGGER = REC/"results/R372-bursts"
+REVIEW = REC/"results/R386-bursts"
+REVIEW_SHA = "f3c626d8a34dea7137d65c20bdf7ce0e04ae83ff0bb94627b9b79e1978ec0ee2"
 CONDITIONS = tuple(panel.RATES)
 
 
@@ -48,9 +49,12 @@ def release():
     tests = list(gate(list(rows(TRIGGER/"attempts.tsv")),list(rows(TRIGGER/"intervals.tsv")),panel.SEEDS))
     if outcome["source"]!=digest(audit.__file__) or not all(r["eligible"] for r in tests):
         raise ValueError("R372 not eligible")
-    if any(r["needs_review"] for r in tests):
-        raise ValueError("R372 subgroup precision loss; inspect first")
-    return dict(prerequisite=digest(TRIGGER/"verified.json"),choice=digest(HERE/"R351_screen.tsv"),
+    # R386 attributes the single negative stratum to competing copies.
+    # Allow independent testing of this exact decision, not its adoption.
+    if (source(REVIEW,REVIEW_SHA)["inputs"]!=digest(TRIGGER/"verified.json") or
+        sum(r["subset_precision_declines"] for r in tests)!=1):
+        raise ValueError("Expected the reviewed R372 subgroup analysis")
+    return dict(review=REVIEW_SHA,prerequisite=digest(TRIGGER/"verified.json"),choice=digest(HERE/"R351_screen.tsv"),
                 audit=digest(audit.__file__),panel=digest(panel.__file__),inference=digest(study.__file__),
                 rule=digest(study.decision.__file__),source=digest(__file__))
 

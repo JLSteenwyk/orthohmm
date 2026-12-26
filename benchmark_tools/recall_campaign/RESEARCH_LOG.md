@@ -5332,3 +5332,62 @@ point F1 of a different rule. R371 24/24 paired input arms complete,
 R372 independent audit running. R179 A11 passed scheduler exit,
 A12 running; judge status by dependent audit and three full blocks.
 Research suite 416 passed, 4 warnings.
+
+### 2026-12-26 14:30 UTC - R372 review, R381 and R383
+
+R381 transactions 108390..395 3p, six separate ten-seed blocks.
+R383 exposed+ob+three+qfo 108397..400. R372 independent readback
+108334 all 24. Active in 6 and 2 distinct histories (16/56) and no
+overall mean P/R/F declines (native or ancestral); 56 moderate all
+inactive. 16 accelerated burst-only dP -0.00000744 (CI -.00011473,
++.00007241) vs native aggregate +.00024656. Single negative of
+six histories in this contrast. Three individual burst precision
+declines overall. R367 enforces review before replication; no data
+generated yet. R386 check exact event type and leave-one-history
+sensitivity for all cases before review; do not tune any parameters.
+
+    python burst_errors.py R386-bursts
+    python track_replication.py N B   # Zombi, B=0,1,2
+    python track_identity.py D R383-D  # plus D=exposed
+
+### 2026-12-26 14:31 UTC - R386 review, release testing only
+
+R386 108401 all 10,538 additions confirmed true by identity of
+ortholog tracks (9,856 outgroup links; 522 ordinary; 160 on the
+same duplicated track). All 40 errors contrast separate duplicate
+tracks within the same locus, eight affected locus x rate instances.
+Sixteen taxa accelerated one negative burst precision delta of six;
+that history has nine FP from a single locus. Leave-one-history-out
+means -0.00003157 to +0.00004359 (only exclusion of that history
+reverses the sign); do not exclude. Real risk for copy-rich families.
+No increases in fragmentation or mean overall losses. General
+eligibility per 13:45 and subsequent 14:10 criteria, review complete.
+R367 is a test, not adoption; code requires R386 receipt. No tied
+parameters reselected. Now before new data, require NO mean subgroup
+precision decline in R367 in addition to existing gates for any R368
+assessment. 56 moderate no activity must remain in R372 results.
+
+    python context_replication.py generate R367a-xNpI N I
+    python context_replication.py infer R367b-xNpI N I   # 4p
+    python context_replication.py check R367-replica
+
+### 2026-12-26 14:39 UTC - R383 exact; R367 and R382 activated
+
+R383 108397..400 matched the final partition and exact native
+additions for every R379 real panel and 60 R378 histories, by
+reconstructing nominations with only the frozen contiguous channel.
+QfO: 536,778 directional HMM evaluations, 38,646 of 99,530 calls
+retained, 2,450 joins. Incremental sparse replay 196 s, 856 CPU s,
+2.48 GiB max process, NOT an end-to-end result. R381 six target
+manifests, hashes and costs are read back in R384. R382 108429..440
+uses these immutable stamps, not new decisions. Audit 108442. R367a
+108404..415 receipt-verified 24 LG+G4 panels, R367b 108416..427,
+check 108428. Preserve inactive cases and count unavailable controls.
+Do not infer from early completions. Independent testing is against
+the frozen R138, not its original non-recovery comparator.
+
+    python track_identity.py COHORT R383-COHORT
+    python track_transfer.py R382 N B I TARGET_SHA256
+    python track_review.py R384-transfer R382
+
+Campaign regression suite against frozen01: 424 passed (four warnings).

@@ -1,0 +1,2 @@
+run	dataset	job	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R386	bursts	108401	14.53	14.51	387652	f3c626d8a34dea7137d65c20bdf7ce0e04ae83ff0bb94627b9b79e1978ec0ee2

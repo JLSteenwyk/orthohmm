@@ -1,7 +1,12 @@
 import random
 import numpy as np
 import pytest
-from context_replication import audit,gate,lg_gamma,CONDITIONS,SEEDS,panel
+from context_replication import audit,gate,lg_gamma,CONDITIONS,SEEDS,panel,release,REVIEW,REVIEW_SHA
+
+
+@pytest.mark.skipif(not (REVIEW/"verified.json").exists(),reason="requires R386 record")
+def test_reviewed_conditional_replication():
+    assert release()["review"]==REVIEW_SHA
 
 
 def test_replica_disjoint_without_exposing_history():
