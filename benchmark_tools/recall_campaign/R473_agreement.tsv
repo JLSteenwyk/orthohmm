@@ -1,0 +1,6 @@
+dataset	endpoint	shared	only64	only192	tp_changed	fp_changed
+ob	OrthoBench	16009	352	128	0	0
+three	Three Kingdoms	81345	5560	7515	0	0
+qfo	VGNC	193311	25006	16193	0	0
+qfo	SwissTrees	193311	25006	16193	0	0
+qfo	TreeFam-A	193311	25006	16193	0	0

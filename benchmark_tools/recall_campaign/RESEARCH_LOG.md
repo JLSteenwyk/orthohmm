@@ -6761,3 +6761,115 @@ VGNC and 3,951/690 TreeFam-A TP/FP, FastTree 442/59 and
 3,678/487. Even intersection 406/56, 2,877/300. No Swiss
 change. None of ten strategies retains point precision. This
 does not estimate replacing the entire production tree engine.
+
+### 18:23 UTC. R468..471 remote support and competition
+
+532 research tests before a8d3c49d. 494 GiB free, budget <=2 GiB
+incremental, use frozen01 and retain label-free R185/R186 nominations.
+R468 108800..802 asks whether band or emission sensitivity matters
+after recovery. This is a detectability diagnostic on *known* pairs,
+not a search benchmark. Repeat the complete directed R003 scores and
+E-values, then for each band/matrix score identical targets and one
+per-protein shuffle (same order/length/composition; seed 61125).
+Use built-in matrix constants with actual transition costs, not a
+claim of calibrated statistical significance. Do not use lists of
+positives, negatives or their properties to nominate any pair.
+Across 2,127 disjoint, previously weak missed positives, adjusted
+BLOSUM62 band 192 passes one direction in 546 cases (252,79,9,17,189
+in OB,Three,VGNC,Swiss,TreeFam-A), unrestricted 594; shuffled detections
+across 149,104 endpoint rows incl negatives and retained predictions
+882, 1,230 and 1,727 for 64/192/full. BLOSUM45/50/80 and PAM240
+yield 114/134/641/354 against 2,839/2,553/5,755/3,297 shuffled. These
+counts are not unique across endpoints or error probability estimates.
+Test the intermediate band to limit extrapolation, not a global swap.
+
+R469 108803..805: R186 positive-gap spaced-seed proposals for
+both products before matching. Score every Cartesian product with
+BLOSUM62 64 and 192, preserving distinct database sizes, checking
+R190, R185 and original overlaps. Pool only to batch identical scores;
+never require Phy evidence in Seq. R470 108806..808/R471 108809:
+three R186 controls with identical counts required. Test two bands x
+three proposal sources x eight guards. Require two-direction support
+against the best outside *group* competitor, coverage at copy or
+taxon level, and concordance of strong votes on taxon groups not
+represented on either side. No assignment across competing fragments
+in one operation. Compare against R135 in addition to R000. As in
+R169, advance only nondecreasing P/F on all endpoints and +.002
+mean F1 vs R135. Require positive activity in both simulation stages
+with non-decreasing mean P/R/F within each of the 7 conditions in
+each stage. Inspect adverse individual transfers. Nominate greatest
+real mean gain per mode among passing novel variants, then higher
+minimum condition dP, then lexicographic. Further tests of a fixed
+policy only, never retune at confirmation.
+
+### 18:25 UTC. R470 lock before larger transfer
+
+R470/471 51 per mode, including three pre-existing controls.
+The report needs frozen01 (with recovery_evidence); no scorer run
+under e5c. 16/48 novel Seq pass +.002 and all stage/condition
+guards. Phy 13/48 protect real P and F, seven exceed +.002, none
+survives simulation. Lock Seq 192:winner_0.75_any:congruent
+(+.005912853 mean, minimum condition mean dP .000114144,
+dR .001349948, dF .000677011). The same rule at 64 ties on
+aggregate, a prospective lexical tie break, not evidence that
+widening helped. R473 compare their actual outcomes/partitions
+in development only; still test the single selected rule.
+R472 project unchanged Seq choice onto 40 exposed variable-length
+cases from R265 and R316, 24/40 taxa, 10 matched histories at
+two rates each. Require control identity, no condition-average
+P/R/F loss and >=2 active histories per size to justify conditional
+R474 YGOB; inactivity inconclusive. No alternative selection.
+Use per-seed intervals, count introduced pairs and errors directly.
+If active but insufficiently challenged, additional unexposed
+simulations required before any promotion. R472-474 <=1 GiB.
+
+### 18:34 UTC. R472-5 rejection and R476 design
+
+R472 108810..813 + widen_readback.review in frozen01: 40/40 paired
+turnover inputs received a baseline readback. 24 taxa dP+.002138
+and +.014977, R+.00907 and +.06336 for lower/higher rate.
+40 taxa +1,126/878 TP/FP dP -.000114483, paired 95% interval
+[-.000603795, .000298500], dR +.001145878. Faster-evolving +29,196/1,023
+dP+.01288937, dR+.03079822. Overall mean masks the failure on
+40 lower rate (4/10 active). Reject, no R474. R475 108817
+2,742/2,745 erroneous pairs within ancestral families, not different
+loci. All 878 lower-rate FP in just two of twelve joins (416 and
+462). A 24-taxon higher-rate history also loses precision; four
+impure joins yield all 381 FP there. No reselection on these cases.
+
+R473 108814..816 both projections exactly reproduced R470; equal
+real endpoint TP/FP identities at 64 and 192 are *not* equal outputs.
+Sets of added cross-species pairs differ by 480 OB, 13,075 Three
+and 41,199 QfO. Reference sensitivity limits causal claims about
+wider bands. Neither detection gains nor nominally high precision
+justify deployment. 541 local research tests. Replay:
+
+    python band_probe.py DATASET R468-DATASET
+    python widen_fragments.py DATASET R469-DATASET
+    python widen_screen.py DATASET R470-DATASET
+    python widen_stress.py R471-dev
+    python widen_report.py
+    python widen_transfer.py R472-pI I   # 0..3
+    python widen_readback.py
+    python widen_identity.py DATASET R473-DATASET
+    python widen_errors.py R475-audit
+
+R476 prospective: F1-equivalent partitions can have incompatible
+assignments. Freeze existing root HOGs and calls. Within these,
+test whether vacancy-based optimal reciprocal HMM slots with
+unopposed outgroup contrast (A from R325) and native-only paths
+(N) complement weak split unanimity with matched-site and young
+copy controls (B from R442). B unsupported is a rejected *control*.
+No prior T or H. For B require independent positive reciprocal
+outgroup tracks with zero alternative OR unique mutual leaders OR
+both; compare guards requiring two vacant partner slots vs allowing
+already populated slots. In combinations veto B when either slot
+was assigned to another copy by A or N. No implied cross-products.
+Compare AN, paired subsets and isolated channels, check R325 and
+R441i controls. Purely internal evidence, no changes possible on
+co-membership endpoints. R169 unchanged (+.002 absolute, all P/F1
+protected). Only independently passing additions in a combination,
+all nonempty subsystems must independently protect P/R/F1 vs R135.
+R477 exposed 105 histories, working only on all 98 successful pairs;
+require active recovery in both stages, all condition-average P/R/F
+changes nonnegative. Do not reselect on transfer. Estimate <1 GiB.

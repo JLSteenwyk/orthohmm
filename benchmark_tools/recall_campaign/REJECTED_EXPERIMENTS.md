@@ -362,3 +362,8 @@ Neither solver, intersection nor supported subset passes.
 R457: R461 negative YGOB transfer at fixed A+L despite
 R459/463. Lower precision and F1. R467 70 direct, 88 induced
 pillar FP. No yeast tuning. No port or default.
+R468: higher sensitivity with wider bands but 1,230 vs 882 shuffled
+detections; 64 vs 192 R473 41,199 QfO discordant, no labelled change.
+R470/471: no Phy passes both sets of gates; best admitted Seq fails
+R472 with dP -.00011448 in 40-taxon turnover. Do not switch to
+another threshold or test on YGOB. Two joins cause all 878 FP.
