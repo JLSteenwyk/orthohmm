@@ -1,5 +1,14 @@
+from pathlib import Path
+import subprocess
+import sys
 import pytest
 from burst_audit import changes,fragmentation
+
+
+def test_standalone_audit_import():
+    subprocess.run([sys.executable,"-c","import burst_audit, marker_topology; "
+                    "assert hasattr(marker_topology, 'truth_path')"],
+                   cwd=Path(__file__).resolve().parent,check=True)
 
 
 def test_cross_class_false_calls_and_group_effects():

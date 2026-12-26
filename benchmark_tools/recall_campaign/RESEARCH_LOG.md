@@ -5155,3 +5155,103 @@ Separate historical claims and optional candidates in all reports.
     python burst_panel.py R370-xNpI N I
     python burst_calls.py R371-xNpI N I
     python burst_audit.py R372-bursts R371
+
+### 2026-12-26 13:57 UTC - R373 surviving sister diagnostic
+
+Measure, before considering any new recovery action, for all 18,929
+correct and 250 incorrect R338 additions in R358 and R355, whether
+a true alternative survives in the matched species, across a third
+taxon, inside either joined group, or outside. Separate both-track
+cases from shared outgroups. Check if frozen primary HMM hits or
+native calls expose the oracle relationships, at link and proposed
+join level. A true pair can have co-orthologs in a matched species;
+multiple witnesses are not necessarily contradictions. Do not use
+truth as an inference feature. Simulation cohorts now development
+only. No yeast screening. Estimate under 50 MiB, 551 GiB free.
+
+    python copy_witnesses.py R373-exposed
+
+### 2026-12-26 14:02 UTC - R374 incremental cost analysis
+
+Check measured R349 reconstruction time, CPU vs R138 prior totals (resource
+counts and contention differ), summation of individual family times and
+share spent on inactive parents. Compare alternative worker counts by
+descriptive longest-processing-time packing at fixed observed durations;
+no substitution for measured timing. 4/5/10 R349 requested CPU counts
+via sacct 108173/4/5. <50 MiB, 550 GiB free. Preserve original candidate.
+
+Standalone R372 dry-run after the first R371 shard caught a collision
+with a speed-campaign module name. Import the local estimator before
+the legacy entry point alters sys.path, including in subprocess test.
+Preflight verifies both rates for two R371 shards (no new inference);
+R372 108334 still waiting for all R371, original queue, no rule changes.
+
+    python context_cost.py R374-development
+
+### 2026-12-26 14:06 UTC - R373/374 results and R375-6
+
+R373 108339 halted before readback; import order exposed obsolete
+package. R373b 108342 loads frozen application first and verifies
+identity. R373b_opportunities: of 250 errors 241 have two distinct
+ortholog tracks present in one third species; none of 18,929 true
+additions do. Neither two primary HMM hits nor two prior native calls
+expose any of these. For 247 errors and 10 correct, one prior native
+partner inside the proposed union is a truth-exclusive counterpart
+in a third taxon. Exclusivity is known only for diagnosis. R374
+108341 extra assembly CPU / prior R138 total CPU: 1.81/4.03/2.84%
+OB/Three/QfO on unmatched resource counts; slowest individual 67.7,
+69.8 and 418.0 s. Not a measured release slowdown.
+
+R375 hypothesis: use *one* same-group native partner z of x to
+propose a search for a different partner w of y within the species of z.
+Would disconfirming evidence exist in full HMM scores when z and
+w are separate paralogs and x,y were erroneously joined? Compare
+all scored targets with the same contiguous or spaced shortlists
+and verify against primary HMM hits. R376 diagnose rank, significance
+and copy discrimination, separate direct support from alternative
+evidence and report retained true additions equally. Do not tune
+against R137/R149-52, yeast or unexamined histories. Exposure of
+R339/R354 is permanent. <6 GiB projected, 549 GiB free.
+
+### 2026-12-26 14:10 UTC - R375-8 and conditional R367 lock
+
+R375 108345/6 2p each: directed scores 6,027,808, 29,698 exact
+checkpoint, 199,946 oriented triples in 27,555 slots. R376 108353:
+E < 1e-4 unrestricted top hit better than z flags 154 errors (105
+have an actual exclusive alternate among the flags) but 9,547 true
+calls. Requiring a different source group changes this to 63,53,1097.
+At .01 full top above z: 212,126,10833. Not an acceptable signal alone.
+
+    python track_scores.py R375-pI I  # I=0,1
+    python track_occupancy.py R376-exposed R375
+
+R377 hypothesis: each nominal same-taxon alternate must also be
+separated from its neighbor; ordinary duplications below the species
+split need not be. Measure all six edges including within species,
+using HMM scores normalized to source-self in both directions, fixed
+four-point contrast xz+yw > xy+zw and > xw+yz or multiplicative
+version. Check preferential matching of both anchors, significance,
+internal/external alternatives, repeated conflict across species, and
+the contrast conditional on native assignments. R378 reject whole
+joins, or only refuted links while retaining coverage. No new links.
+Keep R338 fixed as input; only veto supported alternatives. Need no
+negative mean P/R/F1 per condition per exposed cohort relative to
+R138, positive recovery at each size, no new error beyond R338;
+inspect individual losses and independent transfer before any
+promotion. Test prior 98 controls as well as R169 before any
+new confirmatory histories. Exposed data cannot supply confirmation.
+<1 GiB estimated, ~549 GiB free. Do not re-evaluate failed methods
+on R137/YGOB or use R149-152 for development.
+
+R367 blind replication contingent on R372 passing the 13:45 gate.
+Prespecify here before any completed 56-taxon layer readback. Same
+logic as R370-2, no change to R351. Fresh seeds 73263401..06 for
+20 and 73263501..06 for 48 taxa, LG with four discrete gamma
+categories, shape 1, same two rates, paired within histories. Use
+all attempts. Require >=4 complete history pairs per size, >=2
+distinct active histories per size, mean precision/recall/F1 changes
+nonnegative by size and rate in native and ancestry endpoints; audit
+subsets including any precision losses, no fragmentation increase.
+If eligible only: R368 compare once against matched R138 yeast;
+no loss P/R/F1 vs R138, with original R000 precision shortfall
+still disqualifying for defaults. No eligibility by inactivity.

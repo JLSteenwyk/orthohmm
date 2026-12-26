@@ -4,11 +4,12 @@ import os
 import sys
 
 import numpy as np
+# Resolve the recall marker module before legacy speed helpers alter sys.path.
+from marker_contrast import interval
 import burst_calls as study
 from combined_review import groups_to_pairs,partition,from_encoded,counts
 from common import REC,digest,read,read_groups,WORKING,write,timed
 from fragment_runs import audit
-from marker_contrast import interval
 from panel import rows
 from partial_review import source
 from report import table

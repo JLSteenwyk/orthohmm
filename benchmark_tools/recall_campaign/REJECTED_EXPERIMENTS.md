@@ -294,3 +294,6 @@ full pairs. R356 skipped; R362-365 condition not met. Incorrect
 calls are within-origin paralogs. No retuning on the fresh cohorts.
 R351 broad context restoration fails three precision endpoints;
 retain only loose:recruit:all for activation analysis.
+R376: a better alternate match in a third species need not be an
+exclusive ortholog. At 1e-4 full ranking catches 154/250 errors but
+flags 9,547 true additions. No adoption as a standalone veto.

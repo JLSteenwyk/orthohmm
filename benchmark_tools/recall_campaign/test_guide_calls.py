@@ -2,6 +2,7 @@ from pathlib import Path
 import sys
 import pytest
 from guide_calls import adapt,lock,SHARDS
+from common import REC
 
 
 def test_wrapper_is_estimation_only():
@@ -13,6 +14,8 @@ def test_wrapper_is_estimation_only():
         call()
 
 
+@pytest.mark.skipif(not (REC/"results/R359-p0/verified.json").exists(),
+                    reason="requires the archived R359 guide receipts")
 def test_all_failures_admitted_for_guide_only():
     active = lock()
     batches = [active[i::SHARDS] for i in range(SHARDS)]
