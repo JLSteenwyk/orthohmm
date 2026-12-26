@@ -314,3 +314,6 @@ R396: R393 simulation-calibrated retention transfers to 175/0
 VGNC but 306/19 TF-A. None of the 12 variants protect all five
 panels. R397 ineligible. No new cutoff selection on this result.
 R398/9 script launch pre-scoring import errors; R398b/399b verified.
+R402: single-copy species-clade matching fails. The highest
+protected gain (+.0008333) is below .002 mean vs R135. Unrestricted
+peak affinity adds VGNC +2 and TF-A +36 FP; rank alone misleading.

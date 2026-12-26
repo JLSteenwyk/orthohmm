@@ -5601,3 +5601,108 @@ sample is >40k CPU s; additional likelihood searches are diagnostic
 only. Need complete data because a few large families dominate the
 deficit. R388 defer until status/exit checks. No reuse of outputs as
 end-to-end timing.
+
+### 2026-12-26 15:16 UTC - R400-402 prospective hierarchical HMM evidence
+
+R330: 9,039 missed TreeFam-A relationships touch shattered sources,
+5,384 of these unique to OF over R135. R038/39 are clustering of
+the similarity matrix, R058 single sister-copy guards, R207/396
+fixed-scope classification. Instead test aggregation UP an inferred
+species guide, then agreement or disagreement with actual calls.
+Motivation: Hieranoid 2 builds on recursive group comparison
+(https://pubmed.ncbi.nlm.nih.gov/28096085/) and OMA 2.0 describes
+bottom-up inter-group orthology graph evidence
+(https://academic.oup.com/bioinformatics/article/33/14/i75/3953943).
+This is neither implementation. Use the existing OrthoHMM2
+length-normalized significant HMM scores, not a database or
+alternative search engine. No labels during hierarchy inference.
+
+R400: all previously assayed isolated sets R010 + R036/R350ctl,
+same guide, original and within-component opportunities measured
+relative to R135. Distinguish a direct significant hit, both
+directions, local two-way nearest HMM leader, connected components
+and gene tree support. Apply no changes. If structural capacity
+(connected) across the five endpoints >=.010 F1 in sum, test R401.
+At each speciation combine exact reciprocal unique highest scoring
+sister clades under symmetric nearest-per-member coverage; start
+from individual genes, no merging within a species. Compare
+max-weight and balanced coverage, trace weak margins along paths
+and independent supplemental FastTree concordance. R402 evaluate
+new group and native pairs only with full original retention.
+No tuning on the yeast/confirmation panels or R367/R382; R169
+preconditions apply. Use <3 GiB scratch, >500 GiB remaining.
+
+### 2026-12-26 15:20 UTC - R400 permits hierarchical experiment
+
+108543..545; 382 QfO parents, 74,211 genes. Of 8,603 missed
+TreeFam-A relationships in scope, 5,075 with a direct hit (4,617
+additional FP if all admitted). Local reciprocal maxima 873/217;
+reconciled parents 3,678/487. All 8,603 connected through the
+previously scored graph, not necessarily orthologous by graph
+membership. VGNC reachable 565; local reciprocal 286/3. Three
+reachable 35, OB and Swiss zero. Sum optimistic dF1 .17151569.
+R401 eligible, R402 screen lock before seeing results. Use max
+direction significant length-normalized scores on each gene pair.
+At each node with two represented children (skip unresolved
+multifurcations otherwise), compare strongest cross anchor vs
+min of two averages of per-member best matches (zero for none).
+Strict two-way unique maximum. No within-species copy joins.
+R402 for each, require (no gap; local >=10%; minimum from
+both accumulated child histories >=10%); corroboration none /
+observed / both directions / FastTree / FastTree OR reciprocal
+local maximum. Compatibility unrestricted vs contained within
+lineage vs intact source. Decreasing minimum gap, local gap and
+score, packed ID last. Never exceed one copy per species for
+new unions; no native pair loss. 90 variants. R169 protections,
+seek largest dMean, ties no added FastTree then fewer restrictions
+then lexical. Any winner still needs transfer; variants not
+interchanged based on transfer outcomes.
+
+    python hierarchy_input.py D R400-D
+
+### 2026-12-26 15:23 UTC - R387 and R401 costs
+
+R387 108469 all 20 sampled active families passed. Sum engine
+CPU 4,998.23 s, median 125.87 s, maximum 1,777.05 s; previously
+stored whole-family FastTree workflow times sum 1,069.65 s on
+these sampled families (different scheduling, not timing pairs).
+Simple expansion of one measured median index per n x sites band
+times its band count suggests 85,026.74 CPU s across 346 active
+families alone, more than 10% of the R139 CLI CPU. Since a few
+large families dominate opportunities and variance, still run the
+326 remaining engines to assess the builder hypothesis across
+all eligible parents. Diagnostic, not a wholesale replacement.
+Four disjoint shards of two physical cores; 518 GiB free,
+estimate <2 GiB additional. R401 108546..8 QfO 248,270 peak
+vs 188,781 balanced before controlling for known assignments.
+R402 108552..554.
+
+    python likelihood.py R388-pI pI I 4                  # e5c 2p
+    python likelihood_reconcile.py R389-qfo 4            # e5c 3p
+    python likelihood_score.py R390-qfo R389-qfo SHA    # frozen01
+    python hierarchy.py D R401-D
+    python hierarchy_policy.py D R402-D
+
+### 2026-12-26 15:28 UTC. Single-copy limit and prespecified extension
+
+R402: 32/90 preserve all accuracy points vs R135 and both controls,
+none gains .002 mean. Best protected balanced:local:either:all
+adds 24/0 Three, 38/0 VGNC and 71/2 TF-A, +.0008333 mean, rank 5.0.
+Peak:open:any:all adds 24/0, 271/2 and 448/36; +.003338 at the
+cost of VGNC and TF-A precision. No promotion. R388 submitted as
+108555..558. R389 108559 depends on all four. R390 not submitted.
+
+R403 development diagnosis, not an input to inference: count the
+misses within R400 for which another same-taxon partner is recorded
+in the positive reference (lower bound on one-to-many), versus
+already called in R135, or in the unconstrained R401 partitions.
+Separate tree and direct HMM evidence; compute oracle bounds.
+If actionable, R404 tests co-orthology at the sister-clade match
+itself. Orphan C must choose the same cross-species winner B
+as the reciprocal winner A, have direct support to A on its own
+side of the split at least as strong as the cross score(s), and
+cannot recruit other orphans. Emit only cross-split pairs. Compare
+best-child and balanced affinities, requiring optional taxon overlap
+with A as evidence of duplication. R405 then tests copy caps and
+corroboration, same R169+ criteria including frozen controls and
+.002 vs R135. No evaluation of holdouts unless qualified.

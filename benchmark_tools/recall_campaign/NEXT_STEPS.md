@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 15:13 UTC
+Updated 2026-12-26 15:28 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -19,13 +19,15 @@ Updated 2026-12-26 15:13 UTC
   R385 YGOB dP -.000185485. Reject. R399b 167/168 direct.
 - R351 failed R367 dP on 20 taxa, skip R368. R398b 51 FP.
 - R360/361 dense guide failed in ordinary turnover. No release.
-- R387 108469 20-band LG+G4 pilot, then cost decision
-  before R388. likelihood_reconcile.py expects e5c for R389;
-  likelihood_score.py frozen01 R390. Preserve raw trees and
-  pilot-inclusive design.
+- R387 108469 pilot complete. R388 108555..558 running; 108559
+  R389 afterok (e5c). Collect trees p0-p3, families qfo. Submit
+  likelihood_score.py R390-qfo R389-qfo SHA with frozen01 only
+  after audit. Diagnostic due to high projected cost.
 - R391..396 simulation-calibrated FastTree rejected on
   TreeFam-A. R392b unresolved branches exact in prior seven.
-  No R397. Read through 15:13; next ID R400. 520 GiB free.
+  No R397.
+- R400..402 32 protected, 0 advancing. Next R403..405 conditional
+  co-orthology. Read through 15:28. 518 GiB free.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and
