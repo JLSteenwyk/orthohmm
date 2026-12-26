@@ -8331,3 +8331,177 @@ pilot in the completion sample.
 For R544b,c use other_reports.py LABEL work counts. R545 counts.
 Use fresh output names on replication and bind their receipts.
 The R540 freeze and R541 ordering are independent of R543..546.
+
+### 22:34 UTC. R517b, R544c, R547 and induced path hypothesis
+
+108991 R517 QfO signal 11 after recording i=26 despite GNU time
+status field 0. No receipt. R516 109056 submitted before the failed
+collection was known, refused absent R517 row, exit 1 in paired_tree,
+no eligible results. Kept both attempts. R517b job 109057 as R515b
+using OH guide (16 batches, no change of algorithm). Wait for all
+shards, verified.json and _jobs.tsv before R516b, both --of R515b
+and --oh R517b; fresh destination required.
+
+R544b + R544p 109052/3/4 verify all 139 calls (two rooting procedures,
+exact every predicted pair, confidence class, root and checksums).
+48+48+43. Summed individual family-seconds projected by strata:
+OB 4725, QfO 43140, Three 10680, not CLI wall time. Plus e.g. 10688
+CPU s QfO R524b recalibrated graph even if R524a raw not used. This
+is a concerning burden against 10%, but an effect ceiling of +.02546
+justifies measuring biological potential, not default promotion.
+Pilot disk projections total ~1.42 GB at 445 GiB free. R544c
+109051/55/58 OB/QfO/Three, respectively 4/12/6 physical CPUs, fresh,
+pilot excluded; R545 109059..61, R546 109062..64 (OB,Three,QfO)
+depend on preceding result. R529 108997/8 complete; QfO 108999 active.
+
+R547. Target diagnostics, not altered acceptance. Exact pooled
+integer count arithmetic for VGNC, Three and single-label smoothed
+TreeFam-A only. Reproduce all three unmodified CLI values and R543
+ceilings. In an add-only arm VGNC Phy with 22117 TP, 13 FP needs
+>=1702 TP to accommodate a single new FP. Only 1815 eligible misses,
+408 in R543: no FP affordable. Three needs 291 TP without FP to
+reach .95 vs 110 reachable, no FP affordable. TreeFam-A needs 5310
+TP at zero new FP to reach .75 vs 5729 potentially available. The
+241 FP budget at 5729 is a *precision* constraint alone, not a
+guarantee of F1. Don't treat SwissTrees and OB as pooled micro
+scores. Also report target recall at fixed precision for all five.
+
+R548. New diagnostic, before any scores. The full undirected
+orthology graph of a fully resolved speciation/duplication history
+under the classical model cannot contain an induced path on four
+vertices (https://pmc.ncbi.nlm.nih.gov/articles/PMC5123252/).
+However R135's calls are not a complete relation; absence does
+not signify paralogy. A violation is not a sufficient reason to
+add or remove any edge. Unlike R269 (two-color cross-split
+bipartite graphs), count all induced paths on four vertices in
+the R135 native graph, no inferred species split, HMM augmentation
+or benchmark selection. Check all edges in one reported root;
+unlinked roots cannot participate. Tabulate deletable existing
+edges and insertable missing cross-species chords, with separate
+central/outer and near/far counts, count identities and exhaustive
+small-graph controls. R549 after this: how many scoreable FP are
+eligible for review and how much favorable gain if all eligible
+FN but no FP were added within roots? Inspect no held-out data.
+Apply R169 and do not promote or change a default. <2 GiB planned.
+
+### 22:40 UTC. Four-vertex result and R550..552 species triples
+
+R548 109065..67. All native labels and pair keys reproduced the
+R222 files for the Phy runs. Across 981463 OB, 1371003 Three and
+6852974 QfO native pairs, NO induced path on four vertices. Sum of
+center counts equals count of terminal nonedges after complementation
+and both tip counts twice that. All 1024 possible five-vertex graphs
+agree with independent enumeration; also checked disconnected and
+multiword examples. R549 vacuous by exact zero input: zero candidate
+FP for removal and zero missing chord TP. No graph edit justified.
+Do not infer correctness from absence of this necessary inconsistency.
+
+R550 distinguish consistency with *a* duplication/speciation
+labeling from agreement with the inferred species tree. For triples
+with x--z and y--z present, x--y absent, all species different,
+the complete classical relation would imply xy|z in a matching
+species tree under duplication/loss. See
+https://pmc.ncbi.nlm.nih.gov/articles/PMC5123252/ and
+https://arxiv.org/abs/1712.06442 for theoretical context. These
+are not complete relations. An unresolved triple will not count
+as support or conflict; a discrepancy does not determine which
+call, missing call or tree split is wrong. Do not use a reference
+tree. Reconstruct the alternating union/join decomposition within
+each R135 root; verify R548 independently, preserve original pairs.
+Count all same-root nonedges with at least one conflicting witness
+and existing edges involved. Separate same-taxon exclusion, distinct
+witness taxa, support and opposition, and whether the whole two
+sibling modules containing the missing edge are disjoint in species.
+Test a per-pair insertion's feasibility in the full relation and
+the opportunity if all allowed cross-links between two compatible
+modules were proposed. R551 compare opportunities against actual
+scorable missing and true/false existing QfO sets. Membership
+unchanged on OB/Three. If reaching >=.002 favorable mean appears
+possible, R552 test tree-consistent candidate transformations with
+and without HMM corroboration, never close arbitrary graph paths.
+No transfer selection or change of defaults; R169 gates unchanged.
+Limit new evidence to <3 GiB, 445 GiB free at last check.
+
+    python precision_headroom.py
+    python relation_paths.py D R548-D
+    python other_reports.py R548 counts
+    python context_pilot_replay.py D R544p-D
+    python other_reports.py R544p estimates
+
+### 2026-12-26 22:50 UTC. R506..511 independent synteny transfer
+
+R507/508/509 all 12 fresh CLIs (108922..33; R510_sources cost,
+inputs and receipts). Accuracy at 8 cores only. R510 109007/8,
+R511 109068/9, all matches verified including reversals, all
+20,000 paired draws valid on the high-confidence pooled axes.
+No reference or membership labels were used by the inference.
+R510_census: partial sets of 55,233 / 53,962 proteins, NOT whole
+proteomes. AtAlpha and TGD high-confidence fractions 5835/7243,
+2210/5589 pillars. These are putative orthologies conditional on
+gene order and retention. Within-pillar only, not a genome-wide
+accuracy estimate or a second independent measure of the *same*
+five development benchmarks. The 50-pillar blocks are a dependence
+sensitivity, not verified independent chromosomes.
+
+- Seq F1 plant .825857 -> .827281, fish .866260 -> .871566.
+  P improved .000568/.001601, recall .002885/.010918. OF-Seq
+  .831486/.877836. FPR increases .000136/.001711 even though
+  precision improves. Keep the two quantities separate.
+- Phy native .907712 -> .908558 (dF .000846 [.000537,.001185])
+  and .941253 -> .944018 (dF .002765 [.001969,.003639]).
+  dR +.001496/+.005256. P .976635 -> .976610 (dP -.000025
+  [-.000150,.000045]), .970868 -> .970829 (dP -.000038
+  [-.000225,.000110]); intervals spanning zero do not prove
+  equivalence. Relative to full OF (.939798/.965746/.952595,
+  .949302/.985057/.966849), precision is higher but recall and F1
+  lower. No extrapolation to unseen taxa.
+- Investigated both dP. R510_scores, high/native, 154 TP, 7 FP
+  gained, 1 FP removed, 0 TP lost for plants. Single-single gains
+  135/0; one duplicated 12/6; both duplicated 7/1 with 1 FP
+  removed. Fish 350 TP/13 FP, no removals: 339/6, 7/7, 4/0
+  respectively. Rare gains when one side retains two copies have
+  low marginal precision. Stronger than counting all new calls
+  as TP; second example of risk following polyploidy. Do not use
+  these observations to tune. R138 stays opt-in.
+
+    python other_reports.py R510 scores sources census --datasets plant fish
+    python other_reports.py R511 checks intervals --datasets plant fish
+
+### 22:50 UTC. R550..551 opportunity beneath the guide
+
+R550 109070..72 strict guide conflicts among 10,608/2,980,040
+OB, 11,112/5,938,611 Three, 2,973,521/36,014,189 QfO informative
+triples. These are overlapping triples, not independent tests.
+R551 109073 rechecks R492 before scoring. Among 573,829 missing
+QfO links with at least one conflict, VGNC 43 TP/2 FP, SwissTrees
+15/46 and TreeFam-A 562/54. Adding them all loses precision on
+all three. Deleting existing edges implicated would lose 137 TP
+for 1 FP on VGNC, 883 for 57 on TreeFam-A. Neither the guide nor
+all current calls are truth. Even perfect addition of only scored
+TP among these conflicts gives at most +.002701 in the five-way
+mean with unchanged membership. Only +.000901 for complete disjoint
+sibling joins triggered by a conflict. However admitting all
+disjoint siblings or feasible individual insertions regardless of
+conflict gives a generous +.005109 bound before compatibility.
+This is an opportunity estimate, not a result. Tests enumerate
+all 1,024 labelled graphs on five vertices for single edits.
+
+    python species_triplets.py D R550-D
+    python other_reports.py R550 counts
+    python triplet_capacity.py qfo R551-qfo
+    python other_reports.py R551 capacity risk --datasets qfo
+
+R552 precommit: no changes to memberships or existing native
+edges. Two types of edits: join disjoint sibling modules completely
+or add a single legal edge between siblings. At most one use per
+sibling, never incomplete crosslinks to unrelated children.
+Recheck the entire resulting graph for P4s as local edits at
+different levels could interact. Compare conflicting witness,
+all, and multiple-taxon conflict evidence, with/without additional
+one-way and reciprocal HMM leadership established via R201. Select
+unambiguous support or disjoint matching, ties by fixed order only
+as a sensitivity. Measure marginal affected TP/FP and full QfO
+metrics. R169 point and transfer gates remain unchanged. Biological
+interpretation requires more than the absence of induced paths;
+a join can hide genuine duplications. No updates to the holdouts.
+689 research tests passed before R551, plus two R551 tests.

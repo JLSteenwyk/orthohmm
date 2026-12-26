@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 22:25 UTC
+Updated 2026-12-26 22:50 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -53,17 +53,15 @@ Updated 2026-12-26 22:25 UTC
 - R498-505: wide loses precision, R504/5 no justification for
   changed primary search. R501-3 both retries fail P.
   R512/3 119 screens; 7221 full Phy including controls, no new leader.
-- R506 sources and ID mappings checked. R507..509 externally held
-  out synteny transfer, 108922..933 already scheduled. See log and
-  R506_inputs.tsv; R510 109007..8 scheduled. Collect scores sources census
-  when ready before R511. No new tuning.
+- R506..511 all done; use R510_scores, R511_intervals for transfer
+  only. Phy precision point loss in both, see log. No new tuning.
   R514 60768 raw trees checked; R515 108938..940 & R517
   108941..942,108991 (replaces 108943 pending). 108940 failed
   signal 11. R515b sharded OF-guide rerun QfO 109014, OB control
   exact 109015. R516 OB/Three verified 108962/108984. Collect
-  R517 roots; R515b completed and collected. Run QfO R516 --of
-  R515b after both guides. If 108991 fails use R517b tree_blocks.py
-  qfo R517b-qfo oh. See log. No signal-qualified results.
+  108991 signal 11. 109056 refused missing row. R517b 109057
+  active. Collect roots manifest QfO for R517b first, then launch
+  R516b tree_transfer.py qfo R516b-qfo --of R515b --oh R517b.
 - R518..522b: unmodified real trees R519, mid01 R520a, all
   verified; R520a pushed b541d049. R521b isolated timings only,
   R522b passed. R537..9 verified; pushed app 023f9fd4 docs f9409c9d.
@@ -71,9 +69,10 @@ Updated 2026-12-26 22:25 UTC
   R542 after each dataset. No duplicate launches.
   Compare scientific products only, NOT additional timing replicates.
   Do not modify R138. R523 verified, R524a/b complete 108975..980, R525 complete.
-  R543 verified. R544a failed input. R544b pilot 109048..50.
-  See log 22:25. Weigh R544c costs, then R545 R546. No repeats.
-  Evaluate conditional reference opportunity only after checks.
+  R543..R544p verified. R544c OB 109051 QfO 109055 Three 109058.
+  R545 109059..61 R546 109062..64 afterok automatically.
+  R547..551 complete; see 22:50 log re R552 supported module edits.
+  Test and evaluate these before selection.
 - R526..528a verified. R528b complement 108995/6 complete, 108999 running;
   R529 108997..8 and 109000 follows automatically. Collect R528b
   counts then followup.py R529. R530..531 full module audit

@@ -1,0 +1,4 @@
+dataset	triples	agreement	conflict	unresolved	missing	missing_conflict	missing_no_support	disjoint_conflict	safe_edge_conflict	existing	existing_conflict
+ob	2980040	2969432	10608	0	766819	6192	899	859	2192	981463	8496
+three	5938611	5927499	11112	0	532575	4008	1091	272	638	1371003	7911
+qfo	36014189	33040668	2973521	0	3354154	573829	81072	76673	27185	6852974	658369

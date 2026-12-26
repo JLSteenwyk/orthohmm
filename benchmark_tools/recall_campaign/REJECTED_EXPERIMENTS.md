@@ -405,3 +405,10 @@ but the two strongest positive-support components together can add
 at most .00143176 in five-way F1 even discarding all novel QfO FP.
 An opportunity bound, not an achieved result. No validation use.
 R535 failed before scoring (NA padding), reproduced as R535b.
+
+R548..549. Inconsistent P4 repair is inapplicable: 9,205,440 native
+calls already have no induced 4-paths. R550..551: disagreement at
+a rooted triple is insufficient to adjudicate which gene edge to
+change. Indiscriminate addition loses precision on every QfO
+endpoint, deletion sacrifices 137 and 883 TP on VGNC and TreeFam-A.
+Keep disjoint/supported resolution a separate hypothesis.

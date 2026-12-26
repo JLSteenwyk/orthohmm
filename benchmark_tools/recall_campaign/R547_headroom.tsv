@@ -1,0 +1,4 @@
+endpoint	prior_tp	prior_fp	eligible_missing	needed_for_first_fp	required_tp_at_zero_new_fp	fp_room_all_tp	context_ceiling_tp	fp_room_context	context_ceiling_f1
+VGNC	22117	13	1815	1702	0	1	408	0	0.9694009295920124
+TreeFam-A	21356	898	21594	24	5310	909	5729	241	0.7573287813475552
+Three Kingdoms	6361	0	991	NA	291	0	110	0	0.9362656442161614
