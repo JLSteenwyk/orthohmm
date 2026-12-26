@@ -119,3 +119,7 @@ but costs 194 correct Three predictions for no BUSCO precision benefit.
 R133/134 2-source parent guard with species breadth fallback sacrifices
 some panel F1 vs R090-backbone but improves protection against the exposed
 duplication failure. This is a prospective test candidate, not a default.
+
+R169 outgroup copy transfer via stars fails P or has negligible effect.
+R170 unadjusted overlap + margin loses TreeFam-A precision relative to
+R135. Even the relative-distance variant needs more simulation evidence.

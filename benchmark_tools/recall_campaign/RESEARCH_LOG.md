@@ -1353,3 +1353,45 @@ reopening selection. Reserve as-yet ungenerated seeds 73261501-10
 (seven conditions) and 73261601-05 (16 taxa) for any completely new
 selection, not to displace or reuse R149-R152. Otherwise retain negative
 experiments in research alone; no change to tested option or default.
+
+### R169-171 post-freeze development (not confirmation)
+
+- R169 screen_outgroup.py on all three exposed datasets. Of 46 star
+  choices four pass point gates; none reach +.002 mean F1. majority_star
+  adds 21 TP/22 FP VGNC and 123/83 TreeFam-A; even ignoring P the mean
+  gain is .000343. high_star passes gates but gains .000009 (2 VGNC TP).
+- R170 distinct test of whether a within-root withheld pair can be a
+  resolution error. Use R119 alignments, R122 events, median polish of
+  log(-log(identity)) with family/taxon-pair effects on speciation nodes.
+  One copy-overlap species, alignment margin >.025, nonpositive quartet
+  conflict, distance at most 1.25x expected, at least ten taxon-pair
+  reference families and three reference cells per family. No changes
+  to memberships. Of 121 hypotheses, 12 pass P and F1; only
+  log_excess_1.25_one reaches the prespecified mean improvement (.002335;
+  new .826439). Adds 84,549 native QfO pairs vs R135: VGNC +98/0,
+  SwissTrees +2/0, TreeFam-A +284/9 TP/FP. Omitting the rate test fails
+  TreeFam-A P. Followup here measures the QfO panel only. There is no
+  evidence yet the extrapolation is safe on *other* native pairs.
+- R171 re-derived agreement with R133 on completed exposed simulations
+  (dev 67/70, validation 31/35; seven pre-existing marker failures).
+  R170 adds 22/0 dev, 10/1 exposed validation vs 29/5 and 10/5 without
+  rate. Too few additions to claim preserved precision on new inputs.
+  Reproduce with screen_outgroup.py DATASET R169-DATASET,
+  screen_divergence.py qfo R170-qfo, simulate_divergence.py R171-dev,
+  followup.py R169, followup.py R170 --pairs-only, risk_report.py R171.
+  Use R138 frozen environment. Resource rows for reuse screens are not
+  whole inference times.
+
+### R172-174 prospective duplication challenge (development)
+
+Before generating: ten new Zombi seeds 73261701-73261710, 16 taxa, rates
+20/16 for duplication/loss (twice turnover); ordinary and fast sequence
+evolution paired on identical histories. R172 generation; R173 run
+R138 Phy from scratch and test only log_excess_1.25_one and unadjusted
+previous_one_margin against it as paired contrasts. Do not rescue
+failures with supplied trees; report missingness. R174 seed-cluster
+summary. Reject the add-on for consistent mean precision loss across
+both conditions, >.005 mean F1 loss in either, or insufficient evidence
+of generalization. No relaxed rules, no reselection on R149-152 or
+YGOB. 846 GiB free; expect <10 GiB for these 20 small cases. Preserve
+native simulations, commands, evidence, outputs and truth.
