@@ -5391,3 +5391,83 @@ the frozen R138, not its original non-recovery comparator.
     python track_review.py R384-transfer R382
 
 Campaign regression suite against frozen01: 424 passed (four warnings).
+
+### 2026-12-26 14:42 UTC - R387 to R390 prospective gene-tree contrast
+
+R035, R037, R177, R330: dominant residual phylogenetic opportunity
+is fragmented multi-copy families. R035 identified 3,543 TreeFam-A
+positives on opposite sides of an inferred duplication among
+isolated sets <=500. Prior perturbations changed alignment, topology
+support, rooting or clustering. Separate the contribution of the
+tree builder + rate model on exactly the same FAMSA alignments.
+R387 initial label-free timing/provenance sample of the R010/R036
+QfO parents (isolated only, <=1000). Stratify by n*sites, one
+median per equal-count band; keep bypasses. IQ-TREE 3.0.1 --fast,
+LG+G4, one thread/tree, fixed seed 61125 vs FastTree -lg. These
+are not expected to be the same search or rate model. Cost first,
+no external replacement for HMMs and no new production dependency.
+R388 if feasible reconstruct remaining trees at fixed settings;
+record failures, never label-map input selection. R389 verify
+same raw control histories, identical root and pair convention
+and match correspondence against full R010/R036. Distinguish
+inference cost from production CLI overhead. R390 evaluate calls
+absent in R135: new, shared, old-only, novel-only, conflicts with
+R135, support by existing calls, and positive capacity per endpoint.
+Only consider later confirmatory work if no P/R/F losses and >=.002
+mean F1 across all 5 real points and cost credible. No extrapolation
+from QfO alone. Before launch 537 GiB free, estimate <2 GiB.
+R368/R385 use common transfer_yeast.py LABEL LABEL-ygob REVIEWED_SHA
+after positive verification only. Same R158 group co-membership,
+20,000 paired pillar resamples, contrasts to e5c and R138.
+
+### 2026-12-26 14:53 UTC - R391-397 simulation-derived copy confidence
+
+R387 108469 running. R389 reconstructs both views at fixed
+positive_paralogy/species_overlap incl bypass, comparing against
+the original cached pair confidences and partitions; raw RF is
+unrooted. R390 does not require an artificial support score on the
+alternative trees. Receipt verifier for e5c deliberately independent
+of post-freeze recovery modules. 431 campaign tests, four warnings.
+
+R207 learned HMM-anchored links from other inferred links and
+R208/R209 maximum passing gains were only .000504/.000762.
+Hypothesis: classifier error changes if the labels come from known
+simulated duplications rather than another imperfect reconstruction.
+Use only the development-exposed R370 WAG panels, never R367,
+R382, YGOB, final confirmation or real labels for fit/calibration.
+R391: fixed one family per generative locus (including different
+ancient copies), actual FAMSA + FastTree LG and R371 inferred species
+tree. This is ORACLE family scope only for constructing synthetic
+training examples, not an end-to-end inference score. Include the
+single-copy bypass in the records, exclude it from learning. R392:
+pair features from rooted trees, lineage representation, relative
+branch geometry and competition for same-species assignments; never
+IDs, panel, species names, reference truth, generative parameters or
+absolute species panel size. Use only originally admitted tree calls.
+R393: learn on seed indices 0..3 per size, calibration/diagnostic
+on 4,5, always blocking both conditions. Shallow histogram boosting,
+fixed seed 61125, compare pair and family-balanced weights. Evaluate
+precision-weighted cutoffs .97, .99, .995, .999, .9995. Select only
+by highest retained validation TP given precision >=.995 in all
+size x rate strata of non-bypass calls with at least 50 calls per
+stratum. If none, reject as promotion candidate. Never substitute
+a better real threshold. R394: recreate features at fixed R010 and
+R036 or R350ctl, retain family and species provenance. R395:
+measure empirical transfer on QfO; label-free controls including
+unfiltered tree, within-target matching and source taxon cap; all
+diagnostic unless simulation eligibility, retain R135 predictions.
+If any substantive plausible result R396 full panel and R397 assess
+external histories under new prespecified locks. All R169 real,
+transfer and cost gates still necessary. R391 estimate <2 GiB
+including alignments; 526 GiB free. No public model weights.
+
+### 2026-12-26 14:55 UTC - operational checkpoint
+
+108481..492 R391 (3p, 8 GiB each, ladder of three at a time).
+R391 roster/truth tests and initial input receipt passed separately
+from preceding 431-test run. R387 running; no decision yet. R367b and
+R382 are in the last wave, including all previous abstentions.
+These new studies do not change the R138 label, CLI or frozen comparisons.
+
+    python likelihood.py R387-qfo qfo                       # e5c, 6p
+    python calibration_trees.py R391-xNpI N I               # frozen01, 3p
