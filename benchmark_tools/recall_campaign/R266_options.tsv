@@ -1,41 +1,41 @@
-dataset	case	status	policy	eligible	markers	minimum_cut	min_taxon	core	max_span	masked	admissible
-p0	turnover_73262101	no_eligible_markers	strict	9	9	0	0	0	11	0	False
-p0	turnover_73262101	no_eligible_markers	mask	90	90	26	26	19	45	81	True
-p0	turnover_73262103	no_eligible_markers	strict	0	0	0	0	0	0	0	False
-p0	turnover_73262103	no_eligible_markers	mask	91	91	29	29	33	47	91	True
-p0	turnover_73262105	no_eligible_markers	strict	8	8	0	0	0	14	0	False
-p0	turnover_73262105	no_eligible_markers	mask	142	142	24	24	14	38	134	True
-p0	turnover_73262107	no_eligible_markers	strict	0	0	0	0	0	0	0	False
-p0	turnover_73262107	no_eligible_markers	mask	90	90	28	28	36	39	90	True
-p0	turnover_73262109	no_eligible_markers	strict	0	0	0	0	0	0	0	False
-p0	turnover_73262109	no_eligible_markers	mask	88	88	36	36	45	45	88	True
-p1	divergent_turnover_73262101	no_eligible_markers	strict	545	200	0	0	0	15	0	False
-p1	divergent_turnover_73262101	no_eligible_markers	mask	739	200	0	0	0	18	92	False
-p1	divergent_turnover_73262103	no_eligible_markers	strict	710	200	0	1	0	16	0	False
-p1	divergent_turnover_73262103	no_eligible_markers	mask	916	200	0	0	0	16	83	False
-p1	divergent_turnover_73262105	no_eligible_markers	strict	689	200	0	0	0	14	0	False
-p1	divergent_turnover_73262105	no_eligible_markers	mask	939	200	0	0	0	14	85	False
-p1	divergent_turnover_73262107	no_eligible_markers	strict	757	200	0	0	0	18	0	False
-p1	divergent_turnover_73262107	no_eligible_markers	mask	951	200	0	0	0	22	58	False
-p1	divergent_turnover_73262109	no_eligible_markers	strict	600	200	0	0	0	25	0	False
-p1	divergent_turnover_73262109	no_eligible_markers	mask	796	200	0	0	1	26	103	False
-p2	turnover_73262102	no_eligible_markers	strict	5	5	0	0	0	21	0	False
-p2	turnover_73262102	no_eligible_markers	mask	98	98	25	25	22	45	93	True
-p2	turnover_73262104	no_eligible_markers	strict	1	1	0	0	0	2	0	False
-p2	turnover_73262104	no_eligible_markers	mask	89	89	31	31	39	39	88	True
-p2	turnover_73262106	no_eligible_markers	strict	17	17	0	0	0	16	0	False
-p2	turnover_73262106	no_eligible_markers	mask	148	148	22	22	9	40	131	True
-p2	turnover_73262108	no_eligible_markers	strict	2	2	0	0	0	5	0	False
-p2	turnover_73262108	no_eligible_markers	mask	83	83	23	23	28	39	81	True
-p2	turnover_73262110	no_eligible_markers	strict	2	2	0	0	0	9	0	False
-p2	turnover_73262110	no_eligible_markers	mask	90	90	28	28	37	46	88	True
-p3	divergent_turnover_73262102	no_eligible_markers	strict	566	200	0	0	0	13	0	False
-p3	divergent_turnover_73262102	no_eligible_markers	mask	790	200	0	0	0	13	99	False
-p3	divergent_turnover_73262104	no_eligible_markers	strict	556	200	0	0	0	16	0	False
-p3	divergent_turnover_73262104	no_eligible_markers	mask	812	200	0	0	0	21	91	False
-p3	divergent_turnover_73262106	no_eligible_markers	strict	665	200	0	2	0	13	0	False
-p3	divergent_turnover_73262106	no_eligible_markers	mask	931	200	0	0	0	14	78	False
-p3	divergent_turnover_73262108	no_eligible_markers	strict	606	200	0	0	0	17	0	False
-p3	divergent_turnover_73262108	no_eligible_markers	mask	813	200	0	0	0	18	92	False
-p3	divergent_turnover_73262110	no_eligible_markers	strict	562	200	0	0	0	20	0	False
-p3	divergent_turnover_73262110	no_eligible_markers	mask	804	200	0	0	0	21	82	False
+case	status	policy	eligible	markers	minimum_cut	min_taxon	core	max_span	masked	admissible
+turnover_73262101	no_eligible_markers	strict	9	9	0	0	0	11	0	False
+turnover_73262101	no_eligible_markers	mask	90	90	26	26	19	45	81	True
+turnover_73262103	no_eligible_markers	strict	0	0	0	0	0	0	0	False
+turnover_73262103	no_eligible_markers	mask	91	91	29	29	33	47	91	True
+turnover_73262105	no_eligible_markers	strict	8	8	0	0	0	14	0	False
+turnover_73262105	no_eligible_markers	mask	142	142	24	24	14	38	134	True
+turnover_73262107	no_eligible_markers	strict	0	0	0	0	0	0	0	False
+turnover_73262107	no_eligible_markers	mask	90	90	28	28	36	39	90	True
+turnover_73262109	no_eligible_markers	strict	0	0	0	0	0	0	0	False
+turnover_73262109	no_eligible_markers	mask	88	88	36	36	45	45	88	True
+divergent_turnover_73262101	no_eligible_markers	strict	545	200	0	0	0	15	0	False
+divergent_turnover_73262101	no_eligible_markers	mask	739	200	0	0	0	18	92	False
+divergent_turnover_73262103	no_eligible_markers	strict	710	200	0	1	0	16	0	False
+divergent_turnover_73262103	no_eligible_markers	mask	916	200	0	0	0	16	83	False
+divergent_turnover_73262105	no_eligible_markers	strict	689	200	0	0	0	14	0	False
+divergent_turnover_73262105	no_eligible_markers	mask	939	200	0	0	0	14	85	False
+divergent_turnover_73262107	no_eligible_markers	strict	757	200	0	0	0	18	0	False
+divergent_turnover_73262107	no_eligible_markers	mask	951	200	0	0	0	22	58	False
+divergent_turnover_73262109	no_eligible_markers	strict	600	200	0	0	0	25	0	False
+divergent_turnover_73262109	no_eligible_markers	mask	796	200	0	0	1	26	103	False
+turnover_73262102	no_eligible_markers	strict	5	5	0	0	0	21	0	False
+turnover_73262102	no_eligible_markers	mask	98	98	25	25	22	45	93	True
+turnover_73262104	no_eligible_markers	strict	1	1	0	0	0	2	0	False
+turnover_73262104	no_eligible_markers	mask	89	89	31	31	39	39	88	True
+turnover_73262106	no_eligible_markers	strict	17	17	0	0	0	16	0	False
+turnover_73262106	no_eligible_markers	mask	148	148	22	22	9	40	131	True
+turnover_73262108	no_eligible_markers	strict	2	2	0	0	0	5	0	False
+turnover_73262108	no_eligible_markers	mask	83	83	23	23	28	39	81	True
+turnover_73262110	no_eligible_markers	strict	2	2	0	0	0	9	0	False
+turnover_73262110	no_eligible_markers	mask	90	90	28	28	37	46	88	True
+divergent_turnover_73262102	no_eligible_markers	strict	566	200	0	0	0	13	0	False
+divergent_turnover_73262102	no_eligible_markers	mask	790	200	0	0	0	13	99	False
+divergent_turnover_73262104	no_eligible_markers	strict	556	200	0	0	0	16	0	False
+divergent_turnover_73262104	no_eligible_markers	mask	812	200	0	0	0	21	91	False
+divergent_turnover_73262106	no_eligible_markers	strict	665	200	0	2	0	13	0	False
+divergent_turnover_73262106	no_eligible_markers	mask	931	200	0	0	0	14	78	False
+divergent_turnover_73262108	no_eligible_markers	strict	606	200	0	0	0	17	0	False
+divergent_turnover_73262108	no_eligible_markers	mask	813	200	0	0	0	18	92	False
+divergent_turnover_73262110	no_eligible_markers	strict	562	200	0	0	0	20	0	False
+divergent_turnover_73262110	no_eligible_markers	mask	804	200	0	0	0	21	82	False

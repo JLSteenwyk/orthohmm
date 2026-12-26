@@ -3564,3 +3564,84 @@ R285 107707 after both pending R268 audits.
 R286 submitted after R281, jobs 107710/11/12 QfO/OB/Three. All 287
 campaign tests passed frozen01. Free space 724 GiB, no deletion.
 Latest CI: 49 successful, 13 queued/running, no failures.
+
+### R287 / R288-291 | 09:40 UTC, prospective scope
+
+R287: direct reconstruction from archived generating event TSVs and
+recGeneTree XML, SHA verified against the complete parent truth.
+Development and previously exposed validation histories only (105).
+Cross-check the exact pair sets, original controls and R133 projections.
+For true cross-species pairs report whether duplication occurred before
+or after the pair's speciation on either path, distinguish terminal
+and ancestral branches, identify surviving sister copies and losses in
+the full native parent (distinguish from sampling masks). For negative
+within-family pairs count representability of each copy in the other
+end species after the ancestral duplication. Cross-family predicted
+errors separate. Report stratified direct HMM sensitivity, membership,
+native precision burden and recall, without changing scores or
+optimizing on confirmation. Not treating all relationships as
+independent observations. No new inference, <0.5 GiB.
+
+R288: quantify a strictly opt-in fallback for otherwise failing initial
+marker selection. Revisit previous exposed 8- and 16-tip marker failures
+and controls and the R253 panel, not R137/R149/R151. R266 mask rule
+unchanged (up to 200 initial ranked families with >=2 singleton taxa;
+exclude all copies of every repeated species, require min hyperedge
+cut >=3). R289: test the accuracy of masked markers against complete
+history in old failures and counterfactual subsamples of previously
+successful runs. Abstain if support insufficient. No true trees as
+input; minimum .80 unrooted split recall per supported estimate,
+report rooting discordance separately. R290: decide based on R268,
+R288, R289 whether to test other sizes on independent histories; lock
+hypothesis, selection, seeds before generation. R291: evaluate on
+cases where the strict strategy actually failed, conditional accuracy
+and coverage separately. Avoid extra labels or automatic deployment:
+the R138 confirmation must remain valid for its intended scope.
+Previously successful inference may not change. Do not claim a benefit
+from an unactionable fallback. Preserve the species-tree input route.
+
+    python history_strata.py R287-exposed
+    python marker_reach.py R288-exposed
+
+### R267/268/285/287/288 and R292-295 | 09:50 UTC
+
+R267/268 independent readbacks verified. Original strict route: 20
+failures. Masked route: 10 ordinary estimates, all pass (48-49 of 49
+unrooted splits each); no tree in 10 divergent cases. Conditional
+mean native F1 .942847. P +5673/504 TP/FP dP -.000154; W +4393/19,
+dP +.000084. WP remains excluded. N 107707 alone: 84/0, active 4/10;
+mean change +.000046 recall, +.000001 precision, +.000025 F1. This
+does not satisfy R169 by itself. R287 107716 verified all 105 small
+exposed histories (event logs, recGeneTree XML, full and sampled
+reference pairs, e5c and R133). In divergent turnover Phy 33 of 35
+added false pairs are across copies both retained in both endpoint
+species before masking. R288 107719 includes R173b as well as R215
+for all prior exposed 16-species exercises: 165 inputs, 34 strict
+failures, 11 potentially rescued, one strict success lacking the masked
+redundancy criterion. R289 submitted 107722/724-726 in 4 shards. Reuse
+verified R267 views where already estimated; no outside species tree.
+
+    python marker_topology.py R289-pi i
+
+R292: lock C+N exactly (R276 +.002145), not W+N already disqualified
+by the W component in YGOB. C is the lower-cost member at qualifying
+gain: 4555 summed QfO family seconds for C2 versus H2 4965 plus
+R248 12511 CPU seconds for S or multiple trees plus stability for
+SCT. Not comparable to wall time. Verify the actual G edge table in
+native files and reapply H/C intersection, intact-source selection,
+mutual HMM leader calls from C2 trees, N two-disjoint native paths.
+Require exact keys vs R272 and R276. R293: independently issue C + N
+on exposed yeast without any reference during inference, bootstrap
+pillar comparisons to R140 (20,000 draws by family, seed 61125);
+require nondecreasing P/R/F1. C must activate. N is an internal call
+rule not expected to alter pillars. R294: test the same locked C + N
+on the larger exposed conditional cases, check N parity to R285;
+require activation of both, no mean P loss and positive recall and F1
+gains by condition and no individual F1 loss >.005. If both pass,
+R295 lock additional histories before testing; if not retain negative
+evidence. Do not reoptimize against yeast. No R138 change. Expected
+<2 GiB additional. No extra large new inference on real panel.
+
+    python consensus_corner.py d R292-d
+    python consensus_transfer.py ygob R293-ygob
+    python consensus_transfer.py partial R294-partial

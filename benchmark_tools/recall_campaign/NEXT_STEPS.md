@@ -38,3 +38,8 @@ R286 107710..12 afterok. R285 107707 after R268 audits. Collect
 R268 via partial_review.report(sha), R285 via other_reports R285
 scores summary --datasets partial; R281 counts then R286 followup.
 Verify receipt R144 before updating the confirmation ledger.
+R267/268, R285, R287, R288 finished, checks in RESEARCH_LOG.
+R289-p0..3 in progress (107722/4..6). Collate trees, assess gate
+before R290. R292 C+N source replay next; R293/294 only with exact
+matches. R281/286 still queued/running, no changes to R138. Check CI.
+R144 watch R159 afterok; only build final ledger with 8 audits.
