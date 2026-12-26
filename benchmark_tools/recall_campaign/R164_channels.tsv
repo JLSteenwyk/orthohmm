@@ -1,0 +1,52 @@
+dataset	endpoint	mode	subset	channel	added_tp	weighted_added_tp	families_added_tp	added_fp	weighted_added_fp	families_added_fp	removed_tp	weighted_removed_tp	families_removed_tp	removed_fp	weighted_removed_fp	families_removed_fp	marginal_precision
+ob	OrthoBench	seq	full	complement	310	15.566883084913052	13	117	3.753618436621957	9	0	0	0	0	0	0	0.8057183747306922
+ob	OrthoBench	seq	full	core_split	0	0	0	0	0	0	0	0	0	94	4.947368421052631	1	NA
+ob	OrthoBench	seq	old_development	complement	180	10.373724841466757	8	64	1.8981762597512095	5	0	0	0	0	0	0	0.8453233737710925
+ob	OrthoBench	seq	old_development	core_split	0	0	0	0	0	0	0	0	0	94	4.947368421052631	1	NA
+ob	OrthoBench	seq	old_validation	complement	130	5.193158243446255	5	53	1.8554421768707485	4	0	0	0	0	0	0	0.7367644544692035
+ob	OrthoBench	phy	drop_11	complement	39	3.694444444444444	2	18	1.080673294959009	3	0	0	0	0	0	0	0.7736865656648677
+ob	OrthoBench	phy	full	complement	240	9.284920634920617	5	20	1.2131519274376414	3	0	0	0	0	0	0	0.8844405084617626
+ob	OrthoBench	phy	old_development	complement	112	5.627777777777772	4	0	0	0	0	0	0	0	0	0	1.0
+ob	OrthoBench	phy	old_validation	complement	128	3.657142857142848	1	20	1.2131519274376414	3	0	0	0	0	0	0	0.7509079057640372
+three	Three Kingdoms	seq	full	complement	986	986.0	96	0	0	0	0	0	0	0	0	0	1.0
+three	Three Kingdoms	seq	full	single_copy	49	49.0	7	0	0	0	0	0	0	0	0	0	1.0
+three	Three Kingdoms	phy	full	complement	656	656.0	62	0	0	0	0	0	0	0	0	0	1.0
+three	Three Kingdoms	phy	full	single_copy	20	20.0	7	0	0	0	0	0	0	0	0	0	1.0
+qfo	VGNC	seq	full	complement	97	97.0	NA	0	0	NA	0	0	NA	0	0	NA	1.0
+qfo	VGNC	seq	full	core_split	0	0	NA	0	0	NA	17	17.0	NA	1851	1851.0	NA	NA
+qfo	VGNC	seq	full	single_copy	2836	2836.0	NA	13	13.0	NA	0	0	NA	0	0	NA	0.9954369954369955
+qfo	SwissTrees	seq	full	complement	129	129.0	4	2	2.0	1	0	0	0	0	0	0	0.9847328244274809
+qfo	SwissTrees	seq	full	core_split	0	0	0	0	0	0	28	28.0	2	373	373.0	2	NA
+qfo	SwissTrees	seq	lower_dup	complement	98	98.0	3	0	0	0	0	0	0	0	0	0	1.0
+qfo	SwissTrees	seq	lower_dup	core_split	0	0	0	0	0	0	22	22.0	1	325	325.0	1	NA
+qfo	SwissTrees	seq	upper_dup	complement	31	31.0	1	2	2.0	1	0	0	0	0	0	0	0.9393939393939394
+qfo	SwissTrees	seq	upper_dup	core_split	0	0	0	0	0	0	6	6.0	1	48	48.0	1	NA
+qfo	TreeFam-A	seq	full	complement	1215	1215.0	NA	97	97.0	NA	0	0	NA	0	0	NA	0.9260670731707317
+qfo	TreeFam-A	seq	full	core_split	0	0	NA	0	0	NA	52	52.0	NA	456	456.0	NA	NA
+qfo	TreeFam-A	seq	full	single_copy	2426	2426.0	NA	436	436.0	NA	0	0	NA	0	0	NA	0.8476589797344515
+qfo	VGNC	phy	full	complement	44	44.0	NA	0	0	NA	0	0	NA	0	0	NA	1.0
+qfo	VGNC	phy	full	root	12	12.0	NA	0	0	NA	7	7.0	NA	0	0	NA	1.0
+qfo	VGNC	phy	full	single_copy	2393	2393.0	NA	0	0	NA	0	0	NA	0	0	NA	1.0
+qfo	SwissTrees	phy	drop_10	complement	76	76.0	3	0	0	0	0	0	0	0	0	0	1.0
+qfo	SwissTrees	phy	drop_10	root	0	0	0	0	0	0	8	8.0	1	0	0	0	NA
+qfo	SwissTrees	phy	drop_13	complement	76	76.0	3	0	0	0	0	0	0	0	0	0	1.0
+qfo	SwissTrees	phy	drop_13	root	0	0	0	0	0	0	8	8.0	1	0	0	0	NA
+qfo	SwissTrees	phy	drop_52	complement	53	53.0	2	0	0	0	0	0	0	0	0	0	1.0
+qfo	SwissTrees	phy	drop_52	root	0	0	0	0	0	0	9	9.0	2	3	3.0	1	NA
+qfo	SwissTrees	phy	full	complement	76	76.0	3	0	0	0	0	0	0	0	0	0	1.0
+qfo	SwissTrees	phy	full	root	0	0	0	0	0	0	9	9.0	2	3	3.0	1	NA
+qfo	SwissTrees	phy	lower_dup	complement	76	76.0	3	0	0	0	0	0	0	0	0	0	1.0
+qfo	SwissTrees	phy	lower_dup	root	0	0	0	0	0	0	8	8.0	1	0	0	0	NA
+qfo	SwissTrees	phy	upper_dup	root	0	0	0	0	0	0	1	1.0	1	3	3.0	1	NA
+qfo	TreeFam-A	phy	drop_11	complement	237	237.0	NA	17	17.0	NA	0	0	NA	0	0	NA	0.9330708661417323
+qfo	TreeFam-A	phy	drop_11	root	91	91.0	NA	2	2.0	NA	55	55.0	NA	24	24.0	NA	0.978494623655914
+qfo	TreeFam-A	phy	drop_11	single_copy	972	972.0	NA	58	58.0	NA	0	0	NA	0	0	NA	0.9436893203883495
+qfo	TreeFam-A	phy	drop_5	complement	264	264.0	NA	13	13.0	NA	0	0	NA	0	0	NA	0.9530685920577617
+qfo	TreeFam-A	phy	drop_5	root	102	102.0	NA	2	2.0	NA	68	68.0	NA	18	18.0	NA	0.9807692307692307
+qfo	TreeFam-A	phy	drop_5	single_copy	1007	1007.0	NA	62	62.0	NA	0	0	NA	0	0	NA	0.9420018709073901
+qfo	TreeFam-A	phy	drop_52	complement	322	322.0	NA	9	9.0	NA	0	0	NA	0	0	NA	0.972809667673716
+qfo	TreeFam-A	phy	drop_52	root	101	101.0	NA	2	2.0	NA	70	70.0	NA	17	17.0	NA	0.9805825242718447
+qfo	TreeFam-A	phy	drop_52	single_copy	1088	1088.0	NA	60	60.0	NA	0	0	NA	0	0	NA	0.9477351916376306
+qfo	TreeFam-A	phy	full	complement	360	360.0	NA	17	17.0	NA	0	0	NA	0	0	NA	0.9549071618037135
+qfo	TreeFam-A	phy	full	root	113	113.0	NA	2	2.0	NA	82	82.0	NA	28	28.0	NA	0.9826086956521739
+qfo	TreeFam-A	phy	full	single_copy	1223	1223.0	NA	72	72.0	NA	0	0	NA	0	0	NA	0.9444015444015444

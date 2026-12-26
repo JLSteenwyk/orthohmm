@@ -1163,3 +1163,66 @@ not merely aggregate scores. Recorded commands, d in ob, three, qfo:
     python fresh_verify.py $phyfolder R160-$d   # add --matched for R139
     python simulation_report.py final R150 frozen01.json --baseline R149 --sha d38d85e8892ae52e9525c07524df55e0b79d6be4c7b8e6afe83efdd7aa745a9d
     python simulation_errors.py final R157-final
+
+## R161-R164. Limits of the frozen architecture, post-selection
+
+Use the R138 code and verified R135 calls. One physical CPU per dataset
+per diagnostic. Submit jobs to Slurm, collect only checked records.
+No fitting; no eligibility to promote based on inspection of strata.
+
+    # d = ob three qfo
+    python ceiling.py $d R161-$d
+    python sensitivity.py $d R162-$d
+    python limits_report.py
+    python error_channels.py $d R164-$d
+    python other_reports.py R164 channels
+
+R161 jobs 107325-27. Necessary conditions only; these bounds are NOT
+attainable scores. Fix upstream partitions, candidate set, allowed roots,
+size limit (200), disjoint taxon masks, no undoing reconciliation, and
+segregation of previously split copies. Count positives reachable via
+undirected connected components on the proposed links and retain all
+original TP. Ignore order, incompatible paths, conflicts between different
+true pairs, density/duplication vetoes and any new FP. Permit arbitrary
+per-pair selection between the two eligible roots, intercepting only FP
+that survive both choices. Orthogroup endpoints in Phy must retain all
+old FP. Seq permanent FP limited to sources without enough reachable
+spare copies for a ten-taxon split. The column root_only_tp_left includes
+retained control pairs lost to core splits in Seq (there is no Seq root).
+All observed TP inside and guaranteed FP preserved, upper scores monotone.
+
+R161_limits: on Phy mean .824104, ceiling .834590 under current edge
+filters, .862712 on the entire proposal graph (before length, gap,
+score, copy margin and size/richness filters), .889666 with arbitrary
+added links respecting the above structural constraints. Even the second
+bound is below OF3-Phy .86896. This does not bound methods changing
+upstream evidence, family definition, permitted splits or tree policy.
+On OB, all proposals connect at most 118 additional TP; even arbitrary
+links leave >=15,990 of 16,842 missing. On TreeFam-A the gap between
+1,610 and 7,827 further bridge TP across the first two bounds motivates
+checking required path conflicts. Seq bounds much looser because any
+reachable split is allowed to eliminate all FP in the component.
+
+R162 jobs 107329-31. Exposure check on old RefOG split and SwissTrees
+duplication tiers. No claim these partitions are novel. Distance thirds
+use the frozen inferred species tree, not independent divergence estimates,
+and count raw positives. Ties at a boundary stay together; VGNC is too
+tied for a near/far contrast. Taxon omission deletes incident scoring rows
+with original weights/aliases still fixed, not leave-one-out inference.
+All 92 per-mode taxon deletions improve F1. Six Phy precision changes
+turn negative (1 OB, 2 Swiss, 3 TF), worst -0.00043744. Paired OB and
+Swiss precision intervals include zero in Phy; see R135_intervals.
+Connecting VGNC labels through shared protein IDs and FP in either arm
+gives 16,836 Phy components. Removing any one leaves dP >= 0.00005050
+(rounded) and dR >= 0.1018; this is a sensitivity check, not a CI.
+
+R163 CPU verification in progress. R164 jobs 107333-35: in the old OB
+validation half, dP -0.000869 Phy (128 TP in one RefOG, 20 FP in three),
+-0.002586 Seq (130 TP, 53 FP). All such errors due to complementary
+family joining. In SwissTrees low duplication, Phy gained 76 TP but lost
+8 in one family via root choice, sufficient to reduce pseudocount P by
+0.000353 despite zero new FP. Upper duplication loses one TP and three FP.
+In VGNC 2,393/2,449 added Phy TP came from isolated copy recovery (zero
+new FP), vs 20/676 in Three. In TreeFam-A that channel contributes
+1,223 TP/72 FP while rooting adds 113/2 and removes 82/28. Not uniform
+precision preservation outside the aggregate endpoint estimands.
