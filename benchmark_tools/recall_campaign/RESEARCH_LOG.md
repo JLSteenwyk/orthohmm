@@ -3046,3 +3046,72 @@ on identical partition and explicit pairs; otherwise keep original.
 Also test keeping the original partition and only adding explicit
 supported pairs contained in it. R169 unchanged. Development only;
 ~4 GiB budget in 761 GiB available.
+
+### R251-R261 | 08:18 UTC
+
+R251 107588 verified, 472 MiB input and provenance. R253 107606..609
+launched (one running). R254 and R258 follow after the audits. 760 GiB
+free. Never replace failed inputs or issue claims based on inactive
+contrasts. R253 first case (turnover_73262101) no eligible core markers.
+
+    sha=6da55f4b810619f20faded4b23be1385c0f74726b5c790b2d747b068377c55d8
+    # R253: --index 0..3 --sha $sha, frozen01, 4 phy cores with MCL_BIN
+    python copy_report.py --sha $sha
+    python separate_large.py R258-stress $sha
+    python other_reports.py R258 scores clusters --datasets stress
+
+R259 107599..601 full raw and rooted species trees reproduced. Three
+of eight altered root splits in Three, no split changes in OrthoBench.
+R260p 107602 all 18,458 Three reconciliations recomputed, 1,371,003
+pairs and final membership identical. R260 (107603,107610..611) replay
+control and all alternatives, including satellite constraints, guarded
+midpoints, then recompute recovery with the same HMM evidence. Count
+identical full candidate outcomes ahead of recovery. R261 jobs 107604,
+107612..13: apply a whole alternative and recompute recovery, or count
+votes per explicit within-source pair (raw reconciliations before
+recovery; only new calls inside the selected final partition). Votes
+from the 8 deletions only, no full control vote. Costs include replay,
+not the prior estimated trees.
+
+    python marker_resample.py d R259-d
+    python marker_reconcile.py three R260p-three --control
+    python marker_reconcile.py d R260-d
+    python marker_vote.py d R261-d
+
+### R262-R265 | signed sequence matching, prospective
+
+R135 Seq still has 14,201 VGNC false positives despite R090, with
+recall .95705. R022 and R201-3 used edges or components. Instead ask
+whether a single weak link hides two strong but inconsistent lineages.
+Center reciprocal HMM matches of a pair of taxa by subtracting uniform
+cross-copy support. Use one signed contrast per group, checking
+sensitivity to leaving out disjoint sets of taxon-pair observations and
+recurrence across taxa. Never require a guide tree for Seq. R262 form
+contrasts without labels; R263 quantify the split alone and in a
+factorial with the R186 winner_0.75_any bridge. Do not split a source
+used for a new bridge. Reject split-only proposals as sole improvements
+if mean recall is reduced. Require R169 for Seq and positive mean recall
+vs R135, dP and dF1 >=0 per endpoint. Apply the same strict simulation
+gates as R257 before considering a new locked challenge. If active in
+R264 and strictly passing, reserve 73262201..10 at 24 taxa paired,
+R172 settings without changing the R169 reserve. No tuning on YGOB.
+Existing transfer limitations stand. Expect <1 GiB for R262-264.
+
+### R266-268 | failure-only conditional test, prospective
+
+Triggered by first no_eligible_markers failure. Do not alter R253 or
+feed a known tree to recovery. The ordinary marker selector drops
+a family entirely if even one taxon has duplicates. R266 test omitting
+*all* representatives of duplicated taxa per family, retaining unique
+taxa with no attempt to guess the correct copy. Include a strict-only
+diagnostic. Rank by occupancy, then median length and family order.
+At most 200 markers with >=2 retained taxa. Each candidate counts as one
+source, as in R181; check minimum distinct-source cut of the connected
+taxon hypergraph, requiring >=3 even on any taxon bipartition. R267:
+on failed frozen inputs only, use the masked roster if it passes the
+gate, otherwise abstain. Same CLI as R253 except marker selection,
+MAFFT and FastTree LG, unchanged search and family assignment, inferred
+rooting. No reclassification. R268: require >=80% true unrooted splits
+per run to justify further consideration as in R181, report rooted
+clades, missingness, WP and WT under this conditional analysis only.
+No release without separate tests on new inputs. Budget <35 GiB.

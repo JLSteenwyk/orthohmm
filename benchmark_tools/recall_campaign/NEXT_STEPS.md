@@ -51,3 +51,6 @@ R255 copy_yeast.py requires R252 verified.
 R142 and R146 fresh exact, ledger at 5/8. R252 verified; R255 107595.
 R256-7 done. WT, W0 only R258 after R254. R259-261 prospective.
 R242 2/3 R248 2/3 await QfO. R251 generating 107588.
+R251 done target 6da55f4b. R253 107606..609, starting, first failure
+no markers. R254 then R258 with exact sha (see log). R255 running.
+R259-261 running/queued. R262-8 protocols in log. Disk 760 GiB.
