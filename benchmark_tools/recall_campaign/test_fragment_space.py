@@ -1,6 +1,16 @@
 import numpy as np
+import pytest
 
-from fragment_space import evidence,segments,trial
+from fragment_space import evidence,segments,trial,source
+
+
+def test_crossing_calls():
+    g = np.array([0,1,1])
+    calls = np.array([1,5])
+    assert source.crossing("phy",g,calls)==1
+    assert calls.tolist()==[1,5]
+    with pytest.raises(ValueError):
+        source.crossing("seq",g,calls)
 
 
 def test_coverage():

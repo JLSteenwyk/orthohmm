@@ -42,3 +42,6 @@ R179A started; optional B/C controls feasible pending measured A duration.
 R290 complete, R291 x32 and x64 running; R291b 107822 afterok. R281 QfO
 and R286 in progress. R298/9, R307/8 rejected. R304 supports fragment
 hypothesis, implement R309..311. R138 remains opt-in only.
+R281/286 complete negative. R309b/310 done. Next R311/312 terminal
+HMM pilot on R303; do not alter the R138 candidate. Watch R143, R179
+and R291. R291b 107822 pending after all shards. No claims from replay.

@@ -58,6 +58,15 @@ def pack(pairs,ids):
     return np.array(sorted(min(ids[x],ids[y])*len(ids)+max(ids[x],ids[y]) for x,y in pairs),np.int64)
 
 
+def crossing(mode,g,keys):
+    # Positive-paralogy calls may cross final phylogenetic groups (R176).
+    n = len(g)
+    outside = int(np.count_nonzero(g[keys//n]!=g[keys%n]))
+    if mode=="seq" and outside:
+        raise ValueError("Invalid sequence closure")
+    return outside
+
+
 def observation(root,prepared,context):
     start,_ = arm(root,context,"control","seq",prepared)
     cp = start/"out"/WORKING/"high_sensitivity_checkpoint"
@@ -89,8 +98,7 @@ def observation(root,prepared,context):
             raise ValueError("Supplement changed")
         g = groups(path,ids)
         keys = pack(pairs,ids)
-        if np.any(g[keys//len(sp)]!=g[keys%len(sp)]):
-            raise ValueError("Calls span groups")
+        crossing(mode,g,keys)
         arms[mode] = (g,keys)
     truth = pack(prepared[1]["ortholog_pairs"],ids)
     return start,names,sp,lengths,h,arms,truth,((x,y),extra[:2])

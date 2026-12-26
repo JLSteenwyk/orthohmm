@@ -4010,3 +4010,48 @@ Use --family_recovery evidence, not membership closure, for Phy.
 
     python fragment_space.py dev R309-dev  # failed on cross-root assertion
     python fragment_space.py d R310-d
+### R309b / R310 and R311-313 design | 11:00 UTC
+
+R309b 107836 corrected diagnostic. In 9 matched divergent Phy cases
+of 1,976 clean-correct relationships absent after shortening ONE
+endpoint, 1,950 span disjoint groups, 178 retain direct support;
+596 have a cross-group HMM leader; 591 have an uncontested or mutual
+high-margin leader but none *passing* the length filter; 1,820 are
+adjacent to a possible family profile. Of 281 losses after keeping
+opposite segments none has a direct hit, but 56 have group-level
+support. Intact loss also substantial, 115/768 length-only at link
+level. In Seq 0/1,459 of the one-truncated losses fit the length-only
+class. No assertion that relaxing the threshold recovers all of these.
+R310 107830..2 after R135, with no protection of split sources yet:
+564 Phy relationships with only the length filter unsatisfied (upper
++.004919 max mean if each individually free to join); 190 for mutual,
++.001216 only. Seq just 186 for +.002083; 19 for mutual. Nomination
+beyond leaders needed. R309b_space and R310_space. Jobs verified.
+
+    python fragment_space.py dev R309b-dev
+
+R311: run in clean and censored dev under both modes (including all
+matched successes) before expensive real testing. Rebuild weighted
+HMMs of observed groups with at least two species per R227b. Anchor
+families using up to two representative queries plus all singletons;
+nominate nonself families by HMM leaders and spaced, reduced-alphabet
+consensus words (collinear hits preferred). Select outside models
+with shorter:longer ratio between 1/3 and .90. Keep overlapping
+rivals for specificity. Test unlimited band vs 64 path scores;
+measure known-residue support on the shorter observation and whether
+a match is also near a terminus of the longer. Reciprocate with
+a single-sequence profile HMM vs consensus (corroboration, not
+independent significance). Verify path scores and deterministic
+coordinates, no mask visible to proposals. E-values are heuristics.
+R312: test one-hop disjoint family joins, preferably corroborated by
+both directions and without close competitors, including simple
+length-only control and no-terminal ablation. Preserve every native
+prior call, including R176. Keep R309 and R169 criteria unchanged.
+R313: for simulation-qualified rules only, real transfer and cost.
+Store supporting compact criteria, avoid large full matrices. Budget
+<2 GiB new storage in development, ~694 GiB free. No tuned references.
+### R281 / R286 finish | 11:02 UTC
+R281 107701..3, 7001/1718/3871 QfO/OB/Three trees. R286
+107710..12 0/12 point passes, best exact_open_all dMean -.003357
+precision losses OB and VGNC, min dP -.04773. No release. R309b
+and R310 finalized; 314 tests under R138 pass. No changes to R138.

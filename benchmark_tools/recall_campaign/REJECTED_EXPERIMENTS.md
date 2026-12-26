@@ -253,3 +253,5 @@ R299: 61/110 point, none can improve without precision failures;
 best all-source G2 context +.002818 mean with 195 FP added.
 R308: species-compatible partner exchange even at credit-maximizing
 per-family assignments has insufficient opportunity (<+.00038 mean).
+R286: nested branch placements supported by re-estimating actual
+trees still lose precision and mean F1 in all twelve policies.

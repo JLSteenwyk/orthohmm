@@ -82,6 +82,7 @@ def dev_one(root,inputs,mask):
         elif names!=previous[0] or not np.array_equal(truth,previous[1]) or set(arms)!=set(clean):
             raise ValueError("Not matched")
         for mode,(g,keys) in arms.items():
+            print(root.name,context,mode,"crossing",source.crossing(mode,g,keys),flush=True)
             assigned = contains(keys,truth)
             if context=="clean":
                 clean[mode] = assigned
