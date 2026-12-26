@@ -2486,3 +2486,76 @@ R222 confirmation_ledger.py will explicitly preserve both reported and
 observed counts. R140,141,145 audited so far; wait for all R159 and R160
 receipts before assembling joint records. R223 submitted 107501-03:
 427, 967 and 2844 unique intact-source contexts respectively.
+
+### R218c/d and R222-R225. Verification log, 06:32 UTC
+
+R218 OB and Three complete. QfO job 107469 timed out at 2105 s
+during the repeat H2 after all six first passes. Partial job not an
+eligible time. R218c 107510 used flow_shards.py qfo R218c-qfo
+--inflation 1.4 3, 6 physical cores. R218d 107511 flow_parity.py qfo
+R218d-qfo: checks completed MCL logs, node sets, parent boundaries,
+min-member labels, and compares all six independent sharded results
+including R218b at 2. Zero assignments changed at all inflations
+(82226 G, 81993 H). Preserve timeout evidence separately; R218 files
+cover ob,three only. For all 3 datasets at inflation 2 use R218b.
+
+R146 Three Kingdoms Seq completed (107316), R159-three 107319 passed.
+98111 singletons. Four independent projection receipts now verified.
+R224 107504..506: flow_compatibility.py d R224-d; compare loss of
+native calls, internal additions and root splits, apply vetoes and
+independent block, tree, margin and anchor evidence. Merge only
+endpoints of accepted evidence at group level; discard oversized whole
+components. No new pair from transitivity. R225 107507..509:
+flow_bounds.py d R225-d; sum numbers of blocks giving new positives
+only, negatives only, mixed, and the union over zero-extra-FP blocks.
+Upper sensitivities count additions only and omit overmergers. No
+claims about absence of unannotated errors or co-realizability; not
+inference.
+
+### R226-231. Prospective profile comparisons and controls
+
+R226 profile_capacity.py d R226-d, 107512..14: hierarchy of
+opportunities for *intact* R135 groups representing >=2 species each,
+<=200 genes and combined <=300. For disjoint taxa, an error-free
+pair oracle would permit an additional 94 OB, 275 Three, 169 VGNC,
+225 SwissTrees and 2012 TF true relations. Single-copy on both sides
+restricts these to 45, 10, 124, 41 and 1330 respectively. These counts
+are unchanged if all prior internal single-copy pairs must be present.
+Clade separation at the species LCA restricts even the unrestricted
+copy search to 0,54,10,174,437. Full-precision scoring includes
+unavailable positives in the denominator, including Swiss priors.
+
+R227: fit one HMM per eligible *root* rather than the Seq profiles of
+R091b/R092b. Include complete groups as competitors. Use species and
+Henikoff weighting so expansions of paralogs cannot alone dominate
+the profile. Old scorer imports in stress_cli redirected spawned
+workers to legacy software. Initial script SHA256
+11754a9bee6253db3386fca82516658c57e4312a83986a3d142a39127018d9dc;
+stopped only these invalid jobs 107515-16 and queued 107517. No
+output accepted. R227b, 107518-20, preserve launch path and assert
+builder and build identity in both parent and new child before
+profile building; independent probe passed. Run profile_bank.py d
+R227b-d with frozen01 and OMP_NUM_THREADS=1. Estimate <4 GiB,
+776 GiB free.
+
+R228: All-vs-all on R227b consensus with capped reduced alphabet
+seeds. Nominate up to four strongest collinear partners each within
+overlap and disjoint classes per word; retain competitors independent
+of possible taxon-coverage gains. No reference annotations.
+R229: compare aligned profile signals to the consensus-only control.
+Use local DP with affine gaps on profile columns. Approximate emissions
+reconstructed from the actual R138 half-bit integer column scores.
+Column log-sum odds concept: Soeding (2005), Bioinformatics 21:951-960,
+https://doi.org/10.1093/bioinformatics/bti125 . Not HHsearch or its
+calibration. Evaluate length coverage, low composition support, raw
+and within-library score contrasts, including reversed-target
+controls as diagnostics. Do not call these E-values.
+R230: quantify conditional ceiling and loss from nomination/pruning,
+including restricted confirmations by a distinct signal; examine
+costs. R231: join mutually supported intact groups only. Keep
+cross-pair inference separate from co-membership; restrict any
+new native calls to compatible species-supported events or explicitly
+assessed single-copy joins. Screen with fixed R169 gates. Keep
+overlapping groups as competitors, not disjoint joins. Branch for
+deeper phylogenetic assessment only if recoverable opportunity
+justifies work. No selection on confirmation. 5 GiB auxiliary budget.

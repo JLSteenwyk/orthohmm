@@ -17,6 +17,9 @@ Monitor Slurm and CI. Use observed singleton counts from partition.
 
 Research: R169-217 complete; R170, R186 and R211 rejected during
 further stress/transfer evaluation. No re-selection. R218u, R218b and
-R219-20 complete. Monitor R218 qfo 107469, verify sharded labels.
+R219-20 complete. R218 QfO timeout; R218c/d completed exact.
 R221b/c passed; R223 107501-03 new family contexts; next R224
 compatibility and R225 capacity per preregistration. Read log.
+R146 R159-three verified. R224, R225 pending QfO afterok. R226 limits
+reported. R227b running with worker identity checked after R227 import
+issue. Implement R228-231 per log. Preserve scripts used by live jobs.

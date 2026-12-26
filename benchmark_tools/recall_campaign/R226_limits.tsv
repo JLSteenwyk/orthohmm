@@ -1,0 +1,121 @@
+dataset	endpoint	scope	domain	kind	fn	n	max_recall	max_gain
+ob	OrthoBench	both	disjoint	all	16842	94	0.6919458820843265	0.003119943390569424
+ob	OrthoBench	both	disjoint	two_copy	16842	87	0.6918139559629545	0.0030305476463381442
+ob	OrthoBench	both	disjoint	simple	16842	45	0.6895230132006254	0.0014761175140591831
+ob	OrthoBench	both	disjoint	complete	16842	45	0.6895230132006254	0.0014761175140591831
+ob	OrthoBench	both	sisters	all	16842	0	0.6873527516156951	0.0
+ob	OrthoBench	both	sisters	two_copy	16842	0	0.6873527516156951	0.0
+ob	OrthoBench	both	sisters	simple	16842	0	0.6873527516156951	0.0
+ob	OrthoBench	both	sisters	complete	16842	0	0.6873527516156951	0.0
+ob	OrthoBench	both	overlap	all	16842	13441	0.8936931877472379	0.12633905924204547
+ob	OrthoBench	both	overlap	two_copy	16842	1585	0.7249505962595907	0.025089822087318914
+ob	OrthoBench	both	overlap	simple	16842	346	0.6956640396192335	0.005634191257691157
+ob	OrthoBench	both	overlap	complete	16842	346	0.6956640396192335	0.005634191257691157
+ob	OrthoBench	one_or_more	disjoint	all	16842	1132	0.7304201315652841	0.028656265345730736
+ob	OrthoBench	one_or_more	disjoint	two_copy	16842	536	0.7138164558939916	0.017765144030642888
+ob	OrthoBench	one_or_more	disjoint	simple	16842	310	0.7032120120609135	0.010707201118645426
+ob	OrthoBench	one_or_more	disjoint	complete	16842	310	0.7032120120609135	0.010707201118645426
+ob	OrthoBench	one_or_more	sisters	all	16842	643	0.7079574266674986	0.013875528718119923
+ob	OrthoBench	one_or_more	sisters	two_copy	16842	255	0.6971722790271095	0.006651192784262738
+ob	OrthoBench	one_or_more	sisters	simple	16842	165	0.6947693744127839	0.005030136265364082
+ob	OrthoBench	one_or_more	sisters	complete	16842	165	0.6947693744127839	0.005030136265364082
+ob	OrthoBench	one_or_more	overlap	all	16842	15235	0.938617896743305	0.15054033862133587
+ob	OrthoBench	one_or_more	overlap	two_copy	16842	1879	0.737105856872848	0.0329876869448823
+ob	OrthoBench	one_or_more	overlap	simple	16842	453	0.701028234072152	0.00924372688688091
+ob	OrthoBench	one_or_more	overlap	complete	16842	453	0.701028234072152	0.00924372688688091
+three	Three Kingdoms	both	disjoint	all	991	275	0.9026115342763874	0.0210804602317608
+three	Three Kingdoms	both	disjoint	two_copy	991	76	0.875544069640914	0.005909950436609468
+three	Three Kingdoms	both	disjoint	simple	991	10	0.8665669205658324	0.0007813650016147422
+three	Three Kingdoms	both	disjoint	complete	991	10	0.8665669205658324	0.0007813650016147422
+three	Three Kingdoms	both	sisters	all	991	54	0.8725516866158868	0.0042058856942440714
+three	Three Kingdoms	both	sisters	two_copy	991	16	0.8673830250272034	0.0012496376332911119
+three	Three Kingdoms	both	sisters	simple	991	0	0.8652067464635473	0.0
+three	Three Kingdoms	both	sisters	complete	991	0	0.8652067464635473	0.0
+three	Three Kingdoms	both	overlap	all	991	153	0.8860174102285092	0.011831593850608058
+three	Three Kingdoms	both	overlap	two_copy	991	6	0.8660228509249184	0.000468955692856321
+three	Three Kingdoms	both	overlap	simple	991	6	0.8660228509249184	0.000468955692856321
+three	Three Kingdoms	both	overlap	complete	991	6	0.8660228509249184	0.000468955692856321
+three	Three Kingdoms	one_or_more	disjoint	all	991	778	0.9710282916213275	0.05756841316368522
+three	Three Kingdoms	one_or_more	disjoint	two_copy	991	236	0.8973068552774756	0.018141447934973853
+three	Three Kingdoms	one_or_more	disjoint	simple	991	73	0.8751360174102285	0.005677898229744627
+three	Three Kingdoms	one_or_more	disjoint	complete	991	73	0.8751360174102285	0.005677898229744627
+three	Three Kingdoms	one_or_more	sisters	all	991	112	0.8804406964091404	0.00868672155314143
+three	Three Kingdoms	one_or_more	sisters	two_copy	991	50	0.8720076169749728	0.003895470434192694
+three	Three Kingdoms	one_or_more	sisters	simple	991	17	0.8675190424374319	0.001327643281804125
+three	Three Kingdoms	one_or_more	sisters	complete	991	17	0.8675190424374319	0.001327643281804125
+three	Three Kingdoms	one_or_more	overlap	all	991	166	0.8877856365614799	0.012824868781961096
+three	Three Kingdoms	one_or_more	overlap	two_copy	991	7	0.8661588683351469	0.0005470750978142647
+three	Three Kingdoms	one_or_more	overlap	simple	991	6	0.8660228509249184	0.000468955692856321
+three	Three Kingdoms	one_or_more	overlap	complete	991	6	0.8660228509249184	0.000468955692856321
+qfo	VGNC	both	disjoint	all	1817	169	0.9311439792763433	0.0038006168702833243
+qfo	VGNC	both	disjoint	two_copy	1817	152	0.9304336926548007	0.003419563680410076
+qfo	VGNC	both	disjoint	simple	1817	124	0.9292638088075541	0.0027913351876933667
+qfo	VGNC	both	disjoint	complete	1817	124	0.9292638088075541	0.0027913351876933667
+qfo	VGNC	both	sisters	all	1817	10	0.9245007102866215	0.00022566465596218777
+qfo	VGNC	both	sisters	two_copy	1817	8	0.9244171471546754	0.00018053956170860364
+qfo	VGNC	both	sisters	simple	1817	6	0.9243335840227291	0.00013541054949606224
+qfo	VGNC	both	sisters	complete	1817	6	0.9243335840227291	0.00013541054949606224
+qfo	VGNC	both	overlap	all	1817	307	0.9369098353806301	0.006883532641420498
+qfo	VGNC	both	overlap	two_copy	1817	63	0.9267151332831954	0.0014200538114439443
+qfo	VGNC	both	overlap	simple	1817	39	0.9257123756998412	0.0008795385571295222
+qfo	VGNC	both	overlap	complete	1817	39	0.9257123756998412	0.0008795385571295222
+qfo	VGNC	one_or_more	disjoint	all	1817	669	0.9520347622628896	0.014884077369397675
+qfo	VGNC	one_or_more	disjoint	two_copy	1817	624	0.9501545917941004	0.013896287217045944
+qfo	VGNC	one_or_more	disjoint	simple	1817	574	0.9480655134954458	0.012796506942737929
+qfo	VGNC	one_or_more	disjoint	complete	1817	574	0.9480655134954458	0.012796506942737929
+qfo	VGNC	one_or_more	sisters	all	1817	90	0.9278432355644689	0.0020274615467616997
+qfo	VGNC	one_or_more	sisters	two_copy	1817	86	0.9276761093005765	0.00193752006252923
+qfo	VGNC	one_or_more	sisters	simple	1817	82	0.9275089830366842	0.0018475629857885867
+qfo	VGNC	one_or_more	sisters	complete	1817	82	0.9275089830366842	0.0018475629857885867
+qfo	VGNC	one_or_more	overlap	all	1817	432	0.9421325311272667	0.009660233334058521
+qfo	VGNC	one_or_more	overlap	two_copy	1817	116	0.9289295562797694	0.0026117014067159605
+qfo	VGNC	one_or_more	overlap	simple	1817	79	0.9273836383387649	0.0017800849432104693
+qfo	VGNC	one_or_more	overlap	complete	1817	79	0.9273836383387649	0.0017800849432104693
+qfo	SwissTrees	both	disjoint	all	987	225	0.78028062	0.026061679923873426
+qfo	SwissTrees	both	disjoint	two_copy	987	41	0.74629945	0.0029610609679611155
+qfo	SwissTrees	both	disjoint	simple	987	41	0.74629945	0.0029610609679611155
+qfo	SwissTrees	both	disjoint	complete	987	41	0.74629945	0.0029610609679611155
+qfo	SwissTrees	both	sisters	all	987	174	0.77463278	0.022581989791337298
+qfo	SwissTrees	both	sisters	two_copy	987	21	0.74407722	0.0015233473556869326
+qfo	SwissTrees	both	sisters	simple	987	21	0.74407722	0.0015233473556869326
+qfo	SwissTrees	both	sisters	complete	987	21	0.74407722	0.0015233473556869326
+qfo	SwissTrees	both	overlap	all	987	190	0.78010476	0.024430764199215416
+qfo	SwissTrees	both	overlap	two_copy	987	0	0.74174389	0.0
+qfo	SwissTrees	both	overlap	simple	987	0	0.74174389	0.0
+qfo	SwissTrees	both	overlap	complete	987	0	0.74174389	0.0
+qfo	SwissTrees	one_or_more	disjoint	all	987	543	0.86219455	0.07548132241444117
+qfo	SwissTrees	one_or_more	disjoint	two_copy	987	161	0.78133788	0.0254124778651873
+qfo	SwissTrees	one_or_more	disjoint	simple	987	101	0.75296611	0.007221111268782998
+qfo	SwissTrees	one_or_more	disjoint	complete	987	101	0.75296611	0.007221111268782998
+qfo	SwissTrees	one_or_more	sisters	all	987	370	0.82072639	0.05077321437424742
+qfo	SwissTrees	one_or_more	sisters	two_copy	987	108	0.76979049	0.018009804477387203
+qfo	SwissTrees	one_or_more	sisters	simple	987	75	0.75007722	0.0053833634746210945
+qfo	SwissTrees	one_or_more	sisters	complete	987	75	0.75007722	0.0053833634746210945
+qfo	SwissTrees	one_or_more	overlap	all	987	310	0.79764637	0.03516103852932484
+qfo	SwissTrees	one_or_more	overlap	two_copy	987	3	0.74389379	0.0014481780424461244
+qfo	SwissTrees	one_or_more	overlap	simple	987	0	0.74174389	0.0
+qfo	SwissTrees	one_or_more	overlap	complete	987	0	0.74174389	0.0
+qfo	TreeFam-A	both	disjoint	all	22186	2012	0.53667386	0.04007800985227783
+qfo	TreeFam-A	both	disjoint	two_copy	22186	1484	0.52454875	0.02979247522508377
+qfo	TreeFam-A	both	disjoint	simple	22186	1330	0.52101226	0.026762054410852554
+qfo	TreeFam-A	both	disjoint	complete	22186	1330	0.52101226	0.026762054410852554
+qfo	TreeFam-A	both	sisters	all	22186	437	0.50050521	0.008911786175694991
+qfo	TreeFam-A	both	sisters	two_copy	22186	368	0.49892068	0.007512486898141768
+qfo	TreeFam-A	both	sisters	simple	22186	358	0.49869104	0.007309449222942965
+qfo	TreeFam-A	both	sisters	complete	22186	358	0.49869104	0.007309449222942965
+qfo	TreeFam-A	both	overlap	all	22186	6981	0.65078308	0.1295645306184744
+qfo	TreeFam-A	both	overlap	two_copy	22186	1175	0.51745281	0.02369788575132492
+qfo	TreeFam-A	both	overlap	simple	22186	597	0.50417949	0.01214535179094478
+qfo	TreeFam-A	both	overlap	complete	22186	597	0.50417949	0.01214535179094478
+qfo	TreeFam-A	one_or_more	disjoint	all	22186	7466	0.66192073	0.13764872117624827
+qfo	TreeFam-A	one_or_more	disjoint	two_copy	22186	6227	0.63346806	0.1167803584502638
+qfo	TreeFam-A	one_or_more	disjoint	simple	22186	5783	0.62327194	0.10912629217446146
+qfo	TreeFam-A	one_or_more	disjoint	complete	22186	5783	0.62327194	0.10912629217446146
+qfo	TreeFam-A	one_or_more	sisters	all	22186	3746	0.57649382	0.07275804146330778
+qfo	TreeFam-A	one_or_more	sisters	two_copy	22186	3600	0.57314105	0.07006939769104159
+qfo	TreeFam-A	one_or_more	sisters	simple	22186	3566	0.57236026	0.06944164591609148
+qfo	TreeFam-A	one_or_more	sisters	complete	22186	3566	0.57236026	0.06944164591609148
+qfo	TreeFam-A	one_or_more	overlap	all	22186	8195	0.67866165	0.14960065473756723
+qfo	TreeFam-A	one_or_more	overlap	two_copy	22186	1566	0.52643182	0.03140042922964803
+qfo	TreeFam-A	one_or_more	overlap	simple	22186	826	0.5094383	0.016746370820229783
+qfo	TreeFam-A	one_or_more	overlap	complete	22186	826	0.5094383	0.016746370820229783
