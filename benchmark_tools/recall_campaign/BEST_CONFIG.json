@@ -1,5 +1,5 @@
 {
-  "state": "selected_for_confirmation",
+  "state": "frozen_confirmation_running",
   "screen_leaders": {
     "cost_checkpoint": "R069-stable",
     "dual_search": "R077-dual",
@@ -13,7 +13,9 @@
     "add": [
       "--family_recovery"
     ],
-    "recheck_sha256": "86ef162932d9c00e136d21e39b1608f135e0c6f4ef717e0c5351fd63182d9c4b"
+    "recheck_sha256": "86ef162932d9c00e136d21e39b1608f135e0c6f4ef717e0c5351fd63182d9c4b",
+    "freeze_sha256": "912df5cb4d4bf34f69f21016811f998a4ee51a1a4e03629fa8c0c4539b4de204",
+    "freeze_protocol": "31c3aa128a56f9acc4f6bc96156f9b958326f494"
   },
   "app": "e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb",
   "research_parent": "44d8e6f5b29ffd4018b5fb1b822b5ee12ddce004",

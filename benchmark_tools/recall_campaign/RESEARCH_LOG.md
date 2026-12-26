@@ -1058,3 +1058,70 @@ Reserve R147-R152 for final/large generation and paired runs.
 
     ORTHOHMM_CPU_TARGET=native python setup.py -q build_py --build-lib $REC/frozen01
     python build_receipt.py frozen01 frozen01.json --status frozen
+
+## R139-155. Independent execution started at 02:22 UTC
+
+R138 receipt in R138_frozen.json (SHA256 912df5cb4d4bf34f69f21016811f998a4ee51a1a4e03629fa8c0c4539b4de204).
+The old control remains e5c44d89. Protocol 31c3aa12; application 967f2b39.
+Keep the native and compiler receipts, stage outputs, source digests,
+per-case inputs, truth, logs and predictions under REC. For a rerun on
+another machine, rebuild and version a new receipt rather than relabel
+a different build. CUDA is not used. Frozen binary hashes can depend
+on compiler and CPU. Resource comparisons are not based on simulated
+runs. 854 GiB free at 02:30 UTC. Keep both successful and failed trials.
+
+R139: 107284 at 32 physical, 128 GiB, local Slurm, dedicated timing
+boundary, fresh QfO-Phy first. Other studies can run on the host.
+R140/141: 107294/97 independent YGOB, 8p, new non-timing runs.
+Accuracy-only runs use separate Slurm allocations and clean caches and
+are never pooled with matched timings. Verify full input manifests,
+native backend, output partition, pairs and absence of reused trees.
+Files under REC/production and REC/confirmation, respectively. Commands:
+
+    python fresh_cli.py qfo phy R139-qfo-phy --receipt frozen01.json --freeze-sha $FREEZE
+    python accuracy_cli.py ygob phy R140-ygob-phy --freeze $FREEZE
+    python accuracy_cli.py ygob seq R141-ygob-seq --freeze $FREEZE
+
+Here FREEZE=digest(REC/frozen01.json) as above. Each launch is a fresh
+process in a one-task allocation, physical CPUs (nomultithread). Use exec
+without a time wrapper for fresh_cli; other jobs use /usr/bin/time -v.
+Use production PIN path from R000, not the app bundled in this checkout.
+
+R147/148: 107285/86. Fresh variable length realizations with ten seeds,
+seven conditions. The related histories are paired, not 70 independent
+replicates. In a separate extension use five other seeds at 16 taxa,
+baseline and turnover. Only selected prefixes/conditions are executed,
+not every row in the intermediate generator template. 80/80 distinct
+case manifests verified. See confirmation_design, confirmation_proteomes
+and confirmation_generation. R149/150: blocks of 14 cases, control vs
+frozen. R151/152: blocks of five, 16-taxon extension. Both four cores.
+Failures including missing connected species markers are reported.
+
+    # generator jobs use ../zombi_env_v1/bin/python, 4 physical CPUs
+    python reserve_panel.py final --freeze $REC/frozen01.json
+    python reserve_panel.py additional_large --freeze $REC/frozen01.json
+    # R000 environment
+    python confirmation_design.py
+    # STAGE=final, SEEDSHA=d38d85e8892ae52e9525c07524df55e0b79d6be4c7b8e6afe83efdd7aa745a9d
+    # STAGE=additional_large, SEEDSHA=07283470fe0aa4492e2632040e975548d42a86d5b03abdd82f27821ad9bfadd5
+    python sim_cli.py R149p0-final --stage $STAGE --manifest $REC/simulation/$STAGE/verified.json --sha $SEEDSHA --start 0 --end 14
+    # replicate with R150 plus --build $REC/frozen01 --freeze $REC/frozen01.json
+    # repeat [14,28),[28,42),[42,56),[56,70), update p0 to p14, etc.
+    # similarly R151p0-additional_large and R152p0-additional_large [0,5),[5,10)
+
+R153-155: 107291/98/99. Official Nextflow/Singularity QfO offline
+scoring jobs (8 physical CPUs, 112 GiB, separate serial chain). Reuse
+the canonical Phy native scoring identity already confirmed in R002.
+For the locked Seq control and treatment use cross-species closure. For
+the locked Phy treatment use the entire native set, including the
+approved complementary predictions, not a clique. Convert unique gene IDs
+to accessions only after confirming injectivity. Require zero mapping
+loss. The assessments use the verified, reconstructed predictions to
+overlap scoring with the expensive fresh inferences. For final claims
+require an identical fresh set (gene-indexed group partition equivalence
+or identical sorted pair vectors); not a second independent evaluation.
+Report GO/EC/FAS separately; FAS subsampling not user seeded.
+
+    python official_recall.py seq control R153 --freeze $FREEZE
+    python official_recall.py seq candidate R154 --freeze $FREEZE
+    python official_recall.py phy candidate R155 --freeze $FREEZE
