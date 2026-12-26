@@ -8209,3 +8209,125 @@ R179 C running. No interim scores used to select R540.
     # R540 protocol; see earlier command for native build
     python build_receipt.py release01 release01.json --status frozen
     python release_check.py lock release01.json
+
+### 22:12 UTC. R540 freeze. R525 and initial R543..546 design
+
+R540 app f9409c9d, research d51acf7f. Frozen release01 receipt
+3b3f56cbefc1550a429d51b9dc00350baddb325aacd3cf9e0b070dd71e41f181.
+Plan SHA 77e9e7e51d0ef752d64bdb3f4e872cd050554023f469f42bb1497bdd20b2cc54.
+R541 submitted afterok 108115, sequential A..H 109030/31,
+109033/34,109036/37,109039/40; R542 checks 109032/35/38/41
+after respective pairs. Each CLI uses fresh_cli.py as R139 but
+--receipt release01.json --freeze-sha (above); audits use
+release_check.py check D R542-D (plan SHA). Fixed method, CPU
+only. ~447 GiB free. No additional timing replicates.
+
+R525 108981..3 R524b calibrated graph contains 13736 missed
+TreeFam-A relations (R524a 12050); treating membership as orthology
+adds 14127 FP there, 591560 VGNC. The prior candidate partition
+contains only 3256 missed TreeFam-A. Even under a 1000 gene cap
+R524b has up to 6112 available with both prior roots intact. A
+looser partition is not a solution by itself. The high group
+closure false positives motivate testing *multi-root* reconciliation
+with competition from other copies, not direct transfer of group
+closure. Neither graph used OF search scores, MCL labels
+from other tools or trees. OF3 MCL is a separate capacity control.
+
+R543 select *new* contexts using only HMM results from R524b and
+the frozen R135 assignments. Exclude any context already equal to
+an original candidate or pre-refinement family. Require repeated
+species and two or more distinct species among intact sources,
+at least two complete R135 roots in the new context; other genes
+can inform the tree but not enter new assignments. Split into
+3..200 and 201..1000 genes. Measure favorable TP-only ceiling on
+potential additions between *different* intact roots per stratum
+and union (including a diagnostic of agreement with R524a).
+Compare to the R169 hurdle. R544 independent pilot based only on
+median by cost proxy in 24 equal-count bins in each size class;
+prepare all attainable contexts if scientifically justified and
+feasible. No relabeling of endpoint data or selection by family.
+Original frozen Phy guide, FAMSA, FastTree LG and original tree
+pipeline with protected midpoint. No claims of default eligibility
+without timing and held-out simulation validation. Reserve seeds
+untouched. Budget 20 GiB in addition to R541.
+
+R545: require intact sources map to a single new reconciled root,
+use a separate check of whether the tree retained the source's
+old pair calls. Record split and unresolved cases as well. R546
+score additions only from those new trees with original within-root
+pairs preserved. Assess confirmation in both HMM graphs and
+high-confidence native assignments separately. Scope from label-
+blind evidence; no reference-guided exception. Different from
+the two-root challenge R528, original pre-parent R349 and local
+secondary MCL limited to fragments in R219/R223/R298.
+
+### 22:21 UTC. R543..544b and preregistration of context comparison
+
+R543 109042..44 QfO, Three, OB verified inputs from R524a/b and
+R135. The optimistic TP-only envelope across *distinct*, intact
+roots is +.00355353 for 3..200, +.0221045 for 201..1000, +.0254601
+combined (max .8495640 if every scorable addition were correct and
+no prior prediction lost). Of 5729 TreeFam-A missed calls, 5402
+are large, in 43 contexts. Maximum counts 41/408/1/5729/110 for
+OB/VGNC/Swiss/TreeFam-A/Three. Thus both bins have sufficient
+opportunity to justify a screen, neither alone can reach the
+aggregate goal. >1000 separate stratum +.0163318 but only 26
+contexts (124646 proteins), 901e9 quadratic residue work units on
+QfO compared with 25.7e9 within-cap. Not a speed claim.
+
+R544a 109045..7 JSON rejected numpy int32 stratum index before
+inference. Retain failures, cast only those IDs to Python int and
+test JSON round trip. R544b 109048..50 same roster (QfO 48 trees
+11094 genes, Three 48 9367, OB 43 7333); 27,794 total. R545 re-read
+every alignment/raw tree digest and re-evaluate both roots; native
+reference and protected reference-or-midpoint, same group identity.
+Record all calls, split old roots, prior native containment. No
+transfer set used. Assess cost before dispatching complement.
+
+R546 protocols, specified before examining any scores from the tree
+reconstructions. Apply each policy across all datasets and compare
+to the unchanged R135 member labels and pair list, never use the
+conditional partition itself as a prediction. Candidate edges only
+between distinct, intact old R135 sources in a *single* new tree
+root. Keep all existing native pairs. Arm names combine:
+
+- small, large, combined, as above;
+- intact or protected (each old source retains every one of its
+  native calls in both tree decisions; zero calls vacuously pass);
+- protected rooting, intersection of both decisions or high in both;
+- no further requirement, raw (both sources assigned intact to
+  the same uncalibrated R524a context), one or both directional
+  HMM hits leading for the target species (positive and beating
+  their runner by >=15% of score as in earlier R138 evidence),
+  raw and one, raw and both; or the R526 mutually top external
+  partner relation (either layer before size filtering). Use the
+  verified R201 primary + targeted HMM leaders.
+
+126 arms. Merge only the connected components of qualifying native
+links, never close the native pair set. R169, cost and validation
+criteria unchanged. No inference on held-out data for a screen.
+
+### 22:25 UTC. R515b and R540..546 reproduction
+
+R515b 109014 complete 2510.81 elapsed s, 8260.05 CPU s in the
+4-core diagnostic, all 16 batches. No inference about the cause
+of the earlier crash. R517 original-guide swap in progress. R544a
+failure accounting from GNU time via tree_qa.resources, retained
+input failure logs. R544b trees under way; 15 context tests pass.
+Analysis for small, large and combined applies across all datasets,
+including where no new scored calls are attainable. Same frozen01
+environment for each step (D=ob, three, qfo), no repeats of the
+pilot in the completion sample.
+
+    python context_scope.py D R543-D
+    python other_reports.py R543 census bounds
+    python context_tree.py D R544b-D pilot
+    # Conditional on costs
+    python context_tree.py D R544c-D rest
+    python context_evidence.py D R545-D R544c
+    python context_score.py D R546-D
+    python followup.py R546
+
+For R544b,c use other_reports.py LABEL work counts. R545 counts.
+Use fresh output names on replication and bind their receipts.
+The R540 freeze and R541 ordering are independent of R543..546.
