@@ -7136,3 +7136,63 @@ exposed 105 histories, R169 and R477 gates before escalation. If
 there is no measurable support or useful headroom, report the
 diagnostic bound instead. Do not use the R464 or R485 outcomes
 to rank rules. R138 remains frozen.
+
+### R490 contract, 19:21 UTC, after R489 and before simulation scores
+
+R489 gives 7 real point and effect passes; one unaltered dual-0.75
+parent plus six veto variants with identical five reported F1s.
+Evaluate all 58 on paired exposed R034/R102, require correct native
+R187c controls and complete pairing on all 98 successes of 105.
+R169 plus R477: require R135, historic and e5c P/F protection and
+mean F gain >=.002, actual new links and at least one changed call vs
+that policy's unguarded parent on **each** of dev and validation, and
+nonnegative mean dP/dR/dF vs R135 in each stage by condition. Do
+not repromote a known failure by changing its name. Prefer larger
+mean then better minimum condition dP then lexical ID. Count net
+and gross effects (a veto may withdraw true and false calls).
+No new validation data used to choose policy. Estimated <16 MiB,
+482 GiB available. New scientific findings here are post-freeze;
+no selection on R158, R466 or R486.
+
+### 19:28 UTC. R488-490b decision and R491 diagnostic
+
+R488 rescored 10283 OB, 35280 Three, 1034405 QfO undirected
+pairs in both directions. All 2252,19626,236318 overlapping
+directional scores and E values equal R190. Only 73/1686,
+209/4341,3677/23200 retained complementary source pairs
+informative respectively. For R186 dual-0.75: 6/350,
+32/621,446/2198. R489: 20/58 real point passes. 7 with
+dF mean >=.002, all dual-0.75. Unguarded dMean +.004360;
+6 veto variants .004335 each. No further real gain.
+R490 108857 assertion failure after 15.02 s (15.23+2.76 CPU,
+359428 KiB); log sha256
+900afc41d4d670ffc9a3a4ac860c536f0f79baa09a8767e73567f14f4d00dc41.
+An unconditional within-group pair assertion is invalid (R176);
+dev turnover 20261105 includes 16/2916 native cross-group
+pairs before and after midpoint and before new proposals.
+R490b instead enforces exact cross-group set equality with
+R135 in each case and accounts for all TP/FP changes. No filter.
+R490b: 98/105 eligible, 344 pre-existing cross-group calls, exact
+controls R187c. Only 9/619 disjoint proposed pairs vote for dual.
+Two opposed-majority vetoes do not change the parent at all.
+Four others change 6..58 development calls. Zero validation edits
+by all six. 5299 TP 51 FP for parent; strong_any drops 30 TP and
+6 FP, all_any drops 52 TP and 6 FP. Even the best minimum
+condition dP is negative among these. None passes R490.
+569 tests passed. R490b readback uses frozen01 for imports.
+
+    python guide_quartet.py D R488-D
+    python other_reports.py R488 support --datasets ob three qfo
+    python guide_screen.py D R489-D
+    python followup.py R489
+    python guide_standard.py R490b-dev
+    python quartet_review.py
+
+R491 (retrospective attribution, no intervention selection):
+partition R484 added hmm_complement TP and FP by quartet
+identifiability on inferred vs true species guide, abstention
+vs conflicts using exactly R488. Distinguish not enough taxa,
+no within-source native pairs, concordant topological partition,
+unresolved signal, conflict. No changes on transfers. Use known
+histories only for assessment; verify exact per-case native
+accounting against R484. Budget <100 MiB at 482 GiB free.

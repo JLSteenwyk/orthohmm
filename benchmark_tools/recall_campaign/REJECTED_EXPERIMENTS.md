@@ -378,3 +378,10 @@ Highest protected conditional gain .001110 requires expensive IQ-TREE.
 R466: both sizes fail for A+L, 100 of 104 new native errors across
 ancestral copies. Even R138 itself loses precision in accelerated
 duplicated histories despite better recall and F1; no default.
+
+R488-490b reject. Within-source crossed-species HMM quartets
+are too often uninformative (9/619 potential dual bridges on
+the simulations). Six effect-eligible vetoes do not alter the
+parent in validation. The two stronger any-opposition vetoes
+each remove six errors but also lose 30 or 52 TP in development.
+Zero eligible rules across the 58 paired settings.

@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 19:14 UTC
+Updated 2026-12-26 19:28 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -48,7 +48,8 @@ Updated 2026-12-26 19:14 UTC
   R485 complete. R486 108839..846 x24p0..7 queued or active.
   Collect R486 attempts, then order_review.py R487-order with 1p.
   Collect attempts,scores,contrasts,intervals. Evaluation only.
-  R488-490 new four-species score protocol in log, no transfer tuning.
+  R488-490b fail on exposed paired simulations. R491 evaluate only,
+  follow protocol in log; 569 tests passed.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and
