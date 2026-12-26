@@ -14,4 +14,4 @@ R153 completed. R175 seq,phy depend on R154-155; link after R159/160. R177b reje
 R179_plan committed. Run after R139, fresh_cli.py per protocol.
 No tuning on confirmation or default change. No manuscript changes until
 independent validation. Log contains protocols. Retain artifacts.
-R183c rejected. R184b done; R185 done/R186 live QfO. R187c done. R188 done; R189 107400 after 107393. R190-192 QfO only left; R191 done. R193b verified; R194 rejected. R195 block competition next. R154 official verified, R155 live. 107316 now after 107299. R145/R159-ob validated. R179 paired_timing readback prototyped.
+R183c rejected; R184b-195b complete; 195 superseded. R186 Seq only winner_0.75_any clears prospective development criteria for challenge, no Phy. R196b/R197/R198 completed. R199 YGOB for locked Seq winner next, then R200 cost. No tuning on stress or YGOB. R154 official verified, R155 live. 107316 after 107299. R145/R159-ob verified. R179 paired_timing readback prototyped.

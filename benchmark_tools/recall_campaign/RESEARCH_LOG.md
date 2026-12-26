@@ -1906,3 +1906,106 @@ R185 QfO verified at 04:44 UTC: 17,206,692 queries,
 either primary or R053, previously seen scores exact. 7,941.75 CPU
 seconds whole job (shared load; 1,688.71 wall in search). Summarize via
 spaced_report.search("R185"). R186 QfO running.
+
+### QfO screens and R195 (04:47 UTC)
+
+R186 end-to-end **projection** on development panel, not a new CLI.
+QfO 107393. Against R135 plus the original guards, 7/36 Seq meet real
+and exposed simulation checks, 4 exceed the .002 improvement rule.
+Top winner_0.75_any .751222684 to .757445392: added TP/FP (raw counts)
+145/16 OB, 2/0 VGNC, 79/0 SwissTrees, 66/9 TreeFam-A and 259/0 Three.
+Dev simulations +6304/115; exposed validation +2309/8; one negative dP
+dev seed. R186 Phy 8/36 pass the real points but none all guards.
+R189 QfO 107400: 4/45 Phy survive both point and simulation gates,
+best winner_0.75_any:placed dMean .001876, below .002. R190 107403
+QfO 2,097,742 HMM directions; additional 625,448 significant. R192
+QfO 107407: 17 Seq survive including original, 16 exceed .002; none
+improves on the original. 2 Phy pass with best dMean .001271, below
+.002. No default or R138 change.
+
+R195 107411: among species-compatible blocks, 21 VGNC errors in 3
+of 17,513 events and 150 TF errors in 23. Contradictory external
+leaders in 11,048 events include 135 TF FP but would discard 810 TP.
+Only four of 36 rules pass precision, none gain >=.002. The optimistic
+no-FP statistic removes *entire* error-bearing blocks across these
+QfO references; only a diagnostic; true error rates outside coverage
+are unknown. R195_screen holds OB and Three unchanged for QfO triage.
+Use scripts in bbd5757a plus block_veto.py:
+
+    python spaced_report.py
+    python lineage_report.py
+    python joined_report.py
+    python block_veto.py qfo R195-qfo R193b
+    python other_reports.py R195 risk --datasets qfo
+    python followup.py R195 --pairs-only
+
+### R196-198 prospective: one standing sequence challenger
+
+Lock only R186 winner_0.75_any on top of frozen R138 Seq. R196 generate
+73261801..10, paired normal/accelerated, 16 taxa D20 L16 (R172 settings)
+in a new folder. R197 run fresh Seq on each, verify R138 before overlay;
+R198 require positive mean recall and F1 change and mean precision
+nondecreasing per challenge condition vs R138. Inspect all negative
+dP seeds and reject a seed dF below -.005. No tuning or alternative
+policy selection on this challenge. Require real-data transfer, time
+and memory investigation and a new untouched confirmation before a
+production claim. Investigate +10% time/RAM and prioritize CPU cost
+reduction. This is independent validation of an exploratory challenger,
+not a replacement for the original locked confirmation. 803 GiB free,
+estimate <2 GiB new generation and outputs. Frozen R138 jobs continue.
+
+### R195b correction; R196b and R197, 04:53 UTC
+
+A synthetic test found R195 could miss a prior assignment outside the
+union of inspected genes. **Supersede R195 with R195b**, job 107415,
+same command but inspect the complete g x taxon membership. 64 blocks
+differ in prior outside count; 918 (not 871) valid events have an
+external assignment; total group and native counts change for 30 of
+36 variants. All 108 TP/FP/F1 comparisons match R195 exactly on
+scoreable pairs; no decision changes. Keep R195 receipts for audit.
+
+R196 107412 used application environment, failed before creating data
+(ete3 unavailable). R196b 107413 in WORK/zombi_env_v1, 20/20 generated;
+two mutation-rate conditions, 10 identical underlying paired histories.
+Binding SHA256 808dad3cf12ff9d8865ed188ca0dfe8764a0129f86a2942f72714905cf0a0436.
+R196c 107414 preflight tests only earlier R172 seed 73261701;
+replay on round-trip float serialized edges with normal 16-species
+refinement from retained hits, identical to the fresh frozen CLI
+partition. R197 jobs 107416..19 (four batches, four physical cores per
+batch) fresh R138 CLI first, then locked R186 Seq projection only.
+No other rule. Costs of the replays include confirmation of previous
+searches and are not production timings. 138 local tests passed.
+
+    python block_veto.py qfo R195b-qfo R193b
+    python followup.py R195b --pairs-only
+    python other_reports.py R195b risk --datasets qfo
+    $WORK/zombi_env_v1/bin/python stress_spaced.py
+    python spaced_challenge.py 0 preflight --id R196c
+    python spaced_challenge.py INDEX BINDING_SHA
+    python spaced_review.py
+
+### R197-198: positive transfer to independent stress challenge
+
+20/20 complete, both condition gates passed. Independent readback of
+partitions and every pair from the fresh Seq outputs and saved overlay,
+and identical R138 repeat using retained edges. Ordinary turnover control
+R .99036, 4/10 at ceiling; +598/26 TP/FP; dP +.000921, dR +.004179,
+dF +.001956. Divergent +9,678/356 TP/FP, all 10 improve all metrics,
+dP +.015195, dR +.064453, dF +.065578. Both (paired within seed)
+dP +.008058 [.006284,.009834], dR +.034316 [.025047,.045387],
+dF +.033767 [.025940,.042323]. No seed losses in any metric. 20,000
+seed resamples, not 20 independent histories. These are projections
+from correct R138 CLI reruns, not production software measurements of
+the extra search. 129 MiB generated panel. Do not use these cases for
+tuning. Continue to independent transfer and cost checks.
+
+R199 now locked for YGOB Seq: reuse unaltered input, graph and scores
+from R141 and baseline from R158. Require identical R138 and original
+sequence memberships and nonnegative precision and positive recall
+and F1 versus R138. Pillar co-membership scoring with paired bootstrap;
+previously examined YGOB is a transfer check, not new independent
+confirmation. No retuning. R200 quantify candidate-only incremental
+search CPU and memory across all three real panels vs existing CLI,
+and measure opportunities for exact filtering before integrating.
+R138 remains frozen and Phy unchanged. Additional confirmation reserved
+as in R169. <1 GiB for transfer expected, 801 GiB available.

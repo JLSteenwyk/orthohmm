@@ -139,3 +139,12 @@ eligible cases vs strict but +17 false marker links. No default change.
 R183c: sparse marker substitution cannot be released on 2/11 eligible
 cases and only 1/2 trees at >=80% unrooted split agreement. Higher pair
 F1 vs Seq in both does not supply independent topology support.
+
+R185-192: do not adopt the additional search in Phy. Ample significant
+new evidence, but unrestricted additions lower development simulation
+precision; copy and clade restrictions that avoid this miss +.002
+improvement. R192 complete verification did not beat R186 for Seq.
+R194, R195b: branch agreement on aligned trees, even controlling for
+external competing HMM evidence, does not resolve co-orthology. All
+improvements >=.002 attributable to QfO pair calls lose precision.
+R195 superseded by corrected full partition lookup R195b.
