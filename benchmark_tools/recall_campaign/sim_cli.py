@@ -21,7 +21,7 @@ from report import table
 
 
 def identity(build):
-    return {p.name:digest(p) for p in sorted((build/"orthohmm").iterdir())
+    return {p.relative_to(build/"orthohmm").as_posix():digest(p) for p in sorted((build/"orthohmm").rglob("*"))
             if p.is_file() and p.suffix in (".py",".so")}
 
 
@@ -57,6 +57,8 @@ def run_arm(dest,mode,prepared,build):
             raise ValueError("Changed input")
     cmd=command_for("new-"+mode,dest,sys.executable,"mafft")
     cmd[cmd.index("-c")+1]="4"
+    if build!=BUILD:
+        cmd.append("--family_recovery")
     env={**os.environ,"PYTHONPATH":os.pathsep.join(dict.fromkeys([str(build),str(BUILD)])),
          "OMP_NUM_THREADS":"4","NUMBA_NUM_THREADS":"4","OPENBLAS_NUM_THREADS":"1","MKL_NUM_THREADS":"1"}
     write(dest/"command.json",dict(cmd=cmd,build=str(build),inputs={r["path"]:r["sha256"] for r in records}))
@@ -103,10 +105,13 @@ def evaluate(args,dest):
     else:
         if not args.manifest:
             raise ValueError("Require independent manifest")
+        if not args.sha or digest(args.manifest)!=args.sha or read(args.manifest)["stage"]!=args.stage:
+            raise ValueError("Unpinned case manifest")
         cases=read(args.manifest)["datasets"]
         seeds=set(row["seed"] for row in cases)
         start,end=PIN[args.stage+"_seeds"]
-        if (seeds!=set(range(start,end+1)) or len(cases)!=len(seeds)*7 or
+        count=2 if args.stage=="additional_large" else 7
+        if (seeds!=set(range(start,end+1)) or len(cases)!=len(seeds)*count or
             len(set((r["seed"],r["condition"]) for r in cases))!=len(cases)):
             raise ValueError("Mismatch in reserved seeds")
     selected=cases[args.start:args.end]
@@ -139,7 +144,8 @@ if __name__=="__main__":
     p.add_argument("--build",type=Path,default=BUILD)
     p.add_argument("--freeze",type=Path)
     p.add_argument("--manifest",type=Path)
-    p.add_argument("--stage",choices=("dev","validation","final"),default="dev")
+    p.add_argument("--sha")
+    p.add_argument("--stage",choices=("dev","validation","final","additional_large"),default="dev")
     p.add_argument("--start",type=int,default=0)
     p.add_argument("--end",type=int)
     args=p.parse_args()

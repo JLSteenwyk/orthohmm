@@ -80,3 +80,11 @@ CPU s for QfO and fails strict Phy gates. R080 sister-clade 0.5_unique
 R090 0.25_8_2_0.5 mean .75703 but loses 1,948 OB true pairs, reducing
 OB F1 by .00698. Reject. R089 insufficient additional benefit for
 another pass with the original profiles, +.00039 mean F1 Phy.
+R093 rebuilding unweighted profiles: small incremental change for an
+additional inference pass. R095 broad k4 rank 1 (global search R011)
+costs too much and loses .001296 Phy precision on an endpoint. Ranking
+by ungapped extension increases development F1, but R101 divergent
+turnover Phy loses .003455 P on average; seed 20261101 +656 TP/+74 FP,
+P -0.02421. Five of eight completed divergent-turnover cases lose some
+precision. R082b R069 had only two (other conditions) with negative
+condition means. Do not promote the extra pass solely on real-panel F1.

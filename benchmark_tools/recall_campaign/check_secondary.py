@@ -31,12 +31,13 @@ def prepare(d):
     return checkpoint,genes,sp,[(f,np.array([ids[g] for g in f.ids],np.int32)) for f in sets]
 
 
-def run(d,dest,clock,fallback):
+def run(d,dest,clock,fallback,reduced=False):
     with timed(clock,"load"):
         cpus=task_cpus()
         root=Path(secondary.__file__).parent
         lib,available=prefilter._load_c_prefilter()
-        if not available or not hasattr(lib,"coherent_targets_c"):
+        symbol="coherent_reduced_targets_c" if reduced else "coherent_targets_c"
+        if not available or not hasattr(lib,symbol):
             raise ValueError("Application seed kernel missing")
         if fallback:
             prefilter._load_c_prefilter=lambda:(None,False)
@@ -44,7 +45,10 @@ def run(d,dest,clock,fallback):
         seq=np.load(REC/f"results/R001-{d}/seq.npy")
         genes,rank,masks=representatives(seq,sp,db.lengths,3)
         n=len(seq)
-        ref=REC/f"results/R025-{d}"
+        ref=REC/f"results/{'R053' if reduced else 'R025'}-{d}"
+        kwargs={}
+        if reduced:
+            kwargs["reduced_codes"]=prefilter._remap_flat(db.flat_sequences,prefilter.REDUCED_ALPHA,len(db.flat_sequences))
         meta=read(ref/"verified.json")
         if digest(ref/"novel.npz")!=meta["files"]["novel.npz"]:
             raise ValueError("R025 artifacts changed")
@@ -58,10 +62,10 @@ def run(d,dest,clock,fallback):
             active=genes[use]
             q=SpeciesSequences("queries",range(len(active)),db.flat_sequences,
                                db.offsets[active],db.lengths[active])
-            hits=secondary.search_missing(q,target,"BLOSUM62",cpus)
+            hits=secondary.search_missing(q,target,"BLOSUM62",cpus,**kwargs)
             sig=hits.evalues<1e-4
             if (taxon,len(active),hits.candidate_count,int(sig.sum()))!=tuple(
-                   row[k] for k in ("taxon","queries","candidates","hits")):
+                   row[k] for k in ("taxon","queries","n" if reduced else "candidates","hits")):
                 raise ValueError("Different prefilter or significant hit counts")
             parts.append((active[hits.query_indices[sig]],ids[hits.target_indices[sig]],hits.scores[sig]))
             print(taxon,hits.candidate_count,sig.sum(),time.monotonic()-t,flush=True)
@@ -81,7 +85,7 @@ def run(d,dest,clock,fallback):
                 raise ValueError("New hit mismatch: "+k)
         print("verified",len(s),previous.sum(),(~previous).sum(),flush=True)
     write(dest/"verified.json",dict(dataset=d,job=os.environ["SLURM_JOB_ID"],clock=clock,
-           cpus=cpus,fallback=fallback,script=digest(__file__),source=digest(ref/"verified.json"),
+           cpus=cpus,fallback=fallback,reduced=reduced,script=digest(__file__),source=digest(ref/"verified.json"),
            app={name:digest(root/name) for name in ("secondary.py","prefilter.py","engine.py",
                          "csrc/kmer_prefilter.c","csrc/kmer_prefilter.so")},n=len(s),new=int((~previous).sum())))
 
@@ -91,7 +95,8 @@ if __name__=="__main__":
     p.add_argument("dataset")
     p.add_argument("run")
     p.add_argument("--fallback",action="store_true")
+    p.add_argument("--reduced",action="store_true")
     args=p.parse_args()
     dest=REC/f"results/{args.run}"
     dest.mkdir(parents=True)
-    run(args.dataset,dest,{},args.fallback)
+    run(args.dataset,dest,{},args.fallback,args.reduced)

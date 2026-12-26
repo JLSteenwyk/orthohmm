@@ -44,7 +44,7 @@ def support(groups,sp,names,lengths):
         return 0
 
 
-def evaluate(row,base,dest):
+def evaluate(row,base,dest,extended=False):
     name,truth,records,owners,species=case_inputs(row,"dev")
     folder=base/name
     root=folder/"seq"
@@ -71,11 +71,25 @@ def evaluate(row,base,dest):
         native=native_pairs(phy/"out"/PHY/"orthohmm_pairwise_orthologs.tsv",ids,sp)
         calls=tree_variants(phy,ids,sp,can,groups,native)
         arms["phy"]=groups,can,calls["original"],calls["midpoint_equal"]
-    lengths,k6=search(root/"input",ids,sp,seq,hits,6,32)
-    _,k7=search(root/"input",ids,sp,seq,hits,7,64)
-    old=np.load(REC/"results"/("R049-dev" if base.name=="R034b-dev" else "R049c-dev")/(name+".npz"))
-    k5=tuple(old[k][old["rank"]<3] for k in ("x","y","score"))
-    channels={"R069":(k6,),"R068":(k7,),"R077":(k5,k7),"R078":(k6,k7),"R060":(k5,)}
+    if extended:
+        import extend_search as ext
+        fn=ext.bind(REC/"extend1.so")
+        def candidate(q,t,threads):
+            qr=ext.prefilter._remap_flat(q.flat_sequences,ext.prefilter.REDUCED_ALPHA,len(q.flat_sequences))
+            return ext.rank(fn,q,qr,t,threads)[:,0,0].copy()
+        previous=secondary.coherent_targets
+        try:
+            secondary.coherent_targets=candidate
+            lengths,extra=supplement(root/"input",ids,sp,seq,hits)
+        finally:
+            secondary.coherent_targets=previous
+        channels={"R095":(tuple(a[extra[3]<3] for a in extra[:3]),)}
+    else:
+        lengths,k6=search(root/"input",ids,sp,seq,hits,6,32)
+        _,k7=search(root/"input",ids,sp,seq,hits,7,64)
+        old=np.load(REC/"results"/("R049-dev" if base.name=="R034b-dev" else "R049c-dev")/(name+".npz"))
+        k5=tuple(old[k][old["rank"]<3] for k in ("x","y","score"))
+        channels={"R069":(k6,),"R068":(k7,),"R077":(k5,k7),"R078":(k6,k7),"R060":(k5,)}
     rows=[]
     markers=[]
     for key,parts in channels.items():
@@ -106,7 +120,7 @@ def evaluate(row,base,dest):
     return rows,markers
 
 
-def run(dest,clock):
+def run(dest,clock,extended=False):
     rows=[]
     markers=[]
     for label in ("R034c-dev","R034b-dev"):
@@ -117,19 +131,20 @@ def run(dest,clock):
             raise ValueError("Invalid dev baseline")
         for row in sim.cases(ARCHIVE)[rec["start"]:rec["end"]]:
             with timed(clock,f"{row['condition']}_{row['seed']}"):
-                data,more=evaluate(row,base,dest)
+                data,more=evaluate(row,base,dest,extended)
                 rows.extend(data)
                 markers.extend(more)
     table(dest/"scores.tsv",rows)
     table(dest/"markers.tsv",markers)
     write(dest/"verified.json",dict(stage="dev",source="R034,R049",job=os.environ["SLURM_JOB_ID"],
-           code=digest(__file__),clock=clock,files={p.name:digest(p) for p in dest.iterdir()}))
+           code=digest(__file__),extended=extended,clock=clock,files={p.name:digest(p) for p in dest.iterdir()}))
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("run")
+    p.add_argument("--extended",action="store_true")
     args=p.parse_args()
     dest=REC/f"results/{args.run}"
     dest.mkdir(parents=True)
-    run(dest,{})
+    run(dest,{},args.extended)

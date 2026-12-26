@@ -644,6 +644,68 @@ with corresponding iteration, trial03 first for R070-75 only):
     python dev_report.py
     python checkpoints.py
 
+R100: all three full readbacks pass, identical counts/scores. Index wall
+5.46 / 5.21 / 14.75 s; whole second search 14.11 / 20.89 / 210.16 s.
+Retain proposal for reduced index memory and latency. QfO CPU actually
+rose from 2049 to 2075 s overall, within likely contention noise. These
+single stage measurements are engineering checks not publication times.
+
+## R095-R102. Implementation cross-checks, 26 December 01:09 UTC
+
+R093 unweighted rebuild: best Phy mean .82646, Seq .74563, vs .82559
+and .74444 before the extra pass. R092b/R094 on weighted profiles in
+progress. R095 compares both nomination and handoff (11 channels). Keep
+k6 as the low-cost reference; 3:margin_similar and 3:either_matched
+reproduce the R069 F1 without any reference-based change. Extension:
+Phy .82786176, +240/24 OB TP/FP, VGNC +2450/0 (-7 TP), Swiss +117/0
+(-9 TP -3 FP), TF +1756/98 (-82 TP -28 FP), Three +820/0. R101 finds
+larger mean recall gains but a marked divergent/turnover outlier (see
+rejections). A rank from screen_report replaces just one arm; use
+checkpoints.py for final joint rankings.
+
+Public port (not a default change): 9be871f1 K=6 reduced word
+nomination, full-residue banded scoring; ba4de689 three representatives,
+copy recovery and disjoint family joins, independent repeated-copy cores
+for Seq. Native replays verify OB 51,127, Three 87,945 and QfO 470,900
+new directed significant hits including the normalized score for every
+row. R096f also matches on OB with the portable nominator. R097 checks
+1,678,732 gene IDs for exact choices, taxon masks and both sets of labels
+including unreferenced families; matches stored R083 and independent
+R090 reassembly. Public 308f5e64 groups proposals across proteomes
+(up to 2^22 per block), recalculating E against the original target
+proteome sizes. R098 at 32 cores 128 GiB confirms identical significant
+hit sets from 311,272 / 1,381,016 / 17,173,639 proposals respectively.
+Search seconds (not full CLI timing): 22.67 / 31.61 / 215.74 including
+10.08 / 12.12 / 32.26 s indexing and 2.79 / 8.32 / 87.37 s multipair
+Viterbi. R096 has eight cores, R098 32; do not divide the timings to
+claim speedup. Test jobs 107160 (10 passed), 107170 (one test expected
+a different edge order; explicit witness case corrected), 107171
+(22 passed), 107177 (11 passed). R100 rolls the same words and skips
+overfull postings in both native and portable paths. Logs in $REC/logs,
+runs under $REC/results. Sample launches with trial05 (9be871f1 search),
+trial06 (plus ba4de689), trial07 (308f5e64) first on PYTHONPATH:
+
+    python seed_ablation.py d R095-d
+    python check_secondary.py d R096-d --reduced
+    python check_secondary.py ob R096f-ob --reduced --fallback
+    python check_recovery.py d R097-d
+    python check_missing.py d R098-d
+    python bounded_index.py d R100-d
+    # trial03
+    python dev_channels.py R101-dev --extended
+    python -c 'from dev_report import gather; gather("R101",("R101",))'
+
+Run reserve_panel.py validation with the isolated zombi_env_v1 Python,
+unset PYTHONPATH, no user packages, 2 cores. R099 job 107175 generated
+only 20 native draws, 35 cases, confirmed identical T/G histories for
+matched simulation seeds; five additional manifest placeholders are
+not generated. Manifest 26873613f00ead7b72d59f237fc7e85c0c1fed59c42bfbf30895002aac8187b6;
+verified receipt 86c3da7e3a93b06e4706bf46083dd15f02f14f44412fb60e592a4174c34e41ea.
+R102: sim_cli.py R102pN-validation --stage validation --manifest
+$REC/simulation/validation/verified.json --sha RECEIPT_SHA --start N
+--end (N+7) for N=0,7,14,21,28. Frozen build only. 4 CPUs. This panel
+is validation, not independent final confirmation.
+
 ## R080-R094. Resolving copies, predictive checks, profile complementarity
 
 All R008 and R011 checks finished. R008 top four over QfO consumed
