@@ -2276,3 +2276,46 @@ precision on paired stress or underperforms eligible primary cases.
 Compute stage cost by direct measurement; if too high, do not port.
 Reserve <=3 GiB new data; 788 GiB free. QfO conditional precision/f1
 points insufficient without full arm review.
+
+### R210-214. Complementary errors move together (development only)
+
+R210 (107451-53) recovered all 10,291,184 event identifiers and
+identities for QfO and exactly the R205b call set (13,900). R211
+(107454-56) combined disjoint, compatible overlays; all eight satisfy
+the five full-precision point requirements, but only M1L1T1 improves
+the mean by >=.002. Phy .824103889 -> .826802105; primary mean
+.847882255 -> .851201737; rank unchanged 5.0. Additional TP/FP:
+OrthoBench 153/0, VGNC 80/0, SwissTrees 2/0, TreeFam-A 51/1,
+Three Kingdoms 32/0. M changes co-membership, NOT phylogenetic calls;
+T changes native calls but not membership. R212 (107457-59) positive
+dF1 after all single-species omissions and all individual family
+omissions where available. Only 3/70 OrthoBench families benefit,
+all in the historically exposed validation half. Omitting one family
+reduces dF1 .004404 -> .000989. Family intervals include zero here and
+for SwissTrees. Just 4/255 BUSCOs improve. QfO: 98,250 genes change
+groups; 1,177,442 additional co-memberships vs just 17,430 additional
+native pairs. Positive native precision is insufficient to validate
+the much larger co-membership shift.
+
+R213 (107460): for 98/105 eligible exposed simulations independently
+reproduce R133 TP, FP, FN; M gains 163/0 and 176/0 ancestral TP/FP
+in development and historical validation respectively. T gains 11/0
+and 10/1 native; turnover 73261102 dP -.000337, dF1 -.000171. No
+eligible free copies, so not evidence of L transfer. R214 (107461):
+20 new 16-taxon paired challenges with locked choice and script
+hashes, seeds 73261901-10. Target SHA256 07dd783dc6b3e4040390649d9732f575a95a492a5129862c6095ee2d70e8cd17.
+Generation only, not eligible for any renewed tuning.
+
+### R215-216: stress before considering any additional development
+
+R215 (107462-65) combined_challenge.py <0..3> <target SHA>, four
+physical CPUs each. Recompute R138 via production CLI, retain failures
+and check scorer counts. Freeze native calls and memberships before
+scoring. R216: independently reconstruct additions from predicted
+sets, evaluate against ancestral and orthology truth separately. Report
+all successful pairs by condition as well as averages over complete
+histories with 20,000 paired seed resamples (61125). Flag every lost
+precision and inspect every added false pair. No advance if mean
+precision decreases by condition on either endpoint; require actual
+exercise of L before interpreting transfer. No tuning or promotion
+from these challenges. R138 unchanged. 157 local research tests pass.
