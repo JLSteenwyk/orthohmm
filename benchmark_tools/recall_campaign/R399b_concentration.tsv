@@ -1,0 +1,6 @@
+dataset	arm	channel	parents	tp	fp	marginal_precision	with_error	mixed	error_only	worst	top5	top10	for_half_errors
+ygob	recovery	direct	248	3998	653	0.8596000860030101	57	27	30	110	323	419	6
+ygob	recovery	all	248	3998	653	0.8596000860030101	57	27	30	110	323	419	6
+ygob	challenger	direct	104	914	167	0.845513413506013	22	9	13	38	111	140	3
+ygob	challenger	indirect	2	1	1	0.5	1	0	1	1	1	1	1
+ygob	challenger	all	104	915	168	0.8448753462603878	22	9	13	38	112	141	3

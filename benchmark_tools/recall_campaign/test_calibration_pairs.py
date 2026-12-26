@@ -23,3 +23,18 @@ def test_nearest_excludes_the_current_gene():
     a,b,c,e,p,q = contrast(d,sp,np.array([0,0]),np.array([1,2]))
     assert a.tolist()==[-.5,.5] and b.tolist()==[1.,1.]
     assert p.tolist()==q.tolist()==[1.,1.]
+
+
+def test_multifurcation_uses_the_whole_event_without_implicit_resolution():
+    ids = list("ABCDE")
+    sp = np.array(list("abcde"))
+    pairs = np.array([[0,1],[0,2],[1,2]])
+    def f(root):
+        return features(root,ids,sp,np.ones(5),pairs,np.ones(3,bool))
+    a = f("[&R]((A:1,B:2,C:3)0.8:0.1,(D:1,E:1):0.5);")
+    b = f("[&R]((E:1,D:1):0.5,(C:3,B:2,A:1)0.8:0.1);")
+    assert np.all(a[:,FIELDS.index("relative_span")]==np.float32(3/5))
+    assert np.array_equal(a,b)
+    sp[2] = "a"
+    with pytest.raises(ValueError):
+        f("[&R]((A:1,B:2,C:3)0.8:0.1,(D:1,E:1):0.5);")

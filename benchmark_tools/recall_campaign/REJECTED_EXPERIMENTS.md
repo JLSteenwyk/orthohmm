@@ -307,3 +307,10 @@ transfer. 915/168 yeast pillar co-memberships, PPV .844875;
 dP -.000185485 relative to R138, paired interval negative.
 R392 partial processing failure, not evidence about confidence:
 unresolved branches cannot be silently bifurcated. Retain runs.
+R367: LG+G4 replication rejects R351 on 20-taxon mean dP
+-.00003382 (accelerated), -.00001432 (moderate). Both paired
+intervals cross zero; strict point protections still fail. Skip R368.
+R396: R393 simulation-calibrated retention transfers to 175/0
+VGNC but 306/19 TF-A. None of the 12 variants protect all five
+panels. R397 ineligible. No new cutoff selection on this result.
+R398/9 script launch pre-scoring import errors; R398b/399b verified.

@@ -6,7 +6,7 @@ import sys
 import dendropy
 import numpy as np
 import calibration_trees as design
-from common import REC, digest, read, timed, write
+from common import HERE, REC, digest, read, timed, write
 from panel import rows
 from partial_review import source
 from reference import contains
@@ -62,17 +62,20 @@ def geometry(tree, ids, sp):
         children = list(v.child_node_iter())
         leaves[v] = [g for c in children for g in leaves[c]]
         taxa[v] = set.union(*(taxa[c] for c in children))
-        if len(children)!=2:
-            raise ValueError("Expected binary gene tree")
-        a,b = children
-        for l,r in ((a,b),(b,a)):
+        # No arbitrary binary resolution. The production reconciliation
+        # classifies all child pairs at a multifurcation as a single event.
+        for l,r in combinations(children,2):
             ancestor[np.ix_(leaves[l],leaves[r])] = i
-        s,t = len(taxa[a]),len(taxa[b])
-        x,y = len(leaves[a]),len(leaves[b])
-        u,w = index[a],index[b]
-        stats[i] = (len(taxa[a]&taxa[b])/min(s,t),len(taxa[v])/len(leaves[v]),len(taxa[v])/total,
-                   min(x,y)/max(x,y),min(stem[u],stem[w])/max(1e-12,stem[u],stem[w]),
-                   min(support[u],support[w]),max(support[u],support[w]),min(s/x,t/y),max(s/x,t/y))
+            ancestor[np.ix_(leaves[r],leaves[l])] = i
+        sizes = [len(leaves[c]) for c in children]
+        widths = [len(taxa[c]) for c in children]
+        occupancies = [s/w for s,w in zip(widths,sizes,strict=True)]
+        edges = [stem[index[c]] for c in children]
+        support_values = [support[index[c]] for c in children]
+        overlap = (sum(widths)-len(taxa[v]))/max(1,sum(widths)-max(widths))
+        stats[i] = (overlap,len(taxa[v])/len(leaves[v]),len(taxa[v])/total,
+                   min(sizes)/max(sizes),min(edges)/max(1e-12,max(edges)),
+                   min(support_values),max(support_values),min(occupancies),max(occupancies))
     if (ancestor<0).sum()!=n:
         raise ValueError("Incomplete tree")
     heights = depth[ends]
@@ -205,8 +208,20 @@ def run(dest,size,i):
     with timed(clock,"extract"):
         tag = design.identify(size,i)
         root = REC/("results/R391-"+tag)
-        stamp = digest(root/"verified.json")
+        provenance, = (q for q in rows(HERE/"R391_jobs.tsv") if q["dataset"]==tag)
+        stamp = provenance["sha256"]
+        previous = {r["dataset"]:r["sha256"] for r in rows(HERE/"R392_jobs.tsv")}
+        if len(previous)!=7:
+            raise ValueError("Original reader inventory mismatch")
+        old = REC/("results/R392-"+tag)
+        if tag in previous:
+            source(old,previous[tag])
         for z, report in synthetic(size,i,root,stamp,source(root,stamp)):
+            if tag in previous:
+                with np.load(old/(report["condition"]+".npz")) as prior:
+                    if set(z)!=set(prior.files) or any(not np.array_equal(z[k],prior[k]) for k in z):
+                        raise ValueError("Changed results on a previously completed cohort")
+            report["matched_prior"] = tag in previous
             np.savez_compressed(dest/(report["condition"]+".npz"),**z)
             results.append(report)
     table(dest/"cases.tsv",results)

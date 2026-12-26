@@ -5516,3 +5516,88 @@ all 12 seed pairs. Use all incident children in each event, same
 MRCA logic as production reconciliation. Any overlap still excludes
 the event. Require feature, key, parent and truth array equality
 for every initially completed case; no arbitrary binary resolution.
+
+### 2026-12-26 15:05 UTC - R392b verification and pre-transfer rule
+
+R392b 108507..518 succeeds on all 24, 2,191,824 non-bypass
+cross-taxon synthetic calls. Confirmed elementwise identity of keys,
+parent, features and truth for all 14 prior successful rosters.
+Handle each multifurcation as a single event over all children,
+not invented binary branches. R393 calibration 108519, 3p. R394
+will replay evidence independent of reference labels. Prior to
+empirical scoring: use the training-selected model and cut, reject
+ties and stronger contrary assignments to either target species
+(including calls previously admitted by R135), then join in
+descending confidence then ascending packed ID, preserving at most
+one copy per species. R135 native and groups retained; no new call
+without supporting tree. Compare no mutuality, cap 2 and cap 4 and
+unfiltered tree as diagnostics only; do not reselect. R395 and
+R396 use same fixed rule on all real data if the R393 gate passes;
+if not, R395 QfO diagnostic only. Transfer threshold for >=.002
+mean gain is 0.010 total F1 gain across five panels, no adverse
+P/R/F1 on any. No retuning on final-test or YGOB panels.
+
+### 2026-12-26 15:08 UTC - R367 fails, R393 choice and next audits
+
+R367b 48/48 CLI inputs (Seq+Phy), R367 all 24 paired comparisons.
+20 taxa: active in 3/6 histories. Accelerated +395/16 TP/FP,
+dP -.00003382 [-.00010240,+.00001973]. Moderate +470/12,
+dP -.00001432 [-.00004515,+.00000220]. Negative at the point,
+not established beyond sampling error. Also both burst-only
+subgroups negative. Affected 73263402 accelerated and 73263405
+both. 48 taxa dR+.043816 / +.041395 and dP +.001168 / +.001099.
+R367 not eligible, R368 not run. R398 event readback to assign
+origins and R399 descriptive decomposition of R385 vs R138
+co-memberships (and R138 vs its control). Keep all points.
+No further optimization based on any transfer set.
+
+R393 pairs .97 retained 717,932 TP and 476 FP in synthetic
+non-bypass calls, four planned strata precision .997588..999662.
+This is retention of calls within known simulated loci, NOT overall
+recall. Reference-free R394 108526..528. Test empirical precision
+R395 108529 and R396 108530..532, primary calibrated_mutual_1.
+All alternatives diagnostic only.
+
+### 2026-12-26 15:13 UTC - R396 failure and rejection attributions
+
+R396 calibrated_mutual_1 added VGNC 175/0 TP/FP, Three 35/0,
+TreeFam-A 306/19. No OB or Swiss gain. Mean .826649728 (+.002546),
+rank 4.9, but TF-A P -.00025943. All 12 fail at least one criterion.
+Do not use observed TF-A to reselect model score or cutoff. At
+synthetic scope, true family assignment is known and positives
+dominate: even with strong ranking the probabilities can be poorly
+calibrated (raw model Brier .00937 and .01562 at 56 taxa vs
+prevalence .99926/.99910); ancestral-copy assignment on divergent
+families is not guaranteed. R397 ineligible.
+
+R398 and R399 first attempts imported a same-named legacy marker
+module, before reading any data. Preserve 108539/40 failure logs;
+load the campaign marker helper first, add fresh-process import test.
+R398b 108541 LG+G4: 78,958 TP of which 71,027 outgroup, 7,406
+ordinary, 525 same track. All 51 FP contrast divergent duplicate
+tracks, 10 affected locus x rate instances. The negative mean at
+20 taxa accelerated is stable to omitting each of the six histories;
+moderate range -.00001806 to +.00000088. Keep all.
+R399b 108542: direct calls explain all 653 incremental cross-pillar
+errors in R138. At R385, 167 of 168 are direct; only one of two
+additional induced co-memberships is wrong. 22/104 affected groups
+have some error. Three account for half of incremental FP. For
+attribution only; not new scores or labels for training.
+
+    python calibration_pairs.py R392b-xNpI N I
+    python calibration_fit.py R393-calibration                 # 3p
+    python calibration_real.py R394-D D
+    python calibration_score.py qfo R395-qfo 1
+    python calibration_score.py D R396-D 0
+    python challenge_errors.py R398b-replica replica
+    python challenge_errors.py R399b-ygob ygob
+
+15:13 UTC: 442 campaign tests passed, four warnings. GitHub
+CI application green, research queue still working through prior
+commits. Revisions for R392b..396 source are the initial code commit
+after 9fdd96dc unless superseded. R387 pilot 19 finished + final in
+progress. Even a coarse stratified estimate based on this partial
+sample is >40k CPU s; additional likelihood searches are diagnostic
+only. Need complete data because a few large families dominate the
+deficit. R388 defer until status/exit checks. No reuse of outputs as
+end-to-end timing.

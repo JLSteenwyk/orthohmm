@@ -1,0 +1,2 @@
+run	dataset	job	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R393	calibration	108519	73.67	144.17	1020628	7cc7c7c1078e3b0577880965a20950b7028c53242defc97eb41dd3f870720f6d

@@ -1,0 +1,7 @@
+dataset	arm	kind	tp	fp	total	marginal_precision	universe	pillars
+ygob	recovery	direct	3998	653	4651	0.8596000860030101	83404	10250
+ygob	recovery	indirect_cross	0	0	0	NA	83404	10250
+ygob	recovery	indirect_same	0	0	0	NA	83404	10250
+ygob	challenger	direct	914	167	1081	0.845513413506013	83404	10250
+ygob	challenger	indirect_cross	1	1	2	0.5	83404	10250
+ygob	challenger	indirect_same	0	0	0	NA	83404	10250

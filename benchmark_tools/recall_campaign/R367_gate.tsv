@@ -1,0 +1,3 @@
+dataset	taxa	complete	pairs	active	minimum	subset_precision_declines	eligible	needs_review
+replica	20	12	6	3	-3.381761532219215e-05	2	False	True
+replica	48	12	6	6	0.0010989607857274097	0	True	False
