@@ -1,4 +1,4 @@
-"""Check unweighted block scoring against scalar unit-weight scoring."""
+"""Check block scoring against scalar weighted scoring."""
 import numpy as np
 import pytest
 
@@ -17,7 +17,7 @@ def test_alignment_bytes_preserve_unknowns_and_row_padding():
 def compare(msa, name="BLOSUM62", **kw):
     matrix = MATRICES[name]
     bg = get_background_freqs(name)
-    expected = compute_pssm(msa, matrix, bg, sequence_weights=np.ones(len(msa)), **kw)
+    expected = compute_pssm(msa.astype(np.int16), matrix, bg, sequence_weights=np.ones(len(msa)), **kw)
     actual = compute_pssm(msa, matrix, bg, **kw)
     for x, y in zip(actual, expected):
         assert x.dtype == y.dtype
@@ -52,6 +52,42 @@ def test_noncontiguous_retained_columns_span_multiple_blocks():
     msa[:3, ::12] = 20
     pssm, mask, consensus = compare(msa)
     assert len(pssm) == mask.sum() == len(consensus) > 2048
+
+
+@pytest.mark.parametrize("n, length", [(2, 1025), (8, 61), (17, 121), (200, 136), (201, 9)])
+@pytest.mark.parametrize("alpha", [0, 5.0])
+def test_weighted_columns_exact_for_ambiguous_and_uneven_counts(n, length, alpha):
+    rng = np.random.default_rng(n)
+    msa = rng.integers(0, 21, (n, length), dtype=np.int8)
+    msa[:, 1::2] %= 2
+    msa[:, 2::5] = 20
+    msa[0, 2::10] = 0
+    msa[1::2, ::19] = -1
+    msa = msa[::-1, ::-1]
+    w = 2.0 ** rng.integers(-18, 9, n) * rng.random(n)
+    w[0] = 0.0
+    matrix = MATRICES["BLOSUM62"]
+    bg = get_background_freqs("BLOSUM62")
+    kw = dict(sequence_weights=w, pseudocount_weight=alpha, gap_fraction_threshold=1.1)
+    expected = compute_pssm(msa.astype(np.int16), matrix, bg, **kw)
+    actual = compute_pssm(msa, matrix, bg, **kw)
+    for result, reference in zip(actual, expected):
+        np.testing.assert_array_equal(result, reference)
+
+
+def test_weighted_reduction_respects_near_tied_consensus():
+    # A sequential weighted histogram loses some small contributions.
+    tiny = np.full(15, np.finfo(float).eps / 3)
+    weights = np.r_[1.0, tiny, 1.0 + np.finfo(float).eps]
+    msa = np.zeros((len(weights), 3), dtype=np.int8)
+    msa[-1] = 1
+    msa[:-1, 1] = 2
+    msa[:, 2] = 20
+    args = (MATRICES["BLOSUM62"], get_background_freqs("BLOSUM62"), 0, 1.1, weights)
+    expected = compute_pssm(msa.astype(np.int16), *args)
+    actual = compute_pssm(msa, *args)
+    for result, reference in zip(actual, expected):
+        np.testing.assert_array_equal(result, reference)
 
 
 @pytest.mark.parametrize("n", [1, 3, 199, 200, 201])

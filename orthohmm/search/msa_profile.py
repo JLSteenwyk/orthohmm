@@ -94,14 +94,33 @@ def encode_alignment(aligned_seqs: List[str]) -> np.ndarray:
     return enc
 
 
-def _unweighted_columns(columns, sub_pseudo, bg_freqs, alpha):
+def _weighted_counts(bins, weights):
+    """Sum each (column, residue) bin in original row order, as in weights[rows].sum()."""
+    width = bins.shape[1]
+    sizes = np.bincount(bins.ravel(), minlength=width * 21)
+    first = np.cumsum(sizes) - sizes
+    # A weighted bincount would accumulate sequentially rather than using
+    # NumPy's pairwise reduction. Even tiny changes can break consensus ties.
+    rows = np.argsort(bins, axis=None, kind="stable") // width
+    counts = np.zeros(len(sizes), dtype=np.float64)
+    for size in np.unique(sizes[sizes > 0]):
+        selected = np.flatnonzero(sizes == size)
+        positions = first[selected, None] + np.arange(size)
+        counts[selected] = weights[rows[positions]].sum(axis=1)
+    return counts.reshape(width, 21)[:, :20].copy()
+
+
+def _score_columns(columns, sub_pseudo, bg_freqs, alpha, weights):
     """Score a block of retained columns in the scalar accumulation order."""
     if columns.dtype == np.int8 and columns.shape[0] <= 200:
         # One histogram per column, with a spare bin for gaps and unknowns.
         keys = np.where((columns >= 0) & (columns < 20), columns, 20)
         bins = keys + 21 * np.arange(columns.shape[1], dtype=np.intp)
-        hist = np.bincount(bins.ravel(order="K"), minlength=21*columns.shape[1])
-        counts = hist.reshape(-1, 21)[:, :20].astype(np.float64)
+        if weights is None:
+            hist = np.bincount(bins.ravel(order="K"), minlength=21*columns.shape[1])
+            counts = hist.reshape(-1, 21)[:, :20].astype(np.float64)
+        else:
+            counts = _weighted_counts(bins, weights)
     else:
         counts = np.empty((columns.shape[1], 20), dtype=np.float64)
         for a in range(20):
@@ -213,14 +232,15 @@ def compute_pssm(
     else:
         sub_pseudo = _substitution_prior(sub_matrix, bg_freqs)
 
-    if (sequence_weights is None and pseudocount_weight >= 0
+    if ((sequence_weights is None or (encoded_msa.dtype == np.int8 and n <= 200))
+            and pseudocount_weight >= 0
             and np.all(np.asarray(bg_freqs) > 0) and np.isfinite(sub_pseudo).all()):
         indices = np.flatnonzero(match_mask)
         # Bound the temporary frequency and probability tables on long MSAs.
         for start in range(0, L_match, 1024):
             block = slice(start, start + 1024)
-            pssm[block], consensus[block] = _unweighted_columns(
-                encoded_msa[:, indices[block]], sub_pseudo, bg_freqs, pseudocount_weight
+            pssm[block], consensus[block] = _score_columns(
+                encoded_msa[:, indices[block]], sub_pseudo, bg_freqs, pseudocount_weight, sequence_weights
             )
         return pssm, match_mask, consensus
 
