@@ -5896,3 +5896,174 @@ ambiguous characters. Relative to the FAMSA inputs 30,555,381 of
 positive opportunities. Proceed. Run gap_trial.py R414-qfo
 (e5c 1p). Stored untrimmed family process wall sum 18,550.43 s
 including alignment; not a matched FastTree timing.
+### R417..419 | 16:04 UTC prospective, distinct product
+
+R415 gap_forest.py R415-qfo job 108603, eight cores, e5c44d89.
+R416 gap_effect.py R416-qfo R415 on frozen01 after collecting
+families and jobs.
+
+Seq uses complete cross-species co-membership in QfO because the
+application does not currently produce native Seq pairs. Retain this
+convention for all group-only comparisons. A pair of genes inside the
+same ancestral family need not be orthologs at a shallower species
+split. R417: diagnose the role of duplications *within the two
+represented taxa*, not all copies elsewhere in the family. R418
+conditional: assess a separate, actual sequence-only prediction
+object, consisting of explicit pair calls and retained memberships.
+Assign within each species pair independently at fixed R135 groups
+from the primary HMM scores; avoid cutting outgroup relationships
+when a post-speciation copy has multiple descendants. This differs
+from R090 and R262 (partitioning the entire group) and R014 (vetoes
+in a phylogeny with different scores). Never score a reference-guided
+subset or treat this as a score improvement of the old predictions.
+No change to membership metrics; compare closure and explicit
+orthology side by side, full eligible denominators and negative
+identities, retain the complete pair set and test on all panels.
+Native research screens MUST NOT enter the established group-only
+trade-off table or manuscript comparison. Consider an actual software
+extension only if both R000 and R169+ (>=.002 mean over R135-Seq)
+hold including no P/F1 loss on any endpoint, average recall no
+worse than R135 and improved on R002, no per-benchmark loss in
+recall vs R002, with proof of transfer and acceptable cost. Disclose
+any decline relative to R135 including for a complementary pair
+output. If needed use the findings to inform full group inference.
+
+### R417 audit and R418-419 prospective, 16:10 UTC
+
+    python seq_ambiguity.py R417-qfo
+    python other_reports.py R417 ambiguity --datasets qfo
+
+108610: full closure equals grouped positive and negative calls and
+reproduces R135 exactly. Multi-copy on both sides accounts for
+14,142/14,201 VGNC FP, but also 9419/22906 TP. Only 8 of these FP
+are strictly reciprocal, versus 8795 of the true pairs. Requiring
+a stronger alternative on both sides as a veto removes 13,789 FP,
+but loses 100 TP (SwissTrees 996/175, TreeFam-A 2980/976). Upper
+bound, not an acceptable rule. No scored pair exceeds 256 genes
+in the three QfO panels. No threshold selection from individual
+families, taxa or named genes.
+
+R418: for every represented taxon pair in every eligible R135
+Seq group, require two distinct *strict* reciprocal HMM anchors
+on opposite corners of a four-gene rectangle. No match or tie
+for an anchor means abstain. Use a second level protecting pairs
+where either within-species affinity is >= the weaker anchor,
+and a third requiring positive evidence for both within-species
+comparisons. Require separation of the two anchors from their
+respective runners-up (also the inside-copy links if guarded) on
+all four ends (fraction >0, .05, .15, .30 or .50 of anchor).
+Comparator is the above two-stronger veto without reciprocity.
+No need to retain duplicate pair files: identical memberships +
+the sorted packed veto with immutable masks reconstruct all calls.
+R419: measure *all* of these policies including the ungated bound.
+Deletion-only can satisfy the additional recall gate only in the
+absence of TP losses. Future gains in recall must be real additions
+with evaluation of group predictions, transfer and cost. Do not use
+R199 or other failed validations for selection. 508 GiB available;
+estimated <=1 GiB new output. R415, R388 and R179 remain active.
+
+### R418-419. Pair resolution and net recall, 16:15 UTC
+
+    python seq_partners.py DATASET R418-DATASET
+    python other_reports.py R418 counts
+    python seq_pair_score.py R419-qfo R418
+    python other_reports.py R419 scores comparison --datasets qfo
+
+R418 108611..13 (ordered OB, Three, QfO). On QfO 4,700,467 pairs
+eligible, 1,982,297 with alternatives, 777,146 with two reciprocal
+anchors, 682,184 after protection for recent copies. R419 108614
+enumerated 17 explicit pair sets: all controls exact. Zero movers:
+even the strongest criteria erase at least one TP. guard:0.00 loses
+6/11/211 TP vs removing 13002/761/1876 FP on VGNC/SwissTrees/
+TreeFam-A. VGNC precision .617296 to .950247. Conditional five mean
+.751223 to .805234 but dR -.001338; not a gain for the published
+method. 474 tests passed. Additional effort in R418 includes
+JIT and I/O; no matched timing claim.
+
+### R420..422 prospective: disjoint positive and negative evidence
+
+Use the previously tested independent two-source spaced-HMM join
+(dual_0.75_any, not the R199 failed winner), never alter this join.
+Positive evidence requires leading comparisons from two different
+source taxa, length ratio >=.75, no competing leader, disjoint
+taxa, one step. Hypothesis: recovery of missed homologs between
+groups and resolution of conflicting *within*-group copies can be
+combined. Do NOT change grouping to suit the pair assay. Require
+R186 exact group scores on all endpoints, R418 identical decisions
+for unchanged comparisons, recalculate the 16 predefined rules on
+the new memberships. Compare no veto, guard:0.00 (both anchors
+stronger than within-copy evidence; principal contrast) and full
+fixed set. No selection from YGOB, R137, R149-152, R196..199,
+R265, R316 or other transfer challenges. Existing R187c 105 exposed
+cases (development and exposed validation) for model development.
+Require the R419 rules plus no negative mean P/R/F per stage and
+condition vs R135 and no dF < -.005 in any case before a new,
+locked challenge. Distinguish group contributions. No software
+change for failure. Next seek a mechanistic explanation for
+any recurrences. Estimated storage <1 GiB.
+
+### R420-422 results and R423 transfer lock, 16:19 UTC
+
+    python seq_dual.py DATASET R420-DATASET
+    python other_reports.py R420 counts
+    python seq_dual.py audit R421-qfo
+    python other_reports.py R421 groups scores comparison --datasets qfo
+    python seq_transfer.py R422-dev     # frozen01, spaced1.so, 3 cores
+    python other_reports.py R422 scores summary --datasets dev
+
+108617..19 R420. 108622 R421; 229,253 cross-pairs added, 164 new
+guard:0.00 vetoes in QfO none affecting scoreable relationships.
+No changes to existing vetoes. Dual group counts and scores equal
+R186. R421 guard:0.00 (explicit) mean .810591 dMean +.059368, dR
++.007808; rank 6.4, but vs R135 VGNC dR -.000251 and TreeFam-A
+-.002664. Group-only score .756420, not .810591. 108623 R422:
+105 histories/conditions on exposed controls: TP added/lost
+7508/7, FP added/removed 107/15165. No net P, R or F1 losses in
+any of these cases. All 14 condition means pass for 15/16 veto
+strategies plus no veto, not for alternative. 478 tests passed.
+
+Lock **only** dual_0.75_any + guard:0.00 as predeclared. R423:
+on YGOB use the exact R275 input and R141 CLI receipt to compute
+the join, emit the veto set without reading any pillar reference.
+Independent group scorers and R158 checked. Require dP >=0 and dR,
+dF positive for YGOB group co-membership; use 20,000 paired pillar
+resamples. Do not use explicit calls instead, even if that would
+be favorable. If this fails no deployment and no alternate choice
+here. Otherwise ten never-seen histories at 16 taxa, D20 L16 paired
+rates, seeds 73263801..10; require nonnegative P, R and F1 per
+condition for both products, per-case dF >=-.005 with no systematic
+precision regression and positive mean recall and F1 overall.
+Require independent validation vs frozen configuration and measured
+cost before any release.
+
+### R415-416 and R423 no-go, 16:22 UTC
+
+    python gap_forest.py R415-qfo          # original e5c, 8 cores
+    python other_reports.py R415 families --datasets qfo
+    python gap_effect.py R416-qfo R415    # frozen01
+    python other_reports.py R416 scores --datasets qfo
+    python seq_yeast.py R423-ygob         # frozen01 + spaced1.so, 4 cores
+    python other_reports.py R423 scores contrast --datasets ygob
+
+R415 108603 1102.39 s, 8502.36 CPU s (8165.32 s invoked FastTree),
+all controls matched. 192/346 changed unrooted topology, 18 differ
+in root_change. Across 382 sets including 36 unchanged, 1,285,800
+common pairs, 51,550 only untrimmed and 70,123 only trimmed.
+R416 108624: after excluding current calls, novel opportunities
+50,971 and 69,240, respectively. New TP/FP in TreeFam-A 33/7
+untrimmed-only, 196/76 trimmed-only, 3645/480 in both. VGNC 3/0,
+0/0, 439/59. No gain SwissTrees. 0/10 meet precision; alignment
+consensus alone is insufficient with duplications. Preserve both
+inference sets to assess orthogonal uncertainty alongside R390.
+
+R423 108625. Both R158 and the 2nd implementation reproduce
+controls. YGOB group transfer 576392/142505 TP/FP to 576983/142774.
+dR +.000990 and dF +.000326 but dP -.000136886 paired 95% interval
+[-.000234115,-.000043637]. New calls 591/269, marginal P .6872
+vs target .801773; 269 more errors outweigh the precision budget
+even though 14 more pillars are exact. No deployment, new histories
+not generated. No tuning or ranking on this evaluation. Native
+calls NOT compared to an ancestral co-membership reference. Nor
+does transfer failure imply no utility of the within-group signal
+for genuinely distinct, independently assessed hypotheses.
+Single explicit policy confirmed no release. 479 tests passed.

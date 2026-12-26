@@ -328,3 +328,12 @@ R408 (0:unanimous:all) +.003377 mean but R411 native P falls on
 not confuse 17,034/0 added ancestral relationships with native
 ortholog calls (12,268/798). R413 C and D both mix duplicated tracks.
 No tuning or re-selection on those transfers.
+R419 all 16 deletion-only Seq variants lose net recall vs R135
+even though every one improves conditional mean F1. Do not
+substitute explicit scores for the scored Seq group closure.
+R416 control, gap trimming, intersection and union of FastTree
+reconciliations: 0/10 preserve P on QfO. 480 common TreeFam-A FP
+despite 3645 common TP. R421-423 dual_0.75_any + guard:0.00 both
+products passed exposed simulations; failed separate YGOB membership
+precision -.000136886, CI negative. Do not select alternatives on
+this transfer. No further challenge for this configuration.
