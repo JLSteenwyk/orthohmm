@@ -1,0 +1,4 @@
+dataset	experiment	shattered	graphs	blocks	tree_blocks	genes	protected	crossing	projection	joins	dropped	added	native	proposed
+ygob	W	164	1636	3	2	83404	0	0	dd1affba48e104f0bc143b854e2c30acf2f31af60ff4013bd4e0d83709c628f2	5	0	9	538479	538488
+ygob	P	164	1636	3	2	83404	0	0	dd1affba48e104f0bc143b854e2c30acf2f31af60ff4013bd4e0d83709c628f2	109	0	2644	538479	541123
+ygob	WP	164	1636	3	2	83404	0	0	dd1affba48e104f0bc143b854e2c30acf2f31af60ff4013bd4e0d83709c628f2	114	0	2653	538479	541132

@@ -3115,3 +3115,48 @@ rooting. No reclassification. R268: require >=80% true unrooted splits
 per run to justify further consideration as in R181, report rooted
 clades, missingness, WP and WT under this conditional analysis only.
 No release without separate tests on new inputs. Budget <35 GiB.
+
+### R255, R259, R262-268 | 08:33 UTC
+
+R255 (107595): reject WP and membership-equivalent W0, WT on transfer.
+Relative to frozen recovery YGOB WP adds 2351/315 correct/incorrect pillar
+co-memberships. F1 .9254993 to .9274019, recall +.0039374 but precision
+-.00028465 (paired 20,000 pillar draws [-.00051573,-.00009168]). W alone
+0/22, P 2351/293. This is an exposed falsification dataset, not a place
+to search for tolerances or new thresholds. Preserve the locked R253 and
+R258 challenges to evaluate the mechanism. R255 execution uses the frozen
+weighted profile code path, not R233; this is not a production timing.
+
+R259 (107599-601) exact control species trees all datasets. No clade
+changes in 8 OB deletions; Three changed the root in 3/8, lost 0-3/10
+clades. QfO lost 29-34/76 internal clades despite no root change. Leaving
+out markers without the guard initially uncovered 1-20 taxa in 6/8 QfO
+trials; restored 1-2 markers in these cases. Compare actual downstream
+sensitivity, not an inference of species tree correctness. R260 Three
+passed including exact control, R261 Three ran afterok. Others queued.
+
+R266p (107616): the first two ordinary R253 failures have 9 and 0 feasible
+small strict markers vs 90 and 91 masked; min cut 26,29, respectively.
+R266 (107617-20) follows R253 blocks. R267p0 (107622) R268p0 (107623)
+afterok for the first block, validate before extending. No tree supplied.
+
+    python partial_markers.py SHA --pilot
+    python partial_markers.py SHA --index i
+    python partial_challenge.py i SHA
+    python partial_review.py SHA --index i
+
+R262 (107625-7) submitted, R263 before examining labels: one matched
+contrast, n<=300, both margins >=.05, consensus after dropping each third
+of taxon-pair blocks. Low sharing = pairwise strict intra-family reciprocal
+HMM density at or below global median, proxy for breadth not a tree.
+For each of no-bridge and R186 winner_0.75_any, evaluate unsplit plus
+3x3x4 splits. Require >=3/6/10 shared taxa, >=0/.8/1 minimum agreement,
+and either shared anchors alone, balanced (>=3 jointly supporting pairs
+and <=10% lost strict weight), broad (balanced and >=3 low-sharing
+supporters), strict (balanced and no ambiguous assignment, eigenvalue gap
+>=.02, lost weight <=5%). A joint bridge must improve F1 above bridge
+alone, with positive mean recall vs R135 and pass the earlier gates. No
+label-derived cutpoints. Available disk 737 GiB. No raw evidence removed.
+
+    python signed_copies.py d R262-d
+    python screen_signed.py d R263-d

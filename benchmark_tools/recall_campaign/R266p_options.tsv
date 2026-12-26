@@ -1,0 +1,5 @@
+dataset	case	status	policy	eligible	markers	minimum_cut	min_taxon	core	max_span	masked	admissible
+pilot	turnover_73262101	no_eligible_markers	strict	9	9	0	0	0	11	0	False
+pilot	turnover_73262101	no_eligible_markers	mask	90	90	26	26	19	45	81	True
+pilot	turnover_73262103	no_eligible_markers	strict	0	0	0	0	0	0	0	False
+pilot	turnover_73262103	no_eligible_markers	mask	91	91	29	29	33	47	91	True

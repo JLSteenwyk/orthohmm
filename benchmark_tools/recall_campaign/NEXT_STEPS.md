@@ -54,3 +54,6 @@ R242 2/3 R248 2/3 await QfO. R251 generating 107588.
 R251 done target 6da55f4b. R253 107606..609, starting, first failure
 no markers. R254 then R258 with exact sha (see log). R255 running.
 R259-261 running/queued. R262-8 protocols in log. Disk 760 GiB.
+R255 reject deployment despite real gains; R259 done. R262 107625-7.
+R263 signed split factorial locked before scoring. R266 pilot done;
+107617-20 R266, 107622/3 R267-268 p0. Validate p0 before remaining.

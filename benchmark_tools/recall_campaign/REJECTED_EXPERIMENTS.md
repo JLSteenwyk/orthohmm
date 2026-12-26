@@ -214,3 +214,8 @@ and exposed validation. Keep the locked WP stress test, not a default.
 R257: WR 192/2, WH 203/2, WP 1357/28 extra true/false native
 calls. All drop measured precision on at least one condition. No further
 development of these explicit rules; retain WP as the locked challenge.
+
+R255: W, P and WP reduce yeast pillar precision relative to R138. In
+particular the paired 95% interval is strictly negative for every
+policy. Changing only native calls (W0 or WT) cannot rescue the same
+membership partition. No release or optimization against those pillars.
