@@ -6559,3 +6559,177 @@ across inputs, preserving unchanged upstream gene families and
 native calls. Do not reuse new JTT as independent confirmation.
 R179ABC and R388..390 continue, R447/8 still in progress. 513 tests
 pass on the frozen package. No manuscript changes.
+
+### 17:47 UTC. R453/454 and a complementary block screen
+
+R453 108740..2 (2 physical CPUs per input, 14 GiB).
+R453_inventory: evaluate 886,991, 730,604 and 12,270,664 possible
+crossing relationships on OB, Three and QfO; retain 91,606,
+270,152 and 1,202,109 raw/centered mutual predictions in 3,054,
+6,486 and 44,456 block matches before previous calls. Native
+alignment processing and matching 79.36 CPU seconds on QfO
+(slate of existing trees, not end-to-end). R454 108744..6.
+Even the impossible oracle (keep only true additions, incorporate
+membership effects without FP) yields +.012731 mean F1. No direct
+OB or SwissTrees improvement possible here. All: Three 35/0
+extra TP/FP, VGNC 258/23, TF-A 2800/497. Novel TF-A 982/303.
+Raw and centered agree on 1713 TP but also 351 FP. Purely
+average quartet ranking is not sufficient. Raw unique and
+non-centered in both-sided tests supplies 459/29 TF-A. R455
+justified on ceiling, but require substantial discrimination.
+
+R455 test evidence on raw/recentered maxima, their agreement
+where defined and raw honoring one-sided splits. Cross three
+assignment hypotheses (any, reconciled, strict speciation) with
+independent HMM contrast (block, terminal, reciprocal) and existing
+R424 rate and R439 site scores for reconciled calls. No ambiguous
+ties. Rank by mutual HMM and observed block margins; max copy cap
+4, earlier guard. Test the hypothesis that the weakest terminal
+copy's evidence matters for membership as well as the strongest.
+R456 measure R439 matched blocks on the complete R453 data, including
+unreconciled calls, verify every overlap and record cost. R457
+only if optimistic novel scope passes and R456 replay matches.
+Preserve R441 A control in isolation (never combine with rejected B).
+Screen without transfer labels; before transfer pick a single
+non-control real nominee through R169+, investigate departures
+from historical and R135 P/R/F1 separately. No retrospective
+threshold changes.
+
+### 17:50 UTC. R455 and R457 preregistration
+
+R455 108750..2. Ten of 72 settings protected, none substantial
+by R169. Strict reciprocal block partners (any:strict:best) gain
++.00176603 mean, +82/0 VGNC, +216/9 TreeFam-A, +34/0 Three;
+the unconstrained top gains .008471 but loses both VGNC and
+TreeFam-A P. R456 jobs 108747..9; all overlapping site scores
+must match. R454 novel ceiling .004058 supports R457.
+
+R457 keep R441 external-only calls as fixed anchor (restore
+only strict narrow locally calibrated events with site opposition
+checks). Reproduce that exact projection and the R455 strict-
+reciprocal positive control. Evaluate whether reciprocal lineage
+agreement provides additional evidence outside those anchor pairs,
+with and without a site-contrast pass, then whether a new match
+that was not called on the restored tree can add reliable pairs.
+Use raw, both where defined, or union of contrast matches; require
+R439 young+direct>1 (max with young, min over all rivals) or
+direct>1 alone, require 48 comparable residues for no rival; and
+require block reciprocal HMM, focal HMM or focal reciprocal hit.
+Do not change the anchor projection: fixed order anchor then old
+sister consensus then novel. No retained-family reassignment.
+Select the best non-control per unrounded mean F1 only after
+R169+ and requiring at least one new benchmark positive call
+and a mean F1 improvement compared to the independent anchor.
+Tie break fewer new pairs then lexical. No new thresholds from
+JTT, WAG, LG, YGOB or final confirmations.
+
+### 17:53 UTC. R456 exact; R457 locked before any JTT scoring readback
+
+R456 108747..9, all 59,157/237,188/812,393 paired site scores
+identical to R439; QfO CPU 352.78 s for 1,202,109 newly evaluated
+pairs. R457 108753..5 verified A and L projections independently.
+Eight of 58 including controls protect all points; seven reach
++.002 over R135. A+L .827339154 (+.003235265, rank 4.7),
+OrthoBench and SwissTrees unchanged, VGNC +124/0 TP/FP, Three
++35/0 and TreeFam-A +534/22, marginal P .96043. Narrowest TF
+precision gain +.00002112, little tolerance for error. Unfiltered
+A+L+young:any:block .8283193 actually loses TF precision.
+A+L nomination per lineage_joint.choose. No B, no unreconciled
+or weak tree calls, no extrapolation to other policies. Anchor as
+above, followed by strict reciprocal within-parent HMM matches
+supported by strict inferred speciation and a raw or centered
+reciprocal block match, same deterministic priority as R455.
+
+R458 direct evaluation on the 48 exposed WAG and LG cases.
+Recompute from scratch given fixed group/candidate tree inputs;
+no R439, R453 or R456 caches. R459 independent re-score and
+fragmentation/strata. R460 rebuild on empirical data and require
+all three projected memberships and all native keys identical
+to the A+L selection via the screened arrays. R461 optional
+yeast membership transfer only after these and R462-3 pass.
+R462 additional validation: replay A+L unchanged on the same
+R446 JTT cases as R447/448 without selecting on them (we have
+seen completion statuses only). R463 independent audit. This
+is a second exposure to the same simulated histories, not a new
+holdout; because R442 being tested on R446 was used in choosing
+A, treat JTT as validation-exposed, not final confirmation.
+Exact same gates R444/448: nonnegative mean dP/R/F1 per
+taxon count and rate and product; positive native recall and
+F1 gain overall per size; >=4 complete pairs, >=2 active
+and no case dF1<-.005 or mean fragmentation increase. Review
+every negative subset. No fallback selection on these transfers.
+R449 shows no isolated family for A or L in all 98 small
+controls. Hence no changes there, seven unscored, no positive
+evidence in favor of the external-only proposal from inactivity.
+
+### 18:00 UTC. R458..460; R464-466 double-origin stress design
+
+R458 108756..61, 48/48 predictions. R459 108765 independent:
+46,078/16 new TP/FP, native dP+.000184, dR+.006858, dF+.003979
+on average; all eight size/rate point guards pass for both products,
+37/48 active. Adverse native dP cases: accelerated 73263205
+-.00002867, three errors in A (three separate loci); moderate
+73263503 -.00000804 from L, two errors at one locus. All
+16 errors are between different expansion tracks (11 L, five A),
+not ancient or unrelated genes. No negative precision stratum means.
+67,065/0 added ancestral co-memberships, dR+.006188, entirely
+in burst loci. No demonstration of protection of ancient duplicates
+when the method is actually active there. R460 108762..4 recovers
+every A+L decision from the original trees and primary HMM hits;
+QfO 109,406 additional native predictions, 13,862 beyond A; 228.16
+additional CPU s given precomputed trees. Software projection,
+not a CLI timing. R447 11 of 12 shards complete, final one active.
+R461 eligibility also requires no unresolved negative precision
+stratum, as in other yeast transfers. Never retune on those results.
+
+R464..466 prospective complementary stress. Test BOTH the current
+R138 and fixed R457 A+L. Earlier paired stress included isolated
+pre-root paralogs, but no bursts in those families; here simulate
+two pre-root lineages with differential retention AND post-root
+expansions in each. Six independent artificial histories each at
+24 and 44 taxa, seeds 73264701..06 and 73264801..06; moderate and
+accelerated proteins evolved on identical histories, existing WAG
+protocol. 24 single-copy loci, 12 conventional in-clade expansions
+and 24 two-founder loci. For these, .03/.30 stems relative to
+species depth, 8/16 tracks per affected daughter clade, balanced
+random species retention plus shared taxa, preserve descendants of
+each expansion. Randomized opaque IDs; audit serialized LCA
+truth independently. Failure to activate on double-origin loci
+is lack of evidence, not a success. Distinguish ancestral membership
+from native orthology. Preserve the scores of the unmodified app
+even when a new overlay is ineligible. No changes to the candidate
+using any outcome on this new challenge. This is not a replacement
+for the original independent reserves or an attempt at emulating
+any actual yeast lineage. Record validation and failed attempts.
+
+Existing R447 uses <100 MiB/shard for 52 taxa; R464-466 budget
+<15 GiB total on 498 GiB free. 12 shards R464, four simultaneous
+four-core R465 comparisons maximum via Slurm dependencies; use
+original e5c44d89 and fixed R138 CLI, include any marker absences.
+R466 independent raw and control counts, 20k paired draws, same
+coverage and acceptance gates as R448. At least 2 active paired
+histories for double-origin strata per size, no mean dP/R/F
+loss at either rate or product vs R138 on the whole set or this
+active stratum before further consideration; inspect every dP loss.
+This experiment gauges the limitation of the trained recovery step
+independently from the R461 transfer decision. Do not skip it even
+if R461 is negative. No default change on transfer failure.
+
+### 18:03 UTC. JTT replay
+
+R447 108722..33 24/24 complete. R448 108734 independent control
+and A+B assessment: 22,554/6 extra TP/FP, 40,570/0 ancestral,
+no overall adverse dP per case. This does not rescue R442 given
+the separate R450 rejection. R462 108766..71 A+L applied to
+the same 24 controls, exactly as locked. No alternative selection.
+The reserved final simulations 73261501..10 and 73261601..05
+are not part of these tests.
+R463 108772 verified all 24 A+L cases: 23,352/1 additional native,
+41,736/0 ancestral. One mismatch within a burst at moderate seed
+73264101, in A. All 1,604 extra L calls correct, no adverse case
+dP on the full endpoint. No precision-stratum mean decline, every
+paired history active, mean native dP+.000236 dR+.008515 dF+.004948.
+This is not a species-population or real-protein generalization
+interval. R461 YGOB activated under exactly this lock (108773).
+R464 simulation design and truth tests established before generation;
+528 research tests passed via the R138 environment.

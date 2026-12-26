@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 17:42 UTC
+Updated 2026-12-26 18:04 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -37,10 +37,12 @@ Updated 2026-12-26 17:42 UTC
   R431-2 42/408 point only. R433 AB passes R435 WAG but
   rejected R437 LG at 20 taxa moderate. R438 diagnostic. Next
   R439..445 site contrasts. R442 passed exposed 48/48 and exact
-  projection. R446 generated, R447-8 jobs 108722..734. R449/450
+  projection. R446 generated, R447-8 all 24 controls valid. R449/450
   fail 3 precision gates, skip R451. R452 8/8 reciprocal
-  errors. R453-5 lineage block contrast design, do not reuse JTT.
-  R388 149/326 by 17:34. Keep final validation seeds unused.
+  errors. R457 A+L frozen; R458..463 protocol in log.
+  R458/9 WAG LG 37/48 active pass; R460 exact. R462/3 verified, R461 active 108773. R464-6 independent mechanistic design.
+  Use JTT as validation only, not a fresh holdout or for tuning.
+  R388 296/326 by 18:03. Keep final validation seeds unused.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and

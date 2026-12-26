@@ -1,0 +1,3 @@
+dataset	taxa	complete	pairs	active	minimum	subset_precision_declines	eligible	needs_review	minimum_case_f1	qualified	reason
+transfer	18	12	6	6	5.3274147943963936e-05	0	True	False	0.0011928729495828128	True	complete
+transfer	52	12	6	6	0.00027794734191162923	0	True	False	0.0011914737272542553	True	complete

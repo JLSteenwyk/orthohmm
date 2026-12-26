@@ -354,3 +354,5 @@ R442 AB. R449/R450 independent standard re-score shows 63/8
 novel TP/FP. dP -.00006586, -.00006684, -.00020666 for dev
 baseline, turnover and missing20. Reject despite mean F1
 +.004073 over R135 on real data. Do not trigger R451.
+R455: 10/72 point-compatible, best dMean +.00176603, none
+substantial. Use only the strict reciprocal best for interaction.
