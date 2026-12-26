@@ -343,3 +343,10 @@ R428 band. Despite passing the development guards, R429b native P
 fell by .000202 and .000198 on 16 taxa (both paired CIs negative).
 Do not select a substitute using this panel. R429c traces every new
 FP to different duplicate tracks including 179 after weak resolution.
+R432 no qualifying independent change (42 of 408 point-compatible,
+none reach +.002). Union hurts all three QfO P. At most .004996 mean
+F1 available via additive weak-edge rescue even with perfect vetoes.
+R433 AB. R436-7 20-taxon moderate LG dP -.000018296 despite
+positive F1 and dR; 15/15 false pairs on that taxon count are B.
+Paired interval overlaps zero; R169+ still rejects. No trial on
+unexposed seeds. All 48 transfer examples exposed to development.

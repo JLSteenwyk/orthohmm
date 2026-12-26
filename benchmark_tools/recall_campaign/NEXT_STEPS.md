@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 16:50 UTC
+Updated 2026-12-26 17:09 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -34,8 +34,10 @@ Updated 2026-12-26 16:50 UTC
   -.000136886. No alternate choices on yeast. 479 local tests.
 - R424..429c band failed 16-taxon native P on both rates;
   weak resolution 179/187 new FP. No retuning. R430 verified.
-  Next R431 (reserved R432); 491 campaign tests pass. R388 p0..3
-  57/326 by 16:50. Keep final validation seeds unused.
+  R431-2 42/408 point only. R433 AB passes R435 WAG but
+  rejected R437 LG at 20 taxa moderate. R438 diagnostic. Next
+  R439: align site contrasts for competing copies. R388 p0..3
+  85/326 by 17:08. Keep final validation seeds unused.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and

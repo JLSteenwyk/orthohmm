@@ -6241,3 +6241,122 @@ different metadata when mapped by split vs stored node; inspect
 representations before interpreting. Alternatives propose 188477
 to 238591 new pairs while excluding 96824 to 121225. R431 next.
 491 campaign tests pass. No changed default or publication claims.
+### 16:53 UTC R431 -> R432
+
+R431 108653: at most 327240 new coordinate pairs. Even a hypothetical
+perfect classifier of that union adds 190 VGNC, 39 SwissTrees and
+408 TreeFam-A TP, +.004996 five-way mean F1. The raw union includes
+10/16/45 endpoint FP; original calls potentially lost (intersection
+of allowed sets) 105/3/247 TP, not justified by 3/0/20 FP removed.
+Use only additive changes. No label-dependent pruning in inference.
+Keep fixed membership, old and alternative confidence separate.
+R432 cross thresholds, both duplication costs and their intersections,
+possible/certain/strict uncertainty classes. Seek support (a)
+independent reciprocal or not-contradicted HMM, (b) quartet older vs
+younger copies, (c) nonshared species vs shadow of duplicate, (d)
+R170 family-species relative divergence in the existing range. Distinct
+test of original root constraints, no new tuning on transfer. Require
+R169+. Prefer one simple rule across families, robust to cost weights;
+before any reconsideration require exposed simulation controls and
+independent confirmation as usual. Do not use old node support to
+infer weak splits; positive_paralogy / species_overlap is independent
+of duplicate event confidence. Report metadata effect separately.
+### 16:56 UTC R432 results, R433..435 design
+
+R432 108654, 42/408 protect all P/F1, 0/408 advance. Taking
+the union increases mean F1 .00435906 but hurts all QfO P,
+worst -.00347670. Even the best passing +.00100281 doesn't
+justify implementation alone. Weak70 BOTH costs, strict consensus
+in every optimum plus an aligned margin >0, no quartet conflict
+and no strong opposing HMM nomination ("B") adds 17997 within
+original roots; 60/0 VGNC, 6/0 Swiss, 63/1 TF-A. Use the strict
+both-cost consensus for robustness, not post-hoc support/node labels.
+
+R433: fix B and the original R426 winner A (on shattered parents,
+no contracted edges there) in disjoint strata, no search across
+combinations. A and B had individual effects before any combination;
+WAG now exposed for other methods and informed the motivation,
+not a confirmation. Keep A membership, add B within **pre-join**
+root groups only. Recheck disjointness and exact component counts.
+R434: if R169+ passes, reconstruct B from the inferred species tree,
+raw/rooted trees, actual alignment and reproduced CLI HMM nominees
+for each WAG case (R371). Rebuild A using R410 raw tree artifacts,
+with count check vs R429b if available. Use R429b gates (no negative
+mean P/R/F1 per rate/size, investigate any declines; include both
+ancestral and native, independent set verification and seed intervals).
+Inactive and failed cases not imputed. R435 attribution by channel
+and known duplication track. No alternative chosen on this challenge.
+If the locked AB survives test LG independently then unseen histories
+before reconsideration. Applications must pay at most the allowed
+budget or give strong justification; in particular new trees may
+prove unaffordable. Never weaken the precision gates.
+### 17:02 UTC R433 and preliminary R434
+
+R433 108655..657 frozen AB preserves P/R/F1 on all five. Membership
+effects of B are zero by design; OB and Three scored on groups, no
+imputed native-pair count for either. QfO fully materialized. New
+VGNC 99/0, Swiss 6/0, TF-A 276/9, Three 34/0, OB 0/0. Five-way F1
+.82630080 (+.00219691); rank stays 5.0. R434 108659..664: CLI
+graph re-clustered and nominee counts verified, inferred groups and
+HMM evidence only. WAG group and pair means nonnegative on all four
+strata; five 16-taxon cases dP<0, so R435 108665 independent audit
+pending. If R435 passes, repeat exactly the rule on R367b (LG+G4,
+20 and 48 taxa, six pairs each). These are also exposed. Require
+same metrics and gates for both sizes/conditions. No challenge if
+the WAG audit fails. Do not reselect AB or any component on LG.
+### 17:04 UTC R435 WAG verified; R436 LG smoke
+
+R435 108665 reconciled all 24 native/ancestral paired scores.
+16 taxa native mean dP +.00003266/+.00000233 (moderate/fast,
+both paired CIs overlap zero). 56 taxa +.00008874/+.00010066
+(CIs positive). No ancestral FP, but 20 native FP among 8459
+additional pairs, all different tracks. A exactly reproduces
+870/7 + 7261/1 in R429c, B 194/6 + 114/6. At 16 taxa burst
+precision alone falls by .0000199/.0000282; 56 moderate -.00000382.
+The additive rule can pass overall while still making local errors.
+No claim of improved precision everywhere. R436 108667..672 complete
+24/24, first pass negative P on 20 taxa moderate. R437 108673 set
+audit. R438: paired bootstrap where multiple units identified, VGNC
+linked-unit checks and omitted taxa for AB, against R135. A diagnostic
+regardless of promotion, do not select alternatives on this evidence.
+### 17:09 UTC R436-438
+
+R436/437 tested the exact R433 projection on 20 and 48 taxa
+(R367b). Independent set check all 24, ancestral precision and
+native F1 nondecreasing; moderate 20-taxon native P -.000018296
+(95% paired [-.00005284,+.00000678]), recall +.0010463, +267
+TP/10 FP. Despite a CI including zero the point guard fails.
+Accelerated +.00001131 P, +.0013408 R. 48 taxa both positive
+P/F1/R. Every added native error still arises from different
+copy tracks. 20 taxa A 271/0; B 334/15. 48 taxa A 2501/4;
+B 175/17. R434..437 all 48 actual family sets contain no
+repeated-tip single-species raw-tree case (a tree would be
+required by disjoint_transfer.retained). New replays must use
+the complete CLI eligibility predicate, including the
+distinct-species requirement. No change for these inputs.
+
+R438 omissions scored on fixed predictions, not rerunning.
+All 49 SwissTrees, 12 Three Kingdoms, 15 TreeFam-A and 4 VGNC
+leave-taxon-out dR positive. One TF-A deletion (index 52) dP
+-.00003162. Swiss delta F1 .000550 [0,.001328], 3/18 units
+different. Three +.002652 [.000309,.005733], 5/255 units.
+OrthoBench 0/70 changed. VGNC 77/16836 linked units changed;
+no one-unit omission reverses dP. AB remains a negative
+experiment, no test on final reserves or change to defaults.
+
+Reproduction (R138 frozen environment, all projections 1 CPU):
+    python retained_effect.py R431-qfo
+    python retained_score.py R432-qfo
+    python followup.py R432 --pairs-only
+    python disjoint_events.py D R433-D
+    python followup.py R433
+    python disjoint_transfer.py R434-pI I
+    python disjoint_errors.py R435-transfer
+    python disjoint_lg.py R436-pI I
+    python disjoint_lg.py R437-transfer
+    python disjoint_influence.py D R438-D
+
+D in ob/three/qfo, I in 0..5. Use other_reports.collect on
+scores and attempts between prediction and independent audit,
+then gates/intervals/strata/origins/audit on transfer; preserve
+job receipts. No estimate of the original CLI timing from these.
