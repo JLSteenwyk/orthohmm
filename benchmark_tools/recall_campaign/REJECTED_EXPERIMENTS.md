@@ -350,3 +350,7 @@ R433 AB. R436-7 20-taxon moderate LG dP -.000018296 despite
 positive F1 and dR; 15/15 false pairs on that taxon count are B.
 Paired interval overlaps zero; R169+ still rejects. No trial on
 unexposed seeds. All 48 transfer examples exposed to development.
+R442 AB. R449/R450 independent standard re-score shows 63/8
+novel TP/FP. dP -.00006586, -.00006684, -.00020666 for dev
+baseline, turnover and missing20. Reject despite mean F1
++.004073 over R135 on real data. Do not trigger R451.

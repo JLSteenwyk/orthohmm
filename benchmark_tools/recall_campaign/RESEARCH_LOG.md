@@ -6491,3 +6491,71 @@ new candidate still needs production implementation, fresh validation
 and the never-exposed final reserves. Finite budget: respect previous
 cost targets, and with ~500 GiB free gate new large runs on scratch
 inventory. New small panel budget <15 GiB.
+
+### 17:38 UTC. R446 and R449/450; R452 design
+
+R446 108710..721 complete, 12 independent histories. 51,336
+genes before rate pairing, 5,072 terminal truncations and 5,209
+internal deletions (455,488 residues removed), 2,509,224 true
+pairs across both rates. 499 GiB scratch remaining. R447 uses
+contrast_controls.py (108722..733), R448 contrast_check.py
+(108734). Logs in $REC/logs/r44*. Preserve and complete these
+regardless of the following decision; no new policy selection.
+
+R449 108735 runs contrast_standard.py R449-standard (R138, two
+physical CPUs, local smoke outside Slurm refused unset thread
+budget as expected). No isolated parent in this panel. Rerooted
+legacy raw trees in a private temporary view honoring R138 same-
+partition midpoint policy; 98/98 R133 count agreements and
+61,760 calls replayed on 1,891 reconciled trees. Three dev and
+four validation histories without connected markers. Of 296
+internal proposals, 71 were called. R450 independent set scoring
+108736 (contrast_readback.py R450-standard R449_JOBS_SHA256)
+confirms 42/8 dev extra TP/FP and 21/0 validation (exposed),
+agreement in all 98 cases. Mean F1 nonnegative in 14/14 strata
+but dP <0 for dev baseline, turnover and missing20. Reject R442,
+cancel the *conditional* R451 evaluation; do not optimize on YGOB.
+The R448 independent JTT evidence remains useful for the limits of
+the method. None of the final reserve seeds have been examined.
+
+R452 diagnostic: account for every extra native call and every
+error on the standard panel by ancestral family, simulation seed,
+copy competition in the inferred family, available native calls
+at the same split and HMM leadership. Distinguish direct HMM
+support from missing opposing evidence. No threshold tuning.
+
+### 17:42 UTC. R452 results; R453-455 design
+
+R452 108737 71/71 additions accounted for, including 8/8 errors in
+three case-families (two distinct seeds; baseline and missing20 share
+a seed). All eight pairs lie WITHIN true ancestral families. Each
+had two reciprocal HMM votes (38/63 TP). Six had a competing copy
+in one endpoint's taxon and two were unopposed; all eight have
+partners in the same inferred species daughter without an equivalent
+partner in the opposite daughter, but 51/63 TP show this conflict as
+well. A terminal vote or missing-partner veto is insufficient. No
+membership result can demonstrate native orthology on its own.
+
+R453 prospective hypothesis: recent copies might be better compared
+as descendant lineages than by the most similar extant genes. Use
+only the isolated 2..1000 part of the frozen pre-refinement families,
+not the weak-edge change rejected above. For each binary species split,
+restrict its aligned gene tree to the descendant taxa, then identify
+maximal subtrees pure for each of the two daughter sides. Exclude native
+multifurcations in the species guide from new calls at that split.
+Compute identity over average ungapped length on FAMSA alignments,
+average over distinct taxa equally in each block, and rank cross
+blocks by mutual unique best. Orthogonal variant: remove row and
+column means (average four-block contrast) on duplicated splits,
+to reduce terminal rate effects. This is not a calibrated test,
+and does not presume orthology of the members. Preserve independent
+HMM evidence and actual zero-contraction gene trees; no use of truth
+or current QfO labels to set lineages. No calling on bypasses.
+R454 before choosing any policy: where can block contrasts add true
+calls beyond R135, how often are they wrong, and what is their
+optimistic ceiling? R455 only if potential over +.002. Use existing
+cap/no-loss and score conventions. Reconstruction must be portable
+across inputs, preserving unchanged upstream gene families and
+native calls. Do not reuse new JTT as independent confirmation.
+R179ABC and R388..390 continue, R447/8 still in progress. 513 tests
+pass on the frozen package. No manuscript changes.
