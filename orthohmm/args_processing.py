@@ -15,7 +15,7 @@ from .helpers import (
 )
 from .files import fetch_fasta_files
 from .accuracy import resolve_accuracy_profile, resolve_search_candidate_cap, validate_search_result_order, resolve_search_min_total_hits, validate_singleton_tie_policy
-from .accuracy import resolve_search_candidate_policy
+from .accuracy import resolve_search_candidate_policy, validate_family_recovery
 from .search.sequence_weights import validate_profile_sequence_weighting
 from .refinement import PHYLOGENY_CANDIDATE_REFINEMENT_PROFILES
 from .phylogeny import (
@@ -125,6 +125,7 @@ def process_args(args) -> dict:
 
     inflation_value = args.inflation_value or 1.5
     refinement_profile = getattr(args, "refinement_profile", None) or "default"
+    family_recovery = getattr(args, "family_recovery", False) is True
     accuracy_profile = getattr(args, "accuracy_profile", None) or "standard"
     search_cap_override = getattr(args, "search_max_candidates_per_query", None)
     try:
@@ -191,6 +192,9 @@ def process_args(args) -> dict:
             raise ValueError("Protected union requires fresh built-in high_sensitivity with canonical result collection")
     except ValueError as exc:
         logger.warning(str(exc))
+        sys.exit(1)
+    if family_recovery and (accuracy_profile != "high_sensitivity" or clustering != "leiden"):
+        logger.warning("--family_recovery requires --accuracy_profile high_sensitivity and Leiden.")
         sys.exit(1)
     if accuracy_profile == "high_sensitivity" and search_mode != "builtin":
         logger.warning("--accuracy_profile high_sensitivity requires --search_mode builtin.")
@@ -267,11 +271,16 @@ def process_args(args) -> dict:
                 "Experimental satellite membership requires --phylogeny reconcile "
                 "and --phylogeny_candidates satellite_v2."
             )
+        if family_recovery:
+            validate_family_recovery(
+                accuracy_profile, search_result_order, refinement_profile, search_mode, args.start,
+                phylogeny_candidates, phylogeny_config,
+            )
         phylogeny_config = validate_phylogeny_config(
             phylogeny_config,
             fetch_fasta_files(fasta_directory),
         )
-    except PhylogenyConfigurationError as exc:
+    except ValueError as exc:
         logger.warning(str(exc))
         sys.exit(1)
 
@@ -312,6 +321,7 @@ def process_args(args) -> dict:
         species_tree_rooting=phylogeny_config.species_tree_rooting,
         satellite_membership_rule=phylogeny_config.satellite_membership_rule,
         gene_tree_support_mode=phylogeny_config.gene_tree_support_mode,
+        **({"family_recovery": True} if family_recovery else {}),
         **({"search_result_order":search_result_order} if search_result_order!="arrival" else {}),
         **({"singleton_tie_policy": singleton_tie_policy} if singleton_tie_policy != "first_hit" else {}),
         **({"search_min_total_hits": search_min_total_hits} if search_min_total_hits != 4 else {}),

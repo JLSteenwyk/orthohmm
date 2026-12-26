@@ -46,6 +46,7 @@ class FamilyOutcome:
     reconciliation: ReconciliationResult | None
     checkpoint_hit: bool
     remapped_checkpoint_hit: bool = False
+    root_choice: str = "reference"
 
 
 @dataclass(frozen=True)
@@ -706,6 +707,80 @@ def _prepare_family_tree(
     return tree_input_hash, checkpoint_hit, remapped_checkpoint_hit
 
 
+def _root_partition(outcome, constraints, policy):
+    """Membership after any low-confidence satellite has been detached."""
+    if constraints:
+        outcomes, _ = apply_satellite_membership_constraints([outcome], constraints, policy)
+        outcome = outcomes[0]
+    return frozenset(map(frozenset, outcome.root_groups))
+
+
+def _choose_reconciliation(
+    raw, family_id, genes, species_tree, species, config, checkpoint_hit,
+    remapped_checkpoint_hit, recovery_constraints=None,
+):
+    """Use branch lengths to resolve pairs only when root membership is invariant."""
+    tokens = _gene_tokens(genes)
+
+    def evaluate(tree, choice):
+        rooted = tree.as_string(
+            schema="newick", suppress_rooting=False,
+            suppress_internal_node_labels=False, preserve_spaces=True,
+        ).strip()
+        result = reconcile_gene_tree(
+            tree, species_tree, species, family_id=family_id,
+            root_duplication_rule=config.root_duplication_rule,
+            pair_orthology_rule=config.pair_orthology_rule,
+        )
+        return rooted, FamilyOutcome(
+            family_id=family_id, genes=genes, root_groups=result.root_groups,
+            ortholog_pairs=result.ortholog_pairs,
+            ortholog_pair_confidence=result.ortholog_pair_confidence,
+            reconciliation=result, checkpoint_hit=checkpoint_hit,
+            remapped_checkpoint_hit=remapped_checkpoint_hit, root_choice=choice,
+        )
+
+    tree = _root_external_gene_tree(
+        raw, tokens, species_tree=species_tree, gene_species=species,
+        gene_tree_support_mode=config.gene_tree_support_mode,
+    )
+    reference = evaluate(tree, "reference")
+    if recovery_constraints is None or raw.lstrip().upper().startswith("[&R]"):
+        return reference
+
+    # Midpoint rooting a zero-length polytomy can remove a terminal in
+    # some DendroPy versions. Never reconcile a pruned or degenerate tree.
+    try:
+        midpoint = _root_external_gene_tree(
+            raw, tokens, unrooted_rooting="midpoint",
+            gene_tree_support_mode=config.gene_tree_support_mode,
+        )
+    except (AssertionError, ZeroDivisionError):
+        midpoint = None
+    if midpoint is None or sorted(n.taxon.label for n in midpoint.leaf_node_iter()) != sorted(genes):
+        return reference[0], replace(reference[1], root_choice="reference_unresolved_midpoint")
+    alternative = evaluate(midpoint, "midpoint")
+    policy = config.satellite_membership_rule
+    if (_root_partition(reference[1], recovery_constraints, policy) ==
+            _root_partition(alternative[1], recovery_constraints, policy)):
+        return alternative
+    return reference
+
+
+def _local_constraints(families, constraints):
+    """Keep the same source order as the final membership pass."""
+    if not constraints:
+        return {}
+    lookup = {gene: name for name, genes in families for gene in genes}
+    local = {}
+    for record in constraints:
+        owners = {lookup[g] for k in ("source_genes", "target_genes") for g in record[k]}
+        if len(owners) != 1:
+            raise PhylogenyConfigurationError("A satellite constraint crosses candidate families.")
+        local.setdefault(owners.pop(), []).append(record)
+    return local
+
+
 def _reconcile_family(
     family_id: str,
     genes: tuple[str, ...],
@@ -717,13 +792,13 @@ def _reconcile_family(
     phylogeny_directory: Path,
     reusable_raw_trees: dict[tuple[str, ...], _ReusableRawTree],
     prepared: tuple[str, bool, bool] | None = None,
+    recovery_constraints: Sequence[Mapping[str, object]] | None = None,
 ) -> FamilyOutcome:
     if prepared is None:
         prepared = _prepare_family_tree(
             family_id, genes, sequences, config, phylogeny_directory, reusable_raw_trees
         )
     tree_input_hash, checkpoint_hit, remapped_checkpoint_hit = prepared
-    token_to_gene = _gene_tokens(genes)
     raw_tree_path = phylogeny_directory / "gene_trees" / f"{family_id}.raw.nwk"
     rooted_tree_path = phylogeny_directory / "gene_trees" / f"{family_id}.rooted.nwk"
     annotated_tree_path = phylogeny_directory / "gene_trees" / f"{family_id}.reconciled.nwk"
@@ -731,30 +806,13 @@ def _reconcile_family(
 
     # Rooting and reconciliation depend on the species tree and are cheap
     # relative to alignment and gene-tree inference, so always recompute them.
-    tree = _root_external_gene_tree(
-        raw_tree_path.read_text(encoding="utf-8"),
-        token_to_gene,
-        species_tree=species_tree,
-        gene_species={gene: gene_species[gene] for gene in genes},
-        gene_tree_support_mode=config.gene_tree_support_mode,
+    rooted_newick, outcome = _choose_reconciliation(
+        raw_tree_path.read_text(encoding="utf-8"), family_id, genes, species_tree,
+        {gene: gene_species[gene] for gene in genes}, config, checkpoint_hit,
+        remapped_checkpoint_hit, recovery_constraints,
     )
-    rooted_newick = tree.as_string(
-        schema="newick",
-        suppress_rooting=False,
-        suppress_internal_node_labels=False,
-        preserve_spaces=True,
-    ).strip()
     _atomic_write(rooted_tree_path, rooted_newick + "\n")
-
-    reconciliation = reconcile_gene_tree(
-        tree,
-        species_tree,
-        {gene: gene_species[gene] for gene in genes},
-        family_id=family_id,
-        root_duplication_rule=config.root_duplication_rule,
-        pair_orthology_rule=config.pair_orthology_rule,
-    )
-    _atomic_write(annotated_tree_path, reconciliation.annotated_newick + "\n")
+    _atomic_write(annotated_tree_path, outcome.reconciliation.annotated_newick + "\n")
     checkpoint = {
         "schema_version": 2,
         "status": "complete",
@@ -767,20 +825,13 @@ def _reconcile_family(
         "genes": list(genes),
         "gene_tree_support_mode": config.gene_tree_support_mode,
     }
+    if recovery_constraints is not None:
+        checkpoint["root_choice"] = outcome.root_choice
     _atomic_write(
         checkpoint_path,
         json.dumps(checkpoint, indent=2, sort_keys=True) + "\n",
     )
-    return FamilyOutcome(
-        family_id=family_id,
-        genes=genes,
-        root_groups=reconciliation.root_groups,
-        ortholog_pairs=reconciliation.ortholog_pairs,
-        ortholog_pair_confidence=reconciliation.ortholog_pair_confidence,
-        reconciliation=reconciliation,
-        checkpoint_hit=checkpoint_hit,
-        remapped_checkpoint_hit=remapped_checkpoint_hit,
-    )
+    return outcome
 
 
 def _bypass_family(
@@ -1009,29 +1060,54 @@ def _write_stage_outputs(
     phylogeny_directory: Path,
     gene_species: dict[str, str],
     manifest: dict,
+    recovery=None,
 ) -> PhylogenyStageResult:
     root_rows = []
     replacement_clusters = []
     pair_rows = _ordered_pair_rows(outcomes)
     annotations = []
     hierarchical = []
-    root_index = 0
     duplications = 0
     speciations = 0
     uncertain_events = 0
+    parents = {}
+    events = {}
+    records = ((outcome.family_id, group) for outcome in outcomes for group in outcome.root_groups)
+    if recovery is not None:
+        merged = recovery.project(outcomes)
+        records = merged.roots
+        parents, events = merged.parent, merged.events
+        pair_rows.extend(merged.added_pairs)
+        pair_rows.sort()
+        _atomic_write(
+            phylogeny_directory / "orthohmm_recovery.tsv",
+            "recovery_family\tevidence\tsource_family\tgenes\n"
+            + "".join("\t".join(record) + "\n" for record in merged.audit),
+        )
+        manifest["family_recovery"] = {
+            "families": len(events),
+            "source_families": len(parents),
+            "cross_family_pairs": len(merged.added_pairs),
+            "evidence": dict(Counter(events.values())),
+            "root_choices": dict(Counter(out.root_choice for out in outcomes if out.reconciliation)),
+            "cross_family_confidence": "medium",
+        }
+    for root_index, (family_id, group) in enumerate(records):
+        root_id = f"RootHOG{root_index:07d}"
+        replacement_clusters.append(group)
+        root_rows.append("\t".join((root_id, family_id, ",".join(group))))
+        if family_id in events:
+            hierarchical.append("\t".join((
+                f"{family_id}.root", "", "", family_id, events[family_id], ",".join(group),
+            )))
     for outcome in outcomes:
-        for group in outcome.root_groups:
-            root_id = f"RootHOG{root_index:07d}"
-            root_index += 1
-            replacement_clusters.append(group)
-            root_rows.append(
-                "\t".join((root_id, outcome.family_id, ",".join(group)))
-            )
+        parent = parents.get(outcome.family_id)
+        enclosing = f"{parent}.root" if parent else ""
         result = outcome.reconciliation
         if result is None:
             hierarchical.append(
                 "\t".join(
-                    (f"{outcome.family_id}.root", "", "", outcome.family_id,
+                    (f"{outcome.family_id}.root", enclosing, "", outcome.family_id,
                      "unambiguous", ",".join(outcome.genes))
                 )
             )
@@ -1070,7 +1146,7 @@ def _write_stage_outputs(
                             (
                                 f"{outcome.family_id}.{node.parent_node_id}"
                                 if node.parent_node_id
-                                else ""
+                                else enclosing
                             ),
                             node.species_tree_node,
                             outcome.family_id,
@@ -1180,6 +1256,7 @@ def run_phylogeny_stage(
     config: PhylogenyConfig,
     cpu: int,
     membership_constraints: Sequence[Mapping[str, object]] | None = None,
+    recovery=None,
 ) -> PhylogenyStageResult:
     """Run supplied-tree reconciliation and replace clusters atomically."""
 
@@ -1209,6 +1286,7 @@ def run_phylogeny_stage(
         (f"Family{index:07d}", cluster) for index, cluster in enumerate(clusters)
     ]
     reusable_raw_trees = _load_reusable_raw_trees(phylogeny_directory)
+    constraints = _local_constraints(family_records, membership_constraints) if recovery is not None else None
     ambiguous = [
         record
         for record in family_records
@@ -1254,6 +1332,7 @@ def run_phylogeny_stage(
                 family_id, genes, sequences, gene_species, validated_tree.tree,
                 species_tree_sha256, config, phylogeny_directory, reusable_raw_trees,
                 prepared=task.result() if task is not None else None,
+                recovery_constraints=constraints.get(family_id, ()) if constraints is not None else None,
             )
 
         # Don't occupy workers waiting for long alignments still in flight.
@@ -1317,10 +1396,13 @@ def run_phylogeny_stage(
             },
         },
     }
+    if recovery is not None:
+        manifest["gene_tree_rooting"] = "explicit_root_or_midpoint_if_same_partition_else_min_duplication_loss"
     return _write_stage_outputs(
         outcomes,
         cluster_path,
         phylogeny_directory,
         gene_species,
         manifest,
+        recovery=recovery,
     )

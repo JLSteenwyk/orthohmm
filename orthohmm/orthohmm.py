@@ -18,6 +18,7 @@ from .accuracy import (
     resolve_search_candidate_cap,
     resolve_search_candidate_policy,
     resolve_search_min_total_hits,
+    validate_family_recovery,
     validate_search_result_order,
     validate_singleton_tie_policy,
     write_accuracy_checkpoint,
@@ -503,6 +504,13 @@ def _execute(
     ):
         raise ValueError("Singleton tie deferral requires fresh built-in high_sensitivity inference")
     search_result_order = validate_search_result_order(kwargs.pop("search_result_order","arrival"))
+    family_recovery = kwargs.pop("family_recovery", False)
+    if family_recovery:
+        validate_family_recovery(
+            accuracy_config.name, search_result_order, refinement_profile,
+            search_mode, start, phylogeny_candidates, phylogeny_config,
+        )
+        metrics.add_metadata(family_recovery=True)
     if search_result_order!="arrival" and (
         accuracy_config.name!="high_sensitivity" or search_mode!="builtin" or start is not None
     ):
@@ -842,6 +850,9 @@ def _execute(
         from .search.profile_expansion import expand_profiles
 
         with metrics.stage("profile_expansion"):
+            if family_recovery:
+                from .search.sequences import SequenceStore
+                sequence_store = SequenceStore.from_fasta_directory(fasta_directory, list(files))
             seed_clusters = read_index_clusters(
                 cluster_path,
                 edges.gene_names,
@@ -860,6 +871,7 @@ def _execute(
                    if profile_sequence_weighting != "none" else {}),
                 **({"alignment_policy": profile_alignment_policy} if profile_alignment_policy != "off" else {}),
                 **({"projection_policy": profile_projection_policy} if profile_projection_policy != "legacy" else {}),
+                **({"sequence_store": sequence_store} if family_recovery else {}),
             )
             if profile_projection_policy != "legacy":
                 metrics.add_counts(high_sensitivity_residue_preserving_profiles=profile_result.profiles_built)
@@ -944,6 +956,9 @@ def _execute(
             network_edges=len(edges),
         )
     with metrics.stage("refinement"):
+        if family_recovery:
+            from .recovery_pipeline import read_labels, recover_families
+            previous = read_labels(cluster_path, gene_names)
         refinement_substages = _refine_cluster_file(
             output_directory,
             gene_lengths,
@@ -954,6 +969,12 @@ def _execute(
             **({"search_result_order":search_result_order} if search_result_order!="arrival" else {}),
         )
     metrics.add_metadata(refinement_substages_s=refinement_substages)
+    if family_recovery:
+        # Retain only the small indexed partitions and significant hits during
+        # the second search. Do not keep the first-pass graph copies alive.
+        del search_results, rbnh_edges, singleton_edges, initial_clusters, seed_clusters
+        del profile_base_edges, profile_base_clusters, profile_result, final_singleton_edges
+        sequence = read_labels(cluster_path, gene_names)
     candidate_membership_constraints = None
     if phylogeny == "reconcile" and phylogeny_candidates in {
         "satellite_v1", "satellite_v2"
@@ -981,6 +1002,17 @@ def _execute(
             phylogeny_seed_families=candidate_result["seed_families"],
             phylogeny_candidate_merges=candidate_result["merges"],
         )
+    recovery = None
+    if family_recovery:
+        print("          Searching for complementary gene families")
+        recovery = recover_families(
+            previous=previous, sequence=sequence, cluster_path=cluster_path,
+            gene_names=gene_names, gene_ids=gene_to_id, sp=gene_to_species,
+            lengths=gene_lengths["length"], store=sequence_store, hits=accuracy_hits,
+            matrix=substitution_matrix.value, threshold=evalue_threshold, threads=cpu,
+            phylogenetic=phylogeny == "reconcile", metrics=metrics,
+        )
+        del sequence_store, previous, sequence, accuracy_hits
     if phylogeny == "reconcile":
         from .phylogeny_pipeline import run_phylogeny_stage
 
@@ -993,6 +1025,7 @@ def _execute(
                 config=phylogeny_config,
                 cpu=cpu,
                 membership_constraints=candidate_membership_constraints,
+                **({"recovery": recovery} if recovery is not None else {}),
             )
         metrics.add_counts(
             phylogeny_candidate_families=phylogeny_result.candidate_families,

@@ -113,6 +113,9 @@ def create_parser() -> ArgumentParser:
                                                     sequence inference profile
                                                     (default: standard)
 
+        --family_recovery                           recover complementary families
+                                                    (high_sensitivity, canonical order)
+
         --phylogeny <off, reconcile>                optional gene-tree/species-tree
                                                     reconciliation; off keeps inference
                                                     sequence-only (default: off)
@@ -514,6 +517,7 @@ def create_parser() -> ArgumentParser:
     optional.add_argument(
         "--search_result_order", choices=["arrival","canonical"], default="arrival", help=SUPPRESS,
     )
+    optional.add_argument("--family_recovery", action="store_true", help=SUPPRESS)
     optional.add_argument(
         "--singleton_tie_policy", choices=["first_hit", "defer_ambiguous"], default="first_hit", help=SUPPRESS,
     )

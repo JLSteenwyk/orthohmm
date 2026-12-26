@@ -70,9 +70,11 @@ def load_global_sequence_database(
     fasta_directory: str,
     files: Sequence[str],
     gene_names: Sequence[str],
+    store: SequenceStore | None = None,
 ) -> SpeciesSequences:
     """Load input FASTAs into one sequence database aligned to the gene table."""
-    store = SequenceStore.from_fasta_directory(fasta_directory, list(files))
+    if store is None:
+        store = SequenceStore.from_fasta_directory(fasta_directory, list(files))
     sequence_by_id = {}
     for filename in files:
         species = store.species[filename]
@@ -821,6 +823,7 @@ def expand_profiles(
     selective_output_directory=None,
     selective_evidence: list | None = None,
     projection_policy: str = "legacy",
+    sequence_store: SequenceStore | None = None,
 ) -> ProfileExpansionResult:
     """Run the complete strict profile-expansion stage."""
     from .profile_spans import validate_profile_alignment_policy
@@ -843,7 +846,7 @@ def expand_profiles(
         raise ValueError("Selective evidence requires an active experimental mode")
     os.environ["OMP_NUM_THREADS"] = str(cpu)
     sequence_database = load_global_sequence_database(
-        fasta_directory, files, gene_names
+        fasta_directory, files, gene_names, **({"store": sequence_store} if sequence_store is not None else {})
     )
     profiles = build_cluster_profiles(
         clusters,

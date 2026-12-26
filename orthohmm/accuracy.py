@@ -33,6 +33,27 @@ def validate_search_result_order(order: str) -> str:
     return order
 
 
+def validate_family_recovery(profile, order, refinement, search, start, candidates, phylogeny):
+    """Keep the recovery pass on the same upstream, deterministic inference path."""
+    if (profile != "high_sensitivity" or order != "canonical" or refinement != "default"
+            or search != "builtin" or start is not None):
+        raise ValueError(
+            "--family_recovery requires fresh built-in --accuracy_profile high_sensitivity "
+            "with --search_result_order canonical and default refinement."
+        )
+    if phylogeny.mode == "reconcile" and (
+        candidates != "satellite_v2" or phylogeny.root_duplication_rule != "species_overlap"
+        or phylogeny.pair_orthology_rule != "positive_paralogy"
+        or phylogeny.satellite_membership_rule != "high_confidence_pair"
+        or phylogeny.species_tree_mode != "infer" or phylogeny.species_tree_rooting != "min_variance"
+        or phylogeny.gene_tree_support_mode != "legacy"
+    ):
+        raise ValueError(
+            "Phylogenetic --family_recovery requires satellite_v2 with high_confidence_pair, "
+            "species_overlap, positive_paralogy, legacy support, and an inferred min_variance tree."
+        )
+
+
 def validate_singleton_tie_policy(policy: str) -> str:
     if not isinstance(policy, str) or policy not in {"first_hit", "defer_ambiguous"}:
         raise ValueError(f"Unsupported singleton tie policy: {policy!r}")

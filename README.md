@@ -207,6 +207,32 @@ Optional HMMER profile-control Python helpers require
 See the [advanced documentation](https://jlsteenwyk.com/orthohmm/advanced/)
 and `orthohmm --help` for supported options and experimental-mode restrictions.
 
+## Optional Family Recovery
+
+Add `--family_recovery` to a fresh, canonical high-sensitivity run with
+the built-in search, Leiden and default refinement. This is opt-in: it
+changes predictions, costs an extra targeted HMM search, and is not
+compatible with restarting from a checkpoint. No new tools are required.
+
+```sh
+mkdir recovered-seq recovered-phy
+orthohmm proteomes/ -o recovered-seq/ -c 8 \
+  --accuracy_profile high_sensitivity --search_result_order canonical --family_recovery
+orthohmm proteomes/ -o recovered-phy/ -c 8 \
+  --accuracy_profile high_sensitivity --search_result_order canonical --family_recovery \
+  --phylogeny reconcile --species_tree_mode infer --species_tree_rooting min_variance \
+  --phylogeny_candidates satellite_v2 --phylogeny_root_rule species_overlap \
+  --phylogeny_pair_rule positive_paralogy
+```
+
+The second search looks for missing taxa in incomplete groups. Sequence-only
+inference can also separate recurrent copies supported by reciprocal hits.
+With phylogeny, the settings above are required. Reconciliation still uses
+the inferred species tree. Joins between intact families are recorded in
+`orthohmm_phylogeny/orthohmm_recovery.tsv`. The added cross-family pairs
+carry medium confidence and HMM evidence, not a speciation event inferred
+from a joint gene tree.
+
 ## Development
 
 ```sh

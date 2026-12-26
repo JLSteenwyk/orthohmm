@@ -31,7 +31,9 @@ def run_fixture(tmp_path, options):
     command = [sys.executable, "-m", "orthohmm", str(inputs), "-o", str(output),
                "-c", "1", "--threads_per_worker", "1", "--metrics_json", str(metrics)]
     for option, value in options.items():
-        command.extend(["--" + option, str(value)])
+        command.append("--" + option)
+        if value is not True:
+            command.append(str(value))
     result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=180)
     assert result.returncode == 0, result.stdout + result.stderr
     assigned = []
@@ -81,6 +83,30 @@ def test_sequence_only_cli_does_not_run_tree_tools(tmp_path, native_alignment, p
 def test_high_sensitivity_modes(tmp_path, native_alignment, options):
     _, report = run_fixture(tmp_path, dict(accuracy_profile="high_sensitivity", **options))
     assert report["metadata"]["accuracy_profile"] == "high_sensitivity"
+
+
+@pytest.mark.parametrize("mode", ["off", "reconcile"])
+def test_recovery_cli(tmp_path, native_alignment, mode):
+    opts = dict(accuracy_profile="high_sensitivity", search_result_order="canonical",
+                family_recovery=True, phylogeny=mode)
+    if mode == "reconcile":
+        pytest.importorskip("dendropy")
+        if not shutil.which("mafft") or not (shutil.which("FastTree") or shutil.which("fasttree")):
+            pytest.skip("Phylogeny integration requires MAFFT and FastTree")
+        opts.update(phylogeny_candidates="satellite_v2", phylogeny_root_rule="species_overlap",
+                    phylogeny_pair_rule="positive_paralogy", species_tree_rooting="min_variance")
+    out, report = run_fixture(tmp_path, opts)
+    assert "family_recovery" in report["stages"] and "missing_taxon_search" in report["stages"]
+    assert report["counts"]["recovery_significant_hits"] <= report["counts"]["recovery_candidates"]
+    directory = out / "orthohmm_phylogeny"
+    if mode == "off":
+        assert not directory.exists()
+        assert "recovery_core_splits" in report["counts"]
+        return
+    manifest = json.loads((directory / "provenance_manifest.json").read_text())
+    assert manifest["family_recovery"]["root_choices"]
+    assert (directory / "orthohmm_recovery.tsv").read_text().startswith("recovery_family")
+    assert manifest["results"]["root_hogs"] == report["counts"]["orthogroups"]
 
 
 @pytest.mark.parametrize("tree_mode", ["supplied", "infer"])

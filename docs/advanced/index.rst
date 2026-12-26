@@ -36,11 +36,48 @@ This remaining sections describe the various features and options of OrthoHMM.
 - `Single-Copy Threshold`_
 - Clustering_
 - `CPM Resolution`_
+- `Family Recovery`_
 - MCL_
 - `Inflation Value`_
 - `Stop`_
 - `Start`_
 - `All Options`_
+
+Family Recovery
+---------------
+
+Use ``--family_recovery`` only on fresh runs with the built-in search,
+Leiden, default refinement and ``--accuracy_profile high_sensitivity
+--search_result_order canonical``. It is off by default.
+
+Up to three representatives near the median protein length of a
+multi-gene group search proteomes missing from that group. Reduced-alphabet
+seeds nominate targets, but the built-in HMM scorer and significance
+filter evaluate the nominations. Complementary families must have
+disjoint taxon sets at every join. Sequence-only inference also checks
+for distinct reciprocal cores shared across many taxa.
+
+For phylogenetic refinement, use:
+
+.. code-block:: shell
+
+   mkdir recovered-phy
+   orthohmm proteomes/ -o recovered-phy/ -c 8 \
+     --accuracy_profile high_sensitivity --search_result_order canonical --family_recovery \
+     --phylogeny reconcile --species_tree_mode infer --species_tree_rooting min_variance \
+     --phylogeny_candidates satellite_v2 --phylogeny_root_rule species_overlap \
+     --phylogeny_pair_rule positive_paralogy
+
+Keep the default gene-tree support and high-confidence satellite rule.
+For unrooted gene trees, midpoint rooting can change pair decisions only
+when it preserves all leaves and the reconciled groups after satellite
+filtering. A candidate split by reconciliation cannot be rejoined.
+The source trees retain their own annotations. The recovery table
+(``orthohmm_phylogeny/orthohmm_recovery.tsv``) maps intact sources to a
+new parent labeled ``hmm_island`` or ``hmm_complement``. Cross-source
+pairs are medium-confidence HMM predictions. They are not inferred
+from a tree spanning both families. The provenance manifest reports
+these counts separately from the rooting decisions.
 
 .. _`Input Directory`:
 
