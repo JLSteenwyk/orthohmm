@@ -8150,3 +8150,62 @@ map leaves once, fold child mappings and cache each pair of mapped
 nodes within a single call. Thus no repeated conversions from
 species sets or root comparisons. Include a coverage check on
 deep and multifurcating guides and every nonempty leaf subset.
+
+### 21:58 UTC. R537..R542 exactness and release protocol
+
+R537unit 109018 passed (71), R537 109019..22 QfO, OB, Three and
+YGOB on lca01 (e7819283c4144280ee73ad6ccd8b7b11763ad53fbf7b4b929c2c0b984a88015c).
+R538 109023..26 same order, same protocols and quantile/tail/stress
+rosters as R521b but change mid01 to lca01. R539 109027..029 coverage.
+R538 incremental CPU ratios qfo .562/.615, ob .855/.907, three
+.729/.996 and ygob .712/.891 for base/tail, 26 of 32 paired trials
+faster. Stress .970/1.057/1.060 on QfO/OB/Three, each 2/4 faster:
+no claim of stress gain. Not total CLI estimates. Require R537
+ledger identity across both roots and R539 suite before accepting.
+
+R540..542: once exact application changes are accepted and pushed,
+freeze the same recovery method on the current CPU package with
+build_receipt.py. R541 run one fresh execution of both modes per
+original full panel and YGOB (8 commands, not 8 new independent
+validations) on 32 cores/128 GiB after 108115. This repeat checks
+implementation only. Never combine with R179 or infer speed from
+n=1. R542 compare to the R222 roster, re-hash all programs, inputs,
+search checkpoints, edges, source assignments, alignments, trees,
+reconciliation events, memberships, pairs and recovery evidence.
+Verify corrected singleton counts versus actual partitions. Any
+scientific discrepancy blocks treating the new package as equivalent.
+Keep R138 and its R179 timings frozen. ~449 GiB free, allocate under
+40 GiB additional, require at least 180 GiB free at launch.
+
+### 22:08 UTC. R537..539 exact and accepted
+
+109019..22 exact across all non-timing fields, including the
+per-family rows, R519 -> R537 on 52,999 trees under *each*
+of the reference and protected rules. Total component CPU
+seconds reference/protected, R519 711/1554, R520a 714/1231,
+R537 405/781 (not paired CLI runs). Raw job measurements in
+the cost, jobs and matched tables; R538 is the incremental
+paired comparison. R539 109027..109029 2649 unit, 24 integration
+and 147 targeted no-JIT passes. Of two skips (CUDA unavailable in
+this CPU setup; archival data), also ran the retained 20-receipt
+test separately, identical test file in the sibling archive via
+pytest --import-mode=importlib, importing lca01 (module path
+checked), passed. No writing to archived tests or fixtures. 88.746%
+combined; 92.255% with no-JIT. Research 670 tests. Sphinx extended
+reference build passed (-E -W --keep-going). All 47 source checks.
+Pushed 023f9fd4a38e7dbac6c45916af72b926a3d979a0 and documentation
+f9409c9d112710883f15335dc6853a5f55160ca8. Compared post-push fresh
+release01 to lca01; only non-participating CUDA object differs.
+R524b QfO completed, R525 QfO in progress. R528b and R529 also
+complete Three but not QfO. R517 QfO passed i=7. R510 plant success.
+R179 C running. No interim scores used to select R540.
+
+    # R537 lca01, R538 frozen01; D=qfo/ob/three/ygob
+    python tree_cost.py D R537-D comparison
+    python tree_increment.py D R538-D mid01 lca01
+    python tree_qa.py R539 lca01 109027 109028 109029
+    python other_reports.py R537 cost --datasets ob three qfo ygob
+    python other_reports.py R538 trials matched --datasets ob three qfo ygob
+    # R540 protocol; see earlier command for native build
+    python build_receipt.py release01 release01.json --status frozen
+    python release_check.py lock release01.json

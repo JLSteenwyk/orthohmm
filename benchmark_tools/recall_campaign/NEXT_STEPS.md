@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 21:47 UTC
+Updated 2026-12-26 22:08 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -66,16 +66,17 @@ Updated 2026-12-26 21:47 UTC
   qfo R517b-qfo oh. See log. No signal-qualified results.
 - R518..522b: unmodified real trees R519, mid01 R520a, all
   verified; R520a pushed b541d049. R521b isolated timings only,
-  R522b passed. R537..539 incremental LCA tests next.
-  Do not modify R138. R523 verified, R524a/b global flow in
-  progress 108975..980; R525 108981..983 follows automatically.
+  R522b passed. R537..9 verified; pushed app 023f9fd4 docs f9409c9d.
+  Lock release01; R540..542 implementation verification after R179.
+  Compare scientific products only, NOT additional timing replicates.
+  Do not modify R138. R523 verified, R524a/b complete 108975..980, R525 QfO 108983 running.
   Evaluate conditional reference opportunity only after checks.
-- R526..528a verified. R528b complement 108995/6/9 running;
+- R526..528a verified. R528b complement 108995/6 complete, 108999 running;
   R529 108997..8 and 109000 follows automatically. Collect R528b
   counts then followup.py R529. R530..531 full module audit
   verified; keep all. R169+ gates and no tuning on holdouts.
 - R532..535b gap signals insufficient. R536 recorded log statuses
-  1269 success, 10 explicitly failed through 109013. 667 tests.
+  1269 success, 10 explicitly failed through 109013. 670 tests.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and
