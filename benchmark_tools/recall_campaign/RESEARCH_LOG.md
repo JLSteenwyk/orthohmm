@@ -5037,3 +5037,121 @@ R356 conditional afterok 108255, skips before yeast if R355 fails.
     python rival_review.py R358-exposed exposed
     python rival_review.py R355-transfer transfer
     python rival_yeast.py R356-ygob
+
+### R362-365 conditional design before R355 results | 13:34 UTC
+
+Status-only R354 log check: 12 taxa four failures, 20 taxa 9/19
+failed. Of the first 9 seeds at 20 taxa only 73262801 has both
+conditions complete (at most 2/10 possible). This cannot satisfy
+the predeclared minimum four. Retain R355 failure, R356 must skip.
+No outcome inspection or change to method, cutoffs, estimates or
+treatment of refusals. One fixed-size supplemental replication only
+IF R355 has no mean P/R/F decreases in any stratum (including the
+limited complete-case contrasts), TP gains at both sizes and a full
+pass at 12 taxa. If other gate failures: reject, no replication.
+R362..364 30 new paired 20-taxon histories split into 3 batches
+73262901..10, 73263001..10, 73263101..10. Require >=4 paired seeds
+and no P/R/F decreases per condition and among complete pairs on the
+new replication alone AND combined across all 40. Report all
+negative histories, availability and paired CIs even if still
+insufficient. No new retries. Fresh CLI + R338 original policy only.
+R365 YGOB only for a separately qualified replication; not recoding
+R355 as a pass. No additional final holdout data used.
+
+### R351 and R355 results, R366-368 lock | 13:36 UTC
+
+R355 transfer 108241. At 12 taxa 16/20 complete, 6 paired histories,
++2881/45, passes. At 20 only 11/20, 2 pairs, +4833/93, ordinary
+mean dP -.0001754, divergent -.0005171. Despite dR +.05311 on
+divergent, reject R338. 138 added false calls all within true
+families, 10 mixed or incorrect joins. 73262703 two fully incorrect
+joins; 73262808 accounts for all 36 ordinary failures, one mixed
+join. R356 108255 early refusal as required, no yeast access.
+No R362..365: more than a sample-size shortfall. Do not salvage by
+testing the next contender on this or other transfer data.
+
+R351 108264..6. 24/168 no loss of P/F, one clears R169.
+Lock loose:recruit:all (only one isolated endpoint, same new root,
+neither endpoint loses native support within its own parent, all
+such predictions, size cap 1000). Adds 0 OB, 108/0 Three, 2/0 VGNC,
+33/0 Swiss, 36/0 TF; mean .82641715 rank 4.8. No release.
+R366 diagnostic: verify reduced decision procedure exactly on real
+projections. Check R173b,215,253,291 strict,354 for applicability
+(140 attempts; 75 successes). All development-exposed for R366;
+no selection on yeast, R149..152 or reserved seeds. Audit native and
+ancestral membership. No loss of mean P/R/F by active cohort and
+condition, require TP recovery on at least two independent histories
+to generalize. R367 fixed fresh replication only if applicable; if
+no activation investigate additional *development* challenge
+targeting membership fragmentation instead. R368 yeast conditional
+on a separate pre-registered test. 1..4 cores per job, ≤14 GiB RAM,
+estimate <2 GiB disk. Reproduce R349 full-tree geometry and software
+for transfer; existing upstream R138 and all calls immutable.
+
+R366 108273..275 exact real partitions and keys. Before requesting
+R366b, census corrects expected 75 to 65 successes out of 140:
+the ten successful 52-taxon rescues were R267, NOT R253. Standard R253
+0/20. R366b assert 130 rows (two endpoints) and compare prior floats
+at 1e-14, no algorithm or roster changes. For R366 exact real replay,
+same code except old assertion 150 and exact floats in unused
+simulation-only functions. Retain all refusals, including masked cases
+that are not production. R354 is exposed to the program as of R355.
+
+### R359-361 and R369-372 | 13:45 UTC
+
+R359 1,492,712,232 HMM directions, 7,556,174 identical primary hits.
+Of 40 strict attempts across 32/64 taxa, 35 had no usable tree.
+Dense guide min split recall on refusals .88525; sparse .80328.
+Both pass; dense preselected. R360 108288..291,108293..296 (4p
+each) unchanged R138 except replaying R359 in the guide step and
+explicit research provenance. All new native inferences, graph and
+candidate identity checks, no CLI timing claim. R361 108299
+afterok for independent on-disk rechecks. Do not alter the lock.
+R366b standard controls 65/140, no active parents. R369 108292:
+one parent (170 genes, ordinary 52 taxa with no strict tree) could
+be restored out of all 140. Most families were too small or entirely
+shattered. This is not validation. No R367 or R368 yet.
+
+R370 new DEVELOPMENT stress outside the usual turnover distribution.
+No reference labels consumed by inference. Six seeds each at 16
+(73263201..06) and 56 taxa (73263301..06), two evolutionary rates
+per topology and identical duplication/loss patterns. DendroPy pure
+birth trees, Pyvolve WAG synthetic sequences; 24 conserved markers,
+36 families with lineage-specific expansions (8,16,32 initial copies
+in 2..6 descendants, independent 10% terminal losses and rate
+variation), 12 duplicated before the root with differential loss.
+Store marker and challenge families, directions, true tree and
+simulation code hash. Independently validate truth by labelled LCA
+and copy ancestry before inference. Randomized gene IDs and FASTA
+order to avoid family/size signals. 24 panels, no reference-based
+case removal. Aim <12 GiB total; ~556 GiB free. No real genes.
+
+R371 R138 Seq and Phy on every panel, R351 on successful Phy as
+a frozen projection. R372 independent audit. Report per-regime
+native and within-root-group recovery, including challenging subsets
+and unchanged arms, paired CIs and every loss. Need active cases in
+at least two histories per size AND no mean P/R/F losses vs R138
+by size and rate, no worse group fragmentation or unexamined subset
+precision losses; otherwise reject or document as unresolved.
+No testing on yeast if no independently validated improvement.
+Use the same synthetic histories only as development from here on.
+New seed range will be needed for discovery-led confirmation.
+
+    python context_transfer.py D R366-D
+    python context_transfer.py exposed R366b-exposed
+    python context_eligibility.py R369-exposed
+    python guide_calls.py R360-pI I  # 4p, I=0..7
+    python guide_review.py R361-stress
+
+### 2026-12-26 13:54 UTC - R370 verified; prospective audits
+
+R370 generation 108306..317 verified matching histories, taxa and
+truth across the two rates per seed. Summed over both rates: 106,918
+records and 2,767,920 pair instances (not independent observations).
+R371 108320..331, R372 after all 108334, R360 108288..291/293..296,
+R361 108299. Resources are shared; queued CPU slots are not failures.
+Separate historical claims and optional candidates in all reports.
+
+    python burst_panel.py R370-xNpI N I
+    python burst_calls.py R371-xNpI N I
+    python burst_audit.py R372-bursts R371

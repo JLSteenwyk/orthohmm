@@ -1,0 +1,3 @@
+dataset	stage	attempted	complete	pairs	preserves_means	extra_tp	extra_fp	declines	passed
+transfer	rival12	20	16	6	True	2881	45	2	True
+transfer	rival20	20	11	2	False	4833	93	3	False

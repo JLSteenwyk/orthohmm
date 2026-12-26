@@ -288,3 +288,9 @@ in 23/23. No R343.
 R345/6: composite masked-profile trees did not qualify for inference.
 The same critical cuts remain; do not pool link purity with actual
 orthology calls or claim improvement on otherwise withheld trees.
+R338 positive development results and transfer at 12 taxa were
+insufficient. R355: both 20-taxon strata lose precision; just two
+full pairs. R356 skipped; R362-365 condition not met. Incorrect
+calls are within-origin paralogs. No retuning on the fresh cohorts.
+R351 broad context restoration fails three precision endpoints;
+retain only loose:recruit:all for activation analysis.
