@@ -1741,3 +1741,40 @@ use an independent duplication challenge before reopening selection.
     python spaced_search.py DATASET R185-DATASET
     python screen_spaced.py DATASET R186-DATASET
     python simulate_spaced.py R187-dev
+
+### R145/R159-OB, R187c: 04:23 UTC
+
+107314 completed. 107318 regenerated OB scores and verified the entire
+partition on 251,378 genes: Seq F1 .715787279393, precision .794933378319,
+recall .650974213420. Pre-recovery hits and edges unchanged. Recovery
+stages 18.45 and 15.78 seconds. This is 8p accuracy only. R142 running.
+Moved R146 (accuracy only, job 107316) after 107299 instead of after
+107315. Same allocation, fresh inputs, same 8p slot available at end
+of R155. Changes neither timing schedule nor biological methods.
+
+R187 107394: reconstructed control search used full k5 default instead
+of reduced k6, caught by exact ranking check. R187b 107395: passed rank
+check but R133 contrast incorrectly used few_and_unseen for Seq, which
+is explicitly unrestricted in R134; stopped by exact TP/FP/FN check
+on dev 20261107. Only overlays affected, no production or scores for
+earlier analyses. R187c 107396 binds controls to checkpoints.py and
+verifies all counts for all 203 prior successes (70/70 and 35/35 Seq,
+67/70 and 31/35 Phy). Use simulate_spaced.py R187c-dev followed by
+spaced_report.py --simulation-only. Per-condition rows in
+R187c_conditions. None of 36 Phy options meet both exposed simulation
+gates. All 36 Seq clear the numerical gates; still require other checks,
+including negative condition inspection. Phy dual_0.75_any yielded
+4084/49 TP/FP dev (mean dP -.0001163) and 1215/2 dP +.0000554 on
+exposed validation; even dual_strict identical. These are not
+confirmation results. R186 QfO still pending.
+
+R188 prospective: in exposed data, quantify whether *one* HMM link per
+fragment fails to represent the full set of duplicated copies. Score
+cross-product additions by (i) copy number, (ii) whether the new
+relationship would span an inferred duplication older than an added
+speciation (conditional on the supplied species tree and non-calls
+as possible paralogy), (iii) how many divergent copies are represented
+by the actual hit endpoints or their existing native orthologs.
+No changes to the previous gates or to R138. Test simultaneous
+compatibility, not just taxon sets or global number of votes. Never
+use family IDs, organism names or reference data in proposing joins.

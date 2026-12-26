@@ -14,4 +14,4 @@ R153 completed. R175 seq,phy depend on R154-155; link after R159/160. R177b reje
 R179_plan committed. Run after R139, fresh_cli.py per protocol.
 No tuning on confirmation or default change. No manuscript changes until
 independent validation. Log contains protocols. Retain artifacts.
-R183c rejected. R184b done; R185/186 live QfO. R187 dev simulation overlay next. R179 paired_timing readback prototyped.
+R183c rejected. R184b done; R185/186 live QfO. R187c done. R188 copy-lineage support next. 107316 now after 107299. R145/R159-ob validated. R179 paired_timing readback prototyped.
