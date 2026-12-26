@@ -206,3 +206,11 @@ as an improvement over the matched consensus control.
 R250 107587: dev turnover 20261105 does not satisfy the within-group
 pair invariant in profile_capacity.attributes. Do not exclude this
 case or erase its native pair calls. R250b applies the R253 barrier.
+
+R250b P as an explicit cross-product alone: all 1,385 co-memberships
+correct, but 28 false pair calls. Native precision falls on development
+and exposed validation. Keep the locked WP stress test, not a default.
+
+R257: WR 192/2, WH 203/2, WP 1357/28 extra true/false native
+calls. All drop measured precision on at least one condition. No further
+development of these explicit rules; retain WP as the locked challenge.

@@ -45,3 +45,9 @@ Read log. Use R245 after R243 reports. R179 must follow R139.
 R250 stopped; R250b 107593. R251 107588. R252 107589..591. R253p
 verified. After R251 and R252 run R253 with target.json hash. R254
 and R255 registered. Public 777e13cb CI passed.
+R250b verified; WP remains fixed. R256-258 prospective conditional
+native evidence, see log. R254 copy_report.py --preflight checked.
+R255 copy_yeast.py requires R252 verified.
+R142 and R146 fresh exact, ledger at 5/8. R252 verified; R255 107595.
+R256-7 done. WT, W0 only R258 after R254. R259-261 prospective.
+R242 2/3 R248 2/3 await QfO. R251 generating 107588.

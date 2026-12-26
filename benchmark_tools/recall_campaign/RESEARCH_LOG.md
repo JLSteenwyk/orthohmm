@@ -2969,3 +2969,80 @@ passed (weight01). Public 777e13cb CI success 51914467135.
 
     python transfer_consensus.py R250b-dev   # weight01
     python other_reports.py R250b scores --datasets dev
+
+### R250b, R256-258 | 07:55 UTC
+
+107593 finished; 105 inputs matched to 98 previously successful R133
+controls. No shattered parents. 344 pre-existing cross-boundary calls,
+73 protected roots, 14 potential additions blocked. 122 reciprocal
+profile matches join 1,385 true ancestral co-memberships at no extra
+family error. NOT 1,385 orthologs. Dev 895/12 native TP/FP, mean
+dP -.000029, dR +.004696, dF1 +.003103; exposed validation 462/16,
+-.000174, +.005444, +.003161. All 28 incorrect pairs were in two
+divergent turnover cases (20261107, 73261101). Reject P alone for
+explicit calls. R254 preflight and R255 basic checks passed. This does
+not alter the WP arms or rules in the 52-taxon transfer.
+
+R256: retain exactly the WP memberships, issue W's existing explicit
+tree-backed additions. For P joins, classify co-memberships separately
+from orthology: W0 no extra native calls; WR strictly reciprocal
+unique leaders only; WT strict reciprocal + one common reciprocal
+third taxon and no conflicting reciprocal neighbors; WH same rule as
+W (one or both direct nominations, reciprocal witnesses, no competing
+paired evidence for nonmutual); WP all, as positive reproduction control.
+Use R245p on real inputs, R250b on exposed small simulations (R257).
+Do not call any co-membership a pair in the QfO scores. Compare R135
+and apply R169, require nonnegative per-condition dP and dF1 also on
+exposed simulations that have scorable responses. R258 transfer W0
+and any such passing native subset to R253 outputs with no reselection
+on R253-255. No duplication of calls or promotion based on tests without
+activation. Estimate <1 GiB (762 GiB available). Not fresh timing.
+No intervention in R138 validation or changes to R255 (same groups).
+
+### R142 R146 R252 R256 R257 | 08:03 UTC
+
+107315 and 107321 fresh 8p OrthoBench Phy exactly match 8681 trees,
+56,916 groups, 37,257 singletons and 981,463 pairs, 22,400/5909/16842
+TP/FP/FN, F1 .747251. R146 Three Seq 107316 + 107319 also verified.
+Five out of eight fresh controls verified, not matched runtime evidence.
+Use actual partition singleton counts (not CLI 0 on these R138 runs).
+R252 reproduced 437,977/437,977 alignment scores and matched lengths
+and all new calls. R255 107595 afterok. R251 generating, manifest
+5504c700619a0f3337569a07cb40dd22abf1cdf99c17cb771f4ec84d2fbaa7b5.
+
+    python copy_report.py --preflight
+    python copy_yeast.py R255-ygob  # frozen01, MCL_BIN
+    python separate_calls.py d R256-d
+    python followup.py R256
+    python separate_small.py R257-dev  # weight01
+    python separate_summary.py
+
+R256 107596..98. W0 to WP means .826375 to .826677; all pass.
+R257 107594 reproduced R250b and selected only WT and W0 for R258.
+WT 170/0 in eleven of 98 scorable cases; W0 inactive as expected.
+WR 192/2, WH 203/2, WP 1357/28. Do not claim perfect precision from
+11 small, exposed cases. R257_intervals: paired seed resamples per
+condition, no compensation for negative cells. 233 campaign tests.
+
+### R259-261 prospective species-tree influence
+
+No change to R138. R033 tested species midpoint but not marker
+resampling. R259 uses each original ordered marker supermatrix
+(200 OB, 28 Three, 25 QfO), verify hash, per-alignment spans,
+full-marker FastTree LG and min-variance rooted result. Delete
+quarters of whole markers in two deterministic balanced rounds (61125).
+If a taxon would be uncovered, put back its highest-occupancy removed
+marker (break ties by maximum residues for that taxon, then earlier
+input index); report every such exception. Keep input order. Record
+branch and root split retention, costs and file digests. Not eight
+independent species panels and not support probabilities.
+R260 recompute R138 phylogenetic choices, incl satellite guards and
+alignment-free bypasses, with each backbone and identical raw gene
+trees and HMM evidence. Require exact full-marker reproduction of
+memberships and native pairs on each dataset. Report every contrast
+but never pick a particular tree by score. R261 vote only on whole
+outcomes per original family: require at least 5, 6, or 8 of 8 agreeing
+on identical partition and explicit pairs; otherwise keep original.
+Also test keeping the original partition and only adding explicit
+supported pairs contained in it. R169 unchanged. Development only;
+~4 GiB budget in 761 GiB available.
