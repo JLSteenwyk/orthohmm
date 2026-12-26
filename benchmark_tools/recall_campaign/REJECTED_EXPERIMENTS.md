@@ -337,3 +337,9 @@ despite 3645 common TP. R421-423 dual_0.75_any + guard:0.00 both
 products passed exposed simulations; failed separate YGOB membership
 precision -.000136886, CI negative. Do not select alternatives on
 this transfer. No further challenge for this configuration.
+R426 standalone. None of 80 preserve precision and improve mean by
+.002; top passing dMean .00156217, mixed rate utility by endpoint.
+R428 band. Despite passing the development guards, R429b native P
+fell by .000202 and .000198 on 16 taxa (both paired CIs negative).
+Do not select a substitute using this panel. R429c traces every new
+FP to different duplicate tracks including 179 after weak resolution.

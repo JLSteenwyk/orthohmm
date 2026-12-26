@@ -6067,3 +6067,177 @@ calls NOT compared to an ancestral co-membership reference. Nor
 does transfer failure imply no utility of the within-group signal
 for genuinely distinct, independently assessed hypotheses.
 Single explicit policy confirmed no release. 479 tests passed.
+
+### R424..426: local event rates, 16:26 UTC prospective
+
+R177 used sequence identity, leaf-wise normalization and a pooled
+taxon background, not tree branch geometry. R392 used raw branch
+geometry but not expected species paths. Inspired by the separation
+of gene and lineage effects in Rasmussen & Kellis (2011)
+https://academic.oup.com/mbe/article/28/1/273/980067 . This is NOT
+SPIMAP, a dated molecular clock, or a probabilistic reconciliation.
+
+R424: on isolated R400 blocks, use actual inferred species tree
+patristic lengths (not times), and unchanged FastTree paths. At
+each relevant internal gene node estimate a relative rate on
+crossing paths from nearby species-consistent splits *excluding
+the event itself*. Give one vote per candidate speciation; median
+over each such node's cross-child paths. Use 5 nearest resolved
+nodes by undirected topology, include all fifth-neighbor ties,
+no support imputed on bypasses. Also compare against the family
+median excluding the event. Quantify path excess, within-species
+competitors and branch continuity: earlier duplications with
+losses can leave a longer path than the local taxon background
+would suggest. Distinguish deep events incompatible with the guide
+from strict ones. Tree replay must be exact for all eligible calls.
+Hold out all reference relationships during feature construction.
+
+R425: compare <=0.5, (0.5,1], (1,1.5], (1.5,2], >2-fold bins,
+missing information separately, by source and MRCA compatibility.
+Count adjudicated true and false relationships and concentration,
+without treating unlabelled cases as errors. Test whether disagreement
+changes error concentration before building any rule; this is an
+exploratory analysis. R426 conditional: if helpful, re-examine
+copy-resolved recruitment and test new robust local evidence
+on full panels at R000/R169 gates; no alternative from YGOB.
+Re-use gene trees and R400 labels. 506 GiB free, <=2 GiB estimated.
+
+### R424/R425 measured and R426 contrasts, 16:30 UTC
+
+    python event_rates.py DATASET R424-DATASET
+    python other_reports.py R424 families
+    python event_diagnostic.py R425-qfo
+    python other_reports.py R425 scores --datasets qfo
+
+108628..30 R424, 1533 parent control replays. QfO 1,337,095
+on-tree assignments, 642,911 strict, 1,335,040 usable relative
+estimates. Initial test fixture had a 7 x 4 tip-only LCA table;
+fixed to the 7 x 7 node table, all 3 checks pass. R425 108631:
+same strict flags and ordered keys as R394. Among novel strict
+TreeFam-A pairs in the 5 local bins, 17/2, 366/60, 478/48, 85/13,
+9/29 TP/FP; for strict calls closer than any within-species copy,
+15/2, 68/3, 108/7, 6/1, 1/0. On VGNC strict 253/22 vs 156/1
+closer than within-species copies. Very short paths are not
+infallible. Longer than 2x not uniformly bad across endpoints.
+These are correlated effects of divergence, not absolute times.
+
+R426: assess no rate criterion, a local 2x ceiling, a two-sided
+factor of two or 1.5 and a joint 2x band on local, global and
+whole event rates. Require >=3 neighbors for all rate policies.
+At fixed inferred strict and overlapping-free (including uncertain)
+speciations, compare strict mutual HMM evidence, closer-than-own
+patristic evidence or both, plus either. Prioritize agreement and
+the closest-to-expected path. Evaluate one copy or up to four in
+the resulting ancestral group; no removal of existing pairs.
+R169+ no change. Primary controls = no rate, same ranking without
+runtime claim. Conditional exploration not a deployment.
+
+### R426 and R427-429 prospective, 16:34 UTC
+
+    python event_score.py DATASET R426-DATASET
+    python followup.py R426
+
+108632..34. 14/80 pass point gates vs all 3 controls, 0 advance.
+Unconstrained best base:all:either:4 gains .005412 but decreases
+precision in VGNC and TreeFam-A; narrow:strict:rbh:4 +39/0 VGNC,
+213/8 TreeFam-A and 34/0 Three gains .00156217, below .002.
+485 tests passed, three local-rate checks including scale.
+
+R427: fix A=narrow:strict:rbh:4 from R426 and
+D=weak90_d1:strict:novel:4 from R407. Distinct proposed pairs,
+not necessarily compatible groups. Apply local paths to strict
+novel D across gene-tree nodes originally inferred as duplications.
+Do not set times from a binary resolution of a weak edge. Use
+original FastTree paths in all cases. Reproduce A ordering
+exactly, compare overlapping rate calculations, strict bits and
+original/bypass memberships. Use the exact D prioritization.
+R428: controls A and D; sequential union A then D. Contrast D
+unrestricted as a sensitivity check against requiring D local
+agreement within factor 1.5 or 2, or joint local and family rate
+within 2, or local 2 and HMM support, local 2 and mutual HMM,
+local 2 and inside-copy agreement. 4-copy ancestral limit, never
+overwrite existing native calls. Require both single arms match
+per endpoint exactly and incremental rate requirement on D for
+challenge qualification, plus R169+. No assuming independent
+errors across branches. If >=1 qualifies, R429: select highest
+mean eligible prior to transfer, lexical ties, verify exposed
+WAG R370 histories without fitting parameters to that transfer.
+Require by-size and rate nondecreasing native P/R/F, positive
+average R/F, nondecreasing ancestral scores, each dF >=-.005
+and meaningful activation. Do not select from LG or transfer
+results. If none, quantify available tradeoff. 504 GiB available,
+<2 GiB estimated.
+
+### R427-R429b fixed pipelines, 16:42 UTC
+
+    python event_augmented.py DATASET R427-DATASET
+    python other_reports.py R427 layers
+    python event_joint.py DATASET R428-DATASET
+    python followup.py R428
+    python event_rate_transfer.py R429b-transfer      # 1 CPU, frozen01
+
+R427 108638..40 full exact on every R424 value recomputed;
+5,412/14,149/135,453 additional strict candidate pairs on OB,
+Three, QfO. R428 108641..43 independently reproduces both solo
+arms. Three of six rate-guarded combinations advance. Lock **band**
+(.82643524 mean, +.00233135). +40/0 VGNC, +401/8 TreeFam-A,
++34/0 Three. Unfiltered is diagnostic only, not an option.
+R429 108644 stopped before scoring the empty family panel at
+moderate_73263203 (source 2170b858b82a849c8bf1b8a52403de13f87151a7bb4d42b5110da28102956dcc).
+The immutable R410 generated an empty records.json and no calls.npz,
+not an absent records.json. 488 tests passed prior to the assertion.
+R429b 108645 on a fresh directory checks list/count/optional artifact
+consistency, no changed exposures, decision, or gate. Added test.
+R410 supplies only its existing label-free tree inputs and frozen
+controls; no alternative selected using validation cases.
+
+### 16:44 UTC R430-432: distinguish retained from shattered parents
+
+R406..429 concern entirely isolated copies from earlier groups.
+An independent hypothesis: even without any membership intervention,
+weak internal splits of **already retained** trees may be assignable
+as speciations in all local parsimony optima. The R204 single shared
+taxon heuristic did not resolve weak blocks, and did not address
+stronger multilateral overlap. Apply the R406 weak-edge solver on
+all originally reconciled candidate gene families, not just missed
+pairs. Use identical R139 QfO raw and rooted input on the exposed
+QfO benchmark as stored (never regenerate a more favorable root).
+Verify every family against preserved checksums and R122 calls,
+including the zero-contraction control and unmodified groups.
+Do not change a relationship spanning two current root groups.
+The two support thresholds (.70, .90), 1/2 duplication cost, ties,
+unmeasured edges, >7 boundary, and root policy unchanged from
+R406. Also quantify unrooted-split support versus legacy labels.
+No extra trees or reference labels in inference. R431 quantify new
+opportunities unfiltered and with direct evidence, strict vs
+uncertain resolutions, by stage and complementary controls. R432
+only if measurable opportunity for a safe improvement. Require
+R169+ without relaxing endpoint guards. Estimated scratch <1 GiB
+with 504 GiB available. Use up to 6 physical cores.
+### 16:50 UTC R429b/c negative transfer; R430 verified
+
+R429b 108645 finished, 242.71 wall, 242.15 CPU s, 691780 KiB.
+All 24 WAG cases passed the independent count audit. Neither rate
+lost native recall on average, no F1 loss per case. But the 16-taxon
+precision changes moderate -.000201791 (+579 TP/46 FP), accelerated
+-.000197896 (+300/41) both exclude zero in seed-paired intervals;
+recall +.002827/+.001479. At 56 taxa respective dP +.00004789 and
++.00005515, recall +.002886/+.003153, +3522/49 and +3825/51. Both
+sizes have subset precision losses. Small exposed challenge, not
+independent validation of a new default. Reject and do not retune.
+
+R429c 108651 30.92 s reproduces 8226/187 from distinct evidence.
+At 16 taxa original-tree calls A +870 TP/7 FP, weak resolutions D
++9/80; 56 taxa A +7261/1 vs D +86/99. All false additions cross
+tracks; no mistaken unrelated family. Even with a corroborating
+path, assigning speciation after weak contraction does not identify
+the correct descendant in general. Do not infer that A would meet
+selection criteria by itself (R426).
+
+R430 108650 rechecked 24295 raw/rooted family identities, guide and
+10291184 coordinates (5578102 original positives) exactly with
+zero contractions. 74900/421199 non-root internal branches have
+different metadata when mapped by split vs stored node; inspect
+representations before interpreting. Alternatives propose 188477
+to 238591 new pairs while excluding 96824 to 121225. R431 next.
+491 campaign tests pass. No changed default or publication claims.
