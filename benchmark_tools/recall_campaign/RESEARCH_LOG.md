@@ -3403,3 +3403,110 @@ true relationships to fill these gaps.
 
 272 campaign tests pass, frozen01. CI 48 successful, 12 active/queued
 for the two branches in latest API read (including bbc839c8 queued).
+
+### R279-281 | prospective, 09:17 UTC
+
+Of 16,842 OB residual FN, 14,078 cross species-overlapping groups.
+R121 separated some nested groups but excluded candidates from split
+sources and R084 used duplication location alone without outgroup
+evidence. R279 estimates the ceiling conditioned on a whole-group
+graft. Require actual taxon overlap; daughter B has LCA strictly below
+A, has available matches to the local members of A *inside* that clade
+and together at most 300 genes. A still has an external outgroup.
+The LCA test is on all of B, not only the hit pair. For membership
+endpoints, allow joining A/B. For pair endpoints, permit new pairs
+only between B and A genes outside the B subtree. Compare all, any
+local significant HMM match, both directions, and mutually preferred
+outside-group competitors, using R135. This is per-relationship
+optimism (zero FP, even conflicting grafts allowed), not attainable
+performance. Also count equal-LCA and different-LCA misses separately.
+
+R280 conditional: if summed ideal gains reach .010 (R169) test
+whether a within-clade homolog scores higher with its local sister
+than either with a native outgroup partner; retain explicit calls
+only when supported by a prior pair. Distinguish isolated grafts vs
+intact source exclusions, score margins, species and length support.
+No change to protected pairs; no joining multiple times. R281 verify
+by joint tree inference on eligible branches only if supported or
+substantial unresolved potential within budget. Do not reopen R211
+or condition on a named benchmark family. Primary R169 rules, prior
+stress and transfer guards apply. Scratch budget 2 GiB before trees.
+
+    python branch_ceiling.py d R279-d
+
+### R242/243, R282-284 | 09:21 UTC
+
+All R242 tree contexts verified. Summed per-block seconds (not wall,
+CPU, or end-to-end time): QfO 35,248-35,711 per overlapping arm;
+10,273-10,928 per disjoint arm, common blocks reused. 0 of 144
+R243 conditions retain all P/F points. Among 6,919 overlapping-raw
+QfO proposals, 4,524 lose one or more old calls; only 1,097 include
+at least one new call and retain every old one. Disjoint-raw: 2,987
+of 4,198. Disjoint_seq_intact_all +.004142 mean but OB P -.000858,
+VGNC P -.000132 and TreeFam-A P -.001348. R245 107679..681 now
+testing replication of WP, no O or D qualified; not a new challenger.
+R279 107676..8 running.
+
+R282 prospective: restricting competitors to disjoint sources can
+exclude the best homolog; conversely globally selecting a winner
+excludes even groups that do not share a single represented species.
+Evaluate competition among all previously nominated profile partners
+that contain the proposed *target taxon*. Measure the smaller relative
+margin for each direction for each new direct tree pair. Include
+unselected profiles and non-disjoint competitors, not only ranks
+meeting the R242 threshold. Condition R243 intact disjoint calls
+on the two directional gaps being positive, >=.10 or >=.20.
+Require this of each call or the entire block. Apply uniform
+eligibility and compare all proposals, at least half alignment
+coverage, or repeated HMM leader support. Include corresponding
+unfiltered R243 controls, require exact readback. No transitive
+extensions. Record costs before considering advancing: a single active
+branch must be plausible under R000 within a bounded fraction of the
+R242 exploratory expense. No tuning on transfer results. R283 only
+if R169 and active in exposed development simulations vs R133, then
+R284 transfer and registered fresh histories only if supported.
+Existing profiles only; additional disk budget 1 GiB.
+
+    python joint_witness.py d R245-d
+    python profile_rivals.py d R282-d
+
+### R245/260/261/265/271/274/276/279/282 | 09:25 UTC
+
+R245 screen byte-identical to R245p. R260 protected control exact.
+Single species tree perturbations changed 0 OB, 0-2,003 Three and
+511-1,166 QfO family outcomes at fixed unrooted gene trees; dF range
+including control: Three [-.001723,0], SwissTrees [-.002122,0],
+TreeFam-A [-.000966,+.001134], no VGNC or OB F1 change. R261
+whole-family votes fail to improve; within-root consensus +.000041.
+R282: QfO taxon competition flags 29,174 of 133,155 eligible raw,
+27,846 of 124,973 excess and 26,134 of 137,376 consensus cross calls.
+None of 57 policies incl. three controls protects P/F. Skip R283/284.
+
+R265/274 107666..9,107684 passed: in 10 paired 24-taxon histories,
+candidate vs R138 mean P/R/F +.021224/+.036043/+.039538, F1
++.018667 ordinary and +.060409 divergent. Active splits in 13/20.
+However 4 ordinary cases lose recall and R275 fails its transfer
+requirement. No promotion. R276 8/15 clear R169, strongest union_SCT+I
++.003103 vs R135 with no P/F loss. R271 107673: I added 12/9 TP/FP in
+7/98 successful exposed trials, failed 3 strata; N not active; no
+external rule could activate here. R276 with I rejected; N needs
+positive intervention evidence, not interpretation of 0 changes as
+proof of safety. Assess N independently in R267 conditionally.
+
+R279 107676..8: among eligible misses 12,153 OB nested (includes
+some sharing a candidate; not exclusive R135 scope), 7,131 have
+an observed local HMM hit, 2,940 mutually preferred. Out-of-clade
+targets +994 TreeFam-A (+339 preferred). R280 restrict to preferred
+group pairs (3,142 OB, 7,153 Three, 14,414 QfO). Compare x (inside
+anchor) to y (child) in both HMM directions, same position z outside
+the child, native x-z pair; require evidence x->z and optionally y->z.
+Compare only within-query score ratios. Ask for mutual preferred
+directly, at least one preferred, or merely reciprocal local evidence
+inside these group pairs. Compare lengths, .0/.1/.25 fractional
+margins vs observed z, same species witnesses, two independent child
+genes, exclusion of earlier split sources. Greedy disjoint whole
+grafts in decreasing score support, stable ties; only explicit y-z
+calls. R281 only if potential remains, compute on a bounded subset
+chosen without access to reference labels.
+
+    python branch_screen.py d R280-d

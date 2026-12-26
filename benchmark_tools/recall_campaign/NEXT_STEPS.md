@@ -29,3 +29,7 @@ R265p and R275 done; R265 107666..9 then signed_review.py target
 b40e5ecc...; no tuning on yeast. R270 done; R271, R276 submitted.
 Check worker status, disk and CI. R138 frozen at 967f2b39 remains
 the only opt-in candidate. Don't publish research screens as release.
+R242-245 complete; R245 repeats WP. R260-1, R265/274, R271, R276,
+R279, R282 complete, R283-4 skipped. R276 N needs large-stress
+evaluation. R280 implementing, R281 conditional. R267/268 live.
+See newest records at end of log. Keep R138 frozen.

@@ -228,3 +228,11 @@ precision loss. R275: strict_6 signed split on top of R186 fails
 positive yeast recall gate despite improved precision and F1.
 R277: cap and coverage selection are not the limitation in the
 ten divergent cases. No eligible R278 test; do not impute scores.
+
+R243: no eligible result even after protecting every native pair.
+Disjoint_seq_intact_all +.004142 mean with three P losses. Overlap
+models can also lose F1. R245 has no new eligible profile-tree arm.
+
+R245 repeats WP only. R261: negligible improvement. R282: no
+non-regressing policies, skip R283-4. R265/274 do not undo the
+R275 transfer rejection. R276+I rejected by R271; N inconclusive.
