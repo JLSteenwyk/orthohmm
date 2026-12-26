@@ -7,13 +7,12 @@ from numba import njit
 from . import engine, prefilter
 from .sequences import SpeciesSequences
 
-_MAX_POSTINGS = 64
-
 
 @njit(cache=True, nogil=True)
-def _coherent_targets(flat, starts, lengths, target_lengths, offsets, entries, cap):
+def _coherent_targets(flat, starts, lengths, target_lengths, offsets, entries, cap, reduced):
     """Portable equivalent of coherent_targets_c. Skip low-information words."""
     nt = len(target_lengths)
+    alphabet, word_length = (9, 6) if reduced else (20, 5)
     scratch = np.zeros((nt, 4), np.int32)
     seen = np.empty(nt, np.int32)
     result = np.full(len(starts), -1, np.int32)
@@ -21,12 +20,12 @@ def _coherent_targets(flat, starts, lengths, target_lengths, offsets, entries, c
         used = code = span = 0
         for j in range(lengths[i]):
             aa = flat[starts[i] + j]
-            if aa >= 20:
+            if aa >= alphabet:
                 span = code = 0
                 continue
-            code = (code % 160000) * 20 + int(aa)
+            code = (code % 59049) * 9 + int(aa) if reduced else (code % 160000) * 20 + int(aa)
             span += 1
-            if span < 5:
+            if span < word_length:
                 continue
             begin, end = offsets[code], offsets[code + 1]
             if end - begin > cap:
@@ -73,28 +72,35 @@ def _check_layout(batch):
         raise ValueError("Invalid sequence offsets or lengths")
 
 
-def coherent_targets(query, target, n_threads):
-    """Select at most one target per query using ordered, full-alphabet 5-mers."""
+def coherent_targets(query, target, n_threads, *, reduced_codes=None):
+    """Nominate one target using full 5-mers or pre-encoded nine-class 6-mers."""
     if (not isinstance(n_threads, Integral) or isinstance(n_threads, (bool, np.bool_))
             or not 1 <= n_threads <= np.iinfo(np.int32).max):
         raise ValueError("Invalid secondary search thread count")
     _check_layout(query)
     _check_layout(target)
+    reduced = reduced_codes is not None
+    if reduced and (reduced_codes.dtype != np.uint8 or
+                    reduced_codes.shape != query.flat_sequences.shape or
+                    not reduced_codes.flags.c_contiguous):
+        raise ValueError("Invalid reduced sequence layout")
+    k, cap = (6, 32) if reduced else (5, 64)
     nq, nt = query.num_sequences, target.num_sequences
-    if not nq or not nt or query.lengths.max() < 6 or target.lengths.max() < 6:
+    if not nq or not nt or query.lengths.max() <= k or target.lengths.max() <= k:
         return np.full(nq, -1, np.int32)
-    offsets, entries, _ = prefilter.build_kmer_index(
-        target.flat_sequences, target.offsets, target.lengths, k=5, alpha_size=20,
-    )
-    args = (query.flat_sequences, query.offsets, query.lengths, target.lengths,
-            offsets, entries)
+    index = prefilter.prepare_kmer_index(target, k=k, use_reduced_alphabet=reduced)
+    flat = reduced_codes if reduced else query.flat_sequences
+    args = (flat, query.offsets, query.lengths, target.lengths, index.kmer_offsets,
+            index.kmer_entries)
     lib, available = prefilter._load_c_prefilter()
-    if not available or not hasattr(lib, "coherent_targets_c"):
-        return _coherent_targets(*args, _MAX_POSTINGS)
+    symbol = "coherent_reduced_targets_c" if reduced else "coherent_targets_c"
+    fn = getattr(lib, symbol, None) if available else None
+    if fn is None:
+        return _coherent_targets(*args, cap, reduced)
     out = np.empty(nq, np.int32)
     pointers = [a.ctypes.data for a in args]
-    status = lib.coherent_targets_c(
-        nq, *pointers[:3], nt, *pointers[3:], _MAX_POSTINGS, int(min(n_threads, nq)),
+    status = fn(
+        nq, *pointers[:3], nt, *pointers[3:], cap, int(min(n_threads, nq)),
         out.ctypes.data,
     )
     if status:
@@ -113,9 +119,9 @@ def _gather(flat, offsets, lengths):
     return result
 
 
-def search_missing(query, target, matrix_name, n_threads):
+def search_missing(query, target, matrix_name, n_threads, *, reduced_codes=None):
     """Score proposals, retaining local query IDs and the full target search space."""
-    chosen = coherent_targets(query, target, n_threads)
+    chosen = coherent_targets(query, target, n_threads, reduced_codes=reduced_codes)
     active = np.flatnonzero(chosen >= 0).astype(np.int32)
     lengths = query.lengths[active]
     packed = SpeciesSequences(

@@ -18,23 +18,23 @@ def batch(seqs):
     )
 
 
-def words(seq):
-    for pos in range(len(seq) - 4):
-        kmer = tuple(seq[pos:pos+5])
+def words(seq, size):
+    for pos in range(len(seq) - size + 1):
+        kmer = tuple(seq[pos:pos+size])
         if max(kmer) < 20:
             yield pos, kmer
 
 
-def reference(queries, targets):
+def reference(queries, targets, size=5, max_occurrences=64):
     postings = defaultdict(list)
     for j, seq in enumerate(targets):
-        for offset, word in words(seq):
+        for offset, word in words(seq, size):
             postings[word].append((j, offset))
     result = []
     for seq in queries:
         matches = defaultdict(dict)
-        for offset, word in words(seq):
-            if len(postings[word]) <= 64:
+        for offset, word in words(seq, size):
+            if len(postings[word]) <= max_occurrences:
                 for j, k in postings[word]:
                     matches[j].setdefault(offset, k)
         candidates = []
@@ -86,6 +86,34 @@ def test_missing_taxon_uses_full_database_and_original_indices(monkeypatch):
         j, = np.flatnonzero((control.query_indices == x) & (control.target_indices == y))
         assert result.scores[i] == control.scores[j]
         assert result.evalues[i] == control.evalues[j]
+
+
+def test_reduced_nomination_uses_full_residues_for_hmm_and_portable_fallback(monkeypatch):
+    rng = np.random.default_rng(487)
+    family = rng.integers(0, 20, 130).tolist()
+    family[0:8] = [2, 3] * 4
+    homolog = [3 if x == 2 else 2 if x == 3 else x for x in family]
+    targets = [family, family, [0] * 40] + [rng.integers(0, 20, k).tolist() for k in range(5, 72)]
+    queries = [homolog, [], [20] * 12, [0] * 40, family[:6]] + targets[3:]
+
+    def reduce_symbols(records):
+        return [[int(prefilter.REDUCED_ALPHA[v]) if v < 20 else 20 for v in record] for record in records]
+
+    expected = reference(reduce_symbols(queries), reduce_symbols(targets), 6, 32)
+    assert expected[:5] == [0, -1, -1, -1, -1]
+    q, t = batch(queries), batch(targets)
+    codes = prefilter._remap_flat(q.flat_sequences, prefilter.REDUCED_ALPHA, len(q.flat_sequences))
+    with pytest.raises(ValueError, match="reduced sequence"):
+        secondary.coherent_targets(q, t, 1, reduced_codes=codes[:-1])
+    for cpu in (1, 2):
+        assert secondary.coherent_targets(q, t, cpu, reduced_codes=codes).tolist() == expected
+    result = secondary.search_missing(q, t, "BLOSUM62", 2, reduced_codes=codes)
+    control = secondary.search_missing(batch([homolog]), t, "BLOSUM62", 1)
+    assert result.target_indices[0] == 0 and result.query_indices[0] == 0
+    assert result.scores[0] == control.scores[0]
+    assert result.evalues[0] == control.evalues[0]
+    monkeypatch.setattr(prefilter, "_load_c_prefilter", lambda: (None, False))
+    assert secondary.coherent_targets(q, t, 1, reduced_codes=codes).tolist() == expected
 
 
 def test_empty_short_and_invalid_inputs():

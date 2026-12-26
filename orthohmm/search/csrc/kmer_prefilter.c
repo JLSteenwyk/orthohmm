@@ -44,18 +44,20 @@ void prefilter_set_num_threads(int32_t n) {
 }
 
 /* Late search against an absent species: keep at most one coherent target.
- * Positions in each full-alphabet posting list are sorted by sequence and
+ * Positions in each posting list are sorted by sequence and
  * offset. Count one match per query position (the earliest target offset). */
 typedef struct {
     int32_t last_query, last_target, coherent, positions;
 } seed_run;
 
-int32_t coherent_targets_c(
+static int32_t coherent_targets(
     int32_t nq, const uint8_t *query, const int64_t *offsets, const int32_t *lengths,
     int32_t nt, const int32_t *target_lengths, const int64_t *index_offsets,
-    const int64_t *entries, int32_t cap, int32_t threads, int32_t *out
+    const int64_t *entries, int32_t cap, int32_t threads, int32_t *out, int reduced
 ) {
     if (nq < 0 || nt < 1 || cap < 1 || threads < 1) return 1;
+    const int alphabet = reduced ? 9 : 20;
+    const int word = reduced ? 6 : 5;
     int failed = 0;
     #pragma omp parallel num_threads(threads) reduction(|:failed)
     {
@@ -65,16 +67,16 @@ int32_t coherent_targets_c(
         #pragma omp for schedule(dynamic,64)
         for (int32_t i = 0; i < nq; i++) {
             out[i] = -1;
-            if (!runs || !seen || lengths[i] < 6) continue;
+            if (!runs || !seen || lengths[i] <= word) continue;
             const uint8_t *s = query + offsets[i];
             int32_t used = 0, code = 0, span = 0;
             for (int32_t j = 0; j < lengths[i]; j++) {
-                if (s[j] >= 20) {
+                if (s[j] >= alphabet) {
                     span = code = 0;
                     continue;
                 }
-                code = (code % 160000) * 20 + s[j];
-                if (++span < 5) continue;
+                code = reduced ? (code % 59049) * 9 + s[j] : (code % 160000) * 20 + s[j];
+                if (++span < word) continue;
                 int64_t begin = index_offsets[code], end = index_offsets[code + 1];
                 if (end - begin > cap) continue;
                 for (int64_t k = begin; k < end; k++) {
@@ -110,6 +112,24 @@ int32_t coherent_targets_c(
         free(seen);
     }
     return failed;
+}
+
+int32_t coherent_targets_c(
+    int32_t nq, const uint8_t *query, const int64_t *offsets, const int32_t *lengths,
+    int32_t nt, const int32_t *target_lengths, const int64_t *index_offsets,
+    const int64_t *entries, int32_t cap, int32_t threads, int32_t *out
+) {
+    return coherent_targets(nq, query, offsets, lengths, nt, target_lengths,
+                            index_offsets, entries, cap, threads, out, 0);
+}
+
+int32_t coherent_reduced_targets_c(
+    int32_t nq, const uint8_t *query, const int64_t *offsets, const int32_t *lengths,
+    int32_t nt, const int32_t *target_lengths, const int64_t *index_offsets,
+    const int64_t *entries, int32_t cap, int32_t threads, int32_t *out
+) {
+    return coherent_targets(nq, query, offsets, lengths, nt, target_lengths,
+                            index_offsets, entries, cap, threads, out, 1);
 }
 
 static int cmp_score_desc(const void* a, const void* b) {
