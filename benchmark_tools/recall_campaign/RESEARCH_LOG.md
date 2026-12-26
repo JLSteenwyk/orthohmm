@@ -1778,3 +1778,40 @@ by the actual hit endpoints or their existing native orthologs.
 No changes to the previous gates or to R138. Test simultaneous
 compatibility, not just taxon sets or global number of votes. Never
 use family IDs, organism names or reference data in proposing joins.
+
+### R154, R188, R189, 04:32 UTC
+
+R154 107298 verified QfO scoring on 10,764,572 Seq predictions against
+R135 (three full P/R/F within 1e-14; R159 byte check pending). R155
+107299 started. R188 uses R187c reconstruction and a signed species
+tree compatibility check on each side. Count inferred incompatibilities
+conditional on unreported pairs as possible duplications, not proven
+paralogs. For a repeated taxon require an incident anchor on that copy,
+or on one of its native orthologs not shared with any other such copy.
+Reproduced unfiltered counts. In dual_0.75_any, unique_copies reduces
+dev TP/FP additions from 4084/49 to 3342/21; validation 1215/2 to
+1034/0. 11 of 45 clear both simulation point gates. R189 Three Kingdoms
+158/0 becomes 4/0; absence of a nominated anchor is a strong veto.
+Provisional until QfO. 131 local tests passed.
+
+    python simulate_lineage.py R188-dev
+    python screen_lineage.py DATASET R189-DATASET
+    python lineage_report.py --simulations-only
+
+### Prospective R190-192: internal HMM verification of a proposed join
+
+On R186's three BASES for both modes, score the union of all induced
+cross-fragment pairs, in both directions, using frozen CPU Viterbi,
+band 64, BLOSUM62 and the real target proteome size. Verify overlap
+with stored hits. Compare bidirectionally significant (E < 1e-4 both)
+coverage per gene, taxon, or duplicated copy; test requiring each copy's
+best support to reach at least half the best for its taxon. Distinguish
+a complete bridge from a connected set with no weakly linked copy.
+This is an additional search, not an exact optimization. Require R186
+and R187c original counts, same criteria as R186 (+.002 mean, no P/F
+loss per endpoint vs R135 and original guards; both exposed simulation
+panels mean dP >= 0, positive added TP, worst condition dF >= -.005).
+Inspect negative changes. If review warranted, require further transfer
+and cost checks on unseen data; never retune on R149-152/R158. Hold
+73261801..10 aside for a possible new stress test; R138 unchanged.
+808 GiB free now, estimated <2 GiB new evidence, reuse previous features.
