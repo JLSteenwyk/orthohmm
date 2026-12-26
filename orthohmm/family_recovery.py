@@ -94,7 +94,10 @@ def _join(groups, sp, links, lengths, intact, phy):
         keep = sizes[a] + sizes[b] <= 3 * (richness[a] + richness[b])
         a, b, strength = a[keep], b[keep], strength[keep]
     order = np.lexsort((b, a, -strength))
-    return _unite(a[order], b[order], sizes, masks)[groups]
+    merge = _unite
+    if len(order) <= 4096 and len(sizes) <= 2**17:
+        merge = getattr(merge, "py_func", merge)
+    return merge(a[order], b[order], sizes, masks)[groups]
 
 
 @njit(cache=True)
@@ -150,7 +153,12 @@ def _copies(sp, isolated, phy):
         use = (score >= 1.) & (gap >= .05) & (margin >= 0.)
         x, y, priority = x[use], y[use], priority[use]
     order = np.lexsort((y, x))
-    return _single_copy(sp, x[order], y[order], np.argsort(-priority[order], kind="stable"), phy)
+    # Each component contains at most one gene per species. Bound the
+    # pairwise work before skipping JIT startup on a small set of edges.
+    merge = _single_copy
+    if len(order) * (int(sp.max(initial=0)) + 1)**2 <= 2**20:
+        merge = getattr(merge, "py_func", merge)
+    return merge(sp, x[order], y[order], np.argsort(-priority[order], kind="stable"), phy)
 
 
 @dataclass

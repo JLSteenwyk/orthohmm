@@ -6,6 +6,11 @@ import numpy as np
 from numba import njit
 
 
+def _compact(sp):
+    width = int(sp.max(initial=0)) + 1
+    return 0 < len(sp) and width <= 128 and width * len(sp) <= 2**21
+
+
 class Leaders(NamedTuple):
     # Each query row has exactly one entry per observed species, in species order.
     offsets: np.ndarray
@@ -137,6 +142,9 @@ def leaders(species, hits, supplement=None):
         raise ValueError("Expected dense species IDs")
     sp = np.ascontiguousarray(sp, dtype=np.int32)
     batches = (hits,) if supplement is None else (hits, supplement)
+    if _compact(sp) and sum(len(batch[0]) for batch in batches) <= 2**23:
+        from .compact_recovery import ranked
+        return ranked(sp, [tuple(np.asarray(a) for a in batch) for batch in batches])
     longest = max(len(batch[0]) for batch in batches)
     dtype = np.int32 if longest <= np.iinfo(np.int32).max else np.int64
     tables = tuple(_index(len(sp), batch, dtype) for batch in batches)
@@ -235,4 +243,7 @@ def _extract(sp, h, groups, split, previous, masks):
 def collect(sp, h, groups, previous, sizes, masks):
     """Separate intact complementary families from copies isolated by refinement."""
     split = (sizes[groups] == 1) & (np.bincount(previous)[previous] > 1)
+    if _compact(sp):
+        from .compact_recovery import collect as compact_collect
+        return compact_collect(sp, h, groups, previous, split, masks)
     return _extract(sp, h, groups, split, previous, masks)

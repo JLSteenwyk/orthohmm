@@ -6,6 +6,41 @@ import numpy as np
 import pytest
 
 from orthohmm.recovery_evidence import leaders, collect
+from orthohmm import recovery_evidence as evidence
+
+
+@pytest.mark.parametrize("width", [1, 3, 12, 67])
+def test_compact_and_sparse_match_including_copy_evidence(width, monkeypatch):
+    rng = np.random.default_rng(1311 + width)
+    n = 256
+    sp = rng.integers(0, width, n, dtype=np.int32)
+    score = rng.integers(0, 8, size=(n, n)).astype(float)
+    x, y = rng.integers(0, n, size=(2, 5000), dtype=np.int32)
+    groups = np.arange(n, dtype=np.int32)
+    previous = groups.copy()
+    previous[:128] = 0
+    masks = np.zeros((n, (width + 63) // 64), np.uint64)
+    masks[groups, sp // 64] = np.uint64(1) << (sp % 64).astype(np.uint64)
+    hits = (x, y, score[x, y])
+    extra = (y[::3], x[::3], score[y[::3], x[::3]])
+    assert evidence._compact(sp)
+
+    def products():
+        rank = leaders(sp, hits, extra)
+        links, copies = collect(sp, rank, groups, previous, np.bincount(groups), masks)
+        return (*rank, *links, *copies)
+
+    small = products()
+    monkeypatch.setattr(evidence, "_compact", lambda _: False)
+    for a, b in zip(small, products(), strict=True):
+        assert a.dtype == b.dtype and np.array_equal(a, b)
+
+
+def test_compact_bounds():
+    assert not evidence._compact(np.arange(129, dtype=np.int32))
+    assert not evidence._compact(np.full(65537, 31, dtype=np.int32))
+    assert evidence._compact(np.full(65536, 31, dtype=np.int32))
+    assert not evidence._compact(np.array([], dtype=np.int32))
 
 
 def sparse_oracle(sp, table, *batches):
@@ -55,7 +90,9 @@ def test_ties_and_unobserved_queries():
         assert row.offsets.tolist() == [0] * (n + 1)
 
 
-def test_sparse_errors():
+@pytest.mark.parametrize("compact", [True, False])
+def test_sparse_errors(monkeypatch, compact):
+    monkeypatch.setattr(evidence, "_compact", lambda _: compact)
     for hits in (([0], [], []), ([0], [2], [1.]), ([-1], [0], [1.]),
                  ([0], [-1], [1.]), ([1], [0], [np.nan]), ([1.1], [1], [3.])):
         with pytest.raises(ValueError):
