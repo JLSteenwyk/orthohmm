@@ -1,0 +1,7 @@
+dataset	channel	kind	tp	fp	total	marginal_precision
+ygob	A	direct	38	63	101	0.37623762376237624
+ygob	A	indirect_cross	36	63	99	0.36363636363636365
+ygob	A	indirect_same	1	18	19	0.05263157894736842
+ygob	L	direct	1	7	8	0.125
+ygob	L	indirect_cross	2	5	7	0.2857142857142857
+ygob	L	indirect_same	0	2	2	0.0

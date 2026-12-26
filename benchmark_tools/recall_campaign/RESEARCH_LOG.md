@@ -6733,3 +6733,31 @@ This is not a species-population or real-protein generalization
 interval. R461 YGOB activated under exactly this lock (108773).
 R464 simulation design and truth tests established before generation;
 528 research tests passed via the R138 environment.
+
+### 18:13 UTC. Transfer rejection and likelihood sensitivity
+
+R461 108773 reproduced baseline groups and evaluated exactly the
+pre-chosen A+L (R457, R460) in YGOB. Two eligible parent trees;
+118 new native calls (17 unique to L), 45 joins. Of the *pillar*
+co-memberships added, only 78/236 correct. Relative to the R158
+recovery Phy run, dP -.000251603 (paired pillar bootstrap 95%
+-.000346804 to -.000168394), dR +.000130634, dF -.000053255.
+R467 108799 reconstructs the full partition via the accepted
+links, anchors first. A directly and indirectly accounts for
+38/63 and 37/81 added pillar TP/FP respectively; L 1/7 and 2/7.
+Twenty induced FP are within species and cannot be native
+ortholog predictions. Do not re-select or optimize on pillars.
+R464 108774..785 generated all 24 founder challenges, R465
+108786..797 frozen matched control jobs, four concurrent at most.
+
+R387+R388 (108469,108555..558) IQ-TREE finishes all 346 in
+77,280.83 summed CPU s (median 134.2 s), not an end-to-end
+estimate. R389 108559 replayed both sets under identical guide
+and reconciliation. 36 inactive, 316/346 unrooted RF>0, 50
+root changes. 1,043,240 calls common, 294,110 only FastTree,
+439,652 only IQ-TREE. R390 108798: when recovering *additional*
+pairs from those parents beyond R135, IQ-TREE gets 444/84
+VGNC and 3,951/690 TreeFam-A TP/FP, FastTree 442/59 and
+3,678/487. Even intersection 406/56, 2,877/300. No Swiss
+change. None of ten strategies retains point precision. This
+does not estimate replacing the entire production tree engine.

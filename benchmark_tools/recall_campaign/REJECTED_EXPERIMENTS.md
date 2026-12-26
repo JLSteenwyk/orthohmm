@@ -356,3 +356,9 @@ baseline, turnover and missing20. Reject despite mean F1
 +.004073 over R135 on real data. Do not trigger R451.
 R455: 10/72 point-compatible, best dMean +.00176603, none
 substantial. Use only the strict reciprocal best for interaction.
+R390: 0/10. IQ-TREE --fast LG+G4 adds more TreeFam-A true
+positives than FastTree in selected parents but 203 more FP.
+Neither solver, intersection nor supported subset passes.
+R457: R461 negative YGOB transfer at fixed A+L despite
+R459/463. Lower precision and F1. R467 70 direct, 88 induced
+pillar FP. No yeast tuning. No port or default.

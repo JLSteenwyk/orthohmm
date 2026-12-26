@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 18:04 UTC
+Updated 2026-12-26 18:13 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -19,10 +19,7 @@ Updated 2026-12-26 18:04 UTC
   R385 YGOB dP -.000185485. Reject. R399b 167/168 direct.
 - R351 failed R367 dP on 20 taxa, skip R368. R398b 51 FP.
 - R360/361 dense guide failed in ordinary turnover. No release.
-- R387 108469 pilot complete. R388 108555..558 running; 108559
-  R389 afterok (e5c). Collect trees p0-p3, families qfo. Submit
-  likelihood_score.py R390-qfo R389-qfo SHA with frozen01 only
-  after audit. Diagnostic due to high projected cost.
+- R387..390 complete. Reject (0/10).
 - R391..396 simulation-calibrated FastTree rejected on
   TreeFam-A. R392b unresolved branches exact in prior seven.
   No R397.
@@ -40,9 +37,12 @@ Updated 2026-12-26 18:04 UTC
   projection. R446 generated, R447-8 all 24 controls valid. R449/450
   fail 3 precision gates, skip R451. R452 8/8 reciprocal
   errors. R457 A+L frozen; R458..463 protocol in log.
-  R458/9 WAG LG 37/48 active pass; R460 exact. R462/3 verified, R461 active 108773. R464-6 independent mechanistic design.
+  R458/9 WAG LG 37/48 active pass; R460 exact. R462/3 verified, R461 rejects, R467 audit.
+  R464 complete. R465 108786..797 running. Collect attempts,
+  scores,controls x24p0..5,x44p0..5 then founder_review.py
+  R466-challenge. No re-selection on any of these.
   Use JTT as validation only, not a fresh holdout or for tuning.
-  R388 296/326 by 18:03. Keep final validation seeds unused.
+  Keep final validation seeds unused.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and
