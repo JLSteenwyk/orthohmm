@@ -7604,3 +7604,105 @@ I=0..7, for R504..5 D=ob/three/qfo, for R506..9 plant/fish,
 ARM original/recovery/of, MODE seq/phy. Use other_reports.py
 to concatenate R498 probe, R499/501/502 attempts contrasts,
 R504 signals, R505 activity. R503 does not select another rule.
+### 20:23 UTC. R501-503, R510-511 preparation, R512-3 retrospective plan
+
+R503 108934 128 end-to-end attempts independently re-read, no
+extra refusals. Equal primary candidate counts. On ordinary inputs,
+6 extra directed hits for wide vs none for the selective routes,
+no changes in membership or native predictions. On reordered inputs,
+4,301,118 candidates across histories per mode; 1,002,172 initial
+directed hits scoring identically for both selective interventions.
+Wide adds 158,000 (changes 34 original scores), offset 138,402,
+cyclic 108,254. Offset and cyclic reroute 177,645 and 115,292.
+None alters precision or recall on the plain histories. Moved Phy
+dP/dR/dF vs R138: wide -.003382/+.21541/+.13416, offset
+-.003150/+.21443/+.13370, cyclic -.002609/+.21401/+.13450.
+Whole-history paired dP 95% intervals [-.00526,-.00112],
+[-.00495,-.00102], [-.00488,+.00008]. Per rule, seven of eight
+dP negative. Seq improves on average (.05295/.05401/.04192 dP,
++.19175/.19099/.18228 dR), not uniformly, and R505 incremental
+signal is limited under general prefiltering at considerable
+search CPU. Moved Phy diagnostic median CPU ratios 1.122/1.111/
+1.147. No primary-search change. Retain unused order histories.
+
+New Phy TP/FP: 76117/4802, 75779/4721, 75742/4615. Losses TP/FP
+6112/338, 6094/349, 5866/386. All added FP across both modes
+match to homologous copies **of one locus**, not unrelated genes.
+This can reflect family or downstream event assignment, not just
+a change to pairwise sensitivity. Do not generalize from artificial
+permutations as an estimate of domain rearrangement prevalence.
+
+    python order_comparison.py R503-order
+    python other_reports.py R503 scores contrasts intervals movement --datasets order
+
+R510-511 prepared. All 16 synteny tests passed. Provider truth
+reconstruction checks all track labels, masks and site index pairs.
+Within-pillar negative with a single surviving copy in each taxon
+is reciprocal loss; conditional precision NOT genome-wide precision.
+R512-513 repeat R482/483 with two additional registered *complete*
+screens, not posterior stress readbacks. R482-era input and output
+digests must reproduce before examining updated envelope.
+### 20:29 UTC. R512..513 retrospective readback
+
+Replayed the older 117 screens before addition. R483_outside
+had one stale R465 status ("running" -> "verified") because
+that study finished after the summarized set and before the
+ledger commit. This is outside the screened cohort; no change
+in hash for its scientific output. Kept that single status
+synchronization. All 8 R482/483 tables then recheck byte-for-byte.
+R512 119 screens including duplicates, 10273 global arm settings
+=7221 full Phy, 1751 full Seq, 1301 fixed-membership projections.
+5,679 distinct Phy P/R vectors; 777 settings pass all three sets
+of P/F1 comparisons, 148 additionally reach the incremental +.002.
+R513 extreme values unchanged, notably R338 .829188 failed new
+histories. The intentionally unrealistic cross-setting endpoint
+envelope for point-protected settings remains only .833508. Not
+a theoretical cap on improved algorithms.
+
+    python tradeoffs.py R512 495
+    python observed_limits.py --updated
+
+### R514..517 prospective controlled attribution
+
+R330 is a paired native-call diagnostic, NOT a direct test of
+reconciliation. Use the archived OrthoFinder 3.1.5 *upstream*
+intermediates for mechanistic diagnosis only. No DIAMOND or OF3
+input to the application, runtime claims, strategy selection or
+"improved" OrthoHMM2 results. Do NOT add this crossed diagnostic
+to the competitor panel. Freeze before scoring. R514 audit all
+raw OF3 gene trees, ID files, complete MCL groups, species maps
+and inferred rooted species guides on OB, QfO, Three; check each
+against the existing provenance. Map by exact member set. Quantify
+coverage and omissions without reference access. Do not use
+rooted/reconciled gene trees or assigned pairs as prediction inputs.
+
+R515 on unmodified OF3 source groups, raw gene trees and species
+tree use the same R138 canonical species-overlap root duplication
+and positive-paralogy reconciliation; include the reference
+rooting and midpoint-if-membership-invariant, both prespecified.
+Keep canonical single-copy and single-species bypass unchanged.
+Do not apply HMM-context satellite or post-tree bridges across
+unrelated upstream sources: this evaluates the conditional tree
+step, not production. Only score complete mappings; document
+incomplete and unsupported groups rather than silently drop them.
+R516 re-score as group projection and raw pairs on matched endpoints;
+quantify how many competitor-only TP observations are 1) within
+these trees, 2) retained by OH reconciliation, 3) also within the
+HMM candidates. Show cross-root filtering explicitly. A conditional
+difference does not isolate search versus family size, alignment,
+gene and species tree errors, aftercare, or the scoring convention.
+R517 test the sensitivity of the diagnostic to using the production
+OrthoHMM species guide instead; compare all group/pair signatures.
+New records <6 GiB (469 GiB free). Full memberships not synthetic
+edits to either original tool. If co-assignment needs very large
+trees profile potential exact speedups separately.
+### 20:37 UTC. R514 and prospective cross-controls
+
+108935..937 native OrthoFinder 3.1.5 archive: 12,679 + 21,642 +
+26,447 raw gene trees all matched unique exact memberships and
+owners; 8,266 + 14,974 + 13,591 required multicopy families,
+zero omissions. Largest n=7,873. R515 108938..940 (OF guide)
+and R517 108941..943 (HMM guide) in per-dataset order. One CPU
+each, 10/10/32 GiB. The same canonicalization takes the minimum
+original index per root, once per group. Neither guide receives
+membership references. R516 pending both, compare with R330.

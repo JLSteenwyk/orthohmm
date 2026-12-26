@@ -395,3 +395,7 @@ R499 uniform wider band fails Phy precision under altered order
 despite large recall improvement (7/8 lower precision). R504
 and R505: real direct signal on few residual relationships and
 37.8% higher CPU in the sampled primary searches; no release.
+R501-3 selective/proportional retries. No score losses in previous
+hits, but seven precision losses in eight Phy histories per rule;
+all new false positives join same-locus paralogs. Blind sampled
+search CPU >1.16x. Do not validate further or alter default.

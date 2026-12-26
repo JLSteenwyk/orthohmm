@@ -1,4 +1,5 @@
-"""R483. Audit eligible screens and give descriptive, not prospective, limits."""
+"""Audit eligible screens and give descriptive, not prospective, limits."""
+import argparse
 from collections import defaultdict
 from statistics import mean
 
@@ -29,21 +30,25 @@ def classify(t,controls,values):
     return t
 
 
-def registered():
-    dev_rows = list(rows(HERE/"R482_sources.tsv"))
+def registered(source="R482",last=481):
+    dev_rows = list(rows(HERE/f"{source}_sources.tsv"))
     index = {r["screen"]:r for r in dev_rows}
     old = list(rows(HERE/"R244_sources.tsv"))
     if (len(old)!=77 or sum(int(r["arms"]) for r in old)!=6786 or
             len(index)!=len(dev_rows) or any(index[r["screen"]]!=r for r in old)):
         raise ValueError("Inconsistent historical source")
+    if last>481:
+        checkpoint=list(rows(HERE/"R482_sources.tsv"))
+        if len(checkpoint)!=117 or any(index[r["screen"]]!=r for r in checkpoint):
+            raise ValueError("Missing R482 trials")
     excluded = []
     registry = {r["id"]:r for r in rows(HERE/"EXPERIMENTS.tsv")}
-    screens = {f.stem.split("_")[0] for f in HERE.glob("R*_screen.tsv") if int(f.stem[1:4])<=481}
+    screens = {f.stem.split("_")[0] for f in HERE.glob("R*_screen.tsv") if int(f.stem[1:4])<=last}
     if screens-set(index)!=dev.SIMULATION_ONLY|{"R195"} or not set(index)<=screens:
         raise ValueError("Missing source")
     for p in sorted(HERE.glob("R*_scores.tsv")):
         label = p.stem.split("_")[0]
-        if int(label[1:4])>481 or label in index:
+        if int(label[1:4])>last or label in index:
             continue
         meta = registry[label if label in registry else label[:4]]
         endpoints = {r.get("endpoint","NA") for r in rows(p)}
@@ -106,11 +111,11 @@ def summary(scope,mode,tag,items):
                 reached_all_five=sum(t["targets"]==5 for t in items)),goals
 
 
-def run():
+def run(source="R482",last=481,dest="R483"):
     base = dev.baseline_panel()
     frozen = dev.compose(base,dev.CHECKPOINTS["R134-supported"])
     controls = dict(canonical=base,historical=dev.load(),selected=frozen)
-    inputs,excluded = registered()
+    inputs,excluded = registered(source,last)
     by,covered = defaultdict(list),set()
     for t in decisions(inputs,controls):
         mode = t["mode"]
@@ -127,7 +132,7 @@ def run():
         by[block].append(t)
         if t["scope"]!="qfo_conditional":
             by["all_complete",mode].append(t)
-    counts = {(r["scope"],r["mode"]):r for r in rows(HERE/"R482_counts.tsv")}
+    counts = {(r["scope"],r["mode"]):r for r in rows(HERE/f"{source}_counts.tsv")}
     if set(counts)!=covered:
         raise ValueError("Different cohorts")
     data,targets,leaders = [],[],[]
@@ -158,8 +163,13 @@ def run():
                         win = min(items,key=lambda t:(-t["mean_F1"],t["mean_rank"],t["experiment"]))
                         leaders.append(dict(source=k,filter=tag,choices=len(items),**win))
     for label,items in (("limits",data),("targets",targets),("leaders",leaders),("outside",excluded)):
-        table(HERE/("R483_"+label+".tsv"),items)
+        table(HERE/(dest+"_"+label+".tsv"),items)
 
 
 if __name__=="__main__":
-    run()
+    p=argparse.ArgumentParser()
+    p.add_argument("--updated",action="store_true",help="Include R489 and R495")
+    if p.parse_args().updated:
+        run("R512",495,"R513")
+    else:
+        run()

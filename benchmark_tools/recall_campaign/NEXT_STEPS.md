@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 20:18 UTC
+Updated 2026-12-26 20:37 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -51,12 +51,14 @@ Updated 2026-12-26 20:18 UTC
   guides agree on 298. R492/493 CLI audit exact, use for manuscript
   inputs only after validation.
 - R498-505: wide loses precision, R504/5 no justification for
-  changed primary search. R501/502 running through 108913. R503
-  order_comparison.py R503-order after collecting attempts contrasts.
+  changed primary search. R501-3 both retries fail P.
+  R512/3 119 screens; 7221 full Phy including controls, no new leader.
 - R506 sources and ID mappings checked. R507..509 externally held
   out synteny transfer, 108922..933 already scheduled. See log and
   R506_inputs.tsv; R510 and R511 criteria fixed. No new tuning.
-  610 research tests passed.
+  R514 60768 raw trees checked; R515 108938..940 & R517
+  108941..943 already submitted (per-data dependencies). R516
+  pending cross analysis with guide and root sensitivity vs R330.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and
