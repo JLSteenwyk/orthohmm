@@ -1276,7 +1276,7 @@ for these test-only jobs. R163 is not a timing panel.
     # from REC, STAGE = unit, int or py; TARGET = unit, integration or unit
     # for py only, set NUMBA_DISABLE_JIT=1 and add:
     # -k "family_recovery or secondary_search or recovery_evidence or recovery_pipeline"
-    COVERAGE_FILE=$REC/.coverage-r163$STAGE python -m pytest --import-mode=importlib --disable-warnings -p no:cacheprovider -q --tb=short -rs --junitxml=$REC/r163$STAGE.xml $orthohmm-application/tests/$TARGET --cov --cov-config=$orthohmm-application/.coveragerc --cov-report=json:$REC/r163$STAGE.coverage.json --cov-report=term:skip-covered
+    COVERAGE_FILE=$REC/.coverage-r163$STAGE python -m pytest --import-mode=importlib --disable-warnings -p no:cacheprovider -q --tb=short -rs --junitxml=$REC/r163$STAGE.xml $APP/tests/$TARGET --cov --cov-config=$APP/.coveragerc --cov-report=json:$REC/r163$STAGE.coverage.json --cov-report=term:skip-covered
     python coverage_audit.py
 
 ## R165. Whole-path feasibility
@@ -1291,3 +1291,65 @@ decisions across paths. Not a feasibility claim or a reported F1 score.
 
     python compatible_paths.py $d R165-$d
     python other_reports.py R165 paths
+
+## R167-168. Taxon-pair capacity; protocol for further exploration
+
+R167 jobs 107343-45, R168 107346-48. With fixed upstream evidence and
+the current rules, pairwise reachability does not imply joint recovery.
+For each pair of different species, an intact source family containing
+one species can join at most one source with the other. All true gene
+pairs between the same two source families contribute a single weighted
+choice. An optimistic maximum-weight matching can therefore credit each
+RefOG or SwissTree independently. Pool other QfO endpoints separately.
+R168 additionally pools BUSCO rather than separating each BUSCO group;
+same value. Ignore all new FP, allow favorable selection of either
+eligible root **per relationship**, ignore conflicts across different
+taxon pairs and the order, density and vote tests. This is an upper
+bound, NOT inferred or achievable performance. Does not constrain
+methods changing the allowed source partitions, root decisions,
+cross-family rules or prediction representation.
+
+R167 uses sparse bipartite assignment with optional unmatched nodes.
+R168 independently codes disjointness with taxon sets and solves a
+capacitated LP dual; verify integer feasibility of a matching and cover
+of equal weight for all 45 certificates. NPZ under REC/results/R168-*
+and digests R168_certificates. Independent verification without a solver
+in capacity_report. All 15 shared objectives match exactly. Logical
+nesting and agreement with the realized R135 calls checked. All
+proposal ceiling .844257 versus .832366 with today's filters; arbitrary
+new proposals still capped at .865365 vs .868965 OF3-Phy. Of 9,410
+possible new TF links via unfiltered proposals, 5,142 cannot be realized
+simultaneously. Relaxing isolated-copy multiplicity from one to two
+under arbitrary proposals gives .74093 TF (vs .71087); to three .75881.
+The other relaxations change one assumption at a time, always from the
+no-link-limit case. No claim any of these executions can match a bound.
+
+    python capacity.py $d R167-$d
+    python other_reports.py R167 capacity
+    python capacity_audit.py $d R168-$d
+    python other_reports.py R168 certificates
+    python capacity_report.py
+
+### R169+ exploratory arm, prospective
+
+R138 remains the frozen production experiment. The preceding limits are
+based on exposed data only. Investigate the distinct hypothesis that
+intact single-copy islands can represent two post-speciation copies of
+one clade, without assuming all their members are pairwise orthologs.
+For each child clade and alternative parent, test HMM agreement across
+outgroups, relative support versus same-species copies, conflicting
+anchors and taxonomic coherence. Transfer pairs only to the outgroup side.
+Keep species-tree inference, all retained calls and all previous tree
+splits. Assess both membership and native predictions in all datasets
+before considering an approach. Novel compared to R059 (singletons on
+original groups), R081 (build components from scratch in species order)
+and R084/85 (membership joins only; no new pair calls).
+
+Treat as development. Never optimize on R137, R149-152 or YGOB.
+No weakening of R000. Require >=0.002 absolute gain in five-endpoint
+Phy mean vs R135, no loss in P or F1 per endpoint vs R135, R002 or
+historical, plus generalization, cost and production checks to justify
+reopening selection. Reserve as-yet ungenerated seeds 73261501-10
+(seven conditions) and 73261601-05 (16 taxa) for any completely new
+selection, not to displace or reuse R149-R152. Otherwise retain negative
+experiments in research alone; no change to tested option or default.

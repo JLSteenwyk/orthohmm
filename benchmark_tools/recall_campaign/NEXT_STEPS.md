@@ -8,6 +8,6 @@ R140-146 accuracy-only, R158-160 afterok audits. Check R153-155 (QfO
 official metrics) including identical pair hashes to fresh R159/160 and
 R002. R149-152 verified, R156-157 and R161-166 complete. R163 passed.
 Monitor Slurm and CI. After QfO-Phy, matched fresh nested runs. Next
-quantify species-pair capacity, decision limits and balanced timing design.
+R167-168 complete. R169 prospective exploratory copy transport in research only; see precommitment. Plan balanced timings.
 No tuning on confirmation or default change. No manuscript changes until
 independent validation. Log contains protocols. Retain artifacts.
