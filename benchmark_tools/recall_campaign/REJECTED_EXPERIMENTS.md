@@ -202,3 +202,7 @@ rooting cost sets: best .001300 with P and F preserved, below .002.
 R231: single disjoint-family reciprocal profile/consensus pass does not
 attain the effect size criterion. Do not raise profile alignment scores
 as an improvement over the matched consensus control.
+
+R250 107587: dev turnover 20261105 does not satisfy the within-group
+pair invariant in profile_capacity.attributes. Do not exclude this
+case or erase its native pair calls. R250b applies the R253 barrier.

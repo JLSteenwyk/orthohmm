@@ -2931,3 +2931,41 @@ inputs from independent program logic; R253 simulated inference, R254
 report. Keep pilot failures. Estimate <35 GiB committed storage before
 inference, 763 GiB free. No retuning on reserved or previously examined
 external panels. If exposed, mark stress outcomes as development only.
+
+### 2026-12-26 07:48 UTC | R251..255 transfer checks
+
+R251 107588 generation queued. R252 107589..91 OB and Three verified,
+QfO queued. R253p 107592 reproduced previous, sequence, candidate,
+original recovery assignment and native pair vectors exactly on the
+first R215 turnover condition; no eligible shattered parent. Reused
+inputs are links for reading only. R252 compares scores and matched
+residues with the compiled screens via separate packed integer dynamic
+programming. R253 computes W independently by replaying Leiden and
+refinement from CLI edges, checking native secondary search counts and
+recomputing context, and P from scratch. Preserve native pairs between
+roots even when they cannot be represented by a partition. Exclude
+entire new components touching such roots, and report these separately.
+No extra calls for grouping alone. Assess TP/FP and P/R/F1 changes
+per history and condition with paired 20,000 resamples (seed 61125),
+native calls separate from ancestral co-memberships. R255 planned
+transfer as in R217 on read-only R140, W, P, WP vs R158, requiring
+nonnegative changes to both precision and F1 in complete WP; pillar
+bootstrap with seed 61125. YGOB has prior exposure and cannot be a
+new independent validation set. No tuning on these outcomes.
+
+    python copy_panel.py   # Zombi env
+    python copy_replay.py d R252-d
+    python copy_challenge.py --preflight R253p
+    python other_reports.py R253p scores --datasets prior
+    python copy_challenge.py --index i --sha target_sha256   # 0..3
+
+R250 107587 aborted in profile_capacity.attributes on development
+turnover seed 20261105 (inconsistent native pair evidence). R250b
+107593 keeps the entire 105-case panel, requires the 98 previously
+scored controls to reproduce R133 exactly, excludes affected groups
+from new joins as in R253 and retains all old calls. Same P rule.
+225 campaign tests passed (frozen01), two additional tests for R250b
+passed (weight01). Public 777e13cb CI success 51914467135.
+
+    python transfer_consensus.py R250b-dev   # weight01
+    python other_reports.py R250b scores --datasets dev

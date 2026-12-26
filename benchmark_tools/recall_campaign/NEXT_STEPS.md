@@ -42,3 +42,6 @@ R248 107581-83 with afterok R249 107584-86. R250 planned using weight01.
 R245p meets R169 (+.002573). R251-254 prereg, WP fixed; no default.
 R248p passed, R248-9 live/queued; R250 107587. Estimate 763 GiB avail.
 Read log. Use R245 after R243 reports. R179 must follow R139.
+R250 stopped; R250b 107593. R251 107588. R252 107589..591. R253p
+verified. After R251 and R252 run R253 with target.json hash. R254
+and R255 registered. Public 777e13cb CI passed.
