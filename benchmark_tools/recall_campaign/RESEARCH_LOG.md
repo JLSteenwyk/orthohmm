@@ -3761,3 +3761,96 @@ all pair keys, assignments and endpoint scores match. C+N vs R135:
 QfO +147,342 predictions (not all scoreable), VGNC +146 TP +0 FP,
 Swiss unchanged, TreeFam-A +301 TP +4 FP. OB unchanged, Three +17/0.
 Mean .826249 vs .824104. Development only. R293/4 queued.
+
+### R293-5 / R300 / R301 / R302-304 | 10:19 UTC
+R293 107747 C+N reproduces W's YGOB defect without W: five joins,
+22 false pillar relationships, no TP. dP -.00003611 (paired 95%
+-.00006246 to -.00001462), dF -.00001738. R294 107748 on the ten
+eligible high-turnover R267 histories +3,669/2, dP +.0000748,
+dR +.002064, dF +.001181, six active. Independent R295 contingent
+on both: not triggered. No default, no tuning on yeast or confirmations.
+R300 107742..4: all R224 control readbacks match, 5/110 point passes,
+best +.001476 (previous C) and zero advance. R301 job 107758.
+
+R302-304. Test a causal alternative to the protein length ratio proxy
+in TRACE_strata. Predeclare every baseline and divergent history in
+R034 development (10 paired seeds, no high-turnover cases here).
+Censor only simulated sequence observations: within each taxon order
+identifiers by a stable, seeded hash; censor one quarter (rounded to
+nearest, halves upward), keeping half the residues (rounded up; left
+vs right terminal segment by independent hash). Identical mask and
+direction on the same genes between paired histories, no genes removed
+or ground-truth change. This is a sensitivity test, not a realistic
+prior over annotation errors or evidence about domain topology.
+R302 lock parent, censored input manifests and gene membership. R303
+full e5c censored and full R138 clean and censored CLI (Seq and Phy,
+4 physical cores), reuse verified clean R034 e5c predictions. Require
+hit equivalence among arms for same input and agreement of R138
+clean counts with R133. Fresh output, failure accounting. Four shards
+using split by seed, elapsed/CPU/max process RSS for diagnostics only.
+R304 quantify R138 vs e5c, length censoring penalty and interaction
+(also its change given divergence). Preserve every failure. Pairwise
+changes by both, one, no truncated endpoints and hits, recall, precision,
+false positives. Cluster differences by parent seed (20,000 bootstrap
+draws, seed 61125, not independent pairs). Keep individual contrasts
+and unconditional success counts; provide limits after abstentions.
+Estimate <5 GiB new scratch, currently ~713 GiB free. Only trigger
+a truncation-specific research proposal if recovery loses >=.005
+F1 or >=.01 recall vs e5c in a censored condition, or if recall among
+at least one affected endpoint decreases >=.05 vs uncensored R138.
+Do not alter R138 or reuse the new confirmation reserve. Any ensuing
+change must pass the same R169 gates, not fabricate accuracy on these
+perturbations.
+
+### R144/R159, R298-304, R305-7 prospective | 10:26 UTC
+R144 QfO Seq completed. Job 107313 took 27,263.002 s wall, 154,729.272
+CPU s, peak process-tree RSS 12,096,987,136 B. Accuracy only, 12 physical
+cores, concurrent load; not matched. R159 107320 verified exact hit,
+edge, group and pair projection (10,764,572 cross-species pairs, 310,151
+groups with 223,389 observed singletons). All three endpoint scores
+exact, six of eight ledger checks pass. Write full ledger only after
+R143 and R139. R299 initial OB/Three launches 107754-5 omitted R298
+as positional parent argument (IndexError, no scientific run); cancelled
+only pending malformed 107753. Corrected 107761..3 Three, QfO afterok,
+OB. Same inputs, no new trees or parameter changes.
+
+R301 exposed job 107758. In divergent turnover, family-level leader
+evidence alone could nominate at least one true alternative for 25/35
+mistaken joins (direct significant hits only 2, same-species leaders 0).
+External neighbors from primary hits in either direction and outward
+leaders including the secondary search nominate both true alternatives
+in 22. Of 22 pairs with external coverage of both endpoints only four
+have a single neighboring group covering both. Conversely all 201/3,552
+true additions with external coverage of both have a *shared* neighbor.
+Thus 18 false additions vs zero true flagged by a split neighborhood;
+this is hypothesis generation on four affected cases, not verification.
+
+R302 107760 4,122 of 16,400 simulated observations censored in 20
+matched inputs. R303 script imports e5c (cannot import stress_cli's
+R138 layer, so isolated its known marker abstention class). All 40
+archived control readbacks pass including one Phy abstention. R303
+107765..8 (two simultaneous 4-core shards, last two afterok).
+R302 SHA256 465ca2ffe5272cc531bdc9c8a36ed975f1b5e71c0adda245ae50c255b0593088
+
+    python fragment_panel.py R302-dev
+    python fragment_runs.py R303-pi i R302_SHA
+
+R305-6: challenge a split-neighborhood veto as a correction to R138.
+For each new cross-source pair in a recovered group, collect outside
+neighbors of any of its genes via outgoing HMM leaders (H), incident
+primary hits (D), or their union (U). Flag if two different outside
+groups contain the endpoint taxa but no single neighbor contains both.
+Evaluate the effect of vetoing an entire join when any, >=50%, or all
+its new pairs are flagged; compare complementary-source joins only vs
+all including shattered copies. Never undo prior relationships; keep
+tree choice fixed. R305 on same 105 exposed cases, require exact R301
+reproduction and track sensitivity to removing whole innovations.
+R306 on the five real endpoints, require full R135 precision and F1
+and no TP loss for a safety improvement; standalone release still needs
+R169. R307 evaluate a positive extension, only if removing false joins
+with no TP loss transfers beyond R301 or if the ceilings for exchanging
+erroneous partners warrant the cost. Do not use yeast to tune the test.
+Effort bound <1 GiB additional.
+
+    python copy_mosaic.py R305-exposed
+    python screen_mosaic.py d R306-d

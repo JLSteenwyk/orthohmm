@@ -1,0 +1,2 @@
+dataset	case	parent	projection	genes	trees	active	H	G	blocks	joins	excluded	corner_native	corner_seeds	corner_unresolved	corner_blocks	corner_incomplete	corner_over_cap	corner_opportunities	corner_skipped	corner_proposals	corner_corners	corner_multi_taxon	C_calls	N_calls	CN_calls	passed
+ygob	ygob	dd1affba48e104f0bc143b854e2c30acf2f31af60ff4013bd4e0d83709c628f2	59ec5e4a98010e5f7de92475647322bb8e499838bb4b709cd3b4a7c39d33b4db	83404	2	164	1636	3177	3	5	0	538479	0	0	69699	283	0	1590	0	1590	1590	327	9	327	336	False

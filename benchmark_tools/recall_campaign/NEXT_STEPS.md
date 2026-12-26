@@ -28,3 +28,8 @@ R289b 107749 afterok. R292 OB/Three exact; R293/4 107747/8
 after qfo. R296/297 complete, tail labels H2 C2 G2. R298 107750..2
 then R299 107753..5. R300 107742..4. After all, collate counts and
 followup R299/R300. R301 next. R281 and R286 OB/Three complete.
+R144/R159 exact 107313/107320, ledger 6/8. R293 failed, R294
+positive, R295 skipped. R299 corrected 107761..3; R300 rejected.
+R301 and R302 complete. R303 p0..3 107765..8 terminal censoring.
+R304 implement after readbacks. R305..7 diagnosis and transfer.
+R289b afterok 107749. No new release. Monitor R139, R143, R179.

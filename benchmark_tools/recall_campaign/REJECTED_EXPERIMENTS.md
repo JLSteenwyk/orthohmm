@@ -243,3 +243,6 @@ per-relationship member and pair bounds fall below +.002.
 R297: restoring intact large parents above 1,000 is ineligible on
 its best imaginable additional calls. No dual-leader-only tail option
 can pass R169 either, but keep as controls within R299.
+R293: even without the W context, C+N loses YGOB pillar precision.
+R294 conditional support does not reverse this. R295 not triggered.
+R300: 5/110 point, 0 advance, even with the preferred inparalog rule.
