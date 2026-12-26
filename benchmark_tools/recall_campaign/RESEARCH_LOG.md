@@ -4055,3 +4055,94 @@ R281 107701..3, 7001/1718/3871 QfO/OB/Three trees. R286
 107710..12 0/12 point passes, best exact_open_all dMean -.003357
 precision losses OB and VGNC, min dP -.04773. No release. R309b
 and R310 finalized; 314 tests under R138 pass. No changes to R138.
+### R312 finite contrasts before call scoring | 11:05 UTC
+R311 107844. One-hop disjoint joins between final roots. Compare
+existing leaders before/after removal of the ratio filter (requiring
+1/3..0.9 ratio for the rescue) with containment-based proposals.
+Use 24-residue minimum for profile queries, up to four HMM leaders
+in either direction and four collinear reduced-word matches; do not
+allow training labels to nominate. Coverage = known match states /
+shorter length; terminal = <=.10 of longer length unaligned at the
+nearest end; corroboration requires reverse local evidence touching
+the same end, not necessarily the same path. Calibrate with current
+E-value parameters, not assumed actual tail probabilities.
+Prespecify simple, general or leader-supported joins; baseline .50
+coverage; two-way .50 or .70 coverage, with/without terminal veto;
+contrast full vs banded threshold, database and per-species search
+size, and .15 margin against alternative groups. Exclude ties. Pick
+the strongest representative for a given root pair by local score
+over sqrt(shorter length). Both roots must be each other's preferred
+distinct partner. Consider rivals across all vs disjoint roots; do
+not merge transitively. Score predictions as prior native calls
+union all cross pairs for each accepted disjoint join. Keep all
+case-level scores in scratch, compact summaries in Git. Require
+nonnegative mean P/F1 in every cell within a mode including clean
+controls and +.02 on affected recall in censored divergent histories.
+No post-hoc dropping conditions/arms, no modification of the CLI.
+### R311/2 runtime and R314-317 lock | 11:10 UTC
+R311 107844; R312 107850 strict afterok. Native unbanded span
+and reverse measured against a known terminal substring, test
+rank ties, duplicates, no transitivity and every guard. The first
+two exposed simulated histories yielded the expected complete 352
+records each in preflight; no policy metrics inspected.
+
+    python terminal_evidence.py R311-dev
+    python terminal_screen.py R312-dev
+
+R314: Seq. R263 signed relaxation explicitly admits placements of
+ambiguous copies, and some exposed duplications lose true calls. A
+distinct direct test uses complete assignments only (R202 parallel
+components, 5% gap, 10 shared taxa, >=5 coherent leader votes and
+>=60% majority on the rest, no unplaced genes) with the unmodified
+R186 winner_0.75_any. Both chosen by the original R202 and R186
+criteria on the principal benchmarks, not yeast. Automatic selection
+is disallowed for all previously failed policies. No changes to
+either constituent. Only allow splitting of sources not touched by
+a bridge. R314 2x2 factorial including exact R135, R186, R202
+controls and **one** combination. No new tuning. Require R169 Seq
+(+.002 and point gates), improve mean vs R186 alone, no loss of
+known TP on any endpoint vs R186 and positive mean recall vs R135.
+
+R315 conditional on this: replay all exposed R265 histories, confirm
+control and bridge exactly, check complete-component policy active.
+R316 only after R315: fresh held-out larger simulation challenge,
+lock size and seeds before generation, require transfer vs R138
+with nonnegative P/R/F1 in each turnover condition and evidence
+of both split and bridge action. R317 only after passing R316:
+report YGOB with no retuning, require positive recall, nondecreasing
+precision and F1, still exploratory. A failure on any of these
+is a rejection. No use of YGOB for choosing settings or policies.
+No release unless separate cost and untouched confirmation pass.
+Budget <1 GiB through R315. Remaining 695 GiB approx.
+
+### R314/5 measured; R316 lock | 11:18 UTC
+
+R314 107853..55: exact controls, R135 .751222684, R186 .757445392,
+combined .758214227 (rank 6.8 vs R135 7.2; primary .726973475).
+All five P nonnegative vs control, historical and selected; min
+dF1 vs selected +.001654. Zero additional TP lost to splits vs
+R186. Mean dR +.011005, entirely from the bridge. R315 107863:
+all exposed R265 controls and bridge scores reproduced; split in
+5/10 turnover histories, none in divergent turnover. Removed
+14087 FP **and 1240 TP**. dP/dR/dF1 vs R138 mean turnover
++.02518/+.00555/+.01904; divergent +.01618/+.06410/+.06034.
+This is mean protection not a guarantee of no per-history harm.
+
+    python complete_bridge.py d R314-d
+    python complete_bridge.py report
+    python complete_stress.py R315-stress
+    python other_reports.py R315 summary scores --datasets stress
+
+R316a/b: 40 taxa seeds 73262501..10, unused in existing manifests,
+10 paired histories as R265 (dup 20 loss 16) turnover and divergent
+turnover. Four 4-core shards, compare the single unchanged R314 to
+fresh R138 Seq, plus R186 attribution only. All paired cases required.
+No adjustment after opening the panel. Both mechanisms must activate
+at least once, require nonnegative mean P/R/F1 per condition, document
+any individual regressions with paired intervals and split-only cost
+vs bridge. Substantial systematic precision loss or vanishing
+generalization blocks promotion even if the point gate passes.
+R317 conditional only. ~685 GiB free at lock, budget 5 GiB. No
+scientific results reused from other histories or offsetting gates.
+
+    python complete_panel.py  # Zombi environment

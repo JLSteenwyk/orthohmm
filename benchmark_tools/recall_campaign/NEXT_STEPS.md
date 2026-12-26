@@ -45,3 +45,6 @@ hypothesis, implement R309..311. R138 remains opt-in only.
 R281/286 complete negative. R309b/310 done. Next R311/312 terminal
 HMM pilot on R303; do not alter the R138 candidate. Watch R143, R179
 and R291. R291b 107822 pending after all shards. No claims from replay.
+R311 107844 and R312 107850 live. R314/315 pass; R316a locked.
+Confirm R314 on 40-taxon hidden stress cases prior to conditional
+R317. R143/R160, R179A, R291b pending. R138 frozen.
