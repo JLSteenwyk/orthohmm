@@ -177,3 +177,8 @@ transfer dP -.000278 and dF1 -.000112; 171 added errors vs 25 new TP.
 Insufficient evidence to introduce new dependencies or change R138.
 R216: ordinary stress T +28 TP/9 FP; mean precision lost. Membership
 and native pair endpoints disagree. 3/20 coverage failures disclosed.
+
+R219/R220: Markov flow on residual copies plus new reconciled trees
+cannot reach the threshold at retained precision; union yields 53 new
+VGNC and 514 new TF errors. Only one new scored true TF pair under
+the best non-regressing policy.

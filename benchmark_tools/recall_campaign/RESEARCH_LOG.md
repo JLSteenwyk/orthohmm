@@ -2406,3 +2406,83 @@ and to the original when present; OB and Three match. No edits to live
 jobs or score criteria. R218b is independent of the original jobs.
 MCL_BIN must select mcl 22-282. R218b is a cost experiment, NOT the cost
 of a production implementation. 165 tests pass.
+
+### R219-R220 prospectus, 06:00 UTC
+
+Screen first the G2 and H2 partitions and C2 intersection under
+R218b, cap 300, in the strict R135-unassigned domain. Require one
+partition to have an optimistic >=.002 mean F1 opportunity first.
+If allowed, reconcile all three with identical member sets evaluated
+once per dataset. Record single-copy bypass, FAMSA 2.5.2 + FastTree
+and the R138 equivalent-root decision for duplicated families; reuse
+the exact existing inferred species tree. Do not pool family-wall
+sums as CPU seconds. Include only native pairs within one inferred
+root. Test complete roots vs direct calls under high-confidence,
+alignment/reconciliation-required, HMM leader (direction, reciprocal,
+separation), cross-partition corroboration (2-of-3 vs 3-of-3;
+correlated, not independent votes), and the previous R010/R036 trees
+where available. Directly supported components only for filtered
+membership. No removal of R138 pairs or splitting of its groups. All
+five endpoints scored under original rules; R169 unchanged. Evaluate
+cost before considering any expansion of this experiment.
+
+### R218b, R219-220. Residual copies
+
+R218b 107473-75 exact across shardings on all datasets (small two
+also identical to unsharded). Max possible dMean .00857 for G2, .00687
+for H2 ignoring errors. R219 107476-78: 739/5024/3769 distinct sets
+in OB, Three, QfO. R219_counts names tree vs bypass counts and timing;
+the same member set in more than one arm is one tree. 3,4,10 workers,
+FAMSA 2.5.2, FastTree, MAFFT reference retained in R138. No checkpoint
+hits. Family sums are not end-to-end. R220 107479-81: all 70 policies
+scored. Five pass individual P/F1 gates, best +.0000041 mean (one TF
+pair); none advance. Union +113/53 on VGNC and +1059/514 on TF, +1/0
+Three, 0 OB/Swiss. Mean .827664, rank 4.8, lost .01890 TF precision.
+Commands (d=ob,three,qfo): flow_parts.py d R218-d and flow_shards.py
+d R218b-d (MCL_BIN=.../mcl 22-282); flow_capacity.py d R218u-d;
+flow_trees.py d R219-d; flow_score.py d R220-d; other_reports.py
+R218b upper / R218u capacity / R219 counts; followup.py R220.
+
+### R223-225 preregistration, 06:15 UTC
+
+R218b indicated 520 VGNC, 3465 TF and 25 Three possible in H2
+when all members of an existing root can stay in one block instead
+of discarding them. G2 has 4018 possible TF pairs. Test whether the
+previously assigned copies provide the missing context. Apply prior
+eligibility unchanged except retain every intact source; cap 300,
+at least two sources, at least one already-joined input and two taxa.
+Do not recompute identical R219 blocks. R223 deduplicate over G2, H2,
+C2 before building trees with R219. R224 verify intact sources and
+their native calls before accepting any additional pair. Veto a split
+or contradictory proposal locally and compare a global family veto.
+Measure whether reciprocal corroboration, confidence, multiple separate
+partitions or support to independent anchor genes improves specificity;
+keep all previous pairs and groups. No pair inferred by transitivity.
+R225 measure concentration of new errors and contributions (esp. VGNC,
+TreeFam-A). No new tuning on held-out data. Same gates as R169.
+Reserve <2 GiB. 783 GiB available. R179A01..12 queued 107487..498,
+afterok 107284, audit 107499. Keep labels and freeze unchanged.
+
+### R221-R222: singleton accounting and replay verification, 06:20 UTC
+
+Partition-based audits found 3341 YGOB Phy, 2566 YGOB Seq and 36213
+OrthoBench Seq singleton groups though the R138 CLI reported zero. Its
+get_singletons reported only genes missing from the partition that were
+added back at the end. Benchmarks use the actual partition and native
+pairs, never that scalar. R221 red test missing g5, then report01 build
+differs in helpers.py, not any compiled inference kernel. Pilot verification
+107485 failed on a duplicated output field, superseded by R221b
+(singleton_check.py R221b-fixture). All scientific hashes identical and
+1 singleton measured and now reported instead of 0 in each mode. Test
+receipts in report_test.py; R221c repeated unit coverage including a
+deterministic RSS peak between stages rather than relying on the timing
+of the background observer. 2616 pass/2 optional skips; 24 integration and
+45 NOJIT pass, 6632/7490 (88.54%) lines and 6904/7490 (92.18%) with
+NOJIT. App b7f4307372c7ddbee86c8e6adce0b2924a94f74c pushed and
+remote-verified. Reporting only. Do NOT change the frozen R138 checkout
+(967f2b39) used for production and independent validation.
+
+R222 confirmation_ledger.py will explicitly preserve both reported and
+observed counts. R140,141,145 audited so far; wait for all R159 and R160
+receipts before assembling joint records. R223 submitted 107501-03:
+427, 967 and 2844 unique intact-source contexts respectively.

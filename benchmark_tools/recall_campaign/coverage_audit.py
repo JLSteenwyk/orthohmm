@@ -40,17 +40,15 @@ def checked(doc, source, build, expected):
         raise ValueError(("File coverage",set(expected)-seen))
 
 
-def main():
-    receipt = read(HERE/"R138_frozen.json")
+def audit(receipt, label, runs):
     build = REC/receipt["build"]/"orthohmm"
     source = HERE.parents[2]/"orthohmm-application/orthohmm"
     expected = {name:v for name,v in receipt["files"].items() if name.endswith(".py")}
     for f,v in expected.items():
         if digest(source/f)!=v or digest(build/f)!=v:
-            raise ValueError(("Not the frozen implementation",f))
+            raise ValueError(("Checkout must match the specified test build",f))
     accumulated, cases, files = [], [], []
-    for run, job, scope in (("r163unit",107332,"unit"),("r163int",107336,"unit_integration"),
-                             ("r163py",107341,"unit_integration_plus_nojit")):
+    for run, job, scope in runs:
         xml = REC/f"{run}.xml"
         src = REC/f"{run}.coverage.json"
         doc = read(src)
@@ -74,8 +72,14 @@ def main():
                 raw_alias_count=len(doc["files"]),report_sha=digest(src),junit_sha=digest(xml)))
         if scope=="unit_integration" and hit/lines < .85:
             raise ValueError("Combined coverage below CI threshold")
-    table(HERE/"R163_tests.tsv",cases)
-    table(HERE/"R163_coverage.tsv",files)
+    table(HERE/f"{label}_tests.tsv",cases)
+    table(HERE/f"{label}_coverage.tsv",files)
+
+
+def main():
+    audit(read(HERE/"R138_frozen.json"), "R163",
+          (("r163unit",107332,"unit"),("r163int",107336,"unit_integration"),
+           ("r163py",107341,"unit_integration_plus_nojit")))
 
 
 if __name__ == "__main__":
