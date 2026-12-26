@@ -36,3 +36,9 @@ R289b afterok 107749. No new release. Monitor R139, R143, R179.
 R289/b pass. R290 107779/80 generates marker32,marker64. R291
 implement stress conditional rescue. R304 107784 afterok. R305/306
 rejected; R307 capacity. Watch R139, R143, R179A, R281/6, R298/9.
+R139/160 QfO and R175 identity verified. R143 Three Phy and 107322
+pending: verify all eight via confirmation_ledger.build(list(PANEL)).
+R179A started; optional B/C controls feasible pending measured A duration.
+R290 complete, R291 x32 and x64 running; R291b 107822 afterok. R281 QfO
+and R286 in progress. R298/9, R307/8 rejected. R304 supports fragment
+hypothesis, implement R309..311. R138 remains opt-in only.

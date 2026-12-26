@@ -249,3 +249,7 @@ R300: 5/110 point, 0 advance, even with the preferred inparalog rule.
 R305/306: suppressing joins opposed by split neighborhoods removes
 up to 25 FP with no TP loss in exposed simulations, but no positive
 point-passing result on the real benchmarks. No release.
+R299: 61/110 point, none can improve without precision failures;
+best all-source G2 context +.002818 mean with 195 FP added.
+R308: species-compatible partner exchange even at credit-maximizing
+per-family assignments has insufficient opportunity (<+.00038 mean).

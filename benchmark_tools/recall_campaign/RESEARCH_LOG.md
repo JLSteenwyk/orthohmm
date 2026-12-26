@@ -3906,3 +3906,95 @@ swap for these veto channels. <0.1 GiB, no new search.
 307 tests pass under frozen01. R307 jobs 107785..7 after queue.
     python mosaic_capacity.py d R307-d
     python fragment_report.py R304-dev R302_SHA  # e5c environment
+### R290-1 / R298-9 / R307 and R308 | 10:45 UTC
+
+R290 x32 107779 complete, SHA256 target 0344145dcc76ad2cf54e634104cb78b873eefc7711a827bd2a41e1f16cb2e3a5.
+All 20 verified. R291 first standalone preflight caught a legacy
+marker_topology import shadow; corrected import order and tested
+in a clean process. Exposed control 73262101 reproduced the 90
+marker choice (min cut 26), all native outputs, 48/49 tree splits.
+R291 x32p0..3: 107796,107797,107799,107800, last two afterok.
+R291b: independently reread entire panel, verify native files and
+hashes and rederive contrasts and attempted denominators per R290.
+
+    python marker_confirm.py 32 index TARGET_SHA  # index=0..3
+R298 107750..2 complete; 83 distinct larger QfO trees. R299 107761..3
+61/110 point passes, none improved at unchanged precision. Largest
+dMean +.002818 from local_G2_all gained 141/5 TP/FP VGNC and
+635/190 TreeFam-A, dP -.000221 and -.006786. Caution: per-arm sums
+reuse overlapping trees and are neither CPU nor wall times.
+
+R307 107785..7 optimistic neighbor bounds H +.008805, D +.006589,
+U +.006597. H grants every one of the 1867 available true TF pairs
+and every one of the 34 possible removed errors. R308: require exact
+two-source rescinding with distinct outside partners for the two
+sides, both observed by the same channel as opposition and disjoint
+from the recipient while carrying a species from the other source.
+Test also the relaxation dropping species restrictions. Solve
+assignment per benchmark stratum to maximize newly creditable
+true relationships with no source or outside partner used twice.
+Optimistic: grant *all* R307 false-positive removals, free choice
+not to switch, no true losses, no false additions, permit a group
+used as a target to also offer sources, different assignments in
+each stratum, no obligation to take the other half of an exchange
+when a partial matching scores better. Only if an admissible bound
+reaches .002 mean consider scoring the actual proposals. Output
+small summaries only. Never expose reference labels to inference.
+### R139/R160/R175/R291/R304/R308 | 10:52 UTC
+
+R139 107284 full matched production QfO-Phy completed (30282.201 s,
+407989.803 CPU s, 16489807872 bytes peak task, 16795357184 peak
+summed RSS); other busy logical CPU equivalents 165.9, no escapes
+or OOM. Single shared-host run, not a speedup estimate. R160 107323
+verified 24,295 trees and alignments, 6,852,974 pairs, 985,400
+cross-family; all seven finished arms pass R222 including upstream,
+scores, resources and launch. python functional_contrast.py link:
+R175_identity exact normalized pair bytes against ALL three previous
+functional scores per mode (10,764,572 Seq, 6,852,974 Phy). No need
+to resample or repeat the external evaluation. R143/R160 pending.
+R290 x64 107780 SHA256 91584c527191d8487fa62c135996f0ffd232db190649e5f786956710f7e33641;
+all 20 input sets verified. R291 107816/817/819/820, R291b 107822.
+
+    python marker_confirm.py 64 index TARGET_SHA
+    python marker_contrast.py R291b-stress X32_SHA X64_SHA
+
+R303 107765..8 all 160 attempts, 4 matched marker abstentions on
+the same divergent history. R304 107784 all input, hit, prediction
+and score readbacks pass. In divergence, recall of relationships
+touching a shortened observation falls .140538 Seq and .209886 Phy
+(9 completed Phy seed pairs, 95% paired bootstrap -.24904 to -.17083;
+worst-case missingness bounds still exceed the .05 trigger). Primary
+direct-hit recall falls .172832; Phy recall of intact endpoints
+falls .045907 despite *unchanged* primary direct-hit recall. R138
+improves over censored e5c in divergent histories by +.15231 Seq
+and +.10769 Phy recall. Distinguish those two estimands. Compact
+R304_scores and intervals retained, full seedwise linear contrasts
+in paired.tsv under REC with checksum, regenerated from scores.
+R308 107802..4: H/D/U disjoint best upper +.0003752, despite
+granting every possible R307 FP correction. Unconstrained relaxation
++.002185 permits overlap and different assignments in each stratum;
+does not license a swap. No deployment. 312 research tests pass.
+
+### R309/R310/R311 preregistration
+
+How much terminal truncation damage is consistent with the .75
+Phy/.50 Seq length ratio filter rather than missing evidence?
+For R303 clean and censored, reproduce exact initial search hits
+and supplement via production missing-taxon search on unmodified
+e5c sequence groups. Distinguish never-predicted from lost calls
+and separate same-end vs opposite terminal pairs. Measure hit and
+leader presence in either direction at both endpoint and whole-group
+level for species-disjoint fragments. Check whether an otherwise
+high-margin reciprocal or uncontested HMM leader between *final*
+groups fails the length filter. This is a post-selection opportunity,
+not a causal attribution to any one filter. R310 repeat the bounds
+on R135 and original R201 leader records, original endpoints.
+R311 only if exposure supports rescue: test terminal HMM alignment
+coverage on support between disjoint groups, including backward
+evidence against the shorter family. Do not increase sensitivity by
+simply treating a single shared internal domain as orthology. Use
+no synthetic masks or annotations in decisions. R169 for release;
+within simulations require nonnegative mean precision and F1 in
+every mode/context/condition considered for advancement, and
+>=.02 recall on censored divergent affected pairs. Results only in
+research until independent tests. Budget <1 GiB for diagnostics.
