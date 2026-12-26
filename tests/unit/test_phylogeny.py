@@ -1,3 +1,5 @@
+from functools import reduce
+from itertools import combinations
 from pathlib import Path
 
 import pytest
@@ -5,6 +7,7 @@ import pytest
 from orthohmm.phylogeny import (
     PhylogenyConfig,
     PhylogenyConfigurationError,
+    _species_mapping,
     canonical_species_name,
     canonical_species_names,
     parse_species_tree,
@@ -50,6 +53,30 @@ def test_parse_rooted_tree_and_canonicalize_labels(tmp_path):
 def test_parse_common_unmarked_rooted_tree(tmp_path):
     result = parse_species_tree(write_tree(tmp_path, "((A,B),C);"), PROTEOMES)
     assert result.taxa == ("A", "B", "C")
+
+
+@pytest.mark.parametrize("text", [
+    "(A,B,C,D,E,F);",
+    "((A,B,C),((D,E),F));",
+    "(F,(E,(D,(C,(A,B)))));",
+])
+def test_incremental_species_mapping_matches_ancestor_intersection(text):
+    tree = parse_gene_tree(text)
+    leaves, depth, lca = _species_mapping(tree)
+    assert all(depth[node] == len(list(node.ancestor_iter())) for node in depth)
+    for size in range(1, len(leaves) + 1):
+        for subset in combinations(leaves.values(), size):
+            common = set.intersection(*({node, *node.ancestor_iter()} for node in subset))
+            expected = max(common, key=depth.__getitem__)
+            assert reduce(lca, subset) is expected
+            assert reduce(lca, reversed(subset)) is expected
+            assert lca(expected, expected) is expected
+
+
+def test_species_mapping_rejects_missing_taxon():
+    guide = parse_gene_tree("(A,B);")
+    with pytest.raises(PhylogenyConfigurationError, match="absent from the species tree: C"):
+        reconcile_gene_tree(parse_gene_tree("(x,y);"), guide, {"x": "A.faa", "y": "C.faa"})
 
 
 def test_parse_explicitly_rooted_polytomy(tmp_path):

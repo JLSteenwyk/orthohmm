@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import cache, reduce
 from itertools import combinations
 import math
 from pathlib import Path
@@ -226,6 +227,28 @@ def restore_gene_branch_support(tree, snapshot):
     return tree
 
 
+def _species_mapping(species_tree):
+    """Index one guide; reuse child LCAs without retaining trees across families."""
+    leaves = {str(node.taxon.label): node for node in species_tree.leaf_node_iter()}
+    depth = {}
+    for node in species_tree.preorder_node_iter():
+        parent = node.parent_node
+        depth[node] = 0 if parent is None else depth[parent] + 1
+
+    @cache
+    def lca(left, right):
+        while depth[left] > depth[right]:
+            left = left.parent_node
+        while depth[right] > depth[left]:
+            right = right.parent_node
+        while left is not right:
+            left = left.parent_node
+            right = right.parent_node
+        return left
+
+    return leaves, depth, lca
+
+
 def root_gene_tree_min_duplication_loss(
     gene_tree,
     species_tree,
@@ -237,29 +260,7 @@ def root_gene_tree_min_duplication_loss(
 
     validate_gene_tree_support_mode(gene_tree_support_mode)
     support_snapshot = capture_gene_branch_support(gene_tree) if gene_tree_support_mode == "bipartition" else None
-    species_leaves = {
-        str(node.taxon.label): node for node in species_tree.leaf_node_iter()
-    }
-    species_depth = {
-        node: len(list(node.ancestor_iter()))
-        for node in species_tree.preorder_node_iter()
-    }
-    ancestor_paths = {
-        label: (node,) + tuple(node.ancestor_iter())
-        for label, node in species_leaves.items()
-    }
-
-    def species_lca(species: frozenset[str]):
-        unknown = sorted(species - species_leaves.keys())
-        if unknown:
-            raise PhylogenyConfigurationError(
-                "Gene tree references species absent from the species tree: "
-                + ", ".join(unknown)
-            )
-        common = set(ancestor_paths[next(iter(species))])
-        for label in species:
-            common.intersection_update(ancestor_paths[label])
-        return max(common, key=species_depth.__getitem__)
+    species_leaves, species_depth, lca = _species_mapping(species_tree)
 
     leaf_species = {}
     leaf_genes = {}
@@ -302,13 +303,13 @@ def root_gene_tree_min_duplication_loss(
         children = [neighbor for neighbor in adjacency[node] if neighbor is not parent]
         if not children:
             species = frozenset((leaf_species[node],))
-            state = (species, species_lca(species), 0, 0, (leaf_genes[node],))
+            state = (species, species_leaves[leaf_species[node]], 0, 0, (leaf_genes[node],))
             cache[key] = state
             return state
         child_states = [orient(child, node) for child in children]
         child_species = [state[0] for state in child_states]
         species = frozenset().union(*child_species)
-        mapped = species_lca(species)
+        mapped = reduce(lca, (state[1] for state in child_states))
         overlap = any(
             left & right for left, right in combinations(child_species, 2)
         )
@@ -323,13 +324,13 @@ def root_gene_tree_min_duplication_loss(
         cache[key] = state
         return state
 
+    # Every candidate rooting spans the same set of leaves.
+    mapped = reduce(lca, (species_leaves[s] for s in dict.fromkeys(leaf_species.values())))
     best = None
     for left, right, edge in candidate_edges:
         left_state = orient(left, right)
         right_state = orient(right, left)
         child_species = (left_state[0], right_state[0])
-        species = frozenset().union(*child_species)
-        mapped = species_lca(species)
         overlap = bool(child_species[0] & child_species[1])
         duplication = overlap or left_state[1] is mapped or right_state[1] is mapped
         duplications = left_state[2] + right_state[2] + int(duplication)
@@ -545,30 +546,8 @@ def reconcile_gene_tree(
             + ", ".join(sorted(valid_pair_rules))
         )
 
-    species_leaves = {
-        str(node.taxon.label): node for node in species_tree.leaf_node_iter()
-    }
+    species_leaves, _, lca = _species_mapping(species_tree)
     species_labels = _species_node_labels(species_tree)
-    species_depth = {
-        node: len(list(node.ancestor_iter()))
-        for node in species_tree.preorder_node_iter()
-    }
-    ancestor_paths = {
-        label: (node,) + tuple(node.ancestor_iter())
-        for label, node in species_leaves.items()
-    }
-
-    def species_lca(species: set[str]):
-        unknown = sorted(species - species_leaves.keys())
-        if unknown:
-            raise PhylogenyConfigurationError(
-                "Gene tree references species absent from the species tree: "
-                + ", ".join(unknown)
-            )
-        common = set(ancestor_paths[next(iter(species))])
-        for label in species:
-            common.intersection_update(ancestor_paths[label])
-        return max(common, key=species_depth.__getitem__)
 
     leaf_gene = {}
     observed_genes = []
@@ -608,7 +587,13 @@ def reconcile_gene_tree(
         if node.is_leaf():
             gene = leaf_gene[node]
             genes = (gene,)
-            species = {canonical_species_name(gene_to_species[gene])}
+            label = canonical_species_name(gene_to_species[gene])
+            if label not in species_leaves:
+                raise PhylogenyConfigurationError(
+                    "Gene tree references species absent from the species tree: " + label
+                )
+            species = {label}
+            mapped = species_leaves[label]
             event = "leaf"
             overlap = False
             overlap_count = 0
@@ -632,7 +617,7 @@ def reconcile_gene_tree(
             )
             overlap_count = len(overlapping_species)
             overlap = bool(overlap_count)
-            mapped = species_lca(species)
+            mapped = reduce(lca, (mapped_species_node[child] for child in children))
             mapping_conflict = any(
                 mapped_species_node[child] is mapped for child in children
             )
@@ -658,7 +643,7 @@ def reconcile_gene_tree(
                 event_confidence = "high"
         descendant_genes[node] = tuple(sorted(genes))
         descendant_species[node] = species
-        mapped_species_node[node] = species_lca(species)
+        mapped_species_node[node] = mapped
         event_by_node[node] = event
         pair_event_by_node[node] = pair_event
         event_confidence_by_node[node] = event_confidence
