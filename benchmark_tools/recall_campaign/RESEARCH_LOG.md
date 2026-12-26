@@ -1423,3 +1423,47 @@ pairs from shared sampled pairs. Require R159/R160 fresh CLI identity
 via functional_contrast.py link before interpreting candidate scores.
 No assumption of pair independence. Control Phy from qcan23-98155,
 bound to qcanread23-98170, native checksums and R002.
+
+### R173b and R176. Existing cross-root convention
+
+Two R173 readers stopped, preserving all evidence. 107355 (277.23 s,
+498.11 CPU s, 241152 KiB max process) assumed the panel property of
+native pairs within a single root was general. 107356 (245.28 s, 391.52
+CPU s, 235108 KiB) correctly stopped rather than misclassify an unhandled
+no-eligible-markers exception; 107357/8 cancelled before launch.
+R173b reruns all from scratch, unchanged inputs, app and two rules.
+Jobs 107361-64; R173 filenames for the complete audit. Recognize the
+specific no-multispecies-single-copy-family exception separately from
+disconnected markers. Reconstruct every local pair via emitted nodes
+and bypass; verify all recovered cross-family pairs separately.
+Do not drop a single native call, including calls across roots. The
+new add-on is still confined to decisions within a pre-join root.
+
+R176: diagnostic replay only. In both the control and the candidate,
+species overlap and mapping-only conflict are different. With the
+positive-paralogy rule, a mapping-only conflict can emit an uncertain
+ortholog pair. A nested duplication reaching the species root can
+split groups. If *any* satellite proposals exist the membership pass
+also filters cross-root calls, even for unrelated families. Otherwise
+the pass is not invoked. Thus pair emission can depend on the presence
+of other proposals. This is an important pre-existing limitation of
+the two output definitions, not a new source of cross-family predictions.
+In the R173 turnover_73261705 example, all 220 such pairs were uncertain
+mapping conflicts; all true according to simulated history.
+
+Checked R102/108, R111/137 and R149-152 (validation, recheck, final,
+additional_large). Exact agreement for 292 successful native sets,
+8 marker failures. 115 completed cases per arm had no proposals.
+Crossing native predictions occurred in 18 control cases (957 TP/49 FP)
+and 19 treatment cases (967 TP/34 FP); all 2,007 of them were uncertain.
+Arm totals pool the *respective* preselection and frozen versions
+and are diagnostic, not an efficacy comparison. The other 31/arm
+filtered 124/122 cross-boundary pairs, respectively. No new selection
+or alternative scoring on reserved seeds. See R176_events. R004 and
+fresh_verify enforce the stricter observed membership property for
+the three real panels. Do not generalize it to all data. Future work
+should isolate satellite-specific filtering from the root semantics,
+then validate that distinct change on unseen histories.
+
+    python audit_simulated_events.py STAGE R176-STAGE
+    python other_reports.py R176 events --datasets validation recheck final additional_large

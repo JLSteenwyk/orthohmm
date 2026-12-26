@@ -65,18 +65,19 @@ def audit():
     jobs = [dict(id="R172", manifest=generation["manifest"], **cost(tip))]
     results, attempts = [], []
     for index in range(4):
-        folder = REC / f"results/R173p{index}-stress"
+        folder = REC / f"results/R173bp{index}-stress"
         receipt = folder / "verified.json"
         files = read(receipt)["files"]
         meta = read(folder / "inputs.json")
         if (meta["index"] != index or meta["manifest"] != digest(tip)
                 or any(digest(folder / k) != sha for k, sha in files.items())):
             raise ValueError("Unverified output")
-        jobs.append(dict(id=f"R173p{index}", manifest=digest(tip), **cost(receipt)))
+        jobs.append(dict(id=f"R173bp{index}", manifest=digest(tip), **cost(receipt)))
         for r in rows(folder / "attempts.tsv"):
             item = inputs.pop((int(r["seed"]), r["condition"]))
             path = folder / r["case"]
-            attempts.append(dict(**r, truth_sha256=item["truth_sha256"],
+            events = read(path / "events.json") if r["status"] == "complete" else {}
+            attempts.append(dict(**r, **events, truth_sha256=item["truth_sha256"],
                                  log_sha256=digest(path / "native.log"),
                                  audit_sha256=digest(path / "audit.json") if r["status"] == "complete" else None))
         if "scores.tsv" in files:

@@ -4,6 +4,19 @@ from stress_report import aggregate, ARMS, CONDITIONS
 from stress_panel import adjust
 
 
+def test_marker_status_and_empty_constraint_policy():
+    import numpy as np
+    from root_events import emitted
+    from stress_cli import NO_MARKERS, classify_failure
+    from sim_cli import sim
+    assert classify_failure(1, NO_MARKERS, sim.failure)["status"] == "no_eligible_markers"
+    with pytest.raises(RuntimeError):
+        classify_failure(1, NO_MARKERS + "\nValueError: truncated", sim.failure)
+    args = np.array([1, 2, 5]), np.array([1, 2, 4]), np.array([1, 1, 2])
+    assert emitted(*args, True)[0].tolist() == [1]
+    assert emitted(*args, False)[0].tolist() == [1, 2]
+
+
 def test_only_declared_challenge_parameters_change():
     data = {"T": {"TOTAL_LINEAGES": "8"}, "G": {}, "S": {"SCALING": "0.8"}}
     assert adjust(data) == {"T": {"TOTAL_LINEAGES": "16"},

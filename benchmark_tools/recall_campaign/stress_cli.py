@@ -12,9 +12,18 @@ from report import table
 from simulate_divergence import evidence, trial
 from fresh_verify import projected_groups, checked_projection
 import sim_cli
+import root_events
 
 ARMS = ("previous_one_margin", "log_excess_1.25_one")
 STAGE = "stress"
+NO_MARKERS = ("orthohmm.phylogeny.PhylogenyConfigurationError: Cannot infer a species tree: "
+              "no multi-species single-copy candidate families passed the occupancy filter.")
+
+
+def classify_failure(status, log, fallback):
+    if status == 1 and [line for line in log.splitlines() if "Error:" in line] == [NO_MARKERS]:
+        return dict(status="no_eligible_markers", reason=NO_MARKERS)
+    return fallback(status, log)
 
 
 def project(root, prepared, score):
@@ -29,7 +38,12 @@ def project(root, prepared, score):
     candidates = labels(read_groups(out / WORKING / "phylogeny_candidate_superfamilies.txt", ids), n)
     groups = projected_groups(root, ids)
     native = trial.native_pairs(out / PHY / "orthohmm_pairwise_orthologs.tsv", ids, sp)
-    checked_projection(out, ids, sp, groups, native)
+    truth_keys = np.array(sorted(min(ids[a], ids[b])*n + max(ids[a], ids[b])
+                                 for a, b in truth["ortholog_pairs"]), np.int64)
+    events = root_events.audit(out, ids, sp, candidates, groups, native, truth_keys)
+    write(root / "events.json", events)
+    a, b = np.divmod(native, n)
+    checked_projection(out, ids, sp, groups, native[groups[a] == groups[b]])
     # Recovery only combines intact sources. Their intersection with the
     # final root partition recovers the pre-join roots used by the model.
     _, prior = np.unique(groups.astype(np.int64) * n + candidates, return_inverse=True)
@@ -38,8 +52,6 @@ def project(root, prepared, score):
     if not np.all(np.isin(proposals[ARMS[1]], proposals[ARMS[0]])):
         raise ValueError("Unexpected non-nested proposals")
     # Neither arm uses the HMM winner vote, only the event, quartet and rate.
-    truth_keys = np.array(sorted(min(ids[a], ids[b])*n + max(ids[a], ids[b])
-                                 for a, b in truth["ortholog_pairs"]), np.int64)
     base = trial.summary(native, truth_keys)
     if any(score[k] != v for k, v in base.items() if k in ("tp", "fp", "fn")):
         raise ValueError("Different score from official simulation scorer")
@@ -86,7 +98,9 @@ def run(dest, index, sha):
     write(dest / "inputs.json", dict(job=os.environ["SLURM_JOB_ID"], cpus=cores,
           script=digest(__file__), inference=digest(sim_cli.__file__), build=str(build),
           model=digest(HERE / "relative_divergence.py"), contrast=digest(HERE / "simulate_divergence.py"),
-          manifest=sha, index=index))
+          events=digest(root_events.__file__), manifest=sha, index=index))
+    failure = sim_cli.sim.failure
+    sim_cli.sim.failure = lambda status, log: classify_failure(status, log, failure)
     clock = {}
     scores, attempts = [], []
     for row in rows[index::4]:
@@ -113,6 +127,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("index", type=int, choices=range(4))
     p.add_argument("sha")
-    p.add_argument("--run", default="R173")
+    p.add_argument("--run", default="R173b")
     args = p.parse_args()
     run(REC / f"results/{args.run}p{args.index}-stress", args.index, args.sha)
