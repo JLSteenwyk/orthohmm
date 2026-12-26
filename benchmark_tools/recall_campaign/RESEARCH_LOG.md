@@ -2733,3 +2733,75 @@ source to split only if all prior native calls remain. Require a
 cross-source attachment. Apply high-confidence, agreement across
 channels, HMM leader and alignment span filters. Reject contradictions,
 do not add implied transitive calls. Same R169 effect requirement.
+
+R243 submitted afterok OB 107563, Three 107564, QfO 107565.
+Frozen R138 selection and R139-160 checks unchanged.
+
+### R244 precision-constrained trade-offs (07:16 UTC)
+
+    python tradeoffs.py R244 241
+
+Retrospective, on exposed data only. Pin 77 screens available at this
+audit (including R241 but not the pending R231); drop superseded R195.
+Recalculate score deltas, F1, ties and reported means; different scopes
+do not compete. R244_sources digests the screens. R244_counts, envelopes
+and examples give strict Pareto boundaries (all ties counted, first
+witness by run and label), per endpoint and by mode. min_P_F1 is worst
+dP vs R135 on x and mean F1 on y conditional on no negative endpoint
+dF1 vs R135. Other axes P vs R. pass_all additionally checks against
+R002 and manuscript. No pooling Seq with Phy; QfO-only holds membership
+fixed by construction, not measured 5-endpoint performance. 'pre'
+uses the later R135 gate retrospectively, NOT to reselect. Counts are
+policies, not independent trials; same predictions and scores can recur.
+
+Of 6786 policies, 721 full Phy follow-ups, 599 different P/R vectors,
+171 pass P and F1 points, 14 also improve mean >=.002. Maximum .831819
+(R224 local_any_all) costs .010306 worst endpoint P. .828464 under
+the strict gate (four ties, R186 dual_0.75_any and derivatives), but
+additional simulation and transfer checks failed (R187c, R188, R191,
+R215-217). Of 258 full Seq, 178 distinct, 203 point-pass, 36 reach
+the effect gate; best .757445, transfer problem R199b. Pre-freeze 4114
+Phy tested, even unconstrained best .839224. R104 double_high passes
+retrospective screen but R103 exposes divergence risk. 201 local tests.
+
+### R245-247 prospective, without changing selection
+
+R245 combine the best point-passing non-negative R231 disjoint rule and
+R243 intact-root tree rule per domain, separately with the best safe
+R236 policy global_ok_H_paired. Select R231 and R243 by whole five F1
+mean vs R135 on exposed data alone; ties in alphabetical order. No
+per-endpoint choices. Consider only additive variants and a control.
+If no improving profile passes, record null outcome rather than mix
+opposed changes. Avoid shared-root proposals by priority, reject an
+entire losing connected block. Do not infer native pairs transitively.
+Check R169, time investment and simulations before any promotion.
+
+R246 asks whether the R223 compatible pairs that survive only on one
+specific root of a gene tree are risky. Calculate all edge root scores
+(duplications then losses under rooted species LCA, using R138 rule),
+and speciation support under (i) optimal including ties; (ii) within
+two losses given optimal duplications; (iii) every minimum-duplication
+edge; (iv) minimum combined cost +/- one additional event. Use existing
+R223 trees with repeated species, no dependence on benchmark labels.
+Record strict LCA and disjoint-taxa support separately, withhold
+unresolved nodes; do not confuse the fraction with a probability.
+Cross-check exact optimum against retained rooting. R247 requires prior
+compatibility plus explicit tree support and uses only non-transitive
+new calls for R135 intact source merges. Contrast HMM leaders and/or
+replication in distinct contexts, and strength of rooting requirement.
+Apply R169. R246-7 expected <1 GiB new storage (766 GiB free).
+
+### R227b-228 and R232-234 (07:18 UTC)
+
+Job 107520 completed within limit, as did the two other controls
+and R228. python weighted_report.py compared the independently
+issued old and new weighted libraries in R233_checked: 88,192 roots,
+41,871,233 columns. Same emissions byte for byte and all arrays
+including coverage, transition, consensus and effective count identical.
+OB 3 workers 1318.47 to 109.82 s, Three 3 workers 1750.02 to 144.28,
+QfO 4 workers 2660.35 to 265.77; 10.01 to 12.13x overall profile stage
+ratio on single paired inputs (jobs run concurrently under shared load,
+not end-to-end or replicated timing); max-process RSS ratios <1.003.
+App 777e13cbcdbef100aa91cbc42f03f69b67ee9f32 pushed and verified.
+Not used by the unweighted R138. Complete package and unit tests
+R234 previously recorded. R228 nomination done 107521-23; R229 ongoing.

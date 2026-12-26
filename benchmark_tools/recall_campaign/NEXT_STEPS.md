@@ -31,3 +31,7 @@ R237 verified. R228..231 submitted after R227b. OB verified R233 exact,
 await Three and QfO. R238-239 verified. R240-241 protocol in log.
 R240/241 negative. R242 107562/60/61, R243 prospectus in log.
 Three R233 exact. 199 research tests passed. Await QfO library.
+R243 afterok 107563-65. R244 done. R245-247 protocols in log.
+Latest CI 40 green, 12 queued/active 07:14 (b7f43073 now green).
+R227b R228 R233 verified. App 777e13cb fast optional weighted path
+pushed, no inference change in R138. R229 QfO live, R230 onward afterok.
