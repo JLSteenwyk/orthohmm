@@ -1615,3 +1615,47 @@ refer to original label new-* for frozen e5c44d89) and R178b_stages,
 which separates OrthoFinder cumulative milestones from OrthoHMM stage
 durations. One host, competing load strongly variable, no guaranteed
 time advantage attributed to a change without considering those records.
+
+### R181/R182: sparse species placement, 04:01 UTC
+
+Development failures only. R181 107374: even with *all* significant
+initial HMM hits, the taxon graph is disconnected in 7/11 cases.
+Single-copy families alone: 0/11 connected. Reciprocal cliques:
+3/11 connected, adding disjoint cliques to single-copy families: 1/11;
+minimum cut in each connected instance is just one independent source.
+No option clears the three-source criterion. These are marker diagnostics,
+not a change to the original success denominator.
+
+R182 107375: between distinct single-copy taxon components, bypass the
+prefilter and use the same bidirectional BLOSUM62/64-band HMM, both
+top normalized scores separated from second best by >=15%, length
+ratio >=0.75. All 154 original significant directed scores reproduced;
+630 significant of 7,371,130 possible directions. Strict: E<1e-4 both
+ways. Calibration sensitivity: maximum of both E values, test 10
+within-protein shuffles of one proteome (73261991, species index,
+draw) per species pair; largest threshold at which (null+1)/(10 x
+observed) <= .01 in each unordered component pair. Descriptive control,
+not FDR: permutations retain composition but not paralogy/architecture.
+Process strongest links first, at most one join per source family, no
+shared taxa. Across the 11 cases, strict 41 joins, 271 true and 0 false
+cross-component pairs within markers; calibrated 51 joins, 326 true and
+17 false. Only two cases satisfy the source gate for either; their strict
+markers contain 85 true and 0 false *bridge* pairs. Other pairs not
+included in these counts. Calibration fails its intended discrimination;
+do not use it. These are not new orthology predictions.
+
+    # PYTHONPATH: frozen01 before original new, then research and this directory
+    python marker_support.py R181-failed
+    python marker_null.py R182-failed     # 4 physical cores
+
+R183: on these two development cases only, use all strict admissible
+markers for inference instead of unconnected original markers. No use
+of reference trees or injection of new hits into orthology. Compare
+unrooted splits, distance, pair-level results vs matching Seq and
+bridge recall; report rooted split agreement separately, do not rescue
+the original failures retroactively. Require >=80% unrooted true splits
+per case before considering further work; no R138 changes. Check exact
+starting HMM and candidate SHA, input digests and equivalent settings.
+R179 paired_timing.py also ready for checking block receipts: validate
+resource traces, frozen commands, primary hits and raw upstream files;
+test within/across block agreement, exclude pilots and unmatched runs.

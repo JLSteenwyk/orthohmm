@@ -131,3 +131,7 @@ VGNC and TreeFam-A precision; reject before more expensive transfer.
 
 R170 add-on fails prespecified R174 stress gate: lower mean P
 under both turnover conditions. Keep R138 frozen without this add-on.
+
+R181: connected marker evidence too fragile (0/11 robust to removal
+of two independent sources). R182 calibrated shuffles: no gain in
+eligible cases vs strict but +17 false marker links. No default change.
