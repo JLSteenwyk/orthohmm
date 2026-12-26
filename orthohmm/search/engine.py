@@ -29,7 +29,7 @@ except Exception:  # CUDA build optional
     def is_cuda_available():
         return False
     batch_viterbi_cuda = None
-from .evalue import batch_estimate_evalues
+from .evalue import batch_estimate_evalues, multiple_database_evalues
 
 
 @dataclass
@@ -248,7 +248,8 @@ def search_species_pair_indexed(
 
 
 def _score_candidates(query_species, target_species, cand_ids, cand_offsets, sub_matrix,
-                      bg_freqs, lam, K, band_width, n_threads, *, use_gpu=None):
+                      bg_freqs, lam, K, band_width, n_threads, *, use_gpu=None,
+                      database_sizes=None):
     """Score a CSR list of candidates with the same calibration in both searches."""
     N_query = query_species.num_sequences
     if len(cand_ids) == 0:
@@ -286,12 +287,17 @@ def _score_candidates(query_species, target_species, cand_ids, cand_offsets, sub
         del pairs
 
     # Step 4: Compute E-values
-    db_total_residues = int(target_species.lengths.sum())
     query_lens_for_pairs = query_species.lengths[query_ids]
-    evalues = batch_estimate_evalues(
-        scores, query_lens_for_pairs,
-        db_total_residues, lam, K,
-    )
+    if database_sizes is None:
+        evalues = batch_estimate_evalues(
+            scores, query_lens_for_pairs, int(target_species.lengths.sum()), lam, K,
+        )
+    else:
+        if len(database_sizes) != target_species.num_sequences:
+            raise ValueError("Expected a database size per target")
+        evalues = multiple_database_evalues(
+            scores, query_lens_for_pairs, target_ids, database_sizes, lam, K,
+        )
 
     # Step 5: Geometric-mean length normalization divides each Viterbi raw score by
     # sqrt(L_q * L_t). This matches the bacterial-scaling driver and the

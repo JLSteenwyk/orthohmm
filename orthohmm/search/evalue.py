@@ -70,3 +70,12 @@ def batch_estimate_evalues(
                 * np.exp(-lam * float64(scores[i]))
             )
     return evalues
+
+
+@njit(cache=True)
+def multiple_database_evalues(scores, lengths, targets, residues, lam, K):
+    """Use the original proteome size even when scoring several taxa at once."""
+    out = np.empty(len(scores), np.float64)
+    for i in range(len(scores)):
+        out[i] = estimate_evalue(scores[i], lengths[i], residues[targets[i]], lam, K)
+    return out
