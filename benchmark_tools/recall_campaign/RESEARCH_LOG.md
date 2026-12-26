@@ -1226,3 +1226,68 @@ In VGNC 2,393/2,449 added Phy TP came from isolated copy recovery (zero
 new FP), vs 20/676 in Three. In TreeFam-A that channel contributes
 1,223 TP/72 FP while rooting adds 113/2 and removes 82/28. Not uniform
 precision preservation outside the aggregate endpoint estimands.
+
+## R149/150, R157, R166. Final locked simulations
+
+All ten final jobs returned zero, 280/280 CLI runs, 70 case pairs per
+mode. Initial HMM hit arrays and graph edges unchanged for every case.
+All 14 mean condition F1 changes positive. No case removed or retried.
+Use R150_conditions for per-condition uncertainty. For the overall mean
+of paired case-level contrasts, R166 resamples ten independent seed IDs
+with all seven conditions jointly (20,000 draws, RNG seed 61125).
+Descriptive intervals, not confidence in universal noninferiority:
+
+- Seq dP +.002128, dR +.031278 [.023014,.039395], dF1 +.025104
+  [.017307,.032227]. 6,021 added TP, 49 FP, no losses.
+- Phy dP +.000107 [-.000269,.000407], dR +.024813 [.019594,.030524],
+  dF1 +.018881 [.014142,.023475]. 4,779 added TP, 42 FP; removed
+  62 TP and 35 FP by root changes. dP negative in three seed averages.
+  Divergent condition dP -.002007, dR +.076793, dF1 +.060492.
+  Excluding any one seed (analysis only) leaves positive mean dP and
+  dF1 >= .017725 across remaining conditions/seeds.
+- R157 (107340): 32/42 newly introduced Phy errors and 32/49 Seq errors
+  in divergent seed 73261205 family 73 with duplication before the first
+  speciation, no losses. Recovery0000022/23 each join disjoint four-gene
+  fragments carrying different ancestral copies. This is a genuine error
+  even with complete species occupancy. See R166_concentration; the case
+  is retained in all summary estimates. Do not tune on this example.
+- R152 two-condition, five-seed larger panel independently summarized,
+  not pooled with final. In particular Seq dR -.003543 [-.006871,-.000491].
+  A universal recall or precision claim would not be justified.
+
+    python other_reports.py R157 history --datasets final
+    python confirmation_summary.py
+
+## R163. Software verification
+
+R138 CPU build first on PYTHONPATH, followed by the audited native
+Leiden build and application test helpers, pytest-cov and coverage 7.16.2
+in isolated REC/testdeps; same environment as R106. 6 physical CPUs for
+unit and integration, 2 for NOJIT. Jobs 107332/336/341. See R163_tests
+for JUnit and report digests and pytest times. CI threshold 85%.
+2614 unit passes (optional CUDA and archival receipts unavailable), 23
+integration passes, 45 additional NOJIT passes. Unit ran several source
+modules via test fixtures as well as the frozen copies. Count statement
+union only after SHA and line-spec equivalence (42 Python files); raw unit
+report has 84 aliases. No modules omitted. 88.53% standard, 92.16% with
+the separate fallback execution. Slurm CPU/RSS accounting unavailable
+for these test-only jobs. R163 is not a timing panel.
+
+    # from REC, STAGE = unit, int or py; TARGET = unit, integration or unit
+    # for py only, set NUMBA_DISABLE_JIT=1 and add:
+    # -k "family_recovery or secondary_search or recovery_evidence or recovery_pipeline"
+    COVERAGE_FILE=$REC/.coverage-r163$STAGE python -m pytest --import-mode=importlib --disable-warnings -p no:cacheprovider -q --tb=short -rs --junitxml=$REC/r163$STAGE.xml $orthohmm-application/tests/$TARGET --cov --cov-config=$orthohmm-application/.coveragerc --cov-report=json:$REC/r163$STAGE.coverage.json --cov-report=term:skip-covered
+    python coverage_audit.py
+
+## R165. Whole-path feasibility
+
+107337-39. Require at least one simple path where the entire set of source
+families occupies distinct taxa and total size <=200. Each edge from
+unfiltered proposals. Truncate at 200,000 neighbor visits per group pair;
+keep undecided paths as possible (253 VGNC and 952 TreeFam-A relationships).
+Relative to R161, rule out 9 OB, 1 VGNC, 2 Swiss and 102 TF additional
+positives. Optimistic mean .862295, still permits mutually incompatible
+decisions across paths. Not a feasibility claim or a reported F1 score.
+
+    python compatible_paths.py $d R165-$d
+    python other_reports.py R165 paths

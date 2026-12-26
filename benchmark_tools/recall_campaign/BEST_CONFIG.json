@@ -15,7 +15,8 @@
     ],
     "recheck_sha256": "86ef162932d9c00e136d21e39b1608f135e0c6f4ef717e0c5351fd63182d9c4b",
     "freeze_sha256": "912df5cb4d4bf34f69f21016811f998a4ee51a1a4e03629fa8c0c4539b4de204",
-    "freeze_protocol": "31c3aa128a56f9acc4f6bc96156f9b958326f494"
+    "freeze_protocol": "31c3aa128a56f9acc4f6bc96156f9b958326f494",
+    "reserved_simulations": "R150 (70 case pairs per mode); R152 (10 per mode)"
   },
   "app": "e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb",
   "research_parent": "44d8e6f5b29ffd4018b5fb1b822b5ee12ddce004",
@@ -66,7 +67,8 @@
     "R108 development-exposed; R137 recheck only. Final runs started after freeze; no further tuning.",
     "R134-selected before recheck, exploratory R108 not counted as confirmation.",
     "35/35 recheck completed; two seed-level P declines. No promotion. Caution on generalization.",
-    "R152 16-taxon F1 gates pass. Sequence core splits improve precision but can remove true pairs."
+    "R152 16-taxon F1 gates pass. Sequence core splits improve precision but can remove true pairs.",
+    "R150 passed all per-condition F1 gates. Phy divergent dP -0.002007, 32 new errors from one family. R162: historical OB validation-half precision lower both arms. No promotion."
   ],
   "additional_large_seeds": [
     73261301,
