@@ -323,3 +323,8 @@ R407 alone: 6/120 protected, gain <=.000906. Broadest recall gains
 lose OB, VGNC and TreeFam-A precision. Test complementarity only.
 R179 offline generic block collector failed (duplicate dataset);
 rerun verified with block-aware summary. No timed run was discarded.
+R408 (0:unanimous:all) +.003377 mean but R411 native P falls on
+7/8 rates and taxon counts, 5/8 intervals entirely below zero. Do
+not confuse 17,034/0 added ancestral relationships with native
+ortholog calls (12,268/798). R413 C and D both mix duplicated tracks.
+No tuning or re-selection on those transfers.

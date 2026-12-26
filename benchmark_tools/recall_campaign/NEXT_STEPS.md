@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 15:43 UTC
+Updated 2026-12-26 15:59 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -27,8 +27,10 @@ Updated 2026-12-26 15:43 UTC
   TreeFam-A. R392b unresolved branches exact in prior seven.
   No R397.
 - R400..407 single-copy, duplicate-aware and weak-edge resolution:
-  0/354 advance. R408 test complementarity of R407 and guarded
-  R396, R402, no refitting. Read through 15:43 UTC.
+  0/354 advance. R408 +.00337747 rejected R411. R409 replay
+  exact, 48/48 exposed transfer. All 798 FP different tracks R413.
+- R414 mask 108601 eligible. Next R415 FastTree, R416 diagnostic.
+  Read through 16:00. 512 GiB available. Next ID R417.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and

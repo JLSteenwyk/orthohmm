@@ -5782,3 +5782,117 @@ recovery/baseline wall ratios 4 Seq 1.140 Phy 1.126; 8 .977 .949;
 the stage-level times, not assumed intrinsic because of host load.
 Ratio files R179_* will be extended only after complete B and C
 audits. B01 started 15:38:55 UTC. 460 tests passing before push.
+### R408 prospective | 15:43 UTC
+
+Compare additive complementarity in the same 1,533 source parents.
+H = R402 balanced:local:either:all. C = R396 calibrated_mutual_1
+only (no change to validation selection), with optional veto by
+R406 weak90_d1, either unanimous or strict agreement; unguarded C
+negative control, not eligible. D = R407 weak90_d1:strict:novel:4.
+Join H then C evaluated against the original R135 calls, one copy
+per taxon. D last under cap four, either unrestricted or restricted
+to groups not touched by the first step. All new calls explicit.
+Replay H, C and D in isolation, require exact prior score agreement,
+preserve baseline groups. Among combinations (at least two arms)
+meeting R169+ nominate the largest five-score mean and prefer fewer
+components then stricter prior protection in ties; require successful
+transfer before any consideration. No cut selection from holdouts.
+### R408 nomination and R409..411 gates | 15:47 UTC
+
+R408 108580..582, replayed all three previous solo baselines,
+22 screens, 13 protect, nine exceed .002 incl two ineligible
+open controls. The fixed nomination **0:unanimous:all** excludes H.
++176/0 VGNC, +510/19 TF-A, +35/0 Three; zero score change OB
+and Swiss. Mean .827481, mean rank 4.7; relative changes vs R135
++.00337747, -.3. Not an unbiased estimate or a release. Freeze
+one C plus D rule. Admit only R396 probability >= .97 and unique
+reciprocal per taxon (including prior calls as occupied) with
+R406 weak90_d1 unanimous support; combine with strict novel
+R406 calls as already specified for R408, cap four. No refitting
+or adapting the C decision to the screen. C retains the *legacy*
+FastTree support features as in simulation calibration, whereas D
+and the unanimous veto use raw unrooted split supports. Reproduce
+via complement.py D R408-D, followup.py R408.
+
+R409 before transfer: rebuild the two rankings from R010, R036,
+R350ctl original files, R400-equivalent HMM data and R393 fixed
+model. Require exact extra calls and merged groups vs screen replay.
+R410 conditional: R371 all 24 WAG, R367b all 24 LG+G4, using
+actual R138 groups and the inferred guide on every successful case,
+only inferred isolated parents (never oracle loci); identical paired
+histories within model and size. Development only: WAG contains
+R393 training and validation histories; LG was already exposed to
+other rules. Inactivity and unscored cases must be logged. R411
+independent labels, ancestral and native endpoints; same 20k
+seed intervals and point gates for every size x rate with at least
+4 complete paired histories and >=2 activated seeds per size.
+If this fails, do not select another R408 alternative on these
+data, or call this a transfer success. Otherwise new unexposed
+histories and YGOB required to reopen production. Unseen final
+R169+ confirmation seeds remain reserved.
+R409 matched every ordering and predicted assignment. 3,540/7,348/
+102,231 additional calls on OB, Three and QfO. 117/994/346 active
+trees. R410 108589 + 108591..595. R412 assess unit-level
+uncertainty (20k per eligible endpoint, no IID pair resampling),
+weighting, leave-one-taxon influence and connected VGNC labels at the
+fixed R408 nominee even if transfer fails. Diagnostic only.
+R410 all 48 completed. R411 108599 verifying every projected case.
+R412 108596..598 confirmed all R408 nominee scores via a full
+union. Recall positive in all VGNC (4), TF-A (15), Three (12)
+taxon omissions. Two TF-A omissions have negative dP (minimum
+-.000263); 122 of 16,836 VGNC connected units changed, no one-unit
+deletion reverses P or R. Only 6 of 255 BUSCO groups changed:
+F1 +.002730, family interval [.000385,.005796]. No changed
+families for OB/SwissTrees. R413 fixed attribution only.
+R413 108600 direct readback: C 12,078 TP / 403 FP, D 190 TP /
+395 FP. Different post-duplication tracks explain all 798 FP.
+LG+G4 C 2649/191 vs D 49/146; see exposed calibration fit vs
+threshold subsets in R413_attribution.tsv. This is conditional
+precision of *added* pairs, not the whole predictions. No
+R408 arm reselection. R412_connected from R412-qfo/connected.tsv
+verified against R412_jobs and source files.
+
+### R414..416 prospective | 15:57 UTC
+
+R388 diagnostics include saturated distances and alignments where
+most sequences have >50% gaps. Test whether alignment columns,
+rather than changing the tree builder, are an actionable cause.
+Use installed ClipKIT 2.11.4 smart-gap, amino acid mode with its
+standard gaps (Steenwyk et al. 2020,
+https://pubmed.ncbi.nlm.nih.gov/33264284/); do not assume trimming
+is beneficial (Tan et al. 2015,
+https://pubmed.ncbi.nlm.nih.gov/26031838/). Smoke test on first
+alignment confirmed API returns 267/398 columns; no inference.
+R414 compare gap load and projected reach of changed parents in
+R387 design, with no outcome-based masks or MSA changes within
+families. At least 20 retained columns and 10 informative residues
+per sequence for action; otherwise retain the original tree.
+R415 conditional if >=1% cells removed and >=.010 opportunity
+in summed endpoint F1. Retain original input order and identifiers,
+FastTree LG, and same guide/root procedure. Validate original calls
+and confidence. R416: explicit paired additions, intersections,
+unions and vetoes analogous to R390. Not a whole endpoint method
+or a release. <2 GiB new scratch. 512 GiB free.
+R411 108599: all 48 eligible, 6/6 pairs per size, activated
+6/2/6/5 seeds at n=16/20/48/56. 12,268 added true / 798 false
+native calls; 17,034/0 ancestral memberships. Mean dR and dF
+positive in all eight native strata (.000538..004923 recall).
+Native precision down in seven of eight, paired descriptive upper
+bound strictly negative in five of eight. Every size fails,
+even though the overall empirical development rule was promising.
+R408 rejected. Do not run any new YGOB or reserve check on it.
+
+    python complement_replay.py D R409-D
+    python complement_transfer.py R410-pI I              # I=0..5, 2p
+    python complement_audit.py R411-transfer R410
+    python complement_effect.py D R412-D
+    python complement_errors.py R413-transfer
+
+R414 108601 submitted. Collect mask, bounds. Check proceed before R415.
+R414: all 346 aligned families pass, another 36 have no trees and
+stay bypasses. 70,533/74,077 aligned sequences have >50% gap or
+ambiguous characters. Relative to the FAMSA inputs 30,555,381 of
+133,748,726 cells removed (22.845%); 565 VGNC and 8,603 TF-A
+positive opportunities. Proceed. Run gap_trial.py R414-qfo
+(e5c 1p). Stored untrimmed family process wall sum 18,550.43 s
+including alignment; not a matched FastTree timing.
