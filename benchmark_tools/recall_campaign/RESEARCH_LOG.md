@@ -7837,3 +7837,154 @@ continue, no changes to evidence or gate.
     python global_flow.py d R524a-d native
     python global_flow.py d R524b-d conditional
     python global_capacity.py d R525-d
+### 21:07 UTC. R526-529 paired whole-root challenge, prospective
+
+R516 Three 108984: of 884 comparator-exclusive BUSCO true pairs,
+843 outside original candidates, 858 retained on comparator trees
+and guide, 842 with HMM guide. F1 .980800/.979598, 0 scored FP,
+conditional only. R525 OB 108981 global MCL raw HMM graph adds 627
+TP opportunities, conditional graph 441; merely keeping whole R135
+groups contained brings these down to 79/68. Consensus provides 269.
+These are not predictions. R528 will not feed either OF or MCL results
+into a method. R525's broad partitions are expensive to re-infer and
+slice through many current roots. Instead test focused realignment.
+
+R526 distinct from R084 (one strongest external hit, below-root
+overlap graft only), R169 (transfer of outgroup calls), R218 (within
+shattered parents), R349 (restore mixed parent) and R524: challenge
+pairs of *entire* R135 roots even if partial overlap in taxa and
+even if they never shared a parent, with the same primary Viterbi
+hit database before and after calibration. Each gene votes by target
+species for a leading external root when unique and agreed under
+both score systems. Weight by score relative to best hit to that
+species under both; normalize for number of target taxa with
+external hits per protein, and group size. An exact external tie
+across roots abstains. Do not use reference annotations, MCL,
+species names or labels. Require both directional supports.
+Nominate disjoint pairs via (D) reciprocal highest directional vote
+or (S) reciprocal maximum geometric mean of directional votes.
+Use both layers independently; one hypothesis per root per layer.
+Sole paired eligibility bound <=250 proteins combined. Assess
+reciprocity before any biological or eligibility filtering.
+
+R527 bound incremental score for contact across both roots with
+perfect precision and all prior assignments protected; report
+worst-case contamination if all pairs co-assigned. R528 require
+optimistic five-way F1 gain >=.002 and coverage in at least two
+datasets for each layer. Test affordable shared subset before
+large computations. Focus on ambiguous duplications, so require
+taxon overlap, >=2 taxa together, and >=2 genes voting on at least
+one side. Also enumerate a stricter panel with at least half the
+members voting per side and at least one perfect competitor
+(non-weaker than all other hits, including internal) per side.
+Use FAMSA and FastTree -lg under actual R138 guide and both root
+procedures, align each distinct joint family once. No new membership
+unless joint tree places both entire sources in one root; no new
+native calls by closure; retain original calls and count conflicts.
+R529 consider support, internal pair concordance and agreement of
+both rootings. R169 and out-of-sample requirements unchanged.
+R526..527 <=2 GiB new receipts and arrays; 464 GiB free. If
+tree phase indicated, estimate its costs prospectively.
+
+R526..7 verified. In the challenge stratum maximal possible mean F1
+benefits over R135 for D and S are +.00840 and +.00936 (both
++.00651). Both stricter layers still have >.0055 ceilings. D closure
+adds 1562 TP /15826 FP in OB, 25/6664 VGNC; S adds 1212/13987 OB
+and 64/7334 VGNC. No use of unfiltered closure. R528a: 32 equal
+count strata by (gene count * total residues) separately inside
+and outside strict per dataset; median of each bin, 192 challenges
+in total, no reference selection. Estimate strata cost with
+weighted wall times and check max RAM, disk. Retain pilot calls
+as separate inputs (complement only in R528b). Disk free 454 GiB.
+Analyze D, S and intersection independently at challenge and strict.
+Require both versions to put all genes in one root. Compare new
+cross calls (1) guided R138, (2) both resolutions, (3) high in
+both. Compare no within-root gate to all pre-existing pairs
+recovered in both resolutions; retain all initial assignments in
+all cases. Always assess group benchmarks on intact new groups,
+not on pair subset. R169 controls including effect and simulation
+validation still apply. OF guide QfO R515 started 20:36 with
+02:40 limit; 108943 R517 QfO pending canceled before start,
+replaced with 108991 six hours for long-tailed families (7873
+genes cost ~2095 CPU s and ~18 GiB in the reference arm alone).
+
+21:21 UTC, R528a verified on OB 108992, Three 108993. Of 64
+challenges each, 42/58 unite, but only 19/26 preserve all old
+native calls under both procedures. Estimated total 7636/10008
+single-worker family wall s incl both roots, not a CLI timing.
+Pilot storage <6 MiB each, projected together <1 GiB, free 453 GiB.
+For research this is justified to quantify the upper to realized
+conversion; would have to investigate the >10% burden before use,
+and inference for a single proposed rule would require fewer trees
+than this entire panel. R528b advance OB & Three with four workers
+each, R529 after both shards within each dataset. QfO independent
+budget after pilot. R529 via same additive scorer as R169. No
+increase in confidence by closure. Research tests 646 passed.
+
+### R530..531. Recovery mechanism, 21:23 UTC
+
+R519 verified 52,999 gene trees per rooting. R520a QfO has begun.
+R528b OB/Three running. The existing development screen and fresh
+identity checks establish combined gains but do not apportion
+effects among interacting modules on common input. R530 explanatory
+factorial (not selecting or changing a feature). Use the verified
+frozen primary hits with and without the R053 missing-species Viterbi
+hits (H). Keep the R138 inference rules, but independently enable
+complementary intact family joins (C) and single-copy restoration (I);
+then in Seq enable reciprocal-core separation (S) or in Phy vary
+within-family root choice (M: protected midpoint vs reference).
+Within-family results may only differ for calls where membership is
+invariant; do not add closure inside a tree. Full must match R135
+exactly, none must match R002. Report all 16 combinations per mode
+at each endpoint, groups and pairs, raw differences and stage
+counts. Compare adding each module last with the mean contribution
+over all 24 orders; require sum to equal observed changes in all
+scores. No causal interpretation for individual families, no claim
+of a runtime effect of toggling cached evidence. R531 verify from
+independent score tables. No validation or confirmation set. <1 GiB
+new output at 453 GiB free.
+
+21:25 UTC. QfO R528a 108994 completed. Of 64 families 60 join, 16
+retain internal calls by both schemes. 36,339 single-worker family
+s estimated (8.9% of R139 CPU as a rough diagnostic, excluding
+nominations), 7.5 MiB observed suggests <1 GiB extrapolation.
+Advance remaining QfO 6,418 with 8 workers. Whole R528b/529
+expected <3 GiB. R530 intervention isolation tests passed.
+
+### R530..531. 21:28 UTC
+
+R530 109001..109003. Both true endpoints and native sets verified.
+R531 checks both limits against the independent R492 CLI audit;
+160 observations, 24 orders per measure, telescoping checked. Contributions
+in F1 percentage points averaged across orders (not standalone gains):
+
+    module                                      Seq      Phy
+    H extra taxon-targeted HMM search          +0.2383  +0.2754
+    C complementary intact joins               +2.3280  +1.2410
+    I restore single-copy components           +2.1306  +1.6751
+    S separate Seq cores                       +0.6748       NA
+    M within-root protected midpoint                NA  -0.0289
+    total                                      +5.3717  +3.1626
+
+I accounts for +9.998 VGNC recall points (Phy). C contributes
++7.073 Three recall, H +1.850. Without M, Phy TreeFam-A precision
+.9583876 vs .9593314, violating the point gate. M adds .323229
+SwissTrees precision points and costs .58078 recall there when
+applied last. It is not a general precision-recall improvement.
+Incremental removal of H costs .4747 Seq and .5497 Phy F1 points;
+on its own H is evidence only and has no measurable change. No
+module selection. Negative contributions are retained.
+
+    python challenge_roots.py D R526-D
+    python root_capacity.py D R527-D
+    python root_challenge_trees.py D R528a-D pilot
+    python root_challenge_trees.py D R528b-D rest
+    python screen_root_challenge.py D R529-D
+    python followup.py R529
+    python recovery_factorial.py D R530-D
+    python other_reports.py R530 scores
+    python factorial_summary.py
+
+Use R138 env, D=ob/three/qfo, followup after all three. R528b and
+R529 active or pending. R526/R527/R528a/b reports with other_reports
+census, bounds, counts. Full research suite 649 pass. R179 C active.
