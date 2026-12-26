@@ -121,13 +121,13 @@ def _single_copy(sp, x, y, order, dense):
                     overlap = True
                     break
                 if dense:
-                    key = min(p, q) * len(sp) + max(p, q)
+                    key = np.int64(min(p, q)) * len(sp) + max(p, q)
                     k = np.searchsorted(keys, key)
                     if k < len(keys) and keys[k] == key:
                         support += 1
                 q = nxt[q]
             p = nxt[p]
-        if overlap or (dense and 2 * support < size[a] * size[b]):
+        if overlap or (dense and 2 * support < np.int64(size[a]) * size[b]):
             continue
         if size[a] < size[b] or (size[a] == size[b] and a > b):
             a, b = b, a

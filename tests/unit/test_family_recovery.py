@@ -40,6 +40,19 @@ def test_no_evidence_no_changes(taxa):
     assert not copies.any()
 
 
+def test_large_gene_ids_with_and_without_jit():
+    sp = np.zeros(70000, np.int32)
+    sp[-1] = 1
+    x = np.array([69998], np.int32)
+    y = np.array([69999], np.int32)
+    fallback = getattr(rec._single_copy, "py_func", rec._single_copy)
+    for function in (fallback, rec._single_copy):
+        with np.errstate(over="raise"):
+            groups, recovered = function(sp, x, y, np.array([0]), True)
+        assert groups[-2:].tolist() == [69998, 69998]
+        assert recovered.sum() == 2
+
+
 def test_incomplete_families_tie_at_upper_median():
     groups = np.array([0] * 4 + [1] * 5 + [2], np.int32)
     sp = np.array([0, 0, 0, 1, 0, 0, 1, 1, 2, 2], np.int32)
