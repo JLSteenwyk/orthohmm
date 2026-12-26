@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 14:55 UTC
+Updated 2026-12-26 15:01 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -28,7 +28,7 @@ Updated 2026-12-26 14:55 UTC
   before R388. likelihood_reconcile.py expects e5c for R389;
   likelihood_score.py frozen01 R390. Preserve raw trees and
   pilot-inclusive design. R391 108481..492 calibration_trees.py,
-  3 concurrent x3 cores. R392..397 14:53 protocol, no tuning
+  3 concurrent x3 cores. R392b fix polytomies, R393..397 14:53 protocol, no tuning
   allowed on R367/R382 or YGOB or real labels. 526 GiB free.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,

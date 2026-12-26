@@ -1,0 +1,6 @@
+job	wall_s	cpu_s	max_process_kib	sha	exit	error
+108500	8.64	8.29	419628	99382fc71199dcf12ec00436913a8528f83a2e37d1d9e7662e3a0e35ded77f88	1	ValueError: Expected binary gene tree
+108501	8.17	8.15	421336	b367edf005ab89f3452456883e5c108c73d2bd23d2b58cf1110a50fe5b6f4a34	1	ValueError: Expected binary gene tree
+108502	7.78	7.77	413656	6c707f90316eb3d83676f86302cf22c3d958356ba1f5644911b29904b325f43a	1	ValueError: Expected binary gene tree
+108503	10.03	10.01	425652	3afaaf7352f307925916da80a5cd8217e83d473d06baaa7236cfeabedf573251	1	ValueError: Expected binary gene tree
+108505	10.96	10.91	410912	c9f8f202f96837d8b6195251a9a176003bb3d5f05bda01beddbc513c5baeff88	1	ValueError: Expected binary gene tree

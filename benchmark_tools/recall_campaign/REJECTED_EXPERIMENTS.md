@@ -302,3 +302,8 @@ for retained recall. All 35 strict refusals produced calls but at
 ordinary turnover dR vs Seq -0.02261 (32), -0.01796 (64); no release.
 R378 dense conflict ranking is for diagnosis only. None of the
 288 policies protected precision in every individual history.
+R385: R379 strong in 92 completed simulation cases, fails
+transfer. 915/168 yeast pillar co-memberships, PPV .844875;
+dP -.000185485 relative to R138, paired interval negative.
+R392 partial processing failure, not evidence about confidence:
+unresolved branches cannot be silently bifurcated. Retain runs.

@@ -1,0 +1,5 @@
+dataset	taxa	endpoint	attempted	complete	pairs	tp	fp	precision_of_additions	changes	negative	preserves	passed
+transfer	12	native	60	52	22	9922	35	0.9964848850055238	24	1	True	True
+transfer	12	ancestral	60	52	22	10069	0	1.0	24	0	True	True
+transfer	20	native	60	40	12	14290	40	0.9972086531751571	18	0	True	True
+transfer	20	ancestral	60	40	12	14463	0	1.0	18	0	True	True

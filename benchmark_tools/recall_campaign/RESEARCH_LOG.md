@@ -5471,3 +5471,48 @@ These new studies do not change the R138 label, CLI or frozen comparisons.
 
     python likelihood.py R387-qfo qfo                       # e5c, 6p
     python calibration_trees.py R391-xNpI N I               # frozen01, 3p
+
+### 2026-12-26 14:58 UTC - R384 gate review, prior to R385
+
+108429..440; independent R384 108442, receipt be22ac133c3cf2069d5ff47bce8bcb45f4a904e37843163001a4b64ea812e95e.
+120 shuffled input challenges, 92/120 complete at R138 (52 and
+40 of 60; 22 and 12 complete pairs). 21 marker connectivity and
+7 eligibility failures. Counts for 12,20 ordinary 30,28; divergent
+22,12. R382 attempts includes every one. R384 validated upstream
+and each sparse placement. Native +24,212 TP/75 FP; all 75 were
+different-copy calls, not joins of distinct ancestors, in 13 error
+groups over 11 histories. No false ancestral memberships among
+24,532 new. A single negative precision delta (divergent 73263608)
+-.00124117: one erroneous join contributes all 18 FP, 405 other new
+links correct across 19 total joins; dR+.05058, dF+.03008 and no
+erroneous ancestral co-memberships. Retain this case at full weight.
+Four gates pass. Native divergent-turnover dR +.059612 / +.049433,
+dP +.001074 / +.001277; ordinary dR+.000294 / +.001078, dP
++.00000826 / +.00005285. This is conditional coverage, not 120
+successful inferences. No alternatives or thresholds substituted.
+R385 eligible for one YGOB replication, group co-membership. No
+default if below original P, no advance if below R138 P/R/F.
+Estimated scratch 0.6 GiB; 523 GiB free.
+
+    python transfer_yeast.py R385 R385-ygob R384_VERIFIED_SHA256  # 4p
+
+### 2026-12-26 15:01 UTC - R385 rejects R379 despite conditional simulation gains
+
+R385 108506, 16 taxa, 83,404 input genes, shared 10,250
+pillar evaluation as R158. 104 joins, +1,081 explicit native
+calls (not scored as curated yeast pairs). In projection +915/168
+TP/FP, marginal PPV .844875. Versus R138 recovery: P .943496
+to .943311, dP -.000185485 (-.000313324,-.000080824); dR
++.00153243, dF +.00070567. Versus original P -.00086994.
+20,000 paired pillar resamples. Fewer fragmented pillars
+1267 to 1240 but not sufficient for transfer. Reject. No
+tuning on these pillar labels, no app or manuscript changes.
+
+R391 108481..492. R392 108493/108495..505 initial reader assumed
+binary branches. Some alignments produce internal multifurcations,
+observed k=3..13. Successful R392 results are retained for identity
+checking, not as a substitute subset. Preregister R392b re-read of
+all 12 seed pairs. Use all incident children in each event, same
+MRCA logic as production reconciliation. Any overlap still excludes
+the event. Require feature, key, parent and truth array equality
+for every initially completed case; no arbitrary binary resolution.
