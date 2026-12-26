@@ -9,7 +9,8 @@ from common import HERE,REC,digest
 
 TAXA = 40
 FIRST = 73262501
-ROOT = REC/"simulation/complete_stress"
+# Zombi substitutes "complete" in the entire path, not only the tree name.
+ROOT = REC/"simulation/copy40"
 CHOICE = "bridge_complete"
 POLICY = ("complete_panel.py","complete_bridge.py","complete_stress.py","marker_panel.py",
           "parallel_support.py","lineage_votes.py","screen_signed.py","backbone.py",

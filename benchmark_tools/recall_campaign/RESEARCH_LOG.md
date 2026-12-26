@@ -4146,3 +4146,84 @@ R317 conditional only. ~685 GiB free at lock, budget 5 GiB. No
 scientific results reused from other histories or offsetting gates.
 
     python complete_panel.py  # Zombi environment
+
+### R316 path issue, R316p replay and R318/319 design | 11:24 UTC
+
+107867 failed in Zombi S: its internal path substitution also
+changed the parent directory complete_stress to pruned_stress.
+No hypothesis or seed change; failed work retained. 107869 new
+path copy40 with same generation parameters and registered seeds.
+Replay 107872 compares the actual serialized production partition
+vs. component-order reconstruction and explicit sets of cross-taxon
+pairs. All 40 comparisons across R265 match, including exact R315
+partitions, added and removed pairs. No retuning. Conditional analysis
+R316 must pass all replay checks. No averaging across incomplete cases.
+
+    python complete_transfer.py pilot
+    python other_reports.py R316p checks --datasets pilot
+
+R318: Is there informative evidence of a duplication **older** than
+the putative speciation? Unlike R014 (leader opposition), R029 (any
+third species), R235 (new tree proposals only) and R269 (incomplete
+species-split rectangles), restrict to taxa t outside LCA(a,b) on
+the unchanged inferred tree and look for a second copy with its own
+reciprocal cross-species match. For a,b identify reciprocal x in
+outgroup taxon t for a, y in t for b. If x=y, it supports the track.
+If distinct, test x<->b' and/or y<->a' reciprocals (at least three
+mutual edges to declare a double track). Count distinct occupied
+attachment nodes along the outgroup path; never equate repeated
+taxa within a clade with independent roots. Ties, missing outgroups,
+and unobserved alternatives are not opposition. Compare within-group
+or within-parent free-copy reciprocal candidates, plus previously
+inferred native pairs. Record TP, FP, unknowns, possible ceiling
+separately for each family-weighted endpoint, and track all prior
+calls. Do not hardcode any family, taxon, condition, or benchmark.
+
+R319 conditional: paired adjustments with fixed commitments. Assess
+gains and harms separately, require nonnegative point P, R and F1 on
+each native endpoint, full R169 improvement for advance, no ambiguous
+cross-family joins. Focus on the two hypotheses: two distinct tracks
+(a,b) at one or more attachment nodes veto a prediction, and shared
+outgroup corroboration permits recovering missing calls to reciprocal
+copies. Compare mild (unique) vs strong (5% margin), one vs two distinct
+attachment nodes. Require no supporting node for a veto and no opposing
+track for a repair. Record paired loss risk even if compensated. Test
+contribution first on QfO; runs here explicitly developmental; no rank
+based on an incomplete substitution. Stronger evidence of performance
+must clear independent validation. <2 GiB new storage, <24 GiB RAM.
+
+### R311/312 measured; R313 transfer | 11:30 UTC
+
+107844: 78 matched observations. 107850 88 policies per mode;
+50 Seq pass the four development strata and +.02 affected recall
+in censored divergent. all_general_base_best 602 TP added, 0 FP,
+543 incident on censored proteins, +.04235 mean affected recall.
+All 88 Phy fail. E.g. disjoint_general_base_best adds 1032 TP, 3 FP
+in censored divergent and loses .000127 P. Only two controls protect
+all strata, best affected dR +.00929. No Phy rerun, no loosening.
+R312-dev/scores.tsv 6864 rows retained locally under file checksum.
+R313 (107880..82) R233-verified weighted library on **Seq** R135
+groups. Rebuild all cross-species pairs from group file by official
+protocol (no native list saved in sequence-only archive). Test every
+passing Seq rule. Do not choose on simulation effects after transfer.
+Exact benchmark scoring, trace evidence, all timing stages and
+resources separate from the production timing panel. ~654 GiB free.
+328 tests with frozen01 plus new R316b test; R313 profile/closure
+integration also tested using weight01. R318 107885 QfO.
+
+    python other_reports.py R311 counts --datasets dev
+    python other_reports.py R312 screen summary --datasets dev
+    python terminal_real.py D R313-D  # weight01
+    python track_evidence.py qfo R318-qfo
+    python complete_transfer.py INDEX TARGET_SHA  # frozen01, 4 cores
+    python complete_review.py R316b-stress TARGET_SHA
+R318 107885, 11:31 UTC: reconstruct 6852974 native, 255079
+within-root missing reciprocal and 39808 free-copy offers. At
+unique reciprocal margin a single outgroup node without opposition
+supports 248/0 VGNC, 1/5 SwissTrees, 293/54 TF TP/FP within and
+105/0, 0/0, 43/6 free-copy. Native single-node opposition labels
+71/2 VGNC, 84/0 SwissTrees, 463/34 TF. Complete parallelism cuts
+this to 9/2, 12/0, 67/6: no direct safe veto. R319 assess locked
+two and one node, each side paired (include repair-only and
+veto-only), full and partial opposition. Tally an explicit perfect
+screen ceiling retaining every TP. No production changes.

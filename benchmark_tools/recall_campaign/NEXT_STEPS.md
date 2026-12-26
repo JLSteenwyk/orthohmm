@@ -48,3 +48,8 @@ and R291. R291b 107822 pending after all shards. No claims from replay.
 R311 107844 and R312 107850 live. R314/315 pass; R316a locked.
 Confirm R314 on 40-taxon hidden stress cases prior to conditional
 R317. R143/R160, R179A, R291b pending. R138 frozen.
+R311/2 done, R313 Seq-only 107880..2; followup.report mode seq.
+R318 107885. R316a generation failed path, R316ar 107869 new
+copy40 directory same seeds; R316p checks done. When verified run
+R316 four shards, R316b, conditional R317. Watch 107317, 107322,
+R291b 107822 and R179A serial timings. No production change.

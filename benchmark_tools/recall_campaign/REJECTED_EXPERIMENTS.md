@@ -255,3 +255,5 @@ R308: species-compatible partner exchange even at credit-maximizing
 per-family assignments has insufficient opportunity (<+.00038 mean).
 R286: nested branch placements supported by re-estimating actual
 trees still lose precision and mean F1 in all twelve policies.
+R312 Phy: no terminal rescue meeting +.02 affected recall and
+nonnegative precision in all four conditions. Do not transfer.
