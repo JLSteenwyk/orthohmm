@@ -236,3 +236,7 @@ models can also lose F1. R245 has no new eligible profile-tree arm.
 R245 repeats WP only. R261: negligible improvement. R282: no
 non-regressing policies, skip R283-4. R265/274 do not undo the
 R275 transfer rejection. R276+I rejected by R271; N inconclusive.
+R280: highest mean gain .000223 and loses OB precision. The three
+non-regressing policies produce zero improvement.
+R281a skips the stricter G treatment because even the optimistic
+per-relationship member and pair bounds fall below +.002.

@@ -3510,3 +3510,57 @@ calls. R281 only if potential remains, compute on a bounded subset
 chosen without access to reference labels.
 
     python branch_screen.py d R280-d
+
+### R280 / R281a / R285 | 09:29 UTC
+
+R280 107692-4: no beneficial result protecting precision. With all
+indirect local pivots, 671 TP and 2,881 FP added on OB; 6/0 VGNC,
+21/0 TF. Local score ordering alone cannot date a duplication.
+R281a derives a pre-tree upper bound after the disjoint-pair
+assignment. Arms: G as in R280 indirect and A on R279 preferred
+contacts (sum of strongest outward score per gene in each direction,
+geometric mean after normalization by source size; stable tie order).
+The second does not require detectable hits to the native outgroup;
+this hypothesis now rests on its placement in the joint tree.
+Compute optimistic gain including all pairs of A/B in membership,
+only outside-child direct calls in pair endpoints. R281 only for
+arms with >=.010 summed gain across endpoint F1 (even if *all*
+potential true positives, zero errors). Require actual inferred
+gene trees, unchanged anchor and child groups, no loss of prior calls
+and at least one cross-group tree call to the outside lineage. Check
+also exact preservation of existing in-group pair sets, no contradictory
+in-clade calls, and high direct support. Estimate <12 GiB scratch;
+do not commit intermediate families. Standard R169 rules.
+
+R285: determine whether N (R276) ever activates in the R267 conditional
+panel, retaining all R267 controls. Score N alone and with the
+previously assessed W output, reconstruct prior and target explicitly,
+check incremental effects. No reevaluation of I, no optimizing on
+R267. Require activation, no mean precision loss, positive mean recall
+and F1 on every evaluable condition for N alone; retain the no
+seed decrease >.005 and topology guards. If inactive or detrimental,
+no deployment. W is a control, already fails its yeast guard.
+
+    python branch_plan.py d R281a-d
+    python large_corners.py R285-partial 6da55f4b810619f20faded4b23be1385c0f74726b5c790b2d747b068377c55d8
+
+### R281a / R281 / R285 / R286 | 09:33 UTC
+
+R281a 107698..700 ideal A +.003957 vs G +.001921 (summed endpoint
+differences / five), only A advances. A: 1,718 OB, 3,871 Three and
+7,001 QfO joint family proposals. R281 jobs 107701..703 running on
+9/3/4 physical cores QfO/OB/Three, FAMSA, FastTree LG, R135 species
+tree. Keep only biologically eligible explicit cross-source calls.
+R286 implements R281a criteria with whole input blocks or none, every
+affected group and all previous native relationships preserved. Cross
+only from child to an outside lineage, require high confidence for at
+least one or every retained call as separate controls; compare no
+extra within-source calls and absence of any in-clade cross calls.
+R285 107707 after both pending R268 audits.
+
+    python branch_trees.py d R281-d
+    python branch_audit.py d R286-d
+
+R286 submitted after R281, jobs 107710/11/12 QfO/OB/Three. All 287
+campaign tests passed frozen01. Free space 724 GiB, no deletion.
+Latest CI: 49 successful, 13 queued/running, no failures.

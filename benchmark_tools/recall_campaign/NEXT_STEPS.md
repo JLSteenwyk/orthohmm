@@ -33,3 +33,8 @@ R242-245 complete; R245 repeats WP. R260-1, R265/274, R271, R276,
 R279, R282 complete, R283-4 skipped. R276 N needs large-stress
 evaluation. R280 implementing, R281 conditional. R267/268 live.
 See newest records at end of log. Keep R138 frozen.
+R280 rejected. R281a A only passes upper gate. R281 107701..3 with
+R286 107710..12 afterok. R285 107707 after R268 audits. Collect
+R268 via partial_review.report(sha), R285 via other_reports R285
+scores summary --datasets partial; R281 counts then R286 followup.
+Verify receipt R144 before updating the confirmation ledger.
