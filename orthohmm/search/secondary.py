@@ -149,13 +149,14 @@ def coherent_targets(query, target, n_threads, *, reduced_codes=None):
     return out
 
 
-@njit(cache=True, nogil=True)
 def _gather(flat, offsets, lengths):
+    """Copy selected intervals once, without JIT startup or a list of slices."""
     result = np.empty(lengths.sum(), np.uint8)
+    src, dst = memoryview(flat), memoryview(result)
     pos = 0
-    for i in range(len(offsets)):
-        start, n = offsets[i], lengths[i]
-        result[pos:pos+n] = flat[start:start+n]
+    for start, n in zip(offsets, lengths):
+        start, n = int(start), int(n)
+        dst[pos:pos+n] = src[start:start+n]
         pos += n
     return result
 

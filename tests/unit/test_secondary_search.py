@@ -18,6 +18,21 @@ def batch(seqs):
     )
 
 
+@pytest.mark.parametrize("selection", [[], [1], [2, 1, 0, 2], [1, 3, 3, 0]])
+def test_gather_preserves_order_and_owns_storage(selection):
+    sequences = [[3, 22], [], [9, 7, 11], [2] * 513]
+    db = batch(sequences)
+    db.flat_sequences.flags.writeable = False
+    indices = np.asarray(selection, dtype=np.int32)
+    result = secondary._gather(
+        db.flat_sequences, db.offsets[indices], db.lengths[indices]
+    )
+    expected = [residue for index in selection for residue in sequences[index]]
+    np.testing.assert_array_equal(result, np.asarray(expected, dtype=np.uint8))
+    assert result.dtype == np.uint8 and result.flags.writeable
+    assert result.flags.c_contiguous and not np.shares_memory(result, db.flat_sequences)
+
+
 def words(seq, size):
     for pos in range(len(seq) - size + 1):
         kmer = tuple(seq[pos:pos+size])
