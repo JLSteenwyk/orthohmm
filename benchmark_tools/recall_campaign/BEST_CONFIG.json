@@ -1,5 +1,5 @@
 {
-  "state": "recheck_locked",
+  "state": "selected_for_confirmation",
   "screen_leaders": {
     "cost_checkpoint": "R069-stable",
     "dual_search": "R077-dual",
@@ -62,7 +62,8 @@
     "Check runtime, transfer, partition and pair consistency on actual CLI before confirmation",
     "Alternative rooting can lose as well as gain TP",
     "R108 validation examined, development-exposed. Recheck is new. No final exposures.",
-    "R134-selected before recheck, exploratory R108 not counted as confirmation."
+    "R134-selected before recheck, exploratory R108 not counted as confirmation.",
+    "35/35 recheck completed; two seed-level P declines. No promotion. Caution on generalization."
   ],
   "additional_large_seeds": [
     73261301,

@@ -643,6 +643,294 @@ with corresponding iteration, trial03 first for R070-75 only):
     python joint.py d R076-d --source R071b --limited
     python dev_report.py
     python checkpoints.py
+
+## R080-R094. Resolving copies, predictive checks, profile complementarity
+
+All R008 and R011 checks finished. R008 top four over QfO consumed
+72,338.58 CPU s in addition to primary search for 304,333,130
+Viterbi evaluations and 34,332,760 significant hits (including
+rediscoveries). Use screen_report.cost(REC / "results/R008-d/manifest.json")
+and manifest totals for R008_jobs. R0181, R0201 and R0211 are now
+complete. All five-dataset Phy policies of R0181/R0201 fail strict
+gates. R061-67 and R072b complete; extending the reduced alphabet
+search from three representatives to all genes fails Phy precision
+even under adaptive settings; see also R086.
+
+R080-R081: reciprocal matching through postorder species splits,
+with or without supporting same-side copies, did not improve the
+R069 gate. R082b compares R060/R068/R069 vs hybrid nominators.
+Across 67 complete development pairs R069:either_matched has mean
+F1 delta .025615, P .000050, R .036058. Largest gains divergent
+and divergent_turnover. Mean precision delta -.000109 in divergent
+and -.000566 in uneven sampling: investigate individual outcomes.
+All seven condition-level F1 gains positive for both modes. Seq
+70 paired F1 delta .032304, precision .00305. None restored marker
+connectivity. R087b isolates the three failures, scores every
+directed sequence pair across disconnected single-copy components
+at existing calibration. Two have zero significant hits out of
+637,020 comparisons. One has 26 reciprocal links, all true. Do not
+invent phylogenies from disconnected data.
+
+R083 reconstructs the full R069 group and pair predictions, rather
+than just annotated pairs. Exact agreement; outputs in scratch, paired
+intervals in R083_intervals (20,000 family draws), effects in R083_scores.
+No claim of significant precision improvements where intervals include 0.
+14,078 of 16,842 remaining OB FN now lie across groups with overlapping
+taxa. Within TF, 9,039 in shattered components, 7,273 in overlapping
+taxa and 3,007 in one root group. In Three, 373 of 906 lack a direct
+hit but could pass scoring if retrieved. R084/85: a candidate
+duplication mapped strictly below the species tree root can unify
+groups with species overlap without asserting inter-group orthology.
+At length ratio >=.90 and reciprocal group evidence R084 adds
+153/0 OB TP/FP, 0/0 Three; QfO native pairs unchanged by construction.
+The risk of unscored mergers requires independent group-level assessment.
+
+R090: re-examine Seq duplicate components after R069. Separate
+components when reciprocal best-hit cores with >=.15 separation
+overlap the largest lineage across >=10 taxa and >=50% of the
+smaller core taxa. Attach remnants by the strongest cross-taxon
+leader with deterministic fallback to the main core. Increases Seq
+to .75122. Removes 0/94 OB, 17/1851 VGNC and 28/373 Swiss TP/FP.
+Eight-taxon simulations cannot activate this rule. Add an independent
+larger taxon check (prospective: 16 lineages for seeds 73261301..05,
+variable length and existing baseline and high-turnover conditions,
+no extrapolation if the mechanism is not triggered). Reserve YGOB.
+R089 reprojected older profile evidence with little effect; R091b-94
+assess new profiles; R088 tests choosing among eight nominations by
+ungapped extension (BLOSUM62 drop 15), not a change to the HMM score.
+
+Operational: R082 107103 invalid integer label in diagnostic error
+message, R087 107119 rejected non-frozen import before work, R091/92
+107134-38 worker import failure (old research package shadowed trial
+build; canceled affected jobs). Retried only as b after preserving
+Python path across imports of archived scorers, logs retained. R091b
+first worker run passed. R071b, R073b through R079 are at aa000107.
+
+    python screen_vertical.py d R080-d
+    python screen_vertical.py d R081-d --multi
+    python candidate.py d R083-d
+    python screen_ancestral.py d R084-d
+    python screen_ancestral.py d R085-d --within
+    python joint.py d R086-d --source R072b --limited
+    python marker_ceiling.py R087b-dev
+    python profile_iteration.py d R089-d
+    # application trial03 first on path (70ef0c64)
+    python dev_channels.py R082b-dev
+    gcc -shared -O3 -fopenmp -fPIC -std=c11 -Wall -Wextra -Werror ungapped.c -o $REC/extend1.so
+    python extend_search.py d R088-d
+    python screen_backbone.py d R090-d
+    python refit.py d R091b-d
+    python refit.py d R092b-d --weight henikoff
+    # R000 environment for scoring again
+    python screen_refit.py d R093-d R091b
+    python screen_refit.py d R094-d R092b
+    python dev_report.py
+    python checkpoints.py
+
+## R095-R102. Implementation cross-checks, 26 December 01:09 UTC
+
+R093 unweighted rebuild: best Phy mean .82646, Seq .74563, vs .82559
+and .74444 before the extra pass. R092b/R094 on weighted profiles in
+progress. R095 compares both nomination and handoff (11 channels). Keep
+k6 as the low-cost reference; 3:margin_similar and 3:either_matched
+reproduce the R069 F1 without any reference-based change. Extension:
+Phy .82786176, +240/24 OB TP/FP, VGNC +2450/0 (-7 TP), Swiss +117/0
+(-9 TP -3 FP), TF +1756/98 (-82 TP -28 FP), Three +820/0. R101 finds
+larger mean recall gains but a marked divergent/turnover outlier (see
+rejections). A rank from screen_report replaces just one arm; use
+checkpoints.py for final joint rankings.
+
+Public port (not a default change): 9be871f1 K=6 reduced word
+nomination, full-residue banded scoring; ba4de689 three representatives,
+copy recovery and disjoint family joins, independent repeated-copy cores
+for Seq. Native replays verify OB 51,127, Three 87,945 and QfO 470,900
+new directed significant hits including the normalized score for every
+row. R096f also matches on OB with the portable nominator. R097 checks
+1,678,732 gene IDs for exact choices, taxon masks and both sets of labels
+including unreferenced families; matches stored R083 and independent
+R090 reassembly. Public 308f5e64 groups proposals across proteomes
+(up to 2^22 per block), recalculating E against the original target
+proteome sizes. R098 at 32 cores 128 GiB confirms identical significant
+hit sets from 311,272 / 1,381,016 / 17,173,639 proposals respectively.
+Search seconds (not full CLI timing): 22.67 / 31.61 / 215.74 including
+10.08 / 12.12 / 32.26 s indexing and 2.79 / 8.32 / 87.37 s multipair
+Viterbi. R096 has eight cores, R098 32; do not divide the timings to
+claim speedup. Test jobs 107160 (10 passed), 107170 (one test expected
+a different edge order; explicit witness case corrected), 107171
+(22 passed), 107177 (11 passed). R100 rolls the same words and skips
+overfull postings in both native and portable paths. Logs in $REC/logs,
+runs under $REC/results. Sample launches with trial05 (9be871f1 search),
+trial06 (plus ba4de689), trial07 (308f5e64) first on PYTHONPATH:
+
+    python seed_ablation.py d R095-d
+    python check_secondary.py d R096-d --reduced
+    python check_secondary.py ob R096f-ob --reduced --fallback
+    python check_recovery.py d R097-d
+    python check_missing.py d R098-d
+    python bounded_index.py d R100-d
+    # trial03
+    python dev_channels.py R101-dev --extended
+    python -c 'from dev_report import gather; gather("R101",("R101",))'
+
+Run reserve_panel.py validation with the isolated zombi_env_v1 Python,
+unset PYTHONPATH, no user packages, 2 cores. R099 job 107175 generated
+only 20 native draws, 35 cases, confirmed identical T/G histories for
+matched simulation seeds; five additional manifest placeholders are
+not generated. Manifest 26873613f00ead7b72d59f237fc7e85c0c1fed59c42bfbf30895002aac8187b6;
+verified receipt 86c3da7e3a93b06e4706bf46083dd15f02f14f44412fb60e592a4174c34e41ea.
+R102: sim_cli.py R102pN-validation --stage validation --manifest
+$REC/simulation/validation/verified.json --sha RECEIPT_SHA --start N
+--end (N+7) for N=0,7,14,21,28. Frozen build only. 4 CPUs. This panel
+is validation, not independent final confirmation.
+
+## R095-108. Production integration, development replication and validation
+
+Application branch sequence: cbf58d76 secondary seed/scorer, e9239d19
+enable feature CI, 70ef0c64 sparse evidence, ba4de689 disjoint families
+and recurrent copies, 9be871f1 nine-class coherent k6 nominations, 308f5e64
+reuse search profiles, c7bcea3b bound postings, bb9626ab CLI integration.
+Tests at integration: 2,604 unit passes and 2 optional skips, 23 integration
+passes with MCL 14-137 and FAMSA 2.5.2 on PATH (107205, 107209); initial
+107206 lacked FAMSA and the host 2001 MCL did not implement current flags.
+Confirmed remote heads. R096/R096f verify reduced target nominations and
+HMM scores with native and portable prefilters; R098 and R100b use the same
+scientific output at different worker counts. R097 verifies candidate groups
+for all 1,678,732 genes against R090-backbone. R105b applies the real guard
+and recovery writer projection to original trees and checks the entire
+R083 Phy partition and native pairs (OB 986322, Three 1434094, QfO
+7384439). R105 107195-97 harness originally missed global constraints
+for bypassed families. Apply all constraints as in the CLI; do not change
+the reference. R106 107202-3 (trial10, files as in bb9626ab) confirms
+R082b TP/FP/FN for all 27 completed predictions across both modes for
+20261101 and 20261110, matching one disconnected-marker failure.
+
+R087b -> R107b marker sensitivity: of 637020 exhaustive cross-component
+attempts, two cases had no significant support. One had 54 directed
+hits, produced 7 joins and 45 marker families, 4/5 true unrooted splits
+(RF 2) and Phy P .98637, R .44876, F1 .61687. No evidence of adequacy
+as a general replacement. R107 107207 corrected integer serialization,
+107208 verified. No change to the default species-tree procedure.
+
+R099 107175 generated 35 validation cases (manifest SHA256
+86c3da7e3a93b06e4706bf46083dd15f02f14f44412fb60e592a4174c34e41ea). R102 and R108
+are fresh 4-CPU simulations, not matched speed tests. Driver attested
+trial10 against a pre-commit build receipt, test only. Reconstruct and
+checksum calls, scores, native and input files, membership, truth and
+case identities with simulation_report.py. FPR denominator all cross-
+species pairs minus true pairs. Fragmented and merged count original
+simulated family IDs split and predicted groups containing multiple such
+IDs, respectively, not necessarily errors under duplication. Independently
+summarize missing outcomes; zero F1 only for a labeled sensitivity contrast.
+Bootstrap 20000 paired draws (61125) within condition. Four Phy failures
+in each arm, same disconnected taxa cases. R108 mean across completed
+seeds and conditions: Seq (35) +.001364 P +.031350 R +.023036 F1;
+Phy (31) -.000099 P +.027082 R +.016963 F1. Gains 2997/50 Seq, no losses;
+2200/37 Phy, losses 21/19 TP/FP. Positive F1 gains all seven condition
+means. Divergent turnover 73261101 -1.011 pp Phy precision: 31 new errors
+within one duplicated family via disjoint joins. No use of reference IDs
+for inference. Validation R108 now development-exposed; reserve 73261401-05
+for one recheck before final. Do not access 73261201-10, 73261301-05 or
+YGOB before freezing. R109 generation scheduled on 107217; no inference.
+
+    # Trial package first, archived Leiden, research libraries, campaign.
+    python check_secondary.py d R096-d --reduced
+    python check_recovery.py d R097-d
+    python check_missing.py d R098-d
+    python bounded_index.py d R100-d
+    python check_missing.py d R100b-d
+    python dev_channels.py R101-dev --extended
+    python specificity.py dev R103-dev
+    python specificity.py d R104-d
+    python check_roots.py d R105b-d
+    python placement.py R107b-dev
+    # From R000 scoring environment; use reserve_panel.py with Zombi interpreter.
+    python reserve_panel.py validation
+    python build_receipt.py trial10 trial10.json
+    # sim_cli.py for each block i=0,7,...,28; omit --build and --freeze for R102.
+    python sim_cli.py R108p0-validation --stage validation --manifest $REC/simulation/validation/verified.json --sha $SHA --start 0 --end 7 --build $REC/trial10 --freeze $REC/trial10.json
+    python simulation_report.py dev R106 trial10.json
+    python simulation_report.py validation R108 trial10.json --baseline R102 --sha $SHA
+
+R100: all three full readbacks pass, identical counts/scores. Index wall
+5.46 / 5.21 / 14.75 s; whole second search 14.11 / 20.89 / 210.16 s.
+Retain proposal for reduced index memory and latency. QfO CPU actually
+rose from 2049 to 2075 s overall, within likely contention noise. These
+single stage measurements are engineering checks not publication times.
+
+## R109-124. Guarding against differential copy loss
+
+R109 (107217) uses the same generator with five unexamined seeds after
+retiring R108. Verified manifest SHA256
+749fe9166e18164d8c9646ba271005bfe9d332d62df9e1304ede4b46f77aaa53.
+R111 control runs complete, no outcome inspection. Preserve final and
+additional_large sets. ~904 GiB free. CI green 51875135151, 51875156214,
+51875615006. R110 tested 96 ways of using the reciprocal-component method
+after reconciliation. No improvement over existing Phy. Single-mode
+ranks in *_screen.tsv replace that mode only. Always recompute both ranks
+for the paired set in checkpoints.py. R112 (107226) failed parsing means
+as individual seeds; R112b reads the original R082b case table. The R113
+full panel path never used that reader (only subsequent correction to
+screen_risk.py: separate input for the dev arm). Require exact R082b and
+R108 TP, FP and FN at unrestricted, complete membership identity to R097.
+All comparisons against R108 and R034 are now development, not independent
+testing. Deltas in R112b/117/124 scores are within-seed, averaged within
+condition. 67/70 and 31/35 successful Phy outputs respectively.
+
+A whole-parent veto when two source families contain internal copies
+protects against the largest simulation error but sacrifices many correct
+joins. R117/118 count decisive best hits in *newly occupied* taxa. At
+least two duplicated fragments and fewer decisive (>=.15 gap) internal
+hits than represented taxa (2_few_votes) rejects fragile parents. Phy
+.82359 mean, all point gates; Three +648/0 vs +761/0, TF +1677/91 vs
++1736/94 before removals, OB unchanged vs R083. No validation condition
+mean loses P; two prior development conditions still do. Unrestricted
+remains point leader. Disjoint full reversion preserves original core
+boundaries by running the core split separately on reverted groups.
+
+R114-115 107231-32 refused NUMBA_NUM_THREADS=1 before inference; b with
+OMP and NUMBA set to 5. Score aligned identities divided by the mean
+ungapped length. Verify gene labels and sequences against candidate
+files. For a pair and its closest same- and opposite-species alternatives
+in each species compare the proposed quartet pairing to both crossed
+and within-species pairings. Support for the latter is compatible with
+recent duplication. Test R010/036 and R027/047 alignments using the same
+R051 union. Evidence is correlated; no independent-replication claim.
+Both alignments available for 2229549 of 2323519. R116 filters new pairs
+only. None pass (R116_scores).
+
+R119/R120 instead examine 10291184 within-root pairs in all 24295
+reconciled families. R120 codes are BEFORE rerooting; R122 obtains
+the chosen roots, checks identical trees and all pair states, and
+changes 600845 event codes. R123's 80 pair policies therefore supersede
+R120. 38 pass QfO gates versus R083 (other endpoints unchanged for a
+pair-only decision). one_margin: exactly one shared taxon at the node,
+>2.5 percentage points over alternative aligned copies and no quartet
+favoring crossed paralogs. +183/0 VGNC, +2/0 SwissTrees, +310/15 TF,
++.00281 in five-endpoint mean F1. R124 extra calls for this policy
+have insufficient precision on simulations. R121 quantifies shared
+taxon opportunity after R083. 9494/16842 remaining OB false negatives
+involve a split (including isolated genes) in different candidate groups,
+13.44 weighted recall points. This is an upper bound, not evidence
+that joining would be correct.
+
+    # dev package trial10, frozen Leiden first after that
+    python phy_cores.py d R110-d
+    python screen_risk.py dev R112b-dev
+    python screen_risk.py d R113-d
+    python cross_support.py dev R117-dev
+    python cross_support.py d R118-d
+    python guard_events.py qfo R122-qfo
+    python screen_events.py qfo R123-qfo
+    python simulate_events.py R124-dev
+    # R000 environment; replace NUMBA_NUM_THREADS appropriately
+    python quartets.py qfo R114b-qfo famsa
+    python quartets.py qfo R115b-qfo mafft
+    python screen_quartets.py qfo R116-qfo
+    python native_alignment.py qfo R119-qfo
+    python screen_native.py qfo R120-qfo
+    python nested_scope.py d R121-d
+    python risk_report.py R112b  # repeat for R117 and R124
+
 ## R125-136. Shared host timing pilots and choice of guarded recovery
 
 R125-127,129: one job per launch at 32 physical CPUs/128 GiB,
@@ -730,289 +1018,43 @@ R090-backbone over its +0.00148 mean F1. No alternative fits or selection
 against R109. Check the predeclared R000 rules and inspect transfer. All
 R108 outcomes are development only. The final set is still unobserved.
 
-## R109-124. Guarding against differential copy loss
+## R136-137 audited, 02:21 UTC
 
-R109 (107217) uses the same generator with five unexamined seeds after
-retiring R108. Verified manifest SHA256
-749fe9166e18164d8c9646ba271005bfe9d332d62df9e1304ede4b46f77aaa53.
-R111 control runs complete, no outcome inspection. Preserve final and
-additional_large sets. ~904 GiB free. CI green 51875135151, 51875156214,
-51875615006. R110 tested 96 ways of using the reciprocal-component method
-after reconciliation. No improvement over existing Phy. Single-mode
-ranks in *_screen.tsv replace that mode only. Always recompute both ranks
-for the paired set in checkpoints.py. R112 (107226) failed parsing means
-as individual seeds; R112b reads the original R082b case table. The R113
-full panel path never used that reader (only subsequent correction to
-screen_risk.py: separate input for the dev arm). Require exact R082b and
-R108 TP, FP and FN at unrestricted, complete membership identity to R097.
-All comparisons against R108 and R034 are now development, not independent
-testing. Deltas in R112b/117/124 scores are within-seed, averaged within
-condition. 67/70 and 31/35 successful Phy outputs respectively.
+R136 verified 981463, 1371003 and 6852974 native pairs (OB, Three,
+QfO). Same tree input digests and root choices as R105b. Of these,
+25648, 146561 and 985400 pairs were across previously disjoint
+components, NOT inferred events in joint trees. R129 and R125 match
+all sequence results and the unmodified initial HMM arrays. Compact
+recovery 0.25 vs 14.23 s, but primary search alone varied between
+58.02 and 104.88 s. R127 3951 trees, CPU eligibility checks passed.
+All 4 are pilot measurements only. See pilots_jobs.tsv.
 
-A whole-parent veto when two source families contain internal copies
-protects against the largest simulation error but sacrifices many correct
-joins. R117/118 count decisive best hits in *newly occupied* taxa. At
-least two duplicated fragments and fewer decisive (>=.15 gap) internal
-hits than represented taxa (2_few_votes) rejects fragile parents. Phy
-.82359 mean, all point gates; Three +648/0 vs +761/0, TF +1677/91 vs
-+1736/94 before removals, OB unchanged vs R083. No validation condition
-mean loses P; two prior development conditions still do. Unrestricted
-remains point leader. Disjoint full reversion preserves original core
-boundaries by running the core split separately on reverted groups.
+R137 vs R111, all 35 cases complete per method. Seven condition-level
+F1 deltas nonnegative in each mode. Seq average dP/dR/dF1
++.002366/+.031467/+.026137. Phy -.000026/+.021169/+.015986.
+Seq adds 3218/32 TP/FP (none removed). Phy adds 2177/17, removes
+20/5. The two case-level drops in precision were related histories:
+seed 73261403 divergent Seq (+380/+15; dP -.005341), divergent_turnover
+Phy (+352/+14, -3/0; dP -.005617). The latter condition mean dP
+-.000585 is not a claim of precision equivalence. Examine mechanisms
+without changing selection. Recheck not used to rank configurations
+or tune. Accept for a fresh frozen comparison, not default promotion.
 
-R114-115 107231-32 refused NUMBA_NUM_THREADS=1 before inference; b with
-OMP and NUMBA set to 5. Score aligned identities divided by the mean
-ungapped length. Verify gene labels and sequences against candidate
-files. For a pair and its closest same- and opposite-species alternatives
-in each species compare the proposed quartet pairing to both crossed
-and within-species pairings. Support for the latter is compatible with
-recent duplication. Test R010/036 and R027/047 alignments using the same
-R051 union. Evidence is correlated; no independent-replication claim.
-Both alignments available for 2229549 of 2323519. R116 filters new pairs
-only. None pass (R116_scores).
+    python simulation_report.py recheck R137 recheck13.json --baseline R111 --sha 749fe9166e18164d8c9646ba271005bfe9d332d62df9e1304ede4b46f77aaa53
 
-R119/R120 instead examine 10291184 within-root pairs in all 24295
-reconciled families. R120 codes are BEFORE rerooting; R122 obtains
-the chosen roots, checks identical trees and all pair states, and
-changes 600845 event codes. R123's 80 pair policies therefore supersede
-R120. 38 pass QfO gates versus R083 (other endpoints unchanged for a
-pair-only decision). one_margin: exactly one shared taxon at the node,
->2.5 percentage points over alternative aligned copies and no quartet
-favoring crossed paralogs. +183/0 VGNC, +2/0 SwissTrees, +310/15 TF,
-+.00281 in five-endpoint mean F1. R124 extra calls for this policy
-have insufficient precision on simulations. R121 quantifies shared
-taxon opportunity after R083. 9494/16842 remaining OB false negatives
-involve a split (including isolated genes) in different candidate groups,
-13.44 weighted recall points. This is an upper bound, not evidence
-that joining would be correct.
+## R138. Candidate freeze protocol
 
-    # dev package trial10, frozen Leiden first after that
-    python phy_cores.py d R110-d
-    python screen_risk.py dev R112b-dev
-    python screen_risk.py d R113-d
-    python cross_support.py dev R117-dev
-    python cross_support.py d R118-d
-    python guard_events.py qfo R122-qfo
-    python screen_events.py qfo R123-qfo
-    python simulate_events.py R124-dev
-    # R000 environment; replace NUMBA_NUM_THREADS appropriately
-    python quartets.py qfo R114b-qfo famsa
-    python quartets.py qfo R115b-qfo mafft
-    python screen_quartets.py qfo R116-qfo
-    python native_alignment.py qfo R119-qfo
-    python screen_native.py qfo R120-qfo
-    python nested_scope.py d R121-d
-    python risk_report.py R112b  # repeat for R117 and R124
+Clean remote-tracking 967f2b39, use CPU-only native kernels. Rebuild in
+REC/frozen01, compare all Python files against the actual tracked source,
+compare native CPU libraries to trial13 (identical, only unused CUDA
+binary differs), verify Leiden and both remotes. No default change.
+The following runs are for validation only. No post hoc reselection.
+All 4/8/12, QfO, Three and YGOB pairs of input manifests verified.
+At least 865 GiB free; budget 200 GiB for validation, never remove raw
+inputs or unique outputs. One launcher per matched timing, serial. Time
+QfO-Phy first (R139); other fresh checks R140-R146. Jobs may compete
+with ongoing shared-host science. No exclusive-host or DGX requirement.
+Reserve R147-R152 for final/large generation and paired runs.
 
-## R095-108. Production integration, development replication and validation
-
-Application branch sequence: cbf58d76 secondary seed/scorer, e9239d19
-enable feature CI, 70ef0c64 sparse evidence, ba4de689 disjoint families
-and recurrent copies, 9be871f1 nine-class coherent k6 nominations, 308f5e64
-reuse search profiles, c7bcea3b bound postings, bb9626ab CLI integration.
-Tests at integration: 2,604 unit passes and 2 optional skips, 23 integration
-passes with MCL 14-137 and FAMSA 2.5.2 on PATH (107205, 107209); initial
-107206 lacked FAMSA and the host 2001 MCL did not implement current flags.
-Confirmed remote heads. R096/R096f verify reduced target nominations and
-HMM scores with native and portable prefilters; R098 and R100b use the same
-scientific output at different worker counts. R097 verifies candidate groups
-for all 1,678,732 genes against R090-backbone. R105b applies the real guard
-and recovery writer projection to original trees and checks the entire
-R083 Phy partition and native pairs (OB 986322, Three 1434094, QfO
-7384439). R105 107195-97 harness originally missed global constraints
-for bypassed families. Apply all constraints as in the CLI; do not change
-the reference. R106 107202-3 (trial10, files as in bb9626ab) confirms
-R082b TP/FP/FN for all 27 completed predictions across both modes for
-20261101 and 20261110, matching one disconnected-marker failure.
-
-R087b -> R107b marker sensitivity: of 637020 exhaustive cross-component
-attempts, two cases had no significant support. One had 54 directed
-hits, produced 7 joins and 45 marker families, 4/5 true unrooted splits
-(RF 2) and Phy P .98637, R .44876, F1 .61687. No evidence of adequacy
-as a general replacement. R107 107207 corrected integer serialization,
-107208 verified. No change to the default species-tree procedure.
-
-R099 107175 generated 35 validation cases (manifest SHA256
-86c3da7e3a93b06e4706bf46083dd15f02f14f44412fb60e592a4174c34e41ea). R102 and R108
-are fresh 4-CPU simulations, not matched speed tests. Driver attested
-trial10 against a pre-commit build receipt, test only. Reconstruct and
-checksum calls, scores, native and input files, membership, truth and
-case identities with simulation_report.py. FPR denominator all cross-
-species pairs minus true pairs. Fragmented and merged count original
-simulated family IDs split and predicted groups containing multiple such
-IDs, respectively, not necessarily errors under duplication. Independently
-summarize missing outcomes; zero F1 only for a labeled sensitivity contrast.
-Bootstrap 20000 paired draws (61125) within condition. Four Phy failures
-in each arm, same disconnected taxa cases. R108 mean across completed
-seeds and conditions: Seq (35) +.001364 P +.031350 R +.023036 F1;
-Phy (31) -.000099 P +.027082 R +.016963 F1. Gains 2997/50 Seq, no losses;
-2200/37 Phy, losses 21/19 TP/FP. Positive F1 gains all seven condition
-means. Divergent turnover 73261101 -1.011 pp Phy precision: 31 new errors
-within one duplicated family via disjoint joins. No use of reference IDs
-for inference. Validation R108 now development-exposed; reserve 73261401-05
-for one recheck before final. Do not access 73261201-10, 73261301-05 or
-YGOB before freezing. R109 generation scheduled on 107217; no inference.
-
-    # Trial package first, archived Leiden, research libraries, campaign.
-    python check_secondary.py d R096-d --reduced
-    python check_recovery.py d R097-d
-    python check_missing.py d R098-d
-    python bounded_index.py d R100-d
-    python check_missing.py d R100b-d
-    python dev_channels.py R101-dev --extended
-    python specificity.py dev R103-dev
-    python specificity.py d R104-d
-    python check_roots.py d R105b-d
-    python placement.py R107b-dev
-    # From R000 scoring environment; use reserve_panel.py with Zombi interpreter.
-    python reserve_panel.py validation
-    python build_receipt.py trial10 trial10.json
-    # sim_cli.py for each block i=0,7,...,28; omit --build and --freeze for R102.
-    python sim_cli.py R108p0-validation --stage validation --manifest $REC/simulation/validation/verified.json --sha $SHA --start 0 --end 7 --build $REC/trial10 --freeze $REC/trial10.json
-    python simulation_report.py dev R106 trial10.json
-    python simulation_report.py validation R108 trial10.json --baseline R102 --sha $SHA
-
-R100: all three full readbacks pass, identical counts/scores. Index wall
-5.46 / 5.21 / 14.75 s; whole second search 14.11 / 20.89 / 210.16 s.
-Retain proposal for reduced index memory and latency. QfO CPU actually
-rose from 2049 to 2075 s overall, within likely contention noise. These
-single stage measurements are engineering checks not publication times.
-
-## R095-R102. Implementation cross-checks, 26 December 01:09 UTC
-
-R093 unweighted rebuild: best Phy mean .82646, Seq .74563, vs .82559
-and .74444 before the extra pass. R092b/R094 on weighted profiles in
-progress. R095 compares both nomination and handoff (11 channels). Keep
-k6 as the low-cost reference; 3:margin_similar and 3:either_matched
-reproduce the R069 F1 without any reference-based change. Extension:
-Phy .82786176, +240/24 OB TP/FP, VGNC +2450/0 (-7 TP), Swiss +117/0
-(-9 TP -3 FP), TF +1756/98 (-82 TP -28 FP), Three +820/0. R101 finds
-larger mean recall gains but a marked divergent/turnover outlier (see
-rejections). A rank from screen_report replaces just one arm; use
-checkpoints.py for final joint rankings.
-
-Public port (not a default change): 9be871f1 K=6 reduced word
-nomination, full-residue banded scoring; ba4de689 three representatives,
-copy recovery and disjoint family joins, independent repeated-copy cores
-for Seq. Native replays verify OB 51,127, Three 87,945 and QfO 470,900
-new directed significant hits including the normalized score for every
-row. R096f also matches on OB with the portable nominator. R097 checks
-1,678,732 gene IDs for exact choices, taxon masks and both sets of labels
-including unreferenced families; matches stored R083 and independent
-R090 reassembly. Public 308f5e64 groups proposals across proteomes
-(up to 2^22 per block), recalculating E against the original target
-proteome sizes. R098 at 32 cores 128 GiB confirms identical significant
-hit sets from 311,272 / 1,381,016 / 17,173,639 proposals respectively.
-Search seconds (not full CLI timing): 22.67 / 31.61 / 215.74 including
-10.08 / 12.12 / 32.26 s indexing and 2.79 / 8.32 / 87.37 s multipair
-Viterbi. R096 has eight cores, R098 32; do not divide the timings to
-claim speedup. Test jobs 107160 (10 passed), 107170 (one test expected
-a different edge order; explicit witness case corrected), 107171
-(22 passed), 107177 (11 passed). R100 rolls the same words and skips
-overfull postings in both native and portable paths. Logs in $REC/logs,
-runs under $REC/results. Sample launches with trial05 (9be871f1 search),
-trial06 (plus ba4de689), trial07 (308f5e64) first on PYTHONPATH:
-
-    python seed_ablation.py d R095-d
-    python check_secondary.py d R096-d --reduced
-    python check_secondary.py ob R096f-ob --reduced --fallback
-    python check_recovery.py d R097-d
-    python check_missing.py d R098-d
-    python bounded_index.py d R100-d
-    # trial03
-    python dev_channels.py R101-dev --extended
-    python -c 'from dev_report import gather; gather("R101",("R101",))'
-
-Run reserve_panel.py validation with the isolated zombi_env_v1 Python,
-unset PYTHONPATH, no user packages, 2 cores. R099 job 107175 generated
-only 20 native draws, 35 cases, confirmed identical T/G histories for
-matched simulation seeds; five additional manifest placeholders are
-not generated. Manifest 26873613f00ead7b72d59f237fc7e85c0c1fed59c42bfbf30895002aac8187b6;
-verified receipt 86c3da7e3a93b06e4706bf46083dd15f02f14f44412fb60e592a4174c34e41ea.
-R102: sim_cli.py R102pN-validation --stage validation --manifest
-$REC/simulation/validation/verified.json --sha RECEIPT_SHA --start N
---end (N+7) for N=0,7,14,21,28. Frozen build only. 4 CPUs. This panel
-is validation, not independent final confirmation.
-
-## R080-R094. Resolving copies, predictive checks, profile complementarity
-
-All R008 and R011 checks finished. R008 top four over QfO consumed
-72,338.58 CPU s in addition to primary search for 304,333,130
-Viterbi evaluations and 34,332,760 significant hits (including
-rediscoveries). Use screen_report.cost(REC / "results/R008-d/manifest.json")
-and manifest totals for R008_jobs. R0181, R0201 and R0211 are now
-complete. All five-dataset Phy policies of R0181/R0201 fail strict
-gates. R061-67 and R072b complete; extending the reduced alphabet
-search from three representatives to all genes fails Phy precision
-even under adaptive settings; see also R086.
-
-R080-R081: reciprocal matching through postorder species splits,
-with or without supporting same-side copies, did not improve the
-R069 gate. R082b compares R060/R068/R069 vs hybrid nominators.
-Across 67 complete development pairs R069:either_matched has mean
-F1 delta .025615, P .000050, R .036058. Largest gains divergent
-and divergent_turnover. Mean precision delta -.000109 in divergent
-and -.000566 in uneven sampling: investigate individual outcomes.
-All seven condition-level F1 gains positive for both modes. Seq
-70 paired F1 delta .032304, precision .00305. None restored marker
-connectivity. R087b isolates the three failures, scores every
-directed sequence pair across disconnected single-copy components
-at existing calibration. Two have zero significant hits out of
-637,020 comparisons. One has 26 reciprocal links, all true. Do not
-invent phylogenies from disconnected data.
-
-R083 reconstructs the full R069 group and pair predictions, rather
-than just annotated pairs. Exact agreement; outputs in scratch, paired
-intervals in R083_intervals (20,000 family draws), effects in R083_scores.
-No claim of significant precision improvements where intervals include 0.
-14,078 of 16,842 remaining OB FN now lie across groups with overlapping
-taxa. Within TF, 9,039 in shattered components, 7,273 in overlapping
-taxa and 3,007 in one root group. In Three, 373 of 906 lack a direct
-hit but could pass scoring if retrieved. R084/85: a candidate
-duplication mapped strictly below the species tree root can unify
-groups with species overlap without asserting inter-group orthology.
-At length ratio >=.90 and reciprocal group evidence R084 adds
-153/0 OB TP/FP, 0/0 Three; QfO native pairs unchanged by construction.
-The risk of unscored mergers requires independent group-level assessment.
-
-R090: re-examine Seq duplicate components after R069. Separate
-components when reciprocal best-hit cores with >=.15 separation
-overlap the largest lineage across >=10 taxa and >=50% of the
-smaller core taxa. Attach remnants by the strongest cross-taxon
-leader with deterministic fallback to the main core. Increases Seq
-to .75122. Removes 0/94 OB, 17/1851 VGNC and 28/373 Swiss TP/FP.
-Eight-taxon simulations cannot activate this rule. Add an independent
-larger taxon check (prospective: 16 lineages for seeds 73261301..05,
-variable length and existing baseline and high-turnover conditions,
-no extrapolation if the mechanism is not triggered). Reserve YGOB.
-R089 reprojected older profile evidence with little effect; R091b-94
-assess new profiles; R088 tests choosing among eight nominations by
-ungapped extension (BLOSUM62 drop 15), not a change to the HMM score.
-
-Operational: R082 107103 invalid integer label in diagnostic error
-message, R087 107119 rejected non-frozen import before work, R091/92
-107134-38 worker import failure (old research package shadowed trial
-build; canceled affected jobs). Retried only as b after preserving
-Python path across imports of archived scorers, logs retained. R091b
-first worker run passed. R071b, R073b through R079 are at aa000107.
-
-    python screen_vertical.py d R080-d
-    python screen_vertical.py d R081-d --multi
-    python candidate.py d R083-d
-    python screen_ancestral.py d R084-d
-    python screen_ancestral.py d R085-d --within
-    python joint.py d R086-d --source R072b --limited
-    python marker_ceiling.py R087b-dev
-    python profile_iteration.py d R089-d
-    # application trial03 first on path (70ef0c64)
-    python dev_channels.py R082b-dev
-    gcc -shared -O3 -fopenmp -fPIC -std=c11 -Wall -Wextra -Werror ungapped.c -o $REC/extend1.so
-    python extend_search.py d R088-d
-    python screen_backbone.py d R090-d
-    python refit.py d R091b-d
-    python refit.py d R092b-d --weight henikoff
-    # R000 environment for scoring again
-    python screen_refit.py d R093-d R091b
-    python screen_refit.py d R094-d R092b
-    python dev_report.py
-    python checkpoints.py
+    ORTHOHMM_CPU_TARGET=native python setup.py -q build_py --build-lib $REC/frozen01
+    python build_receipt.py frozen01 frozen01.json --status frozen
