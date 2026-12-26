@@ -13,9 +13,18 @@ from panel import ENDPOINTS, load, prf, rows
 from report import baseline_panel, table
 from screen_report import accept
 
-PAIR_ONLY = {"R170", "R194", "R195b", "R205b"}
+PAIR_ONLY = {"R170", "R194", "R195b", "R205b", "R270", "R432", "R441i", "R476", "R479"}
+SIMULATION_ONLY = {"R312", "R378"}
 HOLD = ("OrthoBench", "Three Kingdoms")
 FIELDS = ("precision", "recall", "f1")
+
+
+def screen_key(row, modes):
+    if "mode" in row:
+        return row["mode"], row["experiment"]
+    if len(modes) != 1:
+        raise ValueError("Cannot infer mode from a mixed screen")
+    return next(iter(modes)), row["experiment"]
 
 
 def trials(label, baseline, frozen):
@@ -37,8 +46,9 @@ def trials(label, baseline, frozen):
                     raise ValueError((label, mode, key, ep, prefix+k))
         results[ep] = value
     check = {}
+    modes = {mode for mode, _ in cohorts}
     for row in rows(HERE / (label+"_screen.tsv")):
-        item = row.get("mode", "phy"), row["experiment"]
+        item = screen_key(row, modes)
         if item in check:
             raise ValueError("Duplicate arm")
         check[item] = float(row["mean_F1"])
@@ -128,7 +138,7 @@ def run(identifier, last):
         label = path.stem.split("_")[0]
         n = int(label[1:4])
         # R231 was still in flight at the R244 audit lock.
-        if n > last or (identifier == "R244" and label == "R231"):
+        if label in SIMULATION_ONLY or n > last or (identifier == "R244" and label == "R231"):
             continue
         decision = registry[label if label in registry else label[:4]]["decision"]
         if decision == "superseded":

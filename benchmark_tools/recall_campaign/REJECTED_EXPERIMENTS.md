@@ -375,3 +375,6 @@ case. Standalone native fails TF-A precision. No qualification.
 R481: no justification for a three-tree ensemble, even diagnostically.
 The same 56 added VGNC false positives survive pair and event replication.
 Highest protected conditional gain .001110 requires expensive IQ-TREE.
+R466: both sizes fail for A+L, 100 of 104 new native errors across
+ancestral copies. Even R138 itself loses precision in accelerated
+duplicated histories despite better recall and F1; no default.

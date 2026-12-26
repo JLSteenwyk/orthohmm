@@ -6991,3 +6991,94 @@ threads (two resolved). No publication edits before timing audit.
 
     python stable_events.py R481-qfo
     python other_reports.py R481 scores --datasets qfo
+### R482 and R483. Retrospective scope, 18:55 UTC
+
+Extend R244 without changing its inputs. Include the pending R231,
+R245..R481 complete _screen.tsv panels, excluding superseded R195,
+simulation-only R312/R378. R263/313/314 have only sequence results;
+use the sole mode for a table without mode, never assume Phy.
+Keep nine native-only fixed-membership projections separate. Do not
+inflate the global trial count by treating bounds, projected changes
+to untested partitions, explicit-vs-implied sequence calls,
+holdouts, failed controls, incomplete screens or replay checks as
+independent screens. Count distinct P/R vectors as well as repeated
+controls and sweeps. Inspect source hashes and ledger coverage;
+summarize missing non-screen score tables separately.
+R483: derive the observed (non-generalizing) maxima under R000,
+R169 point constraints, simultaneous preservation of recall, and
+unprotected. Rank each decision against R135 for the other mode and
+eight fixed comparator configurations; count full/primary targets
+and empirical Pareto membership. Also report unattainable combined
+ceilings from INCOMPATIBLE best individual endpoint scores ONLY
+as bounds, never a method or an estimate of test-set performance.
+Primary/secondary distinction unchanged; no gate relaxation.
+### 19:03 UTC. R465/466 and R482/483 readback. R484-487 registration
+
+R465 all 48 fresh CLI runs passed. R466 108826: 12/12 paired
+histories with 24 and 44 taxa (six each, two rates). The A+L overlay
+was active in two ancient histories per size but failed the point
+guards at both. Mean native P/R/F1 changes R138 vs e5c in accelerated
+cases (percentage points) -0.407/+4.743/+2.468 at 24 and
+-0.710/+9.921/+5.378 at 44. All-condition recovery F1 gate passed;
+that alone is NOT preservation of precision. Point precision decreased
+in 3/6 and 4/6 accelerated cases. Six-history intervals for all-locus
+precision span zero. At ancient loci alone, dP -.009283 [-.018254,
+-.001602] for 24, -.012910 [-.030188,.002085] for 44. Relative to
+control 81973 newly recovered native TP but 7630 added FP total; 7617
+were between different ancestral copies. Removed calls include 152
+and 920 true pairs at accelerated 24 and 44 respectively. Keep R138
+opt-in, no broader release. R484 attribute every native change via
+the recovery manifest vs within-family changes. Record case, event
+channel, copy ancestry and duplications, stem length, and source
+purity. Do not select rules on these 24 histories.
+
+    python founder_controls.py R465-x${n}p${i} $n $i
+    python other_reports.py R465 attempts scores controls --datasets x24p0 x44p0 ... x24p5 x44p5
+    python founder_review.py R466-challenge
+    python other_reports.py R466 attempts strata origins intervals gates --datasets challenge
+
+R482 verifies 117 comparable screens, 10151 arms incl repeated
+settings and controls. All R244 sources intact. 7099 full Phy (5592
+distinct P/R tuples), 1751 full Seq (1505), 1301 Phy projections
+(fixed-membership native changes only). R483 includes the complete
+inter-screen envelope: even ignoring P and development exposure,
+max observed Phy mean F1 .839224 and best mean rank 4.4. Even the
+unattainable endpoint-wise envelope .846412 falls short of .85.
+Of these Phy screens, 737 meet P/F1 point guards vs all three panels,
+130 meet incremental effect, before generalization. Best .829188
+R338 fails R355. R263 .765509 highest similarly protected Seq
+fails transfer. Not a cap for other models. R483 table-only readback
+first had a hash mismatch solely in the two final rows of outside
+(simulation labels in set iteration order); explicitly sorted, then
+full byte-for-byte identical reproduction of all R482 and R483 files.
+R482 counters include settings from earlier versions. Historical
+scorer direction checked, later R169 effect filter is a descriptive
+overlay on earlier screens. Not a list of independent experiments.
+
+    python tradeoffs.py R482 481
+    python observed_limits.py
+
+R485-487 independent, no trial selection. Can a change in order of
+sequence segments and real subsampling of species expose different
+failure modes of the fixed release? Generate eight new histories,
+seeds 73264901..08, 24 taxa per history with a nested random 12
+including representation from both root daughters, independently
+of genes. Use the existing simulation engine R370 at a fixed scale
+of .75; 24 single-copy controls, 24 post-speciation bursts and 24
+older duplications with differential loss. For each non-control locus
+randomly choose a 3..10-tip internal clade, permute three contiguous
+blocks ABC -> CAB (circular order change) in every copy from that
+clade. An artificial perturbation of alignability, NOT inference of
+real domain architectures or functional fusions. Control and perturbed
+sequence have identical composition and length per tip, same genealogy
+and same truth. Preserve input order within each taxon. Use all four
+contexts (24/12 by original/permuted) with fresh e5c44d89 and R138
+in both Seq and Phy; no overlay. Independently reconstruct relationships
+from serialized events, quantify all attempts including any abstentions.
+Report the exposed 12 within 24 separately from the actual 12-taxon run
+on exactly the same endpoints (restrict pairs, do not infer new labels).
+Measure P/R/F1, TP/FP additions and losses, coverage, causal contrasts
+of the fixed interventions with paired resampling over histories. Compare
+ortholog calls with cross-species truth, not membership. Same R000
+non-regression flags. No retuning. At most 4 simultaneous 4p jobs.
+Budget <20 GiB of 486 GiB free, preserve all. R169 reserved seeds untouched.

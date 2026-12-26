@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 18:52 UTC
+Updated 2026-12-26 19:03 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -38,14 +38,14 @@ Updated 2026-12-26 18:52 UTC
   fail 3 precision gates, skip R451. R452 8/8 reciprocal
   errors. R457 A+L frozen; R458..463 protocol in log.
   R458/9 WAG LG 37/48 active pass; R460 exact. R462/3 verified, R461 rejects, R467 audit.
-  R464 complete. R465 108786..797 running. Collect attempts,
-  scores,controls x24p0..5,x44p0..5 then founder_review.py
-  R466-challenge. No re-selection on any of these.
+  R464-466 complete. R138 precision loss in accelerated cases.
+  R484 trace decisions. No re-selection on any of these.
   Use JTT as validation only, not a fresh holdout or for tuning.
   Keep final validation seeds unused.
 - R468..475 Seq fails 40-taxon dP. No R474. R476-7b AN+guards fail. R478-80
   nested evidence no activity. R481 triplicate agreement insufficient.
-  Keep R169 and transfer gates unchanged. Audit all screen envelopes.
+  Keep R169 and transfer gates unchanged. R482/483 verified.
+  R485-487 plan fixed in log. All new histories are evaluation only.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and

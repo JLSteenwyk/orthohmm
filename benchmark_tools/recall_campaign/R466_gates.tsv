@@ -1,0 +1,3 @@
+dataset	taxa	attempts	pairs	active_ancient	qualified	reason	minimum_mean	minimum_f1	recovery_minimum_mean_f1	recovery_f1_guard
+challenge	24	12	6	2	False	assessed	-0.0009835495725152483	-5.4520362930965405e-06	0.0006649017745319526	True
+challenge	44	12	6	2	False	assessed	-0.0016041901403933319	0.0	0.0010819069858924262	True
