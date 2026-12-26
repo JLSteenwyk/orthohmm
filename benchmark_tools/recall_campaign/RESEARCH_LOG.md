@@ -643,6 +643,92 @@ with corresponding iteration, trial03 first for R070-75 only):
     python joint.py d R076-d --source R071b --limited
     python dev_report.py
     python checkpoints.py
+## R125-136. Shared host timing pilots and choice of guarded recovery
+
+R125-127,129: one job per launch at 32 physical CPUs/128 GiB,
+fresh input copies, empty output and compilation cache, one pinned
+launcher per cgroup. Same speed_campaign/panel_run boundaries incl.
+process startup. Check primary hit arrays by gene names, species,
+queries, targets and unrounded scores. Checkpoints are output only.
+Pilot jobs do NOT estimate the primary treatment effect. E.g. other
+activity ~157-162 logical CPU equivalents: the identical initial search
+was already 104.88 vs 76.91 s in R125/126. Never infer that this extra
+time was caused by the secondary search.
+
+Trial10=bb9626ab, trial11=ae9f95dc, trial12=6f9ef942, trial13=967f2b39.
+R128 107251-53: executing the copy rule without JIT exposed int32 index
+overflow for large gene IDs; fix both pair keys and size products; add
+regression at n=70000. R128b 107254-56 uses the actual first search and
+actual additional search (up to three representatives), and also forces
+isolated-copy stress by assigning all the singletons to one precursor.
+Require exact leaders, competitors, family and singleton links, copy and
+join decisions. On 4/8/12 taxa, vector ranking 0.147/1.233/2.940 s vs
+12.768/0.894/1.982 s for sparse (JIT/cache state different; no general
+speed claim). Bound compact ranking by 128 taxa, 2^21 gene-taxon cells,
+2^23 input hits; bound non-JIT unions by 4096 edges and 2^17 source
+labels, copy work by n_edges times squared taxa <=2^20. R130 107260-62
+checks same groups as R097. Local focused test runs 107258 and 107271
+passed 42/42 and 45/45 respectively. CI 51876375430 and 51877639040
+all eight checks passed. 69 research tests passed on trial12 and trial13.
+
+R131/132 vet each proposed link, not the component. Test reciprocal,
+copy, number of different winners, and evidence proportional to size.
+In dev and exposed validation simulations (Phy) 2_multitaxon (>=2
+multi-copy sources and directed proposals >=sum of their richnesses)
+recovers net 6517/24, 2143/0 TP/FP vs unrestricted 6823/28, 2179/18.
+R133/134 precompute directed hits across source families where winner
+score is positive and runner-up <=85% of winner. Recheck the evidence
+on the entire proposed parent, counting only within-parent support.
+For >=2 internally duplicated intact families, require either as many
+votes as taxa or votes originating from >=half the taxa (few_and_unseen).
+Not necessarily distinct homologs or independent observations. Keep Seq
+unchanged as its original within-species veto, copy-density and core
+rules are different. No algorithm has access to reference outcomes.
+R133 Phy net 6537/24 and 2135/-4 TP/FP, 63 more true than 2_few_votes
+on dev, same on exposed validation. R134 keeps 676 vs 648 new Three
+true pairs; compared with R090-backbone sacrifices 85 Three TP, 40
+TreeFam-A TP (3 fewer FP), 1 VGNC TP. No change in OB or Swiss scores.
+R135 require exact R134 scores on all five endpoints as well as recovery
+identities across all 1678732 genes (3 datasets, each mode). Phy verifies
+vote guard against R083 whole-parent reversion. Check native pair sets
+again against actual historical trees in R136. R135_intervals are
+conditional paired resampling on exposed endpoints, not confirmation.
+R131/133 score rows are mean differences within condition; sum counts
+by multiplying by completed seeds, not by number attempted.
+
+Reproduction (d = ob, three, qfo unless specified; all runs use fresh
+REC/production or REC/results directories and Slurm as above):
+
+    # R000 launcher environment, 32 physical / 128 GiB, exec, one at a time
+    python fresh_cli.py ob4 seq R125-ob4-seq --pilot --receipt trial10.json
+    python fresh_cli.py ob4 seq R126-ob4-seq --pilot
+    python fresh_cli.py ob4 phy R127-ob4-phy --pilot --receipt trial10.json
+    python fresh_cli.py ob4 seq R129-ob4-seq --pilot --receipt trial12.json
+    python timed_results.py pilots --pilot R125-ob4-seq R126-ob4-seq R127-ob4-phy R129-ob4-seq
+    # prepend trial11, then trial12, then trial13 to R000 PYTHONPATH
+    python small_check.py 04 R128b-04  # also 08/12, trial11 (old API)
+    python check_recovery.py d R130-d   # trial12
+    python supported_join.py dev R131-dev
+    python supported_join.py d R132-d
+    python copied_taxa.py dev R133-dev
+    python copied_taxa.py d R134-d
+    python risk_report.py R131  # repeat R133; screen_report.summarize R132,R134
+    python checkpoints.py
+    python verify_supported.py d R135-d  # trial13
+    python check_roots.py d R136-d --expected R135
+    python other_reports.py R135 scores intervals remaining
+    python sim_cli.py R137p0-recheck --stage recheck --manifest $REC/simulation/recheck/verified.json --sha 749fe9166e18164d8c9646ba271005bfe9d332d62df9e1304ede4b46f77aaa53 --start 0 --end 7 --build $REC/trial13 --freeze $REC/recheck13.json
+    # repeat R137 with [7,14),[14,21),[21,28),[28,35)
+
+## R137 recheck locked at 02:15 UTC, 26 December
+
+Before scoring or fitting to any R109 outcome, choose R134-supported
+(Seq unrestricted = R090-backbone, Phy few_and_unseen). App 967f2b39
+remote, recheck13.json SHA256 86ef162932d9c00e136d21e39b1608f135e0c6f4ef717e0c5351fd63182d9c4b,
+R135 complete. Prioritize the smaller duplicate-family exposure vs
+R090-backbone over its +0.00148 mean F1. No alternative fits or selection
+against R109. Check the predeclared R000 rules and inspect transfer. All
+R108 outcomes are development only. The final set is still unobserved.
 
 ## R109-124. Guarding against differential copy loss
 

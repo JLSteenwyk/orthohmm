@@ -111,3 +111,11 @@ on the chosen roots instead adds 339/24 TF, reducing precision. R123
 one_margin passes QfO but R124 adds just 29/5 TP/FP in the 67 completed
 old cases and 10/5 in the 31 completed validation cases. Do not infer
 that a local quartet match alone overrules an inferred duplication.
+
+R128 non-JIT copy overflow: invalid; superseded by R128b. Do not use
+compact tables without a bound (8/12-taxon warm runs slower than sparse).
+R131/132 per-link policy 2_multitaxon removes net increase in R108 errors
+but costs 194 correct Three predictions for no BUSCO precision benefit.
+R133/134 2-source parent guard with species breadth fallback sacrifices
+some panel F1 vs R090-backbone but improves protection against the exposed
+duplication failure. This is a prospective test candidate, not a default.

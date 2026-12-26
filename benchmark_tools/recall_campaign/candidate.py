@@ -97,7 +97,7 @@ def reconstruct(d,mode,control,label,source):
     return dict(groups=final,keys=keys,changed=changed,islands=affected)
 
 
-def run(d,dest,clock,config,source):
+def run(d,dest,clock,config,source,builder=reconstruct):
     with timed(clock,"load"):
         control=controls(d)
     records=[]
@@ -105,7 +105,7 @@ def run(d,dest,clock,config,source):
     errors=[]
     for mode,(run,label) in zip(("seq","phy"),CHECKPOINTS[config]):
         with timed(clock,mode):
-            data=reconstruct(d,mode,control,label,source)
+            data=builder(d,mode,control,label,source)
             np.savez(dest/(mode+".npz"),**data)
             target={r["endpoint"]:r for r in rows(HERE/(run+"_scores.tsv"))
                     if r["mode"]==mode and r["experiment"]==label}
@@ -133,7 +133,8 @@ def run(d,dest,clock,config,source):
     table(dest/"intervals.tsv",intervals)
     table(dest/"remaining.tsv",errors)
     write(dest/"verified.json",dict(dataset=d.name,job=os.environ["SLURM_JOB_ID"],clock=clock,
-           code=digest(__file__),config=config,source=source,files={p.name:digest(p) for p in dest.iterdir()}))
+           code=digest(__file__),builder=digest(builder.__code__.co_filename),config=config,source=source,
+           files={p.name:digest(p) for p in dest.iterdir()}))
 
 
 if __name__=="__main__":

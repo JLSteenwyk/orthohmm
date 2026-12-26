@@ -27,7 +27,7 @@ def worker(i):
     return replace(out,reconciliation=None),hashlib.sha256(raw.encode()).digest()
 
 
-def run(d,dest,clock):
+def run(d,dest,clock,expected="R083"):
     global STATE
     with timed(clock,"prepare"):
         p=d.out/WORKING
@@ -70,7 +70,7 @@ def run(d,dest,clock):
               rec.evidence.leaders(d.sp,get_hits(d),tuple(extra[k] for k in ("x","y","score"))),phylogenetic=True)
         result=PhylogenyRecovery(plan,d.ids).project(outcomes)
     with timed(clock,"verify"):
-        candidate=cache(d,"R083","phy")
+        candidate=cache(d,expected,"phy")
         g=labels(([d.ids[x] for x in part] for _,part in result.roots),d.n)
         if not equivalent(g,candidate["groups"]):
             raise ValueError("Changed final partition")
@@ -91,7 +91,7 @@ def run(d,dest,clock):
              evidence=dict(Counter(result.events.values())),choices=dict(choices),
              input_trees=h.hexdigest(),pair_sha=hashlib.sha256(keys).hexdigest()))
     write(dest/"verified.json",dict(job=os.environ["SLURM_JOB_ID"],dataset=d.name,clock=clock,
-        source=digest(__file__),guard=digest(pp.__file__),app=digest(rec.__file__),
+        source=digest(__file__),expected=expected,guard=digest(pp.__file__),app=digest(rec.__file__),
         files={p.name:digest(p) for p in dest.iterdir()}))
 
 
@@ -99,10 +99,11 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("dataset")
     p.add_argument("run")
+    p.add_argument("--expected",default="R083")
     args=p.parse_args()
     dest=REC/f"results/{args.run}"
     dest.mkdir(parents=True)
     clock={}
     with timed(clock,"dataset"):
         d=Dataset(args.dataset)
-    run(d,dest,clock)
+    run(d,dest,clock,args.expected)

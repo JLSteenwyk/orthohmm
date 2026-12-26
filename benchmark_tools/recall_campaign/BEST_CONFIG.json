@@ -1,5 +1,5 @@
 {
-  "state": "validation_exposed",
+  "state": "recheck_locked",
   "screen_leaders": {
     "cost_checkpoint": "R069-stable",
     "dual_search": "R077-dual",
@@ -8,11 +8,12 @@
   },
   "production_candidate": {
     "status": "opt_in_only",
-    "sha": "bb9626abc005247487c10b4b20af9984a9884d27",
-    "checkpoint": "R090-backbone",
+    "sha": "967f2b39a245eccf7f3b0a963c7071162ae4e53a",
+    "checkpoint": "R134-supported",
     "add": [
       "--family_recovery"
-    ]
+    ],
+    "recheck_sha256": "86ef162932d9c00e136d21e39b1608f135e0c6f4ef717e0c5351fd63182d9c4b"
   },
   "app": "e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb",
   "research_parent": "44d8e6f5b29ffd4018b5fb1b822b5ee12ddce004",
@@ -60,7 +61,8 @@
     "Development exposures only, joint gate met in replay but below research targets",
     "Check runtime, transfer, partition and pair consistency on actual CLI before confirmation",
     "Alternative rooting can lose as well as gain TP",
-    "R108 validation examined, development-exposed. Recheck is new. No final exposures."
+    "R108 validation examined, development-exposed. Recheck is new. No final exposures.",
+    "R134-selected before recheck, exploratory R108 not counted as confirmation."
   ],
   "additional_large_seeds": [
     73261301,

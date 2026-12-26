@@ -22,6 +22,7 @@ CHECKPOINTS={
     "R090-backbone": (("R090","0.15_10_2_0.5"),
                       ("R069","3:either_matched:5copy-0-dense:equal")),
     "R090-duplication": (("R090","0.15_10_2_0.5"),("R084","ratio_0.0_0.0")),
+    "R134-supported": (("R134","unrestricted"),("R134","few_and_unseen")),
 }
 
 
