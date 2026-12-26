@@ -4594,3 +4594,128 @@ Do not transfer a brute-force method to full sets without cost
 evaluation. Simulation dev/validation only, 105 exposed attempts
 (98 eligible), same bridge rules. Limit 12 GiB RAM and estimate
 <2 GiB additional disk, 581 GiB free.
+R335 108038 CPUS=3. R335b review both orientations, quantifying
+any, close (>=.85) and stronger (>1) rival score fractions with
+E<1e-4, and true alternatives among them. Split by whole group
+vs other groups, repeat the nine R334 gross TP and FP contrasts.
+A true alternative may be a co-ortholog when the original call
+is correct. Use a separate observable channel for veto costs.
+
+    python slot_exhaustive.py R335-exposed
+    python slot_rivals.py R335b-exposed
+### R335 and R313 readouts | 12:36 UTC
+
+108038 R335: 6328 unique proposals across 98 eligible cases,
+12,114 directional slots covering 1,272,550 required directed scores,
+2,366,276 including reverse, 3465 HMM scores and calibrations audited,
+12.57 CPU s scoring only. R335b 108044: 882 prior contrasts verified.
+On dev winner_0.75_any:signal:direct:genes 33/33 FP have an external
+true significant rival in at least one direction, 30 close, 23 stronger.
+An external *observed* rival also vetoes 235/3574 correct calls (108
+close; 56 stronger). Exhaustive search supplies a diagnostic, not a
+feasible default. Counterfactual opportunity, not a fitted estimator.
+
+R336: use no truth beyond evaluation. For each R334 policy compare
+the predicted copy's oriented HMM score to each other significant
+candidate *outside* the recipient root in that target taxon. Veto
+if either end has an external significant copy (or close >=85% or
+strictly stronger, as before). Whole-veto rejects the entire proposed
+join on conflict on any predicted cross edge. Local veto removes
+the individual edge, but requires all genes on both sides to retain
+some eligible cross-edge for any join, protecting group decisions.
+Reproduce all 882 controls. Require nonnegative P/R/F1 deltas
+per condition in both partitions and positive recovery in each, for
+each of 54 contrasts. R337: only for passing methods, test whether
+cheap bounded nominees with the same HMM can retain protection.
+Require same gates. R338 conditional real test: all such survivors
+require R169 vs R135 and no negative delta on native recall. Real
+compute projection required; no transfer or tuning on R149-52 or
+YGOB. Exposed only. Resource estimate <1 GiB scratch.
+
+R313 107880..82 50/50 transferred, 36/50 protected, 9/50 R169
+point survivors. Highest mean .754449 disjoint_general_base_margin
+loses .003422 precision on OrthoBench. Best eligible all_general_base_best
+.753778 (+.002556 vs R135), tied with the additional reverse
+requirement; preselect the simpler forward only for all follow-up.
+Trace of the full discovery set 2844/9355/14563 CPU s, clearly too
+costly as-is. R340 (distinct work stream): perform the same full
+unbanded local HMM ranking with e<.05 retained incl overlapping
+competitors; restrict direct path tracing to the disjoint best pairs
+passing E<1e-4 and then verify >=50% coverage. Omit reverse entirely.
+Check every nominee, score and accepted link against R313. Measure
+wall, CPU and RSS. R341 generalization gate: on all exposed, already
+generated R265 and R316b turnover histories, unchanged top strategy,
+no mean loss vs R138 Seq within size and condition for precision, recall
+or F1 and some true recovery; report individual losses. No additional
+tuning. Only consider fresh holdouts after these and cost checks.
+
+    python -c 'import followup; followup.report("R313",["ob","three","qfo"],"seq")'
+    python other_reports.py R313 counts
+    python slot_veto.py R336-exposed
+### R336 readout and sparse challenger protocol | 12:40 UTC
+
+R336 108060 54/54 clear all development and exposed-validation
+conditions. winner_0.75_any:original:observed:local contributes
++4375 TP 0 FP dev and +1331 TP 0 FP validation, not independent.
+R337: combine the three fixed (annotation-free) R186 proposal pools;
+score every proposed cross-pair in both directions. No new prediction
+may be made from the challenger list. Four alternatives: the union
+of cross pairs alone, plus the four best distinct target sequences
+from reduced 6-of-9 spaced words (as R185), contiguous reduced 5-mers
+or both channels. 32/512 postings caps, length ratio 1/3..3,
+X-drop 15 and local score >=40. Deterministic ties by checkpoint
+index. Include both directions of each nomination. No adjusting
+cutoffs post hoc. Check exact pair search agreement with exhaustive
+scores on every selected edge; report slot, evidence and cost counts;
+screen all 216 variants relative to R138. Confirm the R336
+vetoes form supersets before applying the gene-coverage requirement.
+R338 only for passing channels with matched R190 redo/verification
+and the same real gates. For efficacy, choose by dMean then fewest
+additional false positives in aggregate for an advanced policy.
+No joins guided by annotations. R340 108065..67 3/3/5 cores.
+R337 108080: 30,560 directed scores vs 2,366,276 exhaustive;
+exact HMM and E-value checks. No additional rivals: 0/54 admit.
+Each active channel: 54/54 pre-screen pass. For example,
+winner_0.75_any original observed local: combined TP/FP dev+validation
+6206/55 with no extra search, 5944/4 spaced, 5865/3 contiguous,
+5827/2 union. Same prespecified gates for R338; retain both sets of
+costs. Requested R341 108083 stopped in first library creation on a
+worker path error (legacy package). R341b: explicitly restore launch
+path and verify spawned profile workers under weight01 per R340.
+No scientific changes.
+
+    gcc -shared -O3 -fopenmp -fPIC -std=c11 -Wall -Wextra -Werror rival_kernel.c -o $REC/rival1.so
+    python rival_search.py R337-exposed
+    python defer_terminal.py D R340-D  # weight01, 3/3/5
+    python defer_stress.py R341b-stress  # weight01
+### R340 measured; R179 blocks and transfers | 12:48 UTC
+
+108065..67. Exact R313 query, selected evidence, score vectors
+above screening threshold, forward paths of all finalists and joins.
+OB/Three/QfO 1263/2142/3637 of 113657/372649/553818 traced;
+873/1607/2472 final joins. Full comparative work (profile building,
+nominations, local and downstream scores, path verification; not I/O
+or accuracy scoring) 3425.6/10296.9/16467.1 CPU seconds in R313
+vs 587.84/889.77/1816.57 CPU s. Same thread counts as R313 within
+each task. R340 skips diagnostics (band ablation and reverse) as well
+as delaying spans. Not an end-to-end comparison. Added R340 core
+work 7.47/7.21/1.49% of the archived Seq CPU denominators in R200,
+*in addition to* R138 overhead, not yet a complete release gate.
+108085 R341b. R338 jobs 108086..88, 3/4/6 cores, <=22 GiB. Hardware
+pressure recorded in matched measurements. 368 research tests pass.
+
+R179A first eight runs ended after about 119 min combined vs 63 min
+archived medians (2x 4/8 CLI Seq/Phy pairs). Project at this host
+load ~4.7h per block including 12. Remaining before 09:33 UTC cutoff
+>20 hours, reserve >2 h after timing. Choose BOTH complete optional
+control blocks per protocol based only on elapsed and remaining time.
+No new decision based on observed direction of speed. 573 GiB free.
+B 108090..101 after 107498, audit 108102; C 108103..114 after
+108101, audit 108115. All runs sequential; small read-only validation
+jobs and unrelated host activity concurrent. No filtering on load.
+
+    python rival_real.py D R338-D  # frozen01, 3/4/6 cores
+    python rival_real.py report
+    python other_reports.py R338 search
+    python other_reports.py R340 cost stages
+    python other_reports.py R341b scores summary stages --datasets stress

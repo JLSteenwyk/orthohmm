@@ -272,3 +272,7 @@ R329: 0/96 protected, many-to-many matching does not support the
 assumption of equal accuracy for co-orthologs with common partners.
 R332 0/72 point-qualified over 14 exposed strata, no R333. Specific
 links leave dP failures in divergent histories despite HMM evidence.
+R337: none of the 54 rival controls with only the union of R186
+cross pairs qualify. No external rivals observed without a search.
+R313: reject 41/50 real variants including the unconstrained F1
+winner. No tests of new thresholds on the confirmation datasets.
