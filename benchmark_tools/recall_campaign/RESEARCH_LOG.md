@@ -3689,3 +3689,75 @@ transfer and complete runtime required. No rollout by index or data
 source. Additional disk estimate <2 GiB per dataset. No new dependencies.
 
     python tail_capacity.py d R297-d
+
+### R298-300 | 10:06 UTC
+R297 107737..739. Predeclare R299: candidate pair xy must be a
+cross-source native call of a newly reconciled tree, preserving all
+within-source calls and root identities at its endpoints (local), or
+throughout the whole block (global). Retain all previous predictions
+and reject whole >300-gene connected joins. Pool each enabled context
+separately; additionally test their union and repeated (>=2 contexts)
+evidence. Controls: all, high-confidence, direct top HMM match in at
+least one direction, reciprocal, reciprocal margin >=10%. Alternatives
+for duplicated families: if x prefers y' and y prefers x' then require
+all four xy, x'y, xy', x'y' to be called by the same tree. Require a
+closed preferred x'y' pair, then optionally require one direct vote,
+decisive >=10% preferred-pair margins, high speciation confidence, or
+within-species similarity of each nonpreferred copy to the preferred
+copy at least as strong as its cross-species leader. The latter uses
+the same HMM score units on the same query. Missing evidence is not
+a vote. This closure is not R269 path completion: it suppresses
+predictions, and cannot invent edges. R300 apply the identical filters
+to R223 smaller intact families (all contexts independent of R298);
+verify isolated controls vs R224. R169 thresholds unchanged. Record
+all outcomes, also absent opportunities. R300 can run before R298
+because the procedure and size domains are fixed before evaluation.
+
+    python tail_trees.py d R298-d
+    python tail_score.py d R299-d R298
+    python tail_score.py d R300-d R223
+
+### R289b / R292-4 / R296-300 / R301 prospectus | 10:14 UTC
+Research suite 300 passed. R289b 107749 after R289, independent guide
+readback, all attempted denominators retained. As specified for R289,
+every supported mask including counterfactuals must reach .80 for
+R290; no substitution on successes. R292 OB and Three exact; R293/4
+107747/8 afterok. R296 107736 verified isolated changes in all R287
+strata. In divergent turnover Phy, all 35 FP additions arose from joins
+of two sources; 33 had true alternatives in BOTH endpoint species
+outside the joined group, two in one. None had more than one copy
+at the two endpoints within either source. In 25 instances neither
+endpoint has a significant leader to the other species, 4 times only
+a different valid ortholog is nominated, 2 unilateral direct and 4
+mutual. Likewise 2,625 of 3,552 true join additions have no leader in
+either direction. A blunt leader veto is biologically costly. Root
+choice contributes +7 TP, -29 TP, -18 FP (here not +35 FP).
+
+R297 107737..9 unrestricted optimistic mean gain for 301..1500:
+G2 +.011731, H2 +.008652, C2 +.008638; dual leaders only +.001677,
++.000874, +.000870 respectively. Parent above 1000 +.000009. For
+TreeFam-A, 1,988 missing positives (H/C) concentrated in five such
+blocks (peak 786); 2,666 in G2 across 16. No positive OrthoBench
+or Three opportunity here. R298 107750..2 (6/2/1 workers QfO/OB/Three)
+then R299 107753..5. R300 107742..4. H2/C2/G2 only.
+
+R301 diagnostic: can a competitor be *observed*, not merely known
+from truth? In each R296 Phy join classify the existence of additional
+candidate genes in each endpoint species from same-species best hits,
+direct and family-pooled leaders, any primary significant HMM hit,
+and neighboring groups found via those hits. Count how often the true
+alternative would be included among observed candidates, and the rate
+at which true joins also trigger. Do not infer orthology from the
+known sister labels. Require identification of at least one true
+alternative on half of the divergent-turnover FP before attempting
+a novel score contrast. If too few are detectable, do not train a
+classifier on such scarce data. No change to selection criteria.
+
+    python marker_readback.py R289b-exposed
+    python copy_availability.py R301-exposed
+
+R292 verified 107732..4: both partitions, C2 and resulting tree roster,
+all pair keys, assignments and endpoint scores match. C+N vs R135:
+QfO +147,342 predictions (not all scoreable), VGNC +146 TP +0 FP,
+Swiss unchanged, TreeFam-A +301 TP +4 FP. OB unchanged, Three +17/0.
+Mean .826249 vs .824104. Development only. R293/4 queued.

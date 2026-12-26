@@ -1,0 +1,4 @@
+dataset	active	H	G	blocks	joins	excluded	corner_native	corner_seeds	corner_unresolved	corner_blocks	corner_incomplete	corner_over_cap	corner_opportunities	corner_skipped	corner_proposals	corner_corners	corner_multi_taxon	C_calls	N_calls	CN_calls
+ob	11228	45328	192653	265	555	0	981463	0	0	141750	361	0	2804	0	2804	2804	0	1140	0	1140
+three	50139	117229	307050	444	1033	0	1371003	0	0	81101	231	0	1959	0	1959	1959	81	1855	81	1936
+qfo	82433	1830557	6216297	1814	4980	0	6852974	0	0	426636	6091	0	333145	0	333123	333123	124611	22731	124611	147342

@@ -240,3 +240,6 @@ R280: highest mean gain .000223 and loses OB precision. The three
 non-regressing policies produce zero improvement.
 R281a skips the stricter G treatment because even the optimistic
 per-relationship member and pair bounds fall below +.002.
+R297: restoring intact large parents above 1,000 is ineligible on
+its best imaginable additional calls. No dual-leader-only tail option
+can pass R169 either, but keep as controls within R299.

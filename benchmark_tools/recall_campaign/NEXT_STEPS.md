@@ -24,3 +24,7 @@ log for protocols. Monitor CI and disk. R138 frozen; no tuning on
 confirmations, no new defaults. R142 and R146 verified, fresh ledger
 5/8. R144 wait for R159. Weighted columns speedup 777e13cb green,
 not used in frozen inference. Watch R179A timing, B/C after A.
+R289b 107749 afterok. R292 OB/Three exact; R293/4 107747/8
+after qfo. R296/297 complete, tail labels H2 C2 G2. R298 107750..2
+then R299 107753..5. R300 107742..4. After all, collate counts and
+followup R299/R300. R301 next. R281 and R286 OB/Three complete.
