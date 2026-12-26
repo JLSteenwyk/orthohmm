@@ -391,3 +391,7 @@ fraction of testable source pairs but cannot preserve P on at
 least one simulation condition in each of the 11 real-effect
 passers. No transfer or selection on fresh panels. Do not use
 a negative rate test alone to overrule candidate trees.
+R499 uniform wider band fails Phy precision under altered order
+despite large recall improvement (7/8 lower precision). R504
+and R505: real direct signal on few residual relationships and
+37.8% higher CPU in the sampled primary searches; no release.

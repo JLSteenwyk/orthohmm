@@ -7381,3 +7381,226 @@ test a reference-blind, bounded HMM off-diagonal search and a
 separate genuinely order-specific test for cyclic similarity.
 No fixed rotation fraction in inference, no simulator detection.
 Storage R498 <300 MiB of 478 GiB; preserve original replicates.
+
+### 19:52 UTC. R498 and R499 prospective pipeline test
+
+R498 108882..889. Affected-end exposure exactly one per pair,
+both treatments scored identically at width 64 in R497b.
+Plain condition either direction significant D64/D192/full:
+104462/104462/104462 of 104563 known positives; 25477/25477/25477
+of 26059 same-locus cross-species negatives. Moved:
+11975/103887/103904 and 784/24614/24677. Thus most *direct*
+lost evidence reflects the standard proportional band, but the
+wider band restores support for many paralogs too. Not pair calls.
+Only 17 more detected true pairs and 63 more paralogs beyond
+192. R498 stores diagnostic raw scores locally, never a query list
+for candidate selection.
+
+    python order_width.py R498-x24pI I
+    python other_reports.py R498 probe --datasets x24p0 ... x24p7
+
+R499 unconditionally widen initial production HMM (only) from 64
+to 192, identical candidate order and calibration. No change to
+downstream inference. Fresh research wrapper on R138; check
+each invocation, Seq/Phy search equality, independent outputs.
+Test both contexts full24 x8 x two modes. Compare to paired
+R486 R138 using matched products; include coverage and marginal
+precision, all original losses, costs (four-core diagnostics
+only, not matched timing). Gates: P/R/F1 nondecreasing separately
+on both treatments, +.02 recall in moved, no additional failures;
+all actual benchmark promotion requires R000/R169, independent
+validation and overhead <=10%. Do not conflate with the initial
+band-independent R468 post-cluster screens. Storage ~0.5 GiB.
+R500 test conditional routing if overspending or imprecise.
+
+### 19:54 UTC. R500..R503 lock before downstream trial readback
+
+R498 only nominates *mechanisms*, not test examples. R500:
+detect displaced evidence among the actual primary prefilter
+candidates. Keep every admitted hit unchanged, retry only a
+previously insignificant candidate. Use comparable lengths
+(min/max >=.75), exact unambiguous unreplicated within-sequence
+4-mers. Require at least four seeds with a consistent proportional
+phase outside +/-64 aa (allow +/-12 aa centered residual).
+Search at most one additional alignment per affected candidate.
+R501 "offset": retry the original sequence with enough room
+for the displaced diagonal, width 192 inclusive; double the
+retried E value to account for two probes. R502 "cyclic":
+require the two arms, two seeds on each side, and align after
+rotating the target by the inferred displacement (one trial),
+width 64. Multiply the retried E value by target length plus
+one (all possible shifts plus control). These are conservative
+heuristics, NOT calibrated expectations for cyclic alignments.
+Do not retune thresholds, assign species-specific constants,
+read truth or inject sequence boundaries. Identical raw input,
+original families not edited, only primary search changes.
+Require no alterations of existing significant scores and
+determinism. Restrict to prefilter-supported candidates; no
+claim of complete rotation invariance or biological prevalence.
+R503: compare P/R/F per exposure and mode vs original R138
+and always-wide. Gates as R499; report changes in cost, coverage
+and all tp/fp movements. For promising results validate on
+independent conditions, no optimization on remaining heldouts.
+Target <1.5 GiB new total with 478 GiB available. Preserve
+all on-disk results and job IDs. Same verification as R499.
+
+### 19:59 UTC R500 implementation and R504 direct-opportunity audit
+
+R500 tests cover boundary at 64, noncanonical residues, repeats,
+both signs, phase offsets 78/184/450, opposite direction, mixed
+retained/adapted scores. Corrected a test: rolling by 64 creates
+a second arm displaced by -236 in a 300 residue protein, eligible
+for the offset-only test. Nonwrapped test uses a padded shift.
+Six passed. R499 108890..897, R501 108898+108900..906,
+R502 108899+108907..913. All fresh 4 physical core jobs.
+R504: compare R003 actual candidate reachability (positive
+rank <=100, whole target corpus) vs widths, one retry and
+cyclic for all known pairs. Match R468 direct 64/192 raw values.
+Include only actual prefilter nominations for primary contrast;
+also report counterfactual no prefilter. Stratify by precomputed
+R135 residual strata, separately preserve positives not lost
+and explicit negative support. Not a production nomination
+procedure and not a change in F1; indirect paths can change.
+R505 cost validation: representative sample independent of
+annotations before considering larger-scale deployment.
+
+### 20:04 UTC. R179 AB, R504 readback and R505 lock
+
+R179 24/24 complete commands, four 12-taxon identities with
+eight-core runs. Two blocks too few to conclude; 12-taxon CPU
+ratio Phy 1.0244 Seq 1.0492 vs e5c, two-run median wall .909
+and 1.093 respectively. Wait for C; wall excess under load
+individually >10% in A 4p Seq and Phy, B 12p Seq. No resubmission.
+
+R504 108914..916 complete: out of (OB 16842, VGNC 1815, Swiss
+984, TreeFam 21594, Three 991) eligible **missed** references,
+respectively (235,2,22,132,12) gain *first* direct significance
+under the wider band with real candidate ranks. Only (22,1,0,36,5)
+for offset and (5,0,0,1,1) for cyclic. Sum across endpoints
+counts references, not unique relationships. Bypassing the
+prefilter raises wide to (2174,33,44,853,102), underscoring
+why the direct opportunity on stress histories need not transfer.
+Not orthology gains and not a bound on indirect graph changes.
+
+R505: independent of labels select 12 ordered distinct species pairs
+by cyclic neighbors of one fixed permutation per dataset RNG 61125,
+512 random queries without replacement per species (all if smaller),
+full target. One physical core. Include prefilter + index; use
+balanced order of the four algorithms after untimed activation
+tests for all paths. Compare original hit *and score* readback
+with frozen checkpoint, every candidate identity across arms,
+original significance retained and old scores in selective retries.
+CPU and wall are diagnostic paired kernel measurements, not
+production timing or accuracy. Keep per-direction query ids,
+scores and matches compressed. <150 MiB vs 477 GiB free.
+
+### 20:11 UTC. R499, R505 receipts and R506..R511 prospective empirical test
+
+R499 32/32. No membership or pair changes on plain. On moved24
+dP -.003382 Phy (seven losses), dR +.215410, dF +.134162; Seq
++.052947/+.191753/+.112291 (one precision loss). R505 108917..9
+18,432 queries, 1,784,589 candidates, 50,107 hits/scores EXACT in
+original. Wide/offset/cyclic +10888/+725/+41 hits and SUM CPU ratios
+1.378/1.178/1.164 for primary search only. Wide changes 18,660
+prior scores, zero changed by selective. Neither extra hits nor
+runtime effects can be substituted for full-pipeline claims.
+
+R506..R511. External transfer after whole-genome duplication.
+A new question, not another search over filters: do the gains on
+fragmented families survive naturally duplicated genomes when the
+reference can distinguish loss of opposite copies by gene order?
+Do not optimize against this evaluation. R138 fixed in advance,
+regardless of the other research-only trials. No data or metadata
+from these trials may influence a method, threshold or release.
+
+POInTbrowse (https://doi.org/10.1186/s12859-023-05298-w,
+https://wgd.statgen.ncsu.edu/help.html and Downloads/README.txt).
+Use the 2020 **paired** CDS and bestorthos archives from Downloads/
+AtAlpha/ (six species) and TGD/ (eight). Both have a single genome
+doubling before the sampled divergence and a distributed best track
+assignment with confidence. Not yeast (avoid recycling YGOB).
+These are *external synteny predictions*, not experimental truth.
+Some taxa may also occur on earlier panels. Not complete proteomes.
+No addition to primary aggregate, ranking or timing endpoints.
+
+R506 pin raw inputs and parse provider columns, verify full order
+and ID coverage. Convert the archived nuclear CDS to proteins with
+the standard code, strip terminal stops, translate internal stops
+or ambiguous residues as X, count incomplete codons and all repairs.
+Reject if unresolved missing/duplicate ID discrepancies prevent
+trustworthy mapping; never infer the track from the FASTA order.
+Use all mapped proteins even below confidence floor, opaque IDs with
+permutation independent of track, no grouping files in CLI paths.
+Do not expose names, order, confidence, coordinates or tree to a
+method. Archive every transformation and input digest locally.
+See release validation policy in R000.
+
+R507/R508 e5c and R138 frozen high sensitivity Seq and Phy
+with the original flag sets. R509 OrthoFinder 3.1.5 independent
+-og and full phylogenetic (one realized run each, not a stability
+claim). 8 physical cores/sample, 32 GiB; fresh, **accuracy-only**.
+Never use these timings to claim equivalence or relative speed.
+R510 use high-confidence sites (BESTPROB >= .95) as scored subset,
+and all sites as prespecified sensitivity; only different-species
+pairs *within one pillar*. Same track = positive; opposite track =
+putative negative. Cross-pillar predictions unlabelled, report
+separately. Compare final co-membership for Seq and native pair
+calls for Phy; also show Phy membership. Distinguish reciprocal
+loss (both species are single copies, different tracks) and retained
+duplicates. Keep copy multiplicities; no restricted alignment
+or candidate shortcuts. Report all gross TP/FP gains and losses,
+conditional precision, recall and F1, FPR/FNR. No imputation of
+failures, undefined cells or missing calls. R511 paired block
+resampling (20,000 draws of contiguous 50-site blocks along the
+distributed order, same resampled blocks for every method within
+a dataset, final partial block retained). Compare R138/e5c primary
+and vs OF3 descriptive; do not pool datasets or endpoints. Recheck
+from native predictions via independent code. Retain unfavorable
+outcomes and disclose scope. No new release or validation-set
+selection. 475 GiB available; expect <35 GiB for two small panels.
+R506 pre-inference audit 20:13: each BestOrthos ID is unique.
+AT-alpha IDs have scaffold suffixes and PAC colon converted to
+underscore in FASTA. Verify each within-pillar ID strictly matches
+exactly one entry by equality or full FASTA ID plus underscore,
+not by position. TGD exact. 55,233 and 53,962 CDS respectively.
+152+55 CDS have incomplete final codon. Drop only trailing
+incomplete bases, no frame search. Primary keeps all; sensitivity
+scoring only additionally excludes pairs with one of these,
+noncanonical bases or internal stops. Normal final stop removal
+is not a repair. Nonsynonymous ambiguity B/Z/X -> X.
+### 20:18 UTC. R506 receipt and R507..509 launch
+
+R506 108920/1 both complete. Cross-check all ID/site sets
+against **unphased** gene orders by species as well as the
+best-track projections. 109,195 proteins, 5,835 of 7,243 plant
+and 2,210 of 5,589 teleost pillars >=.95. Repairs 205 and 55
+records respectively. 1,653 internal stops for plant, zero for
+teleost, retain as X; this concentration of stops in a few plant
+records warrants the prespecified sensitivity. Opaque sequences
+and within-pillar per-gene mapping retained in local results only.
+
+R507 plant-seq 108922, fish-phy 108929, fish-seq 108931,
+plant-phy 108928. R508 plant-phy 108924, plant-seq 108927,
+fish-seq 108930, fish-phy 108933. R509 fish-phy 108923,
+plant-seq 108925, plant-phy 108926, fish-seq 108932.
+Two lanes, no inference reuse. Use exec Python rather than
+/usr/bin/time wrapper for 507..9 to match the cgroup monitor's
+requirement for an initially single worker. 610 tests passed on
+frozen01; all raw files retained only under REC. No changes in
+the user-facing tool or frozen timing code.
+
+    python order_width.py R498-x24pI I
+    python order_experiment.py R499-x24pI I width_trial.py
+    python order_experiment.py R501-x24pI I offset_trial.py displaced.py
+    python order_experiment.py R502-x24pI I cyclic_trial.py displaced.py
+    python geometry_audit.py D R504-D
+    python geometry_cost.py D R505-D
+    python synteny_source.py
+    python synteny_panel.py D R506-D
+    python other_reports.py R506 inputs --datasets plant fish
+    python synteny_run.py D ARM MODE
+
+I=0..7, for R504..5 D=ob/three/qfo, for R506..9 plant/fish,
+ARM original/recovery/of, MODE seq/phy. Use other_reports.py
+to concatenate R498 probe, R499/501/502 attempts contrasts,
+R504 signals, R505 activity. R503 does not select another rule.

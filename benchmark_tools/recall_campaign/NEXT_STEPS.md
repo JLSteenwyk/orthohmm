@@ -6,15 +6,14 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 19:49 UTC
+Updated 2026-12-26 20:18 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
   tuning sets. R273b matched comparison, R330 paired OrthoFinder.
   Hold publication updates for final independent validation.
-- R179 A audited, B active since 15:38. Complete B,C including
-  controls already queued, 108090..101, 108103..114, audits
-  108102/108115. Do not duplicate. Use timing_statistics.py AB then ABC.
+- R179 AB audited 24/36; C active 108103..114; audit 108115.
+  Do not duplicate. Use timing_statistics.py ABC once verified.
 - R338 failed R355. R379 passed R384 on 92/120, but
   R385 YGOB dP -.000185485. Reject. R399b 167/168 direct.
 - R351 failed R367 dP on 20 taxa, skip R368. R398b 51 FP.
@@ -50,7 +49,14 @@ Updated 2026-12-26 19:49 UTC
   R494..496 fail transfer, R497b verified. R498 diagnostic registered.
   R488-490b fail on exposed paired simulations. R491 inferred vs true
   guides agree on 298. R492/493 CLI audit exact, use for manuscript
-  inputs only after validation. 583 tests.
+  inputs only after validation.
+- R498-505: wide loses precision, R504/5 no justification for
+  changed primary search. R501/502 running through 108913. R503
+  order_comparison.py R503-order after collecting attempts contrasts.
+- R506 sources and ID mappings checked. R507..509 externally held
+  out synteny transfer, 108922..933 already scheduled. See log and
+  R506_inputs.tsv; R510 and R511 criteria fixed. No new tuning.
+  610 research tests passed.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and

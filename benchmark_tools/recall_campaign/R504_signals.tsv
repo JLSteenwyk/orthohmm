@@ -1,0 +1,265 @@
+dataset	endpoint	scope	policy	prefilter	pairs	old	old_mutual	new	new_mutual	gained	directions
+ob	OrthoBench	reconciliation	wide	actual	1480	283	175	294	206	11	42
+ob	OrthoBench	taxon_overlap	wide	actual	14078	1536	1044	1740	1265	204	425
+ob	OrthoBench	disjoint_direct	wide	actual	41	41	17	41	32	0	15
+ob	OrthoBench	disjoint_profile	wide	actual	24	0	0	0	0	0	0
+ob	OrthoBench	disjoint_uncalled	wide	actual	365	0	0	7	0	7	7
+ob	OrthoBench	disjoint_weak	wide	actual	854	0	0	13	3	13	16
+ob	OrthoBench	retained	wide	actual	22400	14076	13493	14108	13588	32	127
+ob	OrthoBench	reconciliation	wide	bypass	1480	1233	1135	1263	1198	30	93
+ob	OrthoBench	taxon_overlap	wide	bypass	14078	8031	5334	9921	7145	1890	3701
+ob	OrthoBench	disjoint_direct	wide	bypass	41	41	22	41	37	0	15
+ob	OrthoBench	disjoint_profile	wide	bypass	24	22	9	24	24	2	17
+ob	OrthoBench	disjoint_uncalled	wide	bypass	365	365	185	365	312	0	127
+ob	OrthoBench	disjoint_weak	wide	bypass	854	0	0	252	150	252	402
+ob	OrthoBench	retained	wide	bypass	22400	22057	21681	22221	22126	164	609
+ob	OrthoBench	reconciliation	offset	actual	1480	283	175	284	176	1	2
+ob	OrthoBench	taxon_overlap	offset	actual	14078	1536	1044	1556	1058	20	34
+ob	OrthoBench	disjoint_direct	offset	actual	41	41	17	41	17	0	0
+ob	OrthoBench	disjoint_profile	offset	actual	24	0	0	0	0	0	0
+ob	OrthoBench	disjoint_uncalled	offset	actual	365	0	0	0	0	0	0
+ob	OrthoBench	disjoint_weak	offset	actual	854	0	0	1	1	1	2
+ob	OrthoBench	retained	offset	actual	22400	14076	13493	14078	13499	2	8
+ob	OrthoBench	reconciliation	offset	bypass	1480	1233	1135	1235	1146	2	13
+ob	OrthoBench	taxon_overlap	offset	bypass	14078	8031	5334	8149	5468	118	252
+ob	OrthoBench	disjoint_direct	offset	bypass	41	41	22	41	22	0	0
+ob	OrthoBench	disjoint_profile	offset	bypass	24	22	9	22	9	0	0
+ob	OrthoBench	disjoint_uncalled	offset	bypass	365	365	185	365	187	0	2
+ob	OrthoBench	disjoint_weak	offset	bypass	854	0	0	24	17	24	41
+ob	OrthoBench	retained	offset	bypass	22400	22057	21681	22137	21798	80	197
+ob	OrthoBench	reconciliation	cyclic	actual	1480	283	175	283	175	0	0
+ob	OrthoBench	taxon_overlap	cyclic	actual	14078	1536	1044	1540	1047	4	7
+ob	OrthoBench	disjoint_direct	cyclic	actual	41	41	17	41	17	0	0
+ob	OrthoBench	disjoint_profile	cyclic	actual	24	0	0	0	0	0	0
+ob	OrthoBench	disjoint_uncalled	cyclic	actual	365	0	0	0	0	0	0
+ob	OrthoBench	disjoint_weak	cyclic	actual	854	0	0	1	1	1	2
+ob	OrthoBench	retained	cyclic	actual	22400	14076	13493	14076	13494	0	1
+ob	OrthoBench	reconciliation	cyclic	bypass	1480	1233	1135	1233	1135	0	0
+ob	OrthoBench	taxon_overlap	cyclic	bypass	14078	8031	5334	8043	5343	12	21
+ob	OrthoBench	disjoint_direct	cyclic	bypass	41	41	22	41	22	0	0
+ob	OrthoBench	disjoint_profile	cyclic	bypass	24	22	9	22	9	0	0
+ob	OrthoBench	disjoint_uncalled	cyclic	bypass	365	365	185	365	185	0	0
+ob	OrthoBench	disjoint_weak	cyclic	bypass	854	0	0	2	1	2	3
+ob	OrthoBench	retained	cyclic	bypass	22400	22057	21681	22059	21684	2	5
+three	Three Kingdoms	reconciliation	wide	actual	41	20	17	20	17	0	0
+three	Three Kingdoms	shattered	wide	actual	87	45	41	46	42	1	2
+three	Three Kingdoms	taxon_overlap	wide	actual	131	17	13	17	13	0	0
+three	Three Kingdoms	disjoint_direct	wide	actual	39	39	18	39	23	0	5
+three	Three Kingdoms	disjoint_profile	wide	actual	26	0	0	0	0	0	0
+three	Three Kingdoms	disjoint_uncalled	wide	actual	445	0	0	3	0	3	3
+three	Three Kingdoms	disjoint_weak	wide	actual	222	0	0	8	5	8	13
+three	Three Kingdoms	retained	wide	actual	6361	3539	3170	3549	3186	10	26
+three	Three Kingdoms	reconciliation	wide	bypass	41	41	41	41	41	0	0
+three	Three Kingdoms	shattered	wide	bypass	87	86	85	87	87	1	3
+three	Three Kingdoms	taxon_overlap	wide	bypass	131	103	92	125	105	22	35
+three	Three Kingdoms	disjoint_direct	wide	bypass	39	39	32	39	37	0	5
+three	Three Kingdoms	disjoint_profile	wide	bypass	26	26	26	26	26	0	0
+three	Three Kingdoms	disjoint_uncalled	wide	bypass	445	445	395	445	432	0	37
+three	Three Kingdoms	disjoint_weak	wide	bypass	222	0	0	79	52	79	131
+three	Three Kingdoms	retained	wide	bypass	6361	6251	6189	6284	6252	33	96
+three	Three Kingdoms	reconciliation	offset	actual	41	20	17	20	17	0	0
+three	Three Kingdoms	shattered	offset	actual	87	45	41	46	42	1	2
+three	Three Kingdoms	taxon_overlap	offset	actual	131	17	13	17	13	0	0
+three	Three Kingdoms	disjoint_direct	offset	actual	39	39	18	39	18	0	0
+three	Three Kingdoms	disjoint_profile	offset	actual	26	0	0	0	0	0	0
+three	Three Kingdoms	disjoint_uncalled	offset	actual	445	0	0	0	0	0	0
+three	Three Kingdoms	disjoint_weak	offset	actual	222	0	0	4	3	4	7
+three	Three Kingdoms	retained	offset	actual	6361	3539	3170	3544	3177	5	12
+three	Three Kingdoms	reconciliation	offset	bypass	41	41	41	41	41	0	0
+three	Three Kingdoms	shattered	offset	bypass	87	86	85	87	87	1	3
+three	Three Kingdoms	taxon_overlap	offset	bypass	131	103	92	105	95	2	5
+three	Three Kingdoms	disjoint_direct	offset	bypass	39	39	32	39	32	0	0
+three	Three Kingdoms	disjoint_profile	offset	bypass	26	26	26	26	26	0	0
+three	Three Kingdoms	disjoint_uncalled	offset	bypass	445	445	395	445	399	0	4
+three	Three Kingdoms	disjoint_weak	offset	bypass	222	0	0	20	20	20	40
+three	Three Kingdoms	retained	offset	bypass	6361	6251	6189	6268	6209	17	37
+three	Three Kingdoms	reconciliation	cyclic	actual	41	20	17	20	17	0	0
+three	Three Kingdoms	shattered	cyclic	actual	87	45	41	45	41	0	0
+three	Three Kingdoms	taxon_overlap	cyclic	actual	131	17	13	17	13	0	0
+three	Three Kingdoms	disjoint_direct	cyclic	actual	39	39	18	39	18	0	0
+three	Three Kingdoms	disjoint_profile	cyclic	actual	26	0	0	0	0	0	0
+three	Three Kingdoms	disjoint_uncalled	cyclic	actual	445	0	0	0	0	0	0
+three	Three Kingdoms	disjoint_weak	cyclic	actual	222	0	0	1	0	1	1
+three	Three Kingdoms	retained	cyclic	actual	6361	3539	3170	3539	3170	0	0
+three	Three Kingdoms	reconciliation	cyclic	bypass	41	41	41	41	41	0	0
+three	Three Kingdoms	shattered	cyclic	bypass	87	86	85	86	85	0	0
+three	Three Kingdoms	taxon_overlap	cyclic	bypass	131	103	92	103	92	0	0
+three	Three Kingdoms	disjoint_direct	cyclic	bypass	39	39	32	39	32	0	0
+three	Three Kingdoms	disjoint_profile	cyclic	bypass	26	26	26	26	26	0	0
+three	Three Kingdoms	disjoint_uncalled	cyclic	bypass	445	445	395	445	395	0	0
+three	Three Kingdoms	disjoint_weak	cyclic	bypass	222	0	0	1	1	1	2
+three	Three Kingdoms	retained	cyclic	bypass	6361	6251	6189	6252	6189	1	1
+qfo	VGNC	same_root	wide	actual	476	438	432	439	432	1	1
+qfo	VGNC	reconciliation	wide	actual	1	1	1	1	1	0	0
+qfo	VGNC	shattered	wide	actual	762	675	669	675	670	0	1
+qfo	VGNC	taxon_overlap	wide	actual	359	136	120	136	130	0	10
+qfo	VGNC	disjoint_direct	wide	actual	101	101	94	101	95	0	1
+qfo	VGNC	disjoint_profile	wide	actual	4	0	0	0	0	0	0
+qfo	VGNC	disjoint_uncalled	wide	actual	98	0	0	0	0	0	0
+qfo	VGNC	disjoint_weak	wide	actual	14	0	0	1	1	1	2
+qfo	VGNC	retained	wide	actual	22117	21579	21532	21584	21544	5	17
+qfo	SwissTrees	same_root	wide	actual	115	64	60	64	60	0	0
+qfo	SwissTrees	reconciliation	wide	actual	4	1	1	1	1	0	0
+qfo	SwissTrees	shattered	wide	actual	48	36	25	36	25	0	0
+qfo	SwissTrees	taxon_overlap	wide	actual	258	26	15	33	20	7	12
+qfo	SwissTrees	disjoint_direct	wide	actual	5	5	0	5	5	0	5
+qfo	SwissTrees	disjoint_profile	wide	actual	29	0	0	0	0	0	0
+qfo	SwissTrees	disjoint_uncalled	wide	actual	199	0	0	14	0	14	14
+qfo	SwissTrees	disjoint_weak	wide	actual	326	0	0	1	0	1	1
+qfo	SwissTrees	retained	wide	actual	3329	2245	2137	2251	2143	6	12
+qfo	SwissTrees	annotated_negative	wide	actual	4771	1559	1442	1605	1482	46	86
+qfo	TreeFam-A	same_root	wide	actual	3007	1456	1292	1468	1302	12	22
+qfo	TreeFam-A	reconciliation	wide	actual	249	76	67	76	68	0	1
+qfo	TreeFam-A	shattered	wide	actual	9039	5305	4969	5311	4983	6	20
+qfo	TreeFam-A	taxon_overlap	wide	actual	7072	445	312	524	391	79	158
+qfo	TreeFam-A	disjoint_direct	wide	actual	206	206	143	206	154	0	11
+qfo	TreeFam-A	disjoint_profile	wide	actual	85	0	0	1	0	1	1
+qfo	TreeFam-A	disjoint_uncalled	wide	actual	1225	0	0	13	0	13	13
+qfo	TreeFam-A	disjoint_weak	wide	actual	711	0	0	21	9	21	30
+qfo	TreeFam-A	retained	wide	actual	21356	14317	13636	14331	13663	14	41
+qfo	TreeFam-A	annotated_negative	wide	actual	26544	9320	8677	9461	8854	141	318
+qfo	VGNC	same_root	wide	bypass	476	472	468	474	474	2	8
+qfo	VGNC	reconciliation	wide	bypass	1	1	1	1	1	0	0
+qfo	VGNC	shattered	wide	bypass	762	762	761	762	762	0	1
+qfo	VGNC	taxon_overlap	wide	bypass	359	297	278	319	307	22	51
+qfo	VGNC	disjoint_direct	wide	bypass	101	101	100	101	101	0	1
+qfo	VGNC	disjoint_profile	wide	bypass	4	4	4	4	4	0	0
+qfo	VGNC	disjoint_uncalled	wide	bypass	98	98	87	98	98	0	11
+qfo	VGNC	disjoint_weak	wide	bypass	14	0	0	9	6	9	15
+qfo	VGNC	retained	wide	bypass	22117	22097	22075	22114	22111	17	53
+qfo	SwissTrees	same_root	wide	bypass	115	112	110	112	110	0	0
+qfo	SwissTrees	reconciliation	wide	bypass	4	4	4	4	4	0	0
+qfo	SwissTrees	shattered	wide	bypass	48	48	47	48	48	0	1
+qfo	SwissTrees	taxon_overlap	wide	bypass	258	160	119	187	184	27	92
+qfo	SwissTrees	disjoint_direct	wide	bypass	5	5	0	5	5	0	5
+qfo	SwissTrees	disjoint_profile	wide	bypass	29	26	0	26	23	0	23
+qfo	SwissTrees	disjoint_uncalled	wide	bypass	199	199	159	199	195	0	36
+qfo	SwissTrees	disjoint_weak	wide	bypass	326	0	0	17	14	17	31
+qfo	SwissTrees	retained	wide	bypass	3329	3264	3227	3298	3288	34	95
+qfo	SwissTrees	annotated_negative	wide	bypass	4771	3765	3405	4090	3889	325	809
+qfo	TreeFam-A	same_root	wide	bypass	3007	2974	2936	2989	2986	15	65
+qfo	TreeFam-A	reconciliation	wide	bypass	249	228	223	234	233	6	16
+qfo	TreeFam-A	shattered	wide	bypass	9039	9016	8980	9033	9031	17	68
+qfo	TreeFam-A	taxon_overlap	wide	bypass	7072	3367	2928	3991	3753	624	1449
+qfo	TreeFam-A	disjoint_direct	wide	bypass	206	206	191	206	204	0	13
+qfo	TreeFam-A	disjoint_profile	wide	bypass	85	77	70	79	78	2	10
+qfo	TreeFam-A	disjoint_uncalled	wide	bypass	1225	1225	1016	1225	1219	0	203
+qfo	TreeFam-A	disjoint_weak	wide	bypass	711	0	0	189	132	189	321
+qfo	TreeFam-A	retained	wide	bypass	21356	21220	21089	21301	21267	81	259
+qfo	TreeFam-A	annotated_negative	wide	bypass	26544	23398	22145	24913	24320	1515	3690
+qfo	VGNC	same_root	offset	actual	476	438	432	438	432	0	0
+qfo	VGNC	reconciliation	offset	actual	1	1	1	1	1	0	0
+qfo	VGNC	shattered	offset	actual	762	675	669	675	669	0	0
+qfo	VGNC	taxon_overlap	offset	actual	359	136	120	136	120	0	0
+qfo	VGNC	disjoint_direct	offset	actual	101	101	94	101	94	0	0
+qfo	VGNC	disjoint_profile	offset	actual	4	0	0	0	0	0	0
+qfo	VGNC	disjoint_uncalled	offset	actual	98	0	0	0	0	0	0
+qfo	VGNC	disjoint_weak	offset	actual	14	0	0	1	1	1	2
+qfo	VGNC	retained	offset	actual	22117	21579	21532	21579	21534	0	2
+qfo	SwissTrees	same_root	offset	actual	115	64	60	64	60	0	0
+qfo	SwissTrees	reconciliation	offset	actual	4	1	1	1	1	0	0
+qfo	SwissTrees	shattered	offset	actual	48	36	25	36	25	0	0
+qfo	SwissTrees	taxon_overlap	offset	actual	258	26	15	26	15	0	0
+qfo	SwissTrees	disjoint_direct	offset	actual	5	5	0	5	0	0	0
+qfo	SwissTrees	disjoint_profile	offset	actual	29	0	0	0	0	0	0
+qfo	SwissTrees	disjoint_uncalled	offset	actual	199	0	0	0	0	0	0
+qfo	SwissTrees	disjoint_weak	offset	actual	326	0	0	0	0	0	0
+qfo	SwissTrees	retained	offset	actual	3329	2245	2137	2247	2140	2	5
+qfo	SwissTrees	annotated_negative	offset	actual	4771	1559	1442	1559	1442	0	0
+qfo	TreeFam-A	same_root	offset	actual	3007	1456	1292	1465	1297	9	14
+qfo	TreeFam-A	reconciliation	offset	actual	249	76	67	76	67	0	0
+qfo	TreeFam-A	shattered	offset	actual	9039	5305	4969	5306	4970	1	2
+qfo	TreeFam-A	taxon_overlap	offset	actual	7072	445	312	464	330	19	37
+qfo	TreeFam-A	disjoint_direct	offset	actual	206	206	143	206	144	0	1
+qfo	TreeFam-A	disjoint_profile	offset	actual	85	0	0	0	0	0	0
+qfo	TreeFam-A	disjoint_uncalled	offset	actual	1225	0	0	0	0	0	0
+qfo	TreeFam-A	disjoint_weak	offset	actual	711	0	0	7	5	7	12
+qfo	TreeFam-A	retained	offset	actual	21356	14317	13636	14322	13641	5	10
+qfo	TreeFam-A	annotated_negative	offset	actual	26544	9320	8677	9374	8725	54	102
+qfo	VGNC	same_root	offset	bypass	476	472	468	473	469	1	2
+qfo	VGNC	reconciliation	offset	bypass	1	1	1	1	1	0	0
+qfo	VGNC	shattered	offset	bypass	762	762	761	762	761	0	0
+qfo	VGNC	taxon_overlap	offset	bypass	359	297	278	305	288	8	18
+qfo	VGNC	disjoint_direct	offset	bypass	101	101	100	101	100	0	0
+qfo	VGNC	disjoint_profile	offset	bypass	4	4	4	4	4	0	0
+qfo	VGNC	disjoint_uncalled	offset	bypass	98	98	87	98	89	0	2
+qfo	VGNC	disjoint_weak	offset	bypass	14	0	0	4	4	4	8
+qfo	VGNC	retained	offset	bypass	22117	22097	22075	22105	22086	8	19
+qfo	SwissTrees	same_root	offset	bypass	115	112	110	112	110	0	0
+qfo	SwissTrees	reconciliation	offset	bypass	4	4	4	4	4	0	0
+qfo	SwissTrees	shattered	offset	bypass	48	48	47	48	48	0	1
+qfo	SwissTrees	taxon_overlap	offset	bypass	258	160	119	167	126	7	14
+qfo	SwissTrees	disjoint_direct	offset	bypass	5	5	0	5	0	0	0
+qfo	SwissTrees	disjoint_profile	offset	bypass	29	26	0	26	0	0	0
+qfo	SwissTrees	disjoint_uncalled	offset	bypass	199	199	159	199	159	0	0
+qfo	SwissTrees	disjoint_weak	offset	bypass	326	0	0	0	0	0	0
+qfo	SwissTrees	retained	offset	bypass	3329	3264	3227	3275	3247	11	31
+qfo	SwissTrees	annotated_negative	offset	bypass	4771	3765	3405	3765	3408	0	3
+qfo	TreeFam-A	same_root	offset	bypass	3007	2974	2936	2987	2950	13	27
+qfo	TreeFam-A	reconciliation	offset	bypass	249	228	223	233	229	5	11
+qfo	TreeFam-A	shattered	offset	bypass	9039	9016	8980	9025	8998	9	27
+qfo	TreeFam-A	taxon_overlap	offset	bypass	7072	3367	2928	3596	3181	229	482
+qfo	TreeFam-A	disjoint_direct	offset	bypass	206	206	191	206	193	0	2
+qfo	TreeFam-A	disjoint_profile	offset	bypass	85	77	70	77	70	0	0
+qfo	TreeFam-A	disjoint_uncalled	offset	bypass	1225	1225	1016	1225	1025	0	9
+qfo	TreeFam-A	disjoint_weak	offset	bypass	711	0	0	59	57	59	116
+qfo	TreeFam-A	retained	offset	bypass	21356	21220	21089	21254	21141	34	86
+qfo	TreeFam-A	annotated_negative	offset	bypass	26544	23398	22145	23976	22808	578	1241
+qfo	VGNC	same_root	cyclic	actual	476	438	432	438	432	0	0
+qfo	VGNC	reconciliation	cyclic	actual	1	1	1	1	1	0	0
+qfo	VGNC	shattered	cyclic	actual	762	675	669	675	669	0	0
+qfo	VGNC	taxon_overlap	cyclic	actual	359	136	120	136	120	0	0
+qfo	VGNC	disjoint_direct	cyclic	actual	101	101	94	101	94	0	0
+qfo	VGNC	disjoint_profile	cyclic	actual	4	0	0	0	0	0	0
+qfo	VGNC	disjoint_uncalled	cyclic	actual	98	0	0	0	0	0	0
+qfo	VGNC	disjoint_weak	cyclic	actual	14	0	0	0	0	0	0
+qfo	VGNC	retained	cyclic	actual	22117	21579	21532	21579	21532	0	0
+qfo	SwissTrees	same_root	cyclic	actual	115	64	60	64	60	0	0
+qfo	SwissTrees	reconciliation	cyclic	actual	4	1	1	1	1	0	0
+qfo	SwissTrees	shattered	cyclic	actual	48	36	25	36	25	0	0
+qfo	SwissTrees	taxon_overlap	cyclic	actual	258	26	15	26	15	0	0
+qfo	SwissTrees	disjoint_direct	cyclic	actual	5	5	0	5	0	0	0
+qfo	SwissTrees	disjoint_profile	cyclic	actual	29	0	0	0	0	0	0
+qfo	SwissTrees	disjoint_uncalled	cyclic	actual	199	0	0	0	0	0	0
+qfo	SwissTrees	disjoint_weak	cyclic	actual	326	0	0	0	0	0	0
+qfo	SwissTrees	retained	cyclic	actual	3329	2245	2137	2245	2137	0	0
+qfo	SwissTrees	annotated_negative	cyclic	actual	4771	1559	1442	1559	1442	0	0
+qfo	TreeFam-A	same_root	cyclic	actual	3007	1456	1292	1456	1292	0	0
+qfo	TreeFam-A	reconciliation	cyclic	actual	249	76	67	76	67	0	0
+qfo	TreeFam-A	shattered	cyclic	actual	9039	5305	4969	5305	4969	0	0
+qfo	TreeFam-A	taxon_overlap	cyclic	actual	7072	445	312	446	313	1	2
+qfo	TreeFam-A	disjoint_direct	cyclic	actual	206	206	143	206	143	0	0
+qfo	TreeFam-A	disjoint_profile	cyclic	actual	85	0	0	0	0	0	0
+qfo	TreeFam-A	disjoint_uncalled	cyclic	actual	1225	0	0	0	0	0	0
+qfo	TreeFam-A	disjoint_weak	cyclic	actual	711	0	0	0	0	0	0
+qfo	TreeFam-A	retained	cyclic	actual	21356	14317	13636	14319	13636	2	2
+qfo	TreeFam-A	annotated_negative	cyclic	actual	26544	9320	8677	9322	8677	2	2
+qfo	VGNC	same_root	cyclic	bypass	476	472	468	472	468	0	0
+qfo	VGNC	reconciliation	cyclic	bypass	1	1	1	1	1	0	0
+qfo	VGNC	shattered	cyclic	bypass	762	762	761	762	761	0	0
+qfo	VGNC	taxon_overlap	cyclic	bypass	359	297	278	297	278	0	0
+qfo	VGNC	disjoint_direct	cyclic	bypass	101	101	100	101	100	0	0
+qfo	VGNC	disjoint_profile	cyclic	bypass	4	4	4	4	4	0	0
+qfo	VGNC	disjoint_uncalled	cyclic	bypass	98	98	87	98	87	0	0
+qfo	VGNC	disjoint_weak	cyclic	bypass	14	0	0	0	0	0	0
+qfo	VGNC	retained	cyclic	bypass	22117	22097	22075	22097	22075	0	0
+qfo	SwissTrees	same_root	cyclic	bypass	115	112	110	112	110	0	0
+qfo	SwissTrees	reconciliation	cyclic	bypass	4	4	4	4	4	0	0
+qfo	SwissTrees	shattered	cyclic	bypass	48	48	47	48	47	0	0
+qfo	SwissTrees	taxon_overlap	cyclic	bypass	258	160	119	161	120	1	2
+qfo	SwissTrees	disjoint_direct	cyclic	bypass	5	5	0	5	0	0	0
+qfo	SwissTrees	disjoint_profile	cyclic	bypass	29	26	0	26	0	0	0
+qfo	SwissTrees	disjoint_uncalled	cyclic	bypass	199	199	159	199	159	0	0
+qfo	SwissTrees	disjoint_weak	cyclic	bypass	326	0	0	0	0	0	0
+qfo	SwissTrees	retained	cyclic	bypass	3329	3264	3227	3264	3227	0	0
+qfo	SwissTrees	annotated_negative	cyclic	bypass	4771	3765	3405	3765	3405	0	0
+qfo	TreeFam-A	same_root	cyclic	bypass	3007	2974	2936	2974	2936	0	0
+qfo	TreeFam-A	reconciliation	cyclic	bypass	249	228	223	228	223	0	0
+qfo	TreeFam-A	shattered	cyclic	bypass	9039	9016	8980	9016	8980	0	0
+qfo	TreeFam-A	taxon_overlap	cyclic	bypass	7072	3367	2928	3380	2941	13	26
+qfo	TreeFam-A	disjoint_direct	cyclic	bypass	206	206	191	206	191	0	0
+qfo	TreeFam-A	disjoint_profile	cyclic	bypass	85	77	70	77	70	0	0
+qfo	TreeFam-A	disjoint_uncalled	cyclic	bypass	1225	1225	1016	1225	1016	0	0
+qfo	TreeFam-A	disjoint_weak	cyclic	bypass	711	0	0	3	3	3	6
+qfo	TreeFam-A	retained	cyclic	bypass	21356	21220	21089	21223	21093	3	7
+qfo	TreeFam-A	annotated_negative	cyclic	bypass	26544	23398	22145	23424	22164	26	45
