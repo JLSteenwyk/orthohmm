@@ -1,0 +1,6 @@
+dataset	external	internal	endpoint	original	available	unrecovered	max_recall	max_f1	max_gain	mean_bound	worth_combining
+qfo	any_one:distinguishes	weak70_certain_leader:shared	VGNC	0.960272664119486	129	1688	0.9294727166374196	0.9631762388240643	0.00290357470457836	0.0014317607405869737	False
+qfo	any_one:distinguishes	weak70_certain_leader:shared	SwissTrees	0.8361231705448166	6	981	0.7425837	0.8366729295635794	0.0005497590187628631	0.0014317607405869737	False
+qfo	any_one:distinguishes	weak70_certain_leader:shared	TreeFam-A	0.6491398716454868	181	22005	0.49462637	0.6528453416250805	0.003705469979593645	0.0014317607405869737	False
+qfo	any_one:distinguishes	weak70_certain_leader:shared	OrthoBench	0.7472509301564171	NA	NA	NA	0.7472509301564171	0.0	0.0014317607405869737	False
+qfo	any_one:distinguishes	weak70_certain_leader:shared	Three Kingdoms	0.92773280828411	NA	NA	NA	0.92773280828411	0.0	0.0014317607405869737	False

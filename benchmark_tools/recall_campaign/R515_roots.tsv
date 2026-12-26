@@ -1,0 +1,11 @@
+dataset	guide	choice	families	n	reference	guarded	changed
+ob	of	midpoint	6634	131008	773916	723885	1026
+ob	of	reference	1610	58503	373370	373370	0
+ob	of	reference_unresolved_midpoint	22	70	48	48	0
+ob	of	single_copy	3903	27371	106021	106021	0
+ob	of	single_taxon	22061	34426	NA	NA	NA
+three	of	midpoint	13517	224313	1348117	1206008	2992
+three	of	reference	1374	108666	1061432	1061432	0
+three	of	reference_unresolved_midpoint	83	275	192	192	0
+three	of	single_copy	2523	6276	5502	5502	0
+three	of	single_taxon	48105	103687	NA	NA	NA

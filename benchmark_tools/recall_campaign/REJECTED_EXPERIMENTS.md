@@ -399,3 +399,9 @@ R501-3 selective/proportional retries. No score losses in previous
 hits, but seven precision losses in eight Phy histories per rule;
 all new false positives join same-locus paralogs. Blind sampled
 search CPU >1.16x. Do not validate further or alter default.
+
+R532..535b. Exact anchored gap tracts discriminate some copy pairs,
+but the two strongest positive-support components together can add
+at most .00143176 in five-way F1 even discarding all novel QfO FP.
+An opportunity bound, not an achieved result. No validation use.
+R535 failed before scoring (NA padding), reproduced as R535b.

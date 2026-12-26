@@ -4,6 +4,19 @@ import tree_transfer as t
 from reference import Reference
 
 
+def test_batch_reader_requires_identical_engine_and_control(monkeypatch):
+    code=t.digest(t.cross.__file__)
+    receipts={"ob":dict(method=code,guide="of"),"qfo":dict(method=code,guide="of")}
+    monkeypatch.setattr(t,"checked",lambda ds,run,path:(ds,receipts[ds],run))
+    assert t.cross_record("qfo","R515b")[2]=="R515b"
+    receipts["ob"]["guide"]="oh"
+    with pytest.raises(ValueError):
+        t.cross_record("qfo","R515b")
+    receipts["qfo"]["method"]="different"
+    with pytest.raises(ValueError):
+        t.cross_record("qfo","R515b")
+
+
 def test_source_coverage_and_protected_roots():
     groups=np.array([0,0,2,2,2,5])
     mcl=np.array([1,1,1,1,1,0])

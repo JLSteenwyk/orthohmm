@@ -3,8 +3,8 @@
 Use R514..515 and R517 only after checked R330 controls reproduce. Separate
 co-membership, pre-filter native tree calls and within-root native calls.
 """
+import argparse
 import os
-import sys
 
 import numpy as np
 import tree_cross as cross
@@ -73,7 +73,21 @@ def controls(d):
     return found,outcome,native
 
 
-def predictions(d,found):
+def cross_record(ds,label):
+    if label not in ("R515b","R517b"):
+        return checked(ds,label,cross.__file__)
+    import tree_blocks
+    path,verified,stamp=checked(ds,label,tree_blocks.__file__)
+    if verified["method"]!=digest(cross.__file__):
+        raise ValueError("Different reconciliation source")
+    if label=="R515b":
+        _,control,_=checked("ob",label,tree_blocks.__file__)
+        if control["method"]!=verified["method"] or control["guide"]!="of":
+            raise ValueError("OrthoBench preflight absent")
+    return path,verified,stamp
+
+
+def predictions(d,found,of="R515",oh="R517"):
     source=found["OF3_MCL"]
     root,proof,pin=checked(d.name,"R514",cross.source.__file__)
     metadata=dict(np.load(root/"source.npz"))
@@ -83,8 +97,8 @@ def predictions(d,found):
         raise ValueError("Mismatched order or substrate")
     stamps={"R514":pin}
     sets={}
-    for label,guide in (("R515","of"),("R517","oh")):
-        path,verified,stamps[label]=checked(d.name,label,cross.__file__)
+    for label,guide in ((of,"of"),(oh,"oh")):
+        path,verified,stamps[label]=cross_record(d.name,label)
         if verified["guide"]!=guide or verified["source"]!=pin:
             raise ValueError("Different tree source")
         data=dict(np.load(path/"predictions.npz"))
@@ -170,7 +184,7 @@ def analyze(r,control,candidate,metadata,sets):
     return scores,allocation
 
 
-def run(ds,dest):
+def run(ds,dest,of="R515",oh="R517"):
     cross.source.validate()
     if task_cpus()!=1:
         raise ValueError("Require one CPU")
@@ -181,7 +195,7 @@ def run(ds,dest):
         found,control,native=controls(d)
         candidate=d.groups("candidate")
     with timed(clock,"paired_tree"):
-        metadata,sets,stamps=predictions(d,found)
+        metadata,sets,stamps=predictions(d,found,of,oh)
         table(dest/"changes.tsv",list(changes(d,sets,native)))
     scores,allocation=[],[]
     for r in d.refs:
@@ -197,4 +211,10 @@ def run(ds,dest):
 
 
 if __name__=="__main__":
-    run(sys.argv[1],REC/"results"/sys.argv[2])
+    parser=argparse.ArgumentParser()
+    parser.add_argument("dataset")
+    parser.add_argument("run")
+    parser.add_argument("--of",choices=("R515","R515b"),default="R515")
+    parser.add_argument("--oh",choices=("R517","R517b"),default="R517")
+    args=parser.parse_args()
+    run(args.dataset,REC/"results"/args.run,args.of,args.oh)

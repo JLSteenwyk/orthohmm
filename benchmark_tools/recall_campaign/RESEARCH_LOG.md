@@ -7988,3 +7988,165 @@ module selection. Negative contributions are retained.
 Use R138 env, D=ob/three/qfo, followup after all three. R528b and
 R529 active or pending. R526/R527/R528a/b reports with other_reports
 census, bounds, counts. Full research suite 649 pass. R179 C active.
+
+### 21:29 UTC R532..535 discriminative gap characters
+
+R531 isolated copies account for +1.6751 Phy points on average and
+much of the remaining loss is among shattered parent groups.
+R414 trimmed gappy alignments, R439 matched amino acids on columns
+observed in three copies. Neither uses homologous gap boundaries as
+individual characters. Relevant cautions: Evolution of protein indels
+in plants, animals and fungi (https://pubmed.ncbi.nlm.nih.gov/23826714/),
+and Indel Reliability in Indel-Based Phylogenetic Inference
+(https://academic.oup.com/gbe/article/6/12/3199/548332). Recurrence,
+overlaps and alignment uncertainty preclude using this as proof.
+
+R532, before any labels: exact maximal gap at [a,b), two canonical
+residues on each flank, compared only to the same exact gap or a
+fully occupied tract and flanks. No terminal, ambiguous or partial
+calls. Retain events observed as gaps in >=2 taxa and as filled in
+>=2 taxa. Record shared gap, shared and distinguishes a competing
+copy on one/either side, shared discriminating both, both different
+with/without a matching competitor. Opposing signal requires that
+a second gene in the taxon of the filled member shares the identical
+gap. Count per tract not column; no probabilistic independence claim,
+no direction inferred. Missing/uncovered is not agreement. Reuse only
+R439 inputs and verify every alignment and pair roster; unmodified
+species guides, R138 HMM calls and decision boundaries. R533 evaluate
+coverage and real opportunity in the same QfO projections as R440
+including exact controls. Test shared, only discriminating,
+both-sides, two such tracts, opposed, opposing excess and clean
+subsets. If informative test R534: simple opposition veto and direct
+or repeated support with no contradiction, coupled with independent
+HMM and tree evidence for real groups and native predictions. No
+use of final data to set parameters. If R169+ is attained require
+independent validation and testing of indel opportunity itself
+before inferring transfer. No tuning on R450/461 etc. Free 452 GiB;
+expect <1 GiB new evidence using cached alignments.
+
+### R533 21:34 UTC; R534/534i preregistration
+
+109004..6 all R439 alignments, gap states and candidate keys checked.
+R533 109009 unfiltered controls identical to R440. Of 1,214,404
+external hypotheses 181,543 have one discriminating shared gap,
+29,165 two or more. The latter include 67/0 VGNC, 0/0 Swiss,
+43/0 TreeFam-A TP/FP. However their ceiling is only +.000478
+in five-way F1 if other endpoints unchanged. One gap discriminating
+in both taxa (50,676 pairs): 93/4 VGNC, 194/1 TreeFam-A. Shared
+(529,501): 251/16 and 1576/241. Internal: 327,240, 154,138 with
+a discriminating gap, including 85/3, 35/15, 144/19. Opposing
+gaps for 98,802 include 29/3 Swiss, so no automatic veto justified.
+At least one discriminating event has summed upper potential
+>.002 each across new QfO calls in external or internal arms, but
+neither is expected to suffice alone. Assess without aligning
+additional proteins. R534 the six R441 external options with
+at least one direct HMM direction (no tree-only) and R534i
+eight internal alternatives with HMM support across both weak
+parsimony thresholds. Keep older substitution/leader gates as
+in R441 none (do not add R441's tested matched-site threshold).
+Factorial across: ungated, shared, distinguishing, bilateral,
+repeated, shared or distinguishing or repeated with no opposition,
+veto and majority. Verify all common controls. R535 combine only
+where both arms each give a strictly positive point-eligible gain
+(no P/R/F1 loss from R135) with direct positive tract evidence
+(shared, distinguishing, bilateral, repeated or their clean
+counterparts), choose highest average F1 then fewer extra calls
+then lexical order per arm, combine disjoint pools exactly once
+if joint .002 attainable. R169 and independent validation still
+apply. This is development, not a confirmation. No changes to app.
+
+R510 109007..8 dependency after 108928/108933; check raw successful
+receipts before assessing, then collect both for R511.
+
+### R515b. 21:38 UTC
+
+Slurm 108940 R515-qfo terminated by signal 11 at 21:36, after
+the seventh large family (i=6) and ~3631 CPU s, peak 18653628 KiB.
+GNU time on this host reported Exit status 0 despite the signal.
+There is no verified.json, and this is not a measurement. Do not
+impute. R517b is independent and still running, do not duplicate.
+The raw nested depths in the first twelve trees were 29..52, so a
+pathological deep tree is not evident. Root cause not established.
+Reject any signal or nonzero time status in the receipt reader.
+Repeat the identical R138 case (both rootings) with independent
+Python workers and checked checkpoints, first isolate i=7, preserve
+failures and explicitly verify the resulting scientific tables and
+every key against R515 OB. No fallback to a different root policy,
+inference code or partial dataset. Plan R515b-qfo four workers,
+48 GiB (18 GiB largest known single task), no more than ~3 GiB
+new disk at 451 GiB free. R524a-qfo done; R524b underway.
+
+### 21:45 UTC audit, R537..9 prospective
+
+R515b OB 109015 identical group and pair arrays at both roots
+and a separate readback matches all 8266 per-family scientific
+records and roots.tsv. R515b QfO 109014 isolated i=7 completed;
+others running. R536 through job ID 109013: 1,279 unique job IDs
+in numeric job columns of the archived R*_jobs.tsv. Ten nonzero
+statuses are explicit negative controls/failed trials R331, R521a,
+R522. All other 1269 exit zero, no signal-counted success. This
+checks recorded process status, NOT a guarantee of scientific
+acceptance or enumeration of jobs without summary tables. R535
+109016 refused combined table due to absent columns padded NA;
+checked values identical for all 540 records. R535b use required
+exact source values plus only NA additions, same choices.
+
+R537..539. R518 on largest QfO quantile has 27,912 species_lca
+calls (160.9 cumulative instrumented s) in orient/rooting plus
+28,006 calls (35.4 s) in reconciliation. Root species union for
+a given family is constant on every edge. Use per-tree caching of
+species sets for LCA, hoist the root union and avoid repeated
+internal mapping. No global caches or dependencies. Retain same
+root comparisons and validation exceptions. Skip further split
+compression unless profiling indicates its need; do not affect
+public API. Evaluate incrementally against mid01 (not original)
+with R521b matched process design. R537 exact replay vs R519
+including all real tree decisions in both modes, R539 package
+tests and coverage. Wait for successful R520a application commit
+first. No change to frozen R138 benchmark or claims. R537..9
+<1 GiB at 450 GiB free.
+
+### R532..535b. 21:46 UTC
+
+R534 external 33/60 and R534i internal 14/80 meet the point gates;
+neither has an incremental winner. R535b 109017 rechecked 540
+trial rows, locked external any_one:distinguishes (+.000601953)
+and internal weak70_certain_leader:shared (+.000825671). The first
+adds 68/0, 0/0, 73/2 TP/FP to QfO, the second 61/0, 6/0, 108/1.
+Neither changes OrthoBench or Three scores. The QfO sets are
+disjoint and reproducible. Keeping only their new TP still yields
+at most +.00143176 across the five. Stop this branch; no transfer
+selection or unexamined histories used.
+
+    python gap_characters.py D R532-D
+    python gap_character_effect.py R533-qfo
+    python gap_character_score.py D R534-D
+    python gap_character_score.py qfo R534i-qfo internal
+    python followup.py R534
+    python followup.py R534i --pairs-only
+    python gap_character_joint.py R535b-qfo
+    python status_audit.py R536 109013
+    python tree_blocks.py D R515b-D of
+
+Use other_reports as above with R532 (no tables), R533 scores,
+R535b bounds, R515b roots manifest; latter command for D=ob/qfo
+only, four workers QfO and two for OB. R515 and R517 originally
+run with tree_cross.py D LABEL-D GUIDE, GUIDE=of/oh. Use
+tree_transfer.py qfo R516-qfo --of R515b after both guides verify.
+
+### 21:47 UTC. Exact R520a accepted, R537 implementation
+
+R519/R520a 52,999 in each of two modes, 8/8 ledgers identical
+including every per-family field except CPU and wall durations.
+All R520a modules match mid01 and all 47 receipt sources match
+the working app. Mid01 receipt d06ec0ab841788bc671cb40b467ee309adf0733b73063e5ceae7788c150f7414.
+Pushed application b541d049f6b301460a0cf27cdf15218864765406.
+Component comparisons R521b, not CLI speed. Full unpaired
+protected replay CPU candidate:prior .914/.954/.741/.852.
+The reference path does not use midpoint; its unpaired ratios
+.883/1.226/.975/1.196 illustrate why not to infer a universal
+end-to-end benefit. 667 research tests. R537 use LCA associativity:
+map leaves once, fold child mappings and cache each pair of mapped
+nodes within a single call. Thus no repeated conversions from
+species sets or root comparisons. Include a coverage check on
+deep and multifurcating guides and every nonempty leaf subset.

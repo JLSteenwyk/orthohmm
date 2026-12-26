@@ -13,7 +13,8 @@ def cost(path):
     job = read(path)["job"]
     log, = (REC / "logs").glob(f"*-{job}.log")
     text = log.read_text()
-    if "Exit status: 0\n" not in text:
+    if ("Command terminated by signal" in text or
+            re.findall(r"Exit status: (\d+)", text) != ["0"]):
         raise ValueError("Failed run or no resource information")
     value = lambda pattern: re.search(pattern, text).group(1)
     wall = sum(float(t)*60**i for i,t in enumerate(reversed(value(r"Elapsed .*?: ([0-9.:]+)").split(":"))))

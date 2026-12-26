@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 21:28 UTC
+Updated 2026-12-26 21:47 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -55,14 +55,18 @@ Updated 2026-12-26 21:28 UTC
   R512/3 119 screens; 7221 full Phy including controls, no new leader.
 - R506 sources and ID mappings checked. R507..509 externally held
   out synteny transfer, 108922..933 already scheduled. See log and
-  R506_inputs.tsv; R510 and R511 criteria fixed. No new tuning.
+  R506_inputs.tsv; R510 109007..8 scheduled. Collect scores sources census
+  when ready before R511. No new tuning.
   R514 60768 raw trees checked; R515 108938..940 & R517
-  108941..942,108991 (replaces 108943 pending). R516 OB and
-  Three verified 108962/108984; expand R515/517_jobs, run QfO
-  R516 after both guides. Check 108940 time allocation.
+  108941..942,108991 (replaces 108943 pending). 108940 failed
+  signal 11. R515b sharded OF-guide rerun QfO 109014, OB control
+  exact 109015. R516 OB/Three verified 108962/108984. Collect
+  R515b roots manifest OB/QfO + R517 roots; run QfO R516 --of
+  R515b after both guides. If 108991 fails use R517b tree_blocks.py
+  qfo R517b-qfo oh. See log. No signal-qualified results.
 - R518..522b: unmodified real trees R519, mid01 R520a, all
-  submitted. R519 verified, R520a QfO still running. R521b isolated timings complete,
-  R522b passes. Check before pushing midpoint change in app.
+  verified; R520a pushed b541d049. R521b isolated timings only,
+  R522b passed. R537..539 incremental LCA tests next.
   Do not modify R138. R523 verified, R524a/b global flow in
   progress 108975..980; R525 108981..983 follows automatically.
   Evaluate conditional reference opportunity only after checks.
@@ -70,6 +74,8 @@ Updated 2026-12-26 21:28 UTC
   R529 108997..8 and 109000 follows automatically. Collect R528b
   counts then followup.py R529. R530..531 full module audit
   verified; keep all. R169+ gates and no tuning on holdouts.
+- R532..535b gap signals insufficient. R536 recorded log statuses
+  1269 success, 10 explicitly failed through 109013. 667 tests.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and
