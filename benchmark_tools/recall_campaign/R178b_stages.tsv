@@ -1,0 +1,262 @@
+dataset	source	job	definition	stage	seconds
+timing	prior_matched	101903	stages_wall_s	clustering	2.838544
+timing	prior_matched	101903	stages_wall_s	edge_thresholds	0.298074
+timing	prior_matched	101903	stages_wall_s	network_edges	0.442923
+timing	prior_matched	101903	stages_wall_s	orthogroup_materialization	2.286643
+timing	prior_matched	101903	stages_wall_s	profile_expansion	8.117811
+timing	prior_matched	101903	stages_wall_s	refinement	0.918944
+timing	prior_matched	101903	stages_wall_s	search	22.176707
+timing	prior_matched	101904	stages_elapsed_s	Done all-versus-all sequence search	260.0
+timing	prior_matched	101904	stages_elapsed_s	Done orthogroups	297.0
+timing	prior_matched	101904	stages_elapsed_s	Ran MCL	291.0
+timing	prior_matched	101904	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101905	stages_wall_s	clustering	2.897047
+timing	prior_matched	101905	stages_wall_s	edge_thresholds	0.292372
+timing	prior_matched	101905	stages_wall_s	network_edges	0.470201
+timing	prior_matched	101905	stages_wall_s	orthogroup_materialization	3.475012
+timing	prior_matched	101905	stages_wall_s	phylogeny	455.135332
+timing	prior_matched	101905	stages_wall_s	phylogeny_candidates	1.982272
+timing	prior_matched	101905	stages_wall_s	profile_expansion	9.705009
+timing	prior_matched	101905	stages_wall_s	refinement	1.438438
+timing	prior_matched	101905	stages_wall_s	search	25.409616
+timing	prior_matched	101906	stages_elapsed_s	Done MSA/Trees	427.0
+timing	prior_matched	101906	stages_elapsed_s	Done all-versus-all sequence search	272.0
+timing	prior_matched	101906	stages_elapsed_s	Done orthogroups	305.0
+timing	prior_matched	101906	stages_elapsed_s	Done writing files	453.0
+timing	prior_matched	101906	stages_elapsed_s	Ran MCL	302.0
+timing	prior_matched	101906	stages_elapsed_s	Starting MSA/Trees	305.0
+timing	prior_matched	101906	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101906	stages_elapsed_s	Starting STRIDE	427.0
+timing	prior_matched	101906	stages_elapsed_s	Starting reconciliation and orthologues	441.0
+timing	prior_matched	101907	stages_elapsed_s	Done all-versus-all sequence search	440.0
+timing	prior_matched	101907	stages_elapsed_s	Done orthogroups	538.0
+timing	prior_matched	101907	stages_elapsed_s	Ran MCL	529.0
+timing	prior_matched	101907	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101908	stages_elapsed_s	Done MSA/Trees	1167.0
+timing	prior_matched	101908	stages_elapsed_s	Done all-versus-all sequence search	470.0
+timing	prior_matched	101908	stages_elapsed_s	Done orthogroups	549.0
+timing	prior_matched	101908	stages_elapsed_s	Done writing files	1221.0
+timing	prior_matched	101908	stages_elapsed_s	Ran MCL	544.0
+timing	prior_matched	101908	stages_elapsed_s	Starting MSA/Trees	549.0
+timing	prior_matched	101908	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101908	stages_elapsed_s	Starting STRIDE	1167.0
+timing	prior_matched	101908	stages_elapsed_s	Starting reconciliation and orthologues	1197.0
+timing	prior_matched	101909	stages_wall_s	clustering	6.563174
+timing	prior_matched	101909	stages_wall_s	edge_thresholds	0.691527
+timing	prior_matched	101909	stages_wall_s	network_edges	2.497243
+timing	prior_matched	101909	stages_wall_s	orthogroup_materialization	4.220755
+timing	prior_matched	101909	stages_wall_s	profile_expansion	19.47183
+timing	prior_matched	101909	stages_wall_s	refinement	2.752428
+timing	prior_matched	101909	stages_wall_s	search	85.511547
+timing	prior_matched	101910	stages_wall_s	clustering	11.258792
+timing	prior_matched	101910	stages_wall_s	edge_thresholds	1.057389
+timing	prior_matched	101910	stages_wall_s	network_edges	3.072974
+timing	prior_matched	101910	stages_wall_s	orthogroup_materialization	3.9518
+timing	prior_matched	101910	stages_wall_s	phylogeny	701.399797
+timing	prior_matched	101910	stages_wall_s	phylogeny_candidates	5.970639
+timing	prior_matched	101910	stages_wall_s	profile_expansion	24.359043
+timing	prior_matched	101910	stages_wall_s	refinement	3.487025
+timing	prior_matched	101910	stages_wall_s	search	86.221564
+timing	prior_matched	101911	stages_elapsed_s	Done MSA/Trees	1758.0
+timing	prior_matched	101911	stages_elapsed_s	Done all-versus-all sequence search	894.0
+timing	prior_matched	101911	stages_elapsed_s	Done orthogroups	1014.0
+timing	prior_matched	101911	stages_elapsed_s	Done writing files	1840.0
+timing	prior_matched	101911	stages_elapsed_s	Ran MCL	1007.0
+timing	prior_matched	101911	stages_elapsed_s	Starting MSA/Trees	1015.0
+timing	prior_matched	101911	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101911	stages_elapsed_s	Starting STRIDE	1758.0
+timing	prior_matched	101911	stages_elapsed_s	Starting reconciliation and orthologues	1804.0
+timing	prior_matched	101912	stages_wall_s	clustering	15.402535
+timing	prior_matched	101912	stages_wall_s	edge_thresholds	1.04767
+timing	prior_matched	101912	stages_wall_s	network_edges	7.037968
+timing	prior_matched	101912	stages_wall_s	orthogroup_materialization	7.887024
+timing	prior_matched	101912	stages_wall_s	phylogeny	1472.394882
+timing	prior_matched	101912	stages_wall_s	phylogeny_candidates	11.661053
+timing	prior_matched	101912	stages_wall_s	profile_expansion	36.961824
+timing	prior_matched	101912	stages_wall_s	refinement	6.138455
+timing	prior_matched	101912	stages_wall_s	search	229.679343
+timing	prior_matched	101913	stages_elapsed_s	Done all-versus-all sequence search	1018.0
+timing	prior_matched	101913	stages_elapsed_s	Done orthogroups	1192.0
+timing	prior_matched	101913	stages_elapsed_s	Ran MCL	1177.0
+timing	prior_matched	101913	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101914	stages_wall_s	clustering	20.961416
+timing	prior_matched	101914	stages_wall_s	edge_thresholds	1.643878
+timing	prior_matched	101914	stages_wall_s	network_edges	9.659437
+timing	prior_matched	101914	stages_wall_s	orthogroup_materialization	8.875832
+timing	prior_matched	101914	stages_wall_s	profile_expansion	47.843784
+timing	prior_matched	101914	stages_wall_s	refinement	8.863337
+timing	prior_matched	101914	stages_wall_s	search	277.503035
+timing	prior_matched	101915	stages_elapsed_s	Done MSA/Trees	1306.0
+timing	prior_matched	101915	stages_elapsed_s	Done all-versus-all sequence search	523.0
+timing	prior_matched	101915	stages_elapsed_s	Done orthogroups	617.0
+timing	prior_matched	101915	stages_elapsed_s	Done writing files	1374.0
+timing	prior_matched	101915	stages_elapsed_s	Ran MCL	610.0
+timing	prior_matched	101915	stages_elapsed_s	Starting MSA/Trees	617.0
+timing	prior_matched	101915	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101915	stages_elapsed_s	Starting STRIDE	1306.0
+timing	prior_matched	101915	stages_elapsed_s	Starting reconciliation and orthologues	1346.0
+timing	prior_matched	101916	stages_wall_s	clustering	10.287817
+timing	prior_matched	101916	stages_wall_s	edge_thresholds	0.744137
+timing	prior_matched	101916	stages_wall_s	network_edges	3.278269
+timing	prior_matched	101916	stages_wall_s	orthogroup_materialization	4.278497
+timing	prior_matched	101916	stages_wall_s	phylogeny	894.32315
+timing	prior_matched	101916	stages_wall_s	phylogeny_candidates	8.356322
+timing	prior_matched	101916	stages_wall_s	profile_expansion	29.828731
+timing	prior_matched	101916	stages_wall_s	refinement	5.17245
+timing	prior_matched	101916	stages_wall_s	search	98.892773
+timing	prior_matched	101917	stages_elapsed_s	Done all-versus-all sequence search	515.0
+timing	prior_matched	101917	stages_elapsed_s	Done orthogroups	601.0
+timing	prior_matched	101917	stages_elapsed_s	Ran MCL	592.0
+timing	prior_matched	101917	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101918	stages_wall_s	clustering	10.662391
+timing	prior_matched	101918	stages_wall_s	edge_thresholds	0.746731
+timing	prior_matched	101918	stages_wall_s	network_edges	2.662432
+timing	prior_matched	101918	stages_wall_s	orthogroup_materialization	4.800214
+timing	prior_matched	101918	stages_wall_s	profile_expansion	25.109149
+timing	prior_matched	101918	stages_wall_s	refinement	3.335881
+timing	prior_matched	101918	stages_wall_s	search	111.270855
+timing	prior_matched	101919	stages_wall_s	clustering	16.518391
+timing	prior_matched	101919	stages_wall_s	edge_thresholds	1.113317
+timing	prior_matched	101919	stages_wall_s	network_edges	7.195411
+timing	prior_matched	101919	stages_wall_s	orthogroup_materialization	9.869416
+timing	prior_matched	101919	stages_wall_s	phylogeny	1834.50825
+timing	prior_matched	101919	stages_wall_s	phylogeny_candidates	23.574913
+timing	prior_matched	101919	stages_wall_s	profile_expansion	68.859091
+timing	prior_matched	101919	stages_wall_s	refinement	15.776246
+timing	prior_matched	101919	stages_wall_s	search	229.883695
+timing	prior_matched	101920	stages_wall_s	clustering	33.859913
+timing	prior_matched	101920	stages_wall_s	edge_thresholds	1.983836
+timing	prior_matched	101920	stages_wall_s	network_edges	11.50354
+timing	prior_matched	101920	stages_wall_s	orthogroup_materialization	10.536888
+timing	prior_matched	101920	stages_wall_s	profile_expansion	113.779652
+timing	prior_matched	101920	stages_wall_s	refinement	13.133396
+timing	prior_matched	101920	stages_wall_s	search	333.395917
+timing	prior_matched	101921	stages_elapsed_s	Done MSA/Trees	2895.0
+timing	prior_matched	101921	stages_elapsed_s	Done all-versus-all sequence search	1426.0
+timing	prior_matched	101921	stages_elapsed_s	Done orthogroups	1689.0
+timing	prior_matched	101921	stages_elapsed_s	Done writing files	3045.0
+timing	prior_matched	101921	stages_elapsed_s	Ran MCL	1679.0
+timing	prior_matched	101921	stages_elapsed_s	Starting MSA/Trees	1690.0
+timing	prior_matched	101921	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101921	stages_elapsed_s	Starting STRIDE	2895.0
+timing	prior_matched	101921	stages_elapsed_s	Starting reconciliation and orthologues	2981.0
+timing	prior_matched	101922	stages_elapsed_s	Done all-versus-all sequence search	1561.0
+timing	prior_matched	101922	stages_elapsed_s	Done orthogroups	1765.0
+timing	prior_matched	101922	stages_elapsed_s	Ran MCL	1752.0
+timing	prior_matched	101922	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101923	stages_elapsed_s	Done all-versus-all sequence search	441.0
+timing	prior_matched	101923	stages_elapsed_s	Done orthogroups	487.0
+timing	prior_matched	101923	stages_elapsed_s	Ran MCL	481.0
+timing	prior_matched	101923	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101924	stages_elapsed_s	Done MSA/Trees	583.0
+timing	prior_matched	101924	stages_elapsed_s	Done all-versus-all sequence search	318.0
+timing	prior_matched	101924	stages_elapsed_s	Done orthogroups	374.0
+timing	prior_matched	101924	stages_elapsed_s	Done writing files	638.0
+timing	prior_matched	101924	stages_elapsed_s	Ran MCL	368.0
+timing	prior_matched	101924	stages_elapsed_s	Starting MSA/Trees	374.0
+timing	prior_matched	101924	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101924	stages_elapsed_s	Starting STRIDE	583.0
+timing	prior_matched	101924	stages_elapsed_s	Starting reconciliation and orthologues	617.0
+timing	prior_matched	101925	stages_wall_s	clustering	4.346859
+timing	prior_matched	101925	stages_wall_s	edge_thresholds	0.363324
+timing	prior_matched	101925	stages_wall_s	network_edges	0.804633
+timing	prior_matched	101925	stages_wall_s	orthogroup_materialization	5.302357
+timing	prior_matched	101925	stages_wall_s	profile_expansion	12.385309
+timing	prior_matched	101925	stages_wall_s	refinement	3.688408
+timing	prior_matched	101925	stages_wall_s	search	32.095725
+timing	prior_matched	101926	stages_wall_s	clustering	5.969666
+timing	prior_matched	101926	stages_wall_s	edge_thresholds	0.456267
+timing	prior_matched	101926	stages_wall_s	network_edges	0.640782
+timing	prior_matched	101926	stages_wall_s	orthogroup_materialization	2.867365
+timing	prior_matched	101926	stages_wall_s	phylogeny	546.84408
+timing	prior_matched	101926	stages_wall_s	phylogeny_candidates	4.052835
+timing	prior_matched	101926	stages_wall_s	profile_expansion	13.650197
+timing	prior_matched	101926	stages_wall_s	refinement	2.564312
+timing	prior_matched	101926	stages_wall_s	search	29.106732
+timing	prior_matched	101927	stages_wall_s	clustering	20.043917
+timing	prior_matched	101927	stages_wall_s	edge_thresholds	1.18764
+timing	prior_matched	101927	stages_wall_s	network_edges	8.95914
+timing	prior_matched	101927	stages_wall_s	orthogroup_materialization	6.82323
+timing	prior_matched	101927	stages_wall_s	profile_expansion	50.287078
+timing	prior_matched	101927	stages_wall_s	refinement	8.323469
+timing	prior_matched	101927	stages_wall_s	search	246.957086
+timing	prior_matched	101928	stages_elapsed_s	Done all-versus-all sequence search	1041.0
+timing	prior_matched	101928	stages_elapsed_s	Done orthogroups	1255.0
+timing	prior_matched	101928	stages_elapsed_s	Ran MCL	1234.0
+timing	prior_matched	101928	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101929	stages_wall_s	clustering	29.010396
+timing	prior_matched	101929	stages_wall_s	edge_thresholds	1.659671
+timing	prior_matched	101929	stages_wall_s	network_edges	10.368566
+timing	prior_matched	101929	stages_wall_s	orthogroup_materialization	12.025851
+timing	prior_matched	101929	stages_wall_s	phylogeny	2167.04201
+timing	prior_matched	101929	stages_wall_s	phylogeny_candidates	15.97507
+timing	prior_matched	101929	stages_wall_s	profile_expansion	69.751274
+timing	prior_matched	101929	stages_wall_s	refinement	14.862178
+timing	prior_matched	101929	stages_wall_s	search	360.543722
+timing	prior_matched	101930	stages_elapsed_s	Done MSA/Trees	2604.0
+timing	prior_matched	101930	stages_elapsed_s	Done all-versus-all sequence search	1285.0
+timing	prior_matched	101930	stages_elapsed_s	Done orthogroups	1498.0
+timing	prior_matched	101930	stages_elapsed_s	Done writing files	2747.0
+timing	prior_matched	101930	stages_elapsed_s	Ran MCL	1487.0
+timing	prior_matched	101930	stages_elapsed_s	Starting MSA/Trees	1499.0
+timing	prior_matched	101930	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101930	stages_elapsed_s	Starting STRIDE	2604.0
+timing	prior_matched	101930	stages_elapsed_s	Starting reconciliation and orthologues	2679.0
+timing	prior_matched	101931	stages_elapsed_s	Done MSA/Trees	610.0
+timing	prior_matched	101931	stages_elapsed_s	Done all-versus-all sequence search	369.0
+timing	prior_matched	101931	stages_elapsed_s	Done orthogroups	416.0
+timing	prior_matched	101931	stages_elapsed_s	Done writing files	661.0
+timing	prior_matched	101931	stages_elapsed_s	Ran MCL	413.0
+timing	prior_matched	101931	stages_elapsed_s	Starting MSA/Trees	416.0
+timing	prior_matched	101931	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101931	stages_elapsed_s	Starting STRIDE	610.0
+timing	prior_matched	101931	stages_elapsed_s	Starting reconciliation and orthologues	637.0
+timing	prior_matched	101932	stages_wall_s	clustering	6.281582
+timing	prior_matched	101932	stages_wall_s	edge_thresholds	0.609004
+timing	prior_matched	101932	stages_wall_s	network_edges	0.845208
+timing	prior_matched	101932	stages_wall_s	orthogroup_materialization	4.844227
+timing	prior_matched	101932	stages_wall_s	phylogeny	654.419644
+timing	prior_matched	101932	stages_wall_s	phylogeny_candidates	2.13432
+timing	prior_matched	101932	stages_wall_s	profile_expansion	12.971585
+timing	prior_matched	101932	stages_wall_s	refinement	1.855075
+timing	prior_matched	101932	stages_wall_s	search	36.628646
+timing	prior_matched	101933	stages_elapsed_s	Done all-versus-all sequence search	467.0
+timing	prior_matched	101933	stages_elapsed_s	Done orthogroups	528.0
+timing	prior_matched	101933	stages_elapsed_s	Ran MCL	518.0
+timing	prior_matched	101933	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101934	stages_wall_s	clustering	8.132623
+timing	prior_matched	101934	stages_wall_s	edge_thresholds	0.471865
+timing	prior_matched	101934	stages_wall_s	network_edges	0.792613
+timing	prior_matched	101934	stages_wall_s	orthogroup_materialization	4.310617
+timing	prior_matched	101934	stages_wall_s	profile_expansion	20.287571
+timing	prior_matched	101934	stages_wall_s	refinement	2.394889
+timing	prior_matched	101934	stages_wall_s	search	39.656159
+timing	prior_matched	101935	stages_wall_s	clustering	16.774901
+timing	prior_matched	101935	stages_wall_s	edge_thresholds	1.15155
+timing	prior_matched	101935	stages_wall_s	network_edges	3.946881
+timing	prior_matched	101935	stages_wall_s	orthogroup_materialization	6.604911
+timing	prior_matched	101935	stages_wall_s	phylogeny	1122.954075
+timing	prior_matched	101935	stages_wall_s	phylogeny_candidates	11.495086
+timing	prior_matched	101935	stages_wall_s	profile_expansion	39.891605
+timing	prior_matched	101935	stages_wall_s	refinement	6.539095
+timing	prior_matched	101935	stages_wall_s	search	169.598499
+timing	prior_matched	101936	stages_wall_s	clustering	21.069116
+timing	prior_matched	101936	stages_wall_s	edge_thresholds	1.427043
+timing	prior_matched	101936	stages_wall_s	network_edges	4.624796
+timing	prior_matched	101936	stages_wall_s	orthogroup_materialization	8.700732
+timing	prior_matched	101936	stages_wall_s	profile_expansion	46.795647
+timing	prior_matched	101936	stages_wall_s	refinement	6.440343
+timing	prior_matched	101936	stages_wall_s	search	151.576683
+timing	prior_matched	101937	stages_elapsed_s	Done MSA/Trees	1793.0
+timing	prior_matched	101937	stages_elapsed_s	Done all-versus-all sequence search	762.0
+timing	prior_matched	101937	stages_elapsed_s	Done orthogroups	883.0
+timing	prior_matched	101937	stages_elapsed_s	Done writing files	1878.0
+timing	prior_matched	101937	stages_elapsed_s	Ran MCL	876.0
+timing	prior_matched	101937	stages_elapsed_s	Starting MSA/Trees	884.0
+timing	prior_matched	101937	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0
+timing	prior_matched	101937	stages_elapsed_s	Starting STRIDE	1793.0
+timing	prior_matched	101937	stages_elapsed_s	Starting reconciliation and orthologues	1840.0
+timing	prior_matched	101938	stages_elapsed_s	Done all-versus-all sequence search	726.0
+timing	prior_matched	101938	stages_elapsed_s	Done orthogroups	873.0
+timing	prior_matched	101938	stages_elapsed_s	Ran MCL	858.0
+timing	prior_matched	101938	stages_elapsed_s	Starting OrthoFinder v3.1.5	0.0

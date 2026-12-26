@@ -123,3 +123,11 @@ duplication failure. This is a prospective test candidate, not a default.
 R169 outgroup copy transfer via stars fails P or has negligible effect.
 R170 unadjusted overlap + margin loses TreeFam-A precision relative to
 R135. Even the relative-distance variant needs more simulation evidence.
+
+R177b: large, protected split sources are not interchangeable with
+ordinary roots. Neither MAFFT nor FAMSA, their agreement, gene-specific
+relative divergence, nearest-copy checks or combined tests preserve
+VGNC and TreeFam-A precision; reject before more expensive transfer.
+
+R170 add-on fails prespecified R174 stress gate: lower mean P
+under both turnover conditions. Keep R138 frozen without this add-on.

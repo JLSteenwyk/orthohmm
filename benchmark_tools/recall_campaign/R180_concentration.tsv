@@ -1,0 +1,4 @@
+dataset	channel	parents	tp	fp	marginal_precision	with_error	mixed	error_only	worst	top5	top10	for_half_errors
+ygob	all	248	3998	653	0.8596000860030101	57	27	30	110	323	419	6
+ygob	hmm_complement	235	3965	632	0.8625190341527083	50	23	27	110	323	419	5
+ygob	hmm_island	13	33	21	0.6111111111111112	7	4	3	7	18	21	3

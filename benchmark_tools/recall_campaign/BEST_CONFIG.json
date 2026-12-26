@@ -68,7 +68,8 @@
     "R134-selected before recheck, exploratory R108 not counted as confirmation.",
     "35/35 recheck completed; two seed-level P declines. No promotion. Caution on generalization.",
     "R152 16-taxon F1 gates pass. Sequence core splits improve precision but can remove true pairs.",
-    "R150 passed all per-condition F1 gates. Phy divergent dP -0.002007, 32 new errors from one family. R162: historical OB validation-half precision lower both arms. No promotion."
+    "R150 passed all per-condition F1 gates. Phy divergent dP -0.002007, 32 new errors from one family. R162: historical OB validation-half precision lower both arms. No promotion.",
+    "R158 YGOB transfer F1 up in both modes; Phy P fell .000684 (653 extra errors). R180 vs OF-Phy F1 difference inconclusive. Keep recovery opt-in."
   ],
   "additional_large_seeds": [
     73261301,

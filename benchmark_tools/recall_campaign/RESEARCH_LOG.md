@@ -1467,3 +1467,151 @@ then validate that distinct change on unseen histories.
 
     python audit_simulated_events.py STAGE R176-STAGE
     python other_reports.py R176 events --datasets validation recheck final additional_large
+
+### R177. Can leaf-rate adjustment rescue high-copy trees?
+
+Development only. Prior R116 tested quartets but not gene-specific rate
+effects. Estimate taxon pair and family effects on log(-log(identity))
+using R119/122 speciation calls. For each gene in an oversized split
+component, use the closest proposed partner per species, then the median
+deviation over species (>=3). For both FAMSA and MAFFT, require valid
+alignment and a real reconciled pair for each added call; every R135
+group must remain intact and the added pair must share a shadow root.
+Test both aligners separately and require agreement. No production
+changes. 107369 stopped: 255 FAMSA tree calls use the single-copy bypass
+and have no alignment. 107370 explicitly excludes unaligned calls after
+checking input artifacts and containment. 1,190,442 FAMSA and 1,140,327
+MAFFT potential pairs before rate checks. R177b all 84 variants lower
+VGNC AND TreeFam-A precision relative to R135, so there is no basis for
+advancing to a full cross-dataset screen. E.g. MAFFT tree alone adds
+443/59 VGNC and 3635/394 TreeFam-A TP/FP. Even the closest approaches
+on the respective axes add 164/1 VGNC or 108/11 TF, insufficient for
+the marginal precision required. SwissTrees has no gain. No rank claim.
+R138 environment, one core, timing excludes cached tree construction.
+
+    python screen_clock.py qfo R177b-qfo
+    python other_reports.py R177b scores --datasets qfo
+
+### R178/R179 matched timing protocol, 03:45 UTC before fresh nested runs
+
+R178 re-admit the original 36 eligible 32 physical core, 128 GiB
+measurements using speed_campaign/panel_design; verify run inventory,
+stage and output identities, OrthoFinder 3.1.5 version, raw resource
+traces, frozen summaries and eligibility. Preserve original serial order.
+R179_plan from timing_design.py. No change to the R138 command or
+fresh_cli.py. 819 GiB free; ~3 GiB/block for the prior six OrthoHMM2
+runs; estimate <35 GiB for up to six new sets plus metadata.
+
+Run R139 first; then serial 4/8/12 comparison. A: six fresh adjacent
+pairs, both modes, three sizes, alternating treatment order. B,C:
+rotate sizes, reverse mode and pair order in B. Aim at three fresh
+eligible recovery runs per size/mode. Optional controls in B and C
+depend ONLY on time left for two full double-arm blocks, estimated
+from A and time available minus time for validation and publication.
+If constrained, keep recovery repeats first and report the actual sample
+size for every cell and any missing runs. No reranking by outcome.
+Cannot treat the archived repeats as contemporary pairs. Use paired
+candidate/control ratios within new complete pairs; separately compare
+medians, ranges and MAD to archived results, disclose incumbent load,
+shared-host noise, CPU time, memory changes, search and incremental
+stage timings. Peak task memory and max summed RSS are not
+interchangeable. Require unchanged primary search, exact biological
+consistency among replicates, matched input manifest, no reused outputs,
+OOM or affinity violations. Record retries; reject a run for failed
+validation or allocation, not high load. Accuracy-only 8/12-core runs
+remain separate. The timing panel can test portability/performance,
+not unbiased superiority. Use one job per command, no GNU time wrapping
+for fresh_cli (dedicated monitor); compare R179_plan to manifests.
+
+    python timing_controls.py
+    python timing_design.py
+    # In R179_plan order. Candidate:
+    python fresh_cli.py DATASET MODE RUN --receipt frozen01.json --freeze-sha FREEZE
+    # Control: omit --receipt; use control's FREEZE column.
+
+### R173b/R174. Reject within-root divergence rescue
+
+R172 fulfilled 10 matched histories. 10/10 ordinary and 6/10 divergent
+completed (three disconnected, one no eligible markers). Preserve
+non-results; no imputation, no secondary tree. Compared with unmodified
+R138 on successes, log_excess_1.25_one adds 90 TP/5 FP under ordinary
+and 27/6 under accelerated evolution. Mean delta P -0.000018 and
+-0.000125, respectively; mean delta F1 +0.000348 and +0.000272.
+The complete paired-history subset (six seeds) gives delta P -0.000078,
+95% percentile interval [-0.000146,-0.000016]. The unadjusted rule has
+larger adverse P shifts. Reject as preregistered. Calls, logs and
+receipts retained, see R173_attempts, R173_scores and R174_clusters.
+These are development, never a replacement for the locked R138 trial.
+
+### R140/141/R158/R180. Novel-taxon transfer completed
+
+83,404 genes, 83,391 represented in the 10,250 pillars. Old
+orthofinder_full named groups and diagnostic MCL checkpoint independently
+re-read against admission and frozen results; OrthoFinder version 3.1.5.
+The full comparison uses the archived output convention, not rerooted
+HOGs. Membership includes within-species pairs and excludes genes outside
+the curated universe. 20,000 paired pillar draws (seed 61125), intervals
+descriptive under exchangeable pillars, cross-pillar FP split equally.
+R180_comparisons has ordinary and within-baseline multiplicity-adjusted
+intervals (two recovery modes by three metrics for each baseline).
+These taxa were reserved for post-selection transfer; not family-disjoint.
+
+Seq F1 .820386 -> .875984 (delta .055598, 95% .050454 to .060924);
+P .724747 -> .801773, R .945104 -> .965335. Exact pillar matches
+4,656 -> 5,089. Delta F1 vs OF sequence-only checkpoint .020256
+[.014021,.026621]. Phy F1 .922337 -> .925499 (delta .003163,
+[.002519,.003852]), exact 5,060 -> 5,124. R .901481 -> .908176,
+but P .944180 -> .943496 (delta -.000684, [-.000934,-.000470]).
+F1 vs OF full .923185: observed advantage .002314, interval
+[-.001649,.006265], inconclusive. These do not support an unrestricted
+precision-neutrality or superiority claim.
+
+R180 identified every additional cross-source membership contrast.
+All 4,651 map to 248 documented parents: 3,998 TP/653 FP, no removals.
+HMM complementary joins 3965/632 across 235 parents; isolated-copy
+recovery 33/21 across 13. 57 parents contain errors; 30 contribute
+only errors on the labeled universe. Worst one contributes 110 errors,
+top ten 419. No tuning or rule selection against these data. R158
+and R180 cross-check scorer, input, version, native and event identities.
+R140/141 GNU time figures include verification and max single-process
+RSS, not 32-core matched runtime or cgroup memory.
+
+    python ygob_confirmation.py R158-ygob
+    python other_reports.py R158 scores paired context --datasets ygob
+    python ygob_attribution.py  # R180
+    python other_reports.py R180 concentration comparisons --datasets ygob
+
+R178 stopped on nested keys 1/2/3 vs their JSON string equivalents
+after revalidating timings. Direct JSON round trip reproduced the stored
+summary; repeat entire readback with normalization only (R178b 107372).
+
+### R181. Marker-failure extension (prospective, development)
+
+Among only the already failed R034, R102 and R173b Phy inputs, quantify
+whether single-copy eligibility or lack of joint taxon coverage matters.
+Diagnose taxon components using single-copy, any family, any HMM hit,
+reciprocal best alternatives and independent high-margin markers. Test
+reducing the occupancy cutoff ONLY with connected, redundantly supported
+evidence. Second arm: disjoint reciprocal HMM cliques (>=.15 bidirectional
+runner-up margin and >=.75 length ratio as in R107b) including resolvable
+genes from multicopy families. No reference guide tree. To warrant a
+fallback require at least three distinct marker sources per represented
+taxon **and** robustness to deleting any two source families, before
+tree accuracy checks. Require >=80% of true nontrivial splits and robust
+orthology on new independent histories before considering release.
+Never count failures as successes in the original R174/R176 analyses.
+No changes to R138, no tuning on held-out results. This diagnostic is
+different from R087/107b, which did an exhaustive cross-component search
+then combined single-copy groups for just three exposed dev failures.
+
+R178b 107372 completed. Revalidated 36 original jobs including every
+input and native output, frozen software manifests, logged timelines,
+stage and resource measurements and all original summary values. All
+18 existing OrthoHMM2 controls still match the frozen references.
+On 4/8/12 median seconds were 61.2/159.7/376.9 control Seq,
+607.5/1056.3/2209.9 control Phy and 642.4/1378.0/2755.9 full OF3.
+These are *not* recovery-arm timings. See R178b_controls (scripts
+refer to original label new-* for frozen e5c44d89) and R178b_stages,
+which separates OrthoFinder cumulative milestones from OrthoHMM stage
+durations. One host, competing load strongly variable, no guaranteed
+time advantage attributed to a change without considering those records.
