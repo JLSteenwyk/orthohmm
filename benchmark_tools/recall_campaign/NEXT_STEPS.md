@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 23:34 UTC
+Updated 2026-12-26 23:55 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -78,8 +78,15 @@ Updated 2026-12-26 23:34 UTC
   verified. R530..531 full module audit
   verified; keep all. R169+ gates and no tuning on holdouts.
 - R532..535b gap signals insufficient. R536 recorded log statuses
-  1269 success, 10 explicitly failed through 109013. 716 tests.
+  1269 success, 10 explicitly failed through 109013. 758 tests.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and
   publication bundle separately in research, never in application.
+
+- R544c complete; R545 QfO replay. Collect R545 counts, R553
+  capacity and R546 screen; require potential for R554 as recorded.
+- R563 engine verified. R564a/b R565 R567a/b R568 OB Three completed
+  109110..27; QfO dependencies R545, R558. Collect each using totals
+  (R564/567) and capacity (R565/568). R566/569 conditional on all.
+  See 23:47 entry. No reruns of independent data. No public changes.

@@ -8719,3 +8719,108 @@ control + OH guide and guarded reconciliation .858489 with four
 precision losses and a Swiss F1 loss (R561_swaps); diagnosis only,
 not a plausible drop-in or a scored method. No independent labels
 used to choose these diagnostic scenarios.
+
+### 2026-12-26 23:39 UTC. R563..566: ambiguous roots and hidden loss
+
+R562 demonstrates that errors within current families alone cannot
+explain the comparator gap. R544 and R557 generate additional
+broad multi-copy HMM contexts. Existing analyses (including R247,
+R389 and R546) use specific reconciliation or rooting choices.
+Try a qualitatively different approximation to probabilistic
+orthology (motivation: [Arvestad et al. 2003](https://pubmed.ncbi.nlm.nih.gov/12855432/)).
+Not their continuous birth-death method or a calibrated posterior.
+Can speciation survive uncertainty about both the root edge and
+the number of unobserved daughter lineages? No reference input.
+Use all available binary gene topologies without branch lengths;
+abstain on multifurcations rather than make up a resolution.
+Use the frozen binary guide, condition on the MRCA of sampled taxa.
+
+For a retained lineage entering a species stem, duplicate with
+probability d, leaving two independent retained lineages on the
+same stem (sum both child orders). Otherwise a terminal taxon
+emits a leaf. At a split let daughter absence weight l independently,
+conditioned on retaining at least one daughter. Thus given no
+duplication, a bifurcation has weight (1-l)/(1+l) and a single
+descent l/(1+l) per side. Sum across all ancestral states, all
+orientations and all unrooted gene edges as possible root positions;
+exchangeable tip labeling within each species is a constant. Compute
+marginal speciation mass at the LCA of each leaf pair. This is a
+deliberately simplified conditional model, not identification of
+biological rates. In particular no ILS or topology uncertainty.
+Contrast low turnover d=.02,l=.10 with high d=.15,l=.35 and take
+the MINIMUM, not a fit to the benchmark. R563 must agree with an
+independent exhaustive-root computation, no invalid probabilities,
+unit event mass for every pair and exact exclusion of within-species
+predictions (up to floating point). R564a/b apply unchanged on
+R544 and R557. R565 estimate ceiling and raw membership and native
+consequences of adding links at .50, .90 and .99; all old calls
+protected. If combined optimistic gain cannot reach .002 do not
+advance. Any further corroboration must be locked before scoring.
+Original R169 conditions apply. These trees cost additional alignments
+and must ultimately justify that work. No changes to the CLI, independent
+data or publication. 435 GiB free; estimated <6 GiB for compact scores.
+
+### 23:47 UTC R563 verified; R566..569 preregistration
+
+31 engine checks and 4 driver + bound checks passed. Explicit
+enumeration includes all displacement paths, daughter orders and
+gene roots for 9 small trees x two regimes. Pair values agree,
+unresolved trees abstain, complete taxon and token maps required.
+The .99 arm is an informative null. For each speciation emitting
+daughter subtrees, an admissible alternative has one duplication
+plus two one-sided descents at that same vertex. Their weight ratio
+is 2 d (1-d) l^2 / (1-l^2). The injection implies an upper bound
+of 1/(1+ratio) for speciation mass, <.99 at high turnover, tested
+analytically and numerically. Keep R565's .99 as a negative control,
+not a live suggestion. R565 OB and Three combined raw .90 gains
+215/14201 and 41/0 TP/FP; never close unsupported links as a method.
+QfO results pending. 1024/1181 OB and 999/1986 Three core trees
+resolved. Pilot R544b OB/QfO/Three and R557a Three/QfO: 315/315
+multifurcations were all terminal exact sequence duplicates, checked
+against tree inputs only. R567a/b: run original binary inference plus
+collapse a polytomy iff all its children are terminal exact copies from
+one taxon. Keep no arbitrary resolution of different taxa or sequences.
+Assume the duplicated observations share one placement, not a biological
+claim. Condition root outside that bundle, expand external links to all
+copies, never create same-taxon links. R568 require byte-equivalent
+binary-only subset and nondecreasing opportunities, separate from R565.
+
+R566/R569 (before QfO scores). If across core and giant at .5 the
+optimistic mean is >=.002 above R135, test both .50 and .90 for:
+within old group only; all; within or both sources have all their
+old native pairs supported by the working model at .50 (empty allowed);
+within or each gene of each involved source has at least one proposed
+link to that other source (complete two-way coverage). Corroborate
+each new link with (i) none, (ii) at least one strong HMM leader,
+(iii) both strong leaders, (iv) other guarded tree call, (v) other
+guarded call and at least one strong leader. Count coverage AFTER
+corroboration. 40 global settings, including liberal controls, no
+domain cherry picking. Require nonempty extension before R569.
+Treat as screens, not proof of coherent native pair sets. Any result
+passing R169 must still pass compatibility, cost and transfer tests.
+Estimated <6 GiB for second arm with 435 GiB available, existing
+binary evidence to be reused unchanged. Do not promote on projections.
+
+### 2026-12-26 23:55 UTC. Binary and terminal-observation tests
+
+758 research tests, 4 warnings. R544c 6,644 complement trees
+complete: 1,138 OrthoBench, 1,938 Three, 3,568 QfO. QfO alone
+43,872 CPU s or 4,834 elapsed seconds, shared, diagnostics only.
+R545 is checking all tree choices before eligibility. R564/565
+and R567/568 verified on OB and Three, queued for QfO. Identical
+terminal copies can recover 975/987 unresolved Three core trees but
+only 62/157 on OB. Both domains, .90 raw projections: 95 additional
+true Three pairs without extra BUSCO mistakes; 255 additional OB
+and 3,640 new OB false calls compared with binary projections.
+Projected upper bounds are not predictions. No rule selected.
+
+    python -m pytest -q test_event_margins.py test_context_margins.py test_margin*.py test_screen_margins.py
+    python context_margins.py D R564a-D core
+    python context_margins.py D R564b-D giant
+    python margin_capacity.py D R565-D
+    python margin_duplicates.py D R567a-D core
+    python margin_duplicates.py D R567b-D giant
+    python margin_extended.py D R568-D
+    # after verified and sufficiently large opportunities only
+    python screen_margins.py D R566-D R565
+    python screen_margins.py D R569-D R568
