@@ -7706,3 +7706,134 @@ and R517 108941..943 (HMM guide) in per-dataset order. One CPU
 each, 10/10/32 GiB. The same canonicalization takes the minimum
 original index per root, once per group. Neither guide receives
 membership references. R516 pending both, compare with R330.
+### 20:42 UTC. R518..521: exact implementation opportunity
+
+The largest R514 case has 7,873 leaves (31M possible pairs).
+Original HMM superfamilies are smaller (maximum 180 OB, 191 Three,
+234 QfO, 107 YGOB), but R010/R036 already considered larger families.
+Before any changes, profile the frozen code without reading truth
+labels. Sample several sizes including the largest native trees;
+record which steps dominate. R519 use the real recovery CLI ledgers
+and per-tree checkpoints for both the original min-duplication-loss
+root and guarded midpoint rule. Include every multicopy family.
+Hash ordered root groups, annotated Newick, root, choices, detailed
+event records, pairs and confidence, not rounded metrics. Include
+checks of exact public paralog API if that computation changes.
+No modifications to archived runs or the R138 freeze.
+
+If indicated by profiles, R520 test exact means of reducing memory
+and time in the tree pass. No change to inference, group/pair
+filters, confidence or API defaults. R521 measure single-worker
+component CPU with balanced order, no CLI claims from these tests.
+Retain only for exact scientific equality and repeated improvements.
+R515/7, R179 and R507..509 ongoing. At 467 GiB free; expected new
+reports and tree receipts <1 GiB; all raw trees reused read-only.
+### 20:49 UTC. R518/519 partial, R520a and R522
+
+R518 108944..947 QfO active. On the 24 largest OrthoBench trees,
+_root_external_gene_tree accounts for 127.9 of 156.5 s under
+instrumentation, only 18.9 s in min-duplication-loss rooting.
+YGOB tail 43.1 of 57.2 (10.8 in min-duplication-loss). These
+profiled times include huge observer cost and are NOT performance
+estimates. DendroPy 5.0.8 builds a full pairwise distance matrix
+for midpoint, including the taxa with each distance. The actual
+scientific outcome uses only the midpoint of a diameter. R519
+108948..951 uninstrumented replay. YGOB exact 1,565/1,565.
+R520a mid01 test build, parent c2672a68, receipt d06ec0ab;
+108953..956, two modes each. Linear-space two-longest-downward
+DP, retaining DendroPy on ties incl rounding, non-interior midpoint
+or invalid lengths. No adjustment to species topology or family
+definition. 108952 52 targeted tests pass. R522 108957/9 collection
+failed as the build path omitted the application scripts; R522b
+108960/1 adds the source root AFTER mid01 for unit and JIT-disabled
+tests. 108958 independent integration run started. No rerun edits
+to inference. Prospective R521a: 4 paired AB/BA blocks on one CPU
+for uniform size quantiles and 24 largest native families, plus
+one external tree per OB/Three/QfO at maximum <=1250 only as a
+large-tree stress, no reference labels. No within-job warm cache
+re-use of scientific outcomes. Compare ordered calls and trees,
+component CPU and RSS, not claims of equivalent CLI runtime.
+### 20:55 UTC. R521b, R522b. R523..525 prespecified
+
+R521a 108963..966 stopped before timing: strict JSON rejects
+upstream unconstrained margin infinity. R521b 108967..970 carries
+only source_genes and target_genes, the exact downstream inputs,
+not unused scores. R522 initial integration 108958 picked up
+incompatible MCL 02-063 and did not find FAMSA; 16 pass, 4 fail,
+4 skip. 108971 reruns with ORTHOHMM_TEST_MCL 14-137, FAMSA 2.5.2
+on PATH. 108960 and 108961 pass. R518 24 largest QfO trees cProfile
+species_lca 160.92/448.88 s in min-loss root +35.41 s reconciliation.
+Revisit exact ancestor computation after midpoint. R516-ob 108962
+reproduced R330. Of 9,615 OF3-only TP, 8,828 not in the same
+candidate. 9,215 survive OH on OF upstream, 8,428 of those outside
+our original candidate. 8,650 new and 2,969 removed FP: lower
+weighted P (-.03289). Identical conditional group and pair results
+between the guides. This is conditional only; no native inference.
+
+R523..525. A different upstream test motivated by R516-OB and
+R330. Production scores are Viterbi / sqrt(length product).
+Ask whether the upper envelope differs across species pairs.
+Motivated by Emms & Kelly 2015 doi:10.1186/s13059-015-0721-2
+for BLAST, not a claim of equivalence to any implementation.
+Adapt to surviving HMM Viterbi hits. No OF scores, trees or identifiers.
+Pool reciprocal directions by unordered species pair; nonself hits.
+Regress log raw Viterbi on log length product in the top 5% by raw
+score per equal-count length band (>=200 hits/band, up to 30 bands;
+clip fitted slope to [0,1], min two bands, otherwise exponent .5
+with scale from upper scores). Replay original best-hit threshold
+logic and unchanged first-hit tie policy. R001 original HMM RBNH,
+not DIAMOND, is comparator. Validate source and numeric consistency.
+
+Unlike R032 (change CPM) and R218..23 (local diffusion of fragments
+only inside original parents), R524 MCL across each whole HMM graph
+at a single fixed inflation 1.5. Start OB and Three; cap QfO costs,
+document infeasibility or incomplete projections, never claim this
+diagnostic as an end-to-end comparison. R525 summarize retained TP,
+lost and added TP/FP, residual R135 and R330 within, risk from huge
+groups, coverage of missed relationships. Neither raw group closure
+nor transfer of a competitor is a Phy result. Compute competing
+partition support before deciding whether to run any additional
+HMM-supported trees. R169 criteria unchanged; no use of independent
+validation for decisions, no changes to R138. At 464 GiB free; <=9 GiB
+estimated for edges, partition evidence, transient ABC files and logs.
+### 21:03 UTC. R521b and R522b verified; R523 succeeds
+
+108967..970: Four AB/BA paired trials on size quantiles plus 24
+largest recovery trees per dataset; some families appear in both
+samples, not independent replicates. Reference and mid01 exact for
+all observed roots, events, ortholog pairs and confidence. Median
+CPU ratios candidate/reference .498..613 per quantile sample and
+.504..564 per tail sample. 31/32 paired differences faster, slow
+replicate on QfO base. Single stress trees (external only, from
+R514; n=1232,961,1249) .263/.269/.303. RSS is process high water
+which may be dominated by parent launch; do not infer a pipeline
+resource saving. 108953/4/6 R520a complete, QfO still required.
+R522b 108960/108971/108961. Unit 2645 passed + 2 skips (unavailable
+retained terminal receipts and GPU), integration 24 passed, 147
+additional checks with JIT disabled. Combined line hit coverage
+6700/7552 (88.72%), 6965/7552 (92.23%) adding nojit. R326 88.66%
+and 92.19% respectively. No promotion from implementation checks.
+
+    python tree_cost.py d R518-d profile
+    python tree_cost.py d R519-d reference
+    # mid01 on PYTHONPATH for the next line only
+    python tree_cost.py d R520a-d comparison
+    python tree_bench.py d R521b-d mid01
+    python tree_qa.py R522 mid01 108957 108958 108959 --failed
+    python tree_qa.py R522b mid01 108960 108971 108961
+
+R523 checked reconstructed integer score for 18,235,373 +
+17,579,739 + 89,703,492 nonself hits before estimating envelopes.
+All within 1e-7: use exact integers, no imputation. Inter-species
+median exponents .4603 OB, .2820 Three, .3137 QfO vs fixed .5.
+R524a native / b calibrated, temporarily encoded ABC files rebuilt
+losslessly (17 digits, digest recorded). 108975/6/9 & 108977/8/80.
+Nominal -I 1.5, no custom pruning or suppression of MCL's adjustments
+to inflation during convergence. 3 CPUs OB, Three; 8 QfO, 96 GiB
+ceiling. R525 108981..983. Separate independent transfer and timing
+continue, no changes to evidence or gate.
+
+    python conditional_graph.py d R523-d
+    python global_flow.py d R524a-d native
+    python global_flow.py d R524b-d conditional
+    python global_capacity.py d R525-d
