@@ -297,3 +297,8 @@ retain only loose:recruit:all for activation analysis.
 R376: a better alternate match in a third species need not be an
 exclusive ortholog. At 1e-4 full ranking catches 154/250 errors but
 flags 9,547 true additions. No adoption as a standalone veto.
+R360/361 dense HMM guide: good unrooted topology is not sufficient
+for retained recall. All 35 strict refusals produced calls but at
+ordinary turnover dR vs Seq -0.02261 (32), -0.01796 (64); no release.
+R378 dense conflict ranking is for diagnosis only. None of the
+288 policies protected precision in every individual history.

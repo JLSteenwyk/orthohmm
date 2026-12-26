@@ -5255,3 +5255,80 @@ subsets including any precision losses, no fragmentation increase.
 If eligible only: R368 compare once against matched R138 yeast;
 no loss P/R/F1 vs R138, with original R000 precision shortfall
 still disqualifying for defaults. No eligibility by inactivity.
+
+### 2026-12-26 14:17 UTC - R377/378 and R379-380 decision
+
+R377 108358 129,910 (channel-specific) quartets, 234,043 scores
+incl. self, 99,386/99,386 prior scores and E-values exact. R378 108360
+19/96 dense and 31/192 sparse pass mean transfer by stage, condition
+and fully paired histories, none has zero individual declines.
+Freeze contiguous:separated:any:moderate:once:join. Among qualifying
+sparse proposals, fewest declining runs, then best worst precision
+change, largest exposed mean dF1, lexical tie. R378 16,857/58 new
+TP/FP, originally 18,929/250; 1/60 individual dP -0.00003161.
+Uniform design: R338 additions only; for x-y and its same-source
+native x-a, query y in a's species, top unique contiguous reduced
+nominee b strictly stronger than a. Require x-b and y-a not native,
+xz and yw (i.e., x-a and y-b) E<.01 either direction each, each
+stronger than all four other links by symmetric self-normalized HMM
+similarity. A single supported quartet vetoes the whole disjoint join.
+A full proteome scan is only a diagnostic. Use all 31 qualifying
+sparse methods as sensitivity checks in R379 and R380, not fallback
+choices for this lock. R379 check R169 vs R138, canonical and historic,
+P/R/F nonnegative, mean dF>=.002. R380 require nonnegative mean
+P/R/F per earlier dev/validation condition vs R138 and investigate
+individual losses. Preserve full native and group semantics.
+Only if eligible: independent transfer including new copy histories.
+No yeast tuning. Do not reread reserved data or silently advance
+another rule. Shared 2-6p Slurm, under 5 GiB, 546 GiB free.
+
+    python copy_quartets.py R377-exposed
+    python copy_decision.py R378-exposed
+    python track_panel.py NAME R379-NAME
+    python track_panel.py report
+    python track_development.py R380-exposed
+
+### 2026-12-26 14:25 UTC - R360/361 readback, R380 & prospective transfer
+
+35/35 completed replays after strict failure. R361 108299 independently
+verified 35 vs Seq and 17 vs masked. Mean recall change vs Seq in
+32/64 divergent +.01463/+.00405 but in ordinary turnover -.02261
+(CI -.03075 to -.01497) and -.01796 (-.02756 to -.00508). At 32
+ordinary, vs masked, dP -.002725 dR -.002440, dF -.002581. Positive
+F1 vs Seq in all four strata cannot compensate. No promotion.
+R380 108374: 98 complete / 105 retained in inventory; 34/98
+with TP gains. 5,796/0 newly correct/incorrect, 14/14 strata pass.
+R379 108369..371 ongoing. R367 code tested on unrelated toy seeds
+only. WAG R370 unaffected; for LG, separately seed Pyvolve rate
+class allocation and restore NumPy RNG; verify class count and rates.
+
+R381 eligible only after R379 and R380. Zombi variable-length stress
+challenge with 12 taxa 73263601..30 and 20 taxa 73263701..30; 3 blocks
+of 10 paired histories at each size, same turnover & divergent_turnover
+design as R353. No targeting of outcomes or optional stopping. R383
+independent fixed-policy reconstruction, verify real partitions and keys
++ R378 counts against all 60 exposed completions before R382.
+R382 fresh R138 Phy plus locked challenger and co-copy conflict veto;
+do not route failures to any other Phy workflow. R384 retain cases,
+audit truth, native and membership. Require at least 4 complete seed
+pairs per size, no mean P/R/F1 losses vs R138 separately by size
+and condition (also matched pairs pooled), true additions at each
+size, investigate smaller/individual and ancestral losses, no external
+label access unless passed. R385 YGOB no-loss P/R/F1 vs R138 and
+original precision shortfall still rules out a default. No re-selection
+using these cases. Cost tests still necessary on any promoted arm.
+Space estimate 6 GiB plus 8 GiB R367; 541 GiB free.
+
+### 2026-12-26 14:26 UTC - R379 transfer decision
+
+108369/70/71 all 31 point protections and 28 substantive. Frozen
+contiguous separated moderate whole-join veto passes unchanged:
+mean .82896428255 (+.00486039360) rank 4.8; primary .85085658476,
+balanced .83616274819. TP/FP OrthoBench 0/0; Three 199/0;
+VGNC 2/0; SwissTrees 79/0; TreeFam-A 2/0. Only scored labels are
+assessed, not the remaining additions (QfO 38,646 total).
+R381 preconditions pass; no substitution of the larger observed
+point F1 of a different rule. R371 24/24 paired input arms complete,
+R372 independent audit running. R179 A11 passed scheduler exit,
+A12 running; judge status by dependent audit and three full blocks.
+Research suite 416 passed, 4 warnings.
