@@ -2180,3 +2180,99 @@ R208 all groups and native pairs under precision gates. Preserve R169
 criteria, only attempt simulation after opportunity. R201 upstream,
 R135 responses, same settings on all three data sets. 790 GiB free;
 estimate <3 GiB additional feature and prediction arrays.
+
+### R155 and R206, 05:25 UTC
+
+107299 native QfO Phy passed: 6,852,974 pairs retained, 50547d69...
+VGNC .960272664119486 Swiss .8361231705448166 TF .6491398716454868;
+P/R/F1 identical to R135 at 1e-14. No claim about independent R139
+bytes yet. R146 started 107316; R175 started 107360.
+
+R206 completed. Teacher raw positives are earlier native pair responses
+to leaders in intact multi-copy families (strictly single-parent
+candidates), excluding every parent containing a fragmented singleton.
+Not reference labels. R207 seeded 61125 1/5 teacher parent holdout,
+no refit on holdout. Models (local: no species clade features; all:
+add inferred tree clades; parent: square-root downweight large training
+parents). R208 policy: each model or minimum score across all, fixed
+.8, .9, .95, .98, .99, .995, .999. Join in descending score until a
+proposed union would exceed 1/2/4 copies per species. Only infer
+additional cross-species pairs within accepted components above the
+cutoff, never propagate unsupported pairs by co-membership. Evaluate
+OB and Three using complete partition; audit coverage effect and lost
+precision independently. Ignore scoring patterns during construction.
+Nontrivial wins require all standards in R169 before considering new
+stress seeds; report if teacher scores are not reliable outside
+ordinary training families.
+
+### R175, R206-208 results, 05:27 UTC
+
+107359/60. QfO Phy GO .490236 -> .487128 (84,021 -> 97,467 scored),
+EC .965382 -> .956037 (118,067 -> 127,032), sampled FAS .763116 ->
+.745558 (176,308 -> 95,376). Differences in composition: 0 changed
+values among all 82,194/115,979/2,359 shared scored pairs, respectively.
+FAS sample random and unmatched (only 117 in common for Seq); not
+overall coverage of scorable pairs. Results describe scored subsets,
+no claim of functional neutrality. R175_identity requires byte hashes
+of normalized sorted pair keys from R159/160 vs R154/155, *not*
+raw CLI text vs the transformed QfO submission.
+
+R207 107442-44 tree decision AUROC on unseen parents: all features
+OB .893, Three .799, QfO .867, not reference-based accuracy. The
+QfO model has 2,145/2,150 agreement at >=.99 but missing targets
+depart sharply from training. Top-leader agreement fraction median
+.85714 -> .31111; 22.94% outside central 98% for clade conflict counts.
+R208 107445-47: 40/84 pass five score gates but none reach .002
+mean. parent_0.8_4 gain .0047695: 333/5 VGNC, 741/74 TF, 28/0 Three
+TP/FP. Best with intact gates parent_0.95_1 +.0005043, 35/0 VGNC,
+24/1 TF. No promotion. All single-threaded, sklearn in research only.
+
+    python teacher_data.py D R206-D
+    python teacher_fit.py D R207-D
+    python screen_teacher.py D R208-D
+    python other_reports.py R206 counts
+    python other_reports.py R207 held bins shift
+    python followup.py R208
+
+R209: the single edge can join two internally inconsistent families.
+Test candidate vs next-best taxon score, then veto joins unless
+cross-parent proposals have coherent support over *all* observed
+relationships, including existing single-copy assignments. Test both
+the direct condition and aggregates at fixed .8 and .9 operating
+points, with clade-aware parent model and minimum across the three
+models. Same R169 gates and existing receipts, <100 MiB new data.
+
+### R209 (05:30 UTC) and prospective interaction screen
+
+107448-50: parent_0.8_best_2 recovers 293/3 VGNC, 486/43 TF.
+3/88 pass precision/F1 points. minimum_0.9_all_strong_2 gains
+.000762 mean: 50/0 VGNC, 9/0 TF, 32/0 Three, no scored losses,
+joins 1,842/182/4,519 QfO/OB/Three existing groups. Require
+every direct prediction between those two source groups to be above
+threshold in each model and no competing leader score at least as
+strong in the other taxon. Doesn't confirm unobserved pairs.
+Run screen_teacher_votes.py D R209-D then followup.py R209.
+05:29 R139 QfO interim same hashes as old canonical graph, all
+351389 candidate families, seeds and merge manifests; mutable
+orthohmm_edges_clustered.txt contains the candidate set at this stage
+and is **overwritten** after reconciliation, not a stable precursor.
+
+R210 rederive T=R205b split_clear_rate for all sources on frozen
+alignments and trees. R211 factorial: M=R084 ratio_0.0_0.0 (mutual
+group votes; membership only under a within-clade duplication),
+L=R209 minimum_0.9_all_strong_2 (repeated score consistency of
+teacher votes, group + direct calls), T (within-root pair only).
+Apply each on the R135 substrate and require compatibility, not
+independent F1 additivity. Never use a relaxed criterion. R212:
+cluster and taxon diagnostics of any apparent gains; R213 transfer
+on R034/R102 ordinary and validation-exposed simulations. Evaluate
+both native and ancestral-family membership when truth permits;
+require concurrence with the original control. Default to no changes
+when evidence or training classes insufficient. Never choose on
+transfer labels. Consider only a combined method passing R169 gates
+and stress it further on untouched seeds (73261901-10 for turnover;
+other reserves unchanged). Reject an intervention that loses mean
+precision on paired stress or underperforms eligible primary cases.
+Compute stage cost by direct measurement; if too high, do not port.
+Reserve <=3 GiB new data; 788 GiB free. QfO conditional precision/f1
+points insufficient without full arm review.

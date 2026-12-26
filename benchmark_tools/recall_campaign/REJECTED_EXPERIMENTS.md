@@ -163,3 +163,11 @@ precision gains. None eligible without true call losses.
 R205b: adding only uniquely placed, quartet- and distance-supported
 cases can improve means by .001056, below the .002 threshold. Rate
 and placement alone add 204 TreeFam-A and 3 VGNC false pairs.
+
+R208 internal learning: scores discriminate native calls in held-out
+ordinary families but do not warrant transfer to large shattered
+components; the best mean F1 change at unchanged P is only .000504.
+
+R209 family opposition: none of 88 inference policies clear all gates
+alone. Test contribution of the most conservative positive policy to
+the pre-registered combined treatment.
