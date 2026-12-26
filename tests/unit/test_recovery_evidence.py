@@ -1,0 +1,95 @@
+"""Sparse hit ranking retains score, tie, competitor and species semantics."""
+
+from collections import defaultdict
+
+import numpy as np
+import pytest
+
+from orthohmm.recovery_evidence import leaders, collect
+
+
+def sparse_oracle(sp, table, *batches):
+    by_species = defaultdict(dict)
+    for x, y, w in batches:
+        for a, b, s in zip(x, y, w, strict=True):
+            if a != b and s > 0:
+                by_species[a, sp[b]][b] = s
+    assert table.offsets[0] == 0
+    assert table.offsets[-1] == len(by_species)
+    for i in range(len(sp)):
+        row = [(s, hits) for (q, s), hits in sorted(by_species.items()) if q == i]
+        assert table.offsets[i+1] - table.offsets[i] == len(row)
+        for k, (tax, hits) in enumerate(row, table.offsets[i]):
+            top = sorted(hits, key=hits.get, reverse=True)
+            assert sp[table.target[k]] == tax
+            assert table.target[k] == top[0]
+            assert table.score[k] == hits[top[0]]
+            assert table.runner_up[k] == (hits[top[1]] if len(top) > 1 else 0.)
+
+
+def test_matches_dense_reference_unsorted_hits_repeat_winners():
+    rng = np.random.default_rng(84151)
+    species = rng.integers(0, 75, 150, dtype=np.int32)
+    scores = rng.integers(-1, 5, (150, 150)).astype(float)
+    x, y = rng.integers(0, 150, (2, 2500), dtype=np.int32)
+    hits = x, y, scores[x, y]
+    supplemental = x[::7].astype(np.int64), y[::7], scores[x[::7], y[::7]]
+    sparse_oracle(species, leaders(species, hits), hits)
+    sparse_oracle(species, leaders(species, hits, supplemental), hits, supplemental)
+    for part in hits:
+        part.flags.writeable = False
+    sparse_oracle(species, leaders(species, hits, supplemental), hits, supplemental)
+
+
+def test_ties_and_unobserved_queries():
+    hit = ([0, 0, 1], [2, 1, 1], [3., 3., 9.])
+    second = ([0, 0, 3], [2, 4, 1], [3., 2., 4.])
+    sp = [0, 1, 1, 2, 2]
+    values = leaders(sp, hit, second)
+    assert values.offsets.tolist() == [0, 2, 2, 2, 3, 3]
+    assert values.target.tolist() == [2, 4, 1]
+    assert values.runner_up.tolist() == [3., 0., 0.]
+    assert leaders([], ([], [], [])).offsets.tolist() == [0]
+    for n in (0, 1, 20):
+        row = leaders(np.arange(n), ([], [], []))
+        assert row.offsets.tolist() == [0] * (n + 1)
+
+
+def test_sparse_errors():
+    for hits in (([0], [], []), ([0], [2], [1.]), ([-1], [0], [1.]),
+                 ([0], [-1], [1.]), ([1], [0], [np.nan]), ([1.1], [1], [3.])):
+        with pytest.raises(ValueError):
+            leaders([0, 1], hits)
+    with pytest.raises(ValueError, match="species"):
+        leaders([-1], ([], [], []))
+    with pytest.raises(ValueError, match="Inconsistent"):
+        leaders([0, 1], ([1], [0], [3.]), ([1], [0], [4.]))
+
+
+def test_distinguish_complete_families_and_isolated_copies():
+    # 0 and 1 were separated, 2 is their common witness, 3 and 4 disagree.
+    # 5 and 6 are singletons with no such prior family. 7 is a rival.
+    sp = np.array([0, 1, 2, 3, 3, 4, 5, 5], dtype=np.int32)
+    groups = np.arange(len(sp), dtype=np.int32)
+    previous = np.array([0, 0, 1, 2, 3, 4, 5, 6])
+    masks = np.left_shift(np.uint64(1), sp.astype(np.uint64))[:, None]
+    hits = ([0, 1, 0, 1, 0, 1, 5, 5, 6, 7],
+            [1, 0, 2, 2, 3, 4, 6, 7, 5, 6],
+            [4., 3., 3., 4., 5., 6., 8., 6., 6., 4.])
+    links, (x, y, weight) = collect(sp, leaders(sp, hits), groups, previous,
+                                    np.bincount(groups), masks)
+    assert x.tolist() == [0] and y.tolist() == [1]
+    assert weight.tolist() == [[3., 1., 1., 1., 1.]]
+    assert links.left.tolist() == [5] and links.right.tolist() == [6]
+    assert links.reciprocal.tolist() == [True]
+    assert links.gap[0] == .25 and links.score[0] == 6.
+
+
+def test_reverse_absence_is_not_reverse_disagreement():
+    groups = np.arange(4, dtype=np.int32)
+    sp = np.array([0, 1, 0, 2], dtype=np.int32)
+    masks = np.left_shift(np.uint64(1), sp.astype(np.uint64))[:, None]
+    hits = ([0, 1, 3], [1, 2, 1], [4., 2., 3.])
+    links, _ = collect(sp, leaders(sp, hits), groups, groups, np.bincount(groups), masks)
+    assert list(zip(links.left, links.right)) == [(1, 2), (3, 1)]
+    assert not links.reciprocal.any()
