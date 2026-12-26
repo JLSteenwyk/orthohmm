@@ -1,0 +1,5 @@
+dataset	case	stage	mode	markers	sources	longest	core	minimum_taxon	minimum_cut	admissible	true_splits	common	rf	split_fraction	topology_gate	true_clades	common_clades	rooted_rf	tp	fp	fn	precision	recall	f1	bridge_tp	bridge_fp	bridge_fn
+failed	divergent_turnover_20261110	dev	seq	95	95	8	44	7	7	True	5	4	2	0.8	True	6	4	4	1549	53	1515	0.966916354556804	0.5055483028720626	0.6639519931418774	9	0	734
+failed	divergent_turnover_20261110	dev	phy_strict	95	95	8	44	7	7	True	5	4	2	0.8	True	6	4	4	1614	23	1450	0.9859499083689677	0.5267624020887729	0.6866624122527122	37	0	706
+failed	divergent_turnover_73261706	stress	seq	166	166	11	10	9	9	True	13	10	6	0.7692307692307693	False	14	10	8	3547	883	10528	0.8006772009029345	0.2520071047957371	0.3833558497703323	30	0	7193
+failed	divergent_turnover_73261706	stress	phy_strict	166	166	11	10	9	9	True	13	10	6	0.7692307692307693	False	14	10	8	4088	38	9987	0.9907901114881241	0.2904440497335702	0.4492060875776056	140	0	7083

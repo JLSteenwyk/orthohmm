@@ -1659,3 +1659,53 @@ starting HMM and candidate SHA, input digests and equivalent settings.
 R179 paired_timing.py also ready for checking block receipts: validate
 resource traces, frozen commands, primary hits and raw upstream files;
 test within/across block agreement, exclude pilots and unmatched runs.
+
+### R183c / R184b: 04:09 UTC
+
+R183 107377 wrapper flags leaked to CLI; R183b 107378 legacy helpers
+modified spawned workers' search path. R183c 107379 isolated argv
+and restored launch import order in child. R138 build, four physical
+CPUs; change **only** marker selection in Phy. Same initial hits,
+scores and candidate files as failed runs. All strict markers used
+(95 and 166). Topology columns in both rows refer to the inferred Phy
+tree; Seq rows use no tree. Relative to fresh Seq, P/R/F1 increased
+in both cases. Phy bridge TP 37/743 and 140/7223 with no bridge FP,
+vs Seq 9/743 and 30/7223. 4/5 and 10/13 unrooted splits, 4/6 and 10/14
+rooted clades. Second misses the 80% split gate. Reject; 9/11 cases
+had no robust support at all. No comparison with default Phy, which
+did not complete. Do not count these as confirmation.
+
+R184 107380-82 Seq splits may have labels >n on OB, QfO. R184b
+107383-85 remap by sorted unique ID before calculating edge keys;
+Three unchanged. For missed positives in distinct taxon-disjoint
+groups, exclude groups with tree-split sources or shattered singletons
+and count **any** significant hit across their whole groups in R002 +
+R053, not just the benchmark genes. This tests a conservative subset.
+upper_f1 grants every indicated pair without FP, not an inference
+result. Scopes overlap. Mean length ratio >=.60 for "similar";
+"strong" is the R005 direct score counterfactual.
+
+Phy hit-free misses (OB/VGNC/Swiss/TF/Three): 659/17/485/231/438.
+564/17/469/219/398 involve >=1 group with multiple taxa but only
+5/8/222/39/56 involve two such groups. Even granting all simple
+(both single-copy) disjoint misses gives only +.00374 Three F1.
+TF has much less room than Swiss in this stratum. Test family-to-
+sequence evidence, not only comparisons of populated profiles.
+
+    python marker_tree.py R183c-failed   # frozen01 first, 4p
+    python family_space.py DATASET R184b-DATASET
+
+### R185 prospective: one local segment
+
+Test sensitivity to distant homologs lacking *two* near-diagonal
+contiguous words. One spaced 6-of-9 reduced-alphabet seed (positions
+0,1,3,5,7,8; postings cap 32), ungapped BLOSUM62 extension of the
+nine-residue window to X-drop 15. Min ungapped score 40, length
+ratio >=.5, top nomination per representative per missing proteome.
+Same bounded primary representatives as R053. R088 only re-ranked
+already coherent contiguous nominations. Final scoring still production
+BLOSUM62 HMM, per-target search space, E<1e-4, band 64; require
+identical scores for prior hits. Test complementarity, then assignment
+under R169 criteria against R135. No new selection on R137, R149-152
+or YGOB. Frozen evaluations continue. 813 GiB free, expected <5 GiB
+for compact nomination metrics and significant hits.

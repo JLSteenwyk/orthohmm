@@ -135,3 +135,7 @@ under both turnover conditions. Keep R138 frozen without this add-on.
 R181: connected marker evidence too fragile (0/11 robust to removal
 of two independent sources). R182 calibrated shuffles: no gain in
 eligible cases vs strict but +17 false marker links. No default change.
+
+R183c: sparse marker substitution cannot be released on 2/11 eligible
+cases and only 1/2 trees at >=80% unrooted split agreement. Higher pair
+F1 vs Seq in both does not supply independent topology support.
