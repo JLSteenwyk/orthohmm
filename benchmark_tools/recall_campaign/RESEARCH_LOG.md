@@ -3160,3 +3160,154 @@ label-derived cutpoints. Available disk 737 GiB. No raw evidence removed.
 
     python signed_copies.py d R262-d
     python screen_signed.py d R263-d
+
+### R269-271 proposed | 08:39 UTC
+
+A new pair-level test, orthogonal to the membership approaches. At a
+binary split of the inferred species tree, under a duplication/loss model
+and a correct tree with no lineage sorting, the descendants of each gene
+present at that split induce a complete bipartite graph of orthology
+across the two daughter species clades. This follows by conditioning on
+the ancestral gene copy: all cross edges within a class and none between
+classes. A path of three cross edges with the fourth missing suggests
+either a missing call OR a spurious edge, not unconditional transitivity.
+This tests restricted cross graphs, not induced P4s of the full relation
+and not a claim of best-match-graph correctness. See Schaller et al.,
+J Math Biol (2021) doi:10.1007/s00285-021-01564-8 for related graph
+consistency ideas and the distinction from exact best-match assumptions.
+
+R269 (1 physical CPU, <18 GiB RAM, <1 GiB output, QfO first): group the
+R135 native edges by species split. Exclude crossings of final groups
+from evidence, preserve them in scoring. Within a group assess missing
+corners with and without the addition of strong or unique reciprocal HMM
+leaders (bidirectional margin >=.05 or >0) as suggestions. Cap at 600
+vertices per connected block and report skipped blocks. Quantify the
+optimistic P4-only and seed+P4 ceilings (all reachable TP, no extra FP)
+and actual precision cost separately. Keep all previous calls. Only test
+R270 policies for supports if the combined optimistic five-endpoint gain
+is >=.002. Use independent internal paths, species-distinct witnesses,
+density, HMM support and R259 split stability; no extra trees required
+for the non-stability policies. Do not treat shared evidence as independent
+experiments. No membership effects; pass R169 before R271 simulations. No
+new port pending validation and cost.
+
+### R248-9, R262-4, R269, R272 | 08:45 UTC
+
+R248 (107581-3) QfO 278064/445337 proposed pairs repeated for all four
+deletions, 92806 passed the full protection check four times. Alignment
+sites are perturbed, not the family membership. R249 (107584..6)
+32/144 preserve P,F1. local_4_block_wider +.001741764, short of .002;
+best unguarded .831062 (+.006958) loses P on VGNC and TF. Retain as
+a source, not as a selection. 12511 CPU seconds in the R248 QfO job
+alone in addition to the original H2 phylogenies. Report differential
+cost where new calls are supported.
+
+R262-3: 2937/179/3339 signed contrasts OB/Three/QfO. Checks both
+full controls (R135,R186) with all endpoints. 26/74 pass point P,F,
+13 also improve mean recall vs R135 and mean F1 over bridge. Top on
+the latter gate bridge_strict_6_0.0 .751223 -> .765509, rank 7.2 to
+6.6, dR +.004889 mean; OB R -.021639 (877 prior TP lost, 145 added),
+VGNC R -.000376. Specifically not a uniform recall win. R264 107636
+only 13 fixed qualifiers, exposed 105-case panel. Require reproduction
+of both R133 and R187c in all cases, no dP or dF1 losses within any
+of 14 stage/condition means plus actual activation of signed splits,
+not just the R186 bridge. If multiple pass use highest R263 mean F1,
+ties by ordinal name. Eight-taxon simulations cannot activate shared>=10.
+R269 107638 submitted.
+
+    python other_reports.py R248 counts
+    python followup.py R249
+    python other_reports.py R262 counts
+    python screen_signed.py report
+    python signed_small.py R264-dev
+    python corner_capacity.py qfo R269-qfo
+
+R272 prospectus: test whether the intermediate accuracy gains from
+tree site deletion (S,R249 local_4_block_wider), its precursor W,
+C (R224 global_ok_C2_mutual), and tied root consensus T (R247
+block_ties_strict_dual) are redundant. Check the R247 best H2 rule
+is a subset of S. Each choice vs original table, also W/S crossed
+with C and T. Compare priority schedules (entire components withheld
+upon contention), unrestricted union and joint union excluding any
+proposal contradicted by an alternate tree of the same leaves' parent
+when present. Never infer the uncalled pairs of a new group. R169
+gates unchanged; if point passes, audit incremental cost and test on
+large development stress before any new selection. No YGOB tuning;
+combining solely for exposed panel scores has no release value.
+
+### R273 comparator readback and weighting sensitivity
+
+The pre-existing matched table, not a different literature panel, defines
+the fixed competitors. R273 verify all 50 archived P/R/F1 triples and
+Pareto indicators against the snapshot and six portable score receipts.
+Broccoli OrthoBench job 24580 native inference exited 0; outer exit 3
+from the partition-only gate was followed by direct overlap scoring.
+Require that distinction and validated overlap, never convert overlapping
+memberships into a partition. Compare three separate ten-configuration
+panels: archival, canonical R002, and R135 (projected, not yet final).
+Change both OrthoHMM arms together. Show arithmetic mean, primary and
+dataset-balanced means and omission sensitivity. For a difference in
+mean F1, report the least redistribution of weights from uniform to
+tie OrthoFinder-Phy. This is descriptive, not a probability, preferred
+weighting or assessment of uncertainty. No changes to manuscript.
+
+### R253-4, R264-5, R266, R272-5 | 08:55 UTC
+
+R253 107606..9 all 20 no_eligible_markers. R254 107642 enumerated
+all cases, no scorable comparisons, no paired estimates and no R258
+because no frozen controls. Neither zero precision nor successful WP
+transfer is implied. R266: after masking all duplicate-taxon members,
+all ten ordinary cases have redundant coverage (minimum cut 22-36).
+The divergent top-200 mask fails on all ten; abstain in R267. Preserve
+R253 unchanged. R267p0 first score completed (checked control). R267
+107647-9 sibling runs, R268 107651-3 sibling reviews. Disk 733 GiB.
+
+R272: All 33 variants preserve real precision and F1 point estimates;
+max union_SCT .826016961 (+.001913072, below .002). Control H included
+in S in all cases, e.g. 21659/21659 additional QfO pairs; S and C
+share 19400, S and T 11798. Distinct rules partially redundant and
+demand more trees. Reject rather than round up. R273 initial 107644
+failed equality check for diagnostic decimals stored as strings in old
+snapshot, not eligible. R273b type parsing only, retain exact comparisons.
+
+R264: 13 qualifying Seq policies meet condition-mean P/F1 checks vs
+R135 replay in 105 exposed simulations (70 development/35 exposed
+validation). Five inactive at eight taxa, excluded. R263 best among
+active passers locked: bridge_strict_6_0.0, active 32/105; 101 splits,
+32 TP vs 6058 FP removed relative to just the bridge. No claim of
+improved precision on unexamined data.
+
+R265a generate 20 paired Zombi cases, 24 taxa as R262-5 protocol,
+turnover, divergent_turnover, new 73262201..10. Bind SHA256 values of
+inputs, choice, panel, code. R265 fresh Seq recovery CLI, replay of
+primary edges, overlay bridge alone and the fixed signed rule. R274
+re-read predictions and assess both mechanistic steps independently.
+Use paired history resampling as R198, require strictly positive mean
+R,F1 and nonnegative mean P within each condition, no seed F1 loss
+>.005, nonzero split support, vs R138. R275 independently check the
+fixed rule vs R141/R158 and matched R199b bridge output on exposed
+YGOB: require no loss of pillar precision and positive F1 and recall
+vs R138, no retuning. This transfer check is mandatory, not a claim
+of novel generalization. If gates fail, preserve negative evidence,
+not an application mode. No change to R138. Budget <12 GiB.
+
+    python cross_stability.py d R272-d
+    python comparator_panel.py R273b-panel
+    python signed_small.py R264-dev
+    python signed_panel.py  # Zombi interpreter
+R273b (107650) passed exact equality of all 50 triples, pinned S4,
+snapshot and extended corroboration receipts. The three primary means
+of R135 Phy and OF-Phy differ by .006893; including TF and BUSCO
+widens the deficit to .044861. Only OB favorable vs OF-Phy, by .01989.
+At minimum .352698 of weight would have to move from the least
+favorable benchmarks toward OB for a tie. This is not a reason to
+reweight the comparison. R265a submitted 107654. 259 tests passed.
+
+R269 (107638): 6852974 native calls on 426636 cross-graph components;
+6091 incomplete. 333123/333145 possible missing edges have a length
+three witness; adding all yields 318/45 TP/FP across the three
+distinct pair scorers, NOT a pooled performance measure. Requiring
+two internally taxon-disjoint witnesses excluding endpoints +164/0
+TF only. Native-only best optimistic effect +.001464; with unique
+reciprocal evidence +.009515 optimistic vs +.000450 actual for all
+reachable hypotheses (P declines). Proceed with R270 as planned.

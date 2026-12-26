@@ -10,17 +10,17 @@ from report import baseline_panel, table
 from screen_report import accept
 
 
-def report(label, datasets):
+def report(label, datasets, mode="phy", guard=None):
     collect(label, datasets, ["scores"])
     panel = baseline_panel()
     history = load()
     prior = compose(panel, CHECKPOINTS["R134-supported"])
     data = defaultdict(dict)
-    name = "OrthoHMM2-Phy"
+    name = {"phy":"OrthoHMM2-Phy","seq":"OrthoHMM2-Seq"}[mode]
     best = aggregate(prior)[name]
     for row in rows(HERE/f"{label}_scores.tsv"):
-        if row["mode"]!="phy":
-            raise ValueError("Not a Phy follow-up")
+        if row["mode"]!=mode:
+            raise ValueError("Wrong follow-up mode")
         trial, ep = row["experiment"],row["endpoint"]
         arm = data[trial]
         if ep in arm:
@@ -33,7 +33,7 @@ def report(label, datasets):
     out = []
     for code, values in data.items():
         missing = set(ENDPOINTS)-values.keys()
-        if missing and not (datasets==["qfo"] and missing=={"OrthoBench","Three Kingdoms"}):
+        if missing and not (mode=="phy" and datasets==["qfo"] and missing=={"OrthoBench","Three Kingdoms"}):
             raise ValueError("Missing predictions")
         candidate=deepcopy(prior)
         # A pair-only change cannot affect membership-based endpoints.
@@ -47,6 +47,8 @@ def report(label, datasets):
                    min_dp=passes["selected"]["min_dp"], min_df=passes["selected"]["min_df"],
                    failures=",".join(k for k in ENDPOINTS if candidate[name][k][0]<prior[name][k][0]) or "none",
                    **{k+"_P":r["precision_gate"] for k,r in passes.items()},**metrics))
+    if guard:
+        guard(out, data, prior[name])
     table(HERE/f"{label}_screen.tsv",out)
     print(label,len(out),sum(z["point_gate"] for z in out),sum(z["advance"] for z in out))
     for selected in (out,[v for v in out if v["point_gate"]]):

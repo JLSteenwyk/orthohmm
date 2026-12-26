@@ -1,0 +1,7 @@
+dataset	tool	study	job	scorer	inference_accounting	resolution	receipt	uncompressed_sha256
+panel	broccoli	OrthoBench	24580	NA	FAILED	native exit 0; partition-only gate failed; direct overlap rescoring	broccoli-OrthoBench.json.gz	57453fe68e5803f23061bb96a9b5436bd56cf1dd87e453098afac7b4b0b43062
+panel	broccoli	QfO	24599	24600	COMPLETED	native completed	broccoli-QfO.json.gz	253aa06cd09516b6bff0d5bae3924eb2361fd3833016e0c629dcdb53f3b30c9b
+panel	broccoli	ThreeKingdoms	24583	24594	COMPLETED	native completed	broccoli-ThreeKingdoms.json.gz	30a0262e30d35150b23dc18be1a1193e026cd7205d420608b7551c34b6c60cae
+panel	hieranoid	OrthoBench	24601	24602	COMPLETED	native completed	hieranoid-OrthoBench.json.gz	771c0fc1ce4767f2707ff72e650dbd876ee3a249cc416789868b7a5b6482f162
+panel	hieranoid	QfO	91874	91875	COMPLETED	native completed	hieranoid-QfO.json.gz	b3e6d6186246b679096628a865d15a5c8bd60b2beb07b25890314c12267db477
+panel	hieranoid	ThreeKingdoms	24591	24596	COMPLETED	native completed	hieranoid-ThreeKingdoms.json.gz	0c5a7c1656d99930c6e84700ed1c1fb208c8d6371265444b68f9af309cd67a58

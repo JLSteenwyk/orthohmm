@@ -219,3 +219,6 @@ R255: W, P and WP reduce yeast pillar precision relative to R138. In
 particular the paired 95% interval is strictly negative for every
 policy. Changing only native calls (W0 or WT) cannot rescue the same
 membership partition. No release or optimization against those pillars.
+R249 and R272 site and cross-source stability preserve precision but
+clear no .002 R169 gain. R253: no marker panel in any case and
+therefore no R258 inference; R267 is NOT a reclassification.

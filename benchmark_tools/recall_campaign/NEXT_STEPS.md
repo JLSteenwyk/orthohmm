@@ -57,3 +57,9 @@ R259-261 running/queued. R262-8 protocols in log. Disk 760 GiB.
 R255 reject deployment despite real gains; R259 done. R262 107625-7.
 R263 signed split factorial locked before scoring. R266 pilot done;
 107617-20 R266, 107622/3 R267-268 p0. Validate p0 before remaining.
+R248+9 and R262+3 complete; R264 107636 R269 107638 submitted;
+R272 preregistered complementary candidate tree sources.
+R253 no controls, R254 verified R258 skipped R266 complete 10 admissible.
+R264 pass R265a fixed policy. R272 reject. R273b retry numeric equality.
+R273b verified. R269 capacity qualifies. R265a 107654. R267+8 siblings
+submitted; R253 no controls. Still need signed_transfer, review and YGOB.
