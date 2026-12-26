@@ -1,0 +1,10 @@
+condition	seed	component	endpoint	a	b	common_origin	same_species	family_a	family_b
+turnover	73261901	T	native	2007	2010	1	0	19	19
+turnover	73261909	T	native	9	13	1	0	24	24
+turnover	73261909	T	native	9	14	1	0	24	24
+turnover	73261909	T	native	10	13	1	0	24	24
+turnover	73261909	T	native	10	14	1	0	24	24
+turnover	73261909	T	native	11	13	1	0	24	24
+turnover	73261909	T	native	11	14	1	0	24	24
+turnover	73261909	T	native	12	13	1	0	24	24
+turnover	73261909	T	native	12	14	1	0	24	24

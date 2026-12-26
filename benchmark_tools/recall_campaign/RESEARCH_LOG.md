@@ -2319,3 +2319,90 @@ precision and inspect every added false pair. No advance if mean
 precision decreases by condition on either endpoint; require actual
 exercise of L before interpreting transfer. No tuning or promotion
 from these challenges. R138 unchanged. 157 local research tests pass.
+
+### R217: fixed YGOB transfer test before inspecting new predictions
+
+Test R211 M1L1T1 unchanged relative to R140/R158 Phy with the existing
+YGOB pillar projection and 20,000 paired resamples. Only M and L change
+memberships, so measure their separate contributions without using
+them as alternatives for selection. T cannot affect this endpoint.
+Reject for deployment if precision falls vs R138 or if F1 declines;
+a positive result cannot establish replication for an unexercised
+channel, nor offset any negative stress test. This is supportive,
+not new independent validation; do not train on pillars or use to
+revise the method. R140 read-only links; reserve <0.5 GiB.
+
+### R217 rejection, R218-220 prospective local diffusion
+
+R217 107466 fixed M1L1T1. YGOB trained (1,054 parents) and had 1,539
+eligible teacher targets, no accepted L links. T adds 592 native calls
+but cannot change this pillar endpoint. M alone changed five families
+(25 additional TP, 171 FP), dP -.00027816 [-.00036817,-.00019797],
+dR +.00004187, dF1 -.00011211 [-.00016597,-.00005072]. Reject despite
+the favorable development point estimates. No retuning on yeast.
+
+R218: 9,039 of 22,186 residual TreeFam-A misses in shattered parent
+groups (R135). R032 globally changed CPM; R016/038/039 used linkage;
+R010/036 attempted intact restoration; R080 used species-ordered
+reciprocals. Instead cut only the induced graph of previously isolated
+genes within each original pre-refinement component by Markov flow.
+Use (G) the frozen network and (H) local HMM leader scores weighted by
+within-taxon score separation. Use inflations 1.4, 2 and 3, intersect
+the two assignments at each inflation. Require identical repeat at 2.
+Quantify candidate ceilings separately for all, R135-unassigned and
+intact R135 source groups. Never infer a pair from a common candidate
+in Phy. Fit no reference labels. R219: reconcile changed local blocks
+of up to 300 genes, only free of R135 assignments, from intermediate
+inflation 2 G and H and consensus. Budget <4 GiB new evidence, 785 GiB
+available. R220: assess projection of individual and consensus tree
+calls vs R135, with separate HMM and tree support. Keep R000/R169
+gates unchanged. Stop if optimistic gain precludes the improvement.
+No sharing with YGOB or prior simulation decisions.
+
+### R215-216 complete, 05:54 UTC
+
+R215 fixed projection and R216 independent explicit-set reconstruction
+agree for all 17 complete attempts. No species-tree coverage for
+divergent 73261901,07 (disconnected markers), 10 (none eligible).
+Ordinary T +28/9, dP -.00004916 [-.00014765,.00000295]; divergent T
++21/0. One added paralog pair in a family of 19 in 73261901; eight
+in the 4 by 2 cross-product of a single 24-member ancestral family in
+73261909; all within ancestral families. Seven complete histories with
+two conditions: native +38/8 dP -.00003068. T fails prospective mean
+precision despite imprecision of these estimates. M improves divergent
+ancestral membership +1481/0 but no ordinary changes. No simulation
+had a shattered-copy target for L. No retuning. Reproduce with
+combined_panel.py in generator environment, combined_challenge.py
+as above, combined_review.py, combined_yeast.py R217-ygob <target>
+and other_reports.py R217 projection scores contrast --datasets ygob.
+Cost rows R215_jobs capture all predictions and initial scoring;
+R216 is local set verification and summary only.
+
+R218 running (107467-69), MCL 22-282 one worker. G takes the max
+undirected edge over reciprocal, expansion and final singleton edges;
+H takes max over local HMM leader scores plus leader minus runner-up.
+Inflation 2 exact repeated membership. 163 campaign tests pass.
+R139 remains active. CI 34/46 tracked pushes green at last check,
+one in progress and eleven queued (including research d8be4cf5);
+frozen application CI successful.
+
+### R218u (107470-72) and R218b protocol, 05:58 UTC
+
+R218u: Before any clustering step, retaining intact sources is a
+binding constraint. If only R135 singletons in shattered parents
+can change, perfect recovery under those parents could add 230 VGNC,
+2,647 TreeFam-A, 2 Three, 0 Swiss and 0 OB. With intact sources the
+upper limits rise to 744, 8,609, 35, 0, 0; these are ceilings with
+zero extra FP, not achievable claims. The R135 "shattered" error class
+is broader than requiring both endpoints to be isolated within one
+parent. R218u conditions on the latter.
+
+The unsharded 1.4 inflation QfO computation was still at iteration
+3 after four minutes (of 35 min allocated across eight invocations).
+Run R218b (107473-75) for the main inflation-2 analysis on whole
+disconnected parent groups distributed over 3w vs 2w+1 batches (w=2,
+3,8 for OB, Three, QfO). Test exact partition equality under batching
+and to the original when present; OB and Three match. No edits to live
+jobs or score criteria. R218b is independent of the original jobs.
+MCL_BIN must select mcl 22-282. R218b is a cost experiment, NOT the cost
+of a production implementation. 165 tests pass.

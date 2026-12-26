@@ -171,3 +171,9 @@ components; the best mean F1 change at unchanged P is only .000504.
 R209 family opposition: none of 88 inference policies clear all gates
 alone. Test contribution of the most conservative positive policy to
 the pre-registered combined treatment.
+
+R211 M1L1T1: +.002698 development mean F1, but R217 YGOB supporting
+transfer dP -.000278 and dF1 -.000112; 171 added errors vs 25 new TP.
+Insufficient evidence to introduce new dependencies or change R138.
+R216: ordinary stress T +28 TP/9 FP; mean precision lost. Membership
+and native pair endpoints disagree. 3/20 coverage failures disclosed.
