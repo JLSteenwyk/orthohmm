@@ -1,0 +1,3 @@
+dataset	stage	attempted	complete	pairs	preserves_means	extra_tp	extra_fp	declines	passed
+exposed	stress	20	16	6	True	5155	35	1	True
+exposed	stress_combined	20	17	7	True	6060	77	1	True

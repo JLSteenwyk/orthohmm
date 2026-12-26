@@ -38,7 +38,8 @@ def old_arms(d,full,receipt):
     selected = full["family"]>=0
     isolated = np.bincount(d.can)[d.can]==1
     groups = set()
-    for label in (["R010","R036"] if d.name=="qfo" else ["R010"]):
+    # The earlier 501..1000 extension was run only on QfO.
+    for label in ["R010",*{"ob":["R350ctl"],"three":[],"qfo":["R036"]}[d.name]]:
         base = REC/f"results/{label}-{d.name}"
         stamp = source(base)
         for k in ("aligner_sha","builder_sha"):

@@ -4918,3 +4918,122 @@ full tree and report vs truth, root sensitivity and worst-case
 stability separately. Use no external guide in R138 or rescue
 unresolved cases as valid results until reconstruction and transfer
 tested. No R339 data may affect R352 tree scoring or vice versa.
+
+### R339 result; R353-356 design | 13:20 UTC
+
+108208: exactly replayed the 16 + 17 successful R138 Phy outputs
+and preserved all seven failures. R339_intervals: ordinary TP/FP
+28/0 and 112/0, divergent 5127/35 and 5948/77. Divergent mean dR
++.064079 / +.057072 and dP +.001452 / +.000865. P loses on individual
+histories 73261710 (-.001146, +1077/32) and 73261908 (-.000032,
++429/13); trace these as well as new losses, not grounds to retune.
+No F1/recall loss. Use seed blocks for pair contrasts; "both"
+includes only seeds with both successful. The separated strata include
+all successes. Passing the predeclared arm-level limits is not evidence
+of universal preservation. Need R337 identity on all 98 and R338
+on three real datasets before production consideration.
+
+R353: R338 exact same policy locked by 02a4b79c, fresh R354 transfer
+to 12 taxa seeds 73262701..10 and 20 taxa seeds 73262801..10,
+paired turnover and divergent_turnover, standard R172 premises.
+These are NOT the final holdout. Two 4-CPU generator jobs and four
+4-CPU shards per size with fresh production R138 controls and separate
+incremental postprocessing; <8 GiB expected, ~560 GiB available.
+R355: independent set readback, same mean P/R/F nondecrease per
+condition and paired-complete aggregate per size; require >=4 complete
+histories per size and additional TP at each size. Report individual
+negatives, denominator and intervals. If eligible R356: fixed YGOB
+application (native pairs; exclude missing references as in R158).
+No loss P/R/F vs R138. Keep R000; even if R356 improves on R138,
+must separately check vs e5c. Do not tune on R354-356.
+R357: verify identity vs R337 and R338, assigned gene coverage,
+audit false additions by source family on exposed and stress panels.
+
+    python rival_stress.py R339-exposed   # frozen01
+    python rival_panel.py N   # Zombi interpreter
+    python rival_transfer.py N I TARGET_SHA R354  # N=12,20; I=0..3
+
+R350 OB 108185 refused one missing R010 control. Only OB lacks
+501..1000 (one family, 784 isolated members). R350ctl 108206
+tree_experiment.py ob R350ctl-ob --minimum 501 --limit 1000
+using e5c as R010. R350b 108207 accidentally requested e5c for
+the analysis import; no recovery_evidence module. R350c 108210
+frozen01, explicit R350ctl read; works. Three no 501..1000, QfO
+all 22 already in R036. No new coverage of scored missing OrthoBench
+pairs on this arm. Running Three and QfO remain R350.
+
+### R352/R357/R358 evidence and R359-361 | 13:27 UTC
+
+R352 108220..223: all 2,078 leave-one-extant-locus-out repetitions
+per method reproduce >=.80 unrooted split recall vs both their own
+full tree (min .91837 dense and .87755 sparse) and the reference
+(min .83673/.80). Worst rooted clade recall vs truth .82/.66667.
+A necessary stability check, not validation of orthology calls.
+R357 108225..228 recreated the frozen challenger decisions via sets
+and checked 98 simulation and 5 real scores. R358 108236 independently
+verified the R339 controls and outcomes, including the original
+partitions vs correct origin loci. All 112 added false calls are
+paralogs within a common origin, concentrated in 12 new groups. Of
+the two negative histories, 73261710 contains 2 affected groups
+(maximum 28 of 32), 73261908 one (13/13); all three groups also
+recover true pairs. Investigate copy resolution separately.
+R353 108218/219. R354 108231..4 and 108237..40; afterok R355 108241.
+R356 clarification before transfer: use R158 root-group co-membership
+for YGOB as the actual endpoint, assessed on known genes, including
+same-species duplicates. Distinguish native additions from the implied
+group closures, no substitution of a native-only score for the
+established YGOB metric.
+
+R359 proposed secondary guide transfer: R291 32/64 taxa, 40 attempts,
+35 with no strict marker tree. These cases were already used for
+other interventions; NOT novel confirmation. No target-specific
+choice. Apply the two query-linear NJ R352 guides independently,
+identical min-variance root. Recheck every known normalized score
+and self, use the sparse production hits with computed self as the
+cheap control. Record every case, including the 5 strict successes.
+Threshold >=.80 reference split recall on every failure retained.
+No conditioning on the reference to pick cases. R360 proceed to
+reconcile all failures if the dense guide passes (primary test);
+if only sparse passes, use sparse instead. Compare to matching R291
+Seq and separately to the 17 masked available. Require nonnegative
+P/R/F per stratum vs Seq, mask reference, no deployment change.
+Verify guide topology vs actual used tree, hits and inputs; no
+simulated family identity used to infer any guide. No claim that
+a quadratic dense fallback would scale to real data. R361 report
+biological accuracy and uncertainty. R359 <=3 GiB estimated,
+four 3-physical-core shards with 8 GiB. Free space ~560 GiB.
+
+### R349/350 and R351 contrast | 13:31 UTC
+
+108173..175: fresh 131/866/336 full parent trees. R350c-ob 108210,
+R350-three 108186, R350-qfo 108187. R350_capacity plus R350c_capacity.
+No OB label gains; 84 Three missed pairs in context vs 35 isolated.
+QfO: all-member reconstruction changes VGNC +397/59 over R135;
+SwissTrees +64/0 vs +0/0 from isolated alone; TreeFam-A +2848/214
+vs +2912/272. Adding only calls where at least one gene was already
+assigned yields +9/0, +64/0 and +250/1; the isolated-only additions
+contain 59/59 and 213/214 of the new errors. These are discovery
+diagnostics, not a coherent partition; many cross existing roots.
+
+R351 require partition consistency. Compare linking previously
+assigned copies, assigned-to-isolated recruitment, both and all,
+plus rescue of concordant or reciprocally supported isolated pairs.
+Check families with all prior calls preserved, source- or parent-wide,
+gene-local, and unconstrained; use high tree confidence or agreement
+of both trees, HMM leaders, unopposed slots or both as fixed alternatives.
+Keep existing calls, exclude within-source new calls in this test.
+Cap group unions at 1000 as for the source tree, no transitive
+addition of native pairs. Apply identical membership changes to all
+panels. Require R169 over R135, P/R/F nonnegative, opt-in production
+only after checking uncertainty, fragmentation, simulation,
+transfer, projection consistency and time. Do not promote a
+detection made only on an isolated benchmark. R359 108245..248.
+R356 conditional afterok 108255, skips before yeast if R355 fails.
+
+    python context_contrast.py D R350-D  # R350c-ob for ob
+    python guide_stability.py R352-pI I
+    python guide_transfer.py R359-pI I
+    python rival_identity.py D R357-D   # D includes exposed
+    python rival_review.py R358-exposed exposed
+    python rival_review.py R355-transfer transfer
+    python rival_yeast.py R356-ygob
