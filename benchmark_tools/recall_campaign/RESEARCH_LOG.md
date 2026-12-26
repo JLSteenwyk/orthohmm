@@ -7196,3 +7196,57 @@ no within-source native pairs, concordant topological partition,
 unresolved signal, conflict. No changes on transfers. Use known
 histories only for assessment; verify exact per-case native
 accounting against R484. Budget <100 MiB at 482 GiB free.
+
+### R491 verified, 19:31 UTC. R492 and R493 plan
+
+R491 108861. The full 24 founder cases reproduce R484 all
+complementary joins (77576 TP, 7584 FP; other channels excluded).
+For the 298 source pairs there are no changes in R488 category if
+the true simulated guide replaces the inferred one. 199 same-split
+pairs (66841 TP,7052 FP), 71 undersampled (1036/186), eight with no
+within-pair evidence (1407/0), 13 guide-supported (6210/68) and
+seven source-supported (2082/278). This is limited identifiability
+under this statistic, not proof that sequence distances, independent
+outgroups or genomic position cannot distinguish histories.
+
+    python quartet_diagnostic.py R491-challenge
+    python other_reports.py R491 sources categories --datasets challenge
+
+R492 publication audit, outcomes fixed. Independently read partitions
+and native files from both original e5c and R138 CLI for every real
+panel input. Validate all scientific scores and count gross churn,
+coverage, native cross-groups, fractions and group mixing under known
+reference labels. Do not equate tree families to orthogroups. VGNC
+negatives only with both symbols represented in both species, no FPR
+for OB, BUSCO only among labelled markers. FNR and FPR raw have
+different denominators from official weighted and adjusted rates.
+<10 MiB new files, ~480 GiB free. R493 descriptive endpoint
+contrasts and reproducibility checks for control vs recovery.
+
+### 19:37 UTC. Endpoint audit complete
+
+R492 108862..4: 20/20 CLI scorecards including all denominators
+and contrasts match R002/R135. R493: 150 cells, 240 weight variants
+and 30 summary rows (10 configurations x 3 panels) reproduced.
+OB Phy 53 ->49 of 70 RefOGs split; one mixed-label OG both arms
+(not the same as OB FP). Three Phy 118 ->75 of 255 BUSCO groups
+split; Seq 142 ->95. No mixed BUSCO groups. The BUSCO near-zero
+FPR is *solely* within markers, not all proteins. VGNC 2391 ->750
+split labels Phy; 2861 ->2868 mixed-label roots. Roots do not
+define all pair calls! VGNC FP remains 13 on 279210245 eligible
+label- and taxon-constrained negatives; extra TP 2449, lost TP
+7. TreeFam-A FP 835 ->898 (added 91, removed 28) in spite of
+higher P; 1696/82 TP added/lost. All 6 real Phy outputs have
+zero cross-group pairs. Pooled tree rows are not a partition of
+orthogroups: fragmentation and mixing of their labels in the
+audit refer only to identifiers present in the source and should
+not be interpreted as a count of erroneous orthogroup splits.
+Reported R493 P/R/F follow the official scorers. Marginal P uses
+R135 conventions (weighted for OB and raw scoreable additions
+elsewhere); paired intervals use original R135 family resamples
+only where defined. All other descriptive costs remain as R222,
+BASE_RESOURCES, not sequential ratio tests. 576 tests passed.
+
+    python endpoint_audit.py D R492-D
+    python other_reports.py R492 audit --datasets ob three qfo
+    python endpoint_tables.py
