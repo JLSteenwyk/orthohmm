@@ -152,3 +152,7 @@ R195 superseded by corrected full partition lookup R195b.
 R186 winner_0.75_any Seq clears five points and R198 new paired
 challenge, but fails the prospectively specified YGOB transfer guard
 (R199b dP -.000501; 972/691 additions). No port or retuning.
+
+R202 complete copy placement: 70 QfO parents split, no observed TP
+loss but mean gain .000845 < .002; unknown effects on unlabelled
+relationships. No promotion.

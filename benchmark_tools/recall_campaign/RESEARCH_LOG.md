@@ -2061,3 +2061,48 @@ mean) and independent transfer. No use of the R185-199 search. For
 evaluation use the exposed five development endpoints and R034/R102
 only. Raw R090 edges cross-checked against the full search. Estimate
 <1 GiB new compact arrays; 796 GiB available.
+
+### R201 / R202 registration, 05:03 UTC
+
+R201 107426-28 exact agreement with R090 reciprocal backbone restricted
+to the R135 group, 520 MiB. With gap .15, reciprocal edges that have
+a second independent cross-species match inside that group and close
+at least one triangle. At R090 threshold (>=10 shared taxa, >=half
+of smaller coverage), 1,043 QfO parents in scope. Splitting cores
+would *necessarily* remove VGNC 3705 FP, 0 TP; Swiss 185 FP, 0 TP; TF
+947 FP but 168 TP lost in 24 parents; no labeled changes in scope on
+the two group tests. These are not final changes: 31,289/64,040
+affected genes are unassigned. optimistic_zero_tp_loss_fp is per
+endpoint separately, allowing all ambiguous pairs to be removed and
+omitting every parent with a forced loss, not an achievable assignment.
+
+R202: use the above R090 ten-taxon safeguard on all six parallel graphs
+with/without triangle requirements and .05/.15 margins. Compare complete
+core coverage, unanimous or majority independent votes from shared
+taxa to place remaining copies, coverage of the parent species pool and
+opposing high-margin witness vetoes. Reject whole parent changes when
+any member has insufficient support. Require no TP loss per endpoint
+vs R135 to advance standalone, >=.002 mean, unchanged earlier gates.
+No selecting a favorable benchmark. No new information during inference
+other than the R138 search; 1 GiB additional sufficient.
+
+### R202 result and R203 protocol (05:09 UTC)
+
+R202 jobs 107429-31. Across 66 complete-arm policies, 56 lose no
+scored TP, 64 pass point gates, none reach the required .002 gain.
+parallel_5_v5_0.6_0 cuts 18,772 cross-pairs in QfO and 1,628 OB.
+Of those, 220 VGNC, 9 SwissTrees, 61 TreeFam-A known FP and no
+scored TP; the remaining pairs must not be treated as correct removals.
+Mean +.000845, rank 7.0 vs 7.2. No candidate. Reproduce R201/R202
+in frozen01: parallel_support.py D R201-D, other_reports.py R201
+opportunity, screen_parallel.py D R202-D, screen_report.py R202,
+split_decisions.py R202. latter uses a full joint Seq/Phy R135 panel.
+
+R203: residual copies can have very few leaders into anchored lineages.
+Instead of placing each independently, use residual-only connected
+components (all reciprocal .15 edges vs only parallel ones) and pool
+their HMM matches without counting a target species twice. Check
+unanimous, majority, opposing-vote veto and taxon-coverage rules, both
+on shared and all anchored target taxa. Do not use paths through
+anchored members, or force a split for unplaced components. Identical
+R202 criteria; no additional search. <100 MiB.
