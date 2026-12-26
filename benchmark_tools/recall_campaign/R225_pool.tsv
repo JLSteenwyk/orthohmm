@@ -1,0 +1,51 @@
+dataset	domain	kind	endpoint	possible_tp	possible_dr	possible_df
+ob	R219_unassigned	pair_oracle	OrthoBench	0	0.0	0.0
+ob	both_compatible	pair_oracle	OrthoBench	0	0.0	0.0
+ob	R219_unassigned	zero_extra_error_blocks	OrthoBench	0	0.0	0.0
+ob	both_compatible	zero_extra_error_blocks	OrthoBench	0	0.0	0.0
+ob	R223_unfiltered	pair_oracle	OrthoBench	0	0.0	0.0
+ob	R223_unfiltered	zero_extra_error_blocks	OrthoBench	0	0.0	0.0
+ob	R223_local	pair_oracle	OrthoBench	0	0.0	0.0
+ob	R223_local	zero_extra_error_blocks	OrthoBench	0	0.0	0.0
+ob	R223_global_ok	pair_oracle	OrthoBench	0	0.0	0.0
+ob	R223_global_ok	zero_extra_error_blocks	OrthoBench	0	0.0	0.0
+three	R219_unassigned	pair_oracle	Three Kingdoms	1	0.0001360174102285061	7.818777830803647e-05
+three	both_compatible	pair_oracle	Three Kingdoms	25	0.0034004352557127637	0.0019512796471755633
+three	R219_unassigned	zero_extra_error_blocks	Three Kingdoms	1	0.0001360174102285061	7.818777830803647e-05
+three	both_compatible	zero_extra_error_blocks	Three Kingdoms	25	0.0034004352557127637	0.0019512796471755633
+three	R223_unfiltered	pair_oracle	Three Kingdoms	25	0.0034004352557127637	0.0019512796471755633
+three	R223_unfiltered	zero_extra_error_blocks	Three Kingdoms	25	0.0034004352557127637	0.0019512796471755633
+three	R223_local	pair_oracle	Three Kingdoms	25	0.0034004352557127637	0.0019512796471755633
+three	R223_local	zero_extra_error_blocks	Three Kingdoms	25	0.0034004352557127637	0.0019512796471755633
+three	R223_global_ok	pair_oracle	Three Kingdoms	25	0.0034004352557127637	0.0019512796471755633
+three	R223_global_ok	zero_extra_error_blocks	Three Kingdoms	25	0.0034004352557127637	0.0019512796471755633
+qfo	R219_unassigned	pair_oracle	VGNC	113	0.004721316954959476	0.0025443226921302298
+qfo	both_compatible	pair_oracle	VGNC	393	0.016420155427425365	0.008795506446844126
+qfo	R219_unassigned	zero_extra_error_blocks	VGNC	84	0.0035096515417397667	0.0018925434734757829
+qfo	both_compatible	zero_extra_error_blocks	VGNC	327	0.013662572073201318	0.007328810304432554
+qfo	R219_unassigned	pair_oracle	SwissTrees	0	0.0	0.0
+qfo	both_compatible	pair_oracle	SwissTrees	0	0.0	0.0
+qfo	R219_unassigned	zero_extra_error_blocks	SwissTrees	0	0.0	0.0
+qfo	both_compatible	zero_extra_error_blocks	SwissTrees	0	0.0	0.0
+qfo	R219_unassigned	pair_oracle	TreeFam-A	1059	0.024319109999999977	0.021395402378037498
+qfo	both_compatible	pair_oracle	TreeFam-A	2646	0.060763330000000004	0.05221878611843611
+qfo	R219_unassigned	zero_extra_error_blocks	TreeFam-A	661	0.015179350000000036	0.013434416582020825
+qfo	both_compatible	zero_extra_error_blocks	TreeFam-A	1658	0.03807468000000003	0.03319981810908068
+qfo	R223_unfiltered	pair_oracle	VGNC	452	0.018885267819837903	0.010103120556754552
+qfo	R223_unfiltered	zero_extra_error_blocks	VGNC	384	0.016044121333667616	0.008595747868113124
+qfo	R223_unfiltered	pair_oracle	SwissTrees	0	0.0	0.0
+qfo	R223_unfiltered	zero_extra_error_blocks	SwissTrees	0	0.0	0.0
+qfo	R223_unfiltered	pair_oracle	TreeFam-A	2833	0.06505764000000003	0.05575690434842118
+qfo	R223_unfiltered	zero_extra_error_blocks	TreeFam-A	1534	0.035227110000000006	0.030773398560206555
+qfo	R223_local	pair_oracle	VGNC	373	0.015584524107963516	0.0083514933411597
+qfo	R223_local	zero_extra_error_blocks	VGNC	312	0.013035848583604848	0.006994888062677229
+qfo	R223_local	pair_oracle	SwissTrees	0	0.0	0.0
+qfo	R223_local	zero_extra_error_blocks	SwissTrees	0	0.0	0.0
+qfo	R223_local	pair_oracle	TreeFam-A	2135	0.04902861000000003	0.04245111343694741
+qfo	R223_local	zero_extra_error_blocks	TreeFam-A	1242	0.028521560000000057	0.025024134565688194
+qfo	R223_global_ok	pair_oracle	VGNC	241	0.01006935739951531	0.005411387278851154
+qfo	R223_global_ok	zero_extra_error_blocks	VGNC	197	0.008230968496699242	0.0044276233797033715
+qfo	R223_global_ok	pair_oracle	SwissTrees	0	0.0	0.0
+qfo	R223_global_ok	zero_extra_error_blocks	SwissTrees	0	0.0	0.0
+qfo	R223_global_ok	pair_oracle	TreeFam-A	870	0.019978869999999982	0.017626783413010272
+qfo	R223_global_ok	zero_extra_error_blocks	TreeFam-A	679	0.015592700000000015	0.013796514818173233

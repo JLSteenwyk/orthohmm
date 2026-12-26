@@ -182,3 +182,11 @@ R219/R220: Markov flow on residual copies plus new reconciled trees
 cannot reach the threshold at retained precision; union yields 53 new
 VGNC and 514 new TF errors. Only one new scored true TF pair under
 the best non-regressing policy.
+
+R223/R224: 9/92 point passes, best +.001476 mean vs R135,
+below R169. A permissive policy loses 1.03 percentage points
+TreeFam-A precision. Not a production option. R225 diagnostics only.
+
+R236. Selective pair and partner witness filters do not improve
+mean enough at maintained precision. +.001659 best point pass;
+consider only in combination with complementary interventions.

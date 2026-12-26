@@ -2559,3 +2559,83 @@ assessed single-copy joins. Screen with fixed R169 gates. Keep
 overlapping groups as competitors, not disjoint joins. Branch for
 deeper phylogenetic assessment only if recoverable opportunity
 justifies work. No selection on confirmation. 5 GiB auxiliary budget.
+
+### R223-R225 and next direction, 06:41 UTC
+
+All R223 trees built; QfO 107503 cost 10727 CPU s for 2844
+candidate sets, shared across partitions. R224 n=92, 9 point passes,
+0 advance. Even local source compatibility left 396572/517179
+G2 cross-source calls vs 74345 global. The union of local accepted
+proposals improves mean .007715 but P falls .000881 VGNC and
+.010306 TF. Strongest point pass global_ok_C2_mutual (+.001476)
+gives VGNC 146/0, TF 137/4, Three 17/0 added TP/FP, no OB or
+Swiss outcomes change. Not enough. R225 H2 local: 49/52 additional
+VGNC errors from just five blocks, yet 288/341 extra TP were in
+blocks with zero scored errors. Across R219 and compatible R223
+arms 327 VGNC, 1658 TF and 25 Three true pairs can be found in
+at least one zero-extra-error block (per endpoint, retrospective).
+Not a universal bound for mergers, and a zero scored FP block is
+NOT necessarily correct. Use followup.py R224; other_reports.py
+R224 compatibility and R225 concentration pool.
+
+R228 afterok R227b (107521-23) launched. Weighted R092b
+profile creation was expensive. In parallel test R232 exact
+batched weighted counts on the opt-in path. Stable bin order,
+same NumPy reductions, no change to weighting. Seed 139307,
+4 paired repeats, alternate order, 16 families. 107524 matched
+all arrays, including cutoff control size 201. R233 107528-30
+fresh library comparison, R234 107525-27 tests and coverage.
+No inference changes anticipated, no change to R138 build.
+
+R235-236: test third-taxon evidence with the R223 tree assignments.
+In a true best-match graph, paths through duplicates in a third
+species can indicate an incorrectly paired reciprocal link (see
+https://arxiv.org/abs/1904.12021 and
+https://doi.org/10.1007/s00285-021-01564-8).
+HMM leaders need not follow a true best-match graph. Count strict
+unique, directed, independent third-taxon triangles and conflicting
+double reciprocals including the oriented good-quartet pattern,
+not just R029's disagreement vote. Exclude ties. Test at the
+individual and partner-source levels instead of the full family
+veto. Preserve old assignments and require strict R169. Compare both
+global and local compatible sets, use either all or mutual leaders
+with conflict veto and/or cross-taxon corroboration. C2, H2,
+consensus and union; no change to R138. No held-out feedback.
+New evidence estimate <250 MiB.
+
+### R232-237 development evidence and commands, 06:48 UTC
+
+R232 weighted_differential.py R232-columns weight01 (frozen01
+on path). 16 synthetic cases x4 paired comparisons x2 arms: all
+weight, mask, half-bit score, consensus hashes identical. Within the
+<=200 case range the 14-case median weighting+column time per batch
+is 5.292 s vs .403 s. Not a speedup claim for the selected method.
+R233 profile_trial.py d R233-d, weight01, built all 15830 OB, 23603
+Three and 48759 QfO profile HMMs, using 329.16,422.63,1029.79 CPU s
+for the profile stage alone. Wait on R227b original, then compare
+full arrays before acceptance. R234 weighted_report.tests() checks JUnit
+and merges only identical sources: 6645/7503 (88.56%) statements
+after unit and integration, 6917 (92.19%) after NOJIT. Isolated
+weight01 differs from report01 in msa_profile.py and optional CUDA
+binary, not production CPU kernels. Test exactness vs scalar on
+nonuniform row counts including near-ties and no-residue columns.
+
+R235 flow_witness.py d R235-d, R236 screen_flow_witness.py d
+R236-d. 670009 local compatible QfO calls, 61527 strict mutual,
+16496 with a directed good-quartet-like conflict. 144 policies,
+41 meet point thresholds, zero advance. global_ok_H_paired +156/0
+VGNC, +148/4 TF, +23/0 Three. Does not rescue OB or Swiss cases,
+dMean +.001659. Best regardless of precision loses both VGNC and
+TreeFam-A precision. Keep leading point pass as possible complement
+to distinct mechanisms only. See followup.py R236.
+
+R228 profile_nominate.py d R228-d, 2 NUMBA_NUM_THREADS. R229
+profile_columns.py d R229-d: 4 CPUs. Band +/-80 about the highest
+ranked seed shift, 1/128-bit units. Local gap open including close
+-13 half bits, extend -3. Profile log sum of odds -0.1 bits; compare
+reversed profile at same coordinates and BLOSUM62 consensus, not
+p-values. Build gcc -std=c11 -fopenmp -shared -fPIC -O3
+-ffp-contract=off -Wall -Wextra -Werror profile_columns.c -lm
+-o $REC/columns1.so . Independent full-matrix band test. R237
+profile_pilot.py R237-ob, 3072 randomly sampled profiles (seed
+1099272), no accuracy evaluation.

@@ -20,6 +20,10 @@ further stress/transfer evaluation. No re-selection. R218u, R218b and
 R219-20 complete. R218 QfO timeout; R218c/d completed exact.
 R221b/c passed; R223 107501-03 new family contexts; next R224
 compatibility and R225 capacity per preregistration. Read log.
-R146 R159-three verified. R224, R225 pending QfO afterok. R226 limits
+R146 R159-three verified. R224, R225 complete, negative. R226 limits
 reported. R227b running with worker identity checked after R227 import
-issue. Implement R228-231 per log. Preserve scripts used by live jobs.
+issue. R228-229 submitted afterok. R230-231 next. Preserve scripts used by live jobs.
+R232 micro and R234 software pass. R233 trial complete; compare each
+to original R227b with weighted_report.py (both builds remain separate).
+R235 and R236 negative; no promotion. R237 pilot 107540 on accelerated
+R233-ob library. See log. Weight01 is post-R138 optional-only.
