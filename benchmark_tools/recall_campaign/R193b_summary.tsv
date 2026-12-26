@@ -1,0 +1,7 @@
+dataset	scope	blocks	cross_pairs	additional	skipped
+qfo	strict_species	17513	585148	552511	36
+qfo	both_alignments	10911	320792	296784	36
+qfo	reciprocal	10537	551380	518779	36
+qfo	seed	5955	194493	161924	36
+qfo	prior_duplication	2856	129765	123550	36
+qfo	clean	12308	114677	110714	36

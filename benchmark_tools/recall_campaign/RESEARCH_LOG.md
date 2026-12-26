@@ -1815,3 +1815,94 @@ Inspect negative changes. If review warranted, require further transfer
 and cost checks on unseen data; never retune on R149-152/R158. Hold
 73261801..10 aside for a possible new stress test; R138 unchanged.
 808 GiB free now, estimated <2 GiB new evidence, reuse previous features.
+
+### R190-192, 04:39 UTC
+
+R190 107401,107402 rescore both directions of 36,379 distinct
+OrthoBench and all selected Three joins in 1.00 and 4.94 search-wall
+seconds with four physical cores (excludes setup). Exact normalized
+scores on stored overlap; same E-values on R185's hits. Found
+40,681/201,803 additional significant directions respectively. R190
+QfO queued behind R186. R191 107404 reproduces unfiltered TP,FP,FN
+for every R187c case and every proposed matching. All 36 Seq and six
+Phy subsets clear numerical simulation gates. E.g., require reciprocal
+significance for every edge touching a duplicate, and at least one
+supported edge. On dual_0.75_any Phy dev TP/FP +3707/22 and exposed
+validation +1077/2; however all six passing Phy variants lose mean P
+in the divergent condition (four extra errors, e.g., -.00002688).
+R192 107405-06 Three with that rule +24/0 vs +158/0 unguarded;
+still awaiting QfO 107407. Tests 134 locally. Initial pytest collection
+caught a module name collision with research R117; existing tracked
+module byte unchanged, the new module is join_support.py.
+
+    python verify_spaces.py DATASET R190-DATASET
+    python simulate_joins.py R191-dev
+    python screen_joins.py DATASET R192-DATASET
+    python -c 'from spaced_report import simulation; simulation("R191")'
+
+### R193-194 prospective: gene-tree speciation blocks
+
+9,039 TreeFam-A FN in shattered input groups. R051 and R116 tested
+pair agreement between aligners; R177 tested divergence calibration.
+Instead test whole events. Reconstruct the two daughter gene sets of
+every rooted split in R010+036 and R027+047. Require daughter species
+LCAs to lie strictly below the parent species LCA, not merely no leaf
+overlap. Test repeated recovery of the *same bipartition of the same
+leaves* across alignments, locally coherent nested events and outgroup
+structure; distinguish supported lineage blocks from individually
+matched genes. Ask whether a single high-confidence reciprocal HMM
+anchor for a split can support co-orthologs. Constrain to reported tree
+pairs between previously separate groups, inside shadow root groups,
+and retain all existing assignments. Measure precision costs and an
+optimistic upper from known positives. Test QfO first, other datasets
+only if feasible. No new trees needed for QfO; 18,550 and 20,225
+summed family seconds for FAMSA and MAFFT respectively (not matched
+runtime and not CPU seconds). Both alignments only for diagnostics
+unless shown affordable. Reuse R169+ gates and independent stress
+requirements; require gain through pair calls before expanding to OB
+and Three. Do not use confirmations for development. Space <2 GiB.
+
+### R193b/R194: local speciation is insufficient (04:44 UTC)
+
+R193 job 107408 stopped because an internal rooted polytomy need not be
+binary. R193b 107409 explicitly leaves polytomies unresolved, retains
+their union for species-LCA calculations above, excludes them as events
+and counts them as not fully coherent. Of 382 families, 36 no-tree
+bypasses. 663 unresolved internal nodes in 190/692 tree instances.
+Verified rooted tree checksums, same assignments and species tree. Among
+29,547 complementary FAMSA splits, 17,513 have new calls after requiring
+all induced pairs present, no split of an existing group across alternate
+roots, and at least one cross-R135 pair. 10,911 repeat exactly with
+MAFFT (this count precedes checking all MAFFT pair calls).
+
+R194 107410 QfO first-stage only. Species-compatible FAMSA blocks:
+VGNC +176 TP/21 FP, TreeFam-A +886/150, no effect on SwissTrees.
+Requiring exact bipartitions on both alignment trees +149/21 and
++552/65. Requiring a strong reciprocal anchor in addition +66/20 and
++414/6. Thus a strong anchor is not evidence for all co-orthologs.
+12/72 policies preserve all QfO precision and F1 points, best
+clean:dense dMean +.000437 holding membership benchmarks unchanged;
+no change clears +.002 and all precision gates, no extrapolation to
+OB/Three. R194_screen ranks are conditional on unchanged OB/Three
+only, not joint performance. R194_ceiling gives optimistic gains even
+assuming new FP cost zero. Research tests 137 pass.
+
+    python speciation_blocks.py qfo R193b-qfo
+    python screen_blocks.py qfo R194-qfo R193b
+    python other_reports.py R193b summary --datasets qfo
+    python other_reports.py R194 ceiling --datasets qfo
+    python followup.py R194 --pairs-only
+
+R195 prospective: condition support on exclusivity rather than presence.
+For each whole daughter block from R193b identify whether a retained
+assignment, or a stronger hit to an alternative gene of the opposite
+taxon, crosses the block boundary. Test agreement with *all* such
+witnesses. Compare independent coverage and alignment support at the
+event rather than pair level. Retain the same QfO triage, do not change
+selection. Also quantify candidate risk and optimistic block-wise ceilings.
+
+R185 QfO verified at 04:44 UTC: 17,206,692 queries,
+15,055,771 scores, 1,381,805 significant hits, 884,873 not seen in
+either primary or R053, previously seen scores exact. 7,941.75 CPU
+seconds whole job (shared load; 1,688.71 wall in search). Summarize via
+spaced_report.search("R185"). R186 QfO running.
