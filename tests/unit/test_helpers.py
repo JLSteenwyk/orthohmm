@@ -133,6 +133,15 @@ class TestGetSingletons:
         assert singletons == []
         assert out == [["g1", "g2", "g3"]]
 
+    def test_existing_and_missing_singletons_are_reported_once(self):
+        gl = self._make_gene_lengths("g1", "g2", "g3", "g4", "g5")
+        clusters = [["g5"], ["g2", "g3"]]
+        expected = [["g5"], ["g2", "g3"], ["g1"], ["g4"]]
+        for _ in range(2):
+            clusters, singletons = get_singletons(gl, clusters)
+            assert clusters == expected
+            assert singletons == [["g5"], ["g1"], ["g4"]]
+
 
 # ─── get_all_fasta_entries ──────────────────────────────────────────────
 

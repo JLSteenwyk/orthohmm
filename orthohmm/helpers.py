@@ -818,11 +818,12 @@ def get_singletons(
     List[List[str]],
     List[List[str]],
 ]:
-    singletons = sorted(
-        set(gene_lengths["name"]) - set([j for i in clustering_res for j in i])
+    """Append omitted genes and report every singleton in final cluster order."""
+    missing = set(gene_lengths["name"]).difference(
+        gene for group in clustering_res for gene in group
     )
-    singletons = [[str(i)] for i in singletons]
-    clustering_res.extend(singletons)
+    clustering_res.extend([str(gene)] for gene in sorted(missing))
+    singletons = [group for group in clustering_res if len(group) == 1]
 
     return clustering_res, singletons
 

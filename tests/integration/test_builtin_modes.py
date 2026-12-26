@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import random
 import shutil
 import subprocess
 import sys
@@ -16,10 +17,11 @@ ROOT = Path(__file__).resolve().parents[2]
 pytestmark = pytest.mark.integration
 
 
-def run_fixture(tmp_path, options):
+def run_fixture(tmp_path, options, proteins=None):
     inputs = tmp_path / "inputs"
     inputs.mkdir()
-    proteins = fixture()
+    if proteins is None:
+        proteins = fixture()
     for species, sequences in proteins.items():
         (inputs / (species + ".faa")).write_text(
             "".join(f">{gene}\n{sequence}\n" for gene, sequence in sequences.items())
@@ -37,14 +39,19 @@ def run_fixture(tmp_path, options):
     result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=180)
     assert result.returncode == 0, result.stdout + result.stderr
     assigned = []
+    singletons = 0
     for line in (output / "orthohmm_orthogroups.txt").read_text().splitlines():
-        group, members = line.split(":", 1)
-        assert group and members.split()
-        assigned.extend(members.split())
+        group, raw = line.split(":", 1)
+        members = raw.split()
+        assert group and members
+        assigned.extend(members)
+        singletons += len(members) == 1
     assert sorted(assigned) == sorted(gene for genes in proteins.values() for gene in genes)
     assert before == {path: path.read_bytes() for path in inputs.iterdir()}
     report = json.loads(metrics.read_text())
     assert report["status"] == "complete"
+    assert report["counts"]["singletons"] == singletons
+    assert f"Number of singletons: {singletons}" in map(str.strip, result.stdout.splitlines())
     for name, value in options.items():
         if name in report["metadata"]:
             expected = str(Path(value).resolve()) if name in {"aligner", "tree_builder"} else value
@@ -107,6 +114,17 @@ def test_recovery_cli(tmp_path, native_alignment, mode):
     assert manifest["family_recovery"]["root_choices"]
     assert (directory / "orthohmm_recovery.tsv").read_text().startswith("recovery_family")
     assert manifest["results"]["root_hogs"] == report["counts"]["orthogroups"]
+
+
+def test_cli_counts_isolated_leiden_members(tmp_path, native_alignment):
+    proteins = fixture()
+    proteins["S1"]["S1_isolate"] = "".join(
+        random.Random(381).choices("ACDEFGHIKLMNPQRSTVWY", k=200)
+    )
+    _, report = run_fixture(
+        tmp_path, {"accuracy_profile": "high_sensitivity", "clustering": "leiden"}, proteins
+    )
+    assert report["counts"]["singletons"] >= 1
 
 
 @pytest.mark.parametrize("tree_mode", ["supplied", "infer"])

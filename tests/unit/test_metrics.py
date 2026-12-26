@@ -53,6 +53,24 @@ def test_pipeline_metrics_writes_stage_counts_and_metadata(tmp_path):
         assert data["stages"]["search"]["peak_process_tree_rss_bytes"] == 0
 
 
+def test_monitor_captures_a_peak_between_stage_boundaries(tmp_path, monkeypatch):
+    metrics = PipelineMetrics(str(tmp_path / "metrics.json"))
+    metrics.data["stages"] = {}
+    readings = iter([10, 100, 20, 5])
+    stopped = iter([False, False, True])
+    monkeypatch.setattr(module, "process_tree_rss_bytes", lambda pid: next(readings))
+    monkeypatch.setattr(metrics._stop_event, "wait", lambda interval: next(stopped))
+
+    with metrics.stage("search"):
+        with pytest.raises(RuntimeError, match="already active"):
+            with metrics.stage("clustering"):
+                pytest.fail("Nested stages must not replace the active stage")
+        metrics._monitor()
+
+    assert metrics.data["stages"]["search"]["peak_process_tree_rss_bytes"] == 100
+    assert metrics._overall_peak == 100
+
+
 @pytest.fixture
 def missing_proc(monkeypatch):
     read_text, exists = Path.read_text, Path.exists
