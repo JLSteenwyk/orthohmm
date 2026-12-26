@@ -98,3 +98,16 @@ fallback, not enough justification for additional ungapped processing.
 R107b marker placement not promoted on one connected case. R108 meets
 simulation F1 point gate but new Phy calls contributed 37 FP including
 31 in one family. Investigate repeated copy evidence before freezing.
+
+R110 recurrent reciprocal cores in Phy at .15/10/.5 remove 10/0 VGNC,
+15/0 SwissTrees and 33/4 TF true/false predictions. None of 96 improve
+Phy mean F1. R112b-113 a full veto on joining two multi-copy sources
+reduces real-panel Phy additions 240 to 112 TP in OB, 761 to 384 TP
+in Three. R117/118 more selective: retain as a potential safeguard,
+not a claim of superiority. R116 any tree reassembly +4494/587 TF
+and +467/59 VGNC in addition to R083, no quartet variant passes all
+QfO endpoints. R120 weak_noconflict_0.0 appeared to pass but R123
+on the chosen roots instead adds 339/24 TF, reducing precision. R123
+one_margin passes QfO but R124 adds just 29/5 TP/FP in the 67 completed
+old cases and 10/5 in the 31 completed validation cases. Do not infer
+that a local quartet match alone overrules an inferred duplication.

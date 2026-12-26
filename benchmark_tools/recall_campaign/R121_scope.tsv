@@ -1,0 +1,56 @@
+dataset	endpoint	scope	losses	contained	group_pairs	direct	profile	reciprocity	ob_recall_ceiling
+ob	OrthoBench	ineligible	0	0	0	0	0	0	0.0
+ob	OrthoBench	same_root	0	0	0	0	0	0	0.0
+ob	OrthoBench	same_candidate	1480	1283	17	283	478	27	0.021615398250576068
+ob	OrthoBench	shattered	0	0	0	0	0	0	0.0
+ob	OrthoBench	disjoint	1284	0	260	41	26	3	0.04645473577643816
+ob	OrthoBench	other_split	9494	7278	272	433	707	29	0.13439299009460212
+ob	OrthoBench	inside_root	2674	1880	199	532	627	24	0.0631116426833247
+ob	OrthoBench	nested_outgroup	585	546	44	77	121	0	0.01821308274284892
+ob	OrthoBench	nested_inside	1110	893	48	482	551	5	0.02180751624216737
+ob	OrthoBench	both_deep	215	153	10	12	3	2	0.007051882594347576
+ob	OrthoBench	other	0	0	0	0	0	0	0.0
+three	Three Kingdoms	ineligible	0	0	0	0	0	0	NA
+three	Three Kingdoms	same_root	0	0	0	0	0	0	NA
+three	Three Kingdoms	same_candidate	41	0	7	20	27	16	NA
+three	Three Kingdoms	shattered	87	3	28	45	77	40	NA
+three	Three Kingdoms	disjoint	641	0	172	34	22	13	NA
+three	Three Kingdoms	other_split	47	21	8	5	7	2	NA
+three	Three Kingdoms	inside_root	0	0	0	0	0	0	NA
+three	Three Kingdoms	nested_outgroup	27	11	6	7	8	0	NA
+three	Three Kingdoms	nested_inside	3	0	2	2	2	0	NA
+three	Three Kingdoms	both_deep	60	4	10	3	0	1	NA
+three	Three Kingdoms	other	0	0	0	0	0	0	NA
+qfo	VGNC	ineligible	2	2	1	2	0	1	NA
+qfo	VGNC	same_root	476	476	309	438	422	283	NA
+qfo	VGNC	same_candidate	1	0	1	1	0	1	NA
+qfo	VGNC	shattered	762	46	592	675	35	396	NA
+qfo	VGNC	disjoint	214	0	130	101	39	73	NA
+qfo	VGNC	other_split	234	144	147	117	67	84	NA
+qfo	VGNC	inside_root	118	67	69	19	12	4	NA
+qfo	VGNC	nested_outgroup	3	3	1	0	0	0	NA
+qfo	VGNC	nested_inside	6	1	3	0	0	0	NA
+qfo	VGNC	both_deep	0	0	0	0	0	0	NA
+qfo	VGNC	other	0	0	0	0	0	0	NA
+qfo	SwissTrees	ineligible	3	3	2	0	0	0	NA
+qfo	SwissTrees	same_root	115	115	13	64	100	7	NA
+qfo	SwissTrees	same_candidate	4	4	2	1	1	0	NA
+qfo	SwissTrees	shattered	48	48	1	36	41	0	NA
+qfo	SwissTrees	disjoint	559	0	59	5	31	0	NA
+qfo	SwissTrees	other_split	97	49	14	8	12	1	NA
+qfo	SwissTrees	inside_root	161	64	9	18	0	1	NA
+qfo	SwissTrees	nested_outgroup	0	0	0	0	0	0	NA
+qfo	SwissTrees	nested_inside	0	0	0	0	0	0	NA
+qfo	SwissTrees	both_deep	0	0	0	0	0	0	NA
+qfo	SwissTrees	other	0	0	0	0	0	0	NA
+qfo	TreeFam-A	ineligible	592	358	272	202	151	31	NA
+qfo	TreeFam-A	same_root	3007	3007	221	1456	2132	507	NA
+qfo	TreeFam-A	same_candidate	249	69	39	76	89	43	NA
+qfo	TreeFam-A	shattered	9039	402	5693	5305	862	862	NA
+qfo	TreeFam-A	disjoint	1986	0	992	185	99	38	NA
+qfo	TreeFam-A	other_split	4040	1496	843	300	286	74	NA
+qfo	TreeFam-A	inside_root	2766	881	430	141	166	30	NA
+qfo	TreeFam-A	nested_outgroup	46	45	10	2	3	0	NA
+qfo	TreeFam-A	nested_inside	388	71	61	18	5	6	NA
+qfo	TreeFam-A	both_deep	33	7	4	0	0	0	NA
+qfo	TreeFam-A	other	0	0	0	0	0	0	NA

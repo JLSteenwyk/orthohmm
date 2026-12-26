@@ -644,6 +644,80 @@ with corresponding iteration, trial03 first for R070-75 only):
     python dev_report.py
     python checkpoints.py
 
+## R109-124. Guarding against differential copy loss
+
+R109 (107217) uses the same generator with five unexamined seeds after
+retiring R108. Verified manifest SHA256
+749fe9166e18164d8c9646ba271005bfe9d332d62df9e1304ede4b46f77aaa53.
+R111 control runs complete, no outcome inspection. Preserve final and
+additional_large sets. ~904 GiB free. CI green 51875135151, 51875156214,
+51875615006. R110 tested 96 ways of using the reciprocal-component method
+after reconciliation. No improvement over existing Phy. Single-mode
+ranks in *_screen.tsv replace that mode only. Always recompute both ranks
+for the paired set in checkpoints.py. R112 (107226) failed parsing means
+as individual seeds; R112b reads the original R082b case table. The R113
+full panel path never used that reader (only subsequent correction to
+screen_risk.py: separate input for the dev arm). Require exact R082b and
+R108 TP, FP and FN at unrestricted, complete membership identity to R097.
+All comparisons against R108 and R034 are now development, not independent
+testing. Deltas in R112b/117/124 scores are within-seed, averaged within
+condition. 67/70 and 31/35 successful Phy outputs respectively.
+
+A whole-parent veto when two source families contain internal copies
+protects against the largest simulation error but sacrifices many correct
+joins. R117/118 count decisive best hits in *newly occupied* taxa. At
+least two duplicated fragments and fewer decisive (>=.15 gap) internal
+hits than represented taxa (2_few_votes) rejects fragile parents. Phy
+.82359 mean, all point gates; Three +648/0 vs +761/0, TF +1677/91 vs
++1736/94 before removals, OB unchanged vs R083. No validation condition
+mean loses P; two prior development conditions still do. Unrestricted
+remains point leader. Disjoint full reversion preserves original core
+boundaries by running the core split separately on reverted groups.
+
+R114-115 107231-32 refused NUMBA_NUM_THREADS=1 before inference; b with
+OMP and NUMBA set to 5. Score aligned identities divided by the mean
+ungapped length. Verify gene labels and sequences against candidate
+files. For a pair and its closest same- and opposite-species alternatives
+in each species compare the proposed quartet pairing to both crossed
+and within-species pairings. Support for the latter is compatible with
+recent duplication. Test R010/036 and R027/047 alignments using the same
+R051 union. Evidence is correlated; no independent-replication claim.
+Both alignments available for 2229549 of 2323519. R116 filters new pairs
+only. None pass (R116_scores).
+
+R119/R120 instead examine 10291184 within-root pairs in all 24295
+reconciled families. R120 codes are BEFORE rerooting; R122 obtains
+the chosen roots, checks identical trees and all pair states, and
+changes 600845 event codes. R123's 80 pair policies therefore supersede
+R120. 38 pass QfO gates versus R083 (other endpoints unchanged for a
+pair-only decision). one_margin: exactly one shared taxon at the node,
+>2.5 percentage points over alternative aligned copies and no quartet
+favoring crossed paralogs. +183/0 VGNC, +2/0 SwissTrees, +310/15 TF,
++.00281 in five-endpoint mean F1. R124 extra calls for this policy
+have insufficient precision on simulations. R121 quantifies shared
+taxon opportunity after R083. 9494/16842 remaining OB false negatives
+involve a split (including isolated genes) in different candidate groups,
+13.44 weighted recall points. This is an upper bound, not evidence
+that joining would be correct.
+
+    # dev package trial10, frozen Leiden first after that
+    python phy_cores.py d R110-d
+    python screen_risk.py dev R112b-dev
+    python screen_risk.py d R113-d
+    python cross_support.py dev R117-dev
+    python cross_support.py d R118-d
+    python guard_events.py qfo R122-qfo
+    python screen_events.py qfo R123-qfo
+    python simulate_events.py R124-dev
+    # R000 environment; replace NUMBA_NUM_THREADS appropriately
+    python quartets.py qfo R114b-qfo famsa
+    python quartets.py qfo R115b-qfo mafft
+    python screen_quartets.py qfo R116-qfo
+    python native_alignment.py qfo R119-qfo
+    python screen_native.py qfo R120-qfo
+    python nested_scope.py d R121-d
+    python risk_report.py R112b  # repeat for R117 and R124
+
 ## R095-108. Production integration, development replication and validation
 
 Application branch sequence: cbf58d76 secondary seed/scorer, e9239d19
