@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 22:50 UTC
+Updated 2026-12-26 23:08 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -71,14 +71,14 @@ Updated 2026-12-26 22:50 UTC
   Do not modify R138. R523 verified, R524a/b complete 108975..980, R525 complete.
   R543..R544p verified. R544c OB 109051 QfO 109055 Three 109058.
   R545 109059..61 R546 109062..64 afterok automatically.
-  R547..551 complete; see 22:50 log re R552 supported module edits.
-  Test and evaluate these before selection.
-- R526..528a verified. R528b complement 108995/6 complete, 108999 running;
-  R529 108997..8 and 109000 follows automatically. Collect R528b
-  counts then followup.py R529. R530..531 full module audit
+  R547..552 complete. R552 no advance. R553/554 prospective
+  in log 23:00, use verified R545 for each dataset only.
+- R526..529 complete. R529 rejected. R553 OB Three done 109075/6,
+  qfo 109077 after R545; collect capacity before deciding R554.
+  R555/556 as in log (23:08) for above-cap contexts. R530..531 full module audit
   verified; keep all. R169+ gates and no tuning on holdouts.
 - R532..535b gap signals insufficient. R536 recorded log statuses
-  1269 success, 10 explicitly failed through 109013. 678 tests.
+  1269 success, 10 explicitly failed through 109013. 701 tests.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and

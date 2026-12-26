@@ -1,0 +1,33 @@
+dataset	endpoint	guide	mode	scope	n	eligible	mcl	multiple_tree	candidate	retained	in_tree	in_candidate	families
+ob	OrthoBench	of	groups	all	39242	39242	30294	29730	23640	29044	28480	20389	70
+ob	OrthoBench	of	groups	shared	20378	20378	20378	19877	20150	19829	19328	19602	70
+ob	OrthoBench	of	groups	OH_only	2022	2022	241	241	2010	0	0	0	0
+ob	OrthoBench	of	groups	OF_only	9615	9615	9615	9552	787	9215	9152	787	40
+ob	OrthoBench	of	groups	both_missed	7227	7227	60	60	693	0	0	0	0
+ob	OrthoBench	of	groups	OF_only_in_candidate	787	787	787	774	787	787	774	787	7
+ob	OrthoBench	of	groups	OF_only_outside_candidate	8828	8828	8828	8778	0	8428	8378	0	39
+ob	OrthoBench	of	groups	OF_only_outside_source	0	0	0	0	0	0	0	0	0
+ob	OrthoBench	oh	groups	all	39242	39242	30294	29730	23640	29044	28480	20389	70
+ob	OrthoBench	oh	groups	shared	20378	20378	20378	19877	20150	19829	19328	19602	70
+ob	OrthoBench	oh	groups	OH_only	2022	2022	241	241	2010	0	0	0	0
+ob	OrthoBench	oh	groups	OF_only	9615	9615	9615	9552	787	9215	9152	787	40
+ob	OrthoBench	oh	groups	both_missed	7227	7227	60	60	693	0	0	0	0
+ob	OrthoBench	oh	groups	OF_only_in_candidate	787	787	787	774	787	787	774	787	7
+ob	OrthoBench	oh	groups	OF_only_outside_candidate	8828	8828	8828	8778	0	8428	8378	0	39
+ob	OrthoBench	oh	groups	OF_only_outside_source	0	0	0	0	0	0	0	0	0
+three	Three Kingdoms	of	groups	all	7352	7352	7269	7268	5726	7075	7074	5598	255
+three	Three Kingdoms	of	groups	shared	6302	6302	6302	6302	5640	6188	6188	5542	254
+three	Three Kingdoms	of	groups	OH_only	59	59	52	52	45	29	29	15	2
+three	Three Kingdoms	of	groups	OF_only	884	884	884	883	41	858	857	41	70
+three	Three Kingdoms	of	groups	both_missed	107	107	31	31	0	0	0	0	0
+three	Three Kingdoms	of	groups	OF_only_in_candidate	41	41	41	41	41	41	41	41	5
+three	Three Kingdoms	of	groups	OF_only_outside_candidate	843	843	843	842	0	817	816	0	67
+three	Three Kingdoms	of	groups	OF_only_outside_source	0	0	0	0	0	0	0	0	0
+three	Three Kingdoms	oh	groups	all	7352	7352	7269	7268	5726	7058	7057	5612	255
+three	Three Kingdoms	oh	groups	shared	6302	6302	6302	6302	5640	6162	6162	5540	254
+three	Three Kingdoms	oh	groups	OH_only	59	59	52	52	45	45	45	31	3
+three	Three Kingdoms	oh	groups	OF_only	884	884	884	883	41	842	841	41	69
+three	Three Kingdoms	oh	groups	both_missed	107	107	31	31	0	9	9	0	1
+three	Three Kingdoms	oh	groups	OF_only_in_candidate	41	41	41	41	41	41	41	41	5
+three	Three Kingdoms	oh	groups	OF_only_outside_candidate	843	843	843	842	0	801	800	0	66
+three	Three Kingdoms	oh	groups	OF_only_outside_source	0	0	0	0	0	0	0	0	0

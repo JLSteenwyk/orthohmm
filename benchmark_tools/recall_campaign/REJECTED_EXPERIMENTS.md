@@ -412,3 +412,13 @@ a rooted triple is insufficient to adjudicate which gene edge to
 change. Indiscriminate addition loses precision on every QfO
 endpoint, deletion sacrifices 137 and 883 TP on VGNC and TreeFam-A.
 Keep disjoint/supported resolution a separate hypothesis.
+
+R552, 36 policy projections. Gains conditional on retained P/F1
+at most .0003191 in five-way mean. The only gain above .002 comes
+from greedy joins without HMM or guide constraints, -0.00050571
+TreeFam-A precision. No promotion, no independent data used.
+
+R528..529, 13,768 joint pairs of current sources. Marginal utility
+under precision constraints +.000855 five-way F1 for 38k additional
+CPU s in the QfO complement alone. No gain on Swiss or TreeFam-A
+for the strongest point-protected policy. Not sufficient to advance.

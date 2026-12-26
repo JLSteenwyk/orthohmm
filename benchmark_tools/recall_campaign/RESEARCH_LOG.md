@@ -8505,3 +8505,100 @@ metrics. R169 point and transfer gates remain unchanged. Biological
 interpretation requires more than the absence of induced paths;
 a join can hide genuine duplications. No updates to the holdouts.
 689 research tests passed before R551, plus two R551 tests.
+
+### 2026-12-26 23:00 UTC. R552. Further context tree experiments
+
+R552 109074, 36 global policies with separate results for tie-ordered
+sensitivity. Four targeted tests; P4 check on all changed roots after
+joint edits. 10/36 satisfy all P/F1 points; none >= .002 gain at
+those points. join.taxa0.hmm0.greedy adds 133389 across 3310 roots
+including 68/0 VGNC, 8/0 Swiss and 217/21 TreeFam-A TP/FP, the latter
+.911765 marginal P and -.00050571 total P. Best protected gain
+one.taxa0.hmm1.unique +.000319 (4448 pairs, 36/0, 2/0, 1/0). Do not
+promote. R516 OB and Three partial tables recovered from receipts.
+
+    python triplet_decisions.py qfo R552-qfo
+    python followup.py R552 --pairs-only
+    python other_reports.py R516 allocation changes scores --datasets ob three
+
+R553/554 precommit. R239 identifiers: 38,805 old QfO groups include
+multiple components of the native pair relation. A whole source
+test during reconstruction can exclude a new assignment when a
+*different* unconnected subset of the same prior group moved.
+R241 tested HMM-only atom relocation. Here retain the entire old
+membership as well as the native pairs, adding only direct native
+tree calls from the guarded R544 tree decision. R546 requires the
+entire previous source to be in one new root, never considers
+additional calls within a source and filters individual edges;
+R553-4 relax the **unit**, strengthen the **call** invariant. For
+each eligible unit (whole source control or connected component),
+require one context, one alternative root, and that the new tree
+recovers every old call on that unit. More conservative sensitivity:
+preserve its internal relation exactly. Build independent extensions
+from induced *connected components* of the new relation on all
+such units. No selective addition of isolated high-scoring edges
+from one component. The resulting union must be P4-free if input
+relations are. Cross-group extensions join membership only; no
+implication that every cross-product pair was called. No splitting
+or sacrificing any original call.
+
+R553 verify the global calls against R545 and the R239 native
+component count; census opportunities and measure optimistic
+TP-only gains (membership gain only via connected joins). R554 if
+>=.002 achievable with added TP alone: test all, small and large
+contexts; accept entire eligible extensions, or require each
+incident unit to see a new link with high tree confidence, at
+least one decisive HMM direction, both, or the combination with
+high. A sensitivity also requires such evidence at every new
+contact. Rank by R169. Never tune on independent data. Existing
+R544 trees only; no new alignment or search. 443 GiB free; limit
+new artifacts to <2 GiB. No joint timing use.
+
+### 2026-12-26 23:08 UTC. R528b, R529 complete; R555+ plan
+
+13,768 total joint contexts in R528a/b (192 pilot + 13,576
+complement). Per-dataset complements 2752/4406/6418, QfO alone
+38,109.67 CPU s on complement, 5846 wall s, 1,250,556 KiB maximum
+process. R529 global policies: 2/36 satisfy point guards and none
+dMean >= .002. both.challenge.intact.high +.0008546282, OB
+413/41 added TP/FP (weighted dP +.000514, dF +.003369); Three
+11/0 +.000859 F, VGNC 2/0 and Swiss/TreeFam-A zero measured gains
+despite 8732 additional native QfO predictions. Guarded version 4/2
+VGNC loses .00009019 P. Pair challenge limited by applicable cases
+and intact, complete-source constraints. No promotion.
+R553 OB/Three opportunity pass. Wait for QfO before applying R554;
+132 policies, recheck graph and source eligibility. 701 tests pass.
+
+    python other_reports.py R528b counts
+    python followup.py R529
+    python context_components.py D R553-D
+    python other_reports.py R553 capacity
+    python context_project.py D R554-D  # conditional
+    python followup.py R554
+
+R555..556. R543 above 1000 proteins omits 3543 possible TreeFam-A,
+567 VGNC links between intact groups. New hypothesis: forest of
+bounded subfamilies within each giant context. Use the R523
+calibrated HMM network only. At most 200 or 1000 genes, deterministic
+descending edge weight with lexicographic ties, skip oversized
+unions. Control: no contraction. Contrast: contract each complete
+prior source (other genes individual context only); compare maximum
+edge and mean of per-gene best relative scores to the other source
+over all genes on the less supported side. Normalize each gene's
+HMM score by its best link outside its source within the current
+giant context. Include all copies and count a missing link as zero.
+No ordering by reference annotations. Report total eligible tree
+work, inclusion and attrition. Split only the 2/3/21 excluded
+giant contexts on OB/Three/QfO; use same R543 requirement of >=2
+intact sources, repeated species, >=2 distinct represented taxa
+and not previously an identical candidate or pre-refinement set.
+All other R135 predictions remain fixed. Never close a family.
+
+R556 measure optimistic upper bound distributed by regime prior
+to tree building. For biological testing require at least .002
+optimistic gain on the five-axis mean and reasonable cost. Prefer
+cap 200 on relative support, then 1000 if necessary. No family or
+dataset-specific selection. If feasible R557 split pilot, remaining
+trees, R558 audit, R559 new calls only with R169, protecting against
+prior losses. No tuning on transfer. Bound <6 GiB storage with
+442 GiB free; job cost not a matched end-to-end comparison.

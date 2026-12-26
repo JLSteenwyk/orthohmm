@@ -13,7 +13,8 @@ from panel import ENDPOINTS, load, prf, rows
 from report import baseline_panel, table
 from screen_report import accept
 
-PAIR_ONLY = {"R170", "R194", "R195b", "R205b", "R270", "R432", "R441i", "R476", "R479"}
+PAIR_ONLY = {"R170", "R194", "R195b", "R205b", "R270", "R432", "R441i", "R476", "R479",
+             "R534i", "R552"}
 SIMULATION_ONLY = {"R312", "R378"}
 HOLD = ("OrthoBench", "Three Kingdoms")
 FIELDS = ("precision", "recall", "f1")
