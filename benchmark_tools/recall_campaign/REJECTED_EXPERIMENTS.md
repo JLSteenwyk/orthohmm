@@ -194,3 +194,11 @@ consider only in combination with complementary interventions.
 R239-241: splitting all disconnected components breaks co-membership
 despite preserving native pairs. Selective relocation can help, but
 the largest mean gain preserving criteria is .000122, below .002.
+
+R246 expected a reference LCA root even for safeguarded midpoint trees.
+Reconstruct reference from raw trees in R246b. R247 stability across
+rooting cost sets: best .001300 with P and F preserved, below .002.
+
+R231: single disjoint-family reciprocal profile/consensus pass does not
+attain the effect size criterion. Do not raise profile alignment scores
+as an improvement over the matched consensus control.

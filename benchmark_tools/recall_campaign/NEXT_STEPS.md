@@ -35,3 +35,10 @@ R243 afterok 107563-65. R244 done. R245-247 protocols in log.
 Latest CI 40 green, 12 queued/active 07:14 (b7f43073 now green).
 R227b R228 R233 verified. App 777e13cb fast optional weighted path
 pushed, no inference change in R138. R229 QfO live, R230 onward afterok.
+R246b R247 done. R245 joint_witness.py requires R231 AND R243 reports.
+R248-249 registered (see log) at 07:26. 213 tests. Disk 764 GiB free.
+R229-31 complete. R245p queued 107578-80. R248p 107575-77.
+R248 107581-83 with afterok R249 107584-86. R250 planned using weight01.
+R245p meets R169 (+.002573). R251-254 prereg, WP fixed; no default.
+R248p passed, R248-9 live/queued; R250 107587. Estimate 763 GiB avail.
+Read log. Use R245 after R243 reports. R179 must follow R139.

@@ -1,0 +1,4 @@
+dataset	eligible_trees	queried_pairs	replicated_arms	optimal_root_verified	midpoint	same_split	roots_tested	tied_trees	ties_many	ties_strict	ties_disjoint	near_many	near_strict	near_disjoint	dup_many	dup_strict	dup_disjoint	sum_many	sum_strict	sum_disjoint
+ob	354	56679	85504	354	309	200	18778	57	57	66169	81215	270	44382	59209	280	44302	48807	219	54571	69562
+three	875	96059	148836	875	781	513	32795	81	81	142800	146127	545	82529	88995	578	80966	84858	488	86991	94128
+qfo	2316	666433	1254765	2316	2177	838	205974	472	472	520079	1070136	1364	464462	1010186	1806	442721	738108	1192	473522	1031168

@@ -2805,3 +2805,129 @@ not end-to-end or replicated timing); max-process RSS ratios <1.003.
 App 777e13cbcdbef100aa91cbc42f03f69b67ee9f32 pushed and verified.
 Not used by the unweighted R138. Complete package and unit tests
 R234 previously recorded. R228 nomination done 107521-23; R229 ongoing.
+
+### R246-247. Root robustness
+
+R246 stopped in all 3 datasets (107566-68) before scoring. The
+assumption that every saved root was the LCA optimizer is wrong by
+design. An empty constraints sequence enables the R138 conditional
+midpoint choice if the partition agrees. R246b reconstructs the
+reference root from the SHA-verified raw tree and original token map,
+compares saved non-midpoint results directly, and validates LCA
+optimality independently. R246b (107569-71) 3545/3545 confirmed,
+257,547 possible edge roots. 610 trees had tied optimum; 3267 saved
+choices were midpoint, 1551 splits same as reference over all choices.
+No defect in production. Directional states count each MRCA under
+each eligible orientation, weighted by number of possible roots on
+the far side; every unordered pair must have exactly one MRCA per
+placement. Seven examples matched exhaustive independent enumeration,
+including unresolved and repeated taxa; a wrong optimum was rejected.
+
+R247 (107572-74), only tree-supported pairs. Of 176 policies, 12
+preserve each P/F1 point, best .82540431 (+.00130042); unconstrained
+.831665 (VGNC and TF lose P). Not enough. 213 local tests.
+R245 priority is W (R236), O (overlap), D (disjoint tree), P (disjoint
+profile); on each subset priority follows this order. Require exact
+earlier group counts, native and cross-pair counts, precision, recall,
+F1 and TP, FP, FN per single policy before interpreting combinations.
+
+    python root_envelope.py d R246b-d
+    python other_reports.py R246b counts
+    python screen_envelope.py d R247-d
+    python followup.py R247
+
+### R248-249 registration
+
+R246b showed 472/2316 QfO trees had multiple optimal root placements,
+yet none of the R247 policies clears both thresholds. Is instability
+instead caused by influential alignment columns changing tree topology?
+Use R223 H2, the best R236 family channel. On all eligible tree blocks
+with locally consistent cross-root calls, remove one of four balanced
+pseudorandom quarters of alignment columns in turn. Use one fixed seed
+(73262025) and an input-independent common scheme per alignment width.
+Never use reference labels, filenames or protein names to choose sites.
+Preserve original residue order and require every sequence retains at
+least one non-gap residue for a replicate. Same FastTree -lg, same
+species tree, reconciliation and guarded midpoint choice as R223.
+Check ungapped sequences and actual earlier predictions; archive new
+raw trees. R249: count surviving new calls with and without requiring
+simultaneous consistency with old source membership, look for 3/4,
+4/4 support or preservation of a complete proposed association. Check
+whether independent support improves upon the R236 witness, including
+direct leaders and agreement instead of a simple vote threshold.
+Run all five endpoints under R169. Not independent replicates nor
+confidence intervals. If successful require evidence of economic viability
+before further testing. Expect <1 GiB, available 764 GiB.
+
+### R229-231 profiles and next predeclared checks
+
+    python profile_nominate.py d R228-d
+    python profile_columns.py d R229-d
+    python profile_window.py d R230-d
+    python profile_link.py d R231-d
+    python other_reports.py R228 seeds  # R229 signal, R230 ceiling
+    python followup.py R231
+
+R229 QfO 107539: 607.55 s wall and 2376.01 s CPU for all channels;
+R230 QfO 107543. Nominated 159/168 VGNC, 0/14 Swiss, 1307/2968
+TreeFam-A uncalled relations in disjoint/overlap classes respectively.
+Only 90/63, 0/2, 293/624 respectively remain at excess_half_reciprocal.
+No implied recovery, negatives not accounted for. R231 107544-46:
+77/126 pass P and F, best either_seq_disjoint_margin consensus control
+adds 22/3 OB, 24/0 Three, 47/0 VGNC, no Swiss, 61/2 TF, +.00107154.
+Unrestricted best .826095338 (+.00199145) uses profile directly, costs
+VGNC and TF precision. R245p is a subset of R245 (W and P arms), scoring
+as soon as R231 available to test exact reproduction and avoid waiting
+for R243. Does not change R245 rule or evaluation.
+R248p pilot 107575-77 three families per dataset by size. R248 OB,
+Three 107581-82 after successful pilots, QfO afterok 107583, R249
+107584-86. No completed inference until receipts and prior parity verified.
+All 217 research tests passed. R242 QfO 107561: 15458 sets, 417285
+placements. Free space >760 GiB.
+
+R250 test P on the exposed R034 and R102 simulations with verified
+baseline counts (R133), using the exact R233 build speedup and the
+profile comparison with identical controls. As R213 previously verified
+no shattered families on these panels, no extrapolation of W; if new
+candidate passes and can realistically meet cost criteria, require actual
+stress of larger duplicating families before any further selection.
+Check native pairs and ancestral memberships separately. Retain R169 gates,
+nondecreasing overall P on each simulation panel, and investigate any
+negative strata. No access to R137, R149-152 or novel confirmation seeds.
+
+### R245p result and R251-254 prospective challenge (07:36 UTC)
+
+    python joint_witness.py d R245p-d --paired-only
+    python followup.py R245p
+    python site_jackknife.py d R248p-d --max-trees 3
+    python site_jackknife.py d R248-d
+    python screen_jackknife.py d R249-d
+    # weight01, one worker, not frozen01:
+    python simulate_consensus.py R250-dev
+
+R248p all nine control trees match the raw input, newick and original
+predictions. Diagnostic only. Full site runs 107581-83, follow-up
+107584-86. R250 queued 107587. R245p 107578-80 exactly reproduced
+both components, WP improved the development mean .824104 -> .826677
+(rank 5 to 4.8). Marginal TP/FP on matched estimands vs R135:
+22/3 OrthoBench, 47/0 Three, 195/0 VGNC, 0/0 SwissTrees, 179/4
+TreeFam-A. 88, 745, 4357 shared-component native proposals excluded
+(OB, Three, QfO). Meets R169 screen, not a validated gain. Lock the WP
+arm for challenge independently of R243 scores. Do not use R245/R243
+to modify this comparison. No new default. 217 tests, including recheck
+of paired-only selection.
+
+R251: 10 new stress histories with 52 species, paired 0.2/0.8 scaling,
+variable_length_v2, turnover duplication 20 loss 16 as in R172. Seeds
+73262101-10, not for final confirmation. The choice of >50 taxa is to
+exercise large-copy splitting, not an inference parameter. No guarantees
+new cases contain eligible parents. Score WP and its two fixed components
+vs fresh R138; require joint native and ancestral dP and dF1 nonnegative
+per condition for further consideration. Mark inactive channels for
+which tests cannot establish transfer. Show failures, activity, marginal
+TP and FP, root contamination and variability. No new assignment
+by transitive pair closure. R252 reproduce both proposals on real
+inputs from independent program logic; R253 simulated inference, R254
+report. Keep pilot failures. Estimate <35 GiB committed storage before
+inference, 763 GiB free. No retuning on reserved or previously examined
+external panels. If exposed, mark stress outcomes as development only.

@@ -1,0 +1,7 @@
+dataset	scope	count	min_20bits	reverse_20bits	excess_20bits	consensus_20bits
+ob	disjoint	58292	10068	1626	8270	17873
+ob	overlap	83750	25229	3582	21508	37334
+three	disjoint	123191	12309	1579	9111	34493
+three	overlap	122915	34229	3514	30078	54091
+qfo	disjoint	256494	50249	5320	43832	101361
+qfo	overlap	228269	68416	8334	59882	107488

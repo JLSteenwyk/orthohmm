@@ -1,0 +1,16 @@
+dataset	support	repeated	local	global_ok
+ob	0	695	695	695
+ob	1	2053	2053	2053
+ob	2	264	264	264
+ob	3	888	888	888
+ob	4	59	59	59
+three	0	2	2	4567
+three	1	39	39	0
+three	2	161	161	0
+three	3	82	82	0
+three	4	4313	4313	30
+qfo	0	445	445	704
+qfo	1	145	145	0
+qfo	2	53	53	0
+qfo	3	28	109	102
+qfo	4	136	55	1
