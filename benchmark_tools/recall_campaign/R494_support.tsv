@@ -1,0 +1,13 @@
+dataset	panel	edges	usable	no_internal	thin_cross	fast_above	shrink_above
+ob	retained	1686	1460	226	0	465	721
+ob	dominant_0.5_any	849	799	50	0	345	563
+ob	winner_0.75_any	550	519	31	0	197	339
+ob	dual_0.75_any	350	347	3	0	139	219
+three	retained	4341	2366	1007	1081	564	811
+three	dominant_0.5_any	2327	1382	457	543	429	666
+three	winner_0.75_any	1639	999	301	368	277	433
+three	dual_0.75_any	621	441	28	152	118	155
+qfo	retained	23200	16785	4013	3255	4323	8519
+qfo	dominant_0.5_any	8211	6654	860	823	1563	3155
+qfo	winner_0.75_any	5759	4673	594	581	981	2073
+qfo	dual_0.75_any	2198	1948	60	197	369	744

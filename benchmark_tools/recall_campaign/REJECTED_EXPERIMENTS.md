@@ -385,3 +385,9 @@ the simulations). Six effect-eligible vetoes do not alter the
 parent in validation. The two stronger any-opposition vetoes
 each remove six errors but also lose 30 or 52 TP in development.
 Zero eligible rules across the 58 paired settings.
+
+R494-496: held-out per-species HMM rate contrasts raise the
+fraction of testable source pairs but cannot preserve P on at
+least one simulation condition in each of the 11 real-effect
+passers. No transfer or selection on fresh panels. Do not use
+a negative rate test alone to overrule candidate trees.

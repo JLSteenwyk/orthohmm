@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 19:37 UTC
+Updated 2026-12-26 19:49 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -45,12 +45,12 @@ Updated 2026-12-26 19:37 UTC
 - R468..475 Seq fails 40-taxon dP. No R474. R476-7b AN+guards fail. R478-80
   nested evidence no activity. R481 triplicate agreement insufficient.
   Keep R169 and transfer gates unchanged. R482/483 verified.
-  R485 complete. R486 108839..846 x24p0..7 queued or active.
-  Collect R486 attempts, then order_review.py R487-order with 1p.
-  Collect attempts,scores,contrasts,intervals. Evaluation only.
+  R485..487 complete all 128. See R487_intervals. R485 exposed
+  after R487 for new order diagnostics R497 onwards; see log.
+  R494..496 fail transfer, R497b verified. R498 diagnostic registered.
   R488-490b fail on exposed paired simulations. R491 inferred vs true
   guides agree on 298. R492/493 CLI audit exact, use for manuscript
-  inputs only after validation. 576 tests passed.
+  inputs only after validation. 583 tests.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
   measurements. Monitor CI on both recall branches, scope commits,
   check pushed revisions. Finish complete trade-off reports and

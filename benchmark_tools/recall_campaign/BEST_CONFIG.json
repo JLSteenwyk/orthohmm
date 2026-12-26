@@ -74,7 +74,8 @@
     "R152 16-taxon F1 gates pass. Sequence core splits improve precision but can remove true pairs.",
     "R150 passed all per-condition F1 gates. Phy divergent dP -0.002007, 32 new errors from one family. R162: historical OB validation-half precision lower both arms. No promotion.",
     "R158 YGOB transfer F1 up in both modes; Phy P fell .000684 (653 extra errors). R180 vs OF-Phy F1 difference inconclusive. Keep recovery opt-in.",
-    "R466 duplicated-founder transfer stress: R138 vs original Phy accelerated native dP -0.004065 (24) / -0.007096 (44). F1 higher but no default. See R466_intervals."
+    "R466 duplicated-founder transfer stress: R138 vs original Phy accelerated native dP -0.004065 (24) / -0.007096 (44). F1 higher but no default. See R466_intervals.",
+    "R487 128/128 original vs optional matched runs. Full24 Phy dP -0.01416 plain, -0.01165 permuted, all eight seeds in each. Artificial stress regimes, not representative prevalence. No promotion."
   ],
   "additional_large_seeds": [
     73261301,

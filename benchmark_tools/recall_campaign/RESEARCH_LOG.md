@@ -7250,3 +7250,134 @@ BASE_RESOURCES, not sequential ratio tests. 576 tests passed.
     python endpoint_audit.py D R492-D
     python other_reports.py R492 audit --datasets ob three qfo
     python endpoint_tables.py
+
+### 19:38 UTC. R494-496 preregistration: a held-out HMM rate background
+
+R424 informed *within-tree* event geometry. R177 compared
+aligned amino acid identity in arbitrarily large provisional
+trees. Neither estimates a relative age for the inter-root
+HMM links where the R488 topological contrast abstains.
+Use R186 three matching panels and retained R135 in Phy.
+Apart from the link data, only same-input scores from outside
+the entire candidate screen are used for background. For each
+species pair use up to 96 randomly sampled (fixed seed 61125)
+native calls from wholly single-copy groups of >=3 taxa, at
+least .75 length ratio, not incident on retained complementary
+or island joins or any proposed joins of any policy. Exclude
+target populations even when estimating the baseline for an
+individual rule. Require eight anchors per species pair. Take
+one representative per species per source as R488. Rescore
+all cross-source directed pairs, and within-source reps where
+the corresponding native call is present. Include self scores.
+Compare log score deficits -ln sqrt(Sij Sji / Sii Sjj) clipped
+at zero. Missing nonpositive scores abstain; add .02 to the loss
+and species-pair median before taking a ratio to stabilize near
+identity. This statistic is NOT an estimate of substitution
+counts or an evolutionary clock likelihood.
+
+Per-source-pair contrast: median normalized deficit across the
+split vs the larger available within-source median (assume the
+faster rate) or geometric mean of available within-source rates
+with one global prior observation of 1 (requires local support).
+Require at least half of the possible crossing comparisons
+observed. If no anchor or internal evidence then abstain.
+Pre-set excess thresholds 1.25,1.5,2; examine veto, affirmative
+support for new links, and veto at both stages as R489. Test
+exposed R034/R102 and all five via R490 gates without changing
+any constants or relying on a differential trigger in any
+confirmation series. The combined intervention must also protect
+on the new-links-only and old-links-only ablations. No claims
+for interventions that do not transfer, no tuning on R465/486.
+These are new post-freeze diagnostics, not a new configuration
+to publish. Limit 10M unordered pairs per input, <1 GiB new
+files of 480 GiB free. Prioritize explicit abstention accounting.
+
+### 19:43 UTC. R486-487 readback; R497 prospective localization
+
+R486 jobs 108839..846 eight panels complete. R487 108865
+re-read all 128 CLI arms (fresh runs, no failures); shared12 means
+inferred with 24 then scored on the restricted 12. The 8 independent
+seeds are the units, not 128 independent samples. Full24 Phy dP in
+percentage points plain -1.416, moved -1.165 (8/8 declines each),
+dR +3.472, +2.462, dF +1.393,+1.431. Seq dP -.143,+.050, dR
++2.361,+1.789, dF +.910,+.919. Coverage can increase despite
+false calls. Recovery opt-in retained. Input order *within proteins*:
+moved vs plain Phy dR -20.823/-21.833 pp, control/recovery.
+Inference on 24 vs 12 tips at matched 12 with recovery improves
+Phy recall by 11.414/13.079 pp plain/moved (both use the same
+genes for scoring). Deliberately strong artificial stressor,
+not a prevalence estimate for natural domain rearrangements.
+
+    python other_reports.py R486 attempts --datasets x24p0 ... x24p7
+    python order_review.py R487-order
+    python other_reports.py R487 attempts scores contrasts intervals --datasets order
+
+R494 in 108866..868 reproduced 15028/37020/387032 directed
+R190 overlaps. Anchors support 66/41/1552 species pairs in
+OB/Three/QfO. Dual-0.75: rates available on 347/350,
+441/621,1948/2198 proposals. R495 108870..872, R496 108869.
+No R465, R485 or independent confirmation cases in R494..496.
+
+R497: Trace R486 losses before designing a new experiment. Same
+TP universe by taxon count, matched across plain/moved. Compare
+one-vs-both/no ends affected; test pure species controls and
+collateral changes. Rescore all directed reference pairs using
+the CPU HMM, no prefilter, full native calibration, verify all
+admitted directions at production precision. Measure whether
+the same direct evidence, graph, membership, candidate scope
+or event calls are lost; include reference negatives for the
+final products. Use operational, not causal, labels. The original
+R487 remains a locked confirmation of R138. Since order sensitivity
+motivates a new direction, the R485 panel is now development-exposed
+for all subsequent changes. Any new intervention needs independent
+seeds and a different order design before consideration (reserve
+73265101..08, 73265201..08; do not compute or use for fitting).
+Estimate <500 MiB on ~480 GiB free. Do not target simulator-specific
+rotations. No retuning of the frozen R138.
+
+### R495..497b readback, 19:49 UTC
+
+R495: 20/64 pass real P/F, 11 with dMean >= .002. None of
+64 transfer. The strongest point-passing arm is still the
+unmodified R186 dual-0.75 parent. Of 98 paired exposed cases,
+two lack anchor evidence for any species pair. No combined
+veto nominated, no port. R497 108873 fresh-process ImportError
+on startup (legacy marker_topology, 3.39 s, 3.37 CPU,
+181052 KiB). Log sha256
+f4328951d05ef6e3b4f70bd44e4121685bb00a06866494ef9972d82689070aa5.
+Load order_review first, no changes to scientific inputs.
+R497b 108874..881 all 1,061,114 common directions reproduce
+HMM scores. Matched 24 species, exactly one moved end: retained
+104,563 positives (denominator); unfiltered HMM both directions
+tested, either significant 104462 ->11975; actual admission
+67303 ->5509, edges 60678 ->4422, candidate membership
+78837 ->9057. Final Phy with recovery 83150 ->9430 native TP.
+Of 73778 lost in that stratum, 73713 have no significant
+direction under the production band even without prefilter,
+38 below prefilter coverage and outside the merged candidates.
+No target-specific conclusion from this artificial stressor.
+583 tests passed.
+
+    python rate_pairs.py D R494-D
+    python other_reports.py R494 support --datasets ob three qfo
+    python rate_screen.py D R495-D
+    python followup.py R495
+    python rate_exposed.py R496-dev
+    python rate_exposed.py review
+    python order_trace.py R497b-x24pI I
+    python other_reports.py R497b sources stages losses errors --datasets x24p0 ... x24p7
+
+R498 distinguish proportional band from alignment-order effects
+on exposed R485, 24 taxa x8 seeds and both treatments. Measure
+direct Viterbi both directions with BLOSUM62 width 64,192,
+unrestricted. Include every same-locus between-species paralog
+as a difficult negative. Quantify false support and score
+suppression, compare also 3-way multiple probe correction; this
+is an opportunity analysis, not a biological prediction. Verify
+every 64 hit and reference count against R497b. Store those
+scores for reuse outside candidate nomination; no reference
+labels at inference. R499: only if the opportunity is real,
+test a reference-blind, bounded HMM off-diagonal search and a
+separate genuinely order-specific test for cyclic similarity.
+No fixed rotation fraction in inference, no simulator detection.
+Storage R498 <300 MiB of 478 GiB; preserve original replicates.
