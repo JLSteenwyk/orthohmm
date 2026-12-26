@@ -28,6 +28,7 @@ from .phylogeny import (
     parse_species_tree,
     reconcile_gene_tree,
     restore_gene_branch_support,
+    root_gene_tree_midpoint,
     root_gene_tree_min_duplication_loss,
     root_tree_min_variance,
     validate_phylogeny_config,
@@ -549,8 +550,7 @@ def _root_external_gene_tree(
             if unrooted_rooting == "min_variance":
                 tree = root_tree_min_variance(tree)
             else:
-                tree.reroot_at_midpoint(update_bipartitions=False)
-                tree.is_rooted = True
+                tree = root_gene_tree_midpoint(tree)
             if snapshot is not None:
                 restore_gene_branch_support(tree, snapshot)
     return tree

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from itertools import combinations
+import math
 from pathlib import Path
 import shutil
 from typing import Sequence
@@ -355,6 +356,75 @@ def root_gene_tree_min_duplication_loss(
     if support_snapshot is not None:
         restore_gene_branch_support(gene_tree, support_snapshot)
     return gene_tree
+
+
+def _unique_midpoint_edge(tree):
+    """Return an interior midpoint as (edge, distance from head), or defer.
+
+    A postorder pass needs only the two largest downward distances per
+    subtree. The runner-up detects ties, including those introduced by
+    rounding. Match DendroPy's order of additions across a common ancestor.
+    """
+    paths = {}
+    diameter = -1.0
+    ends = None
+    for node in tree.postorder_node_iter():
+        if node.is_leaf():
+            paths[node] = (0.0, -math.inf, node)
+            continue
+        longest = second = -math.inf
+        tip = None
+        for child in node.child_node_iter():
+            length = child.edge.length
+            if length is None or length < 0 or not math.isfinite(length):
+                return None
+            down, runner, leaf = paths.pop(child)
+            if tip is not None:
+                span = longest + down + length
+                if span >= diameter:
+                    tied = (
+                        span == diameter
+                        or second + down + length == span
+                        or longest + runner + length == span
+                    )
+                    ends = None if tied else (tip, leaf, node)
+                    diameter = span
+            distance = down + length
+            if distance > longest:
+                second = max(longest, runner + length)
+                longest, tip = distance, leaf
+            else:
+                second = max(second, distance)
+        paths[node] = (longest, second, tip)
+
+    if ends is None or not math.isfinite(diameter):
+        return None
+    left, right, ancestor = ends
+    # The first leaf in traversal order wins equal root distances.
+    current = max((left, right), key=lambda leaf: leaf.distance_from_root())
+    remaining = diameter / 2
+    while current is not ancestor:
+        length = current.edge.length
+        if remaining <= length:
+            if 0 < remaining < length:
+                return current.edge, remaining
+            return None
+        remaining -= length
+        current = current.parent_node
+    return None
+
+
+def root_gene_tree_midpoint(tree):
+    """Use linear space for a unique interior midpoint; retain other cases."""
+    location = _unique_midpoint_edge(tree)
+    if location is None:
+        tree.reroot_at_midpoint(update_bipartitions=False)
+    else:
+        edge, head = location
+        tree.reroot_at_edge(edge, length1=edge.length - head, length2=head,
+                            update_bipartitions=False)
+    tree.is_rooted = True
+    return tree
 
 
 def root_tree_min_variance(tree):
