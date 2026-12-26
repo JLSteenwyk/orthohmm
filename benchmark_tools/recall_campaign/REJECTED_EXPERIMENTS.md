@@ -190,3 +190,7 @@ TreeFam-A precision. Not a production option. R225 diagnostics only.
 R236. Selective pair and partner witness filters do not improve
 mean enough at maintained precision. +.001659 best point pass;
 consider only in combination with complementary interventions.
+
+R239-241: splitting all disconnected components breaks co-membership
+despite preserving native pairs. Selective relocation can help, but
+the largest mean gain preserving criteria is .000122, below .002.

@@ -27,3 +27,7 @@ R232 micro and R234 software pass. R233 trial complete; compare each
 to original R227b with weighted_report.py (both builds remain separate).
 R235 and R236 negative; no promotion. R237 pilot 107540 on accelerated
 R233-ob library. See log. Weight01 is post-R138 optional-only.
+R237 verified. R228..231 submitted after R227b. OB verified R233 exact,
+await Three and QfO. R238-239 verified. R240-241 protocol in log.
+R240/241 negative. R242 107562/60/61, R243 prospectus in log.
+Three R233 exact. 199 research tests passed. Await QfO library.

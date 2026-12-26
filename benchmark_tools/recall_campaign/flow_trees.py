@@ -69,7 +69,7 @@ def encode(ids,genes,sp,output):
     return np.array([owners[g] for g in genes],np.int32),np.asarray(pairs,np.int64)
 
 
-def infer(d,records,folder,config,tree,sequences,species,threads):
+def infer(d,records,folder,config,tree,sequences,species,threads,modes=MODES):
     for child in ("candidate_fastas","alignments","gene_trees","checkpoints"):
         (folder/child).mkdir(exist_ok=True)
     sha=digest(tree.path)
@@ -94,9 +94,9 @@ def infer(d,records,folder,config,tree,sequences,species,threads):
                tree=int(reconcile),wall_s=time.monotonic()-start,cache=int(out.checkpoint_hit))
         return times,owners,encoded
 
-    roots={k:np.arange(d.n,dtype=np.int32) for k in MODES}
-    block={k:np.full(d.n,-1,np.int32) for k in MODES}
-    calls={k:[] for k in MODES}
+    roots={k:np.arange(d.n,dtype=np.int32) for k in modes}
+    block={k:np.full(d.n,-1,np.int32) for k in modes}
+    calls={k:[] for k in modes}
     summary=[]
     with ThreadPoolExecutor(max_workers=threads) as pool:
         futures=[pool.submit(one,i) for i in order]
@@ -118,7 +118,7 @@ def infer(d,records,folder,config,tree,sequences,species,threads):
     table(folder/"families.tsv",summary)
     inference=np.asarray([bool(v["tree"]) for v in summary])
     totals=[]
-    for k in MODES:
+    for k in modes:
         z=np.sort(np.concatenate(calls[k]+[np.empty(0,np.int64)]))
         keys=z//2
         x,y=np.divmod(keys,d.n)

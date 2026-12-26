@@ -2639,3 +2639,97 @@ p-values. Build gcc -std=c11 -fopenmp -shared -fPIC -O3
 -o $REC/columns1.so . Independent full-matrix band test. R237
 profile_pilot.py R237-ob, 3072 randomly sampled profiles (seed
 1099272), no accuracy evaluation.
+
+### R237-239 and profile status, 06:59 UTC
+
+R237 verified 28,108 identical proposals and per-channel scores/spans
+at one and three workers; 164.7 s vs 57.4 s for alignment on one
+shared-host sample. Rank time includes compilation in first run; don't
+interpret differences there. R227b OB 15,830 models with 8,385,108
+columns, weighted_report.compare('ob') verified byte-exact R233 arrays
+at 1318.47 vs 109.82 s (3944.57 vs 329.16 CPU s; peak process 1234712
+vs 1237448 KiB) on three workers. Wait on R227b Three and QfO.
+R230 profile_window.py d R230-d 107541-43 and R231 profile_link.py d
+R231-d 107544-46 afterok. OB R230 nomination 83 TP upper disjoint,
+4401 overlapping. >=20 profile bits and coverage >=.5: 40 and
+2370 remaining respectively. Requiring reciprocal normalized score
+within overlap class reduces latter to 652. R231 tests both simple
+fully paired single-copy, separate child clades and their union.
+Disjoint species only. No duplicate or transitive joins.
+
+R238 intact_limits.py d R238-d 107547-49: evaluate independently
+selecting a cross-group edge with all new co-memberships (all
+cross-taxon pairs for native QfO). Count any scored extra errors
+including RefOG exclusions and directionality. Summed cost ignores
+additional errors from transitively merged groups; a bound, not a
+prediction. For linear axes use fractional knapsack sorted by weighted
+FP/TP permitting partial credit, subject to P >= R135 (slack
+FP0*dTP - TP0*dFP). Maximize F1 over feasible prefixes; the
+minimum cost at given TP lies on this lower convex envelope and
+F1 is monotone on each segment. Not for prior-smoothed macro endpoints.
+Clean counts ignore unjudged relationships and co-realizability.
+Of 16842 OB FNs, 15516 have overlapping taxa (including cases first
+attributed to reconciliation in R135); just 1889 of these cross
+error-free group pairs. Recovering every FN via full closure would
+force at least 35569 new scored FP. Only 1/23 pairs with both sources
+spanning the species root incurred no FP. Three annotates only part
+of the partition; the similar 991/991 clean result does not imply
+every proposed join would be correct.
+
+R239 atomic_groups.py d R239-d (107550..52). The finest possible
+complete partition consistent with every native pair splits 5706 OB,
+27715 Three and 38805 QfO groups. Under this relaxation opportunities
+without added scored FP rise from 2658 to 4213 on OB (counterfactual
+only, not simultaneous). But splitting all disconnected groups costs
+3095 TP/1667 FP, reducing OB F1 .747251 to .717548. A native-pair
+invariant cannot substitute for orthogroup accuracy. No Three changes.
+R239_pressure.optimistic_added_f keeps all prior TP even when measuring
+opportunity after splitting, not the actual split F1.
+
+### R240-241 prospectus
+
+Reassign non-anchor atomic components selectively. Require all R135
+native pairs intact. Anchor each root on its largest component, break
+ties by species count and then minimum gene index. Only allow moves
+toward another anchor under repeated HMM leadership; quantify agreement
+versus its current anchor and strongest rival, independent taxon
+support and opposing evidence. Also test detaching but not relocating.
+No new native calls. Report loss of prior co-memberships separately,
+including changed genes and prior TP/FP. Disallow large merger growth.
+Meet R169 prospectively; even point passes not suitable if supported
+by one family, transfer doubtful, or internal consistency deteriorates.
+Exclude new development on R150, R152, YGOB. <500 MiB; 768 GiB free.
+
+### R240-241 atomic reassignment, 07:05 UTC
+
+Run atomic_placement.py d R240-d then screen_placement.py d R241-d.
+First unit attempt corrected Numba bool array type, before execution.
+107553..55: 3221/12868/18301 non-anchor components prefer a valid
+non-home anchor for OB/Three/QfO. R241 107556-58, 72 rules,
+28 point passes, no advance. OB unrestricted base gains 215 TP,
+1352 FP, loses 81 TP, 51 FP. Strongest passing rule gains 41 TP,
+3 FP, loses 6 TP, 24 FP; only +.000122 five-endpoint F1. Keep out.
+R233 Three verified: all 23603 exact, 1750.016 vs 144.282 s, 5244.56
+vs 422.63 CPU s, 1259164 vs 1261444 KiB. QfO pending.
+
+### R242-243 registration
+
+R242 profile_context.py d R242-d. Six disjoint matching experiments:
+separate overlap and non-overlap matching; raw, reverse-adjusted and
+consensus control >=20 bit score units and reciprocal best in class.
+Taxon-disjoint vs copy overlap is a property of each matching,
+not a permission to merge. Reuse the FAMSA/FastTree R219 driver,
+parameterized for these six labels. R219 and R223 historical code
+hashes remain at 8c15704f. Reuse only identical expanded family
+members within R242, infer de novo even if earlier jobs have results.
+Use the original rooted species tree, evaluate compatibility with
+all native pairs. 107562 OB (107541 dependency had expired, verified
+receipt directly), 107560 Three, 107561 QfO. OB 4442 candidate sets,
+109598 placements. Estimate <10 GiB temporary; 767 GiB free.
+R243: No relationship is accepted from a profile score alone. Require
+all prior pairs explicitly supported. Accept only new cross-source
+calls; test intact roots, exact internal call equality, or allow a
+source to split only if all prior native calls remain. Require a
+cross-source attachment. Apply high-confidence, agreement across
+channels, HMM leader and alignment span filters. Reject contradictions,
+do not add implied transitive calls. Same R169 effect requirement.
