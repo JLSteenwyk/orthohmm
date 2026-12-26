@@ -145,7 +145,7 @@ if __name__=="__main__":
     p.add_argument("--freeze",type=Path)
     p.add_argument("--manifest",type=Path)
     p.add_argument("--sha")
-    p.add_argument("--stage",choices=("dev","validation","final","additional_large"),default="dev")
+    p.add_argument("--stage",choices=("dev","validation","recheck","final","additional_large"),default="dev")
     p.add_argument("--start",type=int,default=0)
     p.add_argument("--end",type=int)
     args=p.parse_args()

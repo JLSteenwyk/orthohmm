@@ -29,7 +29,7 @@ def materialize(stage,folder,freeze):
     seeds=tuple(range(first,first+10))
     provenance=dict(stage=stage,executed=[first,last],source=digest(__file__),
                     settings=digest(HERE/"BEST_CONFIG.json"),freeze=None)
-    if stage!="validation":
+    if stage not in ("validation","recheck"):
         if not freeze or read(freeze)["status"]!="frozen" or not read(freeze)["files"]:
             raise ValueError("No frozen inference build; do not access confirmation")
         provenance["freeze"]=digest(freeze)
@@ -82,7 +82,7 @@ def stage_inputs(folder,stage,sha):
         raise ValueError("Changed panel")
     labels=[row["label"] for row in data["simulation_runs"] if selected(stage,row)]
     rows=[row for row in data["datasets"] if selected(stage,row)]
-    counts={"validation":(20,35),"final":(40,70),"additional_large":(10,10)}
+    counts={"validation":(20,35),"recheck":(20,35),"final":(40,70),"additional_large":(10,10)}
     if (len(set(labels)),len(rows))!=counts[stage]:
         raise ValueError("Unexpected seed schedule")
     workers=int(os.environ["SLURM_CPUS_PER_TASK"])
@@ -117,7 +117,7 @@ def stage_inputs(folder,stage,sha):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("stage",choices=("validation","final","additional_large"))
+    p.add_argument("stage",choices=("validation","recheck","final","additional_large"))
     p.add_argument("--freeze",type=Path)
     p.add_argument("--continue-sha")
     args=p.parse_args()

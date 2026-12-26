@@ -644,6 +644,74 @@ with corresponding iteration, trial03 first for R070-75 only):
     python dev_report.py
     python checkpoints.py
 
+## R095-108. Production integration, development replication and validation
+
+Application branch sequence: cbf58d76 secondary seed/scorer, e9239d19
+enable feature CI, 70ef0c64 sparse evidence, ba4de689 disjoint families
+and recurrent copies, 9be871f1 nine-class coherent k6 nominations, 308f5e64
+reuse search profiles, c7bcea3b bound postings, bb9626ab CLI integration.
+Tests at integration: 2,604 unit passes and 2 optional skips, 23 integration
+passes with MCL 14-137 and FAMSA 2.5.2 on PATH (107205, 107209); initial
+107206 lacked FAMSA and the host 2001 MCL did not implement current flags.
+Confirmed remote heads. R096/R096f verify reduced target nominations and
+HMM scores with native and portable prefilters; R098 and R100b use the same
+scientific output at different worker counts. R097 verifies candidate groups
+for all 1,678,732 genes against R090-backbone. R105b applies the real guard
+and recovery writer projection to original trees and checks the entire
+R083 Phy partition and native pairs (OB 986322, Three 1434094, QfO
+7384439). R105 107195-97 harness originally missed global constraints
+for bypassed families. Apply all constraints as in the CLI; do not change
+the reference. R106 107202-3 (trial10, files as in bb9626ab) confirms
+R082b TP/FP/FN for all 27 completed predictions across both modes for
+20261101 and 20261110, matching one disconnected-marker failure.
+
+R087b -> R107b marker sensitivity: of 637020 exhaustive cross-component
+attempts, two cases had no significant support. One had 54 directed
+hits, produced 7 joins and 45 marker families, 4/5 true unrooted splits
+(RF 2) and Phy P .98637, R .44876, F1 .61687. No evidence of adequacy
+as a general replacement. R107 107207 corrected integer serialization,
+107208 verified. No change to the default species-tree procedure.
+
+R099 107175 generated 35 validation cases (manifest SHA256
+86c3da7e3a93b06e4706bf46083dd15f02f14f44412fb60e592a4174c34e41ea). R102 and R108
+are fresh 4-CPU simulations, not matched speed tests. Driver attested
+trial10 against a pre-commit build receipt, test only. Reconstruct and
+checksum calls, scores, native and input files, membership, truth and
+case identities with simulation_report.py. FPR denominator all cross-
+species pairs minus true pairs. Fragmented and merged count original
+simulated family IDs split and predicted groups containing multiple such
+IDs, respectively, not necessarily errors under duplication. Independently
+summarize missing outcomes; zero F1 only for a labeled sensitivity contrast.
+Bootstrap 20000 paired draws (61125) within condition. Four Phy failures
+in each arm, same disconnected taxa cases. R108 mean across completed
+seeds and conditions: Seq (35) +.001364 P +.031350 R +.023036 F1;
+Phy (31) -.000099 P +.027082 R +.016963 F1. Gains 2997/50 Seq, no losses;
+2200/37 Phy, losses 21/19 TP/FP. Positive F1 gains all seven condition
+means. Divergent turnover 73261101 -1.011 pp Phy precision: 31 new errors
+within one duplicated family via disjoint joins. No use of reference IDs
+for inference. Validation R108 now development-exposed; reserve 73261401-05
+for one recheck before final. Do not access 73261201-10, 73261301-05 or
+YGOB before freezing. R109 generation scheduled on 107217; no inference.
+
+    # Trial package first, archived Leiden, research libraries, campaign.
+    python check_secondary.py d R096-d --reduced
+    python check_recovery.py d R097-d
+    python check_missing.py d R098-d
+    python bounded_index.py d R100-d
+    python check_missing.py d R100b-d
+    python dev_channels.py R101-dev --extended
+    python specificity.py dev R103-dev
+    python specificity.py d R104-d
+    python check_roots.py d R105b-d
+    python placement.py R107b-dev
+    # From R000 scoring environment; use reserve_panel.py with Zombi interpreter.
+    python reserve_panel.py validation
+    python build_receipt.py trial10 trial10.json
+    # sim_cli.py for each block i=0,7,...,28; omit --build and --freeze for R102.
+    python sim_cli.py R108p0-validation --stage validation --manifest $REC/simulation/validation/verified.json --sha $SHA --start 0 --end 7 --build $REC/trial10 --freeze $REC/trial10.json
+    python simulation_report.py dev R106 trial10.json
+    python simulation_report.py validation R108 trial10.json --baseline R102 --sha $SHA
+
 R100: all three full readbacks pass, identical counts/scores. Index wall
 5.46 / 5.21 / 14.75 s; whole second search 14.11 / 20.89 / 210.16 s.
 Retain proposal for reduced index memory and latency. QfO CPU actually

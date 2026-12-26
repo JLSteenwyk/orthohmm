@@ -88,3 +88,13 @@ turnover Phy loses .003455 P on average; seed 20261101 +656 TP/+74 FP,
 P -0.02421. Five of eight completed divergent-turnover cases lose some
 precision. R082b R069 had only two (other conditions) with negative
 condition means. Do not promote the extra pass solely on real-panel F1.
+
+R092b/R094 weighted profiles: best passing .825821 Phy, only a small
+gain over .825588, despite 11467 additional CPU s on QfO. R103-104:
+asymmetric_confident guards reduce but do not eliminate simulation loss
+(mean Phy dP -.000197, worst condition -.00092, vs +.000073 in R069);
+22/29 Phy variants pass real-panel gates including unconstrained peer
+fallback, not enough justification for additional ungapped processing.
+R107b marker placement not promoted on one connected case. R108 meets
+simulation F1 point gate but new Phy calls contributed 37 FP including
+31 in one family. Investigate repeated copy evidence before freezing.

@@ -1,12 +1,19 @@
 {
-  "state": "development_only",
+  "state": "validation_exposed",
   "screen_leaders": {
     "cost_checkpoint": "R069-stable",
     "dual_search": "R077-dual",
     "definitions": "checkpoints.py and AGGREGATES.tsv",
     "additional": "R090-backbone, R090-duplication (require extra group generalization)"
   },
-  "production_candidate": null,
+  "production_candidate": {
+    "status": "opt_in_only",
+    "sha": "bb9626abc005247487c10b4b20af9984a9884d27",
+    "checkpoint": "R090-backbone",
+    "add": [
+      "--family_recovery"
+    ]
+  },
   "app": "e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb",
   "research_parent": "44d8e6f5b29ffd4018b5fb1b822b5ee12ddce004",
   "panel_sha256": "a42b5fcfedfd5ba7d7b9b68aaf58e66b5049d3401496bda7f28007b4e73ba8f7",
@@ -52,10 +59,15 @@
   "caveats": [
     "Development exposures only, joint gate met in replay but below research targets",
     "Check runtime, transfer, partition and pair consistency on actual CLI before confirmation",
-    "Alternative rooting can lose as well as gain TP"
+    "Alternative rooting can lose as well as gain TP",
+    "R108 validation examined, development-exposed. Recheck is new. No final exposures."
   ],
   "additional_large_seeds": [
     73261301,
     73261305
+  ],
+  "recheck_seeds": [
+    73261401,
+    73261405
   ]
 }
