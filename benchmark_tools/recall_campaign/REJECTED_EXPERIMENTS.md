@@ -62,3 +62,13 @@ TF errors. The passing high_supported adds only 1567/1 and 1003/42
 despite new trees. R033c guard verification complete: full midpoint
 mean F1 0.78660, gene minimum variance 0.78046, species midpoint
 0.78645 vs 0.79248. R041 no reason to bypass intact candidates.
+
+R043 five queries/categories: either_matched adds 208 Swiss TP but
+OB precision falls .001296. R056 midpoint:corroborated_split_f50
+increases OB P 2.19 points but removes 911 TP/843 FP, F1 -0.439
+points. R057 maximum passing mean gain 0.034 points; unrestricted
++1346/2139 OB TP/FP. R058 0 of 144 pass despite 2375/0 VGNC and
+1099/65 TF for 50_15_specific. R059 negligible (0.005 points).
+R065/R066: explicit rival veto does not justify added complexity.
+R076 all multi-member k5 is costlier and fails Phy gates; R077 dual
+increases Phy mean by just .055 points vs R069 (extra search cost).

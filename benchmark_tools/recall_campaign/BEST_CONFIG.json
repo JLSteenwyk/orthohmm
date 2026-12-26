@@ -1,8 +1,9 @@
 {
   "state": "development_only",
   "screen_leaders": {
-    "seq": "R040:3:margin_similar:mutual:none",
-    "phy": "R040:3:either_strong:d100g05c15l75:none"
+    "cost_checkpoint": "R069-stable",
+    "dual_search": "R077-dual",
+    "definitions": "checkpoints.py and AGGREGATES.tsv"
   },
   "production_candidate": null,
   "app": "e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb",
@@ -48,8 +49,8 @@
     73261105
   ],
   "caveats": [
-    "No joint Phy rank gain",
-    "Below historical SwissTrees precision",
-    "No transfer, compute or final confirmation yet"
+    "Development exposures only, joint gate met in replay but below research targets",
+    "Check runtime, transfer, partition and pair consistency on actual CLI before confirmation",
+    "Alternative rooting can lose as well as gain TP"
   ]
 }

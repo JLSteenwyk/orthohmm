@@ -54,9 +54,10 @@ def supplement(d,source):
     base=read_extra(d,source)
     if source in ("R025","R052","R053"):
         return base,(1,3)
-    if source!="R042":
+    earlier_run={"R042":"R025","R061":"R053"}.get(source)
+    if not earlier_run:
         raise ValueError("Unrecognized extension")
-    earlier=read_extra(d,"R025")
+    earlier=read_extra(d,earlier_run)
     if np.any(earlier["representative"]>=3) or np.any(base["representative"]<3):
         raise ValueError("Unexpected pilot coverage")
     if np.intersect1d(earlier["x"],base["x"]).size:

@@ -11,6 +11,14 @@ CHECKPOINTS={
                       ("R040","3:either_strong:d100g05c15l75:none")),
     "R040-with-cuts": (("R040","3:margin_similar:mutual:45_unique_peel"),
                        ("R040","3:either_strong:d100g05c15l75:none")),
+    "R060-stable": (("R060","3:margin_similar:mutual:original"),
+                    ("R060","3:average_ordinary_matched:5copy-0-dense:equal")),
+    "R068-stable": (("R068","3:margin_similar:mutual:original"),
+                    ("R068","3:average_ordinary_matched:5copy-0-dense:equal")),
+    "R069-stable": (("R069","3:margin_similar:mutual:original"),
+                    ("R069","3:either_matched:5copy-0-dense:equal")),
+    "R077-dual": (("R077","3:either_many:mutual:original"),
+                  ("R077","3:average_ordinary_matched:5copy-0-dense:equal")),
 }
 
 

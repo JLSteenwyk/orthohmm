@@ -575,3 +575,71 @@ environment; B=campaign, T=trial01, REC as in common.py):
     # With frozen implementation again:
     python screen_sparse.py d R054-d --source R052
     python screen_sparse.py d R055-d --source R053
+
+## 26 December UTC, R056-R079
+
+Complete R034 (70 Seq, 67 Phy). No species tree for divergent
+20261109 and divergent_turnover 20261109/10; those are failures,
+not zero scores. Investigate marker coverage before selection. R049
+development pairing on successes: mean over conditions +.01180
+Phy 3:average_ordinary_matched:original (minimum delta P -.00018);
+3:either_strong +.01041 (min P delta -.00119). Equal-partition
+midpoint alone has mean F1 effect -.00006, worst -.00035, mean
+P effect +.00008. Seq 3:margin_similar +.0176 F1 (min -.00006).
+No new holdouts accessed. R042/43 and R052-55 all complete.
+
+R056-R059 probe alternative duplication checks, satellite votes,
+mutually exclusive RBHs and inheritance separately. Marginal results
+and rejections in *_scores.tsv and REJECTED_EXPERIMENTS.md. R060
+combines disjoint joins of complete uncut candidates, exclusive
+reassembly within shattered groups, and whole alternative rootings
+conditional on exactly equal final partitions. Neither join touches
+a gene in the other. New pairwise calls are only the cross-product
+between disjoint taxa, retaining within-subtree decisions. Replacing
+the rooted gene tree can both add and remove pairs. No-root control,
+and add-only variants included. R060 achieves joint ranks 7.2/5.0
+Seq/Phy; 48 Phy configurations pass frozen and historical precision
+and frozen F1 gates. R068/R069 reduce alphabet for secondary seed
+nomination only. R069-stable improves paired mean F1 to .744445
+Seq and .825588 Phy, ranks 7.2/4.8. Net Phy TP/FP 240/20 OB,
+2443/0 VGNC, 67/-3 Swiss, 1654/66 TF, 761/0 Three. Note for TF
+1736/94 added, 82/28 removed: net P increases, but there are new
+mistakes. R077 dual-seed .826137 Phy, same joint rank, almost
+certainly more expensive. Only AGGREGATES.tsv replaces both methods
+for joint rankings. Single-arm *_screen ranks are conditional.
+R000 acceptance unchanged. No promotion at this point.
+
+R070: sparse production leaders and copy features in app 70ef0c64
+(trial03, unactivated). Early test job 107037 exposed mixed Numba
+array types. Fixed, tests 107039; parity 107040-42 on all inputs,
+including 15,603,249 leader records from 90,687,327 QfO hits.
+R071-R075 failed before scores due to missing group_stats import
+(jobs 107045-59, dependency 107050 canceled before start). Retained
+logs, new IDs with b suffix. Corrected R071b..75b use trial03;
+R072b pending QfO. R063-R067 isolate copy and rival evidence.
+R061/R062 and dependents still underway. Cost rows measure only
+their own step (add upstream costs), not fresh end-to-end claims.
+
+Reproduce in R000 environment (d in ob three qfo, replace labels
+with corresponding iteration, trial03 first for R070-75 only):
+
+    python root_overlap.py d R056-d
+    python satellite_vote.py d R057-d
+    python screen_clades.py d R058-d
+    python inparalog_lift.py d R059-d
+    python joint.py d R060-d
+    python maskpilot.py d R061-d 6 --cap 32 --extend
+    python screen_sparse.py d R062-d --source R061
+    # R063/064: sources R043/R062; R065..067: R043/R026/R062
+    python screen_adaptive.py d R063-d --source R043 --amount 5
+    python screen_competition.py d R065-d --source R043 --amount 5
+    # use amount 3 for R066
+    python joint.py d R068-d --source R054 --limited
+    python joint.py d R069-d --source R055 --limited
+    python check_evidence.py d R070-d
+    # inputs R071b..75b per EXPERIMENTS.tsv
+    python combine_seeds.py d R071b-d R025:012 R042:4
+    # R076..079 sources R071b, R073b, R074b, R075b
+    python joint.py d R076-d --source R071b --limited
+    python dev_report.py
+    python checkpoints.py
