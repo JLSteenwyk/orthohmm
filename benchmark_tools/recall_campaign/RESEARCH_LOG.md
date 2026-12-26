@@ -1709,3 +1709,35 @@ identical scores for prior hits. Test complementarity, then assignment
 under R169 criteria against R135. No new selection on R137, R149-152
 or YGOB. Frozen evaluations continue. 813 GiB free, expected <5 GiB
 for compact nomination metrics and significant hits.
+
+### R185-187, provisional at 04:17 UTC
+
+R185 OB 107387, Three 107388 verified; QfO 107389 underway.
+R186 107390/92/93 (QfO queued). Require retained groups with no
+shared taxon, no disrupted tree sources, no shattered singleton, <=200
+genes in union, one addition per group (no transitive rescue). Evaluate
+36 arms per mode from spaced_bridge.policies, scored **only** on new
+R185 directed hits, retaining primary + R053 competitors in margin
+tests. "dual" requires qualifying votes from at least two query taxa.
+"new" excludes all pairs of groups with prior primary or R053 hits.
+Novel preliminary hits OB 54,567 and Three 121,039 after removing prior
+scores. Strict dual .75 any in Phy: 158/0 additional Three TP/FP,
+0/0 OB. This is incomplete, not a decision or change to R138.
+
+Prospective R187: test all 36 add-ons in both modes on R034 and R102
+development-exposed cases using the R133 counts to check identical
+starting predictions. Unchanged marker failures remain failures. Treat
+dP/dF relative to R135, not to the original pre-recovery control.
+Require non-negative mean precision change on *each* of the development
+and exposed validation panels, no condition-level F1 drop >.005,
+positive net recovered TP on each, no repeated systematic loss,
+in addition to R169 criteria on the real panel. No relaxed gate for
+scarce errors. No predictions on held-out confirmation datasets in
+this arm. Reject if not justified by the combined screens. If warranted,
+use an independent duplication challenge before reopening selection.
+
+    gcc -shared -O3 -fopenmp -fPIC -std=c11 -Wall -Wextra -Werror spaced.c -o $REC/spaced1.so
+    # R138 environment, 6p, 1p and 2p respectively
+    python spaced_search.py DATASET R185-DATASET
+    python screen_spaced.py DATASET R186-DATASET
+    python simulate_spaced.py R187-dev
