@@ -246,3 +246,6 @@ can pass R169 either, but keep as controls within R299.
 R293: even without the W context, C+N loses YGOB pillar precision.
 R294 conditional support does not reverse this. R295 not triggered.
 R300: 5/110 point, 0 advance, even with the preferred inparalog rule.
+R305/306: suppressing joins opposed by split neighborhoods removes
+up to 25 FP with no TP loss in exposed simulations, but no positive
+point-passing result on the real benchmarks. No release.

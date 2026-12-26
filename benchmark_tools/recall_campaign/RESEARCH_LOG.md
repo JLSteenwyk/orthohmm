@@ -3854,3 +3854,55 @@ Effort bound <1 GiB additional.
 
     python copy_mosaic.py R305-exposed
     python screen_mosaic.py d R306-d
+### R289/b and R290/1 lock | 10:33 UTC
+R289 107722/4/5/6 and R289b 107749 pass. Of 165 attempted cases, 131
+strict estimates completed, masking eligible for 11 of the other 34.
+All 11 recovered trees meet .80 (mean .976738; min .846154), as do
+130 counterfactual trees (mean .987219, min .80, seven declines vs
+strict). Do not replace any original success. Of 23 remaining failures
+10 occur in the severe 52-taxon cases.
+
+R290 predeclare two independent stress cohorts: 32 taxa 73262301..10;
+64 taxa 73262401..10. Same R251 turnover rates 20,16, shared history
+within seed, ordinary and divergent conditions. R291: run frozen Seq,
+then frozen Phy as-is. ONLY for existing marker failure, use fixed
+R266 masked-ranking rule (all repeated taxa excluded per family, up
+to 200 markers, at least 2 taxa per marker, minimum cut >=3);
+if insufficient support keep the failure. No rescue via known trees.
+Keep all 40 attempts in successful-run proportions. Report native
+tree splits, rooted clades and paired orthology against Seq for
+strict and rescued cases separately. For rescue require every used
+tree recovers >=.80 of true unrooted splits and no reduction of
+mean precision or F1 vs Seq within each supported size and condition,
+without pooling away failures. A supported stratum requires at least
+one rescue; an empty stratum is unknown. Require coverage gains at
+both sizes to advance beyond a stratum-specific proof of concept.
+Report paired resampling over histories; do not interpret imprecise
+strata as demonstrating noninferiority. This is a stress evaluation,
+not new R138 confirmation or a proposed change to the frozen release.
+No tuning of rules or replacements of difficult cases. Estimate
+<8 GiB total relative to ~704 GiB free.
+
+    python marker_panel.py {32,64}
+### R290/R303-7 | 10:37 UTC
+R290 107779/80 independent simulation. R303-p0 readback independently
+verified; R304 107784 queued afterok all. R305 107773 same 105
+attempted cases, 98 completed. H and D outside-opposition any-veto
+rules detect different false merges: remove 9 or 16 FP and 0 TP.
+Union flags 25/35 false additions with zero correct loss (2 joins).
+R306 107774..6: fails transfer. U_complement_any undoes 4 false
+TreeFam-A but 52 true TreeFam-A, 128 OB, 96 Three and 3 VGNC. Even
+U_complement_half loses 22 Three and 3 TreeFam-A for 0 FP.
+Of 18 rules 5 clear the point gate with ZERO improvement; no default.
+R307 first bound exchanging partners with neighboring families. Permit
+removing every erroneous call in an any-veto without losing a single
+correct relationship. Also grant every previously missed eligible
+relationship between the affected component and any of its observed
+outside groups (no disjointness, direction, copy number, occupancy or
+one-to-one constraints). Also compute the looser anywhere bound.
+Either score is only an optimistic ceiling, not a proposal. If even
+the observed-neighbor ceiling cannot clear R169, do not implement a
+swap for these veto channels. <0.1 GiB, no new search.
+307 tests pass under frozen01. R307 jobs 107785..7 after queue.
+    python mosaic_capacity.py d R307-d
+    python fragment_report.py R304-dev R302_SHA  # e5c environment

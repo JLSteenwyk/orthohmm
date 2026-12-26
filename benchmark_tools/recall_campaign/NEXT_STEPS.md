@@ -33,3 +33,6 @@ positive, R295 skipped. R299 corrected 107761..3; R300 rejected.
 R301 and R302 complete. R303 p0..3 107765..8 terminal censoring.
 R304 implement after readbacks. R305..7 diagnosis and transfer.
 R289b afterok 107749. No new release. Monitor R139, R143, R179.
+R289/b pass. R290 107779/80 generates marker32,marker64. R291
+implement stress conditional rescue. R304 107784 afterok. R305/306
+rejected; R307 capacity. Watch R139, R143, R179A, R281/6, R298/9.
