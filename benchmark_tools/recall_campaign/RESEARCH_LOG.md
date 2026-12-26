@@ -1395,3 +1395,31 @@ both conditions, >.005 mean F1 loss in either, or insufficient evidence
 of generalization. No relaxed rules, no reselection on R149-152 or
 YGOB. 846 GiB free; expect <10 GiB for these 20 small cases. Preserve
 native simulations, commands, evidence, outputs and truth.
+
+### R172-R175 verification progress, 03:30 UTC
+
+R172 job 107354, stress_panel.py with the R147 generator environment.
+Verified 20/20, 10 identical-history tests. Only the two turnover
+conditions from the variable-length template are executed here.
+Manifest 780dc5c1119177d07cfdfa883a8619766bad604a5e333481de24fa4fe792f155.
+R173 jobs 107355-358: simulate production calls, verify pair counts then
+recompute R170 contrasts only; no change to candidate data. Use
+R138 package first in PYTHONPATH, OMP and Numba 4, BLAS 1, four CPU cores:
+
+    python stress_cli.py INDEX 4d9bc740c489b0c6fcc221acd80319dcbf290f0543e3d1f96c3d73e8397b5030
+    # INDEX = 0,1,2,3. Then run R174:
+    python stress_report.py
+
+R153: official controls agree to 1e-14 across all three QfO P/R/F1
+endpoints for 9,003,271 canonical Seq predictions and zero mapping loss.
+GO .47239837, EC .93163479 and FAS .778216995 on scored subsets, not
+three additional F1 endpoints. Native assessments are serialized; do
+not claim finer precision than written by each scorer.
+R154 107298 and R155 107299 candidate assessments. R175 jobs 107359
+and 107360 afterok, R000 environment, functional_contrast.py seq
+and phy. Bind each raw GO/EC/FAS recorded pair to the FULL sets that
+both methods submitted. Distinguish retained and prediction-specific
+pairs from shared sampled pairs. Require R159/R160 fresh CLI identity
+via functional_contrast.py link before interpreting candidate scores.
+No assumption of pair independence. Control Phy from qcan23-98155,
+bound to qcanread23-98170, native checksums and R002.
