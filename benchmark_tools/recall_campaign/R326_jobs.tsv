@@ -1,0 +1,4 @@
+run	dataset	job	job_wall_s	job_cpu_s	job_max_process_kib
+R326	unit	107933	248.87	269.68	536260
+R326	integration	107934	289.42	896.44	403148
+R326	nojit	107935	51.40	52.89	252332

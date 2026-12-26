@@ -4379,3 +4379,76 @@ and the unexecuted optional CUDA binary. Follow R138 build instructions.
     python cold_recovery.py ob4 R322-ob4
     python gather_compare.py R323-ob4
     python check_missing.py d R327-d
+
+### R325-8 | 11:58 UTC
+
+R325 107949. ANH gains .001979642 with nonnegative dP,R,F1 on
+three QfO tests. This is below .002. Unguarded ANT .002825180,
+but T already failed transfer. Reject, no confirmation for either.
+R326 107933..5: 2631 unit (2 skips), 24 integration and 147
+JIT-disabled passes, combined unit+integration 6652/7503 statements,
+6917 with JIT disabled. R327 OB, Three readback complete. Independently
+verified raw R325 outcomes by union of native and candidate pairs.
+
+R328 prospective. R320 inside current groups, TreeFam-A 667
+bilateral, 486 independent one-to-one optimal. Test units of copies
+within a species sharing identical, nonempty native partner sets
+across the same resolved species split. Crucially, this is NOT
+R269 path transitivity or R194 alignment agreement. Collapse only
+same-root same-taxon copies at a given split, use a separate slot
+for each partner taxon and require vacant slots. Recompute assignment
+using the R321 margin test with maximum or copy-balanced directional
+HMM evidence. Expand identified slot pairs; label direct hits,
+support in third species and older pre-split tracks; retain the
+original copy-level control. No change to root groups. Determine
+whether extra exposure warrants R329. No use of annotations in
+generation. Estimate <1 GiB new files (601 GiB free), 16 GiB RAM.
+R328 107962, no benchmark outcomes accessed. 402344 bilateral
+unique internal proposals, 329652 class pairs; 48223 multi-copy
+class pairs with a preferred matching in one or both models.
+337805 distinct potential calls including 86956 with less than
+bilateral HMM support. R329 prospective: max/balanced x exclusion
+0+, .05, .15 x require every voted class to have one/two witness
+taxa (singleton members unaffected) x accept bilateral only/also
+inheritance x all/one reciprocal anchor/outgroup/anchor and
+outgroup (opposing pre-split evidence vetoes outgroup support
+at block level). Score 96 total, plus direct/inherited diagnostic.
+Cross-check explicit sets for controls and advances. R169 plus
+nonnegative dR required separately for each endpoint. Unchanged
+membership. Marginal contribution to 5-test macro mean; not using
+a QfO-only rank. Verify tests for absent evidence, missing sibling
+scores, unresolved cuts, relabeling and abstention.
+
+    python internal_transfer.py qfo R325-qfo
+    python copy_slots.py qfo R328-qfo
+    python copy_screen.py qfo R329-qfo
+
+### R316b, R326/327 and R329 | 12:05 UTC
+
+R316b 107916 (10 seeds, 20 histories), registered results:
+turnover dP +.016299/dR -.000202/dF1 +.011721. dR 95% paired
+interval [-.001851,+.001513], point rule fails, not evidence that
+the mean is strictly negative. Four recall losses and two wins, worst
+-.005411. Split alone vs bridge mean dR -.001416, 4 declines,
+no increases, 1353 TP lost in return for 36642 FP removed. Divergent
+turnover dP +.014145/dR +.030717/dF1 +.040830; no declines; one
+split removes 176 FP, zero TP. No selection against these data,
+do not start R317. Conditional R317 script retained and gate tested.
+
+R326 and R327 source checks passed, published application commit
+c2672a68c50b7d07add0b1c81f9e129ab24c950d. Matched secondary
+candidate totals across all three proteome sets; each emitted score
+checked, novel hit arrays bit-identical, no inferred claim of
+all intermediate candidate identities from totals. 18865927 tested,
+748755 significant (609972 novel). Only isolated timing in R323,
+not attributing that gain to frozen R138. R326_jobs GNU time parse
+from logs; R326_tests JUnit elapsed excludes driver overhead.
+
+    python gather_audit.py
+
+R329 107966. The union of 250849 direct class calls yields
+VGNC +185/3, SwissTrees +6/7, TreeFam-A +518/102 TP/FP. 86956
+additional non-bilateral yield +0/0, +1/0, +56/16. 0/96 protect
+all native points. Even the largest dMean +.002442 loses SwissTrees
+precision .005677 and F1 .001330. No deployment. 349 research tests
+passed in frozen01. Timing A05 running, marker transfer 6/8 shards.

@@ -58,3 +58,9 @@ R319 reject. R320/321/324 done; next R325. R322/3 view winner:
 R326 tests 107933..5, R327 exact applications 107938..40. Do not
 commit app until validated. R316 107908/9 then 107914/5; audit
 107916. R291b 107822 afterok all shards. R313 Seq paths running.
+R325 no advance. R326 coverage verified. R328 assignment of
+split-specific local copy classes next. R316b gate before R317.
+12:05 UTC. R316b failed ordinary turnover recall, no R317.
+R325 and R329 rejected. c2672a68 gathered scores R326+7 verified;
+not part of R138 or R179. Monitor 107881,107882 R313; R291b 107822;
+R179A05 (R179B,C pending decision on controls by time budget).

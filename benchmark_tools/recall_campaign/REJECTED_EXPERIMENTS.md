@@ -263,3 +263,10 @@ R324: 11/192 QfO point, zero substantive. No external root
 change protected P/R/F1. Keep only A for a conditional interaction.
 R323: simplified Numba loop exact but higher median cold gather than
 memoryview and no consistent warm advantage.
+R325 ANH +.001979642 <.002, unguarded ANT invalid. No promotion.
+R316b: 20/20 complete. R314 bridge_complete achieves mean dF1
++.02628, but ordinary turnover dR -.000202; the split cancels
+the bridge's gains here, despite higher precision. Do not proceed
+to R317 or select using the additional transfer data.
+R329: 0/96 protected, many-to-many matching does not support the
+assumption of equal accuracy for co-orthologs with common partners.
