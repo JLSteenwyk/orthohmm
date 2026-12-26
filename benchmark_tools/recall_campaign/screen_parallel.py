@@ -15,7 +15,7 @@ from screen_islands import controls
 from stress_cli import validate
 
 
-def run(d,dest):
+def run(d,dest,method=lv):
     validate()
     dest.mkdir()
     clock={}
@@ -32,7 +32,8 @@ def run(d,dest):
             for index in ("parallel_","triangle_","repeated_triangle_"):
                 graph=index+margin
                 comp=cache(d,"R201",graph)["components"]
-                for label,after,num in lv.plans(g,d.sp,h,comp):
+                args=() if method is lv else (prior["x"],prior["y"],prior["gap"])
+                for label,after,num in method.plans(g,d.sp,h,comp,*args):
                     counts=group_stats(after,d.sp)
                     for r,b,o in zip(d.refs,original,current):
                         outcome=Outcome(r,groups=after)
@@ -46,7 +47,7 @@ def run(d,dest):
                 print(graph,len(rows),flush=True)
     table(dest/"scores.tsv",rows)
     write(dest/"verified.json",dict(dataset=d.name,job=os.environ["SLURM_JOB_ID"],clock=clock,
-          source=digest(__file__),method=digest(lv.__file__),files={p.name:digest(p) for p in dest.iterdir()}))
+          source=digest(__file__),method=digest(method.__file__),files={p.name:digest(p) for p in dest.iterdir()}))
 
 
 if __name__=="__main__":

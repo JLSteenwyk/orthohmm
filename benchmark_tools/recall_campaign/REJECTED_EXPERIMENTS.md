@@ -156,3 +156,10 @@ challenge, but fails the prospectively specified YGOB transfer guard
 R202 complete copy placement: 70 QfO parents split, no observed TP
 loss but mean gain .000845 < .002; unknown effects on unlabelled
 relationships. No promotion.
+
+R203 residual consensus trades known true calls for more effective
+precision gains. None eligible without true call losses.
+
+R205b: adding only uniquely placed, quartet- and distance-supported
+cases can improve means by .001056, below the .002 threshold. Rate
+and placement alone add 204 TreeFam-A and 3 VGNC false pairs.

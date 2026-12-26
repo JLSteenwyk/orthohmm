@@ -1,0 +1,7 @@
+dataset	evidence	pairs	positive	exactly_two
+qfo	binary	908203	908152	369807
+qfo	both	908203	605577	280806
+qfo	placed	908203	211806	68584
+qfo	partial	908203	117579	50338
+qfo	recent	908203	18113	5558
+qfo	assignment	908203	58837	26605

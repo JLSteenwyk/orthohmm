@@ -2106,3 +2106,77 @@ unanimous, majority, opposing-vote veto and taxon-coverage rules, both
 on shared and all anchored target taxa. Do not use paths through
 anchored members, or force a split for unplaced components. Identical
 R202 criteria; no additional search. <100 MiB.
+
+### R203 and R204-205 registration (05:12 UTC)
+
+R203 107432-34. Reproduce as R202 replacing screen_parallel.py
+with screen_residual.py. Of 120 rules, 115 pass point gates but
+44 avoid known TP loss. Highest F gains .003502 mean, at 9 Swiss
+and 11 TF true calls lost. Best avoiding loss +.000865. Reject.
+
+R204: in a duplication event with just one taxon on both daughters,
+does the inferred species split agree if one side loses its offending
+copy? Do sister copies align more closely than either does to a third
+taxon? Do the aligned copies prefer the child predicted by the
+species tree? Assess actual R138 reconciliations on the R002 QfO
+trees using R122 and R119 for cross-checks, inside unchanged root
+groups only. R205: add calls if sequence and species
+evidence suggest a misplaced in-paralog. Whole event, exclude those
+involving repeated taxa, or pairs supported by R119 quartet, R170
+rate-adjustment or independent R123 HMM information. Keep calls within
+each R135 group; no membership change. No tuning on earlier stress or
+confirmation data. Check unchanged R169 requirements, development
+simulation and new turnover stress if warranted. Reuse existing MAFFT,
+no new search. <500 MiB needed, >780 GiB free.
+
+R204 107435 failed before any scoring (GNU OpenMP initialized by
+set_num_threads before fork). 107436 afterok canceled. Use R204b
+107437; initialize the single alignment thread inside each worker.
+R205b 107438 depends on successful evidence/coverage check.
+
+### Placement replay, R204b and R205b (05:19 UTC)
+
+107437 recovered all 908,203 R122 one-overlap rejected pairs in 13,277
+families, verified alignment hashes. 211,806 have a unique species split
+after assigning the shared taxon to one daughter; 58,837 also have
+positive agreement in nonempty children. 107438: 100/150 rules preserve
+point gates; none reach +.002 with gates. split_rate mean +.003335,
+VGNC +42/3 and TF +267/204. split_clear_rate +.001056, VGNC +30/0,
+Swiss +2/0, TF +42/1. Negative result. These are pair-only changes:
+no effects on OB/Three membership, no claim of transfer. Run in R138
+environment, 8 workers (first script), then one:
+
+    python misplaced.py qfo R204b-qfo
+    python other_reports.py R204b counts --datasets qfo
+    python screen_misplaced.py qfo R205b-qfo
+    python followup.py R205b --pairs-only
+
+R179 timing_statistics.py prepared: do not mix archival and fresh
+controls. Report medians and MAD (undefined at n=1), both ratio
+directions on historical medians labeled unpaired. Only complete
+contemporary pairs inform within-block overhead, not pooled ratios
+across sizes. After each audit, compare 12-proteome outputs to 8-core
+confirmation. 147 local tests.
+
+### R206-208 prospective: learn confidence from ordinary trees
+
+Use the software's *own* inferred decisions as a weak source of
+supervision without reference labels. The inference problem is
+whether the taxon-specific HMM score neighborhood predicts confident
+relationships inside large families that refinement had broken into
+singleton candidates. Preserve R138 all prior pair/group assignments.
+At least one directed leader, same pre-refinement parent. Train only
+using multi-copy, actually reconciled candidate families; exclude
+any parent contributing isolated targets. No identifiers as model
+features. Partition teacher by whole pre-refinement parent for held-out
+teacher agreement. Exposed QfO/OB/Three reference labels enter only in
+the downstream scoring code, never the fit, and must not be used to
+calibrate probabilities. Compare fixed confidence thresholds and
+family/domain shift; expose label quality and out-of-distribution risk.
+Use fixed-seed CPU histogram boosting in research only. No change to
+dependencies of public software. No claim predicted scores are calibrated
+probabilities on a new species. R206 evidence; R207 teacher transfer;
+R208 all groups and native pairs under precision gates. Preserve R169
+criteria, only attempt simulation after opportunity. R201 upstream,
+R135 responses, same settings on all three data sets. 790 GiB free;
+estimate <3 GiB additional feature and prediction arrays.
