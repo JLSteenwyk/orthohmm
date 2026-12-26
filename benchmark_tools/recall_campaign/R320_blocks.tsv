@@ -1,0 +1,11 @@
+dataset	scope	kind	blocks	edges	maximum
+qfo	inside	all	222717	517847	822
+qfo	inside	single	133221	133221	1
+qfo	inside	small	87445	309908	16
+qfo	inside	medium	2033	67175	255
+qfo	inside	large	18	7543	822
+qfo	pre	all	479542	7887868	37765
+qfo	pre	single	207767	207767	1
+qfo	pre	small	220033	1054755	16
+qfo	pre	medium	48553	2512507	256
+qfo	pre	large	3189	4112839	37765

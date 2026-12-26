@@ -4227,3 +4227,155 @@ this to 9/2, 12/0, 67/6: no direct safe veto. R319 assess locked
 two and one node, each side paired (include repair-only and
 veto-only), full and partial opposition. Tally an explicit perfect
 screen ceiling retaining every TP. No production changes.
+### R319 decision; R320 prospective | 11:34 UTC
+
+107891: 44 fixed rules over QfO. Only strong_2_free_retain
+preserves P/R/F1 on each, +.0000041 contribution holding nonpair
+scores unchanged. Best unconstrained unique_1_both_retain would give
++.002553, min dP -.003887, min dF1 -.001411. Even the impossible
+error-free membership-unconstrained union of eligible TP and FP
+actions at a single setting would yield only +.0030444. No advance.
+
+    python track_decisions.py qfo R319-qfo
+    python other_reports.py R319 scores summary --datasets qfo
+
+R320 opportunity: previous R080/081 used mutual greedy bottom-up
+matches, R167/168 bounded entire orthogroup placement, R318 reciprocal
+leaders only. Ask how much joint one-to-one allocation of individual
+copies in a pair of species could achieve when retaining incumbent
+orthologs. Do not presume there should be only one copy per taxon.
+Restrict new calls to free gene / partner-taxon slots, not genes
+with no assignments at all. Measure the loss due to this restriction.
+Within the same R135 root, within the original pre-refinement parent
+but isolated in R135, or elsewhere in that original parent, quantify
+for each QfO endpoint an upper limit from oracle matches. Count missed
+truth with evidence from one vs both directions vs mutually unique
+leaders, retain exact denominators. Match independently per reference
+family if needed; never use the oracle to construct actual predictions.
+Measure block size and coverage before specifying an actual assignment
+rule; no use of labels to identify or score candidate families.
+Conditional R321..: if a combined upper bound exceeds .002, compare
+a joint HMM score assignment with runner-up computed by forbidding
+each selected edge and resolving the entire assignment vs a single
+local winner. Require R169 plus no native recall regression, species-
+split and membership coherence and separate real transfer. ~610 GiB
+free, reserve <1 GiB evidence for this bound.
+### R316ar target, R320 limits, R321..4 prospective | 11:38 UTC
+
+107869 verified 20 cases. 40-taxon target SHA256
+e170b496a85687566a8f02e0bb024159b298e8c14ce6dda0fd285ad0391f995b.
+R316 107908/9 then 107914/15; R316b 107916 afterok all four
+(scheduler dependency corrected while pending). No scoring until
+a full shard. R143 nearing end; R179A05 in progress.
+
+R320 107901: 949 VGNC slots both endpoints free out of 1239 within
+root or parent, 855 direct offers, all 855 simultaneously possible,
+only 555 unique reciprocal. TF 9954/12152 vacant, 5623 directed,
+2297 possible vs 1250 via reciprocal. SwissTrees 20/163 vacant, 13
+direct, 10 possible. Mean F1 ceiling contribution +.013158 with
+error-free assignment, +.012464 requiring two directions, +.007680
+requiring reciprocal winners. No breach of current native calls.
+Other datasets held unchanged. Important: even perfect performance
+here cannot reach .85.
+
+    python allocation_bound.py qfo R320-qfo
+    python other_reports.py R320 limits blocks --datasets qfo
+
+R321: label-blind joint allocation by species-pair slots in the
+entire feasible graph, not independent per input family. Keep
+all incumbent calls. Compare geometric mean of positive bilateral
+length-normalized HMM scores vs geometric mean of each direction's
+fraction of the best eligible HMM hit (including occupied slots in
+the denominators). Partition the assignment graph into connected
+components of competing slots. Optional unmatched vertices (zero
+weight); no extrapolation to uninformed genes. Abstain when a
+connected side contains >128 genes. Compute alternative solutions
+forbidding individual edges, require positive loss above numerical
+noise. Verify small examples against enumeration. R324 evaluation:
+compare all positive margins, >=.05, >=.15 and >=.30 relative
+to edge weight. All, strong two-sided local leader coverage
+(each direction >=.85), reciprocal, and reciprocal with >=5% gap;
+each with and without thread of a shared R318 outgroup node (no
+opposing track). Diagnostic within-root / free / all scopes. Do not
+post-select edges from a different assignment or reassign prior
+slots. Compare independently to Phy controls. Require no P/R/F1
+loss per QfO endpoint before considering whole membership recovery;
+do not report complete rank from this native-only comparison.
+Storage <2 GiB new, RAM <28 GiB.
+
+R322/3: efficiency investigation independent of R321. First pair of
+4-species timings, prior / R138: 104.156 / 118.786 s Seq (+14.0%),
+1231.149 / 1385.914 s Phy (+12.6%). CPU +2.93% and -1.81%.
+Phy tree phase +163.4 s elapsed **despite** less CPU. Additional
+missing-taxon search +13.046 Seq, +14.662 Phy, downstream family
+recovery .432/.453 s. Distinguish cold JIT from repeated costs on
+the same original Seq checkpoint. Profile representative gather,
+target index, nominations and score (including calibration) by stage.
+No additional concurrent 32-core timing panels; small-core developer
+measurements not substitutes for the requested resource-matched panel.
+Exact improvements only, do not disturb the frozen R138 test.
+### Scientific confirmation complete, 11:50 UTC
+
+R143 107317 8-core accuracy-only 19377.577304 s; R160 107322:
+18,458 gene trees, 1,371,003 native pairs, 148,136 orthogroups,
+101,469 singleton groups (counted directly). 6361 TP, 991 FN, no
+scored FP. R222 read every CLI execution and verified all 8 outcomes
+and cross-mode identities of proteomes, search and graph on all four
+datasets. R159 and R160 now complete. R175 confirmed QfO submission
+bytes and functional projections. These validate the candidate,
+not the attribution of individual rules. Transfer is mixed; in
+particular YGOB Phy precision did not meet strict non-decrease. No
+change of default. R179 timing remains pending and limits claims.
+R138 settings at 4b585005 (BEST_CONFIG.json before this status update).
+Fresh scientific checks and the production build remain pinned to R138.
+The reporting correction in b7f43073 is not in this freeze; use the
+direct counts in R222 instead of cli_singletons in R138 telemetry.
+
+    python confirmation_ledger.py
+
+### R321 / R324 and R325 prospective
+
+R321 107927: 7,947,536 directed-supported distinct pairs,
+5,589,499 bilateral, 456246 components, 359 skipped large blocks
+(1200891 edges). Of 837187 relative assignments with nonzero gap
+410574 not mutually unique. R324 107929: 11/192 protect all three
+P/R/F1, all within-group. Unfiltered relative +.007154 conditional
+contribution, 535/26 VGNC, 7/6 Swiss, 1636/548 TreeFam-A added
+TP/FP. dP -.001131/-.010329/-.018807. Best protected relative
+.05 reciprocal outgroup inside adds 58006 pairs incl 113/0, 0/0,
+195/8, +.001291 on the five-endpoint mean. No qualification alone.
+
+    python slot_assignment.py qfo R321-qfo
+    python slot_screen.py qfo R324-qfo
+
+R325: A is that single locked protected within-group proposal. N
+native_control_separate from R270 (taxon-disjoint native paths,
+not the rejected I). T is R210 which had transfer harm; only a control
+and source for a stricter H guard requiring one unopposed reciprocal
+outgroup anchor above the focal speciation. Compare A x N x (off,T,H);
+retain only A+N+H for mechanistic transfer if +.002 with no P/R/F1
+loss. Original root groups invariant; no borrowing gains from W/M/C.
+Validate all three singletons vs original tests. R138 remains frozen.
+
+### R322/323 exact incremental cost and R326-7 tests
+
+107923 4 CPUs 15.44 s including first Numba use; 6.17/4.91 thereafter.
+Gather 6.986 s first vs .047/.048. R323 107928 fresh caches and
+processes, primary JIT system initialization via one primary kernel,
+one 3x3 Latin square. Each child runs cold plus 2 warm searches.
+Identical R322 fingerprint across 27 repetitions (representative IDs,
+masks, candidate arrays, significant hit IDs and normalized scores).
+Cold median search 12.080 original, 6.837 memoryview, 7.123 JIT
+element loop. Gather stage 5.504/.046/.724 s. Warm memoryview
+.025-.059 s, original .020-.041 s. Tiny warm cost possible. Prefer
+memoryview copying into one contiguous owned buffer, no compiles and
+no list of slices. No claims about total runtime. R326 107933..5
+unit/integration/NOJIT of native gather01. R327 107938..40 check
+real secondary hit and score equality to R053. No changes to the
+frozen candidate; standalone acceleration only, not in R179.
+App base 777e13cb; gather01 isolated build differs in secondary.py
+and the unexecuted optional CUDA binary. Follow R138 build instructions.
+
+    python cold_recovery.py ob4 R322-ob4
+    python gather_compare.py R323-ob4
+    python check_missing.py d R327-d

@@ -1,5 +1,5 @@
 {
-  "state": "frozen_confirmation_running",
+  "state": "scientific_identity_verified_timing_running",
   "screen_leaders": {
     "cost_checkpoint": "R069-stable",
     "dual_search": "R077-dual",
@@ -16,7 +16,11 @@
     "recheck_sha256": "86ef162932d9c00e136d21e39b1608f135e0c6f4ef717e0c5351fd63182d9c4b",
     "freeze_sha256": "912df5cb4d4bf34f69f21016811f998a4ee51a1a4e03629fa8c0c4539b4de204",
     "freeze_protocol": "31c3aa128a56f9acc4f6bc96156f9b958326f494",
-    "reserved_simulations": "R150 (70 case pairs per mode); R152 (10 per mode)"
+    "reserved_simulations": "R150 (70 case pairs per mode); R152 (10 per mode)",
+    "independent_scientific_identity": "R222_ledger.tsv (all 8 CLI cases)",
+    "transfer_limits": "YGOB Phy P -0.000684; investigate small simulation losses. No default change.",
+    "timing": "R179_plan.tsv; record actual replicates and concurrent usage separately.",
+    "previous_settings_sha256": "b07cbac60b7b3a87600f868ccd07e4130bd5e8cef214deb9ad4bf88182cc0b64"
   },
   "app": "e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb",
   "research_parent": "44d8e6f5b29ffd4018b5fb1b822b5ee12ddce004",

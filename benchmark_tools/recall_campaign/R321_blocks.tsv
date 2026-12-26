@@ -1,0 +1,3 @@
+dataset	model	components	single	oversized_blocks	oversized_edges	max_edges	admitted	bilateral	identified	nonreciprocal	strong
+qfo	geometric	456246	221632	359	1200891	17466	7947536	5589499	829116	405010	447251
+qfo	relative	456246	221632	359	1200891	17466	7947536	5589499	837187	410574	419070

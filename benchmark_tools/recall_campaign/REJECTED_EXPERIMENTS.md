@@ -257,3 +257,9 @@ R286: nested branch placements supported by re-estimating actual
 trees still lose precision and mean F1 in all twelve policies.
 R312 Phy: no terminal rescue meeting +.02 affected recall and
 nonnegative precision in all four conditions. Do not transfer.
+R319: 1/44 protects the three QfO P/R/F1 triples, contribution
++.0000041. Other outgroup track strategies lose precision or recall.
+R324: 11/192 QfO point, zero substantive. No external root
+change protected P/R/F1. Keep only A for a conditional interaction.
+R323: simplified Numba loop exact but higher median cold gather than
+memoryview and no consistent warm advantage.

@@ -1,0 +1,9 @@
+experiment	dataset	mode	scope	job	cpus	audit	audit_job	cli_wall_s	cli_cpu_s	cli_peak_tree_rss	rss	free_at_start	load1	wall_s	cpu_s	peak_rss_bytes	peak_anon_bytes	utilization	task_memory_peak_bytes	other_busy_cores	busy_siblings
+R139	qfo	phy	matched	107284	32	R160	107323	30274.955397	407934.06642499997	17574518784	sampled_sum_of_linux_proc_tree_rss	925499105280	218.27490234375	30282.201263293624	407989.80304451403	16795357184	12393009152	0.4210288820910621	16489807872	165.90488945202185	27.947829169699464
+R140	ygob	phy	accuracy_only	107294	8	R158	107307	3950.747983	14194.797722	3297554432	sampled_sum_of_linux_proc_tree_rss	915722162176	213.01953125	NA	NA	NA	NA	NA	NA	NA	NA
+R141	ygob	seq	accuracy_only	107297	8	R158	107307	491.087101	2133.515507	893644800	sampled_sum_of_linux_proc_tree_rss	879380942848	255.7216796875	NA	NA	NA	NA	NA	NA	NA	NA
+R142	ob	phy	accuracy_only	107315	8	R160	107321	13158.639488	67013.999473	4590067712	sampled_sum_of_linux_proc_tree_rss	870636208128	269.59033203125	NA	NA	NA	NA	NA	NA	NA	NA
+R143	three	phy	accuracy_only	107317	8	R160	107322	19377.577304	83565.04753	5672112128	sampled_sum_of_linux_proc_tree_rss	833246330880	251.78125	NA	NA	NA	NA	NA	NA	NA	NA
+R144	qfo	seq	accuracy_only	107313	12	R159	107320	27263.002465	154729.272054	12096987136	sampled_sum_of_linux_proc_tree_rss	910286798848	241.59521484375	NA	NA	NA	NA	NA	NA	NA	NA
+R145	ob	seq	accuracy_only	107314	8	R159	107318	1971.072031	8229.025357	3474079744	sampled_sum_of_linux_proc_tree_rss	877431885824	303.154296875	NA	NA	NA	NA	NA	NA	NA	NA
+R146	three	seq	accuracy_only	107316	8	R159	107319	3553.530913	17756.076908	3736719360	sampled_sum_of_linux_proc_tree_rss	846549323776	195.78857421875	NA	NA	NA	NA	NA	NA	NA	NA

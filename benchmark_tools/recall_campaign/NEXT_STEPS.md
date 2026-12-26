@@ -53,3 +53,8 @@ R318 107885. R316a generation failed path, R316ar 107869 new
 copy40 directory same seeds; R316p checks done. When verified run
 R316 four shards, R316b, conditional R317. Watch 107317, 107322,
 R291b 107822 and R179A serial timings. No production change.
+R222 8/8 identity passed. R179A05 now; continue serial timings.
+R319 reject. R320/321/324 done; next R325. R322/3 view winner:
+R326 tests 107933..5, R327 exact applications 107938..40. Do not
+commit app until validated. R316 107908/9 then 107914/5; audit
+107916. R291b 107822 afterok all shards. R313 Seq paths running.
