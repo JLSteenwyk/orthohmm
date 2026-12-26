@@ -367,3 +367,11 @@ detections; 64 vs 192 R473 41,199 QfO discordant, no labelled change.
 R470/471: no Phy passes both sets of gates; best admitted Seq fails
 R472 with dP -.00011448 in 40-taxon turnover. Do not switch to
 another threshold or test on YGOB. Two joins cause all 878 FP.
+R476 AN+guard: 5 plus the ANB unguarded exceed +.002; none
+transfer to R477b. 14 errors in A, 8 in B. Standalone R477
+import failure before outcomes; fixed the marker module order.
+R479/480: maximum +.001932; no activation on any exposed development
+case. Standalone native fails TF-A precision. No qualification.
+R481: no justification for a three-tree ensemble, even diagnostically.
+The same 56 added VGNC false positives survive pair and event replication.
+Highest protected conditional gain .001110 requires expensive IQ-TREE.

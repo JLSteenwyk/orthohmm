@@ -6873,3 +6873,121 @@ all nonempty subsystems must independently protect P/R/F1 vs R135.
 R477 exposed 105 histories, working only on all 98 successful pairs;
 require active recovery in both stages, all condition-average P/R/F
 changes nonnegative. Do not reselect on transfer. Estimate <1 GiB.
+
+### 18:40 UTC. Internal guards and a different path geometry
+
+R476 108818: 29/29 point-preserving, five new AN+guard variants
+clear .002, plus unguarded failure control ANB. Standalone R477
+108819 import collision: speed helpers preceded recall marker_topology.
+Load contrast_standard first (tested). R477b 108820 unchanged
+R449 baseline on 98 valid cases (seven pre-existing guide abstentions).
+A 34 TP and 14 FP, with 12 FP in 20% missing cases. B 63/8 as
+expected. N inactive. Zero combinations pass. Do not proceed on
+the basis of positive pooled results. Reproduce via:
+
+    python internal_consensus.py qfo R476-qfo
+    python -c 'import followup; followup.report("R476",["qfo"])'
+    python internal_standard.py R477b-dev
+    python internal_readback.py
+
+R478 hypothesis. At the species LCA U of A and B, if C is
+strictly inside A's daughter and an inferred *native* ortholog
+of both A and B, C and A can represent one lineage at U. Different
+from R269's three existing edges crossing the *same* cut and
+R235 HMM leadership. This is not unconditional transitivity:
+a duplication, discordant gene tree, wrong guide or reconciliation
+can break it. Exclude outgroups and unresolved child relations.
+Count distinct nested ancestor depths on either side. Test
+unanimity against every eligible within-side ortholog, current
+assignment to alternative copies on a missing edge, independent
+support, spare partner slots, and corroborating HMM preferences.
+Measure raw and best-case reach first, using R135. Never change
+membership; primary masked gains conditional on that. If perfect
+filtering cannot reach .002 assess only complementarity. Same
+R169 and R477 guards. Scratch budget 1 GiB of 489 GiB free.
+
+### 18:43 UTC. R478 opportunities / R479..480 protocol
+
+R478 original 108821 uses the full 155 x 155 LCA matrix with
+index range 0..154. A compact leaf-only test fixture can have
+larger internal IDs than its side length. Size the depth ledger
+by maximum ID and reject malformed shapes and ranges; R478b
+108822 reruns the full QfO with these checks. Require exact array
+identity. Verify 60 independent randomized five-leaf graphs.
+573,829 extra calls with any witness, 43/2, 15/46, 562/54 TP/FP
+for VGNC, SwissTrees, TreeFam-A. Multiple distinct splits yield
+0/0,15/0,319/2 respectively. This is conditional pair recovery.
+R479: from broad to selective, compare two distinct supporting
+splits vs one from each side vs two with no strong competing HMM
+leader. Single-split supplements: no occupied competing assignment
+for any missing witness edge, abstain on strong HMM rivals,
+optional strict direct HMM lead(s), empty target slots, majority or
+unanimous support. Include no-HMM controls for comparison. No change
+to memberships, tie resolution, sources or previous native calls.
+R480 same code on the 105 exposed cases, record all attempts and
+verify R449 IDs. As for R477, require nonnegative mean dP/R/F per
+stage and condition, evidence of activity for both stages. Compare
+supplement alone as well as combined so the core cannot mask losses.
+For any pass of R169/R477 and protected components, choose highest
+real gain (tie lower number of calls then lexical). Require stronger
+tests before any use; no selection using transfer data.
+
+### R479..480 18:48 UTC; R481 protocol
+
+R478b equals R478 on every array. R479 108823: 74/83 pass the
+real point gates, 0 substantive. Even repeated+native, +.001932,
+would create 342317 extra calls for 34/0 VGNC, 15/0 SwissTrees
+and 388/12 TreeFam-A TP/FP. The standalone single-split native rule
+fails precision. R480 108824: not one addition in any development
+case. At most one addition in the validation cases. Thus this cannot
+be defended by the absence of observed simulation losses.
+All combinations evaluated; no new transfer or substitution.
+Frozen source for readback:
+
+    python nested_witness.py R478b-qfo
+    python nested_policy.py R479-qfo
+    python -c 'import followup; followup.report("R479",["qfo"])'
+    python nested_standard.py R480-dev
+    python internal_readback.py
+
+R481 hypothesis. HMM agreement and strict calibrated speciation might
+be useful only when the same resolution is stable under changes to
+likelihood estimation and alignment. Variation in the other calls
+of the *same event* may flag misleading paralog matches that per-pair
+consensus cannot. Use R424 active FastTree events, R389 IQ-TREE and
+R415 trimming calls after verifying controls and parent order.
+Compare all, either replication, both, or each alone with complete
+event replication as well as pair replication. Include homolog
+support by reciprocal or direct HMM hits, unambiguous in-family
+competition, strict event and local rate concordance. Stability
+must be computed on all products of the original event before
+excluding R135 calls. Estimate P, R, F1 and upper limits without
+assuming these cross-group calls can be made without membership
+changes. Advance only if QfO point gates and conditional extra F1
+are substantial (sum >=.010) or an event-stable component is at
+least as precise and recovers substantially more than a previous
+method. Computation is a veto for using both alternate methods on
+all parents (IQ-TREE alone >77k CPU seconds); any actual alternative
+must demonstrate that a cost-aware implementation can work.
+Never score this diagnostic as a production method. No tuning on
+the additional synthesis, no assumed zero effect on group endpoints.
+
+### 18:52 UTC. R481 primary stopping information
+
+QfO only, 108825. Verified all R389 and R415 masks by ordered gene
+indices, canonical family-ID translation, baseline roots, paired calls
+and confidence states. 346 trees (36 bypasses excluded from the active
+analysis). Under unfiltered full event agreement, VGNC adds 372/56
+TP/FP, TreeFam-A 1985/241 vs 2852/299 for pair agreement. No SwissTrees
+additions. Of 162 conditional policies 13 avoid point precision loss;
+the best (+.00110984 conditional sum of F1 gains / 5) needs IQ-TREE
+and still recovers just 45/0 VGNC, 226/9 TF-A. Keeping whole events
+instead of pairs reduces this to 45/0, 211/8. Below R426's protected
+effect and more expensive. This does not justify further transfer.
+Cross-group additions in this diagnostic do NOT model membership.
+550 campaign tests pass (4 warnings). Manuscript preflight read-only:
+existing Google Doc, one tab, 11 images, five tables, nine comment
+threads (two resolved). No publication edits before timing audit.
+
+    python stable_events.py R481-qfo
+    python other_reports.py R481 scores --datasets qfo
