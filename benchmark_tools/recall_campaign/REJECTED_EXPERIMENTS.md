@@ -222,3 +222,9 @@ membership partition. No release or optimization against those pillars.
 R249 and R272 site and cross-source stability preserve precision but
 clear no .002 R169 gain. R253: no marker panel in any case and
 therefore no R258 inference; R267 is NOT a reclassification.
+
+R270: within-species-split paths yield no .002 mean gain without
+precision loss. R275: strict_6 signed split on top of R186 fails
+positive yeast recall gate despite improved precision and F1.
+R277: cap and coverage selection are not the limitation in the
+ten divergent cases. No eligible R278 test; do not impute scores.

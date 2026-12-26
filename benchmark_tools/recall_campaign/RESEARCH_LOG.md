@@ -3311,3 +3311,95 @@ two internally taxon-disjoint witnesses excluding endpoints +164/0
 TF only. Native-only best optimistic effect +.001464; with unique
 reciprocal evidence +.009515 optimistic vs +.000450 actual for all
 reachable hypotheses (P declines). Proceed with R270 as planned.
+
+### R270-1 and R276 | 09:02 UTC prospective
+
+R270 within-root study, unchanged membership and no dropped calls.
+For each R269 augmented block (unique, strong), distinguish reciprocal
+seeds from open corners and from seeds with native-path support.
+Use direct, common and contradictory HMM leaders (R235), density of
+the other potential bipartite edges, fraction of available internal
+paths and endpoint-taxon-disjoint paths. Compare support from >=0/6/8
+of the R259 alternate species trees (retention of the entire binary
+species split, not just the same LCA taxa). Retain selected cases alone
+or with the native disjoint paths as a separate addition. Require exact
+controls for native-only, seed-only and all additions. Bound inference
+to species splits of <=600 incident vertices per component. R270
+scores on QfO only, unchanged OB/Three by construction, do not claim a
+five-endpoint inference rerun or a group-level difference.
+
+R271: test every R169 passing unperturbed policy on the two existing
+exposed small panels R034/R102 if any. Do not extrapolate protection
+from eight marker omissions to untested transfer panels. R276: in a
+separate factorial, the native two-disjoint-witness rule (one locked
+pure tree rule, no additional hits), and best passing R270 choice by
+mean not requiring marker repeats, plus the S, W, C and union_SCT
+approaches, on all three datasets. Internal and cross-group evidence
+remain distinct; recompute all endpoint counts. R169 required. Test
+on exposed simulation panels if guards met. Cost and yeast limitations
+stand; do not reopen WP. Upper scratch <2 GiB. R265p 107657 verifies
+fixed code on R196c data, R275 107658 afterok.
+
+    python signed_transfer.py pilot R265p-pilot
+    python signed_yeast.py R275-ygob
+    python signed_transfer.py i target-sha
+    python signed_review.py target-sha
+    python corner_policies.py qfo R270-qfo
+
+### R265a and R277 | 09:05 UTC
+
+R265a 107654: generated 20 cases, 10 paired histories, 24 species,
+target sha256 b40e5eccd1ffedc1c6bda217bd42150660f17a6e1223b885b54ba5994514c787.
+R270 submitted 107660; R265p awaits resources. R267 first 3 ordinary
+projections completed and both divergent blocks abstained.
+
+R277 prospective attribution for R266 failures. Quantify signal for
+connecting taxa in the entire marker pool without the 200-marker cap.
+Measure connected components using all significant search hits, all
+families and each marker class. Test explicit coverage selection:
+greedily choose hyperedges connecting the greatest number of distinct
+taxon components, then prefer occupancy, median length, family order.
+Try to build 3 source-disjoint spanning sets. Fill remaining capacity
+from the full ranked list. Each source is a disjoint candidate family,
+not necessarily independent in biological history. Compare to top-200
+and full minimum cuts and check the three spanning sets imply min cut
+>=3 if found. R278: only if a masked selection newly passes, repeat
+the R267 conditional protocol for those new cases. No substitution of a
+known tree or use of truth to form markers. Cost <100 MiB for evidence.
+
+    python marker_budget.py R277-assess 6da55f4b810619f20faded4b23be1385c0f74726b5c790b2d747b068377c55d8
+
+### R265p / R270 / R275 / R277 | 09:13 UTC
+
+R265p 107657 verified the matched control and bridge. Signed split
+active: -150 TP, -274 FP in this case, F1 +.00265 but recall -.01167.
+R275 107658 reproduced the R199b yeast loss and ran the fixed R264
+choice vs R138. Pillar precision .801773 -> .831408, F1 .875984 ->
+.893243, recall .965335 -> .965014 (-.000322, bootstrap interval
+[-.001454,+.000684]); insufficient for the preregistered positive
+recall requirement. Not evidence of a significant loss. R265 is a
+distinct prespecified test, not a way around this rejection. Jobs
+107666..9 on target b40e5ecc; report via signed_review.py.
+
+R270 107660: 202 QfO-only within-group interventions (other endpoints
+invariant by construction). 50 retain P and F, none achieve R169.
+Best protected, strong_0_plus_seed_dense +.001196 on the five-endpoint
+mean. R276 (107670..2) combines this and native_control_separate
+separately with the R272 external arms; R271 107673 measures the two
+local effects and checks absence of large-copy intervention on the 105
+previously examined simulations. Label clearly: no candidate has passed
+R270 alone. Do not promote based on absence of action.
+
+R277 107661: on the ordinary ten, even the full masked marker set is
+only 83-148 families and has minimum cuts 22-36. All have 3 source
+disjoint spanning sets. On the divergent ten, 739-951 masked markers,
+but 2-8 components even uncapped, no admissible selection at any cap.
+All ten have disconnected candidate-family incidence, nine disconnected
+significant-hit graphs. R278 has no activations by design. Never supply
+true relationships to fill these gaps.
+
+    python corner_simulation.py R271-dev
+    python combined_corners.py d R276-d
+
+272 campaign tests pass, frozen01. CI 48 successful, 12 active/queued
+for the two branches in latest API read (including bbc839c8 queued).
