@@ -3,14 +3,19 @@ from collections import defaultdict
 import csv
 import gzip
 import itertools
+import sys
 
 import numpy as np
 
 from common import ARCHIVE, SPEED, WORKING, PHY, digest, frozen, labels, read, read_groups
+# The legacy standalone audit scripts prepend the research checkout. Do
+# not let its older application shadow the chosen build in spawn workers.
+_paths = sys.path.copy()
 from benchmark_tools.audit_qfo_vgnc_mapping import reference_data
 from benchmark_tools.audit_qfo_swiss_counts import HEADER
 from benchmark_tools.qfo_filter_pairs import load_mapping
 from benchmark_tools.score_orthobench_partition import read_named_groups
+sys.path[:] = _paths
 
 OFFICIAL = SPEED / "qcan23-98155/qfo_scoring"
 QREF = ARCHIVE / "qfo_benchmark/benchmark-webservice/reference_data/2020"

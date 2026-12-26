@@ -1,0 +1,46 @@
+dataset	endpoint	scope	n	retained_error	new_error	n_total	reciprocals	profiles	direct	potential
+ob	OrthoBench	ineligible	0	0	0	16842	0	0	0	0
+ob	OrthoBench	same_root	0	0	0	16842	0	0	0	0
+ob	OrthoBench	reconciliation	1480	1480	0	16842	27	478	283	1233
+ob	OrthoBench	shattered	0	0	0	16842	0	0	0	0
+ob	OrthoBench	taxon_overlap	14078	14078	0	16842	60	2009	1536	8031
+ob	OrthoBench	disjoint_direct	41	41	0	16842	3	2	41	41
+ob	OrthoBench	disjoint_profile	24	24	0	16842	0	24	0	22
+ob	OrthoBench	disjoint_uncalled	365	365	0	16842	0	0	0	365
+ob	OrthoBench	disjoint_weak	854	854	0	16842	0	0	0	0
+three	Three Kingdoms	ineligible	0	0	0	906	0	0	0	0
+three	Three Kingdoms	same_root	0	0	0	906	0	0	0	0
+three	Three Kingdoms	reconciliation	41	41	0	906	16	27	20	41
+three	Three Kingdoms	shattered	87	87	0	906	40	77	45	86
+three	Three Kingdoms	taxon_overlap	137	137	0	906	3	17	17	108
+three	Three Kingdoms	disjoint_direct	34	34	0	906	13	2	34	34
+three	Three Kingdoms	disjoint_profile	20	20	0	906	0	20	0	20
+three	Three Kingdoms	disjoint_uncalled	373	373	0	906	0	0	0	373
+three	Three Kingdoms	disjoint_weak	214	214	0	906	0	0	0	0
+qfo	VGNC	ineligible	2	2	0	1816	1	0	2	2
+qfo	VGNC	same_root	476	469	7	1816	283	422	438	472
+qfo	VGNC	reconciliation	1	1	0	1816	1	0	1	1
+qfo	VGNC	shattered	762	762	0	1816	396	35	675	762
+qfo	VGNC	taxon_overlap	361	361	0	1816	88	79	136	299
+qfo	VGNC	disjoint_direct	101	101	0	1816	73	35	101	101
+qfo	VGNC	disjoint_profile	4	4	0	1816	0	4	0	4
+qfo	VGNC	disjoint_uncalled	95	95	0	1816	0	0	0	95
+qfo	VGNC	disjoint_weak	14	14	0	1816	0	0	0	0
+qfo	SwissTrees	ineligible	3	3	0	987	0	0	0	0
+qfo	SwissTrees	same_root	115	106	9	987	7	100	64	112
+qfo	SwissTrees	reconciliation	4	4	0	987	0	1	1	4
+qfo	SwissTrees	shattered	48	48	0	987	0	41	36	48
+qfo	SwissTrees	taxon_overlap	258	258	0	987	2	12	26	160
+qfo	SwissTrees	disjoint_direct	5	5	0	987	0	2	5	5
+qfo	SwissTrees	disjoint_profile	29	29	0	987	0	29	0	26
+qfo	SwissTrees	disjoint_uncalled	199	199	0	987	0	0	0	199
+qfo	SwissTrees	disjoint_weak	326	326	0	987	0	0	0	0
+qfo	TreeFam-A	ineligible	592	592	0	22146	31	151	202	501
+qfo	TreeFam-A	same_root	3007	2925	82	22146	507	2132	1456	2974
+qfo	TreeFam-A	reconciliation	249	249	0	22146	43	89	76	228
+qfo	TreeFam-A	shattered	9039	9039	0	22146	862	862	5305	9016
+qfo	TreeFam-A	taxon_overlap	7273	7273	0	22146	110	460	461	3503
+qfo	TreeFam-A	disjoint_direct	185	185	0	22146	38	35	185	185
+qfo	TreeFam-A	disjoint_profile	64	64	0	22146	0	64	0	57
+qfo	TreeFam-A	disjoint_uncalled	1095	1095	0	22146	0	0	0	1095
+qfo	TreeFam-A	disjoint_weak	642	642	0	22146	0	0	0	0

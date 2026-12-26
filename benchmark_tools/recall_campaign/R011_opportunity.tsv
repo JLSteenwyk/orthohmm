@@ -1,0 +1,21 @@
+dataset	endpoint	cap	positives	negatives
+ob	OrthoBench	1	2515	NA
+ob	OrthoBench	2	4810	NA
+ob	OrthoBench	3	6399	NA
+ob	OrthoBench	4	7182	NA
+three	Three Kingdoms	1	2178	NA
+three	Three Kingdoms	2	2248	NA
+three	Three Kingdoms	3	2280	NA
+three	Three Kingdoms	4	2304	NA
+qfo	VGNC	1	878	NA
+qfo	VGNC	2	892	NA
+qfo	VGNC	3	892	NA
+qfo	VGNC	4	895	NA
+qfo	SwissTrees	1	710	115
+qfo	SwissTrees	2	805	458
+qfo	SwissTrees	3	833	695
+qfo	SwissTrees	4	854	828
+qfo	TreeFam-A	1	8398	1727
+qfo	TreeFam-A	2	9864	3785
+qfo	TreeFam-A	3	10583	5173
+qfo	TreeFam-A	4	11116	6137

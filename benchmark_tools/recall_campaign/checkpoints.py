@@ -19,6 +19,9 @@ CHECKPOINTS={
                     ("R069","3:either_matched:5copy-0-dense:equal")),
     "R077-dual": (("R077","3:either_many:mutual:original"),
                   ("R077","3:average_ordinary_matched:5copy-0-dense:equal")),
+    "R090-backbone": (("R090","0.15_10_2_0.5"),
+                      ("R069","3:either_matched:5copy-0-dense:equal")),
+    "R090-duplication": (("R090","0.15_10_2_0.5"),("R084","ratio_0.0_0.0")),
 }
 
 

@@ -3,14 +3,13 @@
 Read GOAL.md, RESEARCH_LOG.md, EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv,
 BEST_CONFIG.json and REJECTED_EXPERIMENTS.md. All screens development.
 Check squeue -h -o '%i %j %T %M %C %R' | rg ' oh-r', logs and receipts.
-R008 QfO 106692 -> R011 106746 -> need R0181-qfo and R0201/R0211-qfo.
-R061 QfO 107009 -> R062 107015 -> R064 107018 and R067 107029.
-R072b QfO 107066 follows R061. Use other_reports.collect for search
-jobs and screen_report.summarize for five-endpoint screens. Check CI.
-Investigate residual errors after R069, especially multi-copy TreeFam
-and disconnected species markers, and profile-based recovery. Balance
-accuracy with runtime. Port compact methods to trial application,
-demand exact replay and independent validation on fresh CLI. Preserve
-older paths. Verify deployment workload on CPUs. No manuscript edits
-before frozen fresh end-to-end independent validation.
-No final seed access until selection and freeze.
+R088 107124-26 ungapped shortlist: compare top1, top3, score floors.
+R091b 107140/42/43 -> R093 107148-50. R092b 107144/45/47 -> R094
+107151-53. Keep receipts, other_reports.collect for costs, screen_report
+for scoring. R083 full R069 predictions are ready for comparison.
+Port selected methods and test parity. Candidate R069 has favorable
+cost and divergent development simulations. Evaluate extra R090 and
+R084 only with appropriate generalization checks. R087b marker rescue
+only where sufficient evidence. Verify CI. No manuscript edits before
+frozen fresh end-to-end independent validation. No final or additional
+larger-taxon seeds until selection and freeze.

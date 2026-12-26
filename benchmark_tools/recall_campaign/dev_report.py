@@ -33,8 +33,8 @@ def gather(run,parts,complete=True):
     keep=defaultdict(list)
     # Only report main mechanisms and uncombined policies for compactness.
     for r in data:
-        a,s,t=r["experiment"].split(":")
-        if t=="original" or s=="none":
+        parts=r["experiment"].split(":")
+        if len(parts)==2 or parts[-1]=="original" or parts[1]=="none":
             keep[r["mode"],r["experiment"],r["condition"]].append(r)
     def collate(items):
         summary={}
@@ -51,3 +51,8 @@ def gather(run,parts,complete=True):
 if __name__=="__main__":
     gather("R034",("R034b","R034c"))
     gather("R049",("R049","R049c"))
+    gather("R082b",("R082b",))
+    p=REC/"results/R082b-dev"
+    if read(p/"verified.json")["files"]["markers.tsv"]!=digest(p/"markers.tsv"):
+        raise ValueError("Marker counts changed")
+    table(HERE/"R082b_markers.tsv",list(rows(p/"markers.tsv")))

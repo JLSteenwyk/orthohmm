@@ -643,3 +643,86 @@ with corresponding iteration, trial03 first for R070-75 only):
     python joint.py d R076-d --source R071b --limited
     python dev_report.py
     python checkpoints.py
+
+## R080-R094. Resolving copies, predictive checks, profile complementarity
+
+All R008 and R011 checks finished. R008 top four over QfO consumed
+72,338.58 CPU s in addition to primary search for 304,333,130
+Viterbi evaluations and 34,332,760 significant hits (including
+rediscoveries). Use screen_report.cost(REC / "results/R008-d/manifest.json")
+and manifest totals for R008_jobs. R0181, R0201 and R0211 are now
+complete. All five-dataset Phy policies of R0181/R0201 fail strict
+gates. R061-67 and R072b complete; extending the reduced alphabet
+search from three representatives to all genes fails Phy precision
+even under adaptive settings; see also R086.
+
+R080-R081: reciprocal matching through postorder species splits,
+with or without supporting same-side copies, did not improve the
+R069 gate. R082b compares R060/R068/R069 vs hybrid nominators.
+Across 67 complete development pairs R069:either_matched has mean
+F1 delta .025615, P .000050, R .036058. Largest gains divergent
+and divergent_turnover. Mean precision delta -.000109 in divergent
+and -.000566 in uneven sampling: investigate individual outcomes.
+All seven condition-level F1 gains positive for both modes. Seq
+70 paired F1 delta .032304, precision .00305. None restored marker
+connectivity. R087b isolates the three failures, scores every
+directed sequence pair across disconnected single-copy components
+at existing calibration. Two have zero significant hits out of
+637,020 comparisons. One has 26 reciprocal links, all true. Do not
+invent phylogenies from disconnected data.
+
+R083 reconstructs the full R069 group and pair predictions, rather
+than just annotated pairs. Exact agreement; outputs in scratch, paired
+intervals in R083_intervals (20,000 family draws), effects in R083_scores.
+No claim of significant precision improvements where intervals include 0.
+14,078 of 16,842 remaining OB FN now lie across groups with overlapping
+taxa. Within TF, 9,039 in shattered components, 7,273 in overlapping
+taxa and 3,007 in one root group. In Three, 373 of 906 lack a direct
+hit but could pass scoring if retrieved. R084/85: a candidate
+duplication mapped strictly below the species tree root can unify
+groups with species overlap without asserting inter-group orthology.
+At length ratio >=.90 and reciprocal group evidence R084 adds
+153/0 OB TP/FP, 0/0 Three; QfO native pairs unchanged by construction.
+The risk of unscored mergers requires independent group-level assessment.
+
+R090: re-examine Seq duplicate components after R069. Separate
+components when reciprocal best-hit cores with >=.15 separation
+overlap the largest lineage across >=10 taxa and >=50% of the
+smaller core taxa. Attach remnants by the strongest cross-taxon
+leader with deterministic fallback to the main core. Increases Seq
+to .75122. Removes 0/94 OB, 17/1851 VGNC and 28/373 Swiss TP/FP.
+Eight-taxon simulations cannot activate this rule. Add an independent
+larger taxon check (prospective: 16 lineages for seeds 73261301..05,
+variable length and existing baseline and high-turnover conditions,
+no extrapolation if the mechanism is not triggered). Reserve YGOB.
+R089 reprojected older profile evidence with little effect; R091b-94
+assess new profiles; R088 tests choosing among eight nominations by
+ungapped extension (BLOSUM62 drop 15), not a change to the HMM score.
+
+Operational: R082 107103 invalid integer label in diagnostic error
+message, R087 107119 rejected non-frozen import before work, R091/92
+107134-38 worker import failure (old research package shadowed trial
+build; canceled affected jobs). Retried only as b after preserving
+Python path across imports of archived scorers, logs retained. R091b
+first worker run passed. R071b, R073b through R079 are at aa000107.
+
+    python screen_vertical.py d R080-d
+    python screen_vertical.py d R081-d --multi
+    python candidate.py d R083-d
+    python screen_ancestral.py d R084-d
+    python screen_ancestral.py d R085-d --within
+    python joint.py d R086-d --source R072b --limited
+    python marker_ceiling.py R087b-dev
+    python profile_iteration.py d R089-d
+    # application trial03 first on path (70ef0c64)
+    python dev_channels.py R082b-dev
+    gcc -shared -O3 -fopenmp -fPIC -std=c11 -Wall -Wextra -Werror ungapped.c -o $REC/extend1.so
+    python extend_search.py d R088-d
+    python screen_backbone.py d R090-d
+    python refit.py d R091b-d
+    python refit.py d R092b-d --weight henikoff
+    # R000 environment for scoring again
+    python screen_refit.py d R093-d R091b
+    python screen_refit.py d R094-d R092b
+    python dev_report.py
+    python checkpoints.py

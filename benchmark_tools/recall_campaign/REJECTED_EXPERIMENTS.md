@@ -72,3 +72,11 @@ points. R057 maximum passing mean gain 0.034 points; unrestricted
 R065/R066: explicit rival veto does not justify added complexity.
 R076 all multi-member k5 is costlier and fails Phy gates; R077 dual
 increases Phy mean by just .055 points vs R069 (extra search cost).
+R008/R0181 full-target extra k4 is far too costly. R062/R064/R067
+and R086: extending every missed representative costs 6,091 more
+CPU s for QfO and fails strict Phy gates. R080 sister-clade 0.5_unique
+.82549 Phy versus .82559 R069; R081 0/24 pass. Broadest R081
+0.0_broad_1.0 adds 2825/9 VGNC and 2801/305 TF (before losses).
+R090 0.25_8_2_0.5 mean .75703 but loses 1,948 OB true pairs, reducing
+OB F1 by .00698. Reject. R089 insufficient additional benefit for
+another pass with the original profiles, +.00039 mean F1 Phy.
