@@ -97,3 +97,4 @@ R815-qfo fresh destination on second NVMe (local link in REC/results).
 Preserve both directories, archive actual contents, not just link.
 R917 handles the withdrawn 111337. Shared CPUs busy, monitor the
 queue as jobs finish, do not change competing work. Next R937.
+R937..940 registration: DONOR_PRUNING.md. QfO donor on the R138 guide, no reference in proposals. Next R941.

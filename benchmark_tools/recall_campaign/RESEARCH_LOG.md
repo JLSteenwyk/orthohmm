@@ -13683,3 +13683,13 @@ R934 111393..5 queued; 82 path and copy-track tests passed after
 fixing sparse species indexing in the independent reader. The
 reader had not been used in scoring. R138 stays locked. No change
 to other analyses or scientific defaults.
+
+R937, 22:56 UTC. The intact-donor speciation rule offered no
+way to retain supported partial groups (47,712 potential event
+projections cut an earlier group). Instead of accepting the entire
+event, test only explicit new pair calls in the reconciled donor
+and repeatedly reject new induced paths or discordant triples.
+DONOR_PRUNING.md SHA-256 6f000d65c9b9700aae19c07b532648580c94e2f70ede52f47a6f07bd410d9d27
+before computing eligibility. Do not conflate an event projection
+with a tree, a pair, an independent label or a positive. No change
+to timing runs or R138.
