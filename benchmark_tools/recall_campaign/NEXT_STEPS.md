@@ -171,3 +171,5 @@ preflight seq separately via stock_parity.py R837a-qfo R836 seq.
 R838-840 verified. R839 uses per-score-unit maximum matching,
 R840 direct-only limits; never compare these to a fitted model
 as predictions. Include R840 in next portable packet.
+R841 protocol: direct HMM score ordering, before R842..844.
+Keep this diagnostic separate from predictive trials.
