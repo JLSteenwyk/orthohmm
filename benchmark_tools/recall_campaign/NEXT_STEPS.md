@@ -75,3 +75,6 @@ Updated 2026-12-27 03:47 UTC
 
 - R667..670 done. 109720/109731 R671; check margins against
   R653 and R654 before reporting. Do not retune.
+- R671/2 done. R673..677 diagnostic design recorded before
+  new exposures. Frozen method and reserved seeds unchanged.
+  Use the 35 R102/R108 already exposed development cases only.

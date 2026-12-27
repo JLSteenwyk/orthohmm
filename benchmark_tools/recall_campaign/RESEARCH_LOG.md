@@ -10697,3 +10697,56 @@ also have peer calls. Agreement alone is NOT validation. See
 spectrum for calls lost or jointly absent too.
 R671 109720 passed on the ten larger histories; 109731 final
 set diagnostics in progress. Selection unchanged.
+
+### 04:51 UTC. R671..672 post-selection diagnostic
+
+109720, 109731 traced 284,492 true pairs including all eight
+presence patterns for each mode per history. No lost states or
+different early checkpoints. Pooled counts, not R654 case means.
+Of 20,785 unreported Phy positives (70 cases), 12,847 would not
+reach direct significance either way, 7,419 have significant
+scores if forced but no reported direct hit, 519 have direct hits.
+577 co-candidates. For 6,137 positives recovered by OrthoFinder-Phy
+alone vs R138, 4,973 have unobserved direct significance, 4,886
+of these outside the same component and same candidate. 488 are
+co-candidates. In the ten larger cases 1,513 of 1,597 analogous
+misses are already co-candidates. No causal attribution to either
+step or claim for general biology. Counts refer to the primary
+hit checkpoint (recovery has a separate, targeted search). R672
+reports membership in saved graph, not the intermediate R005 graph.
+
+### R673..677. Experimental limit of relaxing the primary filter
+
+Can these direct hits actually help after downstream inference?
+Use only development-exposed R099/R102/R108 73261101..105, 35
+histories. No holdout runs, no searching settings or nominating
+candidates. R673 inventory, pins and diagnostics. R674 fresh
+R138 CLI instrumented with original prefilter. R675 append all
+extra candidates of the one shared occurrence filter (same top
+100 cap on the extra set, no eviction). R676 score every query
+against every target with standard band, keeping R675 candidate
+prefix. Deliberately retain both prefilters in the exhaustive
+control to preserve order; this is NOT an efficient backend.
+Full target calibration, both directions and self searches; do
+not change the secondary search, graph, family recovery, tree or
+reconciliation settings. 35 cases x two modes x three arms.
+Require all R674 primary hits and scores identical to R102 and
+preserved by broader arms; verify full coverage/exhaustiveness,
+call sets, status, cost, marginal P/R and TP/FP movements. R677
+summarize paired case means over jointly successful histories,
+marker failure counts plus all-attempt summaries giving abstentions
+zero recall and F1, not zero precision. No tuning on R137, R149,
+R150, R151, R152, YGOB or fresh transfers. No change to release.
+Cost: 38,824,318 directed evaluations in the exhaustive arm, likely
+<5 GiB new storage with ~351 GiB free and >=180 GiB R541 reserve.
+Pace to avoid flooding Slurm or concurrent inference oversubscription.
+Tests and direct verification before code commit.
+
+### 04:56 UTC. R673 inventory and argument handling
+
+35 R102 histories, access limited to already explored cases. R671/2
+tests, 1028 full suite, 7 more filter-specific. R674 109769 and
+R675 109770 stopped before inference: R138 main(argv) ignores argv
+and calls parse_args() on the process. Preserve these logs and
+receipts, correct the invocation only and pin the new paired code
+in R673b. Fresh R674b/R675b and R676.
