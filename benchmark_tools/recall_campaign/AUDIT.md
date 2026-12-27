@@ -26,6 +26,7 @@ Look in `benchmark_tools/recall_campaign/`:
   R701 reconstructs the support for reported Phy pairs. Reference
   labels cover only a subset of additional QfO calls. Unlabelled
   calls are neither confirmed positives nor false positives.
+  R710b gives within-pillar transfer counts for the same channels.
 - **How robust?** R166 and R654 use simulation seeds as units.
   R672 traces raw misses. R669 resamples reference families on
   three endpoints; R670 describes overlaps among 10 configurations.
@@ -37,11 +38,18 @@ Look in `benchmark_tools/recall_campaign/`:
   R158 and R510 test transfer to yeast and partial synteny data.
   The check verifies point estimates for these external studies,
   not their raw inputs or all confidence limits.
+- **Where did time go?** R712 links diagnostic evidence to inclusive
+  timers from R711. A timer can appear on multiple rows. Do not
+  sum across rows.
+  Worker duration is distinct from CPU time and elapsed time. The
+  second search and family-stage fraction within one command is not
+  the paired overhead measured in R179.
 - **What did it cost?** R179 compares recovery and control within
   each fresh timing block. R613 gives separate historical comparisons
   against OrthoFinder 3.1.5. Do not treat the two timing panels as
-  one randomized experiment. R658 checks installation repeatability
-  only, not timings.
+  one randomized experiment. R713 checks drift for the unchanged
+  baseline between those panels. R658 checks installation
+  repeatability only, not timings.
 - **Which files?** R696 lists the matched inputs and scientific
   product fingerprints. R697 links them to the original scores and
   timings. With the actual proteomes use `standalone_check.py --help`

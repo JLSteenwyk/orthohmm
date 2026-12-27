@@ -11143,3 +11143,66 @@ No isolated-copy cross joins in either panel. Of the 189 plant joins
 In all pillars complementary additions are 178/11 and 816/47. Not a
 reason to discard the entire channel, nor to treat unlabelled pairs
 as correct. Conditional on provider's sampled duplicated loci.
+
+### 06:46 UTC. R711..713 measured work vs timing comparability
+
+No new predictions. R711 110113 trace_cost.py 1 CPU, 4 GiB.
+R696 binds 16 complete CLI records for R002/e5c44d89 and R138
+on all 4 full panels. Transfer checks also retained per-process
+trace files from six of these (instrumented controls QfO, Three,
+YGOB, both modes). Read and aggregate them afresh with the pinned
+profile_cli.summarize, validate profile.json, the scientific file
+rollup, all raw hits, scores and all four Leiden pass fingerprints.
+R711_passes.groups and weights are hashes, edges a count.
+No raw OB worker trace in this panel. Never substitute these times
+for formal paired benchmarks. Report R711 kernels as *inclusive*
+instrumented durations; expand_profiles has children, and a process
+timer misses its spawned workers. Max_width is compiled capacity,
+not actual lane occupancy. Extra profile calibration is not counted
+as prefilter candidates (630,895 additional scores in QfO).
+
+R712 stage_costs.py. For each of 165 evidence/membership rows use
+a reference to the broad timer only; the same timer can appear on
+multiple rows and endpoints. Includes the two recovery-only stages
+(separate in R711); not the cost of individual edges or of a gain.
+Evidence other than decisions is not scored as a call. Connected is
+an analysis of the graph, no production timer. First two Leiden calls
+inside clustering, last two inside profile_expansion. Species,
+alignment, root, event and reconciliation timings in R711_kernels;
+no change to prediction sets until the readback of reconciled output.
+The four named per-family step durations are summed, not elapsed:
+alignment 85.64%, tree inference 14.14%, rooting and reconciliation
+0.22% combined in QfO-Phy. The rooting call count includes one
+species tree in these traces. Phy alignment 82.71% on Three and
+83.18% YGOB. CPU process timer fractions use seven primary kernel
+categories including parsing, not CLI CPU. Control primary prefilter
+and Viterbi combined 95.2-97.7% in those categories. Recovery-only
+stages in single R222 CLI runs 1.74-2.93% Seq and 0.19-0.73% Phy;
+CPU shares reported separately. No causal overhead estimate from
+stage fractions or any comparison of unpaired profiles.
+
+R713 campaign_drift.py. The same baseline at 32 physical cores has
+identical products in all 3+3 repeats, but all six later windows
+strictly separated for wall time (median ratios 1.648-2.705), and
+for other occupied core equivalents (1.178-1.542); CPU ranges overlap
+(1.232-1.458). Compute medians separately, not as paired ratios.
+Differences in host activity preclude an unqualified R138 vs OF3
+speed statement. Neither divide by load nor multiply speed ratios.
+R178b counts as matched control vs OF3, R179 as matched recovery
+vs control. All available in AUDIT.md, no new default.
+
+### 06:50 UTC. R714..716 portable simulation replay design
+
+Can a clean research checkout independently regenerate the 80
+evaluated R147/148 cases and verify predictions without access
+to absolute archive paths? Precompute checksums from the signed
+generation receipts, then run exactly the same selected histories
+in fresh, otherwise empty locations. Do NOT access any replacement
+seed, use any results for selection, or substitute a changed environment
+without documenting it. Verify original FASTA and truth checksums,
+then compare portable hashes of the entire truth after canonical JSON
+serialization and replacing the family-length location by its relative
+name only after checking its digest and size. Never mask any
+biological field, list order, sequence, label or digest. Fresh raw
+artifact budget <1 GiB on 324 GiB free. Separate readback requires
+no original input labels beyond generated truth. No new timing claims.

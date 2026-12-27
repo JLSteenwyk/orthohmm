@@ -15,6 +15,8 @@ import factorial_summary
 import final_scores
 import matched_frontiers
 import tier_report
+import stage_costs
+import campaign_drift
 import matched_overlap
 from panel import rows
 import aggregate_stability
@@ -191,6 +193,8 @@ def run():
         (aggregate_stability,("R695_estimates","R695_changes","R695_deletions")),
         (specimen_links,("R697_links",)),
         (tier_report,("R701_evidence","R701_conditions")),
+        (stage_costs,("R712_inclusive","R712_recovery","R712_diagnostics")),
+        (campaign_drift,("R713_drift",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

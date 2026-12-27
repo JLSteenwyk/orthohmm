@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 05:56 UTC
+Updated 2026-12-27 06:50 UTC
 
 - Science locked. R138 967f2b39 (R134-supported) opt-in only.
   Do not tune on R137, R149..152, R158, R466/487, R510 or later
@@ -22,7 +22,7 @@ Updated 2026-12-27 05:56 UTC
 - R540 f9409c9d freeze. R541 attempts 109030/33 stopped before
   inference; preserved. New sequential R541/542 jobs 109279..290
   (Seq, Phy, audit per OB,QfO,Three,YGOB). OB complete & exact,
-  109282 active. Use deployment_report.py R542 --check ob, then
+  109282 failed -11, fresh retry 110010. Use deployment_report.py R542 --check ob, then
   deployment_report.one("R542") on full completion. R614 109302..310
   after 109290, R615 109311; deployment_report.one("R615") only
   after successful audit. Do NOT use other_reports for those two.
@@ -58,9 +58,12 @@ Updated 2026-12-27 05:56 UTC
   R709 isolated stage c12 110028 identical, c32 110069 pending after
   D starts. Neither is a replacement for R541. Check quota and disk.
 - All R703 inputs complete. R704/R705 use broad_launch.py, unchanged
-  locked drivers. Host 320 GiB free; reserve 200. All commands in
-  RESEARCH_LOG.md. Check p0 and schedule paired R706, R707 when all
+  locked drivers. Host 324 GiB free; reserve 200. All commands in
+  RESEARCH_LOG.md. Check p0 and confirm paired R706, R707 when all
   verified. Recalculate R655-style last allocation register at end.
 - R706 jobs 110088..92,110094..96 depend on both R704/705 by seed.
   Do not edit R702 drivers or broad_audit.py now. R710b complete.
   Keep R138 optional: broad-panel losses in pilot readbacks. No tuning.
+- R711/712: multiple rows per timer, inclusive CLI envelopes only.
+  R713 drift prohibits unqualified timing contrasts across windows.
+  Keep two panels separate. Portable audit replays R712/713.
