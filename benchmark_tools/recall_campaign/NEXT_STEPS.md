@@ -104,3 +104,4 @@ manuscript/orthohmm2_recovery. Preserve Table_S4.tsv input. Next:
 integrate finished component tests, complete the remaining R541/
 R542/R614/R615 deployment checks, supplemental methods and figures.
 Next available ID R899.
+R899 locked secondary-score stress, no selection. R900 runs in frozen01, one CPU, collect scores and checks by dataset, then R901. Next available ID R902.

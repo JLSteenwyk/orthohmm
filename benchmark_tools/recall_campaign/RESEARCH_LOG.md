@@ -13279,3 +13279,18 @@ Doc write or replacement of the historical tables.
 R799 started ~18:39 UTC: 23,602 reusable raw trees, 258 new trees
 and 25 markers. Both scoring chains active. Current storage
 headroom ~262 GiB; no deletion or change to frozen inputs.
+
+### R899. How sensitive are final calls to a single unit? 18:56 UTC
+
+R838 identified near-cutoff nominations. R889b identified larger
+differences in one failed trace. The full score stress is a diagnostic
+of *sensitivity*, not designed to reproduce or excuse the trace. See
+SCORE_STRESS.md. R900 uses the frozen01 interpreter for both modes.
+Control gate and shift must match R530 mask 15 on group labels,
+native keys, scores and counts. Changed and unchanged passers use
+the same nominations, same inferred trees and same primary evidence.
+Verify all R832 nominations before any projection. Includes cases
+away from the current threshold. Eight tests passed. 261 GiB free.
+
+    python score_stress.py R900-STUDY
+    python other_reports.py R900 checks scores
