@@ -79,11 +79,14 @@ def bound(actual, log, job, standard, launches, previous):
                 (("FAILED", "1:0") if proof["exit"] else ("COMPLETED", "0:0"))):
             raise ValueError(("Scheduler/monitor conflict", job))
         return proof["run"], str(proof["exit"]), proof["source"]
-    if job == 110596:
-        proof, = rows(HERE/"R768c_failure.tsv")
-        if int(proof["job"]) != job:
+    if actual.get("state")=="FAILED" and log and "Command terminated by signal" in log.read_text(errors="replace"):
+        proof, = (r for path in HERE.glob("R*_failure.tsv") for r in rows(path)
+                  if r.get("job")==str(job) and "signal" in r)
+        run = proof["run"]
+        trial, = (r for r in rows(HERE/"EXPERIMENTS.tsv") if r["id"]==run)
+        if not trial["decision"].startswith("failed") or trial["wall_s"]!=run+"_failure":
             raise ValueError("Missing interrupted harness")
-        return "R768c", interrupted(log, proof, actual), proof["sha256"]
+        return run, interrupted(log, proof, actual), proof["sha256"]
     if job == 109557:
         if (outcome(log.read_text()) != 1 or actual["state"] != "FAILED" or
                 actual["exit_signal"] != "1:0"):

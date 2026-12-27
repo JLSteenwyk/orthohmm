@@ -17,6 +17,24 @@ def test_exact_historic_fields():
         c.unique([dict(job=17),dict(job="17")])
 
 
+def test_signal_requires_declared_failure(tmp_path,monkeypatch):
+    log = tmp_path/"failed.log"
+    log.write_text("Command terminated by signal 11\nExit status: 0\n")
+    monkeypatch.setattr(c,"HERE",tmp_path)
+    c.table(tmp_path/"R851_failure.tsv",[dict(run="R851",job=312,signal=11,printed_status=0,
+                                             sha256=c.digest(log))])
+    row = dict(state="FAILED",exit_signal="11:0")
+    good = dict(id="R851",decision="failed",wall_s="R851_failure")
+    def status(**kw):
+        c.table(tmp_path/"EXPERIMENTS.tsv",[dict(good,**kw)])
+    status()
+    assert c.bound(row,log,312,{},{},{})==("R851","signal_11",c.digest(log))
+    for bad in (dict(decision="verified"),dict(wall_s="R851_jobs")):
+        status(**bad)
+        with pytest.raises(ValueError,match="Missing interrupted"):
+            c.bound(row,log,312,{},{},{})
+
+
 def test_interrupted_is_never_a_success(tmp_path):
     path = tmp_path/"failed.log"
     path.write_text("Command terminated by signal 2\nExit status: 0\n")

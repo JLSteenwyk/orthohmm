@@ -1,0 +1,2 @@
+dataset	compared	raw_diff	norm_diff	eval_diff	passed	now	threshold_diff	smallest	largest	tested_scale	diff_scale	prior_zero	fresh_zero
+qfo	20	0	0	0	0	0	0	1267.095629893532	411272.78175689664	3720187	34	24	0

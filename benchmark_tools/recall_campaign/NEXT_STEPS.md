@@ -184,3 +184,13 @@ noninvertible after reverse layout, R846 no input mismatch,
 R845 packed 110855 exact, 110859 reverse repeating, R847 scheduled
 afterany for an independent pre/post check. Next R848. Do not
 alter R780 signatures before R783 or any QfO probe while running.
+R848 independent disk check agreed, including 0/20 significance.
+R849 110873 observation only. R850a/b 110876..77 two unchanged
+R847 repeats. Next ID R851. Stock R836 and R541D in progress.
+R849 all 1575 comparisons stable. R851 110878 low-allocation checksum-only observer active. Next R852.
+R850a passed; b flagged 64 in-memory E differences. R851 stopped
+by signal 11. R852a..e 110879..883 numerical repeat checks; any
+signal record in R*_failure.tsv not jobs; preserve host limits.
+R853 next, do not modify release01 or active scripts.
+R852a 3 exact repeats, R852b first change before block-15 scoring. R853a/b 110884..885 per-stage probes. Next R854.
+R852b,c,d changed held arrays before call 15 (rep0), 18 and 7 (rep1). R853a archived passes, b live ongoing. R854 110887 emission check. Next ID R855.

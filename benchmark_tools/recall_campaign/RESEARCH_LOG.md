@@ -12901,3 +12901,53 @@ the call matched the recorded initial hash and the archived R846 input
 exactly. Raw integers, normalized scores and E-values agreed throughout
 this first block. Preserve both failures, the NPZ and the comparison
 receipts. Investigate stability before claiming package equivalence.
+
+## 2026-12-27 15:36 UTC | R848..852 functional HMM checks
+
+R848 110875 compared every disputed R845 E-value with the R809
+integers and reference E-values **from disk in a new interpreter**.
+All 20 measured results agreed exactly (minimum E 1267.0956);
+zero were significant. The apparent threshold changes in R845
+therefore reflected a comparison inconsistency, not lost predictions.
+R849 110873 (1575 stage observations) no observed change. R850a
+and R850b, two exact unmodified repeats of the failed R847 test:
+110876 all five blocks exact, 110877 stopped after the first,
+with 64 E-value discrepancies, 52 apparent lost, yet identical raw
+and normalized scores and 119726 hits just like R846/R809. Do not
+use these 52 as lost predictions; R850b did not preserve each
+observed E-value. R851 (reduced allocation observer) 110878 failed
+by signal 11 during a Viterbi call; retain the command failure even
+though GNU time prints exit 0.
+
+R852a..e first reversed block, three repeats or stop on any
+discrepancy. No replacements: packaged 4 CPU, same source without
+batch32, same source without VBMI, modest compiler optimization,
+packaged 1 CPU. Compare all 3,720,187 scores in 52 slices to R809
+and check held reference vectors throughout. Two streams, 13 GiB
+allocation each. Not a speed comparison. Scripts are diagnostic
+only. Do not replace the compiled or frozen product or attribute
+this finding to a particular source without further evidence.
+
+### 15:44 UTC. R852a..d and R853a
+
+R852a release 4p was exact in all three passes. R852b (no batch32,
+110880), R852c (no VBMI, 110881) and R852d (O2, 110882) stopped
+on the first changed reference, each BEFORE a score call (respectively
+rep/step zero-based 0/15, 1/18, 1/7; norm, E, scale). These small
+counts cannot estimate the relative error rates of the builds.
+R853a repeated three times with integers supplied by the reference
+at each scoring call. All 1248 checkpoints agreed; the normalized
+and E-value hashes agreed exactly with the packaged live R852a. This
+tests preparation, ordering and calibration, not Viterbi correctness.
+R853b brackets live scoring in the small build. R854 compares complete
+emission matrices from balanced trials. 19 harness and 13 emission
+unit tests passed. A failure signal with a printed status of zero now
+requires explicit declaration and agreement with Slurm, as for R768c.
+
+R854 110887 profiles.tsv. Each of three passes compared all
+107,574,094 query positions (29,840 unrecognized letters), 52 chunks.
+Emission hashes exact for stock and two alternative calculations.
+R854 is a microcheck only; stock includes construction of other
+profile arrays and alternatives do not. A fairer full profile trial
+is necessary; the 256-row indexed version took longer than stock.
+No software change from this comparison.
