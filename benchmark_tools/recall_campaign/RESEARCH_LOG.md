@@ -12862,3 +12862,42 @@ R812 110774 passed strict R139 identity using R661 unrooted trees,
 including species guide, raw inputs, final native products and counts.
 R816 observed 110846 reproduced the original factorial (36 effect
 summaries checked against R530 and R800). Joint cases after R799.
+
+## 2026-12-27 15:25 UTC | R702 density experiment: checks complete
+
+R704, R705, R706 and R752 completed: all 192 method x mode x input
+attempts yielded predictions. The R750 reader compared each product with
+the independently regenerated truth, both full and fixed 48 taxa. All
+384 score inventories and the planned trial keys passed R753. Run
+broad_report.run(), dense_inventory.run(), dense_errors.run(),
+broad_contributions.run(), branch_summary.run(), copy_account.run(),
+copy_effects.run() in their experiment contexts; see R707, R753, R755,
+R766, R787, R790 and R794. Scripts and attempt IDs in EXPERIMENTS.tsv.
+
+At 50 taxa on shared tips, Phy recovery gained 11.60 pp recall but lost
+1.21 pp precision relative to the control. All 11,954 added errors
+were on complementary sources; 10,881 in short-stem histories. In the
+fixed 49->50 contrast, the inferred branch change accounts for -5.386
+of the -5.395 pp change in candidate retention. Post hoc suppression
+of large-copy splitting at 50 taxa improved Phy (+0.119 pp precision,
++9.785 pp recall, +5.554 pp F1) but was unsafe for Seq (-5.915 pp
+precision, -0.527 pp F1). This intervention is not a selected method.
+See REPORT.md for scope and competitors. R754 rebuilt 366 files plus
+SHA256SUMS, extracted and independently checked the package in an
+environment with no local archive path or PYTHONPATH. All 15 derived
+tables passed. SHA256 6df220f4cbfc05cc5e650228ea9de967ee1415d3fc4979728589db9fee653b06.
+61 focused checks passed. R138 remains frozen.
+
+## 2026-12-27 15:25 UTC | R845..847 numeric controls
+
+All 17,173,639 raw integer scores matched in both permutations.
+Packed 78-taxon scoring (110855) matched throughout. Reverse 17-taxon
+layout 110854 stopped on an inversion check. No-scoring transport
+110857 was exact. Repeat 110859 had 20 E-value differences in the last
+block versus its in-process reference. No interpretation of apparent
+hit differences without a fresh readback. R847 (110862) stopped by
+design on 34 changed scale values, although a fresh calculation after
+the call matched the recorded initial hash and the archived R846 input
+exactly. Raw integers, normalized scores and E-values agreed throughout
+this first block. Preserve both failures, the NPZ and the comparison
+receipts. Investigate stability before claiming package equivalence.

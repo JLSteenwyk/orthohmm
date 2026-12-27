@@ -236,9 +236,23 @@ def family_limits():
     return md(["Endpoint","Units","Expansion","Seq recovery","Phy recovery","Phy vs OrthoFinder-Phy"],data)
 
 
+def broad():
+    rows = keyed(records("R707_effects",scope="shared48"),"mode","taxa","arm","contrast","measure")
+    data = []
+    for m in ("seq","phy"):
+        for n in ("48","49","50","51"):
+            levels = [pct(rows[m,n,k,"level","f1"]["mean"]) for k in ("control","recovery","of")]
+            delta = []
+            for axis in ("precision","recall"):
+                r = rows[m,n,"recovery","vs_control",axis]
+                delta.append("{} [{}, {}]".format(*(pp(r[k]) for k in ("mean","low","high"))))
+            data.append([m.capitalize(),n,*levels,*delta])
+    return md(["Mode","Input taxa","Control F1","Recovery F1","OrthoFinder F1","dP","dR"],data)
+
+
 CARDS = dict(funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,
              ablation=ablation,guide_counts=guide_counts,family_limits=family_limits,
-             transfer=transfer, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)
+             transfer=transfer, broad=broad, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)
 
 
 def render(name):

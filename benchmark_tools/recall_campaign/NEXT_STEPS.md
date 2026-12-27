@@ -178,3 +178,9 @@ R841-844 passed; see DIRECT_LIMITS.md. R812 110774 and
 R816 observed 110846 verified; wait for R799 before R813..15
 and guide controls. R705 final comparator running. R541D active.
 Current science remains R138. Next ID R845.
+15:17 UTC. All R705..707, R752..753, R755, R766, R787, R790,
+R794 verified. R754 isolation running. R845a 110854 failed
+noninvertible after reverse layout, R846 no input mismatch,
+R845 packed 110855 exact, 110859 reverse repeating, R847 scheduled
+afterany for an independent pre/post check. Next R848. Do not
+alter R780 signatures before R783 or any QfO probe while running.

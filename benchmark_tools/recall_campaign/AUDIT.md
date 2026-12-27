@@ -321,3 +321,23 @@ jobs. R751 regenerates inputs, **not** predictions. The 48 species of
 the smallest input are held fixed in the shared-species comparison.
 Adding a taxon may change inference on shared proteins even when
 the input sequences and true relationships are unchanged.
+
+To check predictions, R752 reads original inference files in
+the R750 clean environment. With the regenerated input hierarchy
+and a corresponding fresh CLI output directory, run for example:
+
+```sh
+python -B "$TOOLS/dense_pairs.py" regenerated 73265301 48 recovery phy fresh-output
+```
+
+Replace the seed, taxon count, arm (`control`, `recovery` or `of`)
+and mode (`seq` or `phy`) as needed. Use the matching output
+directory, not its input folder. For OrthoFinder v3.1.5 use the
+`-o` directory from a single fresh run, `-t 4 -a 4 -S diamond`,
+adding `-og --no-fix-files` only for Seq. For OrthoHMM2 use
+the R138 settings with four CPUs, omitting `--family_recovery`
+only for the control. Both the full and common-taxon counts are
+checked against R706, including a digest of remapped pairs.
+R753 checks the complete inventory. This comparison does not
+require a rerun of any other method or reassign an observed
+prediction difference to one source of variation.

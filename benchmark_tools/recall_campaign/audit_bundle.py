@@ -18,7 +18,9 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     raw_score direct_groups direct_qfo raw_compare
     second_balance
     second_limits
-    direct_bound""".split()
+    direct_bound
+    dense_pairs dense_errors dense_inventory broad_report broad_precision broad_contributions
+    branch_summary copy_account copy_effects""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -61,7 +63,12 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R327_identity R810_parity R832_design R832_targets R833_positives R833_errors R834b_scope
     R834b_channels R834b_room
     R838_margins R839_units R840_limits R840_summary
-    R842_inventory R843_choice R843_units R844_summary""".split()
+    R842_inventory R843_choice R843_units R844_summary
+    R704_attempts R705_attempts R706_scores R706_changes R706_support R706_origins R707_effects
+    R707_changes R707_support R751_cases R752_counts R753_verified R755_origins R765_capacity
+    R765_overview R766_channels R766_bounds R786_bindings R786_layers R786_moves R787_effects
+    R788b_bins R789_layers R789b_incidence R790_cost R790_rescue R792_attempts R793_scores R793_trees
+    R793_changes R793_channels R794_effects R794_trees""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
@@ -69,7 +76,8 @@ SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py 
 DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","REPRODUCE.md","AUDIT.md",
         "BROAD_PROTOCOL.md",
         "RAW_CHECK.md",
-        "DIRECT_LIMITS.md"]
+        "DIRECT_LIMITS.md",
+        "REFINEMENT_DIAGNOSTIC.md","COPY_DOWNSTREAM.md"]
 
 
 def paths():

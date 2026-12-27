@@ -49,6 +49,14 @@ import raw_compare
 import second_balance
 import second_limits
 import direct_bound
+import broad_report
+import dense_inventory
+import dense_errors
+import broad_precision
+import broad_contributions
+import branch_summary
+import copy_account
+import copy_effects
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -386,6 +394,14 @@ def run():
         (second_balance,("R834b_channels","R834b_room",)),
         (second_limits,("R840_limits","R840_summary",)),
         (direct_bound,("R844_summary",)),
+        (broad_report,("R707_effects","R707_changes","R707_support",)),
+        (dense_inventory,("R753_verified",)),
+        (dense_errors,("R755_origins",)),
+        (broad_precision,("R765_capacity","R765_overview",)),
+        (broad_contributions,("R766_bounds","R766_channels",)),
+        (branch_summary,("R787_effects",)),
+        (copy_account,("R790_cost","R790_rescue",)),
+        (copy_effects,("R794_effects","R794_trees",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

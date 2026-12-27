@@ -632,6 +632,59 @@ independent. R719 contains the additional conditions and scopes.
   changes order within proteins, not file order. Neither design
   estimates prevalence in real proteomes.
 
+### A change in refinement at 50 species
+
+The [nested test](BROAD_PROTOCOL.md) kept 48 species, their sequences
+and their true relationships fixed. Each of eight new simulated
+histories contributed four nested inputs. All 192 inferences completed
+and an independent [readback](R753_verified.tsv) verified all 384
+full and shared score rows. Below, F1 is the mean percentage across
+histories on the shared 48. Changes compare recovery with its control
+in pp, with 95% intervals from 20,000 paired seed resamples. Do not
+count an input size or a pair as an independent history.
+
+<!-- broad -->
+| Mode | Input taxa | Control F1 | Recovery F1 | OrthoFinder F1 | dP | dR |
+| --- | --- | --- | --- | --- | --- | --- |
+| Seq | 48 | 68.31 | 73.88 | 69.97 | +2.44 [+1.91, +2.99] | +9.93 [+8.58, +11.19] |
+| Seq | 49 | 68.28 | 73.92 | 70.04 | +2.47 [+1.99, +2.95] | +10.11 [+8.67, +11.39] |
+| Seq | 50 | 66.88 | 75.37 | 70.03 | +3.48 [+2.92, +4.11] | +14.37 [+13.14, +15.76] |
+| Seq | 51 | 66.98 | 75.45 | 69.94 | +3.47 [+2.94, +4.04] | +14.32 [+13.53, +15.51] |
+| Phy | 48 | 86.98 | 92.29 | 95.00 | -0.57 [-1.25, -0.13] | +9.33 [+8.06, +10.75] |
+| Phy | 49 | 86.86 | 92.31 | 94.92 | -0.56 [-1.21, -0.16] | +9.55 [+8.11, +11.11] |
+| Phy | 50 | 83.83 | 90.55 | 96.58 | -1.21 [-2.13, -0.40] | +11.60 [+9.92, +13.23] |
+| Phy | 51 | 84.02 | 90.54 | 95.20 | -1.32 [-2.40, -0.47] | +11.36 [+9.98, +12.67] |
+<!-- /broad -->
+
+At 50 species, Seq with recovery exceeded OrthoFinder-Seq by 5.34 pp
+F1 [3.41, 6.87]. Phy with recovery fell short of OrthoFinder-Phy by
+6.03 pp [-7.48, -4.57]. The latter difference reflects lower recall
+(-12.52 pp), despite a 1.74 pp higher precision point estimate.
+See [R707](R707_effects.tsv), including the full-input and
+neighboring-step contrasts. Recovery improved Phy F1 over its own
+control, but lowered precision in seven of eight histories here.
+The [origin counts](R755_origins.tsv) assign all 11,954 added errors
+to complementary joins, 10,881 between founders with short stems.
+Isolated-copy joins added 11,258 true pairs and no observed errors
+in six active histories. This does not imply error-free recovery in
+other settings. [R766](R766_channels.tsv) separates their contributions.
+
+Moving from 49 to 50 taxa decreased the share of true pairs together
+in a candidate by 5.40 pp. [Replaying refinement](R787_effects.tsv)
+assigned -5.39 pp to the change of branch and -0.01 pp to the change
+of sample under the specified decomposition. The large-copy split
+accounted for -10.95 pp, partly offset by other branch changes.
+These are candidate pairs, not final predictions.
+
+In a [post hoc ablation](COPY_DOWNSTREAM.md) with recovery at 50
+species, skipping only that split raised Phy F1 to 96.10% (change
++5.55 pp [2.90, 8.10]). Precision increased 0.12 pp and recall
+9.79 pp. The same change reduced Seq precision by 5.91 pp and
+Seq F1 by 0.53 pp. The guide files did not change. The experiment
+neither eliminates the Phy precision loss relative to the control
+nor establishes transfer of the ablation. No deployment decision
+uses these exposed results. See [R794](R794_effects.tsv).
+
 ## Functional annotations
 
 GO, EC and FAS are not orthology F1 scores. These means apply to
