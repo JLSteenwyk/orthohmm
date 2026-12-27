@@ -12620,3 +12620,33 @@ candidate eligibility and four in the common eligibility set.
 SwissTrees +64/-0 TP, +0/-0 FP. TreeFam-A +257/-23 TP and +16/-16
 FP. These are not the completed factorial, official readback, or
 results under recovery. R800 tables to be collected jointly.
+
+2026-12-27 13:59 UTC. R819 (110782) positive control successful,
+2p and 32 GiB allocated. After all 24,295 cached unrooted gene
+trees, the supplied intact guide restored identical outputs in all
+six required files, including 5,953,050 pairs. R798 guide is
+present, shared nested clades 42/76, provisional until all trees
+and checks complete. Do not use a partial reconstruction.
+
+R826..829 (RAW_CHECK.md). Extend publication reproducibility with
+independent direct scoring; checks not new scientific samples.
+R826 inventory 87 public input reference files (294 GiB free at
+specification). No redistribution. Python 3.10 / NumPy 2.2.6 in
+the R750 venv, -B -I; the eight-file R827 packet contains neither
+the previous scores nor campaign reference or scoring modules.
+110794/5/6/7 ob/three/ygob/qfo on one core each, 6 GiB (16
+for QfO). The first 28 complete comparisons had exact counts,
+maximum 2.23e-16 absolute metric discrepancy. R828 110798 one
+core 8 GiB; exact agreement for 23,934 VGNC positive edges and
+the 10,765 SwissTrees and 79,320 TreeFam-A labelled pairs using
+R002 reference hashes; last-label VGNC names checked separately.
+This use of older scored data for comparison is only in R828.
+The R827 reader starts from the ordered VGNC annotations and
+Darwin reference tables. All 34 initial tests and 31 focused
+tests including the additional R828 checks passed before jobs.
+
+    python other_reports.py R819 guides --datasets qfo
+    python raw_sources.py
+    python raw_rerun.py R827-D
+    python raw_universe.py R828-qfo
+    python other_reports.py R828 labels --datasets qfo

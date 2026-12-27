@@ -134,3 +134,11 @@ R811b binding addendum COPY_RECOVERY_ROOTS.md. Separate root
     only on complete paired cells, after respective guides and R800
     tables. Collect audit scores units moves; copy_guide_effects.run()
     R825 against R801 on full input. See R818 protocol for identities.
+17. R819 6/6 exact. R798 guide differs from observed (preliminary
+    read before final checks); wait for R799 before supplying swaps.
+    R826..R829: raw reference check for all ten configuration rows,
+    two control arms, and four YGOB results. R828 110798 passed.
+    R827 Slurm 110794..797 (ob three ygob qfo) collect scores after
+    all finish. Keep raw_* and direct_* readers and R826_sources
+    unchanged until all readers pass. Finish raw_compare.py (R829)
+    and isolated ZIP replay R830. Do not distribute raw input files.
