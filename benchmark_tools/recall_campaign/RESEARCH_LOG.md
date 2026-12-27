@@ -13033,3 +13033,57 @@ GROUP_CONSTRAINTS.md. Measure the contribution of the output
 representation independently of algorithm. Not a new set of
 production rules or adjustment to R138 selection. Observed 274 GiB
 free; allow <2 GiB for witnesses.
+
+### 2026-12-27 16:31 UTC | R864/R865 and representation limits
+
+R864 110930 compared all five returned batch arrays on 1,298
+file-matrix combinations in 4,939 matched blocks. Identical, including
+all 158,840 unknown positions out of 810,047,805 across 1,762,136
+sequence records per matrix. Setup elapsed sums 208.47 vs 186.40 s.
+A single CPU, one pair per block, real inputs; not end-to-end timings.
+Stock ran first on 2,467 blocks. No correction for order or host load.
+R865 ties the six instrumentation shares to same-job control CPU.
+R861d 110912 exact; R861e 110913 stopped before np.take during
+profile construction of part 3 (zero-based, pass 0). Saved normalized
+references differ in eight entries of one row from R809 scalar,
+none significant in the reference (preliminary; R873 after R862).
+Do not misinterpret this as observing differences in returned values.
+No substitution for the failed job or change to the paired schedule.
+
+R867 110934 compared official QfO identities. R870 110938 verified
+all 134,153 certificates across 260 capacity profiles by independently
+counting connected components and checking path incidence in R002
+raw labels. At full eligible recall 4, 3,219 and 13,164 negative
+labels are forced for VGNC, SwissTrees and TreeFam-A. Each of the
+three counts is a necessary condition, not a measurement of a
+particular inference engine. In the 1:1 packing the lower bounds on
+FP plus missed eligible positives are 4, 582 and 5,115.
+
+R869. For a specified number of lost eligible positives, maximize
+the required FP over the 13 integer capacity inequalities and zero.
+If none are lost use exact within-component costs. Discard dominated
+axis pairs only. Permit each SwissTrees unit its own partition. For
+any t in [0,1], F1 <= 2 (t^2 P + (1-t)^2 R); maximize each unit's
+linear contribution before averaging. At P >= c use the upper
+envelope of R + w(P-c), w >= 0. Minimize over sampled multipliers
+only; each inequality remains valid by itself. Add 5.01e-9 outward
+for 8-place scorer rounding per axis. Directly enumerate TP counts
+for the two pooled references. The disjoint F1 upper limits are
+99.9875%, 92.0508%, 93.4686%. These are not achieved scores.
+R872 registers a post hoc, label-only feasibility check on a single
+simultaneous disjoint assignment, not a change to an inference rule.
+
+R871 first fixture used an incorrect hand-scored axis. For TP/FP/FN
+of 6/2/2 with tree smoothing use (6+2)/(6+2+4); unsmoothed would be
+6/8. The test now also rejects substitution of the unsmoothed rate.
+No change to the official scorer. All 45 focused checks passed.
+
+R868 110936 and R871: all 12 panels read back, 228 tree units.
+In the recovery Seq assignment, 934/1,337 SwissTrees and
+2,906/5,641 TreeFam-A incorrect calls are forced if all its true
+calls must be retained under disjoint reporting. Recovery Phy
+omits 1,513 and 1,729 negatives respectively that *would* be
+implied by disjoint closure of its true positives. The predictions
+differ, so the latter is not a causal decomposition of the Seq to
+Phy change. Eight of 12 arms gave at least one explicit witness on
+each tree reference. Absence of a witness is not proof of disjointness.

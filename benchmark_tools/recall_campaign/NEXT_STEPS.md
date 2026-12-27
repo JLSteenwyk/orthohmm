@@ -103,3 +103,6 @@ R866 representation constraints plan before R867..870.
 R856e R859 both exact. R861a..c preflight passed. R744 summary
 adapted for separate observers; preview passed on R742c R743 R837a
 and two prior failed attempts. Use R744 only after R836 R837.
+R864/5 complete. R867 and R870 checked. R868 110936. R869 after R870; R871 after R868. No retuning.
+R871 requires R868. R872 fixed for joint feasibility before R874.
+R861e failed, norm before take, R873 quantify all archived event records later. R861d passed. Continue at R873.
