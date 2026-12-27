@@ -400,8 +400,36 @@ def lookup_control():
                     ("Per-pass evidence", mode, b["block"]))
 
 
+def official_copy():
+    get = validation_register.records
+    submissions = keyed(get("R805_native"), "run", "endpoint")
+    total = 0
+    for policy, parent, run in (("no_medium","R797","R802"),("no_large","R798","R803"),
+                                ("neither","R799","R804")):
+        prediction, = get(parent+"_jobs",dataset="qfo")
+        audit, = get("R800_audit",policy=policy)
+        local, = get("R800_jobs",dataset=policy)
+        job, = get(run+"_jobs",dataset="qfo")
+        signature = set()
+        for ep in ("VGNC","SwissTrees","TreeFam-A"):
+            points, = get("R800_scores",policy=policy,layer="delivered",endpoint=ep)
+            row = submissions.pop((run,ep))
+            signature.add(row["pair_sha"])
+            require(row["policy"]==policy and parent==audit["job_id"]
+                    and row["job"]==job["job"] and row["assessment"]==job["sha256"]
+                    and row["local"]==local["sha256"] and row["source"]==prediction["sha256"]==audit["sha"]
+                    and row["submitted"]==row["retained"]==audit["delivered_pairs"],
+                    "Changed native submission")
+            require(all(float(row[k])==float(points[k]) for k in ("precision","recall","f1")),
+                    "Different official score")
+        require(len(signature)==1,"Multiple submitted products")
+        total += int(audit["delivered_pairs"])
+    require(not submissions and total==21175750,"Incomplete copy comparison")
+
+
 def run():
     final_scores.run()
+    official_copy()
     lookup_control()
     for module,targets in (
         (stage_ledger,("R649_stages","R649_misses","R649_sources")),

@@ -13575,3 +13575,38 @@ post-selection experiment (ANCESTRAL_BRIDGES.md, 3e57eb5bc2a621a7f4b59eb49c45f71
 Test one primary local-graft criterion on the unchanged species tree;
 no evidence from R814, R824, R910 or R914. Rejection leaves R138
 unchanged. No new inference or deployment branch.
+
+## R805 offline checks, 2026-12-27 21:53 UTC
+
+R802 110732, R803 110733, R804 111163 all succeeded. R805
+copy_official.collect() bound the archived input and native QfO
+assessment identities and verified all 3 x 3 endpoint results.
+No lost rows (21,175,750 total, not unique calls). All 27 values
+exact at file precision. Disabled large split alone: +9.18 pp
+recall and -2.05 pp precision on TreeFam-A. See REPORT and
+REJECTED_EXPERIMENTS. Portable audit verifies the receipts, exact
+counts and every metric, including four mutation tests. 146 focused
+tests and 9 packet/official tests passed. Added REPRODUCE sections
+8 and 9. R922 submitted as 111337; arithmetic and precision recovery
+price tested independently of pending results. No tuning or relabeling.
+
+## 2026-12-27 21:56 UTC. Readers and synthetic whole-block exchange
+
+R915 111310 passed, all 16 cases, six arms each. Tested primary
+candidate/vacant rule fixed before these observations. In 50 species:
+95,181 extra true and 152 extra false calls. Mean dP +0.108 pp,
+dR +8.562, dF1 +4.880 across 8 histories (paired 95% range +2.26 to
++7.58 pp for F1). No history lost precision. Similar in 51 species,
+not independent samples. This is the exposed stress test. Do not
+select from it. R914 still required after R817; use control reader.
+R824-active and R816-no_medium passed. R814 active.
+
+R919a 111323..5 wrong imports before any data; all three logged.
+Identical reruns R919 111354..6 with frozen01 (R729 order). A local
+preflight detected an incompatible package check in bridge_read:
+the R138 reader requires the R138 package; common.verify requires
+the older control. Withdrew our pending allocation 111337 before
+it started. R922 111358 uses copy_frozen.setup and the original
+control and transfer file identities. Verified in the actual
+worker environment before launch. 28 focused tests passed. No
+change to the scoring or event rules.

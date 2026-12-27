@@ -31,3 +31,20 @@ def test_variability():
     variability([1.,1.5,.8],r)
     with pytest.raises(ValueError,match="Bad timing"):
         variability([1.,1.5,.8],dict(r,mad=0))
+
+@pytest.mark.parametrize("field,reason",[("precision","score"),("retained","submission"),
+                                         ("pair_sha","products"),("local","submission")])
+def test_native_copy(monkeypatch,field,reason):
+    import portable_audit as p
+    p.official_copy()
+    original = p.validation_register.records
+
+    def altered(name,**kw):
+        data = original(name,**kw)
+        if name=="R805_native":
+            data[-1][field] = "0"
+        return data
+
+    monkeypatch.setattr(p.validation_register,"records",altered)
+    with pytest.raises(ValueError,match=reason):
+        p.official_copy()

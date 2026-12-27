@@ -575,3 +575,23 @@ R861e and R861i are failed stability probes, not blank entries.
 No pass-probability or root-cause claim follows. Gene/record
 relabeling invariance is not supported (R784), and exact fixed
 simulation reproductions do not imply invariance to renaming.
+
+### R796..805: removing either or both copy splits, without recovery
+
+Disabling the medium split lost three net true VGNC pairs (5 gained,
+8 lost) at 13 FP. Despite the tiny precision loss and SwissTrees and
+TreeFam-A gains, this is not a strict point improvement. Disabling
+the large split, with medium on or off, lowered precision on both
+VGNC and TreeFam-A. R805 matched the local precision, recall and F1
+in every case with no filtered submissions. The four products are
+development controls, not a new selection or timing panel. Retain
+for investigation of guide changes, group composition and interaction
+with the frozen HMM recovery rule.
+
+### R919a and R922a
+
+111323..5 imported the pre-recovery application instead of R138,
+failed before any data could be opened. Preserve original logs and
+retry unchanged with frozen01 first. 111337 withdrawn before launch
+after the reader's control-package preflight rejected R138. Correct
+the environment identity check, not the prediction or scoring rule.

@@ -117,7 +117,8 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R900_scores R900_checks R901_counts R901_effects
     R892_replay R892_layers R892_jobs R893_blocks R893_stages R893_parity R893_jobs
     R795_plans R795_sizes R797_trees R798_trees R799_trees R800_audit R800_flows R800_scores
-    R800_units R801_effects""".split()
+    R800_units R801_effects R797_jobs R798_jobs R799_jobs R800_jobs R801_jobs
+    R802_jobs R803_jobs R804_jobs R805_jobs R805_native""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md

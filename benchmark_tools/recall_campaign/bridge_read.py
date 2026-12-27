@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import numpy as np
 
 import ancestral_bridges as alg
-from common import HERE, REC, WORKING, PHY, digest, frozen, labels, read, read_groups, task_cpus, timed, verify, write
+from common import HERE, REC, WORKING, PHY, PIN, SPEED, digest, frozen, labels, read, read_groups, task_cpus, timed, write
 import copy_demand as demand
 import copy_guides
 import copy_responses as response
@@ -18,6 +18,16 @@ from scores import Outcome
 from search_contrast import checkpoint
 import second_opportunities as evidence
 from validation_register import records
+
+
+def validate_build():
+    # Imports here include the frozen recovery reader, not the pre-recovery control.
+    response.runner.setup()
+    panel = digest(SPEED/"head35/panel/freeze.json")
+    transfer = digest(SPEED/"head35/verify36/transfer.json")
+    if (panel,transfer)!=(PIN["panel_sha256"],PIN["transfer_sha256"]):
+        raise ValueError("Changed control or transfer freeze")
+    return dict(recovery=digest(HERE/"R138_frozen.json"),panel=panel,transfer=transfer)
 
 
 def sources():
@@ -84,7 +94,7 @@ def assess(ref, anchor, state, count):
 def run(label):
     if (label.split("-")[1]!="qfo" or task_cpus()!=1 or digest(HERE/"ANCESTRAL_BRIDGES.md")!=alg.LOCK):
         raise ValueError("Protocol or allocation")
-    pins = verify()
+    pins = validate_build()
     dest = REC/"results"/label
     dest.mkdir()
     clock = {}

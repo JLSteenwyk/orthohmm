@@ -122,3 +122,14 @@ def test_keep_previous():
     assert np.array_equal(new.pairs,b.pairs)
     with pytest.raises(ValueError, match="graft"):
         p.combine(a,b,np.array([2]),sp)
+
+def test_runtime_identity(monkeypatch):
+    calls = []
+    monkeypatch.setattr(bridge_read.response.runner,"setup",lambda:calls.append(1))
+    monkeypatch.setattr(bridge_read,"digest",lambda k: k.name)
+    monkeypatch.setattr(bridge_read,"PIN",dict(panel_sha256="freeze.json",transfer_sha256="transfer.json"))
+    assert bridge_read.validate_build()["recovery"]=="R138_frozen.json"
+    assert calls==[1]
+    monkeypatch.setitem(bridge_read.PIN,"transfer_sha256","changed")
+    with pytest.raises(ValueError,match="freeze"):
+        bridge_read.validate_build()

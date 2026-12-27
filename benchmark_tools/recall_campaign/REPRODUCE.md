@@ -345,3 +345,92 @@ historical layouts and timings, the plotting environment and Arial.
 The smaller arithmetic audit does not redistribute fonts or the
 manuscript. The main figures use the frozen R138 outputs, not a
 post-selection ablation, prototype or re-labelled trial.
+
+## 8. Trace the post-selection copy experiments
+
+These are staged **research** jobs. The small arithmetic archive
+verifies the summaries, not raw trees or alignment. Full replay
+requires the retained layout rooted at `OH_ARCHIVE`, including
+`benchmarks/work/recall_20261225` (REC), the old application
+and extension identities in `common.verify`, R001/R003, R530,
+R659-R661, R139 and the offline QfO installation. Use a separate
+research checkout and an empty output location for each new job.
+Do not edit an old receipt to pass an identity check: record new
+paths, allocation IDs and digests separately for an independent
+replication.
+
+The execution ledger below identifies the exact argument lists;
+it is **not** a single shell script. Each scheduled row uses one
+Slurm task, physical cores only, one BLAS thread per worker,
+`/usr/bin/time -v python -u` and one `REC/logs/name-JOBID.log`.
+The step identifiers are embedded in the protocol and the reader.
+Use the canonical e5c44d89 imports unless noted; recovery jobs need
+the R138 package (967f2b39) first on PYTHONPATH, *not* the latest
+development build. Leave the shared-host timing panel separate.
+
+| Stage | Invocation after the previous required receipts | Cores |
+| --- | --- | ---: |
+| Partitions | `copy_observations.py R789-qfo` | 1 |
+| Eligibility | `copy_observations.py R789b-qfo R789-qfo` (R138) | 1 |
+| Demand | `copy_demand.py R795-qfo` | 1 |
+| Medium removed | `copy_phy.py R797-qfo R797` | 12 |
+| Large removed | `copy_phy.py R798-qfo R798` | 12 |
+| Neither split | `copy_phy.py R799-qfo R799 R797 R798` | 12 |
+| Four control readbacks | `copy_calls.py R800-POLICY BASE BASE` | 1 |
+| Native checks | `copy_official.py ID ID R800`, ID = R802, R803, R804 in order | 8 |
+| Recovery | `copy_frozen.py NEW-qfo POLICY` (R138) | 4 |
+| Recovery readbacks | `copy_responses.py R816-POLICY NEW` | 1 |
+| Guide interventions | `copy_guides.py ID-qfo`, ID = R819 to R823 | 2 |
+| Guide readbacks | `copy_guide_scores.py R824-active`, `copy_guide_scores.py R824-inactive` | 1 |
+
+Use these four rows without mixing the columns:
+
+| POLICY | BASE | NEW |
+| --- | --- | --- |
+| observed | R661 | R812 |
+| no_medium | R797 | R813 |
+| no_large | R798 | R814 |
+| neither | R799 | R815 |
+
+After each complete step use `other_reports.py` to bind the
+artifacts to the jobs. E.g., `python other_reports.py R797 trees
+--datasets qfo`. For R800 use `audit scores units flows` and for
+R816 `audit scores units changes overlap`, each with the four
+POLICY values after `--datasets`. Use `response` for R812-R815
+and `guides` for R819-R823, each on qfo. R824 needs
+`audit scores units moves --datasets active inactive`. R802-R804
+instead require `copy_official.collect()`. The native workflow
+scores the submitted pair product, not closure of final membership.
+R811 and R818 are the design tables from `copy_design.run()` and
+`copy_guides.design()`; compare each before launching the relevant
+experiment. Read `COPY_QFO.md`, `COPY_RECOVERY.md`,
+`COPY_RECOVERY_ROOTS.md` and `COPY_GUIDES.md` for intervention
+order, identity checks, controls and scope. The summary functions
+are `copy_factorial.run()`, `copy_joint.run()` and
+`copy_guide_effects.run()`, respectively.
+
+## 9. Distinguish fixed-output sensitivity from new methods
+
+- `TAXON_INFLUENCE.md`: run `taxon_labels.py R919-DATASET`
+  in the R138 environment for ob, three and qfo. Collect counts; `taxon_sensitivity.run()`
+  checks the full and one-deletion scores before two-deletion
+  analysis. Taxon indices are local to the input. The predictions
+  do not change.
+- `SPLIT_AGREEMENT.md`: after R817, run `split_support.py R910-qfo`;
+  collect masks and units. Run `split_limit.run()` and
+  `split_certificate.run()`. Optimistic limits use true labels;
+  they cannot serve as prediction rules.
+- `FAMILY_EXCHANGE.md`: control reader for `exchange_qfo.py
+  R914-qfo`; R138 environment for `exchange_broad.py R915-all`. The latter also
+  requires original simulated predictions R704/R792. Collect
+  audit and scores, plus units on QfO. `exchange_summary.run()`
+  evaluates the predefined rule and the separate diagnostic arms.
+- `ANCESTRAL_BRIDGES.md`: R138 environment for `bridge_read.py
+  R922-qfo` on R812 and R822, with the original primary checkpoint.
+  Collect audit, scores and units. `bridge_panel.run()` and
+  `bridge_check.run()` evaluate nested evidence criteria and
+  independently verify effects and limits.
+
+All scheduled steps in this section are single-core. These are
+development comparisons. Never pool their costs with fresh runs
+or include post-selection predictions in the frozen R138 panel.

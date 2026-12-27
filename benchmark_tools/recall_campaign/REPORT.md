@@ -837,6 +837,43 @@ neither eliminates the Phy precision loss relative to the control
 nor establishes transfer of the ablation. No deployment decision
 uses these exposed results. See [R794](R794_effects.tsv).
 
+### Does the same copy split limit recall in QfO?
+
+Yes, at a precision cost. Start from the canonical Phy control,
+**before** enabling family recovery. Hold the primary HMM search
+and graph constant. Change only the indicated refinement steps,
+rebuild expanded candidates, infer the species tree again, and
+reconcile the gene trees. Unchanged, verified raw gene trees could
+be reused. The numbers below are the F1 percentages of the
+**delivered native pairs**, not the accuracy of treating all
+members of a large candidate as orthologs.
+
+| Disabled step | Pairs | VGNC | SwissTrees | TreeFam-A |
+| --- | ---: | ---: | ---: | ---: |
+| None | 5,953,050 | 90.21 | 83.13 | 61.58 |
+| Medium only | 6,053,886 | 90.20 | 83.60 | 62.08 |
+| Large only | 7,515,383 | 97.03 | 83.21 | 68.98 |
+| Both | 7,606,481 | 97.03 | 83.67 | 69.30 |
+
+Disabling the large split alone gained 3,044 true calls and lost
+87 on VGNC. False calls increased from 13 to 83. In TreeFam-A
+it added 4,339 true and 756 false calls and removed 342 true and
+47 false calls. Recall rose 9.18 pp but precision fell 2.05 pp.
+Disabling both splits gained 9.53 pp of TreeFam-A recall at a
+cost of 1.89 pp of precision. Even removing the medium split alone
+failed the exact VGNC precision and F1 checks: 5 recovered, 8 lost,
+13 errors unchanged. The precision decrease was 0.0000101 pp.
+This is a decision under the fixed guard, not evidence that such
+a small difference is biologically important.
+
+The offline official QfO workflow retained every submitted pair in
+each of the three interventions. All 27 endpoint-specific values
+of precision, recall and F1 matched the local calculation exactly.
+These validate scoring, not the inferred biology. See [R800](R800_scores.tsv)
+for counts at all stages, [R801](R801_effects.tsv) for paired
+effects, [R805](R805_native.tsv) for independent readback and
+[the protocol](COPY_QFO.md). No change to the primary results.
+
 ## Functional annotations
 
 GO, EC and FAS are not orthology F1 scores. These means apply to
