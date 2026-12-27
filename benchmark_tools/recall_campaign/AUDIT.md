@@ -192,3 +192,12 @@ The eight results matched their R150 or R152 counterparts. The
 audit compares inputs, prediction digests and scores, not a new
 installation. R723b_inventory.tsv and R724_inventory.tsv record
 the two isolated Python environments.
+
+The R745 table is a compact coverage audit. The three rows per
+freeze count successful and skipped invocations in each additional
+suite. Coverage accumulates over the rows, not over releases. The
+last row adds selected tests run with Numba JIT disabled and may
+repeat tests from the first row. The offline verifier checks
+filenames, file hashes, line denominators and cumulative counts
+against the frozen manifests and test tables. It does not rerun
+the application tests or measure coverage of C or C++ code.

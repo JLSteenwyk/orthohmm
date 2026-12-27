@@ -37,6 +37,7 @@ import reference_influence
 import function_summary
 import risk_balance
 import length_budget
+import package_coverage
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -362,6 +363,7 @@ def run():
         (function_summary,("R735_coverage","R735_overlap")),
         (risk_balance,("R738_contrasts",)),
         (length_budget,("R740_limits","R740_evidence","R740_averages")),
+        (package_coverage,("R745_tests",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

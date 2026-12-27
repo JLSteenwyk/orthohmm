@@ -597,6 +597,16 @@ R725 regenerated all 80 cases with a clean installation. A separate
 installation of the application with the stock Leiden extension
 matched the eight frozen outputs in [R726](R726_replay.tsv).
 These checks do not establish portability to every platform.
+
+[R745](R745_tests.tsv) links the test inventories to the 42 Python
+source files at each freeze. For release01, 2,649 unit tests and
+24 integration tests passed, with two skips and 6,703 of 7,553
+statements covered (88.75%). Running 147 targeted tests with JIT
+disabled brought the combined total to 6,968 (92.25%), including
+557 of 572 in the five recovery modules. JIT-compiled code is
+not fully visible to Python line tracing. These are cumulative
+line counts, not branch or native instruction coverage.
+
 The [log](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/RESEARCH_LOG.md) gives command histories, decisions,
 failure reasons and resource scopes. The [configuration](BEST_CONFIG.json)
 and [branch-specific ledger](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/EXPERIMENTS.tsv) bind the results to

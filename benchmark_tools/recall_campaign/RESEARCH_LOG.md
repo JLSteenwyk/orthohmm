@@ -11597,3 +11597,105 @@ new isolated audit export.
 R737..741 full research suite 1,162 passed, 4 warnings in frozen01.
 18 individual checks before archiving, 4 more corruption checks
 included in full run. Disk 311 GiB free. R541C advancing.
+
+### 09:09 UTC. R742..744 large-panel installation check, implementation only
+
+The R540 package has five exact/accounting differences from R138;
+the stock wheel's Leiden binary differs again from the one used for
+timing. R726 tested young simulated datasets, not graphs with many
+millions of edges. Is the isolated R724 pip build reproducible on
+the real graphs? This is NOT a fresh CLI measurement, a public
+restart mechanism or a replacement for R541/542. Use a research
+runner which injects only (1) canonical high-sensitivity primary
+hit arrays at the collection boundary with their original search
+counters; and (2) for Phy, the unrooted gene-tree cache reader with
+the R138 source directory (membership and input revalidated by
+native code as in R661). No reuse of groups, inferred species
+trees, rooted trees, annotations, reconciliation or pairs. Keep
+replay receipts/logs apart from production. R138 remains the source
+for performance claims. Do not include replay stage times or
+counters as observations of the primary search or MAFFT runs.
+
+R742 pilot: R179 block A, four taxa, both modes, one Slurm core.
+R743: both modes on OB, Three, YGOB and QfO, up to four physical
+cores per task, one study at a time. Only if the pilot works.
+First verify the frozen stock executable via stock_replay.environment
+and the historical run via R696. Check the four Leiden outputs
+against R001 for OB, Three and QfO; all study arms must reproduce
+the R138 graph hash, singleton count, original counters except
+for cache hits and previously corrected singleton telemetry, final
+membership, and where applicable candidate files, recovery evidence,
+marker alignments and tree, events, pair files incl confidence, and
+rooted and reconciled tree bytes. Cache input artifacts are not new
+scientific outputs. Any change is reported, not selected against.
+R744 readback and cross-check. Allow 20 GiB incremental data on
+311 GiB free, require >=220 GiB at launch. Slurm slots as available;
+leave the existing timing lock and R541 schedule untouched.
+
+### 09:14 UTC. R742 preflight
+
+Pilot 110413 stopped before graph construction: stock_graph.py
+f9a6a0c52213926f8b3fd0c49b36ddeee5df0bb08ada3de15ae837ba8d22d402
+omitted mkdir of the requested output directory. The CLI printed
+"Output directory does not exist" and exited, worker check caught
+the absent search. Preserve all files. R742b repeats in a fresh
+directory, unchanged stock_worker.py
+1296eb85e5a0e9a3fe3e290fee25b752d0b07bc17c94f14b1f179e3c278dc2fc.
+Changing only the parent mkdir to also create out/.
+
+### 09:26 UTC. R742b receipt and R742c replication
+
+110417 (stock_graph.py
+03b477d416c10a0a5a73a58df2e0bbc9fb56cd415bf66831f85a928f6006e59d)
+finished both per-mode checks and wrote both tables, then failed at
+stock path lookup writing verified.json: "APP/" in Python code was
+inadvertently expanded as though it was a path in a patch header.
+Failed attempt retained; never count as a verified job. A new test
+exercising the receipt writer failed on that expression. Change only
+that lookup to stock.APP, worker unchanged; prospectively repeat the
+entire pilot as R742c, driver
+0228de2292964b675fabad95d00ece600d8045771366596a84e098801a32b2ac.
+Both pilot issues are specific to research infrastructure.
+
+### 09:28 UTC. R744..746 packaging checks (no selection)
+
+R744 will read the stock tables against R696, R222, R726 and the
+available edge counts in R711. Distinguish the archived input
+pairs, rewritten search arrays, reused raw trees, and the newly
+computed marker/rooting/reconciliation work. R745 will verify the
+two cumulative file-level line coverage inventories against their
+biological and deployment source freezes. Tests under a different
+backend may repeat test cases; count test invocations by suite and
+report the extra Python lines visible without JIT separately. R746
+will check a portable audit including R745; include R744 after the
+last replay finishes. No change to the benchmarks or candidates.
+
+### 09:35 UTC. R742c and R745..746 passed; R743 submitted
+
+110448 verified both arms on four proteomes, 73,266 genes.
+Both table SHA256 values identical to R742b before its writer
+failure. 33,780 Seq and 34,503 Phy groups. Of 20,174 files for
+Phy, 7,902 refer to original FASTAs and alignments, 3,951 raw
+gene tree checkpoints were supplied, 7,902 rooted/reconciled
+trees generated. The 200 marker alignments and guide were rebuilt.
+All four graph partitions matched across modes. These are checks
+of installation, not new biological predictions or speed tests.
+
+    python stock_graph.py R742c-ob4
+    python other_reports.py R742c replay layers --datasets ob4
+    python stock_graph.py R743-D
+
+D = ob three ygob qfo respectively 110452..455, afterany to
+preserve independence of the sites, one job at a time, 4 cores
+14 GiB (32 GiB QfO). Free 307 GiB at submission. Use the frozen01
+parent environment. stock_replay.environment verifies the distinct
+stock R724 environment and the application in the isolated worker.
+
+R745 package_coverage.py verified cumulative statement counts
+against all 42 source digests of each build, adding 265 lines
+(139 in recovery_evidence.py) in targeted no-JIT tests after unit
+and integration in the R540 package. 557/572 lines for the five
+recovery modules. Two unit skips were the CUDA and archive-only
+cases, latter checked separately (R539). R746 222-file audit:
+0c08b493d2a6188f532c16f338c1f266a11521fd84f81f8b58cde99e5690bb66.
+All 1,174 research tests passed (four warnings).

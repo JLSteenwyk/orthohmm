@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 09:06 UTC
+Updated 2026-12-27 09:35 UTC
 
 - Science locked. R138 967f2b39 (R134-supported) opt-in only.
   Do not tune on R137, R149..152, R158, R466/487, R510 or later
@@ -95,3 +95,13 @@ Updated 2026-12-27 09:06 UTC
   length/traits vs within-label, within-taxon summaries (R738)
   are distinct from official scores (R740 limits only). R741
   isolated 216 files / 10 report tables checked. No new tuning.
+- R742 and R742b failed research pilots preserved, R742c passed.
+  R743 ob, three, ygob, qfo 110452..455 four cores serial afterany.
+  Collect via other_reports R743 replay layers --datasets ob three
+  ygob qfo after all pass. Then R744 stock_summary.run() and add
+  R742c/743 replay,layers,jobs + R744_inventory + stock_summary
+  to portable export. Interpretation: stock binary, checkpoint
+  inputs, no production timing or independent predictions.
+- R745/R746 passed, audited both sets of test counts as well as
+  10 report tables in 222-file isolated packet. Do not replace
+  R138 with release01 in the timing or biological study.
