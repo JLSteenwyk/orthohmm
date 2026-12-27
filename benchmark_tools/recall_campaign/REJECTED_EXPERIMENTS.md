@@ -520,3 +520,20 @@ was unrelated to inference or membership. Do not score this attempt.
 
 R758a 110538 did not pass the label argument to run(); failed
 before data or outputs. Only the invocation was corrected.
+
+R768 110592 and R769 110593: Numba import initialized the cache
+inside the expected-fresh destination; stopped at mkdir, no
+analysis. Moved the caches to separate fresh sibling paths.
+R768b 110594: staged primary checkpoint but the CLI requires an
+existing out directory; the usage assertion rejected zero calls.
+R768c wrapper creates that empty directory; unchanged CLI and
+guard. No failed attempt supplies a score or a timing.
+
+R768c job 110596: three diagnostic spawn workers imported the
+old checkout before release01 due to historical reader path prepends.
+BrokenProcessPool; workers exited and parent stuck in shutdown/join.
+Sent SIGINT only to this failed diagnostic batch. Signal 2 overrides
+the printed GNU status 0; use R768c_failure.tsv, not a jobs table.
+No prediction. R768d 110607 restores release01 first after research
+imports and verifies the exact paths in a spawn child before use.
+This issue was confined to the research launcher.

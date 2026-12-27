@@ -142,3 +142,6 @@ Updated 2026-12-27 10:06 UTC
   full controls ongoing from history 3 on. R766 after R706/R755.
   R764 ZIP includes R762..763, not pending analyses. No manuscript
   until the release, independent validation and records are checked.
+R767..771: see RESEARCH_LOG for launch flags and dependencies. Preserve both failed CLI trees. 32 and 12 core component R709 passed. R769b all 99044 repeated hits exact. 110596 R768c integrated in progress. R770/771 afterok:110595. R705 p4 running; 4/8 R752 complete.
+2026-12-27 11:07 UTC: R769b, R770 and R771 exact. R541C third launch 110603 only afterok R768c (110596), 109283 afterok 110603. If 110596 successful coll R768c joins qfo and call recovery_crosscheck.run() for R772. No relaxation of guard or protocol.
+11:10 UTC: R768c diagnostic pool imported old research checkout in spawn children, failed before recovery. R768d 110607 fixes launch only, both parent and child preflight passed. 110603 now afterok:110607. coll R768d joins qfo after success, then R772.

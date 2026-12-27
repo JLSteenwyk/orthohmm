@@ -12021,3 +12021,59 @@ a tolerance change. Full campaign tests: 1215 passed.
 R709 c12 and c32 (110028 and 110069) independently reproduced
 all eight recovery counters and R144 final partition SHA db6c8edf
 from the 109282 checkpoint. This does not explain the two failures.
+
+### 11:07 UTC | R767..772. Full QfO release diagnosis
+
+Use Slurm, release01 first on PYTHONPATH, native runtime, no GPU.
+These checks never supply end-to-end timings. R767 110588 verified
+both failed full launches through identical refined groups and the
+three recorded supplementary counters vs R144 for 110010. No score
+vectors retained from the interrupted supplementary step. Neither
+failure produced an accepted deployment.
+
+    retry_readback.py R767-qfo
+    downstream_probe.py R768c-qfo
+    overlap_probe.py R769b-qfo component
+    scalar_secondary.py R770-qfo R769b-qfo
+    leader_probe.py R771-qfo R769b-qfo
+
+Move NUMBA_CACHE_DIR outside the diagnostic directory, a new path
+per replay. OMP and Numba initially 4 for 110595 (12p) and 110596
+(32p). Keep primary arrays writable as in CLI; compare raw hashes
+before ranking, test all directed overlaps even among losing targets.
+R768c uses the R767 checkpoint in place of the primary search;
+its counters for cached work are not timings. R769b 110595 all
+99,044 repeated hits exactly equal, among 569,944 supplemental and
+90,687,327 primary. 470,900 new significant hits. All eight
+recovery counters and final groups equal the original R144.
+
+R770 110597 (4p), all 88,884 queries with positive additional hits:
+regroup in blocks of 2,048 profiles, rescore individual pairs via
+scalar int32 with no X-drop and via multipair SIMD. Maximum raw
+score 17,587; zero integer discrepancies or normalized deviations.
+Not a test of saturating 16-bit arithmetic on this data. R771
+110599 (1p, NUMBA_BOUNDSCHECK=1): compare to independent stable
+NumPy sort by decreasing HMM score within (query, subject species)
+after exact duplicate check. All 15,528,610 top and runner-up rows,
+66,723 ties and 99,044 repeats agree; read-only and in-memory agree.
+
+R541C 110603 dependency afterok:110596. Same release01 command,
+resources and PYTHONFAULTHANDLER=1 as 110010. New empty directory
+and no scientific reuse. 319 GiB free, min 180. 109283 moved to
+afterok:110603; no concurrent matched runs. This attempt is only
+warranted on success of the integrated replay plus R709, R769b,
+R770, R771, not by dropping the guard. Do not claim a diagnosed
+cause or a fix on the basis of a successful retry. R772 links these
+receipts after 110596. R705 p4 and R743 QfO still running.
+
+11:10 UTC correction to R768c launch above: 110596 diagnostic
+spawn failed (see REJECTED_EXPERIMENTS). Use spawn_probe.py
+preflight then spawn_probe.py R768d-qfo with release01 and a
+separate NUMBA_CACHE_DIR. 110607 preflight confirmed correct
+parent/child app. Moved 110603 to afterok:110607 before sending
+SIGINT to the stalled failed diagnostic. No changes to any other
+jobs. Follow with R772 using R768d rather than R768c.
+
+R767..771 and R772 diagnostic unit tests: 1,221 research
+tests passed in frozen01 (four warnings); six focused tests
+passed after launcher correction; R768d running, R772 pending.
