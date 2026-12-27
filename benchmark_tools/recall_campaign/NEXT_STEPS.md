@@ -107,3 +107,7 @@ to separate verified copies on a second volume. Export by value
 R941..943 complete; R942/R943 in audit packet. Simultaneous
 omissions bound F1 but not precision losses; preserve the
 distinction. Next R944.
+R944..947 HIT_AGREEMENT.md nonleader numerical check. Use release01
+on R769b, never modify that copy or the benchmark prompts. This
+checks repeat agreement, not a remedy for numerical instability.
+Next R948.
