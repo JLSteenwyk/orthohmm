@@ -124,3 +124,8 @@ R811b binding addendum COPY_RECOVERY_ROOTS.md. Separate root
     checking parent tables before launch. Collect R816 audit scores
     units changes overlap on policy labels, then copy_joint.run()
     for R817 once R800 recorded. No change to selection.
+15. R818 COPY_GUIDES.md, R819 110782 positive control, e5c 2p
+    32 GiB. R819 guides (qfo). Preserve copy_guides.py unchanged.
+    R820..823 swaps only after R819 and R799, if the guide hashes
+    differ as specified. Implement paired readback and decomposition
+    R824..825 (local only). R796 owns the official comparison.

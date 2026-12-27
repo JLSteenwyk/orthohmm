@@ -12572,3 +12572,18 @@ paired denominators, interaction arithmetic and malformed input
 rejection. R796 and R811 are post-selection diagnostic studies.
 Do not treat their outputs as held-out confirmation or timings.
 R793 p0..4 readbacks verified to date, not a completed panel.
+
+2026-12-27 13:42 UTC. R818 protocol and R819 guide input control.
+R797 still running, R798 not started; no altered QfO scores seen.
+The inferred guides, candidate groups and the interactions of
+the two can all affect native predictions. Compare reciprocal
+swaps within medium-split setting at fixed unrooted trees and
+satellite constraints, after R799 and only if guides differ.
+This test is on the exposed QfO data and does not change the
+method, locked criteria or mode. Eight targeted tests passed.
+297 GiB free. R819 110782 submitted, at most 2h and 32 GiB,
+two cores. Control hashes must match, not just output counts.
+
+    python -c 'import copy_guides as g; g.table(g.HERE/"R818_plan.tsv",g.design())'
+    python copy_guides.py R819-qfo
+    python other_reports.py R819 guides --datasets qfo
