@@ -630,6 +630,49 @@ correct labels were known. These limits concern the scored
 subset, not unannotated calls or practical separation by a model.
 See [R877](R877_interaction.tsv).
 
+### Which part of the Phy output makes the difference?
+
+"Seq" and "Native" are the two registered products for QfO. "Group"
+is a diagnostic: call every cross-species pair in a reported full-run
+orthogroup. These three columns show F1 (%). OrthoHMM2 uses recovery.
+OrthoFinder 3.1.5 Seq uses the pre-phylogenetic MCL checkpoint of
+the same run as Native. Neither Group product is a separate method.
+
+<!-- products -->
+| Endpoint | Tool | Seq | Group | Native | TP omitted | FP omitted | Unique TP outside | Unique TP inside |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| VGNC | OrthoHMM2 | 75.05 | 70.67 | 96.03 | 476 | 17,403 | 29 | 56 |
+| VGNC | OrthoFinder | 14.28 | 15.54 | 98.85 | 299 | 258,674 | 1,139 | 348 |
+| SwissTrees | OrthoHMM2 | 70.16 | 69.63 | 83.61 | 115 | 2,074 | 45 | 111 |
+| SwissTrees | OrthoFinder | 69.05 | 67.89 | 84.84 | 231 | 3,799 | 422 | 47 |
+| TreeFam-A | OrthoHMM2 | 67.23 | 65.99 | 64.91 | 3,007 | 5,035 | 97 | 659 |
+| TreeFam-A | OrthoFinder | 73.44 | 73.26 | 79.19 | 8,702 | 21,224 | 8,057 | 1,500 |
+<!-- /products -->
+
+TP and FP omitted count pairs in Group but not Native, within
+each tool. No native call fell outside its own reported groups.
+On SwissTrees the change in F1 from Group to Native was +13.98 pp
+for OrthoHMM2 (paired tree interval +6.11 to +22.79) and +16.95 pp
+for OrthoFinder (+8.32 to +26.70). On TreeFam-A the corresponding
+changes were -1.07 and +5.93 pp. These contrasts depend on which
+product is evaluated, not just on the use of trees.
+
+The last two columns instead compare native predictions **between**
+tools. Of 9,557 TreeFam-A positives called by OrthoFinder alone,
+8,057 fell outside any shared OrthoHMM2 group and 1,500 were in
+the same group but not called. Conversely, OrthoHMM2 alone called
+756 positives, 659 within the same OrthoFinder group. Most
+OrthoFinder-only true pairs also crossed OrthoHMM2 group boundaries
+on VGNC (1,139/1,487) and SwissTrees (422/469). This localizes the
+gap but does not identify a safe merger. Of 1,686 TreeFam-A errors
+specific to OrthoFinder, 1,524 also crossed these boundaries. Counts
+are not recall percentages; SwissTrees averages smoothed tree rates.
+
+See [product definitions](PRODUCT_PATHS.md), [matched contrasts](R883_contrasts.tsv)
+and [exclusive calls](R885_losses.tsv). The diagnostics use the same
+two complete OrthoHMM2 products and OrthoFinder records as R827,
+not a new inference, a union of outputs or a change in scoring.
+
 ## Independent tests and stress tests
 
 The first seven conditions used ten post-lock Zombi seeds and the

@@ -13117,3 +13117,35 @@ first repetition. R861j 110918 completed. Preserve observed
 order and outcomes. R878 fixed before R879, four alternating
 triplets with archived integers replacing every live Viterbi
 call. R873 after R862 for paired changes. Do not infer causation.
+
+R881. The extracted evidence packet (SHA256
+cbeb8834ee7d0c53e9366ffe316ea67bd3446a4ee59abf861574e90909ae3d33)
+passed outside the archive, 391 files, 16 report cards. R861k
+and l independently matched both passes. R879 110977 is the
+fixed twelve-process archived-score cohort; its first six
+finished exactly. Do not interpret unfinished results as a fix.
+
+R882 110999 compared three products on the same QfO data. Checked
+the original manifests for both OrthoFinder score inputs against
+all five group files including N0.ids.tsv. Reconstructed 18
+registered endpoints, 180 unit scores including the intermediate
+product, 420 paths. No native pair outside the official final
+groups. R883: 27 contrasts. For recovery, using native calls
+instead of all pairs within full-run groups removes 17,403/17,416
+VGNC and 2,074/2,075 Swiss false positives, alongside 476 and
+115 correct calls. It removes 3,007/24,363 TreeFam-A true calls.
+F1 changes +25.36, +13.98 and -1.07 pp, respectively. 89 tests
+passed. R884: after R883, same-label intersections (PRODUCT_PATHS).
+R885 contrasts native calls, not intermediate memberships as a
+substitute for native accuracy.
+
+R884 111009. The 420 marginals match R882 for positives and
+eligible called negatives. R885: of 1487, 469 and 9557 exclusive
+OrthoFinder native TP on VGNC, SwissTrees and TreeFam-A, 1139,
+422 and 8057 are outside any shared OrthoHMM2 recovery Phy group.
+The reverse includes 85, 156 and 756 true calls exclusive to
+OrthoHMM2. See R885_losses for raw positives, errors, paired
+Swiss intervals and recall mass. Final-group selection alone
+cannot recover all of the gap; final group edges are not
+equivalent to native ortholog predictions. R861m passed.
+A new portable extraction audit is due after adding the readers.

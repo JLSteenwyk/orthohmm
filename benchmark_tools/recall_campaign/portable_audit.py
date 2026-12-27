@@ -62,6 +62,8 @@ import group_readback
 import group_examples
 import profile_scope
 import group_interaction
+import product_effects
+import product_gaps
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -412,6 +414,8 @@ def run():
         (group_examples,("R875_examples",)),
         (profile_scope,("R865_timing","R865_scope",)),
         (group_interaction,("R877_interaction",)),
+        (product_effects,("R883_scores","R883_contrasts",)),
+        (product_gaps,("R885_losses",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

@@ -22,7 +22,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     dense_pairs dense_errors dense_inventory broad_report broad_precision broad_contributions
     branch_summary copy_account copy_effects
     group_examples group_limits group_readback profile_scope
-    group_interaction""".split()
+    group_interaction
+    product_effects product_gaps""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -74,7 +75,9 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R864_inventory R865_scope R865_timing R867_units R867_profiles R868_outputs R869_limits
     R869_guards R869_units R870_verified R871_closure R874_scope R874_profiles R874_units R874_arms
     R875_examples
-    R876_links R877_interaction""".split()
+    R876_links R877_interaction
+    R882_inventory R882_units R882_paths R883_scores R883_contrasts R884_positive R884_negative
+    R885_losses""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
@@ -84,7 +87,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "RAW_CHECK.md",
         "DIRECT_LIMITS.md",
         "REFINEMENT_DIAGNOSTIC.md","COPY_DOWNSTREAM.md",
-        "GROUP_CONSTRAINTS.md","GROUP_FEASIBILITY.md"]
+        "GROUP_CONSTRAINTS.md","GROUP_FEASIBILITY.md",
+        "PRODUCT_PATHS.md"]
 
 
 def paths():

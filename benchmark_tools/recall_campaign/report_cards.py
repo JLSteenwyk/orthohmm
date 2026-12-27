@@ -263,8 +263,25 @@ def disjoint():
                "Label example F1","Upper limit"],data)
 
 
+def products():
+    scores = keyed(records("R883_scores"),"endpoint","arm","product")
+    moves = keyed(records("R883_contrasts",before="groups",after="native"),"endpoint","arm")
+    losses = keyed(records("R885_losses"),"endpoint","called","missed","other_group")
+    data = []
+    for e in ("VGNC","SwissTrees","TreeFam-A"):
+        for arm,other,name in (("recovery","external","OrthoHMM2"),("external","recovery","OrthoFinder")):
+            delta = moves[e,arm]
+            if int(delta["tp_added"]) or int(delta["fp_added"]):
+                raise ValueError("Calls outside reported groups")
+            data.append([e,name,*(pct(scores[e,arm,k]["f1"]) for k in ("seq","groups","native")),
+                         *(f"{int(delta[k]):,}" for k in ("tp_lost","fp_lost")),
+                         *(f"{int(losses[e,arm,other,z]['tp']):,}" for z in ("outside","inside"))])
+    return md(["Endpoint","Tool","Seq","Group","Native","TP omitted","FP omitted",
+               "Unique TP outside","Unique TP inside"],data)
+
+
 CARDS = dict(funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,
-             disjoint=disjoint,
+             disjoint=disjoint,products=products,
              ablation=ablation,guide_counts=guide_counts,family_limits=family_limits,
              transfer=transfer, broad=broad, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)
 

@@ -107,7 +107,16 @@ R864/5 complete. R867 and R870 checked. R868 110936. R869 after R870; R871 after
 R871 requires R868. R872 fixed for joint feasibility before R874.
 R861e failed, norm before take, R873 quantify all archived event records later. R861d passed. Continue at R873.
 R873 after R862 via one release01 CPU. R874,R875 passed. R876 110959
-then R877. R878 protocol, then R879 archived_scores. R861e+i changed norm.
+then R877. R878 protocol, then R879 archived_profiles.py. R861e+i changed norm.
 R876 and R877 complete. Next R879 after preregistration commit.
 R879 archived_profiles.run, signatures include stability_cohort.py
 as well as the R861 pins. Keep them unchanged.
+R879 110977 via archived_profiles.py. R861k/l verified. R882 110999; R883 and evidence packaging after collection. No effect on selection.
+R882 R883 passed 18 checks. R884 111009 paired path readback then R885. Keep R861/R879 signatures unchanged.
+
+R884 and R885 done. R861m passed. R886: matched sensitivity of
+reported memberships to later root HOG tables (secondary, no change to
+benchmarks), including checked input aliases and singleton padding.
+Keep PRODUCT_PATHS.md unchanged until evidence is packaged.
+Track R836 (R837b after trace), R861 then R862/R873, R879 then
+R880, R782 then R783/R784, R798 then R799 onwards.
