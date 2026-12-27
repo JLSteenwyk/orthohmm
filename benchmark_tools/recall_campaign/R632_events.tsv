@@ -1,0 +1,36 @@
+dataset	layer	endpoint	replayed	proposals	scoring	tp_only	mixed	fp_only	raw_tp_sum	raw_fp_sum
+ob	base	OrthoBench	24	15763	245	13	38	194	5628	36517
+ob	iter	OrthoBench	24	12589	178	11	29	138	3497	25859
+ob	stable	OrthoBench	24	4266	79	6	13	60	1754	5318
+ob	global	OrthoBench	18	92863	150	4	6	140	502	11197
+ob	parents	OrthoBench	18	49563	6	0	0	6	0	247
+ob	parsimony	OrthoBench	18	57503	2	0	0	2	0	2
+ob	twice	OrthoBench	18	52002	1	0	0	1	0	1
+three	base	Three Kingdoms	24	27861	53	42	0	11	238	425
+three	iter	Three Kingdoms	24	26559	54	52	0	2	259	80
+three	stable	Three Kingdoms	24	7320	48	47	0	1	251	72
+three	global	Three Kingdoms	18	303489	37	37	0	0	124	0
+three	parents	Three Kingdoms	18	233831	26	26	0	0	98	0
+three	parsimony	Three Kingdoms	18	242398	12	12	0	0	35	0
+three	twice	Three Kingdoms	18	234515	24	24	0	0	89	0
+qfo	base	VGNC	24	232273	424	411	1	12	551	22
+qfo	base	SwissTrees	24	232273	8	2	1	5	78	370
+qfo	base	TreeFam-A	24	232273	1565	1040	53	472	3048	1761
+qfo	iter	VGNC	24	200989	417	379	1	37	517	65
+qfo	iter	SwissTrees	24	200989	6	1	1	4	49	331
+qfo	iter	TreeFam-A	24	200989	1278	852	40	386	2462	1401
+qfo	stable	VGNC	24	35993	94	90	0	4	140	11
+qfo	stable	SwissTrees	24	35993	4	1	1	2	49	290
+qfo	stable	TreeFam-A	24	35993	348	247	17	84	1257	483
+qfo	global	VGNC	18	731874	578	509	1	68	686	81
+qfo	global	SwissTrees	18	731874	3	2	0	1	3	10
+qfo	global	TreeFam-A	18	731874	2246	1774	44	428	3552	725
+qfo	parents	VGNC	18	617666	343	290	2	51	383	60
+qfo	parents	SwissTrees	18	617666	0	0	0	0	0	0
+qfo	parents	TreeFam-A	18	617666	1876	1670	38	168	2891	350
+qfo	parsimony	VGNC	18	732645	417	341	1	75	436	86
+qfo	parsimony	SwissTrees	18	732645	0	0	0	0	0	0
+qfo	parsimony	TreeFam-A	18	732645	2973	2597	42	334	4143	564
+qfo	twice	VGNC	18	592034	382	330	1	51	429	59
+qfo	twice	SwissTrees	18	592034	0	0	0	0	0	0
+qfo	twice	TreeFam-A	18	592034	1896	1619	44	233	3144	457

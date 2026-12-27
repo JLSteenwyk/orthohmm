@@ -467,3 +467,14 @@ clear0.pair.slot, mean +.00315 passes R621 105 cases, fails R622
 40-taxon turnover P -0.0000111. R623: the sole merger introducing
 416 FP in this condition reproduced the same error as R608. R624
 not triggered. Neither use agreement as proof nor tune on the failure.
+
+R625..629. Completing every positive link under a binary guide on
+the current partitions is equivalent here to R550. All three QfO
+precision values decrease. The single-contact extensions across
+internally compatible components (R629) all decrease TreeFam-A
+precision despite additive recall and exact simultaneous closure.
+Highest mean +.002227 loses OB and TF P.
+
+R631 reverse tree-nominated proposals, HMM rivals. Six settings
+avoid five-way point losses but the best improves mean by .00037348
+vs R135. Zero eligible under R169; no additional transfer or tuning.

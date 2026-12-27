@@ -9731,3 +9731,242 @@ R541A finished but awaiting R542. Release not substituted for
 R138. Reconciled superseded early register entries R154/155,
 R221, R227, R451/474/589; use CLI records not audit-job cost
 for R179 timings. Nothing changed in scientific evidence.
+
+### 02:09 UTC R625-626: least fixed-guide completion, not whole-group closure
+
+Motivation: R623 found a true direct match can force wrong
+assignments under a whole product; R590..3 protected the absence
+of an induced four-vertex path, but compatibility with an inferred
+guide imposes additional requirements. See Lafond & El-Mabrouk
+2014 doi:10.1186/1471-2164-15-S6-S12, esp. Theorem 4 (consistency
+with a given species tree), not a claim to have implemented the
+authors' algorithm. Investigate the following positive-only special
+case and its consequence for prediction under a fixed **binary**
+species guide. Assume a vertical speciation/duplication tree,
+arbitrary loss, no transfers, no ILS. Positive input pairs are
+required for this construction; other cross-species pairs unknown.
+A disagreement does not imply a ground-truth error by itself.
+
+Process the species nodes bottom up. At split s, take components of
+the positive graph induced by taxa descending from s. For each
+component, require every pair between opposite children. Necessity:
+all genes connected by such a path are descendants of the same
+lineage entering s (a path restricted to these taxa cannot pass
+through a duplication above s); thus opposite-child members of one
+component have a speciation MRCA at s. Equivalently the root of a
+connected component spanning both children cannot be a duplication
+after pruning to these leaves. Sufficiency: for each component
+spanning s, on each side combine the disjoint child components
+with duplications, join the two sides with the speciation s.
+Combine remaining components with duplications above this history;
+no other positive pairs needed. Distinct extant genes of one taxon
+are separate leaves. Completion never joins previously disconnected
+vertices at any split. This gives a unique inclusion-minimal
+extension of positive pairs, not a unique gene tree. Fixed guide
+is a strong model assumption; never impute unknown pairs as
+benchmark truth, or interpret a guide conflict as a certain FP.
+
+R625: construct and verify this operation; compare to all possible
+compatible tiny histories, an independent connectivity formulation,
+matrix order, taxon permutations and incomplete lineages. Evaluate
+how much R135 already violates this condition. R626: independently
+check on real data (all populations); score all additional calls
+against QfO only, groups unchanged; preserve all R135 links. Assess
+possible and actual benefit before extending to HMM matches between
+distinct native components. Same earlier screens and R169 controls;
+no alteration of deployed method, no training on reserved samples.
+Budget <2 GiB storage at 408 GiB free. R541B in progress.
+
+### 02:15 UTC R625-626 confirmed. R627: prospective single-link products
+
+R625 109362..4 all 3 verified, 11 tests including every positive
+edge subset on four rosters of five genes (enumerate all binary
+duplication/speciation-labelled topologies), plus shuffled and
+balanced checks. R626 109366..8 sparse SciPy components labelling
+each split de novo on both the asserted and spanning graph confirm
+every count and identity. On these specific cographs the added
+edges equal R550 local incompatible triples (by identity, not just
+count). Reconfirmed R551: 573829 QfO additions, VGNC 43TP/2FP,
+Swiss 15TP/46FP, TF 562TP/54FP; precision lost on all three.
+Do NOT add all the forced links; the inferred tree can be wrong,
+and the input itself includes false positives.
+
+R627. Instead restrict to two distinct connected components A,B
+whose native calls already agree with the fixed binary guide (NO
+R625 additions in either). Contrast one proposed HMM-supported
+link x,y across them with a whole Cartesian-product join. Conditional
+on this single assertion, the only implied additions are across
+these two components. A pair u in A, v in B at species split s
+is newly required iff u is connected to x and v to y in their
+old clade-restricted graphs at s. This follows because the new
+edge is the only cross-component step. Compute path heights using
+the R625 spanning forest; verify versus full recalculation.
+When several proposed pairs join the same components require the
+existence of one proposal implying all of them. If p implies q
+its split must be at or below that of q, and mutually implied
+pairs at a shared split give the same product. Thus try a lowest
+postorder split, require all, abstain on incompatible alternatives.
+Never choose which contacts to cover using reference evidence.
+
+Maps: unique0 (base), unique2 (iter), common to rounds 1 & 2
+at both score floors (stable). R627 inventory includes all single-
+edge implications without requiring membership disjoint in taxa.
+Inspect product sizes before projecting; R628 positive-only reach
+and contrast to assigned calls, measure agreement with other rooted
+HMM trees and genome-wide match coverage without consulting labels
+for inference. Initial budget <3 GiB new at 387 GiB free; no new
+alignment or search. Deployment would need complete source guards
+and R169 conditions as before, and independent testing.
+
+### R627 result and R628 before evaluation (2026-12-27 02:21 UTC)
+
+109380..2, 19 focused tests incl direct, unrestricted recalculation
+over every possible individual assertion in randomized small examples.
+R627_costs: on QfO 393081 stable anchors across components, 228083
+on clean products, 171075 survive the single-contact constraint across
+35993 distinct offers. 2116259 pairs would be required (vs 3715091
+in complete products including same species). This is a union of
+*alternatives*, not a prediction. Alternatives can conflict.
+
+R628: establish total TP-only potential if all offers are available
+independently; for native tasks only, score the unfiltered union
+additions for error diagnostics. Validate the complete HMM vote
+counts, absence of overlaps, provenance and input order first. Test
+how reach changes with intact source groups (including within-group
+products), taxon overlap, any or complete alternative tree support
+(R544b/c & R558 rooted contexts, R351 all eligible context pairs,
+R406 weak90 D+L unanimous), direct HMM matches across maps and
+a test of every gene in the group participating in the implication.
+No de novo thresholds from label data. Prespecify R629 only if all
+offers have mean TP-only gain >=.002 over R135 in at least one map.
+R169 gates and no re-use of unexposed data for tuning. Search indices
+and trees used here already archived; future deployment would require
+equivalent costed evidence or different on-demand checks.
+
+### R629 prospective conditional plan (before R628 results)
+
+At most one accepted product touching each original R135 group,
+including within-group pairs (a loop is counted once). Rank on
+votes * (votes / implied): require a unique best on both sides;
+do not fall through to weaker candidates after veto. Ties abstain.
+Use each R627 map, scopes unrestricted, intact sources (or within),
+intact disjoint sources only and every participant touched. Veto
+tests: none (reference), tree corroborates at least one anchor,
+tree corroborates every anchor, every pair witnessed by HMM or
+tree, both latter requirements, every pair witnessed by tree.
+3 x 4 x 6 = 72. Disjoint links give one-step membership unions.
+Only the positively implied additions count as new native calls;
+verify direct closure with all seed links before scoring. Guard
+R169, select highest mean breaking exact ties lexically if
+justified, before any transfer tests. Tree support experiments
+use HMM-derived trees only; timing here is cached development cost.
+
+### R628/629 readback and R630..633 plan, 02:27 UTC
+
+R628 109392..4. Even perfect choices conditioned on the stable map
+have TP-only reach of +.01380, and on the raw map +.02664. On
+SwissTrees admitting all stable contacts would add 49 TP and 290
+FP. Requiring any rooted evidence on these offers leaves zero of
+both. These are alternatives, not coherent predictions. Requiring a
+tree for *every* implied edge in base reduces mean capacity to +.00800.
+R629 109398..400 all 72 pass consistency checks, zero pass point
+gates. Highest mean base.open.some .8263313 (+.0022274), incremental
+TP/FP over R135: VGNC 124/0, SwissTrees 29/0, Three 11/0, OB
+12/65 (weighted P -.001578) and TF 295/40 (P -.001171). All
+72 lose TF P, 51 lose OB, 18 VGNC, 9 Three, 8 Swiss. Reject all.
+
+    python forced_links.py DS R627-DS
+    python other_reports.py R627 costs
+    python forced_support.py DS R628-DS
+    python other_reports.py R628 capacity
+    python forced_projection.py DS R629-DS
+    python followup.py R629
+
+R630/631: reverse the roles of proposals and corroboration. Distinct
+datasets of assertions: take eligible edges in either of the global
+contexts, the pre-refinement contexts, the weak-edge D+L panel, and
+the edges supported by at least two of these three sources. These are
+correlated judgments, not statistically independent trees. Derive
+maximal single-contact products as for R627. First verify the new
+inventory and positive-only reach. A reciprocal HMM map is
+unambiguous *for this test* if unique0 (R616); a rival means the
+other species has a match to a gene outside both groups. Check using
+all product edges, not a label-selected subset. R631 conditional on
+any map with +.002 ideal capacity. 4 channels x 3 scopes (open,
+intact including within, intact disjoint) x 6 gates (none, any direct
+unique0 evidence, rival-free, no two-sided rivals, rival-free with
+direct evidence, no two-sided rivals with direct evidence). Same
+mutual selection and full guide verification as R629. R169 applies;
+best eligible five-way mean then lexical trial ID before transfer.
+Estimate <=3 GiB additional disk; free 386 GiB.
+
+R632/633: determine how *any* one-step, disjoint choice among the
+seven inventories could do, even with perfect use of reference labels
+only as a bound. Tighten TP-only capacity by charging bundled errors
+and accounting for competing offers on each source, including the
+special OB weights, VGNC negatives and macro scoring. Use explicit
+verification of bounds. Never feed reference-derived choices back
+into inference. Distinct from R167 species-pair credits within intact
+groups; here the choice can cross the original taxon boundaries.
+
+### R630 readback and R632/633 certificate specification, 02:33 UTC
+
+R630 109402..4 all four inventories justify R631. All tree contacts
+admitted independently offer at most +.02051 (global), +.01461
+(parents), +.01850 (parsimony), +.01562 (twice). Only global
+reaches any Swiss positives (3) or OB (502). Under a unique direct
+anchor and no rivals, still 3 additional VGNC FP each; removal
+of most clean true candidates is not itself protection.
+
+R632 diagnostics *after* inference reconstruct costs for the two
+paired screens at the level of each scored bundle. Verify exact
+TP, FP, FN and axes for all 720 rows before using them. For
+memberships, count non-reference additions per RefOG weighting,
+including the low-certainty exclusions; for Three only BUSCO
+membership. On QfO use the actual eligible sets and VGNC false
+pair rule. Multiple alternatives for the same endpoints compete.
+Only compact evidence hashes and summaries in Git.
+
+R633 LP upper certificate for any disjoint one-step extension from
+each pool, ignoring recognition error and allowing different
+choices for each endpoint. For pooled counts set D=T0+F0+N
+(N=total truth); a target b bounds F1 if for each proposal i
+adding t_i true and f_i false calls,
+
+    (t_i+f_i)b + y_u + y_v + lambda(f_i - k t_i) >= 2 t_i
+    Db >= 2 T0 + sum y + lambda(k T0 - F0)
+
+where y are nonnegative group prices (charge loops only once),
+lambda>=0 and k=(1-Pmin)/Pmin. Sum over any legal decision;
+sum of charged prices cannot exceed sum y, and precision implies
+sum(f_i-k t_i)<=k T0-F0. No assumption that the LP is integral.
+For OB use exact inverse family weights. For TreeFam-A pooled
+Beta(2,2) add 2 to T0,F0 and 4 to N. For SwissTrees instead
+bound precision and recall for each family independently without
+a joint P guard, using corresponding numerator/denominator prices.
+Allow slack for published rounding and floating-point arithmetic;
+verify every inequality rationally after solving. Bound is not
+attainability and applies only to these diagnostic bundles; no
+observation from this check to be used as a decision rule.
+
+### R631 02:34 UTC
+
+109405..7, no eligible improvement. Highest mean global.open.direct
++.001978 loses OB (12 TP/87 FP) & TF (293/31); six policies
+meet point gates but highest of those parents.open.clean reaches
+only +.00037348. It recovers 5 VGNC, 17 TF, 18 Three with zero
+additional measured FP. Do not select. No reopening the freeze.
+902 research tests passed (4 warnings) on frozen01.
+
+    python tree_offers.py DS R630-DS
+    python other_reports.py R630 capacity costs
+    python tree_projection.py DS R631-DS
+    python followup.py R631
+    python offer_counts.py DS R632-DS
+    python other_reports.py R632 events
+
+R632 109408..10, 35 inventories reassemble all 720 results
+exactly via marginal charges. Raw sums are NOT simultaneous
+opportunities: e.g., 5628 base OB credits for at most 3142
+distinct true pairs. R632_events reports alternatives before
+constraints. No software change. Disk free 414 GiB.

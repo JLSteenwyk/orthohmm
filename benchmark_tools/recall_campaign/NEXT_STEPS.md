@@ -34,3 +34,8 @@ Updated 2026-12-27 02:06 UTC
   Check remote CI. Finish report and reproduction guide with scope
   distinctions for R138 vs R540, publication after final independent
   validation. Preserve comments and edits; no artifacts in app.
+- R625..629 closure and positive reach complete through 109400.
+  0/72 R629 pass; R630..633 planned (see log at 02:27).
+  No additional selection on transfer data. R541B active.
+- R630..632 complete 109402..410. 0/72 R631 pass R169 and all
+  720 endpoint replays exact. R633 derive and verify price certificates.
