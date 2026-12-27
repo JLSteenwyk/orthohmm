@@ -959,6 +959,37 @@ The [empirical envelopes](R645_envelopes.tsv) and
   Even without the precision constraint the best observed Phy
   mean rank was 4.1. No result justified changing the guards.
 
+The [joint analysis](PRECISION_PRICE.md) uses all 136 screens with
+all five measurements, not the 11 with conditional projections. Keep
+F1 at least as high as **both original controls on every endpoint**.
+First impose the same requirement on precision, then remove only
+that requirement. These are best *observed development* values,
+not a statement about attainable performance. Recall and F1 maxima
+may use different methods.
+
+| Mode | Objective | Strict (%) | No precision restriction (%) | Largest P loss at unrestricted maximum (pp) | Limiting endpoint |
+| --- | --- | --- | --- | --- | --- |
+| Seq | Mean recall | 77.02 | 78.13 | 1.68 | OrthoBench |
+| Seq | Mean F1 | 77.14 | 77.14 | 0 | None |
+| Phy | Mean recall | 75.14 | 77.58 | 4.22 | TreeFam-A |
+| Phy | Mean F1 | 82.98 | 84.69 | 4.22 | TreeFam-A |
+
+Initial point checks accept 1,567 distinct Phy and 866 Seq profiles.
+The 4.22 pp loss refers to the better **initial** precision, not
+R138 (4.24 pp). The 84.69% leader also lost F1 against R138 on
+one endpoint. Excluding its entire screen (R642) left a maximum
+of 83.99%; dropping other single screens did not remove this
+leader. These omissions are not independent resamples. Conversely,
+matching both controls in precision but dropping the F1 rule did
+not improve the strict maxima here. Dropping *both* checks raised
+the best Phy recall only to 77.60%, with a worst precision shortfall
+of 23.86 pp. Neither this comparison nor the stricter one including
+R138 changes any decision. [R907](R907_frontiers.tsv) preserves
+all objective coordinates, [individual records](R907_leaders.tsv)
+including ties, and [omissions](R907_omissions.tsv).
+[R908](R908_checks.tsv) independently verified the bounds using the
+source scores, including differences too small for these tables.
+
 Dropping one benchmark could conceal losses. Among distinct Phy
 precision-recall profiles, 2,239 matched or exceeded both controls
 in precision and F1 on the four endpoints other than TreeFam-A.

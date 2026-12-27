@@ -131,8 +131,11 @@ Look in `benchmark_tools/recall_campaign/`:
   the two timing windows.
 - **Which alternatives?** R645 lists the source screens and
   objective envelopes; R646 distinguishes post-selection exploratory
-  projections from a production choice. The source screens in the
-  full research branch are needed to rebuild these limits.
+  projections from a production choice. R906..908 check the actual
+  cost of higher recall and F1 with and without each point guard.
+  The independent reader uses all 136 complete score files, not the
+  11 conditional projections. The original R645/R646 workflow needs
+  both score and screen files from the full research branch.
 - **Where did time go?** R712 links diagnostic evidence to inclusive
   timers from R711. A timer can appear on multiple rows. Do not
   sum across rows.

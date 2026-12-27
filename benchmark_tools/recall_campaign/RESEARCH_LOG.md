@@ -13344,3 +13344,31 @@ SEARCH_PATHS.md for prospective reporting constraints on this
 retrospective analysis. Historical scientific code 7f3a9e40,
 build overlay 6fd6df19. These were development simulations. Four
 fixed test cases passed. Less than 0.5 GiB expected; 256 GiB free.
+
+### R906..908, 19:49 UTC. Price of preserving precision on the observed screens
+
+Retrospective, no re-selection. The R645 minimum-precision frontier
+separates screen cohorts and conditions on not losing F1 versus
+R138. That is different from R646's unrestricted maximum. To see
+whether the original no-loss constraint alone explained the shortfall,
+combined the 136 complete screens. No use of 11 conditional panels.
+See PRECISION_PRICE.md. R907 via precision_price.run; R908 via
+price_check.run in a second process; resource receipts in both jobs
+tables. One CPU, no new scientific runs.
+
+Strict on both original controls: best observed mean F1 82.981% Phy
+and 77.139% Seq. Keep F1 guards but permit lower precision: 84.690%
+Phy (4.216 pp loss on TreeFam-A), same Seq ceiling. Omitting the
+entire R642 screen reduces 84.690 to 83.986%. R908 reproduced all
+168 coordinates, 186 tied/unique leaders, 2784 screen omissions,
+32 summaries including all applicable R646/R807 checks. Five tests,
+including 729 exhaustive dominance checks. Reader replay matched
+without overwriting evidence. 598 portable files, 30,390,193 bytes
+uncompressed before these notes. Added full score sources to this
+check, retaining the original scope of R645 and R646.
+
+Official R803 done (7,515,383 pairs, VGNC P .996346 R .945600,
+SwissTrees P .954764 R .737323, TreeFam-A P .938862 R .545194).
+Retain the other policies for R805 and guide controls. R799 111161
+and R892 111052 active. R900 ob 111204 success, 111230/111231 and
+R904 111225 queued. R541D 96% primary search; floor held (255 GiB).

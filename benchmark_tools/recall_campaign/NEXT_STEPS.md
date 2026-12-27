@@ -107,3 +107,5 @@ Next available ID R899.
 R899 locked secondary-score stress, no selection. R900 runs in frozen01, one CPU, collect scores and checks by dataset, then R901. Next available ID R902.
 R902 corrects the R719 YGOB Phy label; use for publication. Next ID R903.
 R903 registered fixed-graph readback of the original DIAMOND comparison. R904 search_paths.py R904-history; collect paths, counts, stages and grid. R905 follows. Next R906.
+R906 explanatory price calculation, R907..8 after. Next R909.
+R907/R908 verified all registered empirical trade-offs. R803 official scores passed: no_large improves VGNC recall but costs precision there and on TreeFam-A. R799 active; no selection from diagnostics.

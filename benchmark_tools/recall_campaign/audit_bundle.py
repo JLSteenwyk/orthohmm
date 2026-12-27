@@ -27,7 +27,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     root_effects
     representations representation_summary representation_audit
     stock_summary
-    transfer_products""".split()
+    transfer_products
+    screen_collisions price_check""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -90,7 +91,25 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R837a_blocks R837b_parity R837b_blocks R889b_counts R889b_details R744_exclusions R744_inventory
     R744_observations R862_attempts R862_pairs R873_attempts R873_events R880_outcomes
     R708_jobs R708_checks R767_checks
-    R902_contrasts R902_jobs""".split()
+    R902_contrasts R902_jobs
+    R009_scores R013_scores R015_scores R016_scores R0180_scores R0181_scores R019_scores R0200_scores
+    R0201_scores R0210_scores R0211_scores R022_scores R024_scores R026_scores R031_scores
+    R033c_scores R040_scores R041_scores R043_scores R046_scores R054_scores R055_scores R056_scores
+    R057_scores R058_scores R059_scores R060_scores R062_scores R063_scores R064_scores R065_scores
+    R066_scores R067_scores R068_scores R069_scores R071b_scores R072b_scores R073b_scores
+    R074b_scores R075b_scores R076_scores R077_scores R078_scores R079_scores R080_scores R081_scores
+    R084_scores R085_scores R086_scores R089_scores R090_scores R093_scores R094_scores R095_scores
+    R104_scores R110_scores R113_scores R118_scores R132_scores R169_scores R186_scores R189_scores
+    R192_scores R202_scores R203_scores R208_scores R209_scores R211_scores R220_scores R224_scores
+    R231_scores R236_scores R241_scores R243_scores R245_scores R245p_scores R247_scores R249_scores
+    R256_scores R261_scores R263_scores R272_scores R276_scores R280_scores R282_scores R286_scores
+    R299_scores R300_scores R306_scores R313_scores R314_scores R338_scores R351_scores R379_scores
+    R396_scores R402_scores R405_scores R407_scores R408_scores R426_scores R428_scores R433_scores
+    R441_scores R442_scores R455_scores R457_scores R470_scores R489_scores R495_scores R529_scores
+    R534_scores R546_scores R554_scores R559_scores R566_scores R569_scores R573_scores R574_scores
+    R577_scores R578_scores R585_scores R586_scores R593_scores R599a_scores R599b_scores R601_scores
+    R602_scores R609_scores R617_scores R619_scores R620_scores R629_scores R631_scores R637_scores
+    R642_scores R907_frontiers R907_summary R907_omissions R907_leaders R908_checks""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
@@ -103,7 +122,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "GROUP_CONSTRAINTS.md","GROUP_FEASIBILITY.md",
         "PRODUCT_PATHS.md",
         "REPRESENTATION_PROTOCOL.md",
-        "LOOKUP_CHALLENGE.md"]
+        "LOOKUP_CHALLENGE.md",
+        "PRECISION_PRICE.md"]
 
 
 def paths():
