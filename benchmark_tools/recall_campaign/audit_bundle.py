@@ -113,7 +113,8 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R602_scores R609_scores R617_scores R619_scores R620_scores R629_scores R631_scores R637_scores
     R642_scores R907_frontiers R907_summary R907_omissions R907_leaders R908_checks
     R904_counts R904_paths R904_stages R904_grid R905_effects R905_contributions
-    R900_scores R900_checks R901_counts R901_effects""".split()
+    R900_scores R900_checks R901_counts R901_effects
+    R892_replay R892_layers R892_jobs R893_blocks R893_stages R893_parity R893_jobs""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md

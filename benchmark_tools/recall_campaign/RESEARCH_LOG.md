@@ -13441,3 +13441,24 @@ R910 requires all R816 and the joint contrasts; R911 and R912
 follow. Limits and six agreement tests only, no optimization on a
 confirmation panel. Preserve the pre-existing R169 guard and R138
 frozen outputs and all unexamined seeds.
+
+## R892-R893. Final lookup challenge
+
+2026-12-27 20:46 UTC. R892 job 111052 completed both modes using
+the modified lookup, with postsearch replay of primary results and
+cached raw trees. This was one pair of sequential processes, not a
+time trial. R893 111300 confirms all five blocks, all 17,173,639
+proposals per mode, 569,944 passing hits (including
+repeats), and 52 profile builds per block. No changed nomination,
+score or E-value against R809; all profile signatures and pre/post
+sequence states passed. That includes the 99 scores that differed in
+the stock Phy replay (R889b). No change to the three R744 exclusions
+or to the production build. No attribution of failure to the lookup.
+
+Postsearch checks applied to R892 separately with stock_summary.check
+and observer; portable_audit.lookup_control also checks the per-pass
+R893 records. Initial packaging test rejected a duplicate reference
+to LOOKUP_CHALLENGE.md; removed the repeated path and retested.
+All 19 focused tests passed including R910 synthetic table tests.
+R820 111271 observed families with no_large guide completed and
+collected, 24,295 reused trees, 5,937,088 pairs. R813 now running.

@@ -1147,7 +1147,7 @@ approximation.
 
 ## Limits of reproducibility on the largest input
 
-Keep three experiments separate. None changes the selected predictions
+Keep four experiments separate. None changes the selected predictions
 or the number of timing replicates.
 
 1. **Fresh deployment runs.** On QfO, the first Seq attempt with
@@ -1184,6 +1184,19 @@ or the number of timing replicates.
    118 proteomes and 11 substitution matrices. Agreement on these
    arrays alone does not establish end-to-end repeatability. This
    alternative is not part of R138.
+4. **The alternative in downstream execution.** Using this lookup
+   only for secondary search in a matched pair of instrumented
+   R724 processes, [R892](R892_replay.tsv) reproduced R144 and
+   R139, including the 6,852,974 Phy pairs. The primary results
+   and raw unrooted gene trees were reused. [R893](R893_parity.tsv)
+   checked all 17,173,639 nominations per mode against R809.
+   No candidate, score or E-value changed; 569,944 passed. All
+   [260 profile comparisons](R893_stages.tsv) in each mode and the
+   before/after sequence checks matched. The 99 scores previously
+   inconsistent with R809 therefore agreed here. This pair neither
+   replaces failed stock runs nor establishes that the alternative
+   caused the difference or prevents future failures. See the
+   [scope](LOOKUP_CHALLENGE.md).
 
 The agreement on fixed simulations and successful benchmark replays
 does not establish general stability. Preserve failed runs, check

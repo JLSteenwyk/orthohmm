@@ -73,6 +73,7 @@ import price_check
 import path_balance
 import score_balance
 
+
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
 
@@ -373,8 +374,34 @@ def lengths():
             validation_register.check(float(v["max_f1"])-float(ref["f1"]),v["max_gain"],"length gain")
 
 
+def lookup_control():
+    # Re-use the file checks, not the stock experiment designation.
+    lookup = validation_register.records
+    require(len(stock_summary.check("R892", ("qfo",))) == 2, "Both lookup arms")
+    base, = lookup("R810_parity")
+    accepted, = lookup("R837a_parity")
+    margins = lookup("R838_margins")
+    require(len(margins) == int(base["blocks"]), "Profile blocks")
+    for mode in ("seq", "phy"):
+        row, = lookup("R893_parity", mode=mode)
+        detail = lookup("R893_blocks", mode=mode)
+        profile = lookup("R893_stages", mode=mode)
+        stock_summary.observer(row, detail, base)
+        require(row["hits"] == accepted["hits"] and row["tested"] == row["matching"]
+                and all(row[k] == "1" for k in ("scores_exact", "profiles_exact", "complete_pair"))
+                and all(row[k] == "0" for k in ("choices", "score_differences", "evalue_differences",
+                            "lost", "gained", "reordered_queries", "reordered_targets", "reordered_rows")),
+                ("Altered lookup parity", mode))
+        for a, b, h in zip(detail, profile, margins, strict=True):
+            require(a["block"] == b["block"] == h["block"] and a["tested"] == h["tested"]
+                    and a["passed"] == h["passed"] and b["profiles_differ"] == "0"
+                    and b["calls"] == b["expected"] == "52" and b["state_equal"] == "1",
+                    ("Per-pass evidence", mode, b["block"]))
+
+
 def run():
     final_scores.run()
+    lookup_control()
     for module,targets in (
         (stage_ledger,("R649_stages","R649_misses","R649_sources")),
         (factorial_summary,("R531_attribution",)),

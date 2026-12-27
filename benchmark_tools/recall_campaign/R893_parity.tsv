@@ -1,0 +1,3 @@
+dataset	mode	blocks	tested	matching	choices	score_differences	evalue_differences	passed	shared	lost	gained	reordered_queries	reordered_targets	reordered_rows	hits	scores_exact	profiles_exact	complete_pair
+qfo	seq	5	17173639	17173639	0	0	0	569944	569944	0	0	0	0	0	7051ae49904f3b60d7434f0982052a8652c4110adba01322e902b223f8d8cbdf	1	1	1
+qfo	phy	5	17173639	17173639	0	0	0	569944	569944	0	0	0	0	0	7051ae49904f3b60d7434f0982052a8652c4110adba01322e902b223f8d8cbdf	1	1	1

@@ -114,3 +114,5 @@ R799-R801 and R904-R905 readbacks verified. R813 111270 then R814 and R815 after
 
 R900, R901 complete, including unchanged score controls. R804 R813 R820 waiting for host capacity; R892, R541D and R896 p3/p4 active. R909 next.
 R909 locked before R813-815. Run R910 after R817 only, then R911 and R912, no retuning. Next available ID R913.
+
+R892/R893 exact modified postsearch challenge; no substitution. R820 collected. 111270 active R813. 241 GiB free at 20:45 UTC. Verify >=220 before R814, R815, R824 and R910.
