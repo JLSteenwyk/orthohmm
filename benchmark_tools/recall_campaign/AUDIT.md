@@ -12,6 +12,10 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B benchmark_tools/recall_campai
 
 Look in `benchmark_tools/recall_campaign/`:
 
+- **Where to start?** Read REPORT.md for the results and limitations.
+  The audit regenerates its summary tables in memory and checks
+  the rendered cells. REPRODUCE.md covers full-scale analyses; its
+  references to the research branch extend beyond this packet.
 - **Which method?** R138 (commit 967f2b39) adds the optional
   `--family_recovery` stage to Seq or Phy, with no change of defaults.
   Compare the complete recovery and control panels. The earlier
@@ -88,13 +92,14 @@ This is separate from the compact audit. Start in the extracted
 directory with a fresh, whitespace-free output location. Use a
 dedicated CPython 3.10.13 environment for generation. The source
 revision, simulator inputs and package versions are recorded by
-the generator. The six simulator dependencies below are the
-ones recorded in the original manifests.
+the generator. In addition to the six packages in the original
+manifests, ETE3 imports `six`; install the version used in the
+original environment explicitly.
 
 ```sh
 git clone https://github.com/AADavin/Zombi.git Zombi_publication_candidate
 git -C Zombi_publication_candidate switch --detach 8db13ee4ba007f46c17f38586d31e5aa617c1647
-python -m pip install Pyvolve==1.1.0 biopython==1.86 ete3==3.1.3 networkx==2.8.8 numpy==2.2.6 scipy==1.15.3
+python -m pip install Pyvolve==1.1.0 biopython==1.86 ete3==3.1.3 six==1.16.0 networkx==2.8.8 numpy==2.2.6 scipy==1.15.3
 TOOLS=benchmark_tools/recall_campaign
 export PYTHONHASHSEED=0 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 python -B "$TOOLS/simulate_check.py" final replay70 --generate Zombi_publication_candidate --workers 2
@@ -144,3 +149,12 @@ for OrthoFinder 3.1.5 (supply the directory containing Results_*).
 A different predicted pair set is reported, not silently discarded.
 R717 separately replays both modes of this case using the R540
 wheel; R716b re-scores stored outputs, not 480 fresh runs.
+
+R725 regenerated the same 80 cases in a clean environment with the
+seven declared simulation packages, including six. R726 used four
+of those inputs in both modes with an independent installation of
+the release01 source (f9409c9d) using the ordinary Leiden wheel.
+The eight results matched their R150 or R152 counterparts. The
+audit compares inputs, prediction digests and scores, not a new
+installation. R723b_inventory.tsv and R724_inventory.tsv record
+the two isolated Python environments.

@@ -1,0 +1,2 @@
+run	dataset	job	status	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R728	portable	local	0	42.31	7.03	155556	d8476635da5a61333300ea85eab44a6d977a68ad96cec88fb87824352be79694

@@ -68,7 +68,7 @@ python -m orthohmm --help
 
 A C compiler and OpenMP are needed for native CPU kernels. For the
 matched timings the native Leiden library was built for release, not
-the stock unverified wheel. Follow the **Optional Faster Leiden Build**
+the stock wheel. Follow the **Optional Faster Leiden Build**
 instructions in the application README; that build uses igraph 1.0.0,
 libleidenalg 0.12.0 and leidenalg 0.11.0. Verify the loaded extension
 against the frozen build when replaying locally. Phy needs MAFFT
@@ -77,6 +77,20 @@ execution. A different compiler, library or CPU can change binary
 hashes; evidence of scientific equality must come from the products.
 The archived wheel comparison in R657b/R658 tests only the stated
 CPU profiles and histories on the same host.
+
+For the additional clean-environment checkout, substitute
+`f9409c9d112710883f15335dc6853a5f55160ca8` for the application
+revision above and **do not** replace the stock Leiden extension.
+R723b and R724 used two separate virtual environments without
+system packages or PYTHONPATH. R723b_inventory.tsv and
+R724_inventory.tsv include direct version pins and available package
+hashes. R725 repeated the 70+10 simulation builds in AUDIT.md from
+the portable packet. Their case receipts matched R715 byte for byte.
+R726 tested both recovery modes on divergent and turnover 73261201,
+turnover 73261301 and divergent_turnover 73261205 (four physical
+cores). The eight scientific outputs and pair sets matched R150 or
+R152. This tests installation on one host, not timing equivalence
+or exact agreement of all Leiden builds.
 
 ### Inputs
 
@@ -162,7 +176,7 @@ has matched, randomized or balanced comparisons at 32 cores.
 
 Follow the **Optional: regenerate 80 synthetic test cases** instructions
 in [AUDIT.md](AUDIT.md) from a clean export, or from the top of this
-research checkout. The six dependencies listed there refer only to
+research checkout. The seven dependencies listed there refer only to
 the simulator. Use the distinct application environment in section 2
 for inference. The generation path must not contain whitespace.
 R714 checks raw R147/R148 receipts before making location-independent

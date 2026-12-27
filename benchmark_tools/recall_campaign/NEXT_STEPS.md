@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 07:27 UTC
+Updated 2026-12-27 07:52 UTC
 
 - Science locked. R138 967f2b39 (R134-supported) opt-in only.
   Do not tune on R137, R149..152, R158, R466/487, R510 or later
@@ -27,8 +27,8 @@ Updated 2026-12-27 07:27 UTC
   after 109290, R615 109311; deployment_report.one("R615") only
   after successful audit. Do NOT use other_reports for those two.
 - R659/661 complete. R660 YGOB and Three passed, QfO 109613,
-  OB 109615 active. R662..665 YGOB 109679..682 and
-  Three 109692..695 complete; OB 109696..699, QfO 109700..703, R666
+  OB 109615 complete. R662..665 YGOB 109679..682 and
+  Three 109692..695 complete; OB 109696..699 complete, QfO 109700..703, R666
   official offline 109704. Collect R660 trees; R662 cells
   differences; R663/664 guides; R665 cells differences effects
   across ob three qfo ygob via other_reports. R666 official path.
@@ -76,3 +76,8 @@ Updated 2026-12-27 07:27 UTC
   RAW family transitions. R720b ratio identity and union diagnostic;
   show raw and weighted PPV separately (OrthoBench). R721 function
   scores conditional on scoring and sample. R722 clean export passed.
+- R723..728 complete. Start with REPORT.md (R727 research synthesis)
+  and AUDIT.md (portable packet R728); not the final publication.
+  R723 missing ETE3 import dependency corrected in R723b. Clean
+  stock-install 8/8 exact on 4 regenerated cases, not a timing study.
+  Extend packet/report on R666/R707/R542/R615 completion.

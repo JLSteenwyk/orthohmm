@@ -1,0 +1,10 @@
+dataset	role	package	version	direct	dependency_source_sha256
+all	simulation	Pyvolve	1.1.0	True	c09c90824f93b3985ee738a513f5137bef13660b13678e9f3c3dc7e0eeeccb51
+all	simulation	biopython	1.86	True	8d4530060aadc6af060a9a049da91a582738837e187fcea80486c71eca74ae59
+all	simulation	ete3	3.1.3	True	06a3b7fa8ed90187b076a8dbbe5b1b62acee94201d3c6e822f55f449601ef6f2
+all	simulation	networkx	2.8.8	True	e435dfa75b1d7195c7b8378c3859f0445cd88c6b0375c181ed66823a9ceb7524
+all	simulation	numpy	2.2.6	True	fc7b73d02efb0e18c000e9ad8b83480dfcd5dfd11065997ed4c6747470ae8915
+all	simulation	pip	26.0.1	False	NA
+all	simulation	scipy	1.15.3	True	9e2abc762b0811e09a0d3258abee2d98e0c703eee49464ce0069590846f31d40
+all	simulation	setuptools	65.5.0	False	NA
+all	simulation	six	1.16.0	True	8abb2f1d86890a2dfb989f9a77cfcfd3e47c2a354b01111771326f8aa26e0254

@@ -1,0 +1,12 @@
+dataset	role	package	version	direct	dependency_source_sha256
+all	application	DendroPy	5.0.8	True	6fa3fe71c67cf71d262cf33f12395735de9cd439852d0bd2d229c19df89a2992
+all	application	igraph	1.0.0	True	2d04c2c76f686fb1f554ee35dfd3085f5e73b7965ba6b4cf06d53e66b1955522
+all	application	leidenalg	0.11.0	True	571a0934f831a69442d82889d319bdba93de924bd9e09b720cd8cbe6fdc08c17
+all	application	llvmlite	0.47.0	True	f9d118bc1dd7623e0e65ca9ac485ec6dd543c3b77bc9928ddc45ebd34e1e30a7
+all	application	numba	0.65.0	True	4c894c94afa5ffd627c7e3b693df10cb0d905bd5eb06de3dfc31775140cf4f89
+all	application	numpy	2.2.6	True	fc7b73d02efb0e18c000e9ad8b83480dfcd5dfd11065997ed4c6747470ae8915
+all	application	orthohmm	0.5.0	False	NA
+all	application	pip	26.0.1	False	NA
+all	application	python-igraph	1.0.0	False	NA
+all	application	setuptools	65.5.0	False	NA
+all	application	texttable	1.7.6	False	34ffb8aa73dc6b1f4a2fc277b3352a82c5f73b7e37e1e3b88d484c01afbd52ea

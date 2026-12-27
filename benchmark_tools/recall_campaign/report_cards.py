@@ -1,0 +1,165 @@
+"""Render and verify the numeric tables embedded in the recall research report."""
+import argparse
+from statistics import mean
+
+from common import HERE
+from endpoint_tables import keyed
+from panel import ENDPOINTS
+from validation_register import check, records
+
+
+def pct(x, digits=2):
+    return f"{100 * float(x):.{digits}f}"
+
+
+def pp(x, digits=2):
+    return f"{100 * float(x):+.{digits}f}" if float(x) != 0 else pct(0, digits)
+
+
+def change(r, metric):
+    point = pp(r[metric + "_delta"], 3)
+    low, high = (r[metric + "_" + suffix] for suffix in ("low", "high"))
+    return point if low == "NA" else f"{point} [{pp(low, 3)}, {pp(high, 3)}]"
+
+
+def md(headers, data):
+    def row(fields):
+        if len(fields) != len(headers) or any("|" in str(v) or "\n" in str(v) for v in fields):
+            raise ValueError("Unsafe Markdown cell")
+        return "| " + " | ".join(map(str, fields)) + " |"
+    return "\n".join([row(headers), row(["---"] * len(headers)), *map(row, data)])
+
+
+def funnel():
+    stages = ("present", "significant", "connected", "initial", "pre_refine",
+              "seq", "candidate", "final", "phy_recovery")
+    result = []
+    for ep in ENDPOINTS:
+        items = records("R649_stages", endpoint=ep)
+        counts = []
+        for stage in stages:
+            value, = {int(r["supported"]) for r in items if r["stage"] == stage}
+            counts.append(f"{value:,}")
+        result.append([ep, *counts])
+    return md(["Endpoint","Input","Hit","Connected","Leiden","Pre-refinement",
+               "Seq","Candidate","Phy","Phy + recovery"],result)
+
+
+def principal():
+    scores = records("R719_contrasts", study="principal")
+    out = []
+    for r in scores:
+        metrics = [f"{pct(r[m+'_control'])} to {pct(r[m+'_recovery'])}" for m in ("precision","recall","f1")]
+        out.append([r["mode"].title(), r["setting"], *metrics, pp(r["precision_delta"], 4),
+                    pp(r["recall_delta"]), r["added_tp"], r["added_fp"],
+                    r["lost_tp"], r["removed_fp"], pct(r["addition_ppv"])])
+    return md(["Mode", "Endpoint", "P (%)", "R (%)", "F1 (%)", "dP (pp)", "dR (pp)",
+               "+TP", "+FP", "-TP", "-FP", "Added PPV (%)"], out)
+
+
+def methods():
+    items = records("R493_methods", panel="recovery")
+    if len({r["configuration"] for r in items}) != 10:
+        raise ValueError("Wrong panel")
+    out = []
+    for r in sorted(items, key=lambda r: -float(r["mean_F1"])):
+        check(mean(float(r[e + "_F1"]) for e in ENDPOINTS), r["mean_F1"], "five")
+        check(mean(float(r[e + "_rank"]) for e in ENDPOINTS), r["mean_rank"], "rank")
+        out.append([r["configuration"], *[pct(r[e + "_F1"]) for e in ENDPOINTS],
+                    *[pct(r[k]) for k in ("mean_F1","primary_mean_F1","dataset_balanced_F1")],
+                    r["mean_rank"],r["frontier_count"]])
+    return md(["Method", *ENDPOINTS, "Mean", "Primary", "Balanced", "Mean rank", "P-R fronts"],out)
+
+
+def limitations():
+    misses = keyed(records("R649_misses"), "endpoint")
+    closure = keyed(records("R679_envelope",layer="closure",assumption="retain_f"), "endpoint")
+    out = []
+    for ep in ENDPOINTS:
+        m, c = misses[ep,], closure[ep,]
+        check(int(m["original_misses"])-int(m["recovered"])+int(m["new_misses"]),
+              m["final_misses"], ep)
+        out.append([ep,*[f"{int(m[k]):,}" for k in ("original_misses","recovered","new_misses","final_misses")],
+                    f"{int(c['tp_added']):,}",pct(c["f1"])])
+    return md(["Endpoint","Control FN","Rescued","New FN","Remaining FN",
+               "Reachable FN","Optimistic F1 (%)"],out)
+
+
+def transfer():
+    labels = {"Zombi_70":"Zombi, 70 cases", "Zombi_10":"Zombi, 10 cases",
+              "AtAlpha":"AtAlpha", "TGD":"TGD", "YGOB":"YGOB",
+              "founder_24":"Doubled founders, 24", "founder_44":"Doubled founders, 44",
+              "order_full24":"Segment order, 24"}
+    out = []
+    for r in records("R719_contrasts"):
+        s, condition = r["study"], r["setting"]
+        if s not in labels or condition not in ("high","all","accelerated","plain","moved"):
+            continue
+        name = labels[s]
+        if condition not in ("high","all"):
+            name += ", " + condition
+        out.append([name, r["mode"].title(), r["n"], change(r,"precision"),
+                    change(r,"recall"),change(r,"f1")])
+    if len(out) != 16:
+        raise ValueError("Incomplete selected transfer rows")
+    return md(["Panel","Mode","Units","dP (pp)","dR (pp)","dF1 (pp)"],out)
+
+
+def functions():
+    out = []
+    for r in records("R721_functional"):
+        out.append([r["mode"].title(),r["metric"], f"{float(r['control']):.5f}",f"{float(r['recovery']):.5f}",
+                    *[f"{int(r[k]):,}" for k in ("control_n","recovery_n","common_n","changed_shared")]])
+    return md(["Mode","Measure","Control","Recovery","Scored before","Scored after","Shared","Changed"],out)
+
+
+def cost():
+    ratios = keyed(records("R179_ratios"), "size","mode","metric")
+    summary = keyed(records("R179_summary"), "source","size","mode","metric")
+    historic = keyed(records("R613_archive_summary"), "size","mode","comparator_mode","metric")
+    out = []
+    for mode in ("seq","phy"):
+        for n in ("4","8","12"):
+            wall = ratios[n,mode,"wall_s"]
+            def median(source, metric):
+                return float(summary[source,n,mode,metric]["median"])
+            pair = [f"{median(source,'wall_s'):.1f}" for source in ("contemporary_baseline","recovery")]
+            times = [float(wall[k]) for k in ("median","minimum","maximum")]
+            other = historic[n,mode,"phy","wall_s"]
+            out.append([n,mode.title(),*pair,"{:.3f} [{:.3f}, {:.3f}]".format(*times),
+                        f"{float(ratios[n,mode,'cpu_s']['median']):.3f}",
+                        f"{median('recovery','task_memory_peak_bytes') / (2**30):.2f}",
+                        f"{float(ratios[n,mode,'task_memory_peak_bytes']['median']):.3f}",
+                        f"{float(other['median']):.3f}"])
+    return md(["Proteomes","Mode","Control s","Recovery s","Wall ratio [range]",
+               "CPU ratio","Recovery GiB","Peak ratio","Earlier OF-Phy / control"],out)
+
+
+CARDS = dict(funnel=funnel, principal=principal, methods=methods, limitations=limitations,
+             transfer=transfer, functions=functions, cost=cost)
+
+
+def render(name):
+    return f"<!-- {name} -->\n{CARDS[name]()}\n<!-- /{name} -->"
+
+
+def verify(doc):
+    for name in CARDS:
+        if (doc.count(render(name)) != 1 or doc.count(f"<!-- {name} -->") != 1
+                or doc.count(f"<!-- /{name} -->") != 1):
+            raise ValueError("Missing or changed report card: " + name)
+
+
+def run():
+    verify((HERE / "REPORT.md").read_text())
+    print("Verified",len(CARDS),"report tables")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--show", choices=CARDS)
+    args = parser.parse_args()
+    if args.show:
+        print(render(args.show))
+    else:
+        run()

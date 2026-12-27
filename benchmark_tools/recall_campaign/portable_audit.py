@@ -8,7 +8,7 @@ from statistics import median
 from unittest.mock import patch
 
 import boundary_table
-from common import HERE
+from common import HERE, read
 import confirmation_summary
 from endpoint_tables import keyed
 import factorial_summary
@@ -28,6 +28,7 @@ import wheel_check
 import validation_register
 import precision_balance
 import functional_balance
+import report_cards
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -182,6 +183,33 @@ def timings():
     require(not (detail or aggregate or archived or historical),"Unexpected timings")
 
 
+def installed_cases(regenerated, prior_calls, prior_scores):
+    # Distinguish re-installing release01 with the distribution wheel
+    # from reusing its research-only Leiden binary.
+    pin = read(HERE/"R540_frozen.json")
+    roster = {("73261201","divergent"), ("73261201","turnover"),
+              ("73261301","turnover"), ("73261205","divergent_turnover")}
+    require((HERE/"R725_cases.tsv").read_bytes()==(HERE/"R715_cases.tsv").read_bytes(),
+            "Different clean simulation inventories")
+    stock = keyed(rows(HERE/"R726_replay.tsv"), "case", "mode")
+    require(set(stock)=={(c+"_"+s,m) for s,c in roster for m in ("seq","phy")},
+            "Incomplete stock installation replay")
+    require(len({r["stock"] for r in stock.values()})==1, "Mixed Leiden binaries")
+    for (case,mode), row in stock.items():
+        condition, seed = case.rsplit("_",1)
+        k = (seed,condition,mode)
+        inputs = regenerated[k[:2]]
+        label = "R150" if inputs["phase"]=="final" else "R152"
+        ref = prior_calls[k+("recovery",)]
+        require(row["status"]=="exact" and row["reference"]==label and row["release"]==pin["app"]
+                and row["stock"]!=pin["leiden"] and len(row["stock"])==64
+                and row["inputs"]==inputs["input_digest"]
+                and row["output"]==prior_scores[label][k]["output_sha256"]
+                and row["expected_calls"]==ref["calls"]
+                and all(row[key]==ref[key] for key in ref if key not in
+                        ("dataset","phase","seed","condition","arm")), ("Stock replay mismatch", k))
+
+
 def simulations():
     keys = ("seed", "condition")
     old = keyed(rows(HERE/"R714_cases.tsv"), *keys)
@@ -208,6 +236,7 @@ def simulations():
             require(same(r[metric],float(prior[metric])), ("Different simulation score", metric))
         if label=="R653":
             require(prior["calls"]==r["calls"],"Different comparator calls")
+    installed_cases(new, paired, runs)
     replay = keyed(rows(HERE/"R717_replay.tsv"), "mode")
     require(set(replay)=={("seq",),("phy",)},"Missing installed arm")
     for (m,),r in replay.items():
@@ -242,7 +271,8 @@ def run():
     transfer()
     timings()
     simulations()
-    print("Verified 80 regenerated case receipts and 480 readbacks against the recorded scores.")
+    print("Verified two 80-case regenerations, 480 readbacks and eight stock installation runs.")
+    report_cards.run()
     require(wheel_check.run()==24,"Missing wheel runs")
     print("Verified YGOB and synteny point estimates, 72 timings in two panels and 24 wheel receipts.")
 

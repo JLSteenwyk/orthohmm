@@ -1,0 +1,447 @@
+# OrthoHMM2 recall study
+
+**Decision: retain family recovery as an option, not a new default.**
+The frozen method increased recall on all five development endpoints
+without lowering the measured precision of either mode. For OrthoHMM2-Phy,
+mean F1 rose from 79.25% to 82.41% and mean rank improved from 5.4 to 5.0.
+For OrthoHMM2-Seq, mean F1 rose from 69.75% to 75.12% and mean rank
+improved from 8.2 to 7.2. The method did not reach 85% or a mean rank
+of 3. OrthoFinder-Phy led at 86.90% and 1.8. On independent data,
+some of the new calls were false positives, especially after duplication.
+
+This is the research record, not the manuscript. The biological results
+refer to R138. Additional engineering verification and the broad-panel
+stress analysis are tracked separately in [NEXT_STEPS.md](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/NEXT_STEPS.md).
+A later build is not substituted for the build that produced the results.
+
+## What was compared
+
+- **Control (R002).** Application `e5c44d89`, built-in high-sensitivity
+  search, canonical result order, Leiden CPM resolution 0.1. Phy adds
+  provisional candidate expansion, MAFFT, FastTree, inferred species
+  tree, species-overlap rooting and the positive-paralogy rule. The
+  unmodified CLI defaults are not this experimental control.
+- **Recovery (R138).** Same settings plus `--family_recovery`, application
+  `967f2b39`, protocol `31c3aa12`. R134-supported was selected before
+  R137; R108 is development data. R135 is the research projection.
+  [R222](R222_ledger.tsv) checks eight fresh production runs (two modes
+  on four real inputs) rather than using cached projected results as
+  evidence that the program works. These reruns are software checks,
+  not independent biological replicates.
+- **Historical comparison.** The earlier manuscript's 79.27% Phy and
+  69.73% Seq averages used a different result order. The old Phy QfO
+  file contained 5,959,560 pairs versus 5,953,050 for the canonical
+  control. [R493](R493_methods.tsv) keeps all three panels separate.
+  The historical comparison is not the denominator for improvement.
+
+The [R000 protocol](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/RESEARCH_LOG.md#r000-design-locked-before-trials)
+required nondecreasing precision and F1 at scorer precision for each
+endpoint, preserved BUSCO precision, higher mean F1, lower mean rank
+and at least a two-percentage-point recall gain on two endpoints
+including a primary one. Both modes passed those point checks.
+The targets, including the historical cross-check, are in
+[R648](R648_targets.tsv). A point check cannot establish noninferiority
+in other populations. The five endpoints informed method development.
+
+## Where positives disappeared
+
+The initial diagnosis preceded the changes. Each cell counts raw
+reference relationships with the indicated property, not the official
+recall percentage. A hit is a significant direct HMM match in either
+direction. Connected means a path in the thresholded graph. Leiden
+and pre-refinement refer to the first and last pre-refinement
+partitions. Candidate means co-occurrence in a provisional expanded
+family before reconciliation. Calls are not nested: a relationship
+may be lost and recovered, and direct hits are not required for
+co-clustering.
+
+<!-- funnel -->
+| Endpoint | Input | Hit | Connected | Leiden | Pre-refinement | Seq | Candidate | Phy | Phy + recovery |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| OrthoBench | 39,242 | 15,936 | 29,544 | 17,150 | 18,166 | 19,651 | 23,640 | 22,160 | 22,400 |
+| VGNC | 23,934 | 22,930 | 23,805 | 23,138 | 23,166 | 19,990 | 20,157 | 19,675 | 22,117 |
+| SwissTrees | 4,316 | 2,377 | 3,754 | 3,222 | 3,227 | 3,122 | 3,372 | 3,262 | 3,329 |
+| TreeFam-A | 43,542 | 21,805 | 41,726 | 31,618 | 31,710 | 21,317 | 23,029 | 19,742 | 21,356 |
+| Three Kingdoms | 7,352 | 3,660 | 6,421 | 5,260 | 5,288 | 5,176 | 5,726 | 5,685 | 6,361 |
+<!-- /funnel -->
+
+All reference positives mapped to input genes. Two VGNC, three
+SwissTrees and 592 TreeFam-A relationships were within species;
+they stay in the denominators but cannot be reported as cross-species
+calls. The [33-stage ledger](R649_stages.tsv) distinguishes observed
+evidence from inference, including the four-occurrence filter,
+frequency masking, shortlisting, ungapped selection, Viterbi scores,
+significance, best hits, edges, profile expansion, candidate trees,
+reconciliation and final calls. A support count is not a prediction:
+an intermediate precision is undefined in many of these rows.
+
+The [exclusive trace of control misses](R644c_origins.tsv) locates
+the latest available evidence, not a proof of causation.
+
+- **VGNC.** Of 4,259 missed relationships, 3,155 co-clustered before
+  refinement and did not reach a shared candidate. Most direct HMM
+  evidence was already present. Of 2,449 rescued true pairs, 2,393
+  came from restoring isolated copies. Simply taking the closure
+  before refinement would call 125,289 eligible negatives, versus
+  13 in the Phy control.
+- **OrthoBench and Three Kingdoms.** Of the original misses, 7,723
+  and 602 were graph-connected but not grouped by the successive
+  clustering passes. Another 2,997 and 596 would have passed direct
+  HMM significance if evaluated. Neither relaxing reconciliation
+  nor changing the search alone can fix both losses.
+- **SwissTrees and TreeFam-A.** The tree decision excluded 108
+  and 3,178 positives inside candidate families. In TreeFam-A,
+  10,282 additional misses were separated at refinement and 8,370
+  were in connected but separately clustered regions. Short length
+  ratios, repeated copies and differences in domain order were
+  associated with failures; the annotations do not establish
+  particular evolutionary events. See [R162](R162_strata.tsv)
+  and [R644c](R644c_traits.tsv).
+
+## How recovery works
+
+The first HMM search and primary graph are unchanged. For each
+incomplete, non-singleton sequence group, up to three proteins
+nearest the upper median length query species missing from that
+group. The secondary filter nominates at most one target per
+representative and missing proteome. The built-in profile-HMM
+engine scores it with the target proteome's database size and the
+same significance threshold. This is not a DIAMOND substitute for
+the HMM search.
+
+**Joining complementary families.** A cross-species leader must
+agree with the reverse leader if one exists. The gap from the
+runner-up must be at least 15%. The shorter to longer sequence
+length ratio must reach 0.50 in Seq and 0.75 in Phy. Links are
+combined across families, weighting support by score, separation,
+reciprocity and family size. Each join rechecks taxon disjointness
+and caps the union at 200 genes. Phy requires an intact reconciled
+source and additional evidence for joins between duplicated sources.
+
+**Recovering isolated copies.** Reciprocal links between singletons
+split from the same former group are considered separately. Priority
+uses separation and concordance across taxa. Each component can
+carry at most one copy per taxon. Phy also requires a nonnegative
+margin over same-species rivals and support for at least half the
+possible cross-component links.
+
+**Different outputs.** Seq can separate recurrent reciprocal cores
+sharing at least ten taxa and at least half the smaller taxon set.
+Phy compares midpoint and reference rooting, accepting the alternative
+only when the constrained membership partition is unchanged. A changed
+root can still change within-tree pairs. The subsequent joins preserve
+within-tree decisions and report cross-family pairs at medium
+confidence with an explicit recovery record. Such calls have family
+support, not necessarily a direct hit or a joint-tree speciation event.
+
+[R530](R530_scores.tsv) evaluated all 16 module combinations per mode.
+Averaged across 24 addition orders, the contributions to mean F1
+in percentage points were +0.238/+0.275 (targeted HMM search),
++2.328/+1.241 (intact joins), +2.131/+1.675 (isolated copies),
+and +0.675/-0.029 (Seq core separation or Phy root selection).
+These are interaction-aware arithmetic allocations, not standalone
+effects or new user settings. See [R531](R531_attribution.tsv).
+
+## Accuracy
+
+Values run from control to recovery. P is precision, R is recall
+and pp denotes percentage points. Added and removed counts refer
+only to scored relationships. A correct call lost and a previously
+incorrect call removed have different consequences. Added positive
+predictive value (PPV) uses the OrthoBench weights for that benchmark
+and unadjusted added counts otherwise.
+
+<!-- principal -->
+| Mode | Endpoint | P (%) | R (%) | F1 (%) | dP (pp) | dR (pp) | +TP | +FP | -TP | -FP | Added PPV (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Seq | OrthoBench | 78.95 to 79.49 | 63.45 to 65.10 | 70.36 to 71.58 | +0.5438 | +1.64 | 310 | 117 | 0 | 94 | 80.57 |
+| Seq | VGNC | 55.48 to 61.73 | 83.52 to 95.70 | 66.67 to 75.05 | +6.2465 | +12.18 | 2933 | 13 | 17 | 1851 | 99.56 |
+| Seq | SwissTrees | 64.10 to 66.02 | 73.66 to 74.86 | 68.55 to 70.16 | +1.9241 | +1.19 | 129 | 2 | 28 | 373 | 98.47 |
+| Seq | TreeFam-A | 79.30 to 81.53 | 48.96 to 57.20 | 60.54 to 67.23 | +2.2322 | +8.24 | 3641 | 533 | 52 | 456 | 87.23 |
+| Seq | Three Kingdoms | 100.00 to 100.00 | 70.40 to 84.48 | 82.63 to 91.59 | 0.0000 | +14.08 | 1035 | 0 | 0 | 0 | 100.00 |
+| Phy | OrthoBench | 81.77 to 81.86 | 67.76 to 68.74 | 74.11 to 74.73 | +0.0881 | +0.98 | 240 | 20 | 0 | 0 | 88.44 |
+| Phy | VGNC | 99.93 to 99.94 | 82.21 to 92.41 | 90.21 to 96.03 | +0.0073 | +10.20 | 2449 | 0 | 7 | 0 | 100.00 |
+| Phy | SwissTrees | 95.46 to 95.80 | 73.63 to 74.17 | 83.13 to 83.61 | +0.3374 | +0.55 | 76 | 0 | 9 | 3 | 100.00 |
+| Phy | TreeFam-A | 95.93 to 95.96 | 45.34 to 49.05 | 61.58 to 64.91 | +0.0234 | +3.71 | 1696 | 91 | 82 | 28 | 94.91 |
+| Phy | Three Kingdoms | 100.00 to 100.00 | 77.33 to 86.52 | 87.21 to 92.77 | 0.0000 | +9.19 | 676 | 0 | 0 | 0 | 100.00 |
+<!-- /principal -->
+
+OrthoBench weights family counts by the inverse of family size minus
+one. Three Kingdoms scores BUSCO pair recovery, not genome-wide
+accuracy. QfO uses curated VGNC labels, mean smoothed precision and
+recall across 18 SwissTrees, and one pooled, smoothed TreeFam-A
+reference. Phy uses native pairs on QfO; substituting all pairs from
+root groups changes the task. Group scores still apply to OrthoBench
+and Three Kingdoms. [R492](R492_audit.tsv) records full scores, FNR,
+eligible FPR where defined, coverage, singletons, fragmentation, mixed
+labels, groups and calls. Unknown labels are not true negatives.
+
+- The Phy QfO file has 6,852,974 pairs, including 985,400 between
+  source families. Of these, 842,743 came from complementary joins
+  and 142,657 from isolated copies. Of the former, 788,666 lacked a
+  significant primary hit in either direction. Only a subset can be
+  scored by any one reference. See [R701](R701_evidence.tsv).
+- Raw OrthoBench Phy additions were 240/260 correct; the weighted
+  PPV is lower. For TreeFam-A, keeping every control label plus the
+  new calls would reduce precision to 95.85%. Removing 28 prior
+  errors while losing 82 positives changed the outcome. The union
+  is a label-based calculation, not necessarily a valid tree.
+  [R719](R719_contrasts.tsv) and [R720b](R720b_balance.tsv) separate
+  contributions to changes in precision and recall.
+- The matched family intervals in [R493](R493_deltas.tsv) include
+  zero for the Phy precision changes in OrthoBench and SwissTrees.
+  Repeated 100% BUSCO precision does not establish zero biological
+  error. Some taxon deletions and the earlier OrthoBench validation
+  split also show precision losses (R162, R164).
+
+## Comparison with other tools
+
+Each row is a configuration. Values are F1 percentages except for
+rank and number of precision-recall fronts. Recovery replaces the
+two control rows, so it does not double the number of OrthoHMM2
+entries. OrthoFinder is 3.1.5 and OrthoMCL is 1.4. The primary
+average uses OrthoBench, VGNC and SwissTrees; balanced averages the
+three QfO scores first, then gives the three datasets equal weight.
+Mean rank averages the five within-endpoint ranks with ties averaged.
+The front at one endpoint consists of methods not strictly dominated
+on precision and recall together.
+
+<!-- methods -->
+| Method | OrthoBench | VGNC | SwissTrees | TreeFam-A | Three Kingdoms | Mean | Primary | Balanced | Mean rank | P-R fronts |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| OrthoFinder-Phy | 72.74 | 98.85 | 84.84 | 79.19 | 98.86 | 86.90 | 85.48 | 86.41 | 1.8 | 4 |
+| Broccoli | 67.32 | 97.77 | 82.22 | 78.04 | 98.36 | 84.74 | 82.44 | 83.90 | 3.4 | 1 |
+| OrthoHMM2-Phy | 74.73 | 96.03 | 83.61 | 64.91 | 92.77 | 82.41 | 84.79 | 83.01 | 5.0 | 4 |
+| Hieranoid 2 | 59.65 | 97.56 | 78.55 | 73.66 | 96.13 | 81.11 | 78.59 | 79.68 | 5.0 | 1 |
+| SonicParanoid | 46.76 | 98.28 | 79.85 | 77.20 | 99.13 | 80.24 | 74.96 | 77.00 | 3.6 | 2 |
+| OrthoHMM2-Seq | 71.58 | 75.05 | 70.16 | 67.23 | 91.59 | 75.12 | 72.26 | 77.99 | 7.2 | 0 |
+| OrthoMCL | 55.07 | 64.20 | 76.66 | 75.37 | 98.89 | 74.04 | 65.31 | 75.35 | 6.0 | 2 |
+| ProteinOrtho | 45.06 | 95.49 | 71.81 | 64.32 | 93.05 | 73.94 | 70.79 | 71.77 | 8.0 | 1 |
+| FastOMA | 30.91 | 95.01 | 78.02 | 65.79 | 86.17 | 71.18 | 67.98 | 65.56 | 8.2 | 0 |
+| OrthoFinder-Seq | 58.71 | 14.28 | 69.05 | 73.44 | 98.95 | 62.88 | 47.34 | 69.97 | 6.8 | 4 |
+<!-- /methods -->
+
+OrthoHMM2-Phy placed first on OrthoBench and second on SwissTrees.
+It met the VGNC goal but missed the other four individual targets.
+It and OrthoFinder-Phy were the only methods on the joint frontier
+of three primary F1 scores. Each was on four precision-recall fronts,
+not Three Kingdoms. Recovery did not increase the Phy front count.
+Seq beat OrthoFinder-Seq on mean F1 but not mean rank. Its scores
+were not on any of the five precision-recall fronts.
+
+[R667](R667_inventory.tsv) and [R668](R668_agreement.tsv) verify
+the eight external arms against the archived inputs and endpoint
+conventions. [R669](R669_deltas.tsv) provides available family
+contrasts, not evidence that every point ordering is stable.
+For example the OrthoBench difference between Phy methods was
++1.99 pp, with a paired 95% interval of -3.84 to +8.60 pp.
+
+In 20,000 paired resamples of OrthoBench, SwissTrees and Three Kingdoms
+families, the five-score change versus control was +3.16 pp
+[+2.77, +3.58] for Phy and +5.37 pp [+4.90, +5.90] for Seq.
+Both improvements survived all 343 single-family deletions.
+The Phy difference versus OrthoFinder-Phy was -4.49 pp
+[-6.13, -2.79] for the five-score mean and -0.69 pp
+[-3.34, +2.09] for the primary mean. These are **conditional**
+intervals: VGNC labels are dependent and TreeFam-A is pooled,
+so both were held fixed. These intervals do not account for
+method selection or population sampling. See [R695](R695_changes.tsv).
+
+## Independent tests and stress tests
+
+The first seven conditions used ten post-lock Zombi seeds and the
+larger 16-taxon test used five additional seeds in two conditions.
+Averages weight conditions within seed, not gene pairs as independent
+replicates. No condition lost more than 0.5 pp F1. This criterion does
+not excuse smaller precision losses. All evaluated inputs were
+regenerated outside the original archive, 480 existing inferences
+re-scored from raw outputs, and two fresh installed-wheel inferences
+confirmed on regenerated inputs (R714-R717). These are reproduction
+checks, not another independent set of 80 cases.
+
+Changes are in pp with descriptive paired 95% intervals. Units are
+YGOB pillars, consecutive 50-pillar blocks for the synteny studies
+or simulation seeds. Rows sharing genes or histories are not
+independent. R719 contains the additional conditions and scopes.
+
+<!-- transfer -->
+| Panel | Mode | Units | dP (pp) | dR (pp) | dF1 (pp) |
+| --- | --- | --- | --- | --- | --- |
+| YGOB | Seq | 10250 | +7.703 [+6.898, +8.538] | +2.023 [+1.810, +2.237] | +5.560 [+5.045, +6.092] |
+| YGOB | Phy | 10250 | -0.068 [-0.093, -0.047] | +0.670 [+0.553, +0.794] | +0.316 [+0.252, +0.385] |
+| AtAlpha | Seq | 145 | +0.057 [+0.042, +0.072] | +0.289 [+0.216, +0.366] | +0.142 [+0.106, +0.181] |
+| AtAlpha | Phy | 145 | -0.003 [-0.015, +0.005] | +0.150 [+0.095, +0.209] | +0.085 [+0.054, +0.119] |
+| TGD | Seq | 112 | +0.160 [+0.111, +0.211] | +1.092 [+0.826, +1.379] | +0.531 [+0.396, +0.679] |
+| TGD | Phy | 112 | -0.004 [-0.022, +0.011] | +0.526 [+0.378, +0.687] | +0.276 [+0.197, +0.364] |
+| Zombi, 70 cases | Seq | 10 | +0.213 [+0.135, +0.302] | +3.128 [+2.301, +3.939] | +2.510 [+1.731, +3.223] |
+| Zombi, 70 cases | Phy | 10 | +0.011 [-0.027, +0.041] | +2.481 [+1.959, +3.052] | +1.888 [+1.414, +2.347] |
+| Zombi, 10 cases | Seq | 5 | +3.659 [+0.573, +6.869] | -0.354 [-0.687, -0.049] | +2.055 [+0.297, +3.868] |
+| Zombi, 10 cases | Phy | 5 | +0.012 [0.000, +0.035] | +0.076 [0.000, +0.158] | +0.044 [0.000, +0.091] |
+| Doubled founders, 24, accelerated | Phy | 6 | -0.407 [-0.875, +0.034] | +4.743 [+3.399, +6.255] | +2.468 [+1.585, +3.369] |
+| Doubled founders, 44, accelerated | Phy | 6 | -0.710 [-1.634, +0.090] | +9.921 [+7.689, +12.428] | +5.378 [+4.061, +6.866] |
+| Segment order, 24, plain | Seq | 8 | -0.143 [-0.571, +0.292] | +2.361 [+1.414, +3.463] | +0.910 [+0.197, +1.742] |
+| Segment order, 24, moved | Seq | 8 | +0.050 [-0.382, +0.512] | +1.789 [+1.105, +2.591] | +0.919 [+0.390, +1.532] |
+| Segment order, 24, plain | Phy | 8 | -1.416 [-1.759, -1.087] | +3.472 [+1.825, +5.209] | +1.393 [+0.356, +2.441] |
+| Segment order, 24, moved | Phy | 8 | -1.165 [-1.563, -0.826] | +2.462 [+1.301, +3.780] | +1.431 [+0.552, +2.387] |
+<!-- /transfer -->
+
+- In the 70 cases, mean Phy F1 was 91.08% without recovery,
+  92.97% with it and 93.62% for OrthoFinder-Phy. The last two
+  differed by -0.65 pp [-1.67, +0.26]. On the ten larger cases
+  the difference was +0.12 pp [-0.84, +1.59]. Seq versus
+  OrthoFinder-Seq differed by -1.92 and +1.09 pp, respectively.
+  [R654](R654_contrasts.tsv) uses 160 fresh comparator runs and
+  preserves within-seed pairing. The divergent Phy condition
+  lost 0.20 pp precision versus control. Seq lost recall in both
+  larger-panel conditions despite a gain in precision.
+- On YGOB, Phy gained 3,998 true calls but 653 false ones.
+  Its precision loss persisted in the paired pillar intervals.
+  AtAlpha and TGD are restricted to putative within-pillar labels
+  for partial proteome sets, not confirmed genome-wide truth.
+  The 50-pillar blocks are a sensitivity analysis, not proven
+  independent chromosomes. Their Phy precision intervals include
+  zero. All 20 new high-confidence disagreements occurred in
+  complementary joins without a direct primary hit, as did 490
+  agreements (R710b).
+- Artificial duplicated-founder histories exposed errors between
+  ancestral copies: 7,617 of 7,630 added native errors in R466.
+  In R487, Phy precision decreased on all eight 24-taxon histories
+  with both original and permuted segment order. The stressor
+  changes order within proteins, not file order. Neither design
+  estimates prevalence in real proteomes.
+
+## Functional annotations
+
+GO, EC and FAS are not orthology F1 scores. These means apply to
+the scored subset of QfO submissions. Shared counts require a score
+in both runs, not merely the same pair in each input.
+
+<!-- functions -->
+| Mode | Measure | Control | Recovery | Scored before | Scored after | Shared | Changed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Seq | GO | 0.47240 | 0.47254 | 145,312 | 166,541 | 139,018 | 0 |
+| Seq | EC | 0.93163 | 0.92497 | 186,064 | 208,534 | 185,160 | 0 |
+| Seq | FAS | 0.77822 | 0.76041 | 38,543 | 39,685 | 117 | 0 |
+| Phy | GO | 0.49024 | 0.48713 | 84,021 | 97,467 | 82,194 | 0 |
+| Phy | EC | 0.96538 | 0.95604 | 118,067 | 127,032 | 115,979 | 0 |
+| Phy | FAS | 0.76312 | 0.74556 | 176,308 | 95,376 | 2,359 | 0 |
+<!-- /functions -->
+
+No shared pair changed value. Differences in GO and EC reflect
+different sets of pairs receiving scores. FAS randomly subsamples
+without a user-supplied seed; the two retained samples are not
+matched. Do not treat its sample fractions as complete annotation
+coverage. See [R721](R721_functional.tsv).
+
+## Efficiency
+
+Both timing studies used the shared Threadripper, 32 physical CPU
+cores, 128 GiB per allocation and nested 4/8/12-proteome OrthoBench
+inputs. Three balanced sequential blocks per study, fresh outputs,
+no reuse of predictions. The boundary includes required CLI
+preprocessing through inference, not optional exports. Times and
+memory are medians. Ratios are medians of within-block ratios,
+not ratios of displayed medians. In the later study divide R138
+by its e5c control. Peak is task memory, distinct from sampled
+RSS and anonymous memory. The last column alone uses the earlier
+study, dividing full OrthoFinder by its own e5c control.
+
+<!-- cost -->
+| Proteomes | Mode | Control s | Recovery s | Wall ratio [range] | CPU ratio | Recovery GiB | Peak ratio | Earlier OF-Phy / control |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4 | Seq | 109.6 | 118.8 | 1.140 [1.045, 1.268] | 1.065 | 1.47 | 1.022 | 10.503 |
+| 8 | Seq | 347.3 | 328.7 | 0.977 [0.946, 1.250] | 0.976 | 2.76 | 0.961 | 8.626 |
+| 12 | Seq | 621.2 | 624.1 | 1.060 [0.853, 1.127] | 1.011 | 4.22 | 1.005 | 5.869 |
+| 4 | Phy | 1231.1 | 1309.0 | 1.068 [0.946, 1.126] | 0.982 | 3.20 | 1.022 | 0.920 |
+| 8 | Phy | 2857.6 | 2103.0 | 0.949 [0.736, 0.950] | 1.026 | 3.53 | 0.930 | 1.366 |
+| 12 | Phy | 4526.7 | 3198.1 | 0.816 [0.618, 1.002] | 1.045 | 4.64 | 0.892 | 1.031 |
+<!-- /cost -->
+
+The 4-proteome Seq median exceeded the 10% wall-time objective.
+[Bottleneck records](R613_attribution.tsv) separate five individual
+wall overages and one CPU overage; summed worker times are not
+wall time. The added stages took a median 12.68% of control time
+on the smallest Seq panel. No individual peak-memory ratio exceeded
+1.10. [R712](R712_recovery.tsv) reports the two extra stages within
+full inputs; together they occupied 1.74-2.93% of Seq and 0.19-0.73%
+of Phy elapsed time, not the cost of all downstream changes.
+
+Control scientific products matched across the two studies, yet
+median control wall times in the later window were 1.65-2.71 times
+the earlier values. The load and time ranges did not overlap in each of six
+comparisons ([R713](R713_drift.tsv)). Do not divide an earlier
+OrthoFinder time by a later R138 time, normalize away host activity,
+or claim that Phy is generally faster from these data.
+
+## Limits and alternatives
+
+[R645](R645_counts.tsv) covers 11,940 method-arm entries in 147
+screens. There were 8,554 Phy and 1,969 Seq five-endpoint entries,
+plus 1,417 conditional QfO projections. These include duplicates,
+development-exposed cases, ablations and non-deployable diagnostics.
+They are not independent tests. There were 6,765 distinct Phy
+and 1,694 distinct Seq complete precision-recall vectors.
+The [empirical envelopes](R645_envelopes.tsv) and
+[filtered limits](R646_limits.tsv) preserve the trade-offs.
+
+- Broadening primary search increased sensitivity but the Seq
+  precision decline was 1.52-1.58 pp on exposed simulations.
+  The Phy comparison had 31 joint successes, not 35 (R677).
+  Adding earlier profile links could also lower OrthoBench
+  precision sharply (R599a/b).
+- Changing aligners, rerooting all trees, relaxing copy filters,
+  changing graph grouping, profile-based rescue, signed splits,
+  inferred-tree consensus and parsimony were tested, not assumed
+  equivalent. See [negative results](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/REJECTED_EXPERIMENTS.md)
+  and the [experiment registry](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/EXPERIMENTS.tsv).
+- R338 reached 82.92% Phy after point checks against the canonical,
+  historical and selected panels, but lost precision on both
+  20-taxon transfer strata with few completed pairs (R355).
+  The best unrestricted Phy mean, 84.69% in R642, cost 4.24 pp
+  TreeFam-A precision and lost precision on two other endpoints.
+  Even without the precision constraint the best observed Phy
+  mean rank was 4.1. No result justified changing the guards.
+
+The following **optimistic calculation is not a method**. Keep
+every scored call of recovery Phy and add every eligible missed
+positive within the connected union of its expanded candidate
+families and final memberships. Assume zero new errors, even
+when the resulting calls would be incompatible with each other.
+
+<!-- limitations -->
+| Endpoint | Control FN | Rescued | New FN | Remaining FN | Reachable FN | Optimistic F1 (%) |
+| --- | --- | --- | --- | --- | --- | --- |
+| OrthoBench | 17,082 | 240 | 0 | 16,842 | 1,480 | 76.18 |
+| VGNC | 4,259 | 2,449 | 7 | 1,817 | 477 | 97.09 |
+| SwissTrees | 1,054 | 76 | 9 | 987 | 119 | 87.22 |
+| TreeFam-A | 23,800 | 1,696 | 82 | 22,186 | 3,256 | 71.28 |
+| Three Kingdoms | 1,667 | 676 | 0 | 991 | 41 | 93.09 |
+<!-- /limitations -->
+
+This gives at most 84.97% mean F1 for add-only changes confined
+to this scope. Even deleting all existing errors gives only 86.53%.
+It is not an upper bound on changing the candidate families.
+With prior errors retained, reaching the individual goals still
+requires at least 2,054 TreeFam-A and 250 Three Kingdoms positives
+outside the union. [R679](R679_envelope.tsv) preserves the original
+weighting and smoothing. The next scientific question is how to
+bring disconnected homologs into a common candidate without
+combining paralogous copies. Testing a new answer requires a new
+protocol and untouched independent data, not selecting another
+rule on these transfer results.
+
+## Reproduction
+
+Run the [portable audit](AUDIT.md), then consult
+[REPRODUCE.md](REPRODUCE.md) for exact revisions, installation,
+inputs, fresh commands and the regenerated simulation example.
+Run `python -B report_cards.py` here to verify these numeric tables.
+R725 regenerated all 80 cases with a clean installation. A separate
+installation of the application with the stock Leiden extension
+matched the eight frozen outputs in [R726](R726_replay.tsv).
+These checks do not establish portability to every platform.
+The [log](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/RESEARCH_LOG.md) gives command histories, decisions,
+failure reasons and resource scopes. The [configuration](BEST_CONFIG.json)
+and [branch-specific ledger](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/EXPERIMENTS.tsv) bind the results to
+the application and research revisions. Raw datasets, scientific
+products, logs and binaries are not committed to the application.

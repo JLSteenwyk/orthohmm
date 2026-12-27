@@ -11307,3 +11307,56 @@ R722 clean export 176 files passed with NumPy and no raw data
 (4f89bc9c3b9a587fc5360b332d8151d384f4706b53b9ce3fdcc7cf540eca5f25).
 R645_envelopes/examples/sources included to preserve empirical
 tradeoffs; R719,720b,721 regenerate directly. 10 focused tests passed.
+
+### 07:32 UTC. R723..726 clean-reader portability, not method selection
+
+R715 operated with the original environment; R658/717 used a
+locally optimized Leiden library in the installed application.
+Check whether clean separate virtual environments, the six named
+simulator dependencies, and a stock Leiden installation can also
+reproduce results. Never alter the active environment. R723 and
+R724 confined to new directories, Python 3.10.13, no user packages
+or PYTHONPATH, isolated package setup, pip check, inventory,
+source and native probes. R724 use a git archive of f9409c9d.
+R725 run the two previously scored R715 panels from the R722
+extraction with only simulation dependencies. Reuse no scientific
+outputs in those generations. R726 exercise stock application
+on divergent and turnover 73261201, turnover 73261301 and combined
+divergent_turnover 73261205 (union of R658 and R717 cases) x
+both recovery modes, compare the scientific outputs to R150/152.
+No biological or speed claims from these repeats. Do not regenerate
+or infer on any other case, use the new data for tuning, update
+a published baseline or disturb priority work. Jobs via Slurm;
+<=2 cores for regeneration, 4 for the small CLI runs, allow 3 GiB
+new artifacts on 317 GiB free. Keep logs and all failed attempts.
+
+### 07:52 UTC. R723..728 installation evidence and first research synthesis
+
+- 110236 reader_env.py R723-all simulation: pip install succeeded but
+  ETE3 could not import six before pip check. Kept failure and setup log. R723b-all
+  simulation (110238) added six==1.16.0, no other change; pip and
+  import checks passed. R724-all application (110237) passed with
+  the f9409c9d source tree from git archive, native kernel probe
+  and stock Leiden wheel. R723 and R724 driver SHA-256
+  7562f48599392e18862da451a96109cf17e3e7416eaabff8ef81c85a3d7199a1:
+  removing the single literal `"six==1.16.0", ` from the SIM tuple
+  reproduces it. No change to the application installation recipe.
+- R725: 110240/110241 R722 extracted simulate_check.py in R723b's
+  venv, additional_large and final with --generate (pinned Zombi)
+  --workers 2. R725_cases and R715_cases match byte for byte.
+  110242 stock_replay.py R726-all used the R724 executable and
+  regenerated R725 inputs with the pinned external aligner/tree
+  builder. 8/8 exact: scientific products, sorted pairs and scores
+  against R150/152 and R716b. Not evidence of cross-host agreement.
+- R727: python report_cards.py verified all seven embedded tables.
+  REPORT.md is the interim research synthesis, not the article.
+  R728: audit_bundle.py in a new directory, extract and run
+  sha256sum -c SHA256SUMS --quiet then python -B portable_audit.py
+  with no PYTHONPATH, no user packages and a nonexistent archive.
+  185 payload files passed. ZIP SHA-256
+  b4df24da92a357d2124212cfc97806d1900ba595ee0e7b8200d3d3feba5da84e.
+  This checks retained evidence. It does not run new inference.
+
+07:55 UTC. Focused tests 16 passed. Full frozen01 research suite
+1,112 passed, four warnings. R541C retry and R660-QfO still active;
+supplementary stress test running. No change to the R138 decision.
