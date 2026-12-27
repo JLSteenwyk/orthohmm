@@ -547,3 +547,10 @@ expansion matched R139; see R808. Neither correct final native
 pairs nor a diagnosis follow from the observed stack. Retry the
 same protocol in an empty folder, without accepting any partial
 readback or weakening the ranking checks.
+
+R743b. The standard four-core retry 110740 finished the Seq worker
+but its parent refused differing counters: one fewer recovery hit
+and one fewer family link. No Phy execution. No relaxation. Folder
+results/failed_110740_R743-qfo retained for R835. R833a Three
+110812 in failed_110812_R833-three failed writing zero FP rows;
+no result used. Re-run only the export/analysis from R832.

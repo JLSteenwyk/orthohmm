@@ -12710,3 +12710,53 @@ The strict invocation rejects unclassified attempts. Combine the
 new extension by job ID with R655; use R647 for its original
 command status subset. Never sum the two row counts (an older
 attempt may have a new independent status or launch binding).
+
+### 14:19 UTC. R832-R834 follow-up to R776 and R809
+
+Hypothesis: among reference positives not directly supported by
+either search, absence of an eligible representative or missing
+target taxon, and not simply the one-proposal limit, prevents a
+direct hit. Measure, do not change, the frozen rules. Use every
+positive row and the union of observed FP identities of control
+and R138, both modes and all five endpoints (R493). Identify
+available directions before ranking, nomination of that partner
+or another target, and the forced HMM pass of each direction in
+R003, not just either-direction score. Partition the residual
+FN by the furthest direct secondary stage attained across both
+directions. Keep novel and repeated evidence distinct and retain
+the within-species exclusions. Check raw pair counts separately
+from weighted F1. Not being a direct hit is not proof of a causal
+loss; recovery can be indirect and pairs compete for the same
+proposal slot. No optimization or new biological test set.
+
+R832: replay missing_taxa only for OB and Three; use the R809
+native arrays after R810 on QfO. Compare all significant novel
+scores and per-taxon counts against R053, R327, and R712. Keep
+the numeric matrices outside git. R833: intersect with reference
+rows and CLI results. R834: close against R493 and R777 plus the
+primary trace. Storage 290 GiB available. Expected <0.5 GiB
+additional; 2 cores, 12 GiB for R832, one core for R833. Keep
+experiments disjoint from the matched end-to-end comparisons.
+
+R809/R810. Jobs 110741 (native) and 110742 (scalar reference)
+verified all 78 choices and 5 blocks. 110751 secondary_parity.py
+R810-qfo compared 416,783,732 bytes: 17,206,692 representative
+requests -> 17,173,639 proposals -> 569,944 significant; no
+difference even for 16,603,695 nonsignificant results. Maximum raw
+17,587, none saturated or on the E-value cutoff. Identical final
+partition and 8 counters. Component replay only, not fresh timings,
+not a diagnosis of R541C or R743a. R812 110774 after scalar.
+R832 preflight 9 focused tests including high taxon indexes and
+exact threshold. Starts 110808..810 ob, three, qfo (release01,
+2 cores, 12 GiB, separate NUMBA_CACHE_DIR). Commands per study:
+
+    python second_opportunities.py R832-STUDY
+
+14:26 UTC. R832 110808..110810 matched exactly including
+all 609,972 novel directed hit scores. R833 110811 and 110813
+verified OB and QfO on d4c4262c + second_flows.py SHA256
+af9dcbd931944e29fa74a210b3af67d5b66d67f983b285bfe01cdb228bc1232e.
+Three 110812 failed export (no FP rows in either mode). Store
+header without adding observations. R743b failed 110740; do
+NOT pool it as a complete installed replay. R835 will validate
+its matched and mismatched fields. 23 focused readback tests passed.

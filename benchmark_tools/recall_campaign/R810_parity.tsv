@@ -1,0 +1,2 @@
+dataset	native	scalar	blocks	targets	requests	raw_max	proposals	positive	rejected	equality	raw_zero	raw_wide	verified_bytes	threshold	partition
+qfo	956b396c0468f1a32b656d4908c07536f2fdde164095e8c5dd57807e5b8b6742	750b13e379f7315eded3b640512b414e0d3e58e07d08e3204cc795ee8d9c7f3f	5	78	17206692	17587	17173639	569944	16603695	0	0	0	416783732	0.0001	db6c8edf6437ef36ce9db79a26dbc2c56c4190dbc7d2d039b0e4116717f23f3c
