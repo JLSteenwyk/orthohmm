@@ -12218,3 +12218,24 @@ or method. All evaluated, no new confirmation cases or tuning.
 Reserve 12 GiB for logs, fresh CLI results and summaries on 315 GiB
 free; 8 physical CPUs maximum across two concurrent Slurm jobs.
 R726 on four cases averaged ~1.6 MiB/run. Keep timing separate.
+
+### 2026-12-27 11:51 UTC: R781-782
+
+Protocol pushed at e3e1df05. R781 110622, representations.py R781-all
+(one CPU, 3 GiB). All 666 input FASTA files matched the two-line
+encoding. R725 regeneration checked; every record remapped to the
+original identifier, species, sequence and order after inverting
+each operation. Three changed and two identical inputs per case.
+R782 110623..632 p0..p9, afterok on p(i-2) where i>=2. Shared host,
+four physical CPUs/8 GiB per job, 315 GiB free before submission.
+No use of DGX or external precomputed predictions as application inputs.
+
+    python representation_runs.py R782-p0 f23eda55d3d6725f63a0846b15f6f700cea0b0a3f47187a6cf4779482e45c3b3
+
+Repeat with p1..p9; the signature checks input receipts and scripts.
+R724 isolated stock installation, per-job JIT cache, explicit taskset
+per trial, /usr/bin/time. Refuse new trials below 200 GiB. Preserve
+BEST_CONFIG.json, R781_inputs.tsv and driver dependencies until all
+trials and R783 readbacks finish. Seven input transformation tests,
+nine runner tests passed locally. A control omits the family_recovery
+field and both associated stages.

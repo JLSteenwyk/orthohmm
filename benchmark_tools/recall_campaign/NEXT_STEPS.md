@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-27 11:34 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-27 11:51 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -70,4 +70,7 @@ queue notes are in git history and the dated research log.
    OrthoFinder study arms in reproducibility files. Do not replace
    the archival Table_S4.tsv used in frozen checks.
 R779 tests restored collector and process-pool order on R767 + R768d data.
-R779 exact 3 orderings. R780 protocol before R781..784 verification.
+R779 handoff exact, 3 orderings. R780 protocol e3e1df05. R781
+complete; R782 110623..632 p0..9 active afterok p(i-2). Do NOT
+change BEST_CONFIG.json, R781 driver or representation_runs.py
+before these and the R783 checks finish. See RESEARCH_LOG.md.
