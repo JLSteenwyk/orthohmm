@@ -469,6 +469,28 @@ intervals: VGNC labels are dependent and TreeFam-A is pooled,
 so both were held fixed. These intervals do not account for
 method selection or population sampling. See [R695](R695_changes.tsv).
 
+### Could a few families account for the gain?
+
+No, within the fixed panel. Allow zero, one or two family omissions
+**per benchmark** in OrthoBench, SwissTrees and Three Kingdoms,
+using R695's weights and keeping VGNC and TreeFam-A fixed. Across
+all combinations the five-score F1 gain over control ranged from
+5.03 to 5.48 pp (Seq) and 2.85 to 3.28 pp (Phy). Mean rank improved
+by at least 0.8 and 0.4 places, respectively. Phy never caught
+OrthoFinder-Phy on this mean (deficit 3.62 to 5.71 pp). The
+primary mean was more sensitive: the Phy contrast with
+OrthoFinder-Phy ranged from -2.63 to +0.64 pp.
+
+Precision was not uniformly protected. Relative to the matched
+control it fell in 12 Seq and 7 Phy subsets among 2,486 OrthoBench
+choices. Among 172 SwissTrees choices, Phy lost precision in 17,
+recall in 16 and F1 in one. Seq lost recall in one. The other
+three endpoints showed no reversals. These are overlapping
+reweightings of the same scores, not independent data or new
+inferences. See the [design](FAMILY_PERTURBATIONS.md), [range and
+sign counts](R942_contrasts.tsv), [guard counts](R942_protection.tsv)
+and [second calculation](R943_checks.tsv).
+
 ### Would omitting taxa change the comparison?
 
 Holding inference fixed, delete scoring rows incident to one or two

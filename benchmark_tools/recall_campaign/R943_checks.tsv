@@ -1,0 +1,145 @@
+configuration	other	metric	at_most	checked	strategy	extrema	witnesses	single_omissions
+OrthoHMM2-Seq	control	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	control	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	control	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	control	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	control	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	control	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	control	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	control	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	Broccoli	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	Broccoli	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	Broccoli	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	Broccoli	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	Broccoli	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	Broccoli	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	Broccoli	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	Broccoli	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	FastOMA	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	FastOMA	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	FastOMA	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	FastOMA	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	FastOMA	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	FastOMA	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	FastOMA	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	FastOMA	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	Hieranoid 2	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	Hieranoid 2	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	Hieranoid 2	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	Hieranoid 2	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	Hieranoid 2	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	Hieranoid 2	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	Hieranoid 2	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	Hieranoid 2	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Phy	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Phy	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Phy	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Phy	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Phy	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Phy	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Phy	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Phy	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Seq	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Seq	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Seq	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Seq	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Seq	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Seq	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Seq	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	OrthoFinder-Seq	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	OrthoMCL	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	OrthoMCL	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	OrthoMCL	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	OrthoMCL	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	OrthoMCL	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	OrthoMCL	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	OrthoMCL	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	OrthoMCL	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	ProteinOrtho	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	ProteinOrtho	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	ProteinOrtho	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	ProteinOrtho	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	ProteinOrtho	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	ProteinOrtho	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	ProteinOrtho	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	ProteinOrtho	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	SonicParanoid	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	SonicParanoid	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	SonicParanoid	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	SonicParanoid	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	SonicParanoid	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	SonicParanoid	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Seq	SonicParanoid	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Seq	SonicParanoid	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	control	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	control	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	control	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	control	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	control	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	control	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	control	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	control	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	Broccoli	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	Broccoli	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	Broccoli	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	Broccoli	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	Broccoli	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	Broccoli	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	Broccoli	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	Broccoli	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	FastOMA	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	FastOMA	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	FastOMA	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	FastOMA	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	FastOMA	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	FastOMA	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	FastOMA	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	FastOMA	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	Hieranoid 2	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	Hieranoid 2	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	Hieranoid 2	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	Hieranoid 2	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	Hieranoid 2	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	Hieranoid 2	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	Hieranoid 2	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	Hieranoid 2	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Phy	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Phy	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Phy	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Phy	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Phy	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Phy	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Phy	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Phy	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Seq	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Seq	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Seq	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Seq	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Seq	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Seq	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Seq	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	OrthoFinder-Seq	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	OrthoMCL	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	OrthoMCL	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	OrthoMCL	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	OrthoMCL	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	OrthoMCL	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	OrthoMCL	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	OrthoMCL	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	OrthoMCL	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	ProteinOrtho	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	ProteinOrtho	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	ProteinOrtho	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	ProteinOrtho	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	ProteinOrtho	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	ProteinOrtho	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	ProteinOrtho	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	ProteinOrtho	mean_rank	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	SonicParanoid	mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	SonicParanoid	mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	SonicParanoid	primary_mean_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	SonicParanoid	primary_mean_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	SonicParanoid	dataset_balanced_F1	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	SonicParanoid	dataset_balanced_F1	2	13957030472	reversed	verified	verified	verified
+OrthoHMM2-Phy	SonicParanoid	mean_rank	1	345344	direct	verified	verified	verified
+OrthoHMM2-Phy	SonicParanoid	mean_rank	2	13957030472	reversed	verified	verified	verified

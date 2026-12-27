@@ -77,6 +77,8 @@ import copy_guide_effects
 import taxon_sensitivity
 import bridge_panel
 import bridge_check
+import joint_omissions
+import omission_check
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -497,6 +499,8 @@ def run():
         (taxon_sensitivity,("R920_contrasts",)),
         (bridge_panel,("R923_effects","R923_paired","R923_panel",)),
         (bridge_check,("R924_checks",)),
+        (joint_omissions,("R942_contrasts","R942_protection",)),
+        (omission_check,("R943_checks",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

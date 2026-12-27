@@ -419,10 +419,27 @@ linked at its original working-results location. Include those two
 files by value as well. Both must match the network SHA-256 in
 R708_checks and R767_checks (1,721,883,218 bytes each); both also
 matched the successful copy in R541C. Neither frozen inputs nor
-any successfully timed outputs moved.
+any successfully timed outputs moved. Include by value each failed
+attempt's three linked high_sensitivity_checkpoint arrays too. Each
+matched the successful R541C file. Sizes in bytes and SHA-256:
+
+```
+hit_queries.npy 362749436 b7fb8f7c7d2331cfb9c60a888268d71109dfce42c9c41c63f00af212ec8ca493
+hit_scores.npy 725498744 546c58e9fa13e21caf8ba84d4a043f4091253403b5f4e528ca11ab2e08671bc5
+hit_targets.npy 362749436 048e1fd3512554bc9abc0241edd0bff01739762b6526df66c873a530f46eecbf
+```
 
 ## 9. Distinguish fixed-output sensitivity from new methods
 
+- `FAMILY_PERTURBATIONS.md`: on the R695 inputs run
+  `joint_omissions.run()`, then `omission_check.run()`. Use
+  a single BLAS thread. The first scenario is also checked by
+  direct enumeration; the second by sorting the other summands.
+  Omission indices are zero-based within R668 and R694b. All
+  methods lose the same units. Ranks are within the ten methods
+  of each panel. In the contrasts, negative is better only for
+  rank. The full count includes all Three Kingdoms choices even
+  for the primary mean (which ignores Three Kingdoms).
 - `TAXON_INFLUENCE.md`: run `taxon_labels.py R919-DATASET`
   in the R138 environment for ob, three and qfo. Collect counts; `taxon_sensitivity.run()`
   checks the full and one-deletion scores before two-deletion

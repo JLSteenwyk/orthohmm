@@ -50,6 +50,9 @@ Look in `benchmark_tools/recall_campaign/`:
   composition for OrthoBench, SwissTrees and Three Kingdoms while
   holding VGNC and TreeFam-A fixed. The intervals are conditional,
   not uncertainty estimates for the entire benchmark population.
+  R942 combines up to two such omissions per endpoint; R943
+  verifies both scenarios from family counts, against the R695
+  single omissions and an independent count of joint contrasts.
   R158 and R510 test transfer to yeast and partial synteny data.
   The check verifies point estimates for these external studies,
   not their raw inputs or all confidence limits.

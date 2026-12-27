@@ -1,0 +1,145 @@
+configuration	other	metric	at_most	total	observed	minimum	maximum	better	tied	worse	argmin	argmax
+OrthoHMM2-Seq	control	mean_F1	1	345344	0.053717054452648585	0.051828395410070296	0.054240310365777124	345344	0	0	OrthoBench:43;SwissTrees:10;Three Kingdoms:78	OrthoBench:64;SwissTrees:2;Three Kingdoms:82
+OrthoHMM2-Seq	control	mean_F1	2	13957030472	0.053717054452648585	0.05026035353205782	0.0547738230570286	13957030472	0	0	OrthoBench:26+43;SwissTrees:3+10;Three Kingdoms:78+160	OrthoBench:59+64;SwissTrees:2+13;Three Kingdoms:82+94
+OrthoHMM2-Seq	control	primary_mean_F1	1	345344	0.03736639266721242	0.03522420428557719	0.03795491655349444	345344	0	0	OrthoBench:43;SwissTrees:10	OrthoBench:64;SwissTrees:2
+OrthoHMM2-Seq	control	primary_mean_F1	2	13957030472	0.03736639266721242	0.03337506124395403	0.038555148485391655	13957030472	0	0	OrthoBench:26+43;SwissTrees:3+10	OrthoBench:59+64;SwissTrees:2+13
+OrthoHMM2-Seq	control	dataset_balanced_F1	1	345344	0.05245665343236586	0.05029052937183682	0.053073476007817325	345344	0	0	OrthoBench:43;SwissTrees:10;Three Kingdoms:78	OrthoBench:64;SwissTrees:2;Three Kingdoms:82
+OrthoHMM2-Seq	control	dataset_balanced_F1	2	13957030472	0.05245665343236586	0.04847260066262601	0.053686322144651605	13957030472	0	0	OrthoBench:26+43;SwissTrees:3+10;Three Kingdoms:78+160	OrthoBench:59+64;SwissTrees:2+13;Three Kingdoms:82+94
+OrthoHMM2-Seq	control	mean_rank	1	345344	-1.0	-1.2	-0.8	345344	0	0	SwissTrees:15	SwissTrees:1
+OrthoHMM2-Seq	control	mean_rank	2	13957030472	-1.0	-1.4	-0.8	13957030472	0	0	OrthoBench:0+11;SwissTrees:15	SwissTrees:1
+OrthoHMM2-Seq	Broccoli	mean_F1	1	345344	-0.09621198388633215	-0.10459321043205257	-0.08966308470771389	0	0	345344	OrthoBench:32;SwissTrees:13;Three Kingdoms:47	OrthoBench:19;SwissTrees:16;Three Kingdoms:171
+OrthoHMM2-Seq	Broccoli	mean_F1	2	13957030472	-0.09621198388633215	-0.11204154788623688	-0.08496877714876128	0	0	13957030472	OrthoBench:32+34;SwissTrees:3+13;Three Kingdoms:47+251	OrthoBench:11+19;SwissTrees:7+16;Three Kingdoms:171+241
+OrthoHMM2-Seq	Broccoli	primary_mean_F1	1	345344	-0.10173205567751827	-0.11472157053490362	-0.09152362950184005	0	0	345344	OrthoBench:32;SwissTrees:13	OrthoBench:19;SwissTrees:16
+OrthoHMM2-Seq	Broccoli	primary_mean_F1	2	13957030472	-0.10173205567751827	-0.12647836461620968	-0.08438388683157012	0	0	13957030472	OrthoBench:32+34;SwissTrees:3+13	OrthoBench:11+19;SwissTrees:7+16
+OrthoHMM2-Seq	Broccoli	dataset_balanced_F1	1	345344	-0.059050496052403596	-0.06786091309448869	-0.05188644362468031	0	0	345344	OrthoBench:32;SwissTrees:13;Three Kingdoms:47	OrthoBench:19;SwissTrees:16;Three Kingdoms:171
+OrthoHMM2-Seq	Broccoli	dataset_balanced_F1	2	13957030472	-0.059050496052403596	-0.076202373869316	-0.04654711242509925	0	0	13957030472	OrthoBench:32+34;SwissTrees:3+13;Three Kingdoms:47+251	OrthoBench:11+19;SwissTrees:7+16;Three Kingdoms:171+241
+OrthoHMM2-Seq	Broccoli	mean_rank	1	345344	3.8	3.6	4.0	0	0	345344	SwissTrees:15	SwissTrees:4
+OrthoHMM2-Seq	Broccoli	mean_rank	2	13957030472	3.8	3.4	4.2	0	0	13957030472	OrthoBench:0+11;SwissTrees:15	SwissTrees:3+4
+OrthoHMM2-Seq	FastOMA	mean_F1	1	345344	0.03943439702462735	0.032861507969407046	0.045034405672269316	345344	0	0	OrthoBench:59;SwissTrees:14;Three Kingdoms:144	OrthoBench:24;SwissTrees:16;Three Kingdoms:128
+OrthoHMM2-Seq	FastOMA	mean_F1	2	13957030472	0.03943439702462735	0.027374999663470047	0.05011972925505496	13957030472	0	0	OrthoBench:35+59;SwissTrees:13+14;Three Kingdoms:29+144	OrthoBench:20+24;SwissTrees:10+16;Three Kingdoms:128+145
+OrthoHMM2-Seq	FastOMA	primary_mean_F1	1	345344	0.04284891155692766	0.03305357769932443	0.05150989073272433	345344	0	0	OrthoBench:59;SwissTrees:14	OrthoBench:24;SwissTrees:16
+OrthoHMM2-Seq	FastOMA	primary_mean_F1	2	13957030472	0.04284891155692766	0.024840120216770345	0.05930892897978396	13957030472	0	0	OrthoBench:35+59;SwissTrees:13+14	OrthoBench:20+24;SwissTrees:10+16
+OrthoHMM2-Seq	FastOMA	dataset_balanced_F1	1	345344	0.12433838584476588	0.1169840860567719	0.1308974117964899	345344	0	0	OrthoBench:59;SwissTrees:14;Three Kingdoms:144	OrthoBench:24;SwissTrees:16;Three Kingdoms:128
+OrthoHMM2-Seq	FastOMA	dataset_balanced_F1	2	13957030472	0.12433838584476588	0.11083453658335884	0.13628205786879616	13957030472	0	0	OrthoBench:35+59;SwissTrees:13+14;Three Kingdoms:29+144	OrthoBench:20+24;SwissTrees:10+16;Three Kingdoms:128+145
+OrthoHMM2-Seq	FastOMA	mean_rank	1	345344	-1.0	-1.0	-0.8	345344	0	0	none	SwissTrees:0
+OrthoHMM2-Seq	FastOMA	mean_rank	2	13957030472	-1.0	-1.4	-0.6	13957030472	0	0	OrthoBench:0+11;SwissTrees:2+16	SwissTrees:0+3
+OrthoHMM2-Seq	Hieranoid 2	mean_F1	1	345344	-0.05987794798641895	-0.06761829658451657	-0.05327834538840759	0	0	345344	OrthoBench:32;SwissTrees:13;Three Kingdoms:245	OrthoBench:11;SwissTrees:16;Three Kingdoms:171
+OrthoHMM2-Seq	Hieranoid 2	mean_F1	2	13957030472	-0.05987794798641895	-0.07309505325706045	-0.04809561107797098	0	0	13957030472	OrthoBench:16+32;SwissTrees:1+13;Three Kingdoms:126+245	OrthoBench:11+24;SwissTrees:7+16;Three Kingdoms:128+171
+OrthoHMM2-Seq	Hieranoid 2	primary_mean_F1	1	345344	-0.06321467898747353	-0.07555119108447443	-0.05296046889127685	0	0	345344	OrthoBench:32;SwissTrees:13	OrthoBench:11;SwissTrees:16
+OrthoHMM2-Seq	Hieranoid 2	primary_mean_F1	2	13957030472	-0.06321467898747353	-0.08411397317045555	-0.04484907211254926	0	0	13957030472	OrthoBench:16+32;SwissTrees:1+13	OrthoBench:11+24;SwissTrees:7+16
+OrthoHMM2-Seq	Hieranoid 2	dataset_balanced_F1	1	345344	-0.01684569164802689	-0.024562201041310055	-0.010336002671584509	0	0	345344	OrthoBench:32;SwissTrees:13;Three Kingdoms:245	OrthoBench:11;SwissTrees:16;Three Kingdoms:171
+OrthoHMM2-Seq	Hieranoid 2	dataset_balanced_F1	2	13957030472	-0.01684569164802689	-0.03011369315039351	-0.004692428993775804	0	0	13957030472	OrthoBench:16+32;SwissTrees:1+13;Three Kingdoms:126+245	OrthoBench:11+24;SwissTrees:7+16;Three Kingdoms:128+171
+OrthoHMM2-Seq	Hieranoid 2	mean_rank	1	345344	2.2	1.6	2.4	0	0	345344	OrthoBench:5;SwissTrees:15	SwissTrees:4
+OrthoHMM2-Seq	Hieranoid 2	mean_rank	2	13957030472	2.2	1.4	2.4	0	0	13957030472	OrthoBench:2+5;SwissTrees:15	SwissTrees:4
+OrthoHMM2-Seq	OrthoFinder-Phy	mean_F1	1	345344	-0.11774207692646455	-0.1265088394070901	-0.11282838306617526	0	0	345344	OrthoBench:16;SwissTrees:13;Three Kingdoms:158	OrthoBench:20;SwissTrees:10;Three Kingdoms:171
+OrthoHMM2-Seq	OrthoFinder-Phy	mean_F1	2	13957030472	-0.11774207692646455	-0.1311043750325383	-0.10881477337398618	0	0	13957030472	OrthoBench:16+26;SwissTrees:13+17;Three Kingdoms:158+238	OrthoBench:11+20;SwissTrees:7+10;Three Kingdoms:96+171
+OrthoHMM2-Seq	OrthoFinder-Phy	primary_mean_F1	1	345344	-0.13213098999268627	-0.14626863305313498	-0.124639604782105	0	0	345344	OrthoBench:16;SwissTrees:13	OrthoBench:20;SwissTrees:10
+OrthoHMM2-Seq	OrthoFinder-Phy	primary_mean_F1	2	13957030472	-0.13213098999268627	-0.15346617359747494	-0.11854582793400585	0	0	13957030472	OrthoBench:16+26;SwissTrees:13+17	OrthoBench:11+20;SwissTrees:7+10
+OrthoHMM2-Seq	OrthoFinder-Phy	dataset_balanced_F1	1	345344	-0.08414228708913317	-0.09190695896084983	-0.0783968555758889	0	0	345344	OrthoBench:16;SwissTrees:13;Three Kingdoms:158	OrthoBench:20;SwissTrees:10;Three Kingdoms:171
+OrthoHMM2-Seq	OrthoFinder-Phy	dataset_balanced_F1	2	13957030472	-0.08414228708913317	-0.09721718941357695	-0.07382121257739625	0	0	13957030472	OrthoBench:16+26;SwissTrees:13+17;Three Kingdoms:158+238	OrthoBench:11+20;SwissTrees:7+10;Three Kingdoms:96+171
+OrthoHMM2-Seq	OrthoFinder-Phy	mean_rank	1	345344	5.4	5.2	6.0	0	0	345344	SwissTrees:15	SwissTrees:4;Three Kingdoms:9
+OrthoHMM2-Seq	OrthoFinder-Phy	mean_rank	2	13957030472	5.4	4.8	6.4	0	0	13957030472	OrthoBench:0+11;SwissTrees:15	OrthoBench:2+24;SwissTrees:4;Three Kingdoms:158+238
+OrthoHMM2-Seq	OrthoFinder-Seq	mean_F1	1	345344	0.12238528577463771	0.11340142193944024	0.1302334029230923	345344	0	0	OrthoBench:5;SwissTrees:4;Three Kingdoms:84	OrthoBench:20;SwissTrees:2;Three Kingdoms:171
+OrthoHMM2-Seq	OrthoFinder-Seq	mean_F1	2	13957030472	0.12238528577463771	0.10575167092314842	0.13591819249534634	13957030472	0	0	OrthoBench:5+32;SwissTrees:4+11;Three Kingdoms:76+84	OrthoBench:10+20;SwissTrees:1+2;Three Kingdoms:171+241
+OrthoHMM2-Seq	OrthoFinder-Seq	primary_mean_F1	1	345344	0.24920070863169744	0.23517398375477247	0.2615844267722107	345344	0	0	OrthoBench:5;SwissTrees:4	OrthoBench:20;SwissTrees:2
+OrthoHMM2-Seq	OrthoFinder-Seq	primary_mean_F1	2	13957030472	0.24920070863169744	0.22335262921591018	0.27038500366086304	13957030472	0	0	OrthoBench:5+32;SwissTrees:4+11	OrthoBench:10+20;SwissTrees:1+2
+OrthoHMM2-Seq	OrthoFinder-Seq	dataset_balanced_F1	1	345344	0.08024759384083469	0.06829469670071688	0.09031646780568635	345344	0	0	OrthoBench:5;SwissTrees:4;Three Kingdoms:84	OrthoBench:20;SwissTrees:2;Three Kingdoms:171
+OrthoHMM2-Seq	OrthoFinder-Seq	dataset_balanced_F1	2	13957030472	0.08024759384083469	0.05878410878432117	0.09647776162394854	13957030472	0	0	OrthoBench:5+32;SwissTrees:4+11;Three Kingdoms:76+84	OrthoBench:10+20;SwissTrees:1+2;Three Kingdoms:171+241
+OrthoHMM2-Seq	OrthoFinder-Seq	mean_rank	1	345344	0.4	-0.2	1.2	14	1523	343807	OrthoBench:32;SwissTrees:15;Three Kingdoms:9	OrthoBench:5;SwissTrees:4;Three Kingdoms:76
+OrthoHMM2-Seq	OrthoFinder-Seq	mean_rank	2	13957030472	0.4	-0.6	1.4	3680864	125256868	13828092740	OrthoBench:20+59;SwissTrees:15;Three Kingdoms:9+22	OrthoBench:5;SwissTrees:3+11;Three Kingdoms:76
+OrthoHMM2-Seq	OrthoMCL	mean_F1	1	345344	0.010841832130301765	-0.00017802510671041105	0.018729902558931987	345343	0	1	OrthoBench:5;SwissTrees:13;Three Kingdoms:47	OrthoBench:22;SwissTrees:16;Three Kingdoms:171
+OrthoHMM2-Seq	OrthoMCL	mean_F1	2	13957030472	0.010841832130301765	-0.006858880466557448	0.0243252495536773	13934676429	0	22354043	OrthoBench:5+59;SwissTrees:13+14;Three Kingdoms:5+47	OrthoBench:11+22;SwissTrees:7+16;Three Kingdoms:171+241
+OrthoHMM2-Seq	OrthoMCL	primary_mean_F1	1	345344	0.06954724297068926	0.0521693963239707	0.08199650571997778	345344	0	0	OrthoBench:5;SwissTrees:13	OrthoBench:22;SwissTrees:16
+OrthoHMM2-Seq	OrthoMCL	primary_mean_F1	2	13957030472	0.06954724297068926	0.041305170227327194	0.09064695522652426	13957030472	0	0	OrthoBench:5+59;SwissTrees:13+14	OrthoBench:11+22;SwissTrees:7+16
+OrthoHMM2-Seq	OrthoMCL	dataset_balanced_F1	1	345344	0.026485138694332763	0.012832067494997693	0.036289516620921246	345344	0	0	OrthoBench:5;SwissTrees:13;Three Kingdoms:47	OrthoBench:22;SwissTrees:16;Three Kingdoms:171
+OrthoHMM2-Seq	OrthoMCL	dataset_balanced_F1	2	13957030472	0.026485138694332763	0.004962543289889148	0.043169973013709936	13957030472	0	0	OrthoBench:5+59;SwissTrees:13+14;Three Kingdoms:5+47	OrthoBench:11+22;SwissTrees:7+16;Three Kingdoms:171+241
+OrthoHMM2-Seq	OrthoMCL	mean_rank	1	345344	1.2	0.6	1.6	0	0	345344	OrthoBench:32;SwissTrees:15;Three Kingdoms:4	SwissTrees:4;Three Kingdoms:22
+OrthoHMM2-Seq	OrthoMCL	mean_rank	2	13957030472	1.2	0.6	2.2	0	0	13957030472	OrthoBench:32;SwissTrees:15;Three Kingdoms:4	OrthoBench:2+5;SwissTrees:4+10;Three Kingdoms:14+47
+OrthoHMM2-Seq	ProteinOrtho	mean_F1	1	345344	0.011776532561300412	0.00401557332333744	0.019159144918102923	345344	0	0	OrthoBench:59;SwissTrees:14;Three Kingdoms:150	OrthoBench:24;SwissTrees:16;Three Kingdoms:195
+OrthoHMM2-Seq	ProteinOrtho	mean_F1	2	13957030472	0.011776532561300412	-0.0026050768816374913	0.025255619026250363	13956013238	0	1017234	OrthoBench:2+59;SwissTrees:13+14;Three Kingdoms:150+202	OrthoBench:0+24;SwissTrees:15+16;Three Kingdoms:128+195
+OrthoHMM2-Seq	ProteinOrtho	primary_mean_F1	1	345344	0.014783572291493574	0.0025010272686063115	0.02642015747815757	345344	0	0	OrthoBench:59;SwissTrees:14	OrthoBench:24;SwissTrees:16
+OrthoHMM2-Seq	ProteinOrtho	primary_mean_F1	2	13957030472	0.014783572291493574	-0.007935686548370327	0.03601058491468743	13905522974	0	51507498	OrthoBench:2+59;SwissTrees:13+14	OrthoBench:0+24;SwissTrees:15+16
+OrthoHMM2-Seq	ProteinOrtho	dataset_balanced_F1	1	345344	0.06223702232700145	0.053986873113876524	0.06940627454371372	345344	0	0	OrthoBench:59;SwissTrees:14;Three Kingdoms:150	OrthoBench:24;SwissTrees:16;Three Kingdoms:195
+OrthoHMM2-Seq	ProteinOrtho	dataset_balanced_F1	2	13957030472	0.06223702232700145	0.04725588692900457	0.075184045687413	13957030472	0	0	OrthoBench:2+59;SwissTrees:13+14;Three Kingdoms:150+202	OrthoBench:0+24;SwissTrees:15+16;Three Kingdoms:128+195
+OrthoHMM2-Seq	ProteinOrtho	mean_rank	1	345344	-0.8	-1.2	-0.4	345344	0	0	SwissTrees:15	OrthoBench:59;SwissTrees:4
+OrthoHMM2-Seq	ProteinOrtho	mean_rank	2	13957030472	-0.8	-1.8	-0.4	13957030472	0	0	OrthoBench:0+11;SwissTrees:6+7;Three Kingdoms:23+67	OrthoBench:59;SwissTrees:4
+OrthoHMM2-Seq	SonicParanoid	mean_F1	1	345344	-0.051189640615547025	-0.09301083166328354	-0.04484722757806685	0	0	345344	OrthoBench:32;SwissTrees:13;Three Kingdoms:63	OrthoBench:20;SwissTrees:16;Three Kingdoms:171
+OrthoHMM2-Seq	SonicParanoid	mean_F1	2	13957030472	-0.051189640615547025	-0.1050688065421324	-0.03842955770702976	0	0	13957030472	OrthoBench:32+33;SwissTrees:4+13;Three Kingdoms:10+63	OrthoBench:10+20;SwissTrees:8+16;Three Kingdoms:171+241
+OrthoHMM2-Seq	SonicParanoid	primary_mean_F1	1	345344	-0.026966140214103856	-0.09606943375219719	-0.0170889536007723	0	0	345344	OrthoBench:32;SwissTrees:13	OrthoBench:20;SwissTrees:16
+OrthoHMM2-Seq	SonicParanoid	primary_mean_F1	2	13957030472	-0.026966140214103856	-0.11569974243245362	-0.007063904979679163	0	0	13957030472	OrthoBench:32+33;SwissTrees:4+13	OrthoBench:10+20;SwissTrees:8+16
+OrthoHMM2-Seq	SonicParanoid	dataset_balanced_F1	1	345344	0.00996339025338079	-0.05628630060743109	0.017058732996119732	340480	0	4864	OrthoBench:32;SwissTrees:13;Three Kingdoms:63	OrthoBench:20;SwissTrees:16;Three Kingdoms:171
+OrthoHMM2-Seq	SonicParanoid	dataset_balanced_F1	2	13957030472	0.00996339025338079	-0.0727984763408987	0.02435511635519992	13561259283	0	395771189	OrthoBench:32+33;SwissTrees:4+13;Three Kingdoms:10+63	OrthoBench:10+20;SwissTrees:8+16;Three Kingdoms:171+241
+OrthoHMM2-Seq	SonicParanoid	mean_rank	1	345344	3.6	3.0	4.4	0	0	345344	OrthoBench:59;SwissTrees:15;Three Kingdoms:76	OrthoBench:32;SwissTrees:4
+OrthoHMM2-Seq	SonicParanoid	mean_rank	2	13957030472	3.6	2.6	4.6	0	0	13957030472	OrthoBench:4+20;SwissTrees:8+14;Three Kingdoms:76	OrthoBench:32+33;SwissTrees:4
+OrthoHMM2-Phy	control	mean_F1	1	345344	0.03162640384855213	0.02982849843742912	0.03253929176845238	345344	0	0	OrthoBench:46;SwissTrees:11;Three Kingdoms:78	OrthoBench:43;SwissTrees:2;Three Kingdoms:82
+OrthoHMM2-Phy	control	mean_F1	2	13957030472	0.03162640384855213	0.028462771863661817	0.03282309612749379	13957030472	0	0	OrthoBench:28+46;SwissTrees:3+11;Three Kingdoms:47+78	OrthoBench:43+59;SwissTrees:0+2;Three Kingdoms:82+94
+OrthoHMM2-Phy	control	primary_mean_F1	1	345344	0.02305685332226252	0.02090858755766689	0.024410441547863093	345344	0	0	OrthoBench:46;SwissTrees:11	OrthoBench:43;SwissTrees:2
+OrthoHMM2-Phy	control	primary_mean_F1	2	13957030472	0.02305685332226252	0.019373345289780113	0.024712507847367043	13957030472	0	0	OrthoBench:28+46;SwissTrees:3+11	OrthoBench:43+59;SwissTrees:0+2
+OrthoHMM2-Phy	control	dataset_balanced_F1	1	345344	0.03130130075674753	0.02916910645714256	0.032031102796316636	345344	0	0	OrthoBench:46;SwissTrees:11;Three Kingdoms:78	OrthoBench:43;SwissTrees:2;Three Kingdoms:82
+OrthoHMM2-Phy	control	dataset_balanced_F1	2	13957030472	0.03130130075674753	0.027605748408677307	0.03236992414534782	13957030472	0	0	OrthoBench:28+46;SwissTrees:3+11;Three Kingdoms:47+78	OrthoBench:43+59;SwissTrees:0+2;Three Kingdoms:82+94
+OrthoHMM2-Phy	control	mean_rank	1	345344	-0.4	-0.8	-0.4	345344	0	0	OrthoBench:24;SwissTrees:3	none
+OrthoHMM2-Phy	control	mean_rank	2	13957030472	-0.4	-1.0	-0.4	13957030472	0	0	OrthoBench:24;SwissTrees:3;Three Kingdoms:23+67	none
+OrthoHMM2-Phy	Broccoli	mean_F1	1	345344	-0.02333077902938101	-0.029238126835484546	-0.01816526051517566	0	0	345344	OrthoBench:32;SwissTrees:3;Three Kingdoms:47	OrthoBench:19;SwissTrees:1;Three Kingdoms:67
+OrthoHMM2-Phy	Broccoli	mean_F1	2	13957030472	-0.02333077902938101	-0.034400248155106714	-0.014580758168314412	0	0	13957030472	OrthoBench:32+34;SwissTrees:3+13;Three Kingdoms:47+251	OrthoBench:6+19;SwissTrees:1+2;Three Kingdoms:67+96
+OrthoHMM2-Phy	Broccoli	primary_mean_F1	1	345344	0.02350638997141134	0.014598542239124082	0.0315091800697613	345344	0	0	OrthoBench:32;SwissTrees:3	OrthoBench:19;SwissTrees:1
+OrthoHMM2-Phy	Broccoli	primary_mean_F1	2	13957030472	0.02350638997141134	0.006623337422913582	0.03687284342997658	13957030472	0	0	OrthoBench:32+34;SwissTrees:3+13	OrthoBench:6+19;SwissTrees:1+2
+OrthoHMM2-Phy	Broccoli	dataset_balanced_F1	1	345344	-0.008933740045519698	-0.016118913344820827	-0.0023082840795246584	0	0	345344	OrthoBench:32;SwissTrees:3;Three Kingdoms:47	OrthoBench:19;SwissTrees:1;Three Kingdoms:67
+OrthoHMM2-Phy	Broccoli	dataset_balanced_F1	2	13957030472	-0.008933740045519698	-0.022427671694422897	0.002310885839925509	2800183	0	13954230289	OrthoBench:32+34;SwissTrees:3+13;Three Kingdoms:47+251	OrthoBench:6+19;SwissTrees:1+2;Three Kingdoms:67+96
+OrthoHMM2-Phy	Broccoli	mean_rank	1	345344	1.6	1.6	1.6	0	0	345344	none	none
+OrthoHMM2-Phy	Broccoli	mean_rank	2	13957030472	1.6	1.0	2.2	0	0	13957030472	OrthoBench:32+33;SwissTrees:1+2;Three Kingdoms:23+67	OrthoBench:2+24;SwissTrees:3+4
+OrthoHMM2-Phy	FastOMA	mean_F1	1	345344	0.11231560188157849	0.1058514535389718	0.11661085730070428	345344	0	0	OrthoBench:59;SwissTrees:14;Three Kingdoms:144	OrthoBench:19;SwissTrees:2;Three Kingdoms:176
+OrthoHMM2-Phy	FastOMA	mean_F1	2	13957030472	0.11231560188157849	0.10055183088791877	0.12060256704401241	13957030472	0	0	OrthoBench:5+59;SwissTrees:0+14;Three Kingdoms:29+144	OrthoBench:19+57;SwissTrees:2+4;Three Kingdoms:157+176
+OrthoHMM2-Phy	FastOMA	primary_mean_F1	1	345344	0.16808735720585727	0.1584446531633761	0.1744606895285621	345344	0	0	OrthoBench:59;SwissTrees:14	OrthoBench:19;SwissTrees:2
+OrthoHMM2-Phy	FastOMA	primary_mean_F1	2	13957030472	0.16808735720585727	0.1505198334467758	0.18037901452130264	13957030472	0	0	OrthoBench:5+59;SwissTrees:0+14	OrthoBench:19+57;SwissTrees:2+4
+OrthoHMM2-Phy	FastOMA	dataset_balanced_F1	1	345344	0.1744551418516498	0.16730696499087783	0.17915430989763903	345344	0	0	OrthoBench:59;SwissTrees:14;Three Kingdoms:144	OrthoBench:19;SwissTrees:2;Three Kingdoms:176
+OrthoHMM2-Phy	FastOMA	dataset_balanced_F1	2	13957030472	0.1744551418516498	0.16134688838389566	0.18346977826571773	13957030472	0	0	OrthoBench:5+59;SwissTrees:0+14;Three Kingdoms:29+144	OrthoBench:19+57;SwissTrees:2+4;Three Kingdoms:157+176
+OrthoHMM2-Phy	FastOMA	mean_rank	1	345344	-3.2	-3.2	-3.0	345344	0	0	none	SwissTrees:0
+OrthoHMM2-Phy	FastOMA	mean_rank	2	13957030472	-3.2	-3.6	-2.6	13957030472	0	0	SwissTrees:1+2;Three Kingdoms:23+67	OrthoBench:2+24;SwissTrees:0+14
+OrthoHMM2-Phy	Hieranoid 2	mean_F1	1	345344	0.013003256870532187	0.008331707727038618	0.016350044356116356	345344	0	0	OrthoBench:32;SwissTrees:13;Three Kingdoms:245	OrthoBench:23;SwissTrees:2;Three Kingdoms:67
+OrthoHMM2-Phy	Hieranoid 2	mean_F1	2	13957030472	0.013003256870532187	0.004756355492421482	0.019692677518306168	13957030472	0	0	OrthoBench:16+32;SwissTrees:5+13;Three Kingdoms:28+245	OrthoBench:23+35;SwissTrees:2+7;Three Kingdoms:67+171
+OrthoHMM2-Phy	Hieranoid 2	primary_mean_F1	1	345344	0.06202376666145607	0.05478852416041735	0.06695661660030068	345344	0	0	OrthoBench:32;SwissTrees:13	OrthoBench:23;SwissTrees:2
+OrthoHMM2-Phy	Hieranoid 2	primary_mean_F1	2	13957030472	0.06202376666145607	0.04923470919283646	0.07193034894999051	13957030472	0	0	OrthoBench:16+32;SwissTrees:5+13	OrthoBench:23+35;SwissTrees:2+7
+OrthoHMM2-Phy	Hieranoid 2	dataset_balanced_F1	1	345344	0.03327106435885701	0.027491598252760374	0.037242243191665234	345344	0	0	OrthoBench:32;SwissTrees:13;Three Kingdoms:245	OrthoBench:23;SwissTrees:2;Three Kingdoms:67
+OrthoHMM2-Phy	Hieranoid 2	dataset_balanced_F1	2	13957030472	0.03327106435885701	0.023138911686162816	0.041149010236039354	13957030472	0	0	OrthoBench:16+32;SwissTrees:5+13;Three Kingdoms:28+245	OrthoBench:23+35;SwissTrees:2+7;Three Kingdoms:67+171
+OrthoHMM2-Phy	Hieranoid 2	mean_rank	1	345344	0.0	-0.4	0.0	108800	236544	0	OrthoBench:5;SwissTrees:0	none
+OrthoHMM2-Phy	Hieranoid 2	mean_rank	2	13957030472	0.0	-1.0	0.4	5939210671	7301104227	716715574	OrthoBench:2+5;SwissTrees:0+14;Three Kingdoms:23+67	OrthoBench:24+28;SwissTrees:1+9
+OrthoHMM2-Phy	OrthoFinder-Phy	mean_F1	1	345344	-0.04486087206951341	-0.05217242924725689	-0.04035643172481931	0	0	345344	OrthoBench:24;SwissTrees:13;Three Kingdoms:158	OrthoBench:20;SwissTrees:2;Three Kingdoms:67
+OrthoHMM2-Phy	OrthoFinder-Phy	mean_F1	2	13957030472	-0.04486087206951341	-0.057060285705545465	-0.03618215102118529	0	0	13957030472	OrthoBench:16+24;SwissTrees:13+16;Three Kingdoms:158+238	OrthoBench:20+57;SwissTrees:1+2;Three Kingdoms:67+96
+OrthoHMM2-Phy	OrthoFinder-Phy	primary_mean_F1	1	345344	-0.006892544343756672	-0.018622330949140935	1.6750037525881112e-05	256	0	345088	OrthoBench:24;SwissTrees:13	OrthoBench:20;SwissTrees:2
+OrthoHMM2-Phy	OrthoFinder-Phy	primary_mean_F1	2	13957030472	-0.006892544343756672	-0.026330170063165032	0.006371762612050043	204071532	0	13752958940	OrthoBench:16+24;SwissTrees:13+16	OrthoBench:20+57;SwissTrees:1+2
+OrthoHMM2-Phy	OrthoFinder-Phy	dataset_balanced_F1	1	345344	-0.034025531082249275	-0.04254248325298268	-0.02909731342692823	0	0	345344	OrthoBench:24;SwissTrees:13;Three Kingdoms:158	OrthoBench:20;SwissTrees:2;Three Kingdoms:67
+OrthoHMM2-Phy	OrthoFinder-Phy	dataset_balanced_F1	2	13957030472	-0.034025531082249275	-0.04828526513008708	-0.024328651989274513	0	0	13957030472	OrthoBench:16+24;SwissTrees:13+16;Three Kingdoms:158+238	OrthoBench:20+57;SwissTrees:1+2;Three Kingdoms:67+96
+OrthoHMM2-Phy	OrthoFinder-Phy	mean_rank	1	345344	3.2	3.2	3.6	0	0	345344	none	Three Kingdoms:9
+OrthoHMM2-Phy	OrthoFinder-Phy	mean_rank	2	13957030472	3.2	2.4	4.4	0	0	13957030472	OrthoBench:0+11;SwissTrees:1+2;Three Kingdoms:23+67	OrthoBench:2+24;SwissTrees:3+4;Three Kingdoms:158+238
+OrthoHMM2-Phy	OrthoFinder-Seq	mean_F1	1	345344	0.19526649063158885	0.18499802971607648	0.205733484141908	345344	0	0	OrthoBench:5;SwissTrees:16;Three Kingdoms:84	OrthoBench:20;SwissTrees:1;Three Kingdoms:67
+OrthoHMM2-Phy	OrthoFinder-Seq	mean_F1	2	13957030472	0.19526649063158885	0.1766295041365309	0.21499185868673582	13957030472	0	0	OrthoBench:5+32;SwissTrees:11+16;Three Kingdoms:76+84	OrthoBench:20+57;SwissTrees:1+2;Three Kingdoms:67+96
+OrthoHMM2-Phy	OrthoFinder-Seq	primary_mean_F1	1	345344	0.374439154280627	0.358248924315569	0.39128766472094123	345344	0	0	OrthoBench:5;SwissTrees:16	OrthoBench:20;SwissTrees:1
+OrthoHMM2-Phy	OrthoFinder-Seq	primary_mean_F1	2	13957030472	0.374439154280627	0.3452119272234443	0.4061178126073141	13957030472	0	0	OrthoBench:5+32;SwissTrees:11+16	OrthoBench:20+57;SwissTrees:1+2
+OrthoHMM2-Phy	OrthoFinder-Seq	dataset_balanced_F1	1	345344	0.13036434984771858	0.11770303733447664	0.14129830433101354	345344	0	0	OrthoBench:5;SwissTrees:16;Three Kingdoms:84	OrthoBench:20;SwissTrees:1;Three Kingdoms:67
+OrthoHMM2-Phy	OrthoFinder-Seq	dataset_balanced_F1	2	13957030472	0.13036434984771858	0.10803458689243109	0.14956038601136834	13957030472	0	0	OrthoBench:5+32;SwissTrees:11+16;Three Kingdoms:76+84	OrthoBench:20+57;SwissTrees:1+2;Three Kingdoms:67+96
+OrthoHMM2-Phy	OrthoFinder-Seq	mean_rank	1	345344	-1.8	-2.2	-1.2	345344	0	0	OrthoBench:32;Three Kingdoms:9	OrthoBench:5;SwissTrees:4;Three Kingdoms:76
+OrthoHMM2-Phy	OrthoFinder-Seq	mean_rank	2	13957030472	-1.8	-2.6	-0.8	13957030472	0	0	OrthoBench:32;SwissTrees:1+2;Three Kingdoms:9+22	OrthoBench:2+24;SwissTrees:3+4;Three Kingdoms:76
+OrthoHMM2-Phy	OrthoMCL	mean_F1	1	345344	0.08372303698725289	0.07438147938789816	0.09228593650555991	345344	0	0	OrthoBench:5;SwissTrees:14;Three Kingdoms:47	OrthoBench:22;SwissTrees:2;Three Kingdoms:67
+OrthoHMM2-Phy	OrthoMCL	mean_F1	2	13957030472	0.08372303698725289	0.06794523959794412	0.09686378509369775	13957030472	0	0	OrthoBench:5+59;SwissTrees:0+14;Three Kingdoms:5+47	OrthoBench:11+22;SwissTrees:1+2;Three Kingdoms:67+96
+OrthoHMM2-Phy	OrthoMCL	primary_mean_F1	1	345344	0.19478568861961887	0.180163543928066	0.20845966488172862	345344	0	0	OrthoBench:5;SwissTrees:14	OrthoBench:22;SwissTrees:2
+OrthoHMM2-Phy	OrthoMCL	primary_mean_F1	2	13957030472	0.19478568861961887	0.16968915687191855	0.21548787975402695	13957030472	0	0	OrthoBench:5+59;SwissTrees:0+14	OrthoBench:11+22;SwissTrees:1+2
+OrthoHMM2-Phy	OrthoMCL	dataset_balanced_F1	1	345344	0.07660189470121666	0.06389909796317877	0.0869553400209101	345344	0	0	OrthoBench:5;SwissTrees:14;Three Kingdoms:47	OrthoBench:22;SwissTrees:2;Three Kingdoms:67
+OrthoHMM2-Phy	OrthoMCL	dataset_balanced_F1	2	13957030472	0.07660189470121666	0.05630978885436136	0.09187165568319086	13957030472	0	0	OrthoBench:5+59;SwissTrees:0+14;Three Kingdoms:5+47	OrthoBench:11+22;SwissTrees:1+2;Three Kingdoms:67+96
+OrthoHMM2-Phy	OrthoMCL	mean_rank	1	345344	-1.0	-1.4	-0.8	345344	0	0	OrthoBench:32;Three Kingdoms:4	Three Kingdoms:22
+OrthoHMM2-Phy	OrthoMCL	mean_rank	2	13957030472	-1.0	-1.8	-0.2	13957030472	0	0	OrthoBench:32;SwissTrees:1+2;Three Kingdoms:54+241	OrthoBench:2+5;SwissTrees:0+14;Three Kingdoms:14+47
+OrthoHMM2-Phy	ProteinOrtho	mean_F1	1	345344	0.08465773741825154	0.0770018620419268	0.08819219725427949	345344	0	0	OrthoBench:59;SwissTrees:14;Three Kingdoms:150	OrthoBench:19;SwissTrees:15;Three Kingdoms:67
+OrthoHMM2-Phy	ProteinOrtho	mean_F1	2	13957030472	0.08465773741825154	0.07144088514756557	0.09156308966738283	13957030472	0	0	OrthoBench:2+59;SwissTrees:0+14;Three Kingdoms:150+202	OrthoBench:19+43;SwissTrees:2+15;Three Kingdoms:67+157
+OrthoHMM2-Phy	ProteinOrtho	primary_mean_F1	1	345344	0.14002201794042318	0.12789210273265797	0.1452115908036867	345344	0	0	OrthoBench:59;SwissTrees:14	OrthoBench:19;SwissTrees:15
+OrthoHMM2-Phy	ProteinOrtho	primary_mean_F1	2	13957030472	0.14002201794042318	0.11920382615219809	0.15020242882346121	13957030472	0	0	OrthoBench:2+59;SwissTrees:0+14	OrthoBench:19+43;SwissTrees:2+15
+OrthoHMM2-Phy	ProteinOrtho	dataset_balanced_F1	1	345344	0.11235377833388535	0.10430365729635682	0.11611495694283352	345344	0	0	OrthoBench:59;SwissTrees:14;Three Kingdoms:150	OrthoBench:19;SwissTrees:15;Three Kingdoms:67
+OrthoHMM2-Phy	ProteinOrtho	dataset_balanced_F1	2	13957030472	0.11235377833388535	0.09840850143710127	0.1196542881567923	13957030472	0	0	OrthoBench:2+59;SwissTrees:0+14;Three Kingdoms:150+202	OrthoBench:19+43;SwissTrees:2+15;Three Kingdoms:67+157
+OrthoHMM2-Phy	ProteinOrtho	mean_rank	1	345344	-3.0	-3.2	-2.8	345344	0	0	SwissTrees:15	OrthoBench:59
+OrthoHMM2-Phy	ProteinOrtho	mean_rank	2	13957030472	-3.0	-3.8	-2.6	13957030472	0	0	SwissTrees:3+16;Three Kingdoms:23+67	OrthoBench:59;SwissTrees:3+4
+OrthoHMM2-Phy	SonicParanoid	mean_F1	1	345344	0.021691564241404105	-0.01944114131713348	0.026637191446397222	340480	0	4864	OrthoBench:32;SwissTrees:5;Three Kingdoms:10	OrthoBench:20;SwissTrees:1;Three Kingdoms:67
+OrthoHMM2-Phy	SonicParanoid	mean_F1	2	13957030472	0.021691564241404105	-0.030058066618720035	0.03186555659245749	13564032832	0	392997640	OrthoBench:32+33;SwissTrees:4+5;Three Kingdoms:10+63	OrthoBench:10+20;SwissTrees:1+2;Three Kingdoms:67+96
+OrthoHMM2-Phy	SonicParanoid	primary_mean_F1	1	345344	0.09827230543482575	0.030348874893171618	0.10592151402403878	345344	0	0	OrthoBench:32;SwissTrees:5	OrthoBench:20;SwissTrees:1
+OrthoHMM2-Phy	SonicParanoid	primary_mean_F1	2	13957030472	0.09827230543482575	0.013248706799496301	0.11403798414693485	13957030472	0	0	OrthoBench:32+33;SwissTrees:4+5	OrthoBench:10+20;SwissTrees:1+2
+OrthoHMM2-Phy	SonicParanoid	dataset_balanced_F1	1	345344	0.060080146260264686	-0.005585420189353892	0.06580964608014046	340480	0	4864	OrthoBench:32;SwissTrees:5;Three Kingdoms:10	OrthoBench:20;SwissTrees:1;Three Kingdoms:67
+OrthoHMM2-Phy	SonicParanoid	dataset_balanced_F1	2	13957030472	0.060080146260264686	-0.021284206935943437	0.07181682739606561	13565448161	0	391582311	OrthoBench:32+33;SwissTrees:4+5;Three Kingdoms:10+63	OrthoBench:10+20;SwissTrees:1+2;Three Kingdoms:67+96
+OrthoHMM2-Phy	SonicParanoid	mean_rank	1	345344	1.4	1.0	2.0	0	0	345344	OrthoBench:59;Three Kingdoms:76	OrthoBench:32
+OrthoHMM2-Phy	SonicParanoid	mean_rank	2	13957030472	1.4	0.6	2.4	0	0	13957030472	OrthoBench:59;SwissTrees:1+2;Three Kingdoms:76	OrthoBench:24+32;SwissTrees:3+4

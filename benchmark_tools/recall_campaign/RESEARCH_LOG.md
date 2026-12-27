@@ -13715,3 +13715,25 @@ of a five-protein product. The second reader uses the complementary
 graph test and direct traversal of three-tip neighborhoods. 77
 focused tests including guards, topology and existing report cards.
 Waiting on the same shared host, no use of exclusive resources.
+
+2026-12-27 23:20 UTC. R941..943. Family perturbations were locked
+at d254cbdd. Up to two omissions per resampled endpoint, all
+13,957,030,472 overlapping weight combinations, no rerun. The
+five-score advantage over control was >=5.026 pp for Seq and
+>=2.846 pp for Phy. Precision can go down on OrthoBench or SwissTrees.
+R943 independently checked all 144 rows, not only the subset
+required in the protocol. Direct family arithmetic differs at the
+1e-12 level on full archived scores; retained 1e-11 tolerance as
+specified and required matching signs and ranks. Added explicit
+int64 input guard after testing fractional constants. 23 focused
+tests passed. Both portable replays matched.
+
+Storage margin: at 221.6 GiB free, moved only six identical duplicate
+hit arrays in failed_109282 and failed_110010 to separate copies
+beside the archived graphs. Compared SHA-256 to successful R541C,
+copied with attributes to private secondary storage, synced,
+verified both sides plus cmp through temporary links, replaced
+paths atomically and rechecked all six hashes via their original
+locations. 224.33 GiB free on the primary immediately afterward.
+No live, unique or successful products moved. SHA-256 and byte
+sizes for by-value export are in REPRODUCE.

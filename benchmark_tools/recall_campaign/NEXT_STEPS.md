@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-27 23:05 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-27 23:20 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -96,12 +96,14 @@ queue notes are in git history and the dated research log.
 R815-qfo fresh destination on second NVMe (local link in REC/results).
 Preserve both directories, archive actual contents, not just link.
 R917 handles the withdrawn 111337. Shared CPUs busy, monitor the
-queue as jobs finish, do not change competing work. Next R937.
+queue as jobs finish, do not change competing work.
 R937..940 DONOR_PRUNING.md. 111417 R938 frozen01, QfO, collect
 audit rounds scores units. Then donor_check.py R939-qfo frozen01 1p
 24 GiB 2h >200 GiB free, collect checks and run donor_effects.run.
-Leave both donor scripts unchanged before R939 readback. Two
-duplicate failed-Seq graph files now linked to their archived
-copies on second volume. Include contents in exports (REPRODUCE).
-R941 next available.
-R941..943 simultaneous family omissions, see FAMILY_PERTURBATIONS.md. Arithmetic only, never tune on sensitivity. Next R944.
+Leave both donor scripts unchanged before R939 readback. For both
+failed Seq attempts the graph and three hit arrays are linked
+to separate verified copies on a second volume. Export by value
+(REPRODUCE). 224 GiB free locally at 23:20.
+R941..943 complete; R942/R943 in audit packet. Simultaneous
+omissions bound F1 but not precision losses; preserve the
+distinction. Next R944.
