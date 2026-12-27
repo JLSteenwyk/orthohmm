@@ -13430,3 +13430,14 @@ OrthoFinder 3.1.5 constant, verified in orthofinder/__init__.py
 and run/process_args.py. All 45 DOI titles matched, with consortium
 and issue years checked separately. The private proof has 17 pages.
 Google edits not yet applied. No archived product or setting changed.
+
+## R909-R912. Are agreement classes sufficient?
+
+20:37 UTC: SPLIT_AGREEMENT.md locked at SHA256
+9583b92b6145616ed1b0e51dacde82fa754a88af19c2e728b03819508e55b33f.
+R813-815 not run. R800-801 known. R909 design rows are the two
+actual pair outputs per policy, bit 1 << zero-based row index.
+R910 requires all R816 and the joint contrasts; R911 and R912
+follow. Limits and six agreement tests only, no optimization on a
+confirmation panel. Preserve the pre-existing R169 guard and R138
+frozen outputs and all unexamined seeds.
