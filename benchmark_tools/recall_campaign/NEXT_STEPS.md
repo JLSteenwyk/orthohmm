@@ -115,3 +115,12 @@ queue notes are in git history and the dated research log.
 
 R811b binding addendum COPY_RECOVERY_ROOTS.md. Separate root
     choice from joins; use R530 hashes for all four stages.
+14. R811c 110777 (archived controls) and R812 110774 (R139
+    rebuild) queued. Collect R811c scores changes overlap units
+    (qfo); R812 response (qfo), then copy_responses.py R816-observed
+    R812. Enforce both before R813-815. Launch those sequentially
+    after matched parents and with enough space (see R811). Use
+    R816-no_medium R813, R816-no_large R814 and R816-neither R815,
+    checking parent tables before launch. Collect R816 audit scores
+    units changes overlap on policy labels, then copy_joint.run()
+    for R817 once R800 recorded. No change to selection.

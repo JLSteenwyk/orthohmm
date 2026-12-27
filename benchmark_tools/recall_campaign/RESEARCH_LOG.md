@@ -12561,3 +12561,14 @@ copy_design.reference(), not new inferences. No changes to R138,
 the precision gates, the four interventions or the development
 classification. R809-native 110741 passed all five numerical
 blocks; R809-scalar 110742 under way. No parity claim yet.
+
+R811c..R817. 13:36 UTC. 300 GiB available. R811c recomputes the
+existing contrast from archived products and checks old joins
+against the intact candidates. R812 queued on 4 physical cores
+after R809-scalar. Only run altered recovery jobs after control
+checks; preserve R811b equality gates. All 86 focused copy,
+guide and recovery factorial tests passed, including identity,
+paired denominators, interaction arithmetic and malformed input
+rejection. R796 and R811 are post-selection diagnostic studies.
+Do not treat their outputs as held-out confirmation or timings.
+R793 p0..4 readbacks verified to date, not a completed panel.
