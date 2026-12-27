@@ -38,6 +38,11 @@ import function_summary
 import risk_balance
 import length_budget
 import package_coverage
+import expansion_summary
+import expansion_policy
+import expansion_intervals
+import expansion_marker_support
+import guide_balance
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -364,9 +369,15 @@ def run():
         (risk_balance,("R738_contrasts",)),
         (length_budget,("R740_limits","R740_evidence","R740_averages")),
         (package_coverage,("R745_tests",)),
+        (expansion_policy,("R757_effects",)),
+        (expansion_marker_support,("R761_support","R761_splits")),
+        (guide_balance,("R763_balance",)),
+        (expansion_intervals,("R759_intervals",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))
+    for ds in expansion_summary.SITES:
+        expansion_summary.study(ds)
     transfer()
     examples()
     lengths()

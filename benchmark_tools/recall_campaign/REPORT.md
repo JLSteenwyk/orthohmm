@@ -201,6 +201,109 @@ and +0.675/-0.029 (Seq core separation or Phy root selection).
 These are interaction-aware arithmetic allocations, not standalone
 effects or new user settings. See [R531](R531_attribution.tsv).
 
+### Which part of family expansion mattered?
+
+R659-R665 used identical input order, primary search and seed
+families. Original Phy reconciled the seeds. Expanded Phy merged
+provisional candidates before tree inference and then detached
+unsupported groups. Neither used recovery. The third column of
+scores adds the frozen opt-in stage. No unreconciled candidate
+union counts as a Phy result. Previously computed raw gene trees
+were reused only for identical, verified inputs. The expanded replay
+reproduced the canonical guide, nodes, memberships and native calls.
+
+The first three columns are F1 (%). Net is expanded minus original
+in percentage points, not recovery minus original. Four terms sum
+to the net before rounding. First impose root-group containment on
+the original pairs. Next substitute the family sets and guides in
+both orders and average the two changes for each factor. Both arms
+now use root containment without satellite detachment. Last, detach
+unsupported groups on the expanded tree. R756 reconstructs all 16
+sets of calls from event tables. [R757](R757_effects.tsv) gives
+both orders, including precision and recall. These are descriptive
+contrasts on the same data, not independent estimates.
+
+<!-- ablation -->
+| Endpoint | Original | Expanded | Recovery | Net | Root filter | Family | Guide | Detach |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| OrthoBench | 73.31 | 74.11 | 74.73 | +0.795 | 0.000 | -0.697 | 0.000 | +1.492 |
+| VGNC | 89.81 | 90.21 | 96.03 | +0.395 | 0.000 | +0.396 | +0.001 | -0.003 |
+| SwissTrees | 78.64 | 83.13 | 83.61 | +4.498 | 0.000 | +3.366 | +1.276 | -0.145 |
+| TreeFam-A | 60.11 | 61.58 | 64.91 | +1.467 | -0.657 | +1.629 | +0.705 | -0.211 |
+| Three Kingdoms | 82.30 | 87.21 | 92.77 | +4.911 | 0.000 | +4.867 | +0.114 | -0.069 |
+| YGOB | 91.68 | 92.23 | 92.55 | +0.555 | 0.000 | +0.454 | 0.000 | +0.101 |
+<!-- /ablation -->
+
+On OrthoBench, the larger families alone lowered F1. Removing
+unsupported joins more than offset that loss, but precision still
+fell from 87.46% to 81.77%. On Three Kingdoms the larger families
+accounted for nearly all the gain. On SwissTrees the estimated guide
+contribution was 1.28 points. The 181,650 QfO pairs crossing final
+root groups in the unexpanded run were retained in its native score.
+Such a call can arise at a mapping conflict above a nested root
+duplication. A root-group closure would miss these calls and add
+others. The default expansion workflow explicitly filters pairs
+when applying satellite constraints.
+
+Marker counts refer to single-copy families used to infer each
+guide. Unchanged means identical gene membership. One marker counts
+taxa represented by just one family (original / expanded). The last
+three columns give common unrooted splits / splits per tree, with
+retained taxa in parentheses. Each restriction applies to both
+guides. The trees were pruned, not inferred again.
+
+<!-- guide_counts -->
+| Study | Original | Expanded | Unchanged | One marker | All tips | At least 2 | At least 4 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| OrthoBench | 200 | 200 | 160 | 0 / 0 | 9/9 (12) | 9/9 (12) | 9/9 (12) |
+| QfO | 18 | 25 | 3 | 3 / 19 | 39/75 (78) | 37/54 (57) | 40/42 (45) |
+| Three Kingdoms | 42 | 28 | 20 | 0 / 0 | 8/9 (12) | 8/9 (12) | 8/8 (11) |
+| YGOB | 200 | 200 | 184 | 0 / 0 | 13/13 (16) | 13/13 (16) | 13/13 (16) |
+<!-- /guide_counts -->
+
+The QfO guides shared only three markers. Split agreement was higher
+for the subset with denser marker coverage. This comparison changes
+the taxon sample and does not determine which tree is more accurate.
+See [R761](R761_support.tsv) for occupancy and alignment coverage.
+
+Holding the original or expanded families fixed, switching to the
+expanded guide added 38 or 27 SwissTrees positives, respectively.
+All involved a taxon represented by fewer than four markers in at
+least one guide (189 reference pairs). None of the 4,127 other
+positives changed. Conversely, at a fixed expanded guide, all 85
+positive decisions changed by optional Phy recovery were in the
+better-covered stratum (76 gained and nine lost). VGNC and TreeFam-A
+had no positives in the sparse stratum. These are overlapping contrasts,
+not additional reference observations. See [R763](R763_balance.tsv).
+
+### How stable are these differences?
+
+Paired F1 differences in percentage points, with descriptive
+Bonferroni-adjusted percentile intervals. Expansion compares the
+first two Phy arms above; recovery compares each opt-in arm with its
+same-mode control. The last column compares opt-in Phy with full
+OrthoFinder 3.1.5. Each of 100,000 draws resampled the same reference
+families for all arms within an endpoint, retaining benchmark-specific
+weights and smoothing. The adjustment covers 16 contrasts by three
+metrics at 95% per endpoint, not different benchmarks, prior selection,
+or uncertainty in the reference itself.
+
+<!-- family_limits -->
+| Endpoint | Units | Expansion | Seq recovery | Phy recovery | Phy vs OrthoFinder-Phy |
+| --- | --- | --- | --- | --- | --- |
+| OrthoBench | 70 | +0.79 [-2.41, +4.87] | +1.22 [+0.14, +2.94] | +0.62 [-0.12, +2.01] | +1.99 [-7.27, +14.20] |
+| SwissTrees | 18 | +4.50 [-1.91, +13.20] | +1.61 [0.00, +4.32] | +0.48 [-1.55, +2.48] | -1.23 [-9.89, +8.17] |
+| Three Kingdoms | 255 | +4.91 [+2.68, +7.57] | +8.96 [+5.96, +12.52] | +5.56 [+3.26, +8.36] | -6.08 [-9.20, -3.47] |
+| YGOB | 10250 | +0.55 [+0.27, +0.84] | +5.56 [+4.72, +6.47] | +0.32 [+0.21, +0.44] | +0.23 [-0.43, +0.88] |
+<!-- /family_limits -->
+
+[R759](R759_intervals.tsv) also gives unadjusted limits. No analogous
+family intervals were assigned to VGNC or pooled TreeFam-A. A zero
+endpoint difference is not proof of equivalence. The YGOB Phy gain
+coexists with a precision decrease of 0.068 percentage points
+(adjusted limits -0.114 to -0.035). The paired Three Kingdoms deficit
+relative to full OrthoFinder persists after adjustment.
+
 ## Accuracy
 
 Values run from control to recovery. P is precision, R is recall

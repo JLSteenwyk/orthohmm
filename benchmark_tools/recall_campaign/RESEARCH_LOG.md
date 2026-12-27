@@ -11974,3 +11974,50 @@ labels revision for qfo and ygob. Regeneration on new job IDs
 changes execution receipts. Full source paths in the local logs.
 R760 on e5c44d89 standard campaign path. 110547/553..555. R758
 110540..543. Guide contrast runs 110556 and 110557.
+
+### 10:46 UTC. R704 complete. Precision floors on artificial histories
+
+128/128 OrthoHMM attempts succeeded. Preliminary full-input mean
+Phy precision at 50 taxa 99.16 to 97.98 percent, 7/8 histories
+negative, recall 73.01 to 84.44. Shared-48 confirmation with controls
+is pending. Added R765/R766 as follow-ups, not original hypotheses.
+For each seed, given original TP=t and FP=f and recovered T,F,
+a precision change has sign T*f-F*t. At fixed T at least
+max(0,F-floor(T*f/t)) false calls must disappear to restore
+baseline point precision. At fixed F at least ceil(F*t/f) total
+true calls are needed (unattainable if f=0 and F>0). Check against
+available positives. R766 after R706: attribute native precision
+deltas to added and removed calls by channel and error origin,
+not model ablations. For a signed change x,y in TP and FP, use
+(x*f-y*t)/((t+f)*(T+F)). Sum exactly, resample by history as
+before. No threshold calibration or claims these oracle repairs
+are available in production. Both analyses use compact tables.
+
+R763 verified 80 strata; no changed SwissTrees positives in the
+4+ stratum for either guide swap, versus all changed positives
+in 4+ for the recovery contrast. Raw counts, not macro scores.
+R764 isolated export 266 files, 13 tables; 113.37 s. ZIP
+3dace02b7e5839683ba0dc0b431d6e2d8a77d188c93cefe61130d59fa34e4574.
+R666b still running, not included in this draft.
+
+R765 done using all 128 R704 attempts. At 50 taxa Phy loses
+precision in 7/8 histories: remove at least 11,623 FP summed
+over histories at current TP; even with no FN, 10,375 must go
+in six histories. At 51 taxa: 13,524 and 12,339, both in seven
+histories. Integer oracle bounds, not proposed production rules.
+R766 calculations checked on completed histories 0..2 only;
+still waiting on controls and independent R752 readback.
+
+2026-12-27 10:51 UTC. R541C retry 110010 exited 1 at 16409.75 s
+(144712.42 CPU s), no OOM or affinity violations. Recovery stopped
+on inconsistent repeated HMM score, after counts through 569944
+additional significant hits matched. No accepted result. Preserved
+production/failed_110010_R541C-qfo-seq. Previously queued 110069
+isolated c32 moved to afterany 110010. D-H and R614 remain held.
+Manual SHA readback: both failures agree on primary arrays and
+labels through refinement. Need an independent overlap check, not
+a tolerance change. Full campaign tests: 1215 passed.
+
+R709 c12 and c32 (110028 and 110069) independently reproduced
+all eight recovery counters and R144 final partition SHA db6c8edf
+from the 109282 checkpoint. This does not explain the two failures.

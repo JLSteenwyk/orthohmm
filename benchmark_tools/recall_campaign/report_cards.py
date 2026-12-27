@@ -181,7 +181,50 @@ def cost():
                "CPU ratio","Recovery GiB","Peak ratio","Earlier OF-Phy / control"],out)
 
 
+def ablation():
+    stages = keyed(records("R662_cells"),"endpoint","cell")
+    policy = keyed(records("R757_effects",metric="f1"),"endpoint")
+    data = []
+    for ep in (*ENDPOINTS,"YGOB"):
+        s = policy[ep,]
+        values = [float(stages[ep,k]["f1"]) for k in ("original_phy","expanded_phy","phy_recovery")]
+        terms = [float(s[k]) for k in ("root_filter","family","guide","satellite")]
+        check(sum(terms),values[1]-values[0],"expansion")
+        data.append([ep,*map(pct,values),pp(s["joint"],3),*(pp(x,3) for x in terms)])
+    return md(["Endpoint","Original","Expanded","Recovery","Net","Root filter","Family","Guide","Detach"],data)
+
+
+def guide_counts():
+    tips = keyed(records("R761_support"),"dataset","arm")
+    splits = keyed(records("R761_splits",unit="split"),"dataset","minimum")
+    data = []
+    for ds,name in (("ob","OrthoBench"),("qfo","QfO"),("three","Three Kingdoms"),("ygob","YGOB")):
+        a,b = (tips[ds,k] for k in ("original","expanded"))
+        cells = []
+        for t in ("1","2","4"):
+            r = splits[ds,t]
+            cells.append("{shared}/{per_tree} ({retained})".format(**r))
+        data.append([name,a["markers"],b["markers"],b["shared_exact_markers"],
+                     a["only_one"]+" / "+b["only_one"],*cells])
+    return md(["Study","Original","Expanded","Unchanged","One marker","All tips","At least 2","At least 4"],data)
+
+
+def family_limits():
+    values = keyed(records("R759_intervals",metric="f1"),"endpoint","contrast")
+    data = []
+    for ep in ("OrthoBench","SwissTrees","Three Kingdoms","YGOB"):
+        cells = []
+        for k in ("expansion","recovery_seq","recovery_phy","phy_vs_orthofinder"):
+            r = values[ep,k]
+            if r["contrasts"]!="48" or r["draws"]!="100000":
+                raise ValueError("Different interval family")
+            cells.append("{} [{}, {}]".format(*(pp(r[m]) for m in ("delta","low_adjusted","high_adjusted"))))
+        data.append([ep,r["families"],*cells])
+    return md(["Endpoint","Units","Expansion","Seq recovery","Phy recovery","Phy vs OrthoFinder-Phy"],data)
+
+
 CARDS = dict(funnel=funnel, principal=principal, methods=methods, limitations=limitations,
+             ablation=ablation,guide_counts=guide_counts,family_limits=family_limits,
              transfer=transfer, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)
 
 

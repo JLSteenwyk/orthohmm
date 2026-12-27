@@ -1,0 +1,81 @@
+dataset	endpoint	before	after	coverage	union	turnover	gain	positives	eligible	changed_true	delta_tp	changed_false	delta_fp	raw_d_recall
+qfo	VGNC	original_phy	original_expanded_guide	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	VGNC	original_phy	original_expanded_guide	one	599090	161366	19542	0	0	0	0	0	0	NA
+qfo	VGNC	original_phy	original_expanded_guide	two_three	280545	82866	16112	0	0	0	0	0	0	NA
+qfo	VGNC	original_phy	original_expanded_guide	four_plus	4432206	123377	-3479	23934	23932	0	0	0	0	0.0
+qfo	VGNC	expanded_original_guide	expanded_phy	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	VGNC	expanded_original_guide	expanded_phy	one	662033	252312	64158	0	0	0	0	0	0	NA
+qfo	VGNC	expanded_original_guide	expanded_phy	two_three	324502	130321	44579	0	0	0	0	0	0	NA
+qfo	VGNC	expanded_original_guide	expanded_phy	four_plus	5172985	298977	159933	23934	23932	1	1	0	0	4.178156597309267e-05
+qfo	VGNC	original_phy	expanded_phy	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	VGNC	original_phy	expanded_phy	one	713966	351340	59320	0	0	0	0	0	0	NA
+qfo	VGNC	original_phy	expanded_phy	two_three	346277	179867	50575	0	0	0	0	0	0	NA
+qfo	VGNC	original_phy	expanded_phy	four_plus	5510217	1544714	731206	23934	23932	289	157	5	1	0.006559705857775549
+qfo	VGNC	expanded_phy	phy_recovery	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	VGNC	expanded_phy	phy_recovery	one	722947	177916	132066	0	0	0	0	0	0	NA
+qfo	VGNC	expanded_phy	phy_recovery	two_three	355265	83457	63811	0	0	0	0	0	0	NA
+qfo	VGNC	expanded_phy	phy_recovery	four_plus	5948587	986201	704047	23934	23932	2456	2442	0	0	0.1020305841062923
+qfo	VGNC	seq	seq_recovery	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	VGNC	seq	seq_recovery	one	1303156	345776	344396	0	0	0	0	0	0	NA
+qfo	VGNC	seq	seq_recovery	two_three	613713	185963	185527	0	0	0	0	0	0	NA
+qfo	VGNC	seq	seq_recovery	four_plus	9073032	1680220	1231378	23934	23932	2950	2916	1864	-1838	0.12183504637753823
+qfo	SwissTrees	original_phy	original_expanded_guide	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	SwissTrees	original_phy	original_expanded_guide	one	599090	161366	19542	65	64	32	32	0	0	0.49230769230769234
+qfo	SwissTrees	original_phy	original_expanded_guide	two_three	280545	82866	16112	124	124	6	6	0	0	0.04838709677419355
+qfo	SwissTrees	original_phy	original_expanded_guide	four_plus	4432206	123377	-3479	4127	4125	0	0	0	0	0.0
+qfo	SwissTrees	expanded_original_guide	expanded_phy	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	SwissTrees	expanded_original_guide	expanded_phy	one	662033	252312	64158	65	64	15	15	0	0	0.23076923076923078
+qfo	SwissTrees	expanded_original_guide	expanded_phy	two_three	324502	130321	44579	124	124	12	12	0	0	0.0967741935483871
+qfo	SwissTrees	expanded_original_guide	expanded_phy	four_plus	5172985	298977	159933	4127	4125	0	0	0	0	0.0
+qfo	SwissTrees	original_phy	expanded_phy	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	SwissTrees	original_phy	expanded_phy	one	713966	351340	59320	65	64	39	39	0	0	0.6
+qfo	SwissTrees	original_phy	expanded_phy	two_three	346277	179867	50575	124	124	31	31	0	0	0.25
+qfo	SwissTrees	original_phy	expanded_phy	four_plus	5510217	1544714	731206	4127	4125	472	404	14	-12	0.09789193118488006
+qfo	SwissTrees	expanded_phy	phy_recovery	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	SwissTrees	expanded_phy	phy_recovery	one	722947	177916	132066	65	64	0	0	0	0	0.0
+qfo	SwissTrees	expanded_phy	phy_recovery	two_three	355265	83457	63811	124	124	0	0	0	0	0.0
+qfo	SwissTrees	expanded_phy	phy_recovery	four_plus	5948587	986201	704047	4127	4125	85	67	3	-3	0.016234552944027137
+qfo	SwissTrees	seq	seq_recovery	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	SwissTrees	seq	seq_recovery	one	1303156	345776	344396	65	64	0	0	0	0	0.0
+qfo	SwissTrees	seq	seq_recovery	two_three	613713	185963	185527	124	124	1	1	0	0	0.008064516129032258
+qfo	SwissTrees	seq	seq_recovery	four_plus	9073032	1680220	1231378	4127	4125	156	100	375	-371	0.0242306760358614
+qfo	TreeFam-A	original_phy	original_expanded_guide	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	TreeFam-A	original_phy	original_expanded_guide	one	599090	161366	19542	0	0	0	0	0	0	NA
+qfo	TreeFam-A	original_phy	original_expanded_guide	two_three	280545	82866	16112	0	0	0	0	0	0	NA
+qfo	TreeFam-A	original_phy	original_expanded_guide	four_plus	4432206	123377	-3479	43542	42950	173	19	16	10	0.0004363602958063479
+qfo	TreeFam-A	expanded_original_guide	expanded_phy	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	TreeFam-A	expanded_original_guide	expanded_phy	one	662033	252312	64158	0	0	0	0	0	0	NA
+qfo	TreeFam-A	expanded_original_guide	expanded_phy	two_three	324502	130321	44579	0	0	0	0	0	0	NA
+qfo	TreeFam-A	expanded_original_guide	expanded_phy	four_plus	5172985	298977	159933	43542	42950	493	369	33	33	0.00847457627118644
+qfo	TreeFam-A	original_phy	expanded_phy	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	TreeFam-A	original_phy	expanded_phy	one	713966	351340	59320	0	0	0	0	0	0	NA
+qfo	TreeFam-A	original_phy	expanded_phy	two_three	346277	179867	50575	0	0	0	0	0	0	NA
+qfo	TreeFam-A	original_phy	expanded_phy	four_plus	5510217	1544714	731206	43542	42950	2752	662	236	-24	0.01520371135914749
+qfo	TreeFam-A	expanded_phy	phy_recovery	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	TreeFam-A	expanded_phy	phy_recovery	one	722947	177916	132066	0	0	0	0	0	0	NA
+qfo	TreeFam-A	expanded_phy	phy_recovery	two_three	355265	83457	63811	0	0	0	0	0	0	NA
+qfo	TreeFam-A	expanded_phy	phy_recovery	four_plus	5948587	986201	704047	43542	42950	1778	1614	119	63	0.03706765881218134
+qfo	TreeFam-A	seq	seq_recovery	unmapped	0	0	0	0	0	0	0	0	0	NA
+qfo	TreeFam-A	seq	seq_recovery	one	1303156	345776	344396	0	0	0	0	0	0	NA
+qfo	TreeFam-A	seq	seq_recovery	two_three	613713	185963	185527	0	0	0	0	0	0	NA
+qfo	TreeFam-A	seq	seq_recovery	four_plus	9073032	1680220	1231378	43542	42950	3693	3589	989	77	0.0824261632446833
+three	Three Kingdoms	original_phy	original_expanded_guide	unmapped	0	0	0	0	0	0	0	0	0	NA
+three	Three Kingdoms	original_phy	original_expanded_guide	one	0	0	0	0	0	0	0	0	0	NA
+three	Three Kingdoms	original_phy	original_expanded_guide	two_three	216125	34140	29976	209	209	0	0	0	0	0.0
+three	Three Kingdoms	original_phy	original_expanded_guide	four_plus	783135	44412	13532	7143	7143	15	15	0	0	0.0020999580008399833
+three	Three Kingdoms	expanded_original_guide	expanded_phy	unmapped	0	0	0	0	0	0	0	0	0	NA
+three	Three Kingdoms	expanded_original_guide	expanded_phy	one	0	0	0	0	0	0	0	0	0	NA
+three	Three Kingdoms	expanded_original_guide	expanded_phy	two_three	264143	45846	37982	209	209	0	0	0	0	0.0
+three	Three Kingdoms	expanded_original_guide	expanded_phy	four_plus	1021591	89611	32545	7143	7143	42	16	0	0	0.002239955200895982
+three	Three Kingdoms	original_phy	expanded_phy	unmapped	0	0	0	0	0	0	0	0	0	NA
+three	Three Kingdoms	original_phy	expanded_phy	one	0	0	0	0	0	0	0	0	0	NA
+three	Three Kingdoms	original_phy	expanded_phy	two_three	284129	123980	76144	209	209	15	15	0	0	0.07177033492822966
+three	Three Kingdoms	original_phy	expanded_phy	four_plus	1069539	391857	238895	7143	7143	593	529	0	0	0.0740585188296234
+three	Three Kingdoms	expanded_phy	phy_recovery	unmapped	0	0	0	0	0	0	0	0	0	NA
+three	Three Kingdoms	expanded_phy	phy_recovery	one	0	0	0	0	0	0	0	0	0	NA
+three	Three Kingdoms	expanded_phy	phy_recovery	two_three	281807	34728	8464	209	209	38	38	0	0	0.18181818181818182
+three	Three Kingdoms	expanded_phy	phy_recovery	four_plus	1122066	148746	109270	7143	7143	638	638	0	0	0.08931821363572728
+three	Three Kingdoms	seq	seq_recovery	unmapped	0	0	0	0	0	0	0	0	0	NA
+three	Three Kingdoms	seq	seq_recovery	one	0	0	0	0	0	0	0	0	0	NA
+three	Three Kingdoms	seq	seq_recovery	two_three	332175	9955	9955	209	209	37	37	0	0	0.17703349282296652
+three	Three Kingdoms	seq	seq_recovery	four_plus	1359941	57009	57009	7143	7143	998	998	0	0	0.13971720565588688

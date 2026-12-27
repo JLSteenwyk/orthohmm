@@ -132,3 +132,13 @@ Updated 2026-12-27 10:06 UTC
   and guide_balance with relevant tables, adjust report, test in
   clean isolated ZIP. R743 OB and Three complete. R541C retry
   in clustering. 315 GiB free, maintain safety margin.
+
+2026-12-27 10:56 UTC supersedes preceding queue notes:
+- R762..765 complete. R541C 110010 failed on inconsistency during
+  ranking; two failed trees kept. R767+ investigate, preserve guard.
+  R709 110028 complete, 110069 started afterany. 109283 still
+  afterok failed 110010. Do not release the chain without review.
+- R666b 110527, then R747b 110466. R743 QfO 110455 last. R705
+  full controls ongoing from history 3 on. R766 after R706/R755.
+  R764 ZIP includes R762..763, not pending analyses. No manuscript
+  until the release, independent validation and records are checked.

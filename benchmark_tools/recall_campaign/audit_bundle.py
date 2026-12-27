@@ -13,7 +13,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     stage_ledger tier_report wheel_check stage_costs campaign_drift reserve_panel simulate_check
     synthetic_pairs validation_register precision_balance functional_balance report_cards recall_points
     reference_influence function_summary risk_balance length_budget package_coverage
-    burst_panel order_panel dense_cases""".split()
+    burst_panel order_panel dense_cases expansion_summary expansion_policy
+    expansion_intervals expansion_marker_support guide_balance""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -42,7 +43,11 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R739_cells R740_limits R740_evidence R740_averages
     R304_scores R304_intervals R310_space
     R163_tests R163_coverage R539_tests R539_coverage R745_tests
-    R702_plan R703_studies R703_loci R750_inventory""".split()
+    R702_plan R703_studies R703_loci R750_inventory
+    R659_sources R660_jobs R660_trees R661_jobs R661_trees R662_jobs R662_cells R662_differences
+    R663_jobs R663_guides R664_jobs R664_guides R665_jobs R665_cells R665_differences R665_effects
+    R756_jobs R756_scores R756_policy R757_effects R758_proof R758_units R759_intervals
+    R760_sources R760_markers R760_topology R761_support R761_splits R762_counts R762_calls R763_balance""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md

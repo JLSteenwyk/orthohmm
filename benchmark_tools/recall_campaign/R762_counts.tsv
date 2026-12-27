@@ -1,0 +1,81 @@
+dataset	before	after	endpoint	coverage	positives	eligible	retained_tp	added_tp	lost_tp	retained_fp	removed_fp	added_fp
+three	original_phy	original_expanded_guide	Three Kingdoms	unmapped	0	0	0	0	0	0	0	0
+three	original_phy	original_expanded_guide	Three Kingdoms	one	0	0	0	0	0	0	0	0
+three	original_phy	original_expanded_guide	Three Kingdoms	two_three	209	209	124	0	0	0	0	0
+three	original_phy	original_expanded_guide	Three Kingdoms	four_plus	7143	7143	5017	15	0	0	0	0
+three	expanded_original_guide	expanded_phy	Three Kingdoms	unmapped	0	0	0	0	0	0	0	0
+three	expanded_original_guide	expanded_phy	Three Kingdoms	one	0	0	0	0	0	0	0	0
+three	expanded_original_guide	expanded_phy	Three Kingdoms	two_three	209	209	139	0	0	0	0	0
+three	expanded_original_guide	expanded_phy	Three Kingdoms	four_plus	7143	7143	5517	29	13	0	0	0
+three	original_phy	expanded_phy	Three Kingdoms	unmapped	0	0	0	0	0	0	0	0
+three	original_phy	expanded_phy	Three Kingdoms	one	0	0	0	0	0	0	0	0
+three	original_phy	expanded_phy	Three Kingdoms	two_three	209	209	124	15	0	0	0	0
+three	original_phy	expanded_phy	Three Kingdoms	four_plus	7143	7143	4985	561	32	0	0	0
+three	expanded_phy	phy_recovery	Three Kingdoms	unmapped	0	0	0	0	0	0	0	0
+three	expanded_phy	phy_recovery	Three Kingdoms	one	0	0	0	0	0	0	0	0
+three	expanded_phy	phy_recovery	Three Kingdoms	two_three	209	209	139	38	0	0	0	0
+three	expanded_phy	phy_recovery	Three Kingdoms	four_plus	7143	7143	5546	638	0	0	0	0
+three	seq	seq_recovery	Three Kingdoms	unmapped	0	0	0	0	0	0	0	0
+three	seq	seq_recovery	Three Kingdoms	one	0	0	0	0	0	0	0	0
+three	seq	seq_recovery	Three Kingdoms	two_three	209	209	130	37	0	0	0	0
+three	seq	seq_recovery	Three Kingdoms	four_plus	7143	7143	5046	998	0	0	0	0
+qfo	original_phy	original_expanded_guide	VGNC	unmapped	0	0	0	0	0	0	0	0
+qfo	original_phy	original_expanded_guide	VGNC	one	0	0	0	0	0	0	0	0
+qfo	original_phy	original_expanded_guide	VGNC	two_three	0	0	0	0	0	0	0	0
+qfo	original_phy	original_expanded_guide	VGNC	four_plus	23934	23932	19518	0	0	12	0	0
+qfo	original_phy	original_expanded_guide	SwissTrees	unmapped	0	0	0	0	0	0	0	0
+qfo	original_phy	original_expanded_guide	SwissTrees	one	65	64	14	32	0	0	0	0
+qfo	original_phy	original_expanded_guide	SwissTrees	two_three	124	124	83	6	0	0	0	0
+qfo	original_phy	original_expanded_guide	SwissTrees	four_plus	4127	4125	2691	0	0	16	0	0
+qfo	original_phy	original_expanded_guide	TreeFam-A	unmapped	0	0	0	0	0	0	0	0
+qfo	original_phy	original_expanded_guide	TreeFam-A	one	0	0	0	0	0	0	0	0
+qfo	original_phy	original_expanded_guide	TreeFam-A	two_three	0	0	0	0	0	0	0	0
+qfo	original_phy	original_expanded_guide	TreeFam-A	four_plus	43542	42950	19003	96	77	856	3	13
+qfo	expanded_original_guide	expanded_phy	VGNC	unmapped	0	0	0	0	0	0	0	0
+qfo	expanded_original_guide	expanded_phy	VGNC	one	0	0	0	0	0	0	0	0
+qfo	expanded_original_guide	expanded_phy	VGNC	two_three	0	0	0	0	0	0	0	0
+qfo	expanded_original_guide	expanded_phy	VGNC	four_plus	23934	23932	19674	1	0	13	0	0
+qfo	expanded_original_guide	expanded_phy	SwissTrees	unmapped	0	0	0	0	0	0	0	0
+qfo	expanded_original_guide	expanded_phy	SwissTrees	one	65	64	38	15	0	0	0	0
+qfo	expanded_original_guide	expanded_phy	SwissTrees	two_three	124	124	102	12	0	0	0	0
+qfo	expanded_original_guide	expanded_phy	SwissTrees	four_plus	4127	4125	3095	0	0	4	0	0
+qfo	expanded_original_guide	expanded_phy	TreeFam-A	unmapped	0	0	0	0	0	0	0	0
+qfo	expanded_original_guide	expanded_phy	TreeFam-A	one	0	0	0	0	0	0	0	0
+qfo	expanded_original_guide	expanded_phy	TreeFam-A	two_three	0	0	0	0	0	0	0	0
+qfo	expanded_original_guide	expanded_phy	TreeFam-A	four_plus	43542	42950	19311	431	62	802	0	33
+qfo	original_phy	expanded_phy	VGNC	unmapped	0	0	0	0	0	0	0	0
+qfo	original_phy	expanded_phy	VGNC	one	0	0	0	0	0	0	0	0
+qfo	original_phy	expanded_phy	VGNC	two_three	0	0	0	0	0	0	0	0
+qfo	original_phy	expanded_phy	VGNC	four_plus	23934	23932	19452	223	66	10	2	3
+qfo	original_phy	expanded_phy	SwissTrees	unmapped	0	0	0	0	0	0	0	0
+qfo	original_phy	expanded_phy	SwissTrees	one	65	64	14	39	0	0	0	0
+qfo	original_phy	expanded_phy	SwissTrees	two_three	124	124	83	31	0	0	0	0
+qfo	original_phy	expanded_phy	SwissTrees	four_plus	4127	4125	2657	438	34	3	13	1
+qfo	original_phy	expanded_phy	TreeFam-A	unmapped	0	0	0	0	0	0	0	0
+qfo	original_phy	expanded_phy	TreeFam-A	one	0	0	0	0	0	0	0	0
+qfo	original_phy	expanded_phy	TreeFam-A	two_three	0	0	0	0	0	0	0	0
+qfo	original_phy	expanded_phy	TreeFam-A	four_plus	43542	42950	18035	1707	1045	729	130	106
+qfo	expanded_phy	phy_recovery	VGNC	unmapped	0	0	0	0	0	0	0	0
+qfo	expanded_phy	phy_recovery	VGNC	one	0	0	0	0	0	0	0	0
+qfo	expanded_phy	phy_recovery	VGNC	two_three	0	0	0	0	0	0	0	0
+qfo	expanded_phy	phy_recovery	VGNC	four_plus	23934	23932	19668	2449	7	13	0	0
+qfo	expanded_phy	phy_recovery	SwissTrees	unmapped	0	0	0	0	0	0	0	0
+qfo	expanded_phy	phy_recovery	SwissTrees	one	65	64	53	0	0	0	0	0
+qfo	expanded_phy	phy_recovery	SwissTrees	two_three	124	124	114	0	0	0	0	0
+qfo	expanded_phy	phy_recovery	SwissTrees	four_plus	4127	4125	3086	76	9	1	3	0
+qfo	expanded_phy	phy_recovery	TreeFam-A	unmapped	0	0	0	0	0	0	0	0
+qfo	expanded_phy	phy_recovery	TreeFam-A	one	0	0	0	0	0	0	0	0
+qfo	expanded_phy	phy_recovery	TreeFam-A	two_three	0	0	0	0	0	0	0	0
+qfo	expanded_phy	phy_recovery	TreeFam-A	four_plus	43542	42950	19660	1696	82	807	28	91
+qfo	seq	seq_recovery	VGNC	unmapped	0	0	0	0	0	0	0	0
+qfo	seq	seq_recovery	VGNC	one	0	0	0	0	0	0	0	0
+qfo	seq	seq_recovery	VGNC	two_three	0	0	0	0	0	0	0	0
+qfo	seq	seq_recovery	VGNC	four_plus	23934	23932	19973	2933	17	14188	1851	13
+qfo	seq	seq_recovery	SwissTrees	unmapped	0	0	0	0	0	0	0	0
+qfo	seq	seq_recovery	SwissTrees	one	65	64	53	0	0	0	0	0
+qfo	seq	seq_recovery	SwissTrees	two_three	124	124	116	1	0	0	0	0
+qfo	seq	seq_recovery	SwissTrees	four_plus	4127	4125	2925	128	28	1335	373	2
+qfo	seq	seq_recovery	TreeFam-A	unmapped	0	0	0	0	0	0	0	0
+qfo	seq	seq_recovery	TreeFam-A	one	0	0	0	0	0	0	0	0
+qfo	seq	seq_recovery	TreeFam-A	two_three	0	0	0	0	0	0	0	0
+qfo	seq	seq_recovery	TreeFam-A	four_plus	43542	42950	21265	3641	52	5108	456	533

@@ -120,6 +120,43 @@ Precision did not decrease on the five development endpoints but
 declined in some transfer and stress tests. Neither a generalized
 noninferiority claim nor a change of defaults follows.
 
+## Expansion and guide controls
+
+The audit recomputes contrasts using compact counts. It does not
+realign marker or family sequences. Allow several minutes for the
+100,000 paired draws on each endpoint with family-level references.
+
+- R659-R665 identify the original and expanded input families,
+  species guides and exchanged guides. Native means the actual list
+  of ortholog pairs, not the within-group closure. R756 records
+  independently reconstructed pair keys by hash and scores the
+  two policy controls. R757 recomputes family and guide terms using
+  the same policy; the first and last terms account for the actual
+  root and satellite rules. Only the delivered arms are predictions.
+- R758 stores one row per unique vector of paired family counts with
+  its multiplicity. S/J are the seed and provisional expanded groups.
+  A/B use original families and C/D use expanded families, with
+  original guides for A/C and expanded guides for B/D. Lowercase
+  a-d are the matched root policy. RS/RP are opt-in recovery and
+  OS/OP are OrthoFinder 3.1.5, sequence-only and full, respectively.
+  The audit checks point scores before resampling families with
+  replacement. Sampling a profile with probability proportional to
+  its count is equivalent to sampling individual reference units.
+  R759 uses PCG64 seed 61130. Limits labelled adjusted cover 48
+  quantities within an endpoint, not model selection or all studies.
+  SwissTrees intervals use unrounded smoothed axes; its point scores
+  use the published eight-decimal convention. No family interval
+  for the pooled TreeFam-A labels or VGNC.
+- R760 marker and clade masks index the same ordered tips on both
+  trees. R761 intersects the tip sets, removes duplicate or trivial
+  splits, and recalculates shared clades and unrooted splits.
+  In R762-R763 the coverage of a relationship is the smaller count
+  across both tips and both guides. Union, turnover and gain refer
+  to all cross-species predictions (use each study just once; values
+  repeat across its endpoints). Positive and false-positive counts
+  use each reference's distinct scoring rule. A change in a
+  pair-weighted count is not a macro score or phylogenetic support.
+
 ## Optional: regenerate 80 synthetic test cases
 
 This is separate from the compact audit. Start in the extracted
