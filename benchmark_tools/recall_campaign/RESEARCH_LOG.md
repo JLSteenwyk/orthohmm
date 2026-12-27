@@ -12684,3 +12684,29 @@ R829 and 13 report tables with no archive and no project PYTHONPATH.
 This ZIP contains enough to check the R827 readbacks and direct
 reader instructions. Real inputs are required to regenerate them.
 It supersedes R778 for use until the next complete packet.
+
+### 14:14 UTC. R831 interim attempt and status audit
+
+1376 research tests passed at 5d03db55. Nine tests for R831 and
+prior scheduler/status components passed. Rechecked the original
+1596 R647 command records and 1863 R655 Slurm allocations without
+editing their snapshots. Four extracted verification jobs have
+their own exact working directories. The ordinary logs map to
+1851 checked wrapper exits. R768c's explicit signal 2 overrides
+the timer's status 0. For fresh monitored runs, verify the inner
+exit and hashes against archived outputs; an unsuccessful child
+and its wrapper can report different statuses (109282).
+Through 110798, 1960 completed, 136 failed, 24 cancelled and one
+timeout reconciled. At this snapshot 31 more completed jobs await
+collection and eight were in flight; these are excluded. The
+preview count changes as jobs finish or are collected, so no
+partial output table is a final audit. Eligibility for scientific
+analysis is a separate check, not inferred from a scheduler state.
+
+    python close_attempts.py 110798
+    # Final after collection: python close_attempts.py LAST --label NEW
+
+The strict invocation rejects unclassified attempts. Combine the
+new extension by job ID with R655; use R647 for its original
+command status subset. Never sum the two row counts (an older
+attempt may have a new independent status or launch binding).

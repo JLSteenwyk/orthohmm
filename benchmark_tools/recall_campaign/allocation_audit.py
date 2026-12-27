@@ -16,6 +16,14 @@ REGISTRY = 109450
 # R541C was running at the initial audit. Keep that snapshot immutable.
 DEFERRED = {109282}
 FIELDS = ("JobIDRaw","JobName","WorkDir","State","ExitCode","ElapsedRaw","ReqCPUS","ReqMem","Start")
+# Four regeneration jobs ran inside their extracted, isolated packets.
+EXTRACTS = {110170: "R715a", 110171: "R715a", 110240: "R722", 110241: "R722"}
+
+
+def expected_dir(job):
+    if job not in EXTRACTS:
+        return REC
+    return REC/f"results/{EXTRACTS[job]}-local/payload/benchmark_tools/recall_campaign"
 
 
 def bindings(last):
@@ -41,7 +49,7 @@ def scheduled(ids):
         for line in out.splitlines():
             r = dict(zip(FIELDS,line.split("|"),strict=True))
             job = int(r["JobIDRaw"])
-            if (job not in pending or r["WorkDir"]!=str(REC) or
+            if (job not in pending or r["WorkDir"]!=str(expected_dir(job)) or
                     not re.fullmatch(r"oh-r\d+\w*",r["JobName"])):
                 raise ValueError(("Unexpected scheduler result",job))
             pending.remove(job)

@@ -150,3 +150,6 @@ R811b binding addendum COPY_RECOVERY_ROOTS.md. Separate root
 R830 verified, SHA256 in log. R792 and R793 all complete.
 R705 p7 active 110048. R798, R802, R743, R809, R782 and R541C
 continue; verify receipts. Next packet R754 after R752 and R794.
+R831 interim audit passed. After final jobs incl R542 and R615
+use close_attempts.run(fresh_ID,last_Slurm_ID) and include the
+extension with R647/R655. Ensure no unclassified new allocations.
