@@ -13542,3 +13542,16 @@ bundle and copy-factorial tests passed. No change to the existing
 study or treatment of missing observations.
 
 21:18 UTC. R822 111273 completed. Same 24,178 raw gene trees, 7,564,288 calls versus 7,515,383 before supplying the other guide. R824-active 111317 submitted with 233 GiB free. R823 111274 awaiting a two-core allocation. Preserve earlier assessments and sources.
+
+## Publication assets. 2026-12-27 21:22 UTC
+
+Four main figures, S1-S12 and graphical abstract: the first archive
+builder check passed. PDF text characters agree with the editable SVGs
+(12,628 non-spaces); 1,903 graphical paths agree between editable
+and outlined versions. All 17 PNGs at 600 dpi. Gross rendering
+discrepancy maxima .09176 SVG and .07355 PNG, both below .13 (ink
+relative absolute deviation at 1.5 pt scale). All 11 package and
+narrative tests passed. See the figure README for commands, tests
+and criteria. Retain PDF masters. Rebuild after supplemental updates;
+no raw data or text review directories are included in the asset ZIP.
+No Google Doc edits yet.

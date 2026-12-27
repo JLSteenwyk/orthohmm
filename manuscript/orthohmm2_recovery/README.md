@@ -207,3 +207,29 @@ retain the original vector PDFs for publication. `review_document.py`
 does not update the online document. It prepares a local Word proof,
 verifies the source text and image order, and substitutes the
 original vector figures into the PDF proof.
+
+## Publication package
+
+After the independent table, graphics and assembled-book checks, run:
+
+```sh
+python -B -m pytest -p no:cacheprovider -q test_publication_package.py test_narrative.py
+python -B publication_package.py "$OUT"
+```
+
+This last step also uses SciPy 1.15.3 and Pillow 12.2.0 in the
+figure environment. It creates `OrthoHMM2_Figures_and_Supplement.zip`
+from an explicit list, without reading the private manuscript directory.
+The PDF masters must match the checked hashes. Editable SVGs require
+Arial, a matching count of every non-space character in the PDF and the
+same inventory of non-text paths as the outlined SVGs. The PNGs must
+have 600 dpi metadata and the expected pixel dimensions. For a gross
+rendering check, compare the outlined SVG and PNG against a 144 dpi
+render of the PDF after a Gaussian filter (1.5 pt standard deviation per
+axis). Reject a total absolute RGB difference of 13% or more relative
+to the PDF's total difference from white. This is a check for major
+discrepancies, not a test of pixel equality. Per-figure comparisons
+are in `evidence/Graphics_exports.tsv`. The ZIP also contains the
+supplementary book, workbook, full-precision TSV archive, captions,
+alternative text and its own SHA-256 inventory. It is not a raw-data
+deposit. Rebuild it whenever any of these products changes.
