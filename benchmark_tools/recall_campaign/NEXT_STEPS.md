@@ -52,3 +52,15 @@ Updated 2026-12-27 05:56 UTC
   execute 192 attempts per BROAD_PROTOCOL.md; R706 audit and
   R707 paired analysis. Post-selection evaluation only. R541 stays
   the priority; keep at least 200 GiB free for stress work.
+- R541C exit -11 on 109282. Preserved; R708 exact up to refinement.
+  IMPORTANT: retry 110010 runs in the same NEW path with fault traces,
+  downstream 109283 dependency updated to afterok:110010.
+  R709 isolated stage c12 110028 identical, c32 110069 pending after
+  D starts. Neither is a replacement for R541. Check quota and disk.
+- All R703 inputs complete. R704/R705 use broad_launch.py, unchanged
+  locked drivers. Host 320 GiB free; reserve 200. All commands in
+  RESEARCH_LOG.md. Check p0 and schedule paired R706, R707 when all
+  verified. Recalculate R655-style last allocation register at end.
+- R706 jobs 110088..92,110094..96 depend on both R704/705 by seed.
+  Do not edit R702 drivers or broad_audit.py now. R710b complete.
+  Keep R138 optional: broad-panel losses in pilot readbacks. No tuning.

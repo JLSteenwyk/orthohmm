@@ -11061,3 +11061,85 @@ audit and R707 paired reporting. No retuning. No data generated yet.
 R702 110008 locked 192 attempts and driver hashes, receipt
 fcf474ed7b3a2e8478386910e1d18e85c318e10be9270734da789f9b342d4df7.
 Roster, order and hash tests passed. Commit and push before data.
+
+### 06:31 UTC. Deployment retry and R703..709
+
+77b5780c published before R703. R703 110009 and 110014..20 made 8
+histories and verified nesting; 480 loci, 40,455 genes and 993,970
+positive pairs across the 48-taxon projections, 42,851 genes and
+1,118,241 positives across the full inputs. See BROAD_PROTOCOL.md.
+R704a/705a 110012/110013 stopped on a missing Python binding for
+pin_cores before any inference, creating no trial output. Preserve both
+logs. Broad_launch supplies that one binding temporarily (the original
+module object, identity asserted; test_broad_launch.py), calls the
+unchanged locked driver. No scientific argument or trial order changed.
+All 192 fresh executions use the original R702 plan. Two OrthoHMM
+queues and one OF3, afterany on previous seed within queue; R706
+requires the signed inputs and all 24 attempts on the same seed.
+
+    # S is the R702_jobs.tsv sha256; i runs from 0 to 7.
+    # python -u under /usr/bin/time -v in Slurm; frozen01 FIRST,
+    # then head35/new, research, campaign. Physical cores, 7/12 GiB.
+    broad_panel.py R703-p$i $i $S   # 1 CPU
+    broad_launch.py R704-p$i $i $S  # 4 CPU (110023/25,110036..41)
+    broad_launch.py R705-p$i $i $S  # 4 CPU (110024,110042..48)
+    broad_audit.py R706-p$i $i $S   # 1 CPU
+    # collect each stage before broad_report.py
+
+Record the controller receipt and scripts, not the data, in Git. Use
+the native pair calls for Phy. The sensitivity denominators in the
+paired report are distinct from mean positive fraction among active
+histories (or pooled counts). R705 group structure uses the original
+OF partition even for Phy, not a claimed root-HOG comparison.
+
+R541C 109282 failed exit -11, 11,671.74 s wall, 144,282.15 CPU s,
+no OOM or affinity violations. Production retained under
+production/failed_109282_R541C-qfo-seq. Never treat as a timing.
+Retry 110010 new folder with PYTHONFAULTHANDLER=1, same frozen
+recipe as 109282, no re-use. Changed only our pending 109283
+dependency to afterok:110010. No changes to the pinned runner.
+109281 R542-ob was successful. The enhanced reporting variable is
+outside the manifest's fixed list; this is not a timing comparison.
+
+R708 110027 one-core recovery_replay.py R708-qfo verifies primary
+scores, names, taxa and 90,687,327 hits vs the R144/R222 receipt,
+the exact 25,589,894-edge weighted graph and assignment of every
+gene to 391,680 groups vs R001. Release f9409c9d (release01 first).
+The last persisted scientific artifact precedes recovery. No Python
+trace for 109282, so do not infer the precise cause. R709 commands:
+
+    recovery_replay.py R709-c12 $P
+    recovery_replay.py R709-c32 $P
+
+P = R708_jobs.tsv sha256. Use respective physical cores, 18 GiB,
+OMP_NUM_THREADS=NUMBA_NUM_THREADS=4 as in production, fault traces
+enabled. Outputs go to a new diagnostic directory. 110028 verified
+all eight counters and the 310,151-group file on 12 cores; 110069
+depends on the start of 109283 to give priority to fresh inference.
+Reused inputs make these component tests only.
+
+### 06:35 UTC. R706 scheduled; R710b partial reference attribution
+
+R706 110088..92 and 110094..96 afterok on R704 and R705 by seed.
+Trial readbacks: complete high-density synthetic native outputs can
+still lose precision (seed 73265301, 48 taxa, .98177 -> .95372,
+F1 .87362 -> .92641; seed 73265302, 49 taxa, .98509 -> .98464).
+These are interim checks, NOT compared across seeds or used for
+optimization. Summarize all seeds with R707. One vote per seed.
+
+R710 110080/81 stopped without scores (annotation uses integer,
+tier_report.states checks for the serialized support class). R710b
+formats the column and rechecks both transfers from raw outputs
+and reference mappings, 110084/85, frozen01 env, one CPU, 5 GiB,
+transfer_channels.py {plant,fish}. No parameter or inference change.
+High-confidence within-pillar additions (TP/FP as defined by R510):
+AtAlpha 154/7, TGD 350/13. All 20 added disagreements in complementary
+joins without significant primary hit in either direction (151 and
+339 agreements respectively in the same class). Six more agreements
+from one-direction joins. Eight TGD agreements are changes to native
+within-source calls. One high-confidence AtAlpha FP removed.
+No isolated-copy cross joins in either panel. Of the 189 plant joins
+28 lack a high-confidence label; of the 865 TGD joins 510 lack one.
+In all pillars complementary additions are 178/11 and 816/47. Not a
+reason to discard the entire channel, nor to treat unlabelled pairs
+as correct. Conditional on provider's sampled duplicated loci.

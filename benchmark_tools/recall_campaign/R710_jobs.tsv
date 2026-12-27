@@ -1,0 +1,3 @@
+run	dataset	job	status	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R710	plant	110080	1	7.2	7.12	240344	69b8f70de7d249bc584a5f03f9e1d68b4bacac6f582cd158a3673c58013ddc04
+R710	fish	110081	1	9.72	9.63	258744	f33ac308fa9036f6099786b4b514866e637c2ff06fbd6fa4876ab5af897e3f45
