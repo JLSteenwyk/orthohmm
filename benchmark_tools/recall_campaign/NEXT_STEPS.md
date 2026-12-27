@@ -90,3 +90,5 @@ queue notes are in git history and the dated research log.
 
 Next available experiment ID R925. Earlier queue history in the
 research log and git commits. No automatic promotion from checks.
+
+R925 locked before R922 and R914: SINGLE_GUIDE_COST.md. R926 after R922; R927 all addressed 50/51 histories. R928 summaries. Next R929.
