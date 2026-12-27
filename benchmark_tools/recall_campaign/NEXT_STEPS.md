@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 00:41 UTC
+Updated 2026-12-27 01:03 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
@@ -79,8 +79,9 @@ Updated 2026-12-27 00:41 UTC
 
 - Through R588 verified. R574/578/586 Phy no point pass; R581/588
   Seq failed. R583 878 FP identical pairs, not different loci.
-  No R589. Next: R590 cograph insertion, not old R552 single edits.
-- 798 tests passed frozen01. Finalize tradeoffs/observed_limits
+  No R589. R590..6 done. R593 rejected. Next R597 common neighbor
+  nomination, R598 attribution, R599 per log.
+- 820 tests passed frozen01. Finalize tradeoffs/observed_limits
   and status_audit after remaining experiments, itemize frozen vs
   release replay. Report and reproduction guide, then publication
   only after final independent validation. Check remote CI.

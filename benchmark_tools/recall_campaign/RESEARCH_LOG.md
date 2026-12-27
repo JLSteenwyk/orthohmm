@@ -9089,3 +9089,181 @@ Use frozen01; D=ob,three,qfo. Collect as in other_reports.py:
 R583 joins paired --datasets audit; R584 census; R587 cases strata
 and R588 decision cases intervals --datasets dev. All research
 screens remain exploratory. Preserve the control and all failures.
+
+### 00:42 UTC. R590-593. Cross-component cograph insertion
+
+Motivation: 9.2M old calls satisfy no induced P4 (R548). R552
+considered conflicts and single/all disjoint sibling changes WITHIN
+old groups. R553/4 require occupied whole units to remain consistent
+in new contexts. R566/569 permit new non-uniform contacts without
+requiring the abstract relation to be a cograph. None adequately
+handle a copy inherited by one side of a split but absent elsewhere.
+Try moving a whole guest into a *subset* of a host across old
+components. New contacts may join old groups but must be explained
+by wider HMM-derived trees. Retain every old pair and co-membership.
+No induced P4 is necessary, not sufficient for the correct history
+or agreement with the inferred species tree. See
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4343152/ and for the
+general insertion characterization https://arxiv.org/abs/2001.07765.
+Here maximize the number of *allowed* incident edges by deletion
+from a proposal, not by adding unsupported edges.
+
+R590. For each host A and guest B, only vertices in A with
+positive support toward ALL of B can form a new neighborhood S.
+A and B are separate R135 native connected components. Since
+substituting a cograph for one vertex preserves absence of induced
+P4 (any induced P4 using >=2 guest vertices would have a nontrivial
+module unless wholly in B), solve for one new vertex. At a disjoint
+union node: choose the union of all fully eligible children OR the
+best admissible subset in just one child. Two touched children
+and a partial child would give a P4 via an edge from the touched
+to untouched part of that connected child. At a join take the
+complement argument: all fully eligible children can be included,
+and one partial child only if all others are complete. Stable tie
+break, compare to exhaustive insertion. Permit disjoint orientation
+competition only, no two edges touching same component at deployment.
+
+R591. Compute all directed nominations independent of labels, by
+support: alternative guarded call (R544b/c + R557a/b), R568 minimum
+weight >=.5, >=.9, and guarded intersected with these two. Check
+every positive is across species, not old. Mark old HMM leaders,
+prior retention in auxiliary signal and coverage. Resources and
+new evidence, not an insertion into production. R592 quantify raw
+opportunity per signal, TP-only ceiling ignoring conflicts and added
+FP (indirect membership reach allowed), full-rectangle contrast and
+evidence cost. R593 only if >=.002 capacity. Precommit in that
+case: support in {none, >=1 leader anywhere, >=1 on every added
+pair, both endpoints on every pair}, occupancy in {any, all guest
+and host old calls retained by the auxiliary signal}, allocation
+in {unique undirected partner, greedy disjoint by supported fraction,
+then product size, then stable IDs}. Prefer direction with most
+contacts within eligible reciprocal nominations; size cap 250
+per merged group, reject duplicate-using atoms and never omit an
+already selected edge. Recheck P4 and integrity of every modified
+group per arm. 5x4x2x2 global cells, R169 gates, cost and independent
+validation still required, no reference input. 429 GiB free; plan
+<3 GiB. R138, timing, release and held-outs untouched.
+
+### 00:50 UTC. R590..3 outcome; archived direct-evidence contrast
+
+R590 passes enumeration of every labelled graph on 1..5 vertices
+and each supported neighborhood of each cograph (independent
+P4-by-degrees enumeration including all possible subsets), substitution
+of the 3-gene star on 4-vertex cographs, 230 nonadjacent bit positions
+in a clique data structure (selected 0, 129, 229). R591 109190..2
+five nomination rosters with 1,268,726 guarded QfO directions,
+137,124 partial. R592 109193..5. Guarded peak dMean +.0191343,
+rectangles +.0132605, partial +.00647982; overlapping relaxed
+opportunities, not achievable scores. Partial additions include
+956 TP/83 FP TreeFam-A and 42 TP/10 FP SwissTrees. R593
+109196..8 with independently validated P4-free proposals in
+every changed final root, all 80 policies complete; 16/80
+nondecreasing, best .82419342 (+.0000895). Highest unguarded
+mean .82654907 loses precision on OB and all three QfO tests.
+No change. Tentative downstream structural constraints are
+insufficient to identify true cross-partition relationships.
+
+    python insertion_offers.py D R591-D
+    python other_reports.py R591 census
+    python insertion_capacity.py D R592-D
+    python other_reports.py R592 capacity
+    python insertion_screen.py D R593-D
+    python followup.py R593
+
+R594..6. Existing paired competitor diagnostics distinguish direct
+and indirect losses but do not ask how often the omitted direct
+links are reported by an independent local search under the same
+input and restricted result counts. Verify the existing DIAMOND
+2.1.11 very-sensitive comparator (September all-hit checkpoints,
+NOT the internal hit stream of OF3). Use both directions on exactly
+the existing R003/R005 truth-probe universe OB/QfO. Check input
+hashes, genes, lengths, taxa, emitted hits. Compare (i) HMM actual
+E<1e-4 (R003), (ii) same HMM forced over probes, (iii) DIAMOND
+all reported E<=1e-4, (iv) its first 100 ranked raw by query and
+target species, (v) equal maximum emitted count per query and
+target taxon as the actual HMM, descending raw and lexical target
+ID, with ties checked; characterize depletion when no budget exists.
+No claim of equal calibration or workload. Independently verify
+top100 from archived numeric variant. Only use archives to describe
+already finished predictions. Link unambiguously to complete R330
+pair accounting and R005 stage failures. Do not replace our search
+or use this comparator's results at inference. Three has no such
+control; retain the independent in-method observations. 427 GiB
+free; <0.25 GiB new data. Continue R179, R541, R542 unchanged.
+
+### 00:57 UTC R594 and R595. Is primary ranking still limiting?
+
+R594 109199..200 OB/QfO, file and source validation, all 12/78
+inputs exact. Same names and lengths; owner numbers differ but
+partitions and owners by name identical. 100,099,147/593,510,904
+DIAMOND rows vs 18,486,508/90,687,327 primary HMM rows. Do not
+equate statistical calibration or E-value conventions. Predeclared
+direction probes 78,484/227,870 of which 66,170/211,850 DIAMOND hits;
+all probes agree on identity, raw scores, lexical ties and species
+counts vs archived top100 (66,169/211,722). DIAMOND here is a
+separate control, not asserted to be OF3's native search.
+
+R595 109201..2 exact R330 and R005 cross-tabs. Among full OF3-only
+reference positives OB 9615 (1006 within species), VGNC 1487,
+Swiss 469 and TreeFam-A 9557, primary direct HMM hits 1467/1127/
+90/4387 and counterfactual forced HMM pass in >=1 direction
+7491/1464/412/9175. DIAMOND all at 8642/1486/397/9478, same
+top100 here; at each actual HMM emitted-count cap 4219/1406/186/
+7598. This is an asymmetric sensitivity diagnostic, NOT evidence
+of better methods, equal search budget or independent errors.
+Counts with at least one passing HMM direction ranked 101..5000
+and neither emitted: 2797/335/170/4189. Independent of whether
+recoverable by any particular classifier. Many already connected.
+
+    python search_contrast.py D R594-D
+    python other_reports.py R594 bindings --datasets ob qfo
+    python residual_search.py D R595-D
+    python other_reports.py R595 joint loss --datasets ob qfo
+
+R596. Estimate support and reach among these misses by existing
+R053 (targeted), R008 (global top four), R185 (spaced targeted)
+and any 2-hop path through a significant unmodified HMM hit in
+either direction on each leg. Include Three where only HMM and
+OF3, not the DIAMOND control, apply. Separate via external taxa.
+Propose new pairs for HMM scoring in R597 if additional *direct*
+reach includes >=100 Phy misses in one benchmark, not necessarily
+OF3-specific. The inferred result cannot be defined by paths;
+require actual HMM significance with unchanged full search space,
+checking retained scores and no benchmark-specific nominations.
+Do not use any comparative search or labels in the candidate code.
+R596 <0.5 GiB, 427 GiB free.
+
+### 01:03 UTC. R597..9 prospective: relay discovery, not assignment
+
+R596 preliminary OB includes 1634 cross-species OF3-only missed
+pairs with HMM reach via a shared gene even after all three prior
+channels. R597 predeclare reference-blind proposal via the primary
+significant-HMM graph (maximum of either direction). Keep up to two
+strongest neighbors per other or own taxon for both steps, retain
+first 24 as intermediates. Aggregate two-hop bottleneck scores to
+new cross-species targets without either direct hit: strongest +
+0.25 x sum (one best leg alone is informative; repeated paths
+increase support; no independence assumption). One best proposal
+per species then up to eight per source, break equal scores by
+smaller internal gene index. No group labels or benchmark/competing
+information. Bound <=16 directed scores per gene on average, both
+directions with unmodified frozen01 BLOSUM62 band 64, E<1e-4
+full target taxon via verify_spaces.rescore. Quantify overlap
+with R053 and ensure exact scores. R598 after scoring audit vs
+R003 and R596 only, including marginal novel hits. R599 evaluate
+placement into the first graph or new independent evidence for
+recovery, with R169 conditions and transfer guards unchanged.
+427 GiB free; estimate <3 GiB additional across all three.
+Preserve R179, R541..2 and reserve >=180 GiB.
+
+R596 109203..5 complete. OF3-only misses with passing probe but
+no primary or targeted hit in either direction AND a common HMM
+neighbor and cross-taxon eligible: OB 2583, VGNC 214, SwissTrees
+136, TreeFam-A 4186, Three 174. After excluding R008 and R185
+research hits too: 1634/0/27/1150/38. R597 trigger met. These
+are diagnostic opportunities, not a prediction or expected gain.
+
+    python relay_capacity.py D R596-D
+    python other_reports.py R596 support
+
+820 research tests passed before R597 implementation.

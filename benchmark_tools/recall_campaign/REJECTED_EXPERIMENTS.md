@@ -444,3 +444,7 @@ screens do not reach dMean .002 at protected points; weights
 alone worsen precision. R586 no Phy pass. R585 nominated
 drop.local.path.either.any Seq through R587, R588 rejected:
 no incremental protection at 40 taxa ordinary turnover. No R589.
+
+R593: structurally valid cotree insertion, 16/80 retain P,F1
+but best dMean +.000089535, <.002. Structural consistency and
+partial profiles do not suffice. R594..596 diagnostics only.
