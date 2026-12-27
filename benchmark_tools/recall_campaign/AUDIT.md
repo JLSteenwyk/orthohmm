@@ -26,6 +26,11 @@ Look in `benchmark_tools/recall_campaign/`:
 - **How robust?** R166 and R654 use simulation seeds as units.
   R672 traces raw misses. R669 resamples reference families on
   three endpoints; R670 describes overlaps among 10 configurations.
+  R695 checks the stability of the aggregate comparisons in 20,000
+  matched draws and 343 single-unit omissions. This varies family
+  composition for OrthoBench, SwissTrees and Three Kingdoms while
+  holding VGNC and TreeFam-A fixed. The intervals are conditional,
+  not uncertainty estimates for the entire benchmark population.
   R158 and R510 test transfer to yeast and partial synteny data.
   The check verifies point estimates for these external studies,
   not their raw inputs or all confidence limits.
@@ -34,6 +39,11 @@ Look in `benchmark_tools/recall_campaign/`:
   against OrthoFinder 3.1.5. Do not treat the two timing panels as
   one randomized experiment. R658 checks installation repeatability
   only, not timings.
+- **Which files?** R696 lists the matched inputs and scientific
+  product fingerprints. R697 links them to the original scores and
+  timings. With the actual proteomes use `standalone_check.py --help`
+  from that directory to print a fresh-run recipe or compare new
+  output files. This separate step is not performed by the audit.
 
 This is a curated **derived-data** packet. It verifies reported
 arithmetic, stage and overlap accounting, selected resampling

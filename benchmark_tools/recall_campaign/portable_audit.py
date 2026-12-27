@@ -16,8 +16,10 @@ import final_scores
 import matched_frontiers
 import matched_overlap
 from panel import rows
+import aggregate_stability
 import sim_compare_report
 import sim_loss_report
+import specimen_links
 import stage_ledger
 import wheel_check
 
@@ -185,6 +187,8 @@ def run():
         (sim_loss_report,("R672_losses",)),
         (matched_frontiers,("R669_frequency","R669_deltas")),
         (matched_overlap,("R670_spectrum","R670_overlaps")),
+        (aggregate_stability,("R695_estimates","R695_changes","R695_deletions")),
+        (specimen_links,("R697_links",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

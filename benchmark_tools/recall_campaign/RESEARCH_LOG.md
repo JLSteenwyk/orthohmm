@@ -10913,3 +10913,93 @@ superseded (not evidence). A reproduction does not retrospectively
 authenticate the original source. Includes no private credentials
 or external job history. Seven focused tests and all 1,054
 research tests passed against frozen01.
+
+### R694..695. Conditional uncertainty of aggregate comparisons
+
+R669 estimates individual endpoints, R273b covers weighting.
+Does family composition change the relative conclusions on the
+five-score, three-primary and dataset-balanced means or mean
+rank? R694 regenerate e5c control and R138 counts per matched
+unit from R492/222, verify recovery exactly against R668.
+Do NOT resample individual pairs. Keep VGNC and pooled TreeFam-A
+fixed; no inferred units and no synthetic uncertainties for them.
+R695 20,000 independent multinomial resamples within OB, SwissTrees
+and Three Kingdoms, same families across methods, modes and arms;
+use distinct deterministic RNG streams via SeedSequence(61126).
+Preserve weighting, half-errors, smoothing and SwissTrees eight
+decimal reporting. Exact ties get average rank. Recompute all
+scores and ranks in each ten-arm panel (never mix control and
+recovery as competitors) and primary F1-vector dominance.
+Report conditional central 95% ranges, changes vs control,
+recovery versus each of eight peers, frequency of reaching
+the five-score and mean-rank targets jointly. Also delete one
+eligible scoring unit at a time; do not refit or infer score
+robustness on unexamined inputs. Post hoc stability only, not
+a population CI, noninferiority test or a selection rule.
+R694 1p per dataset, expect <5 MiB new vs 340 GiB free.
+
+### 05:42 UTC. Conditional comparison after selection
+
+R694 jobs 109890..892 had the e5c environment, missing a
+recovery_evidence import; stopped before scoring. R694b
+109896..898 frozen01 present, unchanged raw calls. All 686
+recovery unit counts match R668 and all 686 controls link to
+the canonical panel. R695 20,000 paired draws condition on
+unchanged VGNC and TreeFam-A. Interpret as descriptive stability
+of these scores under varied OB, SwissTrees and BUSCO composition,
+NOT a full uncertainty interval. Mean F1 vs control Phy
++0.031626 [0.027725,0.035799], Seq +0.053717 [0.048962,0.059027].
+All 343 deletions individually retain positive mean F1 changes
+and lower mean rank. Under resampling, lower rank in 99.79%
+Phy and 100% Seq. Recovery Phy remains behind OrthoFinder-Phy
+on five scores (-0.044861 [-0.061252,-0.027922]), primary mean
+-0.006893 [-0.033431,+0.020918]. Zero joint target hits for
+either recovered mode. These contrasts are conditional on the
+fixed difficult endpoints as well as all prior model selection;
+not a basis for promotion, tuning or p-values.
+
+### R696..698. Independently usable reconstruction checks
+
+The compact audit proves reported arithmetic but cannot verify
+new inputs or outputs. Document a standalone standard-library
+check for orthogroup, graph, direct search, seed, tree and native
+pair file identity. R696 record exact input digests and product
+rollups for both modes and control/recovery across the nested
+4/8/12 OrthoBench designs, QfO, Three and YGOB. Cover nested 4/8
+using timing block A, full biological cases using canonical e5c
+and frozen R139..146. Hash all scientific products, with a
+separate hash for recovery evidence when applicable. Cross-check
+against prior validation when available. R697 compare compact
+references with independent ledgers and confirm contributor
+revisions and common inputs explicitly. R698 verify every nested
+block B/C, with the exported check; no new inference. Tests cover
+missing/extra inputs and changed or mismatched scientific files.
+No timing comparison. Read-only access to subtrees of the archive;
+no writes to scientific directories and no reference data exports.
+Allow <30 MiB new, 330 GiB free. Single-core post hoc audit.
+
+### 05:56 UTC. R696..698, software and expansion update
+
+R695 standalone passed, full test collection detected a name
+collision with speed_campaign/panel_stability.py. Renamed this
+new analysis to aggregate_stability.py; full table replay identical
+and 1,058 tests passed. With R696..698 tests: 1,066 passed,
+4 warnings. Portable offline replay with raw paths disabled passed
+including R695 and R697. Verification-only standalone command on
+R179A02-ob4-seq passed. The control/optional and Seq/Phy labels
+are checked in each script. R696 operations 109938..43, 24
+settings and 130 per-design proteome entries (nested overlap).
+644,446 scientific file instances, plus direct recovery evidence
+where applicable, and exactly one primary search and edge hash
+per design. R697 compared references against all 36 R179 receipts,
+8 R222 and 24 score rows. R698 109957..959 24 commands (all
+B/C inputs, independent product check) 400,184 files, separate
+evidence, all matched. Not counts of unique biological experiments.
+
+R660-three 109614 and R662..665-three 109692..695 complete.
+Original 5,141 TP, expanded 5,685 (+576/-32), recovered 6,361.
+No observed BUSCO FP. Of +544 TP, changing families adds 528
+or 529 and changing guide adds 15 or 16. Four differing clades.
+Do not conflate weighted contributions with physical pair counts.
+OB 109615, QfO 109613 in progress. R541C search step reached
+100% but not end-to-end completion. Free 326 GiB. No deletions.

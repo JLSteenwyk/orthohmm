@@ -1,0 +1,159 @@
+# Reproducing the OrthoHMM2 recall study
+
+The research scripts, scores and logs of decisions belong to
+`research/recall-20261225`. The application and its tests belong to
+`perf/recall-20261225`. Both are branches of JLSteenwyk/orthohmm.
+Record the full revisions used. Branch tips may move. Do not install
+the application from a research checkout.
+
+Three different checks are possible:
+
+1. Check the arithmetic and evidence links with only the compact tables.
+2. Repeat prediction from specified FASTA files and compare the products.
+3. Reconstruct raw scores, intermediate diagnostics and timing receipts
+   on the archived study layout. This requires external inputs.
+
+The first is not a substitute for either of the others. These instructions
+use POSIX shells. Run examples from `benchmark_tools/recall_campaign` in
+the research checkout unless otherwise specified.
+
+## 1. Check published arithmetic
+
+Use Python 3.10.13 and NumPy 2.2.6 for a reference replay. No OrthoHMM
+installation is needed. The check reads tables; it never starts an inference.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B portable_audit.py
+python -B audit_bundle.py --help
+```
+
+[AUDIT.md](AUDIT.md) gives the inventory and scope. The ZIP is a
+deterministic export with its own SHA-256 manifest. The audit replays the
+analysis and compares each reported cell, not just the file checksums.
+The historical benchmark table and its source are in their original
+positions within the packet. An error should stop the run. Do not
+replace a target table with new results to make a check pass.
+
+## 2. Reproduce predictions
+
+### Software
+
+| Role | Application commit |
+| --- | --- |
+| Canonical control, no recovery | `e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb` |
+| Frozen optional method (R138) | `967f2b39a245eccf7f3b0a963c7071162ae4e53a` |
+| Deployment build under equivalence test (R540) | `f9409c9d112710883f15335dc6853a5f55160ca8` |
+
+R138 is the source of the selected biological results. Do not infer that
+a deployment or PyPI build reproduces it from the version number. Check
+the products. R138 and R540 file inventories are in `R138_frozen.json`
+and `R540_frozen.json`. The integrated method remains **optional** in
+both Seq and Phy. Historical manuscript values are a third panel, not
+the canonical control (see below).
+
+For example, in an empty directory outside the research checkout, get the
+frozen application at the exact commit. Use a separate checkout and
+virtual environment per application revision.
+
+```sh
+git clone --single-branch --branch perf/recall-20261225 https://github.com/JLSteenwyk/orthohmm.git application
+git -C application switch --detach 967f2b39a245eccf7f3b0a963c7071162ae4e53a
+python3.10 -m venv env
+. env/bin/activate
+python -m pip install 'numpy==2.2.6' 'numba==0.65.0' 'llvmlite==0.47.0' 'igraph==1.0.0' 'leidenalg==0.11.0' 'dendropy==5.0.8'
+python -m pip install './application[phylogeny]'
+python -m pip check
+python -m orthohmm --help
+```
+
+A C compiler and OpenMP are needed for native CPU kernels. For the
+matched timings the native Leiden library was built for release, not
+the stock unverified wheel. Follow the **Optional Faster Leiden Build**
+instructions in the application README; that build uses igraph 1.0.0,
+libleidenalg 0.12.0 and leidenalg 0.11.0. Verify the loaded extension
+against the frozen build when replaying locally. Phy needs MAFFT
+7.525 and FastTree 2.2.0 (double precision) on PATH. Use CPU-only
+execution. A different compiler, library or CPU can change binary
+hashes; evidence of scientific equality must come from the products.
+The archived wheel comparison in R657b/R658 tests only the stated
+CPU profiles and histories on the same host.
+
+### Inputs
+
+`R696_inputs.tsv` lists expected filenames and SHA-256 digests, one
+per proteome per design, including nested subsets. The 4/8/12 design
+is nested by **file identity**, not the first files from an arbitrary
+directory listing. Do not change sequence order, identifiers, line
+wrapping or filenames. The research repository does not distribute
+the proteomes. Public-source reconstruction and staging evidence is in
+`benchmark_tools/results/`:
+
+| Key | Proteomes | Proteins | Preparation record |
+| --- | ---: | ---: | --- |
+| ob4 | 4 | 73,266 | OrthoBench subset run 01, `../speed_campaign/profile_cli.py:inputs` |
+| ob8 | 8 | 165,168 | OrthoBench subset run 03, same source |
+| ob | 12 | 251,378 | Run 08; `orthobench_public_input_chain_20260929.json` |
+| qfo | 78 | 984,137 | `QFO_CORRECTED_INPUTS_STAGED_20260918.md`, not earlier inputs |
+| three | 12 | 443,217 | `three_kingdoms_sources_20260918.json`, `three_kingdoms_provider_reacquisition_20260928.json` |
+| ygob | 16 | 83,404 | `ygob_validation_inputs_20260916.json`, `ygob_source_reacquisition_20260923.json` |
+
+These records identify the historical source, not a guarantee that
+providers still serve byte-identical files. Check the manifest before
+investing in a new run.
+
+### Run and verify
+
+With the chosen environment active and the application outside the
+current directory, set `INPUT` to a directory containing exactly one
+listed design and `RUN` to a **new** directory outside the inputs.
+The following settings reproduce the main CPU thread limits. Use an
+empty local temporary directory and cache per run.
+
+```sh
+export PYTHONHASHSEED=0 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=4 NUMBA_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export CUDA_VISIBLE_DEVICES='' NUMPY_MADVISE_HUGEPAGE=0
+mkdir "$RUN"
+python standalone_check.py ob4 seq recovery "$INPUT" "$RUN"
+```
+
+The last command **prints** the matching CPU allocation and command
+line after checking every input byte. Review the application SHA and
+the command. Create `out`, `tmp` and `cache` in the run directory and
+set `TMPDIR` and `NUMBA_CACHE_DIR` to the absolute paths of the latter
+two. Execute the printed command in an allocation with the listed
+number of physical cores. Then run:
+
+```sh
+python standalone_check.py ob4 seq recovery "$INPUT" "$RUN" --verify
+```
+
+Use any key above, `seq` or `phy`, and `control` or `recovery`. Do not
+reuse even a partial checkpoint. The control omits `--family_recovery`.
+The common settings are high sensitivity, canonical ordering, Leiden
+CPM 0.1, four threads per worker and `--stop infer`. Phy adds genuine
+reconciliation with inferred species tree, minimum-variance species
+root, MAFFT auto, FastTree, satellite_v2 candidate families,
+species-overlap gene root and the positive-paralogy pair rule.
+The receipt check is not a timer or a test of process affinity.
+
+`R696_products.tsv` records a digest of the sorted input manifest, the
+individual search, edge and group fingerprints, species tree, events
+and native pair hashes, plus a rollup over the checked scientific files.
+The rollup includes the hit arrays, aligned family FASTA files and
+raw, rooted and reconciled trees where applicable. Phy recovery evidence
+has its own digest. Logs, provenance timestamps and resource traces are
+not scientific products. The check is deliberately byte-strict: a
+mismatch requires investigation, not an automatic conclusion of changed
+biology. Conversely, byte identity does not show that the method is
+correct in nature.
+
+`R697_links.tsv` cross-checks R696 against 36 timing rows (R179),
+eight fresh confirmations (R222), 20 principal score rows (R492)
+and four YGOB score rows (R158). YGOB linkage to R158 uses group
+and gene totals, not an independent native-pair score. See R222
+and R180 for detailed verification. An independent verification
+of all 24 OrthoBench runs in blocks B and C matched the reference
+products (R698, including 400,184 scientific files and the separate
+recovery evidence where applicable). Only the nested timing panel
+has matched, randomized or balanced comparisons at 32 cores.

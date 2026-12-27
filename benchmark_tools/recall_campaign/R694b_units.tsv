@@ -1,0 +1,687 @@
+dataset	endpoint	configuration	index	tp	fp	fn	weight
+ob	OrthoBench	OrthoHMM2-Seq	0	105.0	150.0	0.0	0.07142857142857142
+ob	OrthoBench	OrthoHMM2-Seq	1	21.0	25.0	150.0	0.05555555555555555
+ob	OrthoBench	OrthoHMM2-Seq	2	1128.0	96.0	97.0	0.02040816326530612
+ob	OrthoBench	OrthoHMM2-Seq	3	55.0	1.0	11.0	0.09090909090909091
+ob	OrthoBench	OrthoHMM2-Seq	4	468.0	30.0	93.0	0.030303030303030304
+ob	OrthoBench	OrthoHMM2-Seq	5	903.0	113.0	225.0	0.02127659574468085
+ob	OrthoBench	OrthoHMM2-Seq	6	838.0	27.0	758.0	0.017857142857142856
+ob	OrthoBench	OrthoHMM2-Seq	7	78.0	158.0	13.0	0.07692307692307693
+ob	OrthoBench	OrthoHMM2-Seq	8	154.0	21.0	99.0	0.045454545454545456
+ob	OrthoBench	OrthoHMM2-Seq	9	3.0	0.0	0.0	0.5
+ob	OrthoBench	OrthoHMM2-Seq	10	508.0	23.0	3863.0	0.010752688172043012
+ob	OrthoBench	OrthoHMM2-Seq	11	437.0	35.0	598.0	0.022222222222222223
+ob	OrthoBench	OrthoHMM2-Seq	12	6.0	11.0	345.0	0.038461538461538464
+ob	OrthoBench	OrthoHMM2-Seq	13	35.0	5.0	241.0	0.043478260869565216
+ob	OrthoBench	OrthoHMM2-Seq	14	253.0	0.0	0.0	0.045454545454545456
+ob	OrthoBench	OrthoHMM2-Seq	15	253.0	0.0	47.0	0.041666666666666664
+ob	OrthoBench	OrthoHMM2-Seq	16	378.0	28.0	28.0	0.03571428571428571
+ob	OrthoBench	OrthoHMM2-Seq	17	66.0	0.0	0.0	0.09090909090909091
+ob	OrthoBench	OrthoHMM2-Seq	18	78.0	0.0	0.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Seq	19	300.0	770.0	78.0	0.037037037037037035
+ob	OrthoBench	OrthoHMM2-Seq	20	1111.0	1064.0	6639.0	0.008064516129032258
+ob	OrthoBench	OrthoHMM2-Seq	21	231.0	29.0	22.0	0.045454545454545456
+ob	OrthoBench	OrthoHMM2-Seq	22	364.0	49.0	1982.0	0.014705882352941176
+ob	OrthoBench	OrthoHMM2-Seq	23	1082.0	235.0	193.0	0.02
+ob	OrthoBench	OrthoHMM2-Seq	24	78.0	299.0	0.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Seq	25	780.0	80.0	0.0	0.02564102564102564
+ob	OrthoBench	OrthoHMM2-Seq	26	121.0	173.0	69.0	0.05263157894736842
+ob	OrthoBench	OrthoHMM2-Seq	27	100.0	0.0	176.0	0.043478260869565216
+ob	OrthoBench	OrthoHMM2-Seq	28	55.0	0.0	23.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Seq	29	78.0	0.0	0.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Seq	30	435.0	0.0	61.0	0.03225806451612903
+ob	OrthoBench	OrthoHMM2-Seq	31	91.0	0.0	0.0	0.07692307692307693
+ob	OrthoBench	OrthoHMM2-Seq	32	378.0	31.0	57.0	0.034482758620689655
+ob	OrthoBench	OrthoHMM2-Seq	33	210.0	0.0	0.0	0.05
+ob	OrthoBench	OrthoHMM2-Seq	34	326.0	303.0	170.0	0.03225806451612903
+ob	OrthoBench	OrthoHMM2-Seq	35	946.0	0.0	89.0	0.022222222222222223
+ob	OrthoBench	OrthoHMM2-Seq	36	465.0	62.0	96.0	0.030303030303030304
+ob	OrthoBench	OrthoHMM2-Seq	37	36.0	0.0	0.0	0.125
+ob	OrthoBench	OrthoHMM2-Seq	38	120.0	8.0	70.0	0.05263157894736842
+ob	OrthoBench	OrthoHMM2-Seq	39	45.0	120.0	33.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Seq	40	136.0	0.0	0.0	0.0625
+ob	OrthoBench	OrthoHMM2-Seq	41	36.0	81.0	19.0	0.1
+ob	OrthoBench	OrthoHMM2-Seq	42	136.0	0.0	0.0	0.0625
+ob	OrthoBench	OrthoHMM2-Seq	43	42.0	0.0	49.0	0.07692307692307693
+ob	OrthoBench	OrthoHMM2-Seq	44	55.0	0.0	23.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Seq	45	496.0	0.0	0.0	0.03225806451612903
+ob	OrthoBench	OrthoHMM2-Seq	46	471.0	0.0	159.0	0.02857142857142857
+ob	OrthoBench	OrthoHMM2-Seq	47	667.0	1.0	113.0	0.02564102564102564
+ob	OrthoBench	OrthoHMM2-Seq	48	29.0	0.0	16.0	0.1111111111111111
+ob	OrthoBench	OrthoHMM2-Seq	49	66.0	0.0	25.0	0.07692307692307693
+ob	OrthoBench	OrthoHMM2-Seq	50	81.0	0.0	55.0	0.0625
+ob	OrthoBench	OrthoHMM2-Seq	51	67.0	0.0	38.0	0.07142857142857142
+ob	OrthoBench	OrthoHMM2-Seq	52	45.0	36.0	33.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Seq	53	448.0	9.0	498.0	0.023255813953488372
+ob	OrthoBench	OrthoHMM2-Seq	54	325.0	58.0	81.0	0.03571428571428571
+ob	OrthoBench	OrthoHMM2-Seq	55	21.0	0.0	0.0	0.16666666666666666
+ob	OrthoBench	OrthoHMM2-Seq	56	78.0	0.0	42.0	0.06666666666666667
+ob	OrthoBench	OrthoHMM2-Seq	57	127.0	40.0	1098.0	0.02040816326530612
+ob	OrthoBench	OrthoHMM2-Seq	58	45.0	0.0	0.0	0.1111111111111111
+ob	OrthoBench	OrthoHMM2-Seq	59	1953.0	0.0	325.0	0.014925373134328358
+ob	OrthoBench	OrthoHMM2-Seq	60	195.0	38.0	240.0	0.034482758620689655
+ob	OrthoBench	OrthoHMM2-Seq	61	45.0	0.0	10.0	0.1
+ob	OrthoBench	OrthoHMM2-Seq	62	171.0	6.0	39.0	0.05
+ob	OrthoBench	OrthoHMM2-Seq	63	36.0	55.0	55.0	0.07692307692307693
+ob	OrthoBench	OrthoHMM2-Seq	64	28.0	0.0	17.0	0.1111111111111111
+ob	OrthoBench	OrthoHMM2-Seq	65	78.0	0.0	13.0	0.07692307692307693
+ob	OrthoBench	OrthoHMM2-Seq	66	66.0	0.0	12.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Seq	67	325.0	0.0	26.0	0.038461538461538464
+ob	OrthoBench	OrthoHMM2-Seq	68	198.0	14.0	267.0	0.03333333333333333
+ob	OrthoBench	OrthoHMM2-Seq	69	66.0	36.0	12.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Phy	0	91.0	0.0	14.0	0.07142857142857142
+ob	OrthoBench	OrthoHMM2-Phy	1	21.0	38.0	150.0	0.05555555555555555
+ob	OrthoBench	OrthoHMM2-Phy	2	1128.0	96.0	97.0	0.02040816326530612
+ob	OrthoBench	OrthoHMM2-Phy	3	55.0	1.0	11.0	0.09090909090909091
+ob	OrthoBench	OrthoHMM2-Phy	4	468.0	33.0	93.0	0.030303030303030304
+ob	OrthoBench	OrthoHMM2-Phy	5	904.0	15.0	224.0	0.02127659574468085
+ob	OrthoBench	OrthoHMM2-Phy	6	848.0	171.0	748.0	0.017857142857142856
+ob	OrthoBench	OrthoHMM2-Phy	7	66.0	4.0	25.0	0.07692307692307693
+ob	OrthoBench	OrthoHMM2-Phy	8	154.0	55.0	99.0	0.045454545454545456
+ob	OrthoBench	OrthoHMM2-Phy	9	3.0	0.0	0.0	0.5
+ob	OrthoBench	OrthoHMM2-Phy	10	1035.0	171.0	3336.0	0.010752688172043012
+ob	OrthoBench	OrthoHMM2-Phy	11	862.0	54.0	173.0	0.022222222222222223
+ob	OrthoBench	OrthoHMM2-Phy	12	6.0	35.0	345.0	0.038461538461538464
+ob	OrthoBench	OrthoHMM2-Phy	13	38.0	6.0	238.0	0.043478260869565216
+ob	OrthoBench	OrthoHMM2-Phy	14	253.0	0.0	0.0	0.045454545454545456
+ob	OrthoBench	OrthoHMM2-Phy	15	253.0	20.0	47.0	0.041666666666666664
+ob	OrthoBench	OrthoHMM2-Phy	16	378.0	0.0	28.0	0.03571428571428571
+ob	OrthoBench	OrthoHMM2-Phy	17	66.0	0.0	0.0	0.09090909090909091
+ob	OrthoBench	OrthoHMM2-Phy	18	78.0	0.0	0.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Phy	19	300.0	797.0	78.0	0.037037037037037035
+ob	OrthoBench	OrthoHMM2-Phy	20	2125.0	1730.0	5625.0	0.008064516129032258
+ob	OrthoBench	OrthoHMM2-Phy	21	231.0	73.0	22.0	0.045454545454545456
+ob	OrthoBench	OrthoHMM2-Phy	22	378.0	172.0	1968.0	0.014705882352941176
+ob	OrthoBench	OrthoHMM2-Phy	23	1275.0	663.0	0.0	0.02
+ob	OrthoBench	OrthoHMM2-Phy	24	78.0	0.0	0.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Phy	25	780.0	0.0	0.0	0.02564102564102564
+ob	OrthoBench	OrthoHMM2-Phy	26	121.0	95.0	69.0	0.05263157894736842
+ob	OrthoBench	OrthoHMM2-Phy	27	100.0	0.0	176.0	0.043478260869565216
+ob	OrthoBench	OrthoHMM2-Phy	28	55.0	0.0	23.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Phy	29	78.0	0.0	0.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Phy	30	465.0	0.0	31.0	0.03225806451612903
+ob	OrthoBench	OrthoHMM2-Phy	31	91.0	14.0	0.0	0.07692307692307693
+ob	OrthoBench	OrthoHMM2-Phy	32	378.0	60.0	57.0	0.034482758620689655
+ob	OrthoBench	OrthoHMM2-Phy	33	210.0	0.0	0.0	0.05
+ob	OrthoBench	OrthoHMM2-Phy	34	326.0	489.0	170.0	0.03225806451612903
+ob	OrthoBench	OrthoHMM2-Phy	35	990.0	360.0	45.0	0.022222222222222223
+ob	OrthoBench	OrthoHMM2-Phy	36	465.0	67.0	96.0	0.030303030303030304
+ob	OrthoBench	OrthoHMM2-Phy	37	36.0	0.0	0.0	0.125
+ob	OrthoBench	OrthoHMM2-Phy	38	120.0	57.0	70.0	0.05263157894736842
+ob	OrthoBench	OrthoHMM2-Phy	39	55.0	0.0	23.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Phy	40	136.0	0.0	0.0	0.0625
+ob	OrthoBench	OrthoHMM2-Phy	41	29.0	0.0	26.0	0.1
+ob	OrthoBench	OrthoHMM2-Phy	42	136.0	0.0	0.0	0.0625
+ob	OrthoBench	OrthoHMM2-Phy	43	78.0	104.0	13.0	0.07692307692307693
+ob	OrthoBench	OrthoHMM2-Phy	44	55.0	0.0	23.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Phy	45	496.0	0.0	0.0	0.03225806451612903
+ob	OrthoBench	OrthoHMM2-Phy	46	502.0	0.0	128.0	0.02857142857142857
+ob	OrthoBench	OrthoHMM2-Phy	47	667.0	65.0	113.0	0.02564102564102564
+ob	OrthoBench	OrthoHMM2-Phy	48	29.0	0.0	16.0	0.1111111111111111
+ob	OrthoBench	OrthoHMM2-Phy	49	66.0	0.0	25.0	0.07692307692307693
+ob	OrthoBench	OrthoHMM2-Phy	50	120.0	0.0	16.0	0.0625
+ob	OrthoBench	OrthoHMM2-Phy	51	91.0	14.0	14.0	0.07142857142857142
+ob	OrthoBench	OrthoHMM2-Phy	52	45.0	11.0	33.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Phy	53	448.0	9.0	498.0	0.023255813953488372
+ob	OrthoBench	OrthoHMM2-Phy	54	351.0	17.0	55.0	0.03571428571428571
+ob	OrthoBench	OrthoHMM2-Phy	55	21.0	0.0	0.0	0.16666666666666666
+ob	OrthoBench	OrthoHMM2-Phy	56	91.0	0.0	29.0	0.06666666666666667
+ob	OrthoBench	OrthoHMM2-Phy	57	128.0	241.0	1097.0	0.02040816326530612
+ob	OrthoBench	OrthoHMM2-Phy	58	45.0	0.0	0.0	0.1111111111111111
+ob	OrthoBench	OrthoHMM2-Phy	59	2016.0	0.0	262.0	0.014925373134328358
+ob	OrthoBench	OrthoHMM2-Phy	60	214.0	40.0	221.0	0.034482758620689655
+ob	OrthoBench	OrthoHMM2-Phy	61	55.0	0.0	0.0	0.1
+ob	OrthoBench	OrthoHMM2-Phy	62	171.0	6.0	39.0	0.05
+ob	OrthoBench	OrthoHMM2-Phy	63	45.0	56.0	46.0	0.07692307692307693
+ob	OrthoBench	OrthoHMM2-Phy	64	28.0	0.0	17.0	0.1111111111111111
+ob	OrthoBench	OrthoHMM2-Phy	65	78.0	0.0	13.0	0.07692307692307693
+ob	OrthoBench	OrthoHMM2-Phy	66	66.0	0.0	12.0	0.08333333333333333
+ob	OrthoBench	OrthoHMM2-Phy	67	325.0	0.0	26.0	0.038461538461538464
+ob	OrthoBench	OrthoHMM2-Phy	68	198.0	14.0	267.0	0.03333333333333333
+ob	OrthoBench	OrthoHMM2-Phy	69	66.0	36.0	12.0	0.08333333333333333
+three	Three Kingdoms	OrthoHMM2-Seq	0	45.0	0.0	10.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	1	36.0	0.0	9.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	2	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	3	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	4	28.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	5	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	6	10.0	0.0	18.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	7	0.0	0.0	21.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	8	6.0	0.0	15.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	9	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	10	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	11	15.0	0.0	6.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	12	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	13	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	14	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	15	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	16	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	17	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	18	16.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	19	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	20	10.0	0.0	5.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	21	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	22	16.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	23	28.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	24	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	25	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	26	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	27	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	28	2.0	0.0	19.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	29	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	30	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	31	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	32	15.0	0.0	21.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	33	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	34	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	35	1.0	0.0	9.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	36	7.0	0.0	29.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	37	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	38	6.0	0.0	9.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	39	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	40	15.0	0.0	6.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	41	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	42	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	43	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	44	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	45	36.0	0.0	9.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	46	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	47	34.0	0.0	32.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	48	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	49	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	50	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	51	3.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	52	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	53	16.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	54	16.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	55	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	56	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	57	21.0	0.0	15.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	58	10.0	0.0	11.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	59	7.0	0.0	21.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	60	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	61	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	62	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	63	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	64	4.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	65	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	66	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	67	9.0	0.0	27.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	68	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	69	16.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	70	6.0	0.0	15.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	71	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	72	15.0	0.0	6.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	73	4.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	74	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	75	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	76	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	77	7.0	0.0	14.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	78	14.0	0.0	41.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	79	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	80	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	81	10.0	0.0	5.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	82	55.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	83	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	84	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	85	15.0	0.0	13.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	86	11.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	87	15.0	0.0	13.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	88	2.0	0.0	13.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	89	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	90	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	91	1.0	0.0	14.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	92	15.0	0.0	6.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	93	16.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	94	55.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	95	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	96	6.0	0.0	30.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	97	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	98	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	99	4.0	0.0	24.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	100	10.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	101	3.0	0.0	18.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	102	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	103	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	104	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	105	13.0	0.0	15.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	106	3.0	0.0	25.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	107	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	108	9.0	0.0	36.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	109	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	110	2.0	0.0	19.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	111	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	112	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	113	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	114	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	115	1.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	116	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	117	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	118	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	119	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	120	45.0	0.0	10.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	121	9.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	122	2.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	123	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	124	10.0	0.0	11.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	125	10.0	0.0	5.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	126	9.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	127	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	128	3.0	0.0	25.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	129	1.0	0.0	9.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	130	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	131	6.0	0.0	22.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	132	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	133	10.0	0.0	5.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	134	4.0	0.0	32.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	135	16.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	136	15.0	0.0	6.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	137	18.0	0.0	27.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	138	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	139	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	140	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	141	4.0	0.0	11.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	142	4.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	143	11.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	144	45.0	0.0	10.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	145	3.0	0.0	25.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	146	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	147	1.0	0.0	14.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	148	3.0	0.0	18.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	149	15.0	0.0	6.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	150	12.0	0.0	24.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	151	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	152	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	153	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	154	3.0	0.0	18.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	155	4.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	156	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	157	0.0	0.0	28.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	158	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	159	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	160	6.0	0.0	30.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	161	9.0	0.0	19.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	162	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	163	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	164	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	165	28.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	166	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	167	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	168	36.0	0.0	9.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	169	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	170	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	171	4.0	0.0	32.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	172	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	173	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	174	0.0	0.0	10.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	175	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	176	11.0	0.0	25.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	177	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	178	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	179	13.0	0.0	23.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	180	10.0	0.0	18.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	181	9.0	0.0	19.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	182	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	183	21.0	0.0	24.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	184	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	185	10.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	186	7.0	0.0	14.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	187	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	188	3.0	0.0	18.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	189	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	190	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	191	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	192	4.0	0.0	24.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	193	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	194	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	195	8.0	0.0	28.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	196	8.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	197	6.0	0.0	15.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	198	9.0	0.0	19.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	199	11.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	200	10.0	0.0	11.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	201	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	202	8.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	203	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	204	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	205	5.0	0.0	23.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	206	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	207	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	208	7.0	0.0	14.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	209	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	210	7.0	0.0	14.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	211	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	212	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	213	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	214	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	215	10.0	0.0	11.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	216	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	217	12.0	0.0	16.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	218	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	219	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	220	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	221	15.0	0.0	6.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	222	9.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	223	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	224	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	225	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	226	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	227	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	228	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	229	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	230	12.0	0.0	33.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	231	36.0	0.0	9.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	232	1.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	233	6.0	0.0	22.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	234	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	235	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	236	7.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	237	0.0	0.0	21.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	238	10.0	0.0	35.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	239	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	240	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	241	6.0	0.0	30.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	242	10.0	0.0	5.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	243	10.0	0.0	5.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	244	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	245	6.0	0.0	22.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	246	4.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	247	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	248	4.0	0.0	24.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	249	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	250	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	251	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	252	7.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	253	4.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Seq	254	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	0	45.0	0.0	10.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	1	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	2	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	3	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	4	28.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	5	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	6	15.0	0.0	13.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	7	1.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	8	10.0	0.0	11.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	9	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	10	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	11	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	12	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	13	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	14	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	15	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	16	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	17	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	18	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	19	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	20	10.0	0.0	5.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	21	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	22	16.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	23	36.0	0.0	9.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	24	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	25	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	26	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	27	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	28	3.0	0.0	18.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	29	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	30	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	31	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	32	21.0	0.0	15.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	33	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	34	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	35	1.0	0.0	9.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	36	21.0	0.0	15.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	37	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	38	6.0	0.0	9.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	39	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	40	15.0	0.0	6.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	41	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	42	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	43	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	44	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	45	36.0	0.0	9.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	46	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	47	34.0	0.0	32.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	48	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	49	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	50	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	51	3.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	52	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	53	16.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	54	16.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	55	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	56	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	57	21.0	0.0	15.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	58	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	59	7.0	0.0	21.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	60	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	61	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	62	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	63	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	64	10.0	0.0	11.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	65	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	66	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	67	9.0	0.0	27.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	68	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	69	16.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	70	7.0	0.0	14.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	71	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	72	15.0	0.0	6.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	73	4.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	74	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	75	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	76	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	77	9.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	78	20.0	0.0	35.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	79	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	80	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	81	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	82	55.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	83	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	84	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	85	15.0	0.0	13.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	86	16.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	87	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	88	4.0	0.0	11.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	89	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	90	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	91	3.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	92	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	93	16.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	94	55.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	95	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	96	9.0	0.0	27.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	97	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	98	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	99	9.0	0.0	19.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	100	10.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	101	3.0	0.0	18.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	102	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	103	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	104	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	105	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	106	3.0	0.0	25.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	107	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	108	28.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	109	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	110	6.0	0.0	15.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	111	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	112	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	113	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	114	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	115	1.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	116	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	117	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	118	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	119	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	120	45.0	0.0	10.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	121	9.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	122	2.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	123	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	124	10.0	0.0	11.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	125	10.0	0.0	5.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	126	9.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	127	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	128	6.0	0.0	22.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	129	1.0	0.0	9.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	130	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	131	6.0	0.0	22.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	132	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	133	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	134	4.0	0.0	32.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	135	16.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	136	15.0	0.0	6.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	137	18.0	0.0	27.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	138	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	139	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	140	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	141	4.0	0.0	11.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	142	10.0	0.0	11.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	143	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	144	45.0	0.0	10.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	145	3.0	0.0	25.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	146	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	147	1.0	0.0	14.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	148	3.0	0.0	18.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	149	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	150	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	151	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	152	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	153	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	154	10.0	0.0	11.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	155	7.0	0.0	14.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	156	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	157	0.0	0.0	28.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	158	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	159	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	160	22.0	0.0	14.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	161	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	162	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	163	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	164	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	165	28.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	166	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	167	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	168	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	169	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	170	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	171	4.0	0.0	32.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	172	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	173	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	174	0.0	0.0	10.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	175	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	176	11.0	0.0	25.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	177	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	178	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	179	28.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	180	16.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	181	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	182	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	183	28.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	184	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	185	10.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	186	7.0	0.0	14.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	187	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	188	6.0	0.0	15.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	189	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	190	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	191	7.0	0.0	8.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	192	7.0	0.0	21.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	193	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	194	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	195	8.0	0.0	28.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	196	8.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	197	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	198	9.0	0.0	19.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	199	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	200	15.0	0.0	6.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	201	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	202	8.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	203	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	204	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	205	16.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	206	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	207	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	208	7.0	0.0	14.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	209	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	210	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	211	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	212	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	213	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	214	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	215	11.0	0.0	10.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	216	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	217	12.0	0.0	16.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	218	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	219	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	220	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	221	15.0	0.0	6.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	222	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	223	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	224	6.0	0.0	15.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	225	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	226	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	227	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	228	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	229	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	230	36.0	0.0	9.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	231	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	232	1.0	0.0	20.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	233	6.0	0.0	22.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	234	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	235	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	236	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	237	0.0	0.0	21.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	238	10.0	0.0	35.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	239	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	240	28.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	241	10.0	0.0	26.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	242	10.0	0.0	5.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	243	10.0	0.0	5.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	244	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	245	21.0	0.0	7.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	246	4.0	0.0	17.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	247	21.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	248	16.0	0.0	12.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	249	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	250	36.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	251	45.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	252	15.0	0.0	0.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	253	6.0	0.0	15.0	1.0
+three	Three Kingdoms	OrthoHMM2-Phy	254	28.0	0.0	8.0	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	0	190	148	0	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	1	124	0	372	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	2	53	1	36	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	3	376	116	222	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	4	45	25	5	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	5	119	84	34	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	6	63	65	0	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	7	3	14	5	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	8	54	122	98	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	9	18	13	12	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	10	376	563	105	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	11	166	101	21	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	12	398	58	127	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	13	52	0	11	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	14	621	130	108	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	15	31	32	0	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	16	103	224	11	1.0
+qfo	SwissTrees	OrthoHMM2-Seq	17	330	12	27	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	0	190	0	0	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	1	124	0	372	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	2	53	0	36	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	3	392	0	206	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	4	34	4	16	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	5	125	0	28	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	6	63	0	0	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	7	3	0	5	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	8	48	0	104	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	9	18	0	12	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	10	417	0	64	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	11	166	0	21	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	12	428	0	97	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	13	43	0	20	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	14	685	0	44	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	15	31	0	0	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	16	112	0	2	1.0
+qfo	SwissTrees	OrthoHMM2-Phy	17	330	0	27	1.0

@@ -1,0 +1,2 @@
+run	dataset	job	status	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R697	6 designs 24 arms	local	0	0.41	0.24	29184	ea1650d8e0371d717f58a545d80e25a5f14079050c37384b1e470ddaa3996ac7
