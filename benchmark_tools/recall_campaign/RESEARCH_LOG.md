@@ -12650,3 +12650,37 @@ tests including the additional R828 checks passed before jobs.
     python raw_rerun.py R827-D
     python raw_universe.py R828-qfo
     python other_reports.py R828 labels --datasets qfo
+
+2026-12-27 14:05 UTC. R792 and R793. All 68 attempts complete,
+including 4 intact controls and 64 new interventions. R793: 256
+score rows, 128 transitions, 64 tree records, 512 channel records.
+Shared 48 on input size 50, recovery arm, Phy: 100,263 added
+true, 163 added false, 391 lost true, zero removed false; 387 of
+the lost positives from 73265302, the other 4 from 73265307. For
+Seq, 85,740 added true, 161,966 added false, no lost pairs. No
+guide clade differences. This count is summed, unlike the
+preregistered per-history analysis in R794, which awaits complete
+R706 readbacks and R790. The large-copy switch is diagnostic and
+cannot be adopted as a result of these observations. R705 p6 done.
+
+    python other_reports.py R792 attempts --datasets p0 p1 p2 p3 p4 p5 p6 p7
+    python other_reports.py R793 scores changes channels trees --datasets p0 p1 p2 p3 p4 p5 p6 p7
+
+R827/829 complete: 40 products (16 OrthoHMM2, 24 external),
+all 64 scores match TP, FP, FN exactly. Max absolute discrepancy
+2.22045e-16 vs original full raw scoring, 4.30384e-12 vs historical
+external rates. All 4,116 unit vectors including weight identical,
+R668/R694b. R830 local isolated ZIP started. No reduction in gates.
+46 focused tests including packet and report passed.
+
+    python other_reports.py R827 scores --datasets ob three ygob qfo
+    python -c 'import raw_compare; raw_compare.run()'
+
+R830. Isolated execution, 65.63 wall seconds, 63.31 CPU seconds.
+301 files plus SHA256SUMS, orthohmm2-evidence-direct.zip SHA256
+a2e29984238c0a85cd2025560863b19481e1489350d30312330e4447ba7dca77.
+All individual hashes verified, portable replay succeeded including
+R829 and 13 report tables with no archive and no project PYTHONPATH.
+This ZIP contains enough to check the R827 readbacks and direct
+reader instructions. Real inputs are required to regenerate them.
+It supersedes R778 for use until the next complete packet.

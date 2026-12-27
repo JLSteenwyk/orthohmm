@@ -1,0 +1,65 @@
+study	configuration	arm	endpoint	prediction	raw_equal	verified_units	rate_discrepancy	archived_discrepancy
+ob	Broccoli	external	OrthoBench	ec8fcc8b3f04822b34b6469fb7feaabe3144b7752b6053e4947a2418f19e07fc	True	70	2.220446049250313e-16	1.1102230246251565e-16
+qfo	Broccoli	external	SwissTrees	f7bc82b0036ae0186118a5e636e2302f98fa1cdfd2d0ffd2a80a14907627095d	True	18	0.0	0.0
+three	Broccoli	external	Three Kingdoms	a9135fa16c2fba0b56d41d40850e5b14c00ab1b05aa762a89fbf798c6172fa9e	True	255	0.0	0.0
+qfo	Broccoli	external	TreeFam-A	f7bc82b0036ae0186118a5e636e2302f98fa1cdfd2d0ffd2a80a14907627095d	True	0	0.0	0.0
+qfo	Broccoli	external	VGNC	f7bc82b0036ae0186118a5e636e2302f98fa1cdfd2d0ffd2a80a14907627095d	True	0	0.0	0.0
+ob	FastOMA	external	OrthoBench	7599b5aac0c871be6114e2f845b19c18f736839a655a1aa535a19539918f1dbd	True	70	2.7755575615628914e-17	3.951450278094626e-12
+qfo	FastOMA	external	SwissTrees	6bde54cc4a0294103b33f6882b911fb7d8a49a38dcf1c592eb85590f6d41ffb2	True	18	0.0	0.0
+three	FastOMA	external	Three Kingdoms	3a8b30791c01b847244dfb86e86bebaec97731275d8bbfbf7517902758adf7ef	True	255	1.1102230246251565e-16	1.1102230246251565e-16
+qfo	FastOMA	external	TreeFam-A	6bde54cc4a0294103b33f6882b911fb7d8a49a38dcf1c592eb85590f6d41ffb2	True	0	0.0	0.0
+qfo	FastOMA	external	VGNC	6bde54cc4a0294103b33f6882b911fb7d8a49a38dcf1c592eb85590f6d41ffb2	True	0	0.0	0.0
+ob	Hieranoid 2	external	OrthoBench	dcdbad826ea41ad186e6c1782759c7a9173a6f1fa0ff1053ba9e98718280e79f	True	70	2.220446049250313e-16	1.1102230246251565e-16
+qfo	Hieranoid 2	external	SwissTrees	5613596f729f16bebd27f937fc81f0c705c6ad0967692d471a463c543cb7d7b1	True	18	0.0	0.0
+three	Hieranoid 2	external	Three Kingdoms	75b1f7f3bfd6250d777b346bb3170fe9ffe71576c06ce6224f9f117a9c6a7776	True	255	0.0	0.0
+qfo	Hieranoid 2	external	TreeFam-A	5613596f729f16bebd27f937fc81f0c705c6ad0967692d471a463c543cb7d7b1	True	0	0.0	0.0
+qfo	Hieranoid 2	external	VGNC	5613596f729f16bebd27f937fc81f0c705c6ad0967692d471a463c543cb7d7b1	True	0	0.0	0.0
+ob	OrthoFinder-Phy	external	OrthoBench	e0bf8d21b7ddc4494f0df1224dc2cd57d964cb92507eb40bd1f058cbc6f47af7	True	70	0.0	0.0
+qfo	OrthoFinder-Phy	external	SwissTrees	a802e0f10930b4b2c14699ee06ba14ae7187434b47c281718cc4e4ae3cd1f13c	True	18	0.0	0.0
+three	OrthoFinder-Phy	external	Three Kingdoms	cb730780d6577d446f7f30e155baa2d1800087cbafa54e128d4f52967010f9c4	True	255	1.1102230246251565e-16	1.1102230246251565e-16
+qfo	OrthoFinder-Phy	external	TreeFam-A	a802e0f10930b4b2c14699ee06ba14ae7187434b47c281718cc4e4ae3cd1f13c	True	0	0.0	0.0
+qfo	OrthoFinder-Phy	external	VGNC	a802e0f10930b4b2c14699ee06ba14ae7187434b47c281718cc4e4ae3cd1f13c	True	0	0.0	0.0
+ob	OrthoFinder-Seq	external	OrthoBench	15fecab99b19751e5bba47ccc53fd7eed16480b16f087f8d8b133e4a7696c182	True	70	1.1102230246251565e-16	3.889277788715617e-12
+qfo	OrthoFinder-Seq	external	SwissTrees	6615bb0aa91a403a23af086b9f361d1dca2c5ce8283256ad4ccaff6f17f79901	True	18	0.0	0.0
+three	OrthoFinder-Seq	external	Three Kingdoms	e94fb298e8fa7807f5c98038dd55f147d1fdb7fa5491592641049d5fd1988d50	True	255	0.0	0.0
+qfo	OrthoFinder-Seq	external	TreeFam-A	6615bb0aa91a403a23af086b9f361d1dca2c5ce8283256ad4ccaff6f17f79901	True	0	0.0	0.0
+qfo	OrthoFinder-Seq	external	VGNC	6615bb0aa91a403a23af086b9f361d1dca2c5ce8283256ad4ccaff6f17f79901	True	0	0.0	0.0
+ob	OrthoHMM2-Phy	control	OrthoBench	b33e1539e5e62808ffdd8e74b8fc105b3a212e92936a9cb74a245539950a2cf0	True	70	0.0	NA
+qfo	OrthoHMM2-Phy	control	SwissTrees	83ff64afcc8ee292ad6bddb7b2e25903d9dfcec7d9475f1d7651dfcf6c4893e7	True	18	0.0	NA
+three	OrthoHMM2-Phy	control	Three Kingdoms	e92bbf4844f8b6ee5adc6fd6a5f221c621a19ffcc1f4597be8ba032b5ec213fc	True	255	0.0	NA
+qfo	OrthoHMM2-Phy	control	TreeFam-A	83ff64afcc8ee292ad6bddb7b2e25903d9dfcec7d9475f1d7651dfcf6c4893e7	True	0	0.0	NA
+qfo	OrthoHMM2-Phy	control	VGNC	83ff64afcc8ee292ad6bddb7b2e25903d9dfcec7d9475f1d7651dfcf6c4893e7	True	0	0.0	NA
+ygob	OrthoHMM2-Phy	control	YGOB	ce47dbd348ac8e77a1e0d136a55c47dbe19aaa3d305b7a49c1491327422bc7e4	True	0	0.0	NA
+ob	OrthoHMM2-Phy	recovery	OrthoBench	57d20f6b76f92c1da9434a5f8c791fcbb547b80649d01f1606281e9f91f61c7e	True	70	1.1102230246251565e-16	NA
+qfo	OrthoHMM2-Phy	recovery	SwissTrees	2ff90dee93e1f19083812da1fd6519ddc874abb1a109f7547468978d92ececf7	True	18	0.0	NA
+three	OrthoHMM2-Phy	recovery	Three Kingdoms	47c06d619f83eaa6c64426bcf511b8ff805630e23b30e7bc31f6abc58e7f6f2d	True	255	0.0	NA
+qfo	OrthoHMM2-Phy	recovery	TreeFam-A	2ff90dee93e1f19083812da1fd6519ddc874abb1a109f7547468978d92ececf7	True	0	0.0	NA
+qfo	OrthoHMM2-Phy	recovery	VGNC	2ff90dee93e1f19083812da1fd6519ddc874abb1a109f7547468978d92ececf7	True	0	0.0	NA
+ygob	OrthoHMM2-Phy	recovery	YGOB	0c40cd8f6c0058405cfb9d0c314d8583455ccb10e46c6e54c661a0bf21f930d7	True	0	1.1102230246251565e-16	NA
+ob	OrthoHMM2-Seq	control	OrthoBench	6e45166cde26bcf17585c208f385b4a8ab5b2460a642f1ce2e5e619cd465e5d5	True	70	1.1102230246251565e-16	NA
+qfo	OrthoHMM2-Seq	control	SwissTrees	44485229fddbe51830f4bfae723d97a78f3faad340fd96e65e38cd2dac7fe331	True	18	0.0	NA
+three	OrthoHMM2-Seq	control	Three Kingdoms	28ba45202afc7f51e719d59405674023c9b284a2d5ea18575b03c7b949e13db1	True	255	1.1102230246251565e-16	NA
+qfo	OrthoHMM2-Seq	control	TreeFam-A	44485229fddbe51830f4bfae723d97a78f3faad340fd96e65e38cd2dac7fe331	True	0	0.0	NA
+qfo	OrthoHMM2-Seq	control	VGNC	44485229fddbe51830f4bfae723d97a78f3faad340fd96e65e38cd2dac7fe331	True	0	0.0	NA
+ygob	OrthoHMM2-Seq	control	YGOB	e98fd8f93e54f0c01d3fe77dc7837f99a5f84f95d4ecfa63622eb2a7ed973d59	True	0	0.0	NA
+ob	OrthoHMM2-Seq	recovery	OrthoBench	fd7272c6021f884899c32e54c3a1b6dfd2aa1f8d6e7b59c77a4cf8c8364916df	True	70	1.1102230246251565e-16	NA
+qfo	OrthoHMM2-Seq	recovery	SwissTrees	4773ae416886e687b56d583e493f18350bb583e5ada095d5e1bb24df96dfd0df	True	18	0.0	NA
+three	OrthoHMM2-Seq	recovery	Three Kingdoms	350398f45ddc2b15a62d6796f74b49f441370c4dc383e38ea82cc3ab2a1d06c8	True	255	0.0	NA
+qfo	OrthoHMM2-Seq	recovery	TreeFam-A	4773ae416886e687b56d583e493f18350bb583e5ada095d5e1bb24df96dfd0df	True	0	0.0	NA
+qfo	OrthoHMM2-Seq	recovery	VGNC	4773ae416886e687b56d583e493f18350bb583e5ada095d5e1bb24df96dfd0df	True	0	0.0	NA
+ygob	OrthoHMM2-Seq	recovery	YGOB	bfe9e1b530bf6cbf6199ff26c9e48b006d3cf8bd6b1f3e15b5a19f4a58f32d1e	True	0	0.0	NA
+ob	OrthoMCL	external	OrthoBench	1add0db6640e0451184975b5cbdf085ff404bbf24dadb66402921cd4dfd8a227	True	70	0.0	2.745581539898012e-12
+qfo	OrthoMCL	external	SwissTrees	e4f055071a858271451a25686d889c6758f3cf58a9ef4a8438004e9c2e865bec	True	18	0.0	0.0
+three	OrthoMCL	external	Three Kingdoms	e2edb47e56844adcc16f196b530e15c9ca872cbc2fe9b018d8a64b2ddc47b7d8	True	255	0.0	0.0
+qfo	OrthoMCL	external	TreeFam-A	e4f055071a858271451a25686d889c6758f3cf58a9ef4a8438004e9c2e865bec	True	0	0.0	0.0
+qfo	OrthoMCL	external	VGNC	e4f055071a858271451a25686d889c6758f3cf58a9ef4a8438004e9c2e865bec	True	0	0.0	0.0
+ob	ProteinOrtho	external	OrthoBench	9d781abec4923b9b324f4ee6325ff222e34f9c4954155295fa928e22deecde2a	True	70	5.551115123125783e-17	2.4887869543022134e-12
+qfo	ProteinOrtho	external	SwissTrees	f37e39f0739c4900b63be473b8ef2fa33470c7712a5bff50aa5b6835da023a53	True	18	0.0	0.0
+three	ProteinOrtho	external	Three Kingdoms	4069a10ce5f302c17a915cc7d2bff8c97b6fc801e314b4743eb34d2b7d3d50b0	True	255	0.0	0.0
+qfo	ProteinOrtho	external	TreeFam-A	f37e39f0739c4900b63be473b8ef2fa33470c7712a5bff50aa5b6835da023a53	True	0	0.0	0.0
+qfo	ProteinOrtho	external	VGNC	f37e39f0739c4900b63be473b8ef2fa33470c7712a5bff50aa5b6835da023a53	True	0	0.0	0.0
+ob	SonicParanoid	external	OrthoBench	6928198465c6440e40ada9a94efd5df6113a6d83c544355b55118194427684a9	True	70	1.1102230246251565e-16	4.3038350661106506e-12
+qfo	SonicParanoid	external	SwissTrees	8b2a20f53bd8c28dda9a123fac374dafea9bd3d6b556c29a4e3916a7008052e5	True	18	0.0	0.0
+three	SonicParanoid	external	Three Kingdoms	c966c07437aa190439fd7885daf40ec152d9b61e50db3a7de904bbac26c28f5a	True	255	0.0	0.0
+qfo	SonicParanoid	external	TreeFam-A	8b2a20f53bd8c28dda9a123fac374dafea9bd3d6b556c29a4e3916a7008052e5	True	0	0.0	0.0
+qfo	SonicParanoid	external	VGNC	8b2a20f53bd8c28dda9a123fac374dafea9bd3d6b556c29a4e3916a7008052e5	True	0	0.0	0.0

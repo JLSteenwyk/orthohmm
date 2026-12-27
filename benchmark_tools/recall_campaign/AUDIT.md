@@ -16,6 +16,17 @@ Look in `benchmark_tools/recall_campaign/`:
   The audit regenerates its summary tables in memory and checks
   the rendered cells. REPRODUCE.md covers full-scale analyses; its
   references to the research branch extend beyond this packet.
+- **Can the labels be checked independently?** R826-R829 identify
+  the input reference files, raw readbacks and comparisons.
+  The audit checks the 64 logged results and all 4,116 eligible
+  family count vectors, including 70 OrthoBench, 18 SwissTrees
+  and 255 BUSCO units in each of 12 configurations. The additional
+  four YGOB rows are aggregate checks. R828 tests the identity of
+  official QfO reference relationships, not just their counts.
+  This packet can verify the arithmetic of these reports without
+  raw data. To run the direct score reader on matched prediction
+  files and references, follow REPRODUCE.md section 5. Reference,
+  input and prediction files are not included.
 - **Which method?** R138 (commit 967f2b39) adds the optional
   `--family_recovery` stage to Seq or Phy, with no change of defaults.
   Compare the complete recovery and control panels. The earlier

@@ -742,6 +742,20 @@ Run the [portable audit](AUDIT.md), then consult
 [REPRODUCE.md](REPRODUCE.md) for exact revisions, installation,
 inputs, fresh commands and the regenerated simulation example.
 Run `python -B report_cards.py` here to verify these numeric tables.
+An isolated reader independently rescored the 12 arms (ten entries
+in the comparison plus the two controls) on the five endpoints
+and the four OrthoHMM2 arms on YGOB. It read reference files
+directly, not labels inferred from earlier assessment outputs.
+[R828](R828_labels.tsv) checked 23,934 VGNC positive pairs and
+90,085 signed tree relationships against archived official labels.
+[R827](R827_scores.tsv) and [R829](R829_check.tsv) agree with the
+prior counts in all 64 rows, including 4,116 family-level count
+and weight records for OrthoBench, SwissTrees and Three Kingdoms.
+The largest rate difference from the earlier raw readback was
+2.23e-16 or less, and from the historical external comparator
+table less than 4.31e-12. These are scoring checks on unchanged
+predictions, not an independent replication of model fitting.
+
 R725 regenerated all 80 cases with a clean installation. A separate
 installation of the application with the stock Leiden extension
 matched the eight frozen outputs in [R726](R726_replay.tsv).

@@ -142,3 +142,11 @@ R811b binding addendum COPY_RECOVERY_ROOTS.md. Separate root
     all finish. Keep raw_* and direct_* readers and R826_sources
     unchanged until all readers pass. Finish raw_compare.py (R829)
     and isolated ZIP replay R830. Do not distribute raw input files.
+18. R792 and R793 collected; R794 requires R706/R790 all 8.
+    R827 and R829 verified all 64 rows and 4116 family vectors.
+    R830 compact ZIP in progress. R805 waits for all official arms;
+    R802 nextflow active (final FAS job at 14:04).
+
+R830 verified, SHA256 in log. R792 and R793 all complete.
+R705 p7 active 110048. R798, R802, R743, R809, R782 and R541C
+continue; verify receipts. Next packet R754 after R752 and R794.

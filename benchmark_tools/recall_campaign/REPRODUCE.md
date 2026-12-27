@@ -218,3 +218,65 @@ in both analyses. They are not a measure of the root HOGs or a
 substitute for native pairs. Repeatability of the original outputs
 should not be presumed, particularly for full OrthoFinder. These
 are stress tests at four cores, not part of the timing comparison.
+
+## 5. Recalculate empirical scores from matched predictions
+
+This is an optional check with real files, separate from the small
+table-only audit. From this directory in the checkout or in the
+extracted packet, use CPython 3.10.13 and NumPy 2.2.6. No application
+installation or campaign environment is required. R826_sources.tsv
+identifies each reference file by relative path, size and SHA-256.
+Provide the appropriate reference directory for **one** study:
+
+| Study | Input reference directory |
+| --- | --- |
+| ob | Open_Orthobench `BENCHMARKS/RefOGs`, with all 70 families and 11 low-certainty files |
+| qfo | QfO webservice `reference_data/2020`, with mapping.json.gz, vgnc-orthologs.txt.gz and both ReconciledTrees files |
+| three | Three Kingdoms BUSCO directory containing reference_orthogroups.txt |
+| ygob | YGOB validation directory containing reference_groups.json |
+
+For OrthoHMM2, set `INPUT` to the corresponding R696 FASTA directory,
+`REF` to its reference directory and `RUN` to the run with the output
+to check. For example, to verify the recovery Phy score on QfO:
+
+```sh
+python -B raw_score.py qfo OrthoHMM2-Phy recovery "$INPUT" "$REF" "$RUN/out"
+```
+
+Use `OrthoHMM2-Seq` for Seq and `control` for the same mode without
+recovery. Do not use the nested ob4 or ob8 timing subsets here.
+Use the exact matched comparator file (`PRED`) identified by study
+and configuration in R667_inventory.tsv. For example:
+
+```sh
+python -B raw_score.py qfo OrthoFinder-Phy external "$INPUT" "$REF" "$PRED"
+python -B raw_score.py qfo 'Hieranoid 2' external "$INPUT" "$REF" "$PRED_HIERANOID"
+```
+
+For QfO, these comparator files are the two-column **mapped pair
+submissions**, not the tool's group file or the assessment output.
+For Three Kingdoms and OrthoBench, use the indicated group file
+and keep any naturally overlapping groups. The four YGOB checks
+apply to OrthoHMM2 only. QfO verification ingests the full pair
+inventories, including the 2.53 GB OrthoFinder-Seq file; use up to
+16 GiB of RAM for that check. Do not submit private files anywhere.
+
+Read the JSON result on standard output. The reader verifies input,
+reference and **scored prediction file** hashes, not the whole
+execution. Use the separate product checker above for the latter.
+The R827 reader uses only the four scripts raw_score.py,
+direct_groups.py, direct_qfo.py and standalone_check.py plus the
+R667, R696 and R826 inventory tables. No predicted labels or TP/FP
+columns from a previous scorer supply the reference data. The reader
+checks exact files, not new predictions with different digests.
+New output must be scored separately; do not replace the manifests.
+
+The QfO reader parses the archived S and D relations directly from
+the 2020 Darwin tables; it does not rerun tree reconciliation.
+Within-species positives remain in denominators and only
+cross-species calls are eligible. The VGNC calculation keeps the
+ordered last label per protein and requires reciprocal occurrence of
+the two symbols in the two species to penalize a cross-label call.
+The reader is independent of the official QfO software; it does not
+replace that software or constitute a new submission. It does not
+calculate GO, EC or FAS scores. These are not F1 benchmarks.

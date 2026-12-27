@@ -45,6 +45,7 @@ import expansion_policy
 import expansion_intervals
 import expansion_marker_support
 import guide_balance
+import raw_compare
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -378,6 +379,7 @@ def run():
         (expansion_marker_support,("R761_support","R761_splits")),
         (guide_balance,("R763_balance",)),
         (expansion_intervals,("R759_intervals",)),
+        (raw_compare,("R829_check",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))
