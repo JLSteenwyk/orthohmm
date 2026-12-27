@@ -9001,3 +9001,91 @@ research tests passed on frozen01. No public or manuscript edits.
     python other_reports.py R580 cases --datasets p0 p1 p2 p3
     python other_reports.py R581 verified intervals decision --datasets dev
     python other_reports.py R582 blocks estimate
+
+### 00:28 UTC. R557b and R583; R584..589 before scoring
+
+R557b 109102/3 all 485 QfO and 25 OB complementary tree jobs
+finished (33,624.33 QfO CPU seconds). R558 checking all decisions.
+R583 109168 (influence_errors.py R583-audit). The 878 errors are
+the SAME pairs in R472 and R580 cheap. All 941 R580 rank1 errors
+are in the 1,397 cheap errors. All 1,397 are within-locus; in 40
+taxa ordinary the pure error join (8 x 52 genes) adds 416 FP,
+and the other (22 x 24) 66 TP/462 FP. Every active R580 join also
+contains a multicopy taxon including all 20,147 TP in cheap; a
+blanket one-copy filter is not meaningful transfer. Mechanism:
+disjoint taxon sets do not certify post-speciation duplication.
+Agreement of methods is not independent evidence.
+
+R584. Test a graph certificate of recent duplication. If all
+copies in a taxon are true co-orthologs of external partners,
+their coalescence should be shallower than that split. Try a
+maximin path inside each source at the cross-affinity boundary,
+not one preferred anchor (cf R023/R059) and not crossing quartets
+(R262). HMM similarity is not a molecular clock: treat this proxy
+as falsifiable, not as proof. Keep full original membership and
+calls and only admit entire proposed unions. No thresholds from
+R583. No new searches, use primary and targeted hits. Check IDs,
+cached controls and all score deltas. Each proposed whole union
+must have external evidence incident to each source. Require every
+same-taxon set to be internally connected with positive similarity
+at least the larger incident external maximum (local gene or
+global source); direct edges within same taxon or paths via other
+taxa of the source, with min or max of directional scores (absent
+is zero), crossed with requiring or not requiring each repeated
+species to have at least one outside affinity. Include unguarded
+and one-copy controls. Apply to full.only, drop.only, both.only
+R576 targeted, no relaxed eligibility. Exact priority ties pass.
+Total 54 policies incl controls per mode R585 Seq, R586 Phy.
+Verify the unguarded identities vs R577/8. R169 gates; nominate
+at most one new certificate per mode: best passing mean, then
+greatest primary mean, then lexical. No picking a second option.
+R587 check locked choices on exposed R034/R102. R588 if Seq
+passes, use the same R580 exposed stress protocol plus exact
+R581 guards as known-error checks only. If Phy passes reserve a
+new multi-taxon paired challenge before testing transfer.
+R589 independent verification only after all prior gates pass;
+hold out seeds 73261501..10, 73261601..05 as before. Do not
+modify R138 or R540. Estimated <0.5 GiB extra on 429 GiB free.
+
+### 00:40 UTC. Tree families, marginal projections, R584-588, next hypothesis
+
+R558 109104..6: paired replay on all 49/23/509 regions (OB, Three,
+QfO). Actual QfO 42,334.52 summed family s vs 42,532.67 pilot
+projection, GNU time 35,598.55 CPU s. R559 109107..9: 8/42 pass,
+best .82437451. R564b 474/581 resolved, R567b 35 more collapsed.
+R565 109116..18 and R568 109125..7 combined .5 ceilings
++.00560332 and +.00760339; R568 adds scored opportunity on OB
+and Three, not the QfO labels. Thus R566 and R569 triggered.
+R566 109179..81 and R569 109182..4: both 2/40 meet point gates;
+best .82419139 and .82436323, below .002. Unrestricted winners
+.82624521/.82742428 lose P on OB/VGNC/TreeFam-A. The marginal
+weights are discrete support, not calibrated posterior confidence.
+No default, no port.
+
+R584 109169..171: 7 tests incl independent scipy connected
+components for random score ties and intermediate reachability,
+native/fallback match. 33.72 CPU s QfO incl setup. R585 109172..4:
+36/54 meet point gates, 12 substantial incl controls. R586
+109175..7 0/54 Phy. All controls exact. Top eligible noncontrol
+Seq drop.local.path.either.any .7540381157, +.0028154316. R587
+109178: 715TP, 0 FP (17/105 active) including exposed training
+and validation. R588 109185 fresh enumeration vs fixed challenge:
+no effect on additions in ANY stratum compared to R580 cheap;
+all 878 erroneous pairs remain in 40 ordinary. R588_decision reject.
+Do not try next-best guard on these histories. R589 not triggered.
+
+    python influence_errors.py R583-audit
+    python copy_coalescence.py D R584-D
+    python screen_coalescence.py D R585-D seq
+    python screen_coalescence.py D R586-D phy
+    python -c "from followup import report; report('R585',['ob','three','qfo'],'seq')"
+    python followup.py R586
+    python simulate_coalescence.py R587-dev
+    python transfer_coalescence.py R588-dev
+    python screen_margins.py D R566-D R565
+    python screen_margins.py D R569-D R568
+
+Use frozen01; D=ob,three,qfo. Collect as in other_reports.py:
+R583 joins paired --datasets audit; R584 census; R587 cases strata
+and R588 decision cases intervals --datasets dev. All research
+screens remain exploratory. Preserve the control and all failures.

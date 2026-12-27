@@ -1,0 +1,4 @@
+dataset	domain	total	unresolved	contracted	mixed	different	other	genes	compressed	added	final
+ob	giant	49	23	21	2	0	0	4526	157	25269	47094
+three	giant	23	13	13	0	0	0	2523	114	8253	10265
+qfo	giant	509	71	1	70	0	0	14200	2	373	309928

@@ -1,0 +1,15 @@
+dataset	mode	stage	condition	policy	cases	active	added_tp	added_fp	marginal	declines	passed	worst_f1	d_precision	d_recall	d_f1
+dev	seq	dev	baseline	drop.local.path.either.any	10	1	24	0	1.0	0	True	0.0	7.838571948202145e-05	0.000793126239259745	0.0004012620347733309
+dev	seq	dev	divergent	drop.local.path.either.any	10	2	56	0	1.0	0	True	0.0	3.542875515419874e-05	0.001948677539445076	0.00108617362835981
+dev	seq	dev	divergent_turnover	drop.local.path.either.any	10	6	332	0	1.0	0	True	0.0	0.0016111349209858127	0.010464306821777231	0.008249668640687768
+dev	seq	dev	missing20	drop.local.path.either.any	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	dev	taxon_count_control	drop.local.path.either.any	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	dev	turnover	drop.local.path.either.any	10	1	44	0	1.0	0	True	0.0	0.0002976995533385485	0.0012018574160065575	0.0005728487031324226
+dev	seq	dev	uneven_taxa	drop.local.path.either.any	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	baseline	drop.local.path.either.any	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	divergent	drop.local.path.either.any	5	2	24	0	1.0	0	True	0.0	0.00011388033215675719	0.0016926113566644973	0.0017525707750053355
+dev	seq	validation	divergent_turnover	drop.local.path.either.any	5	4	215	0	1.0	0	True	0.0	0.001537032745448963	0.01311070517452484	0.010059912841892005
+dev	seq	validation	missing20	drop.local.path.either.any	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	taxon_count_control	drop.local.path.either.any	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	turnover	drop.local.path.either.any	5	1	20	0	1.0	0	True	0.0	0.0002073882650096781	0.001354096140826	0.0006933799745509006
+dev	seq	validation	uneven_taxa	drop.local.path.either.any	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0

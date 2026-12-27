@@ -438,3 +438,9 @@ for both including the cheap one (+909 TP, +878 FP, dP -.0001643).
 R582 suggests substantial extra ranking cost for rank-one (+31-56%
 CPU) even if single-top evidence had passed. No re-selection on
 these failures, no use of final evaluation panels.
+
+R559, R566, R569. Giant-context trees and two all-root event
+screens do not reach dMean .002 at protected points; weights
+alone worsen precision. R586 no Phy pass. R585 nominated
+drop.local.path.either.any Seq through R587, R588 rejected:
+no incremental protection at 40 taxa ordinary turnover. No R589.

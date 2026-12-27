@@ -1,0 +1,5 @@
+dataset	stratum	families	represented	genes	largest	sum_wall_s	weighted_wall_s
+ob	small	25	25	3863	200	323.9541020076722	323.9541020076722
+ob	large	0	0	0	0	0	0
+qfo	small	485	485	85009	200	40311.8511196496	40311.8511196496
+qfo	large	0	0	0	0	0	0

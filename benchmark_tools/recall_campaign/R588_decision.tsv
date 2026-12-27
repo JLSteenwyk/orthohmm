@@ -1,0 +1,2 @@
+dataset	rule	active24	active40	passed	advance
+dev	drop.local.path.either.any	10	10	3	False

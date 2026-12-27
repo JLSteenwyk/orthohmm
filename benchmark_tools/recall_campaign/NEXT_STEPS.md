@@ -6,13 +6,13 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 00:23 UTC
+Updated 2026-12-27 00:41 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
   tuning sets. R273b matched comparison, R330 paired OrthoFinder.
   Hold publication updates for final independent validation.
-- R179 AB audited 24/36; C 8/12 finished; C09 active; active 108103..114; audit 108115.
+- R179 AB audited 24/36; C 9/12 finished; C10 active; active 108103..114; audit 108115.
   Do not duplicate. Use timing_statistics.py ABC once verified.
 - R338 failed R355. R379 passed R384 on 92/120, but
   R385 YGOB dP -.000185485. Reject. R399b 167/168 direct.
@@ -68,15 +68,8 @@ Updated 2026-12-27 00:23 UTC
   Compare scientific products only, NOT additional timing replicates.
   Do not modify R138. R523 verified, R524a/b complete 108975..980, R525 complete.
   R543..R544p verified. R544c OB 109051 QfO 109055 Three 109058.
-  R545 109059..61 R546 109062..64 afterok automatically.
-  R547..552 complete. R552 no advance. R553/554 prospective
-  in log 23:00, use verified R545 for each dataset only.
-- R526..529 complete. R529 rejected. R553 OB Three done 109075/6,
-  qfo 109077 after R545; collect capacity before deciding R554.
-  R555/556 verified. R557a/p verified; R557b 109102 QfO
-  active, R558/9 QfO afterok others done. R516c, R560b..562
-  verified. R530..531 full module audit
-  verified; keep all. R169+ gates and no tuning on holdouts.
+  R545..569 verified. R546/554/559/566/569 rejected. R560b and
+  R562 establish fixed-candidate limits. R530..531 attribution.
 - R532..535b gap signals insufficient. R536 recorded log statuses
   1269 success, 10 explicitly failed through 109013. 758 tests.
 - c2672a68 exact startup patch verified R326/7, no change to frozen
@@ -84,13 +77,10 @@ Updated 2026-12-27 00:23 UTC
   check pushed revisions. Finish complete trade-off reports and
   publication bundle separately in research, never in application.
 
-- R545/6 R553/4 collected; both below .002. R564a and R567a
-  verified. R557b QfO active; R558/9 R564b R565 R567b R568
-  after automatic. Collect all on completion. R566/569 if ceiling
-  passes (see 23:47 entry). No tests on held-out labels.
-- R570b..582 verified. Both Seq nominations failed R581. R583
-  identify shared errors vs R472. No re-selection on R581.
-- 783 tests passed frozen01. Finalize tradeoffs/observed_limits
+- Through R588 verified. R574/578/586 Phy no point pass; R581/588
+  Seq failed. R583 878 FP identical pairs, not different loci.
+  No R589. Next: R590 cograph insertion, not old R552 single edits.
+- 798 tests passed frozen01. Finalize tradeoffs/observed_limits
   and status_audit after remaining experiments, itemize frozen vs
   release replay. Report and reproduction guide, then publication
   only after final independent validation. Check remote CI.
