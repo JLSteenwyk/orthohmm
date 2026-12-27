@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 09:35 UTC
+Updated 2026-12-27 09:48 UTC
 
 - Science locked. R138 967f2b39 (R134-supported) opt-in only.
   Do not tune on R137, R149..152, R158, R466/487, R510 or later
@@ -105,3 +105,9 @@ Updated 2026-12-27 09:35 UTC
 - R745/R746 passed, audited both sets of test counts as well as
   10 report tables in 222-file isolated packet. Do not replace
   R138 with release01 in the timing or biological study.
+- R747a independent QfO pair conversion (R155) passed. Job 110466
+  R747b repeat R666 after 109704; other_reports R747b pairs
+  --datasets qfo then expansion_receipt.run() as R747 which also
+  emits R666_jobs.tsv. R748 expansion_summary.run() after this
+  and global collection R660,662..665. R749 export audit. R747
+  and R748 are readbacks, not replacements for any inference.

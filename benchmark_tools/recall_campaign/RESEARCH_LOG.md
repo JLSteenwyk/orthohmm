@@ -11699,3 +11699,72 @@ recovery modules. Two unit skips were the CUDA and archive-only
 cases, latter checked separately (R539). R746 222-file audit:
 0c08b493d2a6188f532c16f338c1f266a11521fd84f81f8b58cde99e5690bb66.
 All 1,174 research tests passed (four warnings).
+
+### 09:38 UTC. Close R659..666 against full-precision evidence
+
+The QfO original-candidate job is still running. R747 will rehash
+the R666 official assessment against a historical positive control
+(R155/R175), and bind each native F1, precision and recall plus
+retained pair count to the R662 original branch, not the expanded
+or recovery branch. The official input key-array hash is not the
+hash of the text file. Verify each separately. Re-read existing
+assessments; do not generate additional Nextflow work. R748 will
+cross-check every productive and experimental cell against the
+actual trees, receipts, software mode, four combinations of guide
+and family input and the 6 requested primary and transfer labels.
+Retain paired bounds where estimable (none for VGNC, TreeFam-A).
+R749: add independent portable checks. Existing datasets only.
+No new estimation choices, no selection; cost is dominated by
+R660 and R666, already submitted. New scratch <10 MiB.
+
+### 09:40 UTC. Additional R747 pair conversion check
+
+Preflight of the historical anchor: the first offline console lacked
+the archive as expected; in the research environment corrected a
+draft comparison of R175_identity.scoring_sha256 to the receipt,
+not the scoring table. The assessment receipt itself is linked
+from R175_scores.assessment instead. All historical score checks
+passed (705 identities, seven references, 18 SwissTrees). No
+rerun or change of QfO predictions. R747a/b additionally regenerate
+the unordered pairs from native IDs and from the submitted accession
+files with an independent reader (no inference), bind to packed
+int64 hashes and verify against R155 and R666 respectively before
+collecting the assessment. Slurm 1 core 4 GiB, outputs ~5 KiB
+each. Free 307 GiB. Release and timing studies unaffected.
+
+### 09:47 UTC. R747a complete; R747b pending official QfO
+
+110465 re-read 6,852,974 pairs, raw Phy and accessions independently
+matched the packed candidate file. No discarded or duplicated
+pairs. R747b 110466 afterok 109704. Three-study dry run reading the
+per-study R662..5 results through expansion_summary.study matched
+OrthoBench, YGOB and Three Kingdoms. Family / guide F1 contributions
+in percentage points: +0.795/0, +0.555/0, +4.771/+0.140. No QfO
+result inferred. Do not export until every receipt is present.
+
+    python expansion_mapping.py R747a-qfo
+    python expansion_mapping.py R747b-qfo
+    python other_reports.py R747a pairs --datasets qfo
+    python other_reports.py R747b pairs --datasets qfo
+    python expansion_receipt.py   # also R666_jobs.tsv
+    python expansion_summary.py
+
+R750..754: support reproducibility of the supplemental boundary
+test (R702..707) without the archive. New isolated simulator, same
+versions as R723b plus pinned DendroPy. Generate all eight R703
+histories in that environment (not additional histories) with
+independent construction of the two-founder lineage design, the
+recorded WAG model and unmodified burst_panel and order_panel.
+Require identical truth SHA-256 including FASTA hashes, history,
+species tree and nested sample. Rescore the raw outputs against
+this regenerated truth; both native submitted directions required
+for OrthoFinder-Phy. Check all 32 input sets and both full and
+shared scopes. No new inference, selection or exposure of reserve
+data. One CPU for setup, at most two single-core generators or
+readers. ~306 GiB free, require 200 GiB, estimate <3 GiB total.
+Publish scripts and compact readbacks only.
+
+R747/748 development checks: 15 targeted tests passed, including
+negative fixtures for wrong native and membership units, accession
+duplicates, nonmatching predictions, pooled intervals and crossed
+effects. Research suite: 1,179 tests passed with four warnings.
