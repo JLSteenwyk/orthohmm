@@ -201,3 +201,38 @@ repeat tests from the first row. The offline verifier checks
 filenames, file hashes, line denominators and cumulative counts
 against the frozen manifests and test tables. It does not rerun
 the application tests or measure coverage of C or C++ code.
+
+## Optional: regenerate nested 48-51-taxon histories
+
+This stress panel is separate from the 70+10 cases. It tests a sampling
+boundary after method selection. It is not a representative frequency
+estimate for proteomes in general. See [BROAD_PROTOCOL.md](BROAD_PROTOCOL.md).
+The 32 inputs comprise eight independent species histories with four
+nested taxon panels each. A single panel contains 24 single-founder
+loci without bursts, 12 with bursts and 24 two-founder loci.
+Each founder in the latter has its own burst. Truth comes from the
+generating histories, **not** from the species tree inferred by a
+method under test.
+
+Use a fresh CPython 3.10.13 environment as in R750_inventory.tsv.
+This recipe does not require Zombi, OrthoHMM, a scheduler, the data
+archive or an Internet connection after installing its dependencies.
+Run from the top of the packet or the research checkout.
+
+```sh
+python -m pip install Pyvolve==1.1.0 biopython==1.86 ete3==3.1.3 six==1.16.0 networkx==2.8.8 numpy==2.2.6 scipy==1.15.3 DendroPy==5.0.8
+TOOLS=benchmark_tools/recall_campaign
+export PYTHONHASHSEED=0 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -B "$TOOLS/dense_cases.py" regenerated 73265301
+```
+
+This generates all four sizes for one seed. Run once for each
+seed 73265301 through 73265308, using the same parent directory.
+The generator checks the species tree, locus histories and original
+truth documents (including the hash of every FASTA) against
+R703_studies.tsv. It refuses to replace an existing seed directory.
+R702_plan.tsv specifies execution order for the separate prediction
+jobs. R751 regenerates inputs, **not** predictions. The 48 species of
+the smallest input are held fixed in the shared-species comparison.
+Adding a taxon may change inference on shared proteins even when
+the input sequences and true relationships are unchanged.

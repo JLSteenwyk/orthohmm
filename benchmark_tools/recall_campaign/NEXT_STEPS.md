@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 09:48 UTC
+Updated 2026-12-27 10:06 UTC
 
 - Science locked. R138 967f2b39 (R134-supported) opt-in only.
   Do not tune on R137, R149..152, R158, R466/487, R510 or later
@@ -111,3 +111,17 @@ Updated 2026-12-27 09:48 UTC
   emits R666_jobs.tsv. R748 expansion_summary.run() after this
   and global collection R660,662..665. R749 export audit. R747
   and R748 are readbacks, not replacements for any inference.
+- R750 and R751 completed. Eight histories regenerated in
+  isolation; exact truth hashes across 32 study inputs. R752 p0..2
+  passed 144 checks. p3..7 after R706 jobs per seed, 110501..505.
+  Collect only when all complete (counts; p0..p7). Do not edit
+  dense_cases.py, dense_readback.py, dense_generate.py, reader_env.py,
+  dense_pairs.py, BEST_CONFIG.json or other R751 packet dependencies
+  until each R752 has finished (protected receipts). After R707,
+  run R753 dense_inventory.run() and R755 dense_errors.run();
+  R754 isolated packet should include these, broad_report, dense_pairs,
+  R704/R705 attempts, R706 scores changes origins support, R707
+  effects changes support, R751_cases, R752_counts, R753_verified
+  and R755_origins. Explain optional dense_pairs scoring.
+- R660-QfO 109613 nearing end of trees; check R662..666. R743
+  OB complete, Three active; deployment command C still active.

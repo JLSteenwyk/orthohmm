@@ -186,3 +186,35 @@ OrthoHMM2 and 160 OrthoFinder3 predictions with the regenerated labels.
 R717 independently invokes the R540 CLI twice on one regenerated case.
 The portable checker validates the recorded links; running it alone
 neither regenerates data nor executes any methods.
+
+## 4. Sampling stress test
+
+For the independent eight-history 48-51 panel, follow the second
+generation recipe in [AUDIT.md](AUDIT.md). The public entry point
+`dense_cases.py` reconstructs the two-founder design independently
+of the Slurm drivers using the same burst and sampling routines.
+Use `regenerated/73265301/dense48_73265301/input` or the corresponding
+seed and size. Protect the generated inputs: stage a separate copy in
+each run's workspace. Do not supply the generating tree to either method.
+Run each configuration from scratch.
+
+The OrthoHMM2 command is the same four-core example as for the first
+simulation panel, with the new input directory and fresh output.
+Control = e5c44d89 without family recovery, recovery = 967f2b39 with it.
+Use the Seq or Phy options for the corresponding configuration. For
+OrthoFinder 3.1.5, run the two commands in separate workspaces with
+new output directories and the same four physical cores:
+
+```sh
+orthofinder -f input -t 4 -a 4 -S diamond -o out
+orthofinder -f input -t 4 -a 4 -S diamond -o out -og --no-fix-files
+```
+
+The first command is Phy. The second stops at the sequence-based
+partition. Within each method, Phy scoring uses native ortholog
+predictions, and Seq uses all cross-species pairs in each group.
+OrthoFinder structural statistics use its Orthogroups.txt partition
+in both analyses. They are not a measure of the root HOGs or a
+substitute for native pairs. Repeatability of the original outputs
+should not be presumed, particularly for full OrthoFinder. These
+are stress tests at four cores, not part of the timing comparison.

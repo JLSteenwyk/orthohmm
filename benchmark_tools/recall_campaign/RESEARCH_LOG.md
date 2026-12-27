@@ -11768,3 +11768,59 @@ R747/748 development checks: 15 targeted tests passed, including
 negative fixtures for wrong native and membership units, accession
 duplicates, nonmatching predictions, pooled intervals and crossed
 effects. Research suite: 1,179 tests passed with four warnings.
+
+### 09:58 UTC. R750..752 independent test reader
+
+R750: 110475, isolated R723b dependencies + DendroPy 5.0.8 with
+matching installed package identities. R751: one CPU 4 GiB, p0
+110484, p1..p7 110490..496. R752: one CPU 6 GiB; p0 110497,
+p1..p7 110499..505. Two serial chains. First request for R752-p1
+with an old completed dependency rejected by scheduler without a
+job. Confirmed 110089/90, 110490 and 110497 complete before
+resubmission (p1 direct; p2 depends on 110491; p3..7 depend on the
+corresponding R706/R751 jobs; p2..7 also afterany previous R752).
+P0 regeneration and independent readback passed: four nested
+truth files matched by checksum, all 24 outputs, full and fixed-48
+scores and ordered pair-set hashes equal. No updates to pinned
+sources or to exposure. Use other_reports R751 cases, R752 counts
+over p0 through p7 only when each panel is complete.
+
+R753: bind both reconstructed counts and membership checks to
+R706 and R703 in portable evidence; R754 isolated ZIP with
+regeneration and scoring instructions. R755: implement mechanism
+breakdown already specified in BROAD_PROTOCOL.md, after R707.
+Report pooled counts alongside equally weighted history-level
+rates with synchronous seed resampling as in R707. For added native
+Phy calls, split unrelated founders, opposite founders of the
+same locus (short vs long stem), and within-founder errors, and
+mixed vs pure source groups under the generating histories. Use
+the full-input definition of mixed even on shared48, exactly as
+in R706. Report counts where a false-positive fraction is undefined,
+not zero precision. Histories 0..2 seen before implementing the
+summary. This is descriptive: no test-based model changes.
+No inference that pure founder origin guarantees correct grouping.
+
+### 10:06 UTC. R751 reproduced all eight nested blocks
+
+32/32 matched per-case checksum, including input hashes on 1,584
+FASTA instances over nested subsets. At n=48/49/50/51 the 8
+histories have 40455/41278/42133/42851 genes, with respectively
+993970/1035517/1078906/1118241 true pairs. Do not add across
+sizes to estimate independent sample size. R752 p0..2 passed;
+independent dense_inventory.block readbacks over 72 predictions
+and 144 scores using unmerged tables agreed. R755 partial
+diagnostics with three histories are not final estimates.
+Targeted tests using the default research import path initially
+failed at collection (wrong local package); another location
+check failed before locating files. Re-run with the application
+preloaded from frozen01 and absolute test filenames: 19 targeted
+tests passed, 1,188 passed with four warnings in full suite.
+Do not install the research branch as OrthoHMM.
+
+    python broad_environment.py R750-all
+    python dense_generate.py R751-p0
+    python dense_readback.py R752-p0
+    python other_reports.py R751 cases --datasets p0 p1 p2 p3 p4 p5 p6 p7
+
+R751 and R752 one job per p0..7. Use R702..707 for the original
+experimental design, not the regenerated panel as a second sample.
