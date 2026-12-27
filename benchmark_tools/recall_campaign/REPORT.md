@@ -245,6 +245,14 @@ duplication. A root-group closure would miss these calls and add
 others. The default expansion workflow explicitly filters pairs
 when applying satellite constraints.
 
+The offline QfO assessment retained all 5,111,949 submitted pairs
+for the original-family control. The three precision and recall
+estimates matched the independent scorer at reporting precision
+([R747](R747_native.tsv)). [R748](R748_breakdown.tsv) reports the
+complete change in the family workflow, including the different
+filtering policies, and the separate effect of changing the guide.
+The four-term breakdown above keeps those policies explicit.
+
 Marker counts refer to single-copy families used to infer each
 guide. Unchanged means identical gene membership. One marker counts
 taxa represented by just one family (original / expanded). The last
@@ -556,6 +564,32 @@ different sets of pairs receiving scores. FAS randomly subsamples
 without a user-supplied seed; the two retained samples are not
 matched. Do not treat its sample fractions as complete annotation
 coverage. See [R721](R721_functional.tsv).
+
+The [original-family control](R774_transitions.tsv) scored
+0.49063 for GO and 0.96762 for EC. Expansion changed these means
+by -0.00039 and -0.00224. Recovery changed them by a further
+-0.00311 and -0.00934. No shared scored pair changed its value
+in any of the three pairwise comparisons. The larger decreases
+reflect the composition of the new calls. Among complementary
+joins without a significant direct primary hit, 8,273 of 788,666
+pairs received GO scores and 5,110 received EC scores. Relative
+to the retained subset, their contributions to the changes were
+-0.00373 and -0.00963, partly offset by other changes. Neither
+the absence of a primary hit nor a lower functional score implies
+an incorrect assignment. The same category recovered 65 SwissTrees
+positives. See [R774](R774_channels.tsv) and [R700](R700_bins.tsv).
+
+Accounting for **both** searches makes the distinction clearer.
+Among the 788,666 joins without a direct primary hit, 27,910 had a
+direct supplementary hit and 760,756 had neither. The former
+recovered 35 VGNC positives and no SwissTrees positives, the latter
+9 and 65. In TreeFam-A the latter class added 279 positives and
+16 negatives. Most additions are unlabelled in each assessment.
+The subset with no direct hit contributed -0.00366 to the change
+in GO and -0.00963 to EC (7,936 and 4,838 scored additions). A
+direct-hit requirement would discard genuine orthologs. These
+counts describe the calls, not a second-search ablation. See
+[R777 counts](R777_pairs.tsv) and [score contributions](R777_function.tsv).
 
 [R734](R734_scores.tsv) checks the raw scored subsets of all ten
 configurations. Proteins (%) is the fraction of 984,137 QfO input

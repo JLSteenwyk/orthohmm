@@ -14,7 +14,7 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     synthetic_pairs validation_register precision_balance functional_balance report_cards recall_points
     reference_influence function_summary risk_balance length_budget package_coverage
     burst_panel order_panel dense_cases expansion_summary expansion_policy
-    expansion_intervals expansion_marker_support guide_balance""".split()
+    expansion_intervals expansion_marker_support guide_balance functional_channels support_balance""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -46,6 +46,10 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R702_plan R703_studies R703_loci R750_inventory
     R659_sources R660_jobs R660_trees R661_jobs R661_trees R662_jobs R662_cells R662_differences
     R663_jobs R663_guides R664_jobs R664_guides R665_jobs R665_cells R665_differences R665_effects
+    R666b_jobs R747a_pairs R747b_pairs R747_native R748_guides R748_breakdown
+    R773_union R773_scores R773_common R773_cells R774_transitions R774_channels
+    R053_jobs R327_jobs R769b_jobs R769b_joins R776_binding R776_counts R776_levels
+    R777_pairs R777_function
     R756_jobs R756_scores R756_policy R757_effects R758_proof R758_units R759_intervals
     R760_sources R760_markers R760_topology R761_support R761_splits R762_counts R762_calls R763_balance""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py

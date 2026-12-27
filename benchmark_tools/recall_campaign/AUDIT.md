@@ -133,6 +133,13 @@ realign marker or family sequences. Allow several minutes for the
   two policy controls. R757 recomputes family and guide terms using
   the same policy; the first and last terms account for the actual
   root and satellite rules. Only the delivered arms are predictions.
+- R747a and R747b link the native and accession-mapped files by
+  ordered gene inventory, distinct pair counts and the sorted encoded
+  pair set. The audit checks these receipts and all three official
+  R666b point scores against R662. It does not run Nextflow. R748
+  reports the combined family and policy contribution and the guide
+  contribution. R757 splits out the policy changes; the family and
+  guide terms in these two decompositions are not interchangeable.
 - R758 stores one row per unique vector of paired family counts with
   its multiplicity. S/J are the seed and provisional expanded groups.
   A/B use original families and C/D use expanded families, with
@@ -156,6 +163,27 @@ realign marker or family sequences. Allow several minutes for the
   repeat across its endpoints). Positive and false-positive counts
   use each reference's distinct scoring rule. A change in a
   pair-weighted count is not a macro score or phylogenetic support.
+- R773 follows the union of native calls in original Phy, expanded
+  Phy and expanded Phy with recovery. Original calls are classified
+  by root containment. The other two use R700's actual evidence
+  classes. Directions count primary significant hits only. For
+  the three arms respectively, add 1, 2 and 4 to the mask for
+  a scored observation. No record is imputed for a missing score.
+  R774 contrasts the first two arms and then the last two. Within
+  each, use the mean of scored pairs also submitted by the other
+  method. For each subset exclusive to one submission, multiply
+  its difference from this mean by its share of that arm's scored
+  sample. Subtract terms for lost subsets. Add the difference of
+  the two retained means (not zero for the FAS subsamples).
+  Terms add to the change in raw means, not rounded displayed
+  differences. This accounting does not test causality.
+- R776 links the additional directed hits in R053 to their R327
+  copy and to the second search in R769b. R777 groups additions
+  by a direct significant HMM hit in the primary search, a direct
+  hit in the second search only, or neither. This is pair-level
+  evidence, not the evidence that linked the families. The audit
+  checks counts and receipt identities against R711 and both
+  denominators against R700/R774. It does not regenerate hits.
 
 ## Optional: regenerate 80 synthetic test cases
 

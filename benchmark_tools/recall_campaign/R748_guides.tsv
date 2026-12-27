@@ -1,0 +1,5 @@
+dataset	taxa	proteins	multi_seed	new_alignments	original	expanded	original_markers	expanded_markers	original_trees	expanded_trees	home_clades	donor_clades	shared_clades	different_clades
+ob	12	251378	4424	4213	62885	54445	200	200	9264	8681	10	10	10	0
+qfo	78	984137	18011	14372	391680	351389	18	25	26246	24295	76	76	39	74
+three	12	443217	10850	10411	164826	143382	42	28	21113	18458	10	10	8	4
+ygob	16	83404	698	350	8665	7623	200	200	1490	1565	14	14	14	0

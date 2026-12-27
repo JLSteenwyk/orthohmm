@@ -39,3 +39,22 @@ def test_paired_or_pooled():
     for changes in (dict(removed_fp=1),dict(delta_f1=.1),dict(recall_lo=1)):
         with pytest.raises(ValueError):
             view.delta(dict(r,**changes),before,after,True)
+
+
+@pytest.mark.parametrize("name,key",[
+    ("R747a_pairs","species"), ("R747b_pairs","packed"), ("R747b_pairs","native"),
+    ("R747_native","retained"), ("R747_native","outside_roots"),
+    ("R747_native","cells"), ("R747_native","assessment"), ("R747_native","recall")])
+def test_reject_drift_in_official_pairs_or_assessment(monkeypatch,name,key):
+    read = view.records
+    view.official()
+
+    def changed(table,**filters):
+        values = read(table,**filters)
+        if name==table:
+            values[0] = dict(values[0],**{key:"0"})
+        return values
+
+    monkeypatch.setattr(view,"records",changed)
+    with pytest.raises(ValueError):
+        view.official()

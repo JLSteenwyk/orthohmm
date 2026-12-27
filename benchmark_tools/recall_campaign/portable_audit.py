@@ -39,6 +39,8 @@ import risk_balance
 import length_budget
 import package_coverage
 import expansion_summary
+import functional_channels
+import support_balance
 import expansion_policy
 import expansion_intervals
 import expansion_marker_support
@@ -369,6 +371,9 @@ def run():
         (risk_balance,("R738_contrasts",)),
         (length_budget,("R740_limits","R740_evidence","R740_averages")),
         (package_coverage,("R745_tests",)),
+        (expansion_summary,("R748_guides","R748_breakdown")),
+        (functional_channels,("R774_transitions","R774_channels")),
+        (support_balance,("R777_pairs","R777_function")),
         (expansion_policy,("R757_effects",)),
         (expansion_marker_support,("R761_support","R761_splits")),
         (guide_balance,("R763_balance",)),
@@ -376,8 +381,6 @@ def run():
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))
-    for ds in expansion_summary.SITES:
-        expansion_summary.study(ds)
     transfer()
     examples()
     lengths()

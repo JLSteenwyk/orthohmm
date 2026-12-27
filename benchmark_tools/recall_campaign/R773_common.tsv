@@ -1,0 +1,10 @@
+dataset	metric	before	after	both	changed
+qfo	GO	original	expanded	71211	0
+qfo	GO	original	recovery	70827	0
+qfo	GO	expanded	recovery	82194	0
+qfo	EC	original	expanded	98889	0
+qfo	EC	original	recovery	98572	0
+qfo	EC	expanded	recovery	115979	0
+qfo	FAS	original	expanded	6747	0
+qfo	FAS	original	recovery	3073	0
+qfo	FAS	expanded	recovery	2359	0

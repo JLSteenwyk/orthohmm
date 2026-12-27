@@ -12077,3 +12077,109 @@ jobs. Follow with R772 using R768d rather than R768c.
 R767..771 and R772 diagnostic unit tests: 1,221 research
 tests passed in frozen01 (four warnings); six focused tests
 passed after launcher correction; R768d running, R772 pending.
+
+### 11:16 UTC | R666b and R747..749
+
+110527 original-family QfO Nextflow assessment complete, then
+110466 accession verification. All 5,111,949 submitted pairs
+retained and exactly matched. 181,650 cross-root pairs kept, no
+change to inference or reference. R747_native matches the three
+independent scored axes, e.g. SwissTrees precision 0.94905141,
+recall 0.67130257. R748 verifies actual policy contrasts from all
+six endpoints, and the R756..757 matched-policy analysis should
+be used to disentangle the family term. Commands:
+
+    python other_reports.py R747b pairs --datasets qfo
+    python expansion_receipt.py
+    python expansion_summary.py
+    python audit_bundle.py PATH   # see AUDIT.md for isolated audit
+
+R749 isolated ZIP with 272 entries plus checksum list, SHA256
+c1f75de58a1314df1a661a5df5b7ba1ffece33045c48cc00774e5246ffdf96fe
+passed all checks including 13 report tables in 105.10 s. 17
+focused tests passed including negative changes to submission,
+assessment and native score values.
+
+### R773..775 | Functional sources after family expansion
+
+Post hoc. The aggregate functional means are known. A = R660,
+D = R002 canonical Phy, R = R139 recovery. Use actual native
+pair union and archived raw scores, never regenerate FAS. Test
+whether lower GO or EC means arise mostly from indirectly
+supported complementary links or also from other additions.
+Partition by within- versus cross-root in A, D and R confidence
+and provenance tiers (R700), and number of significant primary
+directions. Also record the scored subset membership across
+three submissions for each endpoint. Check all shared scores,
+including unchanged calls. For each A-to-D and D-to-R difference,
+write u for the mean of scored pairs also submitted by the
+other run. Each exclusive bin contributes n*(bin_mean-u)/N
+for a run with N scored observations; negate for the removed
+bins. Add the difference of u as a separate term. This yields
+the change in raw score means, not the rounded official
+difference, and is descriptive, not an independent accuracy
+test. For FAS u varies by sample; do not interpret a sample
+shift as a change in pair score or coverage. Do not use these
+results for selecting a new rule.
+
+R773 110613 one evaluator, /usr/bin/time 253.45 s and 3,294,408
+KiB peak process. All nine combinations of raw scores rechecked.
+R774 81 channel rows and six contrasts. No shared scored pair
+changed its value. A-D GO -.000395, EC -.002241; D-R -.003109,
+-.009344. Of 788,666 complementary additions with no direct
+significant primary hit, 8,273 were scored for GO and 5,110 for
+EC; contributions -.003726 and -.009628. R700 also finds 65
+SwissTrees positives here, so this would not be a cost-free
+exclusion. Do not use it to tune a filter. The three FAS pair
+overlaps are only 6747, 3073 and 2359; unpaired subsamples.
+
+    python functional_sources.py R773-qfo
+    python other_reports.py R773 union scores cells common --datasets qfo
+    python functional_channels.py
+
+### R776..778 | Direct support at the end of both searches
+
+Provenance question, not changing inference. R700 only measured
+primary directions. Bind R053 novel alignments through R327 to
+the writable R769b vectors using exact score and directed-key
+comparisons. Use the pre-phylogeny partition with the same
+representatives in both CLI modes. Match R139 counters and source
+through R222. Re-bin native QfO Phy calls and scored subsets by
+the number of additional direct directions (0,1,2). Reconstruct
+R700 and R774 summaries by marginalization. Report new positives
+with no direct hit after both searches separately from those
+with direct supplementary support. No rescoring of references
+and no inference of causal benefit from support presence alone.
+
+R775 isolated ZIP 279 files, a79e10055173b5d9647702cfd6050c7bddbd0c26001209becd2095975ee74d04.
+Independent recomputation of R774, 13 report tables, full packet
+passed (107.64 s). R776 110616 one CPU, 14 GiB, e5c runtime,
+both_searches.py R776-qfo. No product is changed.
+
+### 2026-12-27 11:34 UTC: paired replay and evidence accounting
+
+R768d (110607) re-ran all stages starting *after* primary search,
+using 32 physical CPUs with writable arrays. All 90,687,327
+primary and 569,944 secondary directed hits matched R769b; 99,044
+overlap scores identical. R772 checked the product against all
+eight R696 outputs, R709, both replay variants, R770 and R771.
+Exact, including 15,528,610 rankings and 66,723 ties. This did not
+reproduce either R541C failure. Do not treat this as a fix, an
+identified cause or a complete CLI test. The same release and
+unrelaxed repeated-hit check are in R541C attempt 3, 110603,
+fresh inputs at 11:32:50 UTC after R768d. Retain both failed runs.
+
+R776 (110616) bound 470,900 nonoverlapping directed hits to R053,
+R327 and R769b with identical scores. R777 reassembled the added
+QfO Phy calls and functional strata with versus without direct
+supplementary hits, matching R700 and R774. Of 842,743 additions
+from paired families, 54,077 had a primary hit, 27,910 had only a
+supplementary hit, 760,756 neither. In the last stratum 65 SwissTrees
+positives would be lost by requiring a direct hit. TreeFam-A
+has 279 new positives and 16 new negatives there. The GO and EC
+changes mostly arise in this class. Not a model-selection exercise
+or a demonstration that every unlabelled call is valid.
+
+R778 isolated ZIP SHA256 c9618d77f61a2463f1f96f7ab5f752e8f11ae6fc2c0c668865417d47b89a69bc
+(289 files), all digests, R777 and 13 report tables passed.
+Research tests with frozen01, 1,235 passed, 4 warnings (150.36 s).
