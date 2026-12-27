@@ -12183,3 +12183,38 @@ or a demonstration that every unlabelled call is valid.
 R778 isolated ZIP SHA256 c9618d77f61a2463f1f96f7ab5f752e8f11ae6fc2c0c668865417d47b89a69bc
 (289 files), all digests, R777 and 13 report tables passed.
 Research tests with frozen01, 1,235 passed, 4 warnings (150.36 s).
+
+### 2026-12-27 11:38 UTC: R779 score handoff protocol
+
+One difference between the full CLI and R768d is that the latter
+did not assemble species-pair search results from workers. R779
+will reconstruct the local indices from FASTA and R767 surviving
+hits. For each pair require an exact raw integer reconstruction
+and re-normalization, and check the strict E gate using the
+corresponding proteome's actual length. Exercise the actual
+collector on sorted and reversed pair batches and after shuffled
+delivery through a process pool. Require bit-identical primary
+vectors, identical leader/runners across R771 with R768d extras,
+including ties. No changing order inside any one species pair.
+This does not repeat primary scoring, restore unknown pre-filter
+candidates, reproduce historical worker arrival order, or replace
+a full retrial. Free 315 GiB, ~343 GiB available RAM. Four CPU
+allocation, one thread per process, <1 GiB additional files.
+
+R779 (110620) four physical CPU allocation, one numerical thread,
+handoff.py R779-qfo. All 6,084 pair batches, 90,687,327 hits,
+15,528,610 ranks, 66,723 ties identical across all three observed
+arrival permutations. Two targeted tests passed. This does not explain
+either previous CLI failure or validate an unobserved part of a failed
+run.
+
+### 2026-12-27 11:44 UTC: R780 lock before perturbation tests
+
+See REPRESENTATION_PROTOCOL.md. The simulated gene names include
+family IDs. Merely sorting identifiers could alter order-dependent
+choices without explicitly using that information. Test this and other
+representation changes without changing the biological input, scoring
+or method. All evaluated, no new confirmation cases or tuning.
+Reserve 12 GiB for logs, fresh CLI results and summaries on 315 GiB
+free; 8 physical CPUs maximum across two concurrent Slurm jobs.
+R726 on four cases averaged ~1.6 MiB/run. Keep timing separate.

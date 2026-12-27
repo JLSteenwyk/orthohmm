@@ -69,3 +69,5 @@ queue notes are in git history and the dated research log.
    opt-in explicit; preserve all four historical OrthoHMM2 and
    OrthoFinder study arms in reproducibility files. Do not replace
    the archival Table_S4.tsv used in frozen checks.
+R779 tests restored collector and process-pool order on R767 + R768d data.
+R779 exact 3 orderings. R780 protocol before R781..784 verification.
