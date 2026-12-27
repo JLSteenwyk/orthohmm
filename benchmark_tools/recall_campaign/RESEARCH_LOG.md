@@ -13555,3 +13555,13 @@ narrative tests passed. See the figure README for commands, tests
 and criteria. Retain PDF masters. Rebuild after supplemental updates;
 no raw data or text review directories are included in the asset ZIP.
 No Google Doc edits yet.
+
+## R813 and the fixed-prediction taxon study, 2026-12-27 21:30 UTC
+
+R813 passed, 111270. Without the medium split, 90,226 more native
+pairs than R812. Counts do not establish recall. R816-no_medium
+111321 and R814 111322 submitted with 230 GiB available. Taxon
+study R919/R920 motivated by R162, specified in TAXON_INFLUENCE.md
+before two-taxon tests. Fifteen new unit tests passed including
+literal label-deletion checks on all five formulas. R668 native
+predictions only. No inference reruns or tuning on these deletions.
