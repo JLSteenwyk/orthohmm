@@ -1,0 +1,687 @@
+dataset	mode	endpoint	index	weight	positives	retained_tp	retained_fp	added_tp	added_fp	lost_tp	removed_fp
+ob	seq	OrthoBench	0	0.07142857142857142	105.0	105.0	150.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	1	0.05555555555555555	171.0	21.0	25.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	2	0.02040816326530612	1225.0	1128.0	96.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	3	0.09090909090909091	66.0	55.0	1.0	11.0	11.0	0.0	0.0
+ob	seq	OrthoBench	4	0.030303030303030304	561.0	468.0	30.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	5	0.02127659574468085	1128.0	903.0	113.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	6	0.017857142857142856	1596.0	838.0	27.0	0.0	6.0	0.0	0.0
+ob	seq	OrthoBench	7	0.07692307692307693	91.0	78.0	158.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	8	0.045454545454545456	253.0	154.0	21.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	9	0.5	3.0	3.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	10	0.010752688172043012	4371.0	508.0	23.0	23.0	31.0	0.0	0.0
+ob	seq	OrthoBench	11	0.022222222222222223	1035.0	437.0	35.0	60.0	17.0	0.0	0.0
+ob	seq	OrthoBench	12	0.038461538461538464	351.0	6.0	11.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	13	0.043478260869565216	276.0	35.0	5.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	14	0.045454545454545456	253.0	253.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	15	0.041666666666666664	300.0	253.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	16	0.03571428571428571	406.0	378.0	28.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	17	0.09090909090909091	66.0	66.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	18	0.08333333333333333	78.0	78.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	19	0.037037037037037035	378.0	300.0	770.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	20	0.008064516129032258	7750.0	1111.0	1064.0	0.0	4.0	0.0	0.0
+ob	seq	OrthoBench	21	0.045454545454545456	253.0	231.0	29.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	22	0.014705882352941176	2346.0	364.0	49.0	0.0	31.0	0.0	0.0
+ob	seq	OrthoBench	23	0.02	1275.0	1082.0	235.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	24	0.08333333333333333	78.0	78.0	299.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	25	0.02564102564102564	780.0	780.0	80.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	26	0.05263157894736842	190.0	121.0	79.0	0.0	0.0	0.0	94.0
+ob	seq	OrthoBench	27	0.043478260869565216	276.0	100.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	28	0.08333333333333333	78.0	55.0	0.0	23.0	0.0	0.0	0.0
+ob	seq	OrthoBench	29	0.08333333333333333	78.0	78.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	30	0.03225806451612903	496.0	435.0	0.0	30.0	0.0	0.0	0.0
+ob	seq	OrthoBench	31	0.07692307692307693	91.0	91.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	32	0.034482758620689655	435.0	378.0	31.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	33	0.05	210.0	210.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	34	0.03225806451612903	496.0	326.0	303.0	0.0	1.0	0.0	0.0
+ob	seq	OrthoBench	35	0.022222222222222223	1035.0	946.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	36	0.030303030303030304	561.0	465.0	62.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	37	0.125	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	38	0.05263157894736842	190.0	120.0	8.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	39	0.08333333333333333	78.0	45.0	120.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	40	0.0625	136.0	136.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	41	0.1	55.0	36.0	81.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	42	0.0625	136.0	136.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	43	0.07692307692307693	91.0	42.0	0.0	36.0	0.0	0.0	0.0
+ob	seq	OrthoBench	44	0.08333333333333333	78.0	55.0	0.0	11.0	0.0	0.0	0.0
+ob	seq	OrthoBench	45	0.03225806451612903	496.0	496.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	46	0.02857142857142857	630.0	471.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	47	0.02564102564102564	780.0	667.0	1.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	48	0.1111111111111111	45.0	29.0	0.0	16.0	0.0	0.0	0.0
+ob	seq	OrthoBench	49	0.07692307692307693	91.0	66.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	50	0.0625	136.0	81.0	0.0	3.0	0.0	0.0	0.0
+ob	seq	OrthoBench	51	0.07142857142857142	105.0	67.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	52	0.08333333333333333	78.0	45.0	36.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	53	0.023255813953488372	946.0	448.0	9.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	54	0.03571428571428571	406.0	325.0	58.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	55	0.16666666666666666	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	56	0.06666666666666667	120.0	78.0	0.0	13.0	0.0	0.0	0.0
+ob	seq	OrthoBench	57	0.02040816326530612	1225.0	127.0	40.0	55.0	4.0	0.0	0.0
+ob	seq	OrthoBench	58	0.1111111111111111	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	59	0.014925373134328358	2278.0	1953.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	60	0.034482758620689655	435.0	195.0	38.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	61	0.1	55.0	45.0	0.0	10.0	0.0	0.0	0.0
+ob	seq	OrthoBench	62	0.05	210.0	171.0	6.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	63	0.07692307692307693	91.0	36.0	55.0	19.0	0.0	0.0	0.0
+ob	seq	OrthoBench	64	0.1111111111111111	45.0	28.0	0.0	0.0	12.0	0.0	0.0
+ob	seq	OrthoBench	65	0.07692307692307693	91.0	78.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	66	0.08333333333333333	78.0	66.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	67	0.038461538461538464	351.0	325.0	0.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	68	0.03333333333333333	465.0	198.0	14.0	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	69	0.08333333333333333	78.0	66.0	36.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	0	0.07142857142857142	105.0	91.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	1	0.05555555555555555	171.0	21.0	38.0	0.0	2.0	0.0	0.0
+ob	phy	OrthoBench	2	0.02040816326530612	1225.0	1128.0	96.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	3	0.09090909090909091	66.0	55.0	1.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	4	0.030303030303030304	561.0	468.0	33.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	5	0.02127659574468085	1128.0	904.0	15.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	6	0.017857142857142856	1596.0	848.0	171.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	7	0.07692307692307693	91.0	66.0	4.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	8	0.045454545454545456	253.0	154.0	55.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	9	0.5	3.0	3.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	10	0.010752688172043012	4371.0	1035.0	171.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	11	0.022222222222222223	1035.0	862.0	54.0	42.0	0.0	0.0	0.0
+ob	phy	OrthoBench	12	0.038461538461538464	351.0	6.0	35.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	13	0.043478260869565216	276.0	38.0	6.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	14	0.045454545454545456	253.0	253.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	15	0.041666666666666664	300.0	253.0	20.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	16	0.03571428571428571	406.0	378.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	17	0.09090909090909091	66.0	66.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	18	0.08333333333333333	78.0	78.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	19	0.037037037037037035	378.0	300.0	797.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	20	0.008064516129032258	7750.0	2125.0	1730.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	21	0.045454545454545456	253.0	231.0	73.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	22	0.014705882352941176	2346.0	378.0	172.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	23	0.02	1275.0	1275.0	663.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	24	0.08333333333333333	78.0	78.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	25	0.02564102564102564	780.0	780.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	26	0.05263157894736842	190.0	121.0	95.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	27	0.043478260869565216	276.0	100.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	28	0.08333333333333333	78.0	55.0	0.0	23.0	0.0	0.0	0.0
+ob	phy	OrthoBench	29	0.08333333333333333	78.0	78.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	30	0.03225806451612903	496.0	465.0	0.0	31.0	0.0	0.0	0.0
+ob	phy	OrthoBench	31	0.07692307692307693	91.0	91.0	14.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	32	0.034482758620689655	435.0	378.0	60.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	33	0.05	210.0	210.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	34	0.03225806451612903	496.0	326.0	489.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	35	0.022222222222222223	1035.0	990.0	360.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	36	0.030303030303030304	561.0	465.0	67.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	37	0.125	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	38	0.05263157894736842	190.0	120.0	57.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	39	0.08333333333333333	78.0	55.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	40	0.0625	136.0	136.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	41	0.1	55.0	29.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	42	0.0625	136.0	136.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	43	0.07692307692307693	91.0	78.0	104.0	0.0	13.0	0.0	0.0
+ob	phy	OrthoBench	44	0.08333333333333333	78.0	55.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	45	0.03225806451612903	496.0	496.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	46	0.02857142857142857	630.0	502.0	0.0	128.0	0.0	0.0	0.0
+ob	phy	OrthoBench	47	0.02564102564102564	780.0	667.0	65.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	48	0.1111111111111111	45.0	29.0	0.0	16.0	0.0	0.0	0.0
+ob	phy	OrthoBench	49	0.07692307692307693	91.0	66.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	50	0.0625	136.0	120.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	51	0.07142857142857142	105.0	91.0	14.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	52	0.08333333333333333	78.0	45.0	11.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	53	0.023255813953488372	946.0	448.0	9.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	54	0.03571428571428571	406.0	351.0	17.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	55	0.16666666666666666	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	56	0.06666666666666667	120.0	91.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	57	0.02040816326530612	1225.0	128.0	241.0	0.0	5.0	0.0	0.0
+ob	phy	OrthoBench	58	0.1111111111111111	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	59	0.014925373134328358	2278.0	2016.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	60	0.034482758620689655	435.0	214.0	40.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	61	0.1	55.0	55.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	62	0.05	210.0	171.0	6.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	63	0.07692307692307693	91.0	45.0	56.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	64	0.1111111111111111	45.0	28.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	65	0.07692307692307693	91.0	78.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	66	0.08333333333333333	78.0	66.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	67	0.038461538461538464	351.0	325.0	0.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	68	0.03333333333333333	465.0	198.0	14.0	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	69	0.08333333333333333	78.0	66.0	36.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	0	1.0	55.0	45.0	0.0	10.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	1	1.0	45.0	36.0	0.0	9.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	2	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	3	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	4	1.0	45.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	5	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	6	1.0	28.0	10.0	0.0	6.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	7	1.0	21.0	0.0	0.0	3.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	8	1.0	21.0	6.0	0.0	4.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	9	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	10	1.0	28.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	11	1.0	21.0	15.0	0.0	6.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	12	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	13	1.0	36.0	28.0	0.0	8.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	14	1.0	28.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	15	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	16	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	17	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	18	1.0	36.0	16.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	19	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	20	1.0	15.0	10.0	0.0	5.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	21	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	22	1.0	36.0	16.0	0.0	12.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	23	1.0	45.0	28.0	0.0	8.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	24	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	25	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	26	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	27	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	28	1.0	21.0	2.0	0.0	5.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	29	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	30	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	31	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	32	1.0	36.0	15.0	0.0	6.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	33	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	34	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	35	1.0	10.0	1.0	0.0	2.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	36	1.0	36.0	7.0	0.0	14.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	37	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	38	1.0	15.0	6.0	0.0	9.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	39	1.0	36.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	40	1.0	21.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	41	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	42	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	43	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	44	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	45	1.0	45.0	36.0	0.0	9.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	46	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	47	1.0	66.0	34.0	0.0	32.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	48	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	49	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	50	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	51	1.0	15.0	3.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	52	1.0	28.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	53	1.0	36.0	16.0	0.0	20.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	54	1.0	36.0	16.0	0.0	2.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	55	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	56	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	57	1.0	36.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	58	1.0	21.0	10.0	0.0	5.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	59	1.0	28.0	7.0	0.0	14.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	60	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	61	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	62	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	63	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	64	1.0	21.0	4.0	0.0	11.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	65	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	66	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	67	1.0	36.0	9.0	0.0	12.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	68	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	69	1.0	28.0	16.0	0.0	12.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	70	1.0	21.0	6.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	71	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	72	1.0	21.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	73	1.0	21.0	4.0	0.0	11.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	74	1.0	28.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	75	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	76	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	77	1.0	21.0	7.0	0.0	8.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	78	1.0	55.0	14.0	0.0	41.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	79	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	80	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	81	1.0	15.0	10.0	0.0	5.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	82	1.0	55.0	55.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	83	1.0	36.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	84	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	85	1.0	28.0	15.0	0.0	6.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	86	1.0	28.0	11.0	0.0	17.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	87	1.0	28.0	15.0	0.0	13.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	88	1.0	15.0	2.0	0.0	2.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	89	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	90	1.0	36.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	91	1.0	15.0	1.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	92	1.0	21.0	15.0	0.0	6.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	93	1.0	36.0	16.0	0.0	20.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	94	1.0	55.0	55.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	95	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	96	1.0	36.0	6.0	0.0	3.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	97	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	98	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	99	1.0	28.0	4.0	0.0	17.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	100	1.0	10.0	10.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	101	1.0	21.0	3.0	0.0	3.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	102	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	103	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	104	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	105	1.0	28.0	13.0	0.0	15.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	106	1.0	28.0	3.0	0.0	4.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	107	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	108	1.0	45.0	9.0	0.0	19.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	109	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	110	1.0	21.0	2.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	111	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	112	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	113	1.0	28.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	114	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	115	1.0	1.0	1.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	116	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	117	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	118	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	119	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	120	1.0	55.0	45.0	0.0	10.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	121	1.0	21.0	9.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	122	1.0	10.0	2.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	123	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	124	1.0	21.0	10.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	125	1.0	15.0	10.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	126	1.0	21.0	9.0	0.0	12.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	127	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	128	1.0	28.0	3.0	0.0	3.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	129	1.0	10.0	1.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	130	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	131	1.0	28.0	6.0	0.0	1.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	132	1.0	28.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	133	1.0	15.0	10.0	0.0	5.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	134	1.0	36.0	4.0	0.0	6.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	135	1.0	28.0	16.0	0.0	12.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	136	1.0	21.0	15.0	0.0	6.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	137	1.0	45.0	18.0	0.0	18.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	138	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	139	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	140	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	141	1.0	15.0	4.0	0.0	6.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	142	1.0	21.0	4.0	0.0	11.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	143	1.0	28.0	11.0	0.0	17.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	144	1.0	55.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	145	1.0	28.0	3.0	0.0	3.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	146	1.0	36.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	147	1.0	15.0	1.0	0.0	3.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	148	1.0	21.0	3.0	0.0	3.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	149	1.0	21.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	150	1.0	36.0	12.0	0.0	24.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	151	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	152	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	153	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	154	1.0	21.0	3.0	0.0	12.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	155	1.0	21.0	4.0	0.0	6.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	156	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	157	1.0	28.0	0.0	0.0	15.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	158	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	159	1.0	36.0	28.0	0.0	8.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	160	1.0	36.0	6.0	0.0	30.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	161	1.0	28.0	9.0	0.0	19.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	162	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	163	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	164	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	165	1.0	45.0	28.0	0.0	8.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	166	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	167	1.0	28.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	168	1.0	45.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	169	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	170	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	171	1.0	36.0	4.0	0.0	1.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	172	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	173	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	174	1.0	10.0	0.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	175	1.0	28.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	176	1.0	36.0	11.0	0.0	5.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	177	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	178	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	179	1.0	36.0	13.0	0.0	15.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	180	1.0	28.0	10.0	0.0	5.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	181	1.0	28.0	9.0	0.0	3.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	182	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	183	1.0	45.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	184	1.0	28.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	185	1.0	10.0	10.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	186	1.0	21.0	7.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	187	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	188	1.0	21.0	3.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	189	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	190	1.0	36.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	191	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	192	1.0	28.0	4.0	0.0	11.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	193	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	194	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	195	1.0	36.0	8.0	0.0	2.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	196	1.0	28.0	8.0	0.0	20.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	197	1.0	21.0	6.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	198	1.0	28.0	9.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	199	1.0	28.0	11.0	0.0	17.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	200	1.0	21.0	10.0	0.0	11.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	201	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	202	1.0	28.0	8.0	0.0	20.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	203	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	204	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	205	1.0	28.0	5.0	0.0	11.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	206	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	207	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	208	1.0	21.0	7.0	0.0	8.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	209	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	210	1.0	21.0	7.0	0.0	8.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	211	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	212	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	213	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	214	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	215	1.0	21.0	10.0	0.0	1.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	216	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	217	1.0	28.0	12.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	218	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	219	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	220	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	221	1.0	21.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	222	1.0	21.0	9.0	0.0	12.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	223	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	224	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	225	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	226	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	227	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	228	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	229	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	230	1.0	45.0	12.0	0.0	24.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	231	1.0	45.0	36.0	0.0	9.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	232	1.0	21.0	1.0	0.0	5.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	233	1.0	28.0	6.0	0.0	3.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	234	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	235	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	236	1.0	15.0	7.0	0.0	8.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	237	1.0	21.0	0.0	0.0	21.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	238	1.0	45.0	10.0	0.0	26.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	239	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	240	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	241	1.0	36.0	6.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	242	1.0	15.0	10.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	243	1.0	15.0	10.0	0.0	5.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	244	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	245	1.0	28.0	6.0	0.0	15.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	246	1.0	21.0	4.0	0.0	1.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	247	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	248	1.0	28.0	4.0	0.0	24.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	249	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	250	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	251	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	252	1.0	15.0	7.0	0.0	8.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	253	1.0	21.0	4.0	0.0	6.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	254	1.0	36.0	28.0	0.0	8.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	0	1.0	55.0	45.0	0.0	10.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	1	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	2	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	3	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	4	1.0	45.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	5	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	6	1.0	28.0	15.0	0.0	13.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	7	1.0	21.0	1.0	0.0	1.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	8	1.0	21.0	10.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	9	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	10	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	11	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	12	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	13	1.0	36.0	28.0	0.0	8.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	14	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	15	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	16	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	17	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	18	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	19	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	20	1.0	15.0	10.0	0.0	5.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	21	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	22	1.0	36.0	16.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	23	1.0	45.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	24	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	25	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	26	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	27	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	28	1.0	21.0	3.0	0.0	18.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	29	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	30	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	31	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	32	1.0	36.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	33	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	34	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	35	1.0	10.0	1.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	36	1.0	36.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	37	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	38	1.0	15.0	6.0	0.0	9.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	39	1.0	36.0	28.0	0.0	8.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	40	1.0	21.0	15.0	0.0	6.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	41	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	42	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	43	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	44	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	45	1.0	45.0	36.0	0.0	9.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	46	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	47	1.0	66.0	34.0	0.0	32.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	48	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	49	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	50	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	51	1.0	15.0	3.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	52	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	53	1.0	36.0	16.0	0.0	20.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	54	1.0	36.0	16.0	0.0	2.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	55	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	56	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	57	1.0	36.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	58	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	59	1.0	28.0	7.0	0.0	21.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	60	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	61	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	62	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	63	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	64	1.0	21.0	10.0	0.0	5.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	65	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	66	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	67	1.0	36.0	9.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	68	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	69	1.0	28.0	16.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	70	1.0	21.0	7.0	0.0	8.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	71	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	72	1.0	21.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	73	1.0	21.0	4.0	0.0	2.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	74	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	75	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	76	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	77	1.0	21.0	9.0	0.0	12.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	78	1.0	55.0	20.0	0.0	35.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	79	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	80	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	81	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	82	1.0	55.0	55.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	83	1.0	36.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	84	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	85	1.0	28.0	15.0	0.0	6.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	86	1.0	28.0	16.0	0.0	12.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	87	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	88	1.0	15.0	4.0	0.0	11.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	89	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	90	1.0	36.0	28.0	0.0	8.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	91	1.0	15.0	3.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	92	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	93	1.0	36.0	16.0	0.0	20.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	94	1.0	55.0	55.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	95	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	96	1.0	36.0	9.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	97	1.0	36.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	98	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	99	1.0	28.0	9.0	0.0	19.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	100	1.0	10.0	10.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	101	1.0	21.0	3.0	0.0	3.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	102	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	103	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	104	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	105	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	106	1.0	28.0	3.0	0.0	12.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	107	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	108	1.0	45.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	109	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	110	1.0	21.0	6.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	111	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	112	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	113	1.0	28.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	114	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	115	1.0	1.0	1.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	116	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	117	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	118	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	119	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	120	1.0	55.0	45.0	0.0	10.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	121	1.0	21.0	9.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	122	1.0	10.0	2.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	123	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	124	1.0	21.0	10.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	125	1.0	15.0	10.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	126	1.0	21.0	9.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	127	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	128	1.0	28.0	6.0	0.0	1.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	129	1.0	10.0	1.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	130	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	131	1.0	28.0	6.0	0.0	1.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	132	1.0	28.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	133	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	134	1.0	36.0	4.0	0.0	6.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	135	1.0	28.0	16.0	0.0	12.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	136	1.0	21.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	137	1.0	45.0	18.0	0.0	18.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	138	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	139	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	140	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	141	1.0	15.0	4.0	0.0	6.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	142	1.0	21.0	10.0	0.0	11.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	143	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	144	1.0	55.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	145	1.0	28.0	3.0	0.0	2.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	146	1.0	36.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	147	1.0	15.0	1.0	0.0	3.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	148	1.0	21.0	3.0	0.0	3.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	149	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	150	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	151	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	152	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	153	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	154	1.0	21.0	10.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	155	1.0	21.0	7.0	0.0	8.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	156	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	157	1.0	28.0	0.0	0.0	4.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	158	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	159	1.0	36.0	28.0	0.0	8.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	160	1.0	36.0	22.0	0.0	14.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	161	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	162	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	163	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	164	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	165	1.0	45.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	166	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	167	1.0	28.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	168	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	169	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	170	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	171	1.0	36.0	4.0	0.0	7.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	172	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	173	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	174	1.0	10.0	0.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	175	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	176	1.0	36.0	11.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	177	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	178	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	179	1.0	36.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	180	1.0	28.0	16.0	0.0	12.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	181	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	182	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	183	1.0	45.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	184	1.0	28.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	185	1.0	10.0	10.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	186	1.0	21.0	7.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	187	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	188	1.0	21.0	6.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	189	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	190	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	191	1.0	15.0	7.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	192	1.0	28.0	7.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	193	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	194	1.0	28.0	21.0	0.0	7.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	195	1.0	36.0	8.0	0.0	28.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	196	1.0	28.0	8.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	197	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	198	1.0	28.0	9.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	199	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	200	1.0	21.0	15.0	0.0	6.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	201	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	202	1.0	28.0	8.0	0.0	20.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	203	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	204	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	205	1.0	28.0	16.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	206	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	207	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	208	1.0	21.0	7.0	0.0	14.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	209	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	210	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	211	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	212	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	213	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	214	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	215	1.0	21.0	11.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	216	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	217	1.0	28.0	12.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	218	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	219	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	220	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	221	1.0	21.0	15.0	0.0	6.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	222	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	223	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	224	1.0	21.0	6.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	225	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	226	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	227	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	228	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	229	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	230	1.0	45.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	231	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	232	1.0	21.0	1.0	0.0	3.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	233	1.0	28.0	6.0	0.0	1.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	234	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	235	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	236	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	237	1.0	21.0	0.0	0.0	10.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	238	1.0	45.0	10.0	0.0	26.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	239	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	240	1.0	28.0	28.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	241	1.0	36.0	10.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	242	1.0	15.0	10.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	243	1.0	15.0	10.0	0.0	5.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	244	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	245	1.0	28.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	246	1.0	21.0	4.0	0.0	17.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	247	1.0	21.0	21.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	248	1.0	28.0	16.0	0.0	12.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	249	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	250	1.0	36.0	36.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	251	1.0	45.0	45.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	252	1.0	15.0	15.0	0.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	253	1.0	21.0	6.0	0.0	9.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	254	1.0	36.0	28.0	0.0	8.0	0.0	0.0	0.0
+qfo	seq	SwissTrees	0	1.0	190.0	190	148	0	0	0	0
+qfo	seq	SwissTrees	1	1.0	496.0	124	0	6	0	0	0
+qfo	seq	SwissTrees	2	1.0	89.0	53	1	0	0	0	0
+qfo	seq	SwissTrees	3	1.0	598.0	376	116	71	0	0	0
+qfo	seq	SwissTrees	4	1.0	50.0	45	25	0	0	0	0
+qfo	seq	SwissTrees	5	1.0	153.0	119	84	0	0	0	0
+qfo	seq	SwissTrees	6	1.0	63.0	63	65	0	0	0	0
+qfo	seq	SwissTrees	7	1.0	8.0	3	14	0	0	0	0
+qfo	seq	SwissTrees	8	1.0	152.0	48	74	0	0	6	48
+qfo	seq	SwissTrees	9	1.0	30.0	18	13	0	0	0	0
+qfo	seq	SwissTrees	10	1.0	481.0	354	238	0	0	22	325
+qfo	seq	SwissTrees	11	1.0	187.0	166	101	21	0	0	0
+qfo	seq	SwissTrees	12	1.0	525.0	398	58	31	0	0	0
+qfo	seq	SwissTrees	13	1.0	63.0	52	0	0	0	0	0
+qfo	seq	SwissTrees	14	1.0	729.0	621	130	0	0	0	0
+qfo	seq	SwissTrees	15	1.0	31.0	31	32	0	0	0	0
+qfo	seq	SwissTrees	16	1.0	114.0	103	224	0	2	0	0
+qfo	seq	SwissTrees	17	1.0	357.0	330	12	0	0	0	0
+qfo	phy	SwissTrees	0	1.0	190.0	190	0	0	0	0	0
+qfo	phy	SwissTrees	1	1.0	496.0	124	0	6	0	0	0
+qfo	phy	SwissTrees	2	1.0	89.0	45	0	0	0	8	0
+qfo	phy	SwissTrees	3	1.0	598.0	392	0	49	0	0	0
+qfo	phy	SwissTrees	4	1.0	50.0	33	1	0	0	1	3
+qfo	phy	SwissTrees	5	1.0	153.0	125	0	0	0	0	0
+qfo	phy	SwissTrees	6	1.0	63.0	63	0	0	0	0	0
+qfo	phy	SwissTrees	7	1.0	8.0	3	0	0	0	0	0
+qfo	phy	SwissTrees	8	1.0	152.0	48	0	0	0	0	0
+qfo	phy	SwissTrees	9	1.0	30.0	18	0	0	0	0	0
+qfo	phy	SwissTrees	10	1.0	481.0	417	0	0	0	0	0
+qfo	phy	SwissTrees	11	1.0	187.0	166	0	21	0	0	0
+qfo	phy	SwissTrees	12	1.0	525.0	428	0	0	0	0	0
+qfo	phy	SwissTrees	13	1.0	63.0	43	0	0	0	0	0
+qfo	phy	SwissTrees	14	1.0	729.0	685	0	0	0	0	0
+qfo	phy	SwissTrees	15	1.0	31.0	31	0	0	0	0	0
+qfo	phy	SwissTrees	16	1.0	114.0	112	0	0	0	0	0
+qfo	phy	SwissTrees	17	1.0	357.0	330	0	0	0	0	0

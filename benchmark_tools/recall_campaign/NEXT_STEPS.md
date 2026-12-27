@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 07:12 UTC
+Updated 2026-12-27 07:27 UTC
 
 - Science locked. R138 967f2b39 (R134-supported) opt-in only.
   Do not tune on R137, R149..152, R158, R466/487, R510 or later
@@ -72,3 +72,7 @@ Updated 2026-12-27 07:12 UTC
   prediction readbacks and 2 new installed CLI analyses. No raw data.
   R716 failed zero-bin representation; corrected in R716b. R718
   failed tuple check; R718b supersedes it. Both recorded.
+- R719..722: 54 contrasts (not independent samples); R720a
+  RAW family transitions. R720b ratio identity and union diagnostic;
+  show raw and weighted PPV separately (OrthoBench). R721 function
+  scores conditional on scoring and sample. R722 clean export passed.

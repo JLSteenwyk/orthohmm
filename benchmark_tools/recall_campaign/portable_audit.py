@@ -25,6 +25,9 @@ import sim_loss_report
 import specimen_links
 import stage_ledger
 import wheel_check
+import validation_register
+import precision_balance
+import functional_balance
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -230,6 +233,9 @@ def run():
         (tier_report,("R701_evidence","R701_conditions")),
         (stage_costs,("R712_inclusive","R712_recovery","R712_diagnostics")),
         (campaign_drift,("R713_drift",)),
+        (validation_register,("R719_contrasts",)),
+        (precision_balance,("R720b_balance",)),
+        (functional_balance,("R721_functional",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

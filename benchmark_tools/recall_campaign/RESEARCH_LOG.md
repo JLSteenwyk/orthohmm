@@ -11250,3 +11250,60 @@ Both independent output checks using the extracted synthetic_pairs.py
 and absent archive passed. No claim of speed from these checks.
 1090 full campaign tests passed (suite started before the last new
 link test); 9 focused including the extra link test passed.
+
+### 07:16 UTC. R719..721 reporting plan (scientific selection closed)
+
+R719 combine existing full-precision contrasts for the two R138
+modes versus e5c44d89. Do not refit anything or pool studies.
+Cross-check matched scores from R492/135, R150/152/166/716b,
+R158, R510/511, R466 native recovery vs control (not the additional
+candidate), R487 recovery vs control. Show added and lost label
+counts separately from native score estimands. Use the original
+paired interval for each context; no pairwise intervals for pooled
+TreeFam-A or linked VGNC. Include all relevant conditions and
+explicit pooled-by-seed summaries, scopes and independent units;
+count no overlapping points as independent evidence. Do not
+promote any change because an interval includes zero. R720 audit
+procedures for interpreting transfer and precision costs; no
+averaging of development and stress conditions. R721 verify
+separate official functional metrics/coverage composition R175,
+no substitution for a benchmark F1. R702..707 due later separately;
+never allow one difficult or unfinished benchmark to disappear
+silently. No publication edits before validation. Compact records
+only; negligible storage (<10 MiB) vs ~318 GiB free.
+
+### 07:26 UTC. R719..722 label movements, functional coverage
+
+R719 validation_register.run(): 54 same-mode contrasts at the R138
+freeze. These are not independent observations: condition means and
+seed-cluster averages use the same runs; order tests share genes,
+scopes and seeds. Transcription verified using R716b and the raw
+movement and interval tables. R720a raw re-read: family_movements.py
+R720a-{ob,three,qfo}, jobs 110208..210 in series (1 CPU, 6 GiB),
+matched R694b and R668 family-wise. 70 + 255 + 18 units x 2 modes.
+R720b precision_balance.run(): for each eligible ratio T/S,
+P1-P0 = [(1-P0)(TP_added - TP_lost) - P0(FP_added - FP_removed)]/S1.
+Use weighted counts for OB, pseudocounts for tree references, and
+average at the native level before official rounding. Recall terms
+use the corresponding reference size. Union columns are the score
+of retaining control labels in addition to all new calls, not a
+consistent tree or tested method. Matched development Phy marginal
+OB precision raw 240/260=.92308 vs weighted .88444. Phy TreeFam-A
+P .95933142 -> .95956510; a union would score only .9585122.
+Also Zombi_70 Phy union P .9967345 below control .9969240 even
+though actual P .9970307. Removal of prior calls matters.
+
+R721 functional_balance.run(): checked evaluation receipts via
+R175_identity, R175_scores, R175_composition and R492; reconstruct
+raw averages from unique and retained means and verify within
+1.01e-8 of reported scores. GO/EC both-scored counts Seq
+139018/185160, Phy 82194/115979, values unchanged. GO changes
++.000139/-.003109 and EC -.006666/-.009344 arise from composition
+rather than differences in scores of pairs present in both sets.
+FAS score differences -.017809/-.017558 are unmatched: only 117
+and 2359 common scored pairs. No test of functional noninferiority.
+
+R722 clean export 176 files passed with NumPy and no raw data
+(4f89bc9c3b9a587fc5360b332d8151d384f4706b53b9ce3fdcc7cf540eca5f25).
+R645_envelopes/examples/sources included to preserve empirical
+tradeoffs; R719,720b,721 regenerate directly. 10 focused tests passed.

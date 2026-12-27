@@ -38,6 +38,20 @@ Look in `benchmark_tools/recall_campaign/`:
   R158 and R510 test transfer to yeast and partial synteny data.
   The check verifies point estimates for these external studies,
   not their raw inputs or all confidence limits.
+- **Where did precision fall?** R719_contrasts contrasts recovery
+  against the same execution mode without it. Interval endpoints
+  apply to paired changes, not absolute scores. Missing intervals
+  are not zeros. Rows share seeds, scopes and inputs; do not pool
+  them. R720a records family-level changes; R720b breaks changes
+  in precision and recall into contributions from added and lost
+  calls. Its union columns assume retaining every control call, a
+  diagnostic calculation rather than an executable method. R721
+  examines composition of scored functional subsets. FAS samples
+  are unmatched. GO, EC and FAS are not F1 benchmarks.
+- **Which alternatives?** R645 lists the source screens and
+  objective envelopes; R646 distinguishes post-selection exploratory
+  projections from a production choice. The source screens in the
+  full research branch are needed to rebuild these limits.
 - **Where did time go?** R712 links diagnostic evidence to inclusive
   timers from R711. A timer can appear on multiple rows. Do not
   sum across rows.
