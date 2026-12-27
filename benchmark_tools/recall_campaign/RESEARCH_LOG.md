@@ -12545,3 +12545,19 @@ simultaneous intervention inference.
     python copy_design.py
 
 Protocol 3a35c644dd0f16d2aade11ae1794ed3a302e16433736bc1781e8f58242e90e1e.
+
+R811b. 13:25 UTC. Important pre-execution correction. Comparing
+the verified R139 and R661 controls, the prior assumption of
+pair invariance is wrong for the whole mode. The constrained
+roots can agree as groups while pair counts change (as already
+shown in REPORT.md). Do not enforce or assert this false null.
+COPY_RECOVERY_ROOTS.md is a binding addendum before any R812-817
+inference or new QfO scores. R797 still active, no new QfO outcome
+yet. Keep the other R811 requirements. Within-tree invariance
+applies to the join step at fixed rooting. Prove both comparisons
+as in R530 (masks 0, 8, 7, 15). Six focused tests passed. Pair
+inventories for the four stages in R811b_roots.tsv are from
+copy_design.reference(), not new inferences. No changes to R138,
+the precision gates, the four interventions or the development
+classification. R809-native 110741 passed all five numerical
+blocks; R809-scalar 110742 under way. No parity claim yet.
