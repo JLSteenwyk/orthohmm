@@ -204,7 +204,8 @@ average uses OrthoBench, VGNC and SwissTrees; balanced averages the
 three QfO scores first, then gives the three datasets equal weight.
 Mean rank averages the five within-endpoint ranks with ties averaged.
 The front at one endpoint consists of methods not strictly dominated
-on precision and recall together.
+on precision and recall together: no competitor matches or exceeds
+both values and improves at least one.
 
 <!-- methods -->
 | Method | OrthoBench | VGNC | SwissTrees | TreeFam-A | Three Kingdoms | Mean | Primary | Balanced | Mean rank | P-R fronts |
@@ -246,6 +247,48 @@ The Phy difference versus OrthoFinder-Phy was -4.49 pp
 intervals: VGNC labels are dependent and TreeFam-A is pooled,
 so both were held fixed. These intervals do not account for
 method selection or population sampling. See [R695](R695_changes.tsv).
+
+### Where the recall gap remains
+
+The first three columns give OrthoHMM2-Phy with recovery minus
+OrthoFinder-Phy (3.1.5) in percentage points. The remaining
+columns partition **dR**, not dF1. Each positive counts once, by
+the last supporting stage of the OrthoHMM2 control. Each entry is
+the recall mass of positives unique to OrthoHMM2 minus that unique
+to OrthoFinder in the same category. Positive terms offset deficits.
+
+<!-- gaps -->
+| Endpoint | dP | dR | dF1 | Called | Candidate | Earlier group | Connected | Significant | Unscored | Weak |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| OrthoBench | +15.79 | -12.17 | +1.99 | +5.70 | -1.04 | -0.37 | -10.09 | -0.28 | -3.99 | -2.10 |
+| VGNC | +0.49 | -5.86 | -2.83 | +0.25 | -1.42 | -2.83 | -1.63 | -0.05 | -0.17 | -0.03 |
+| SwissTrees | +2.02 | -3.28 | -1.23 | +4.27 | -1.99 | -0.55 | -2.56 | +0.09 | -1.97 | -0.56 |
+| TreeFam-A | +3.50 | -20.21 | -14.28 | +1.32 | -3.59 | -12.43 | -5.13 | -0.002 | -0.24 | -0.13 |
+| Three Kingdoms | 0.00 | -11.22 | -6.08 | +0.61 | -0.56 | -1.35 | -2.56 | -0.33 | -4.61 | -2.43 |
+<!-- /gaps -->
+
+"Called" means called by the control. Among its misses, "Candidate"
+denotes co-occurrence in a candidate family, "Earlier group" an
+earlier co-clustering without a joint candidate, and "Connected" a
+path in the graph without co-clustering. For disconnected pairs,
+"Significant" means an observed HMM hit. Otherwise, "Unscored"
+means forced evaluation found a passing direction absent from
+the reported hits; "Weak" means neither direction passed. Shared
+ineligible misses contribute zero. Values may not sum after rounding.
+
+On OrthoBench, the connected category included 5,254 OrthoFinder-only
+and four OrthoHMM2-only positives, a net -10.09 pp (family interval
+-16.63 to -5.09). On Three Kingdoms, the unscored category accounted
+for -4.61 pp (-6.19 to -3.17). On TreeFam-A, earlier co-clustering
+accounted for -12.43 pp. These are descriptions of disagreements,
+not the attainable gain from lowering a threshold. A change could
+also lose correct predictions or introduce new false positives.
+
+[R729](R729_labels.tsv) records the intersections. [R730](R730_paths.tsv)
+applies the scoring weights before summation, including the smoothed
+recall denominators on tree references. The constant smoothing term
+cancels in contrasts. Paired intervals use the same 20,000 draws as
+R669. No family interval is implied for VGNC or pooled TreeFam-A.
 
 ## Independent tests and stress tests
 

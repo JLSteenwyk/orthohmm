@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 07:52 UTC
+Updated 2026-12-27 08:12 UTC
 
 - Science locked. R138 967f2b39 (R134-supported) opt-in only.
   Do not tune on R137, R149..152, R158, R466/487, R510 or later
@@ -81,3 +81,7 @@ Updated 2026-12-27 07:52 UTC
   R723 missing ETE3 import dependency corrected in R723b. Clean
   stock-install 8/8 exact on 4 regenerated cases, not a timing study.
   Extend packet/report on R666/R707/R542/R615 completion.
+- R729..731 complete. R730_paths values are fractions on official
+  recall scales before rounding, not raw fractions; both differences
+  OH-recovery minus control / minus OF3-Phy. Do not train on these
+  results. R731 portable replay with eight report tables verified.

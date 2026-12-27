@@ -42,6 +42,12 @@ Look in `benchmark_tools/recall_campaign/`:
   R158 and R510 test transfer to yeast and partial synteny data.
   The check verifies point estimates for these external studies,
   not their raw inputs or all confidence limits.
+- **Why does recall differ from full OrthoFinder?** R729 locates
+  the two Phy methods' shared and exclusive calls on positives
+  with respect to the original OrthoHMM2 pipeline. R730 separates
+  raw counts from changes on the weighted recall scale. The
+  total rows must reproduce both control and comparator contrasts
+  and the recorded intervals on the three resampled references.
 - **Where did precision fall?** R719_contrasts contrasts recovery
   against the same execution mode without it. Interval endpoints
   apply to paired changes, not absolute scores. Missing intervals

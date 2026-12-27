@@ -11360,3 +11360,55 @@ new artifacts on 317 GiB free. Keep logs and all failed attempts.
 07:55 UTC. Focused tests 16 passed. Full frozen01 research suite
 1,112 passed, four warnings. R541C retry and R660-QfO still active;
 supplementary stress test running. No change to the R138 decision.
+
+### 08:00 UTC. R729..730 source of the same-mode Phy recall gap
+
+Prespecified descriptive synthesis. R330/331/595/644c/670 count raw
+events. Raw label counts need not give the order or size of effects
+on the displayed recall scale. No use of outcomes in development.
+R729 join R005 traces and R644c terminal loss masks to frozen R222
+and full OrthoFinder 3.1.5 calls through R668 readers. For each
+positive, keep the control's last support category or "control_hit",
+independent of the later calls. Record same-mode Phy intersection,
+OrthoHMM2-only, OrthoFinder-only and common misses per category and
+unit. QfO native pairs, OrthoBench and BUSCO membership; all positives
+stay in the denominator. No new predictions. One Slurm core per
+input, 12 GiB limits, <0.1 GiB additional space on 316 GiB free.
+
+R730: decompose both recovery minus original and recovery minus
+OrthoFinder in pp of reported recall, using fixed official weights
+or smoothed family denominators (constant cancels in differences).
+R644c causes exclusive; no causality implied. Collapse by control
+hit, ineligible, within candidate, earlier partition only, connected
+only, direct significant but disconnected, missed potentially
+significant and residual weak direct evidence. Include both directions
+of disagreement, not only comparator-exclusive positives. R000
+paired resampling for OB, Swiss and Three (20,000, 61125, as R669).
+Require agreement with full scores and existing uncertainty where
+available. No family intervals for pooled TreeFam-A or VGNC. Do not
+turn descriptive post-selection intervals into adjustment for
+method selection. Keep original P and F1 beside the recall contrast.
+
+### 08:12 UTC. R729..731 weighted attribution
+
+110296/7/8 ('recall_origins.py R729-D' for ob/three/qfo with
+frozen01) read back R668 sources, R005 traces and both modes of
+Phy output (without and with recovery). 758 nonempty intersections.
+python recall_points.py, full positive contingency verification vs
+R644c / R670, family totals vs R720a / R668, and R719 / R669 total
+intervals matched. R730 sign = recovery minus other. Conditional
+intervals in pp, no intervals for pooled/dependent data:
+- OB: 4 OH-only vs 5254 OF-only in the connected but never clustered
+  class, -10.09 [-16.63,-5.09] of -12.17 total. P higher by 15.79.
+- TreeFam-A: 35 vs 5446, -12.43 due to earlier co-clustering without
+  a shared candidate, of -20.21. VGNC this class is -2.83 of -5.86.
+- Swiss: -3.28 total [-11.04,5.26]; 47 vs 202 in connected only
+  (-2.56). Nine lost control positives cost .58 pp.
+- Three: 0 vs 339, -4.61 [-6.19,-3.17] from missed passing direct
+  comparisons outside the connected components of the original
+  graph, of -11.22 total. This does not identify safe added calls.
+R731 fresh export as in R728. 188 payload files, SHA-256
+4277973a520b2138ceeb0842f0ec01f86960794913630a2c36732c76e91e7eeb.
+26 focused and 1122 full frozen01 tests passed (4 full-suite
+warnings). No change in scientific decisions, seeds or the live
+manuscript. Active R541C and R660, broad correctness jobs ongoing.

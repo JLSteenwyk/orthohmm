@@ -29,6 +29,7 @@ import validation_register
 import precision_balance
 import functional_balance
 import report_cards
+import recall_points
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -265,6 +266,7 @@ def run():
         (validation_register,("R719_contrasts",)),
         (precision_balance,("R720b_balance",)),
         (functional_balance,("R721_functional",)),
+        (recall_points,("R730_paths",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

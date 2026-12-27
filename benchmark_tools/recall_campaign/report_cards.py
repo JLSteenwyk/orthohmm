@@ -113,6 +113,25 @@ def functions():
     return md(["Mode","Measure","Control","Recovery","Scored before","Scored after","Shared","Changed"],out)
 
 
+def gaps():
+    data = keyed(records("R730_paths"), "endpoint","scope")
+    result = []
+    for ep in ENDPOINTS:
+        row, = records("R330_scores",endpoint=ep,mode="phy")
+        fields = [pp(row["delta_"+m]) for m in ("precision","recall","f1")]
+        parts = [data[ep, key] for key in ("control_hit","candidate","earlier_partition",
+                "connected","significant","unscored_passing","weak")]
+        check(data[ep,"ineligible"]["vs_of"],0,"ineligible")
+        check(sum(float(r["vs_of"]) for r in parts),data[ep,"total"]["vs_of"],ep)
+        if abs(float(row["delta_recall"])-float(data[ep,"total"]["vs_of"]))>1e-8:
+            raise ValueError("Recall discrepancy: " + ep)
+        terms = [pp(r["vs_of"]) if abs(float(r["vs_of"]))>=.00005 else
+                 ("0.00" if not float(r["vs_of"]) else pp(r["vs_of"],3)) for r in parts]
+        result.append([ep,*fields,*terms])
+    return md(["Endpoint","dP","dR","dF1","Called","Candidate","Earlier group",
+               "Connected","Significant","Unscored","Weak"],result)
+
+
 def cost():
     ratios = keyed(records("R179_ratios"), "size","mode","metric")
     summary = keyed(records("R179_summary"), "source","size","mode","metric")
@@ -136,7 +155,7 @@ def cost():
 
 
 CARDS = dict(funnel=funnel, principal=principal, methods=methods, limitations=limitations,
-             transfer=transfer, functions=functions, cost=cost)
+             transfer=transfer, functions=functions, cost=cost, gaps=gaps)
 
 
 def render(name):

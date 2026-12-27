@@ -1,0 +1,759 @@
+dataset	endpoint	index	reason	both	oh_only	of_only	neither
+ob	OrthoBench	0	control_hit	91	0	0	0
+ob	OrthoBench	1	control_hit	21	0	0	0
+ob	OrthoBench	2	control_hit	808	320	0	0
+ob	OrthoBench	3	control_hit	55	0	0	0
+ob	OrthoBench	4	control_hit	438	30	0	0
+ob	OrthoBench	5	control_hit	821	83	0	0
+ob	OrthoBench	6	control_hit	770	78	0	0
+ob	OrthoBench	7	control_hit	66	0	0	0
+ob	OrthoBench	8	control_hit	154	0	0	0
+ob	OrthoBench	9	control_hit	3	0	0	0
+ob	OrthoBench	10	control_hit	774	261	0	0
+ob	OrthoBench	11	control_hit	862	0	0	0
+ob	OrthoBench	12	control_hit	6	0	0	0
+ob	OrthoBench	13	control_hit	38	0	0	0
+ob	OrthoBench	14	control_hit	253	0	0	0
+ob	OrthoBench	15	control_hit	253	0	0	0
+ob	OrthoBench	16	control_hit	378	0	0	0
+ob	OrthoBench	17	control_hit	66	0	0	0
+ob	OrthoBench	18	control_hit	66	12	0	0
+ob	OrthoBench	19	control_hit	253	47	0	0
+ob	OrthoBench	20	control_hit	2003	122	0	0
+ob	OrthoBench	21	control_hit	210	21	0	0
+ob	OrthoBench	22	control_hit	378	0	0	0
+ob	OrthoBench	23	control_hit	1225	50	0	0
+ob	OrthoBench	24	control_hit	78	0	0	0
+ob	OrthoBench	25	control_hit	780	0	0	0
+ob	OrthoBench	26	control_hit	121	0	0	0
+ob	OrthoBench	27	control_hit	100	0	0	0
+ob	OrthoBench	28	control_hit	55	0	0	0
+ob	OrthoBench	29	control_hit	78	0	0	0
+ob	OrthoBench	30	control_hit	465	0	0	0
+ob	OrthoBench	31	control_hit	91	0	0	0
+ob	OrthoBench	32	control_hit	137	241	0	0
+ob	OrthoBench	33	control_hit	210	0	0	0
+ob	OrthoBench	34	control_hit	326	0	0	0
+ob	OrthoBench	35	control_hit	946	44	0	0
+ob	OrthoBench	36	control_hit	465	0	0	0
+ob	OrthoBench	37	control_hit	36	0	0	0
+ob	OrthoBench	38	control_hit	120	0	0	0
+ob	OrthoBench	39	control_hit	55	0	0	0
+ob	OrthoBench	40	control_hit	105	31	0	0
+ob	OrthoBench	41	control_hit	29	0	0	0
+ob	OrthoBench	42	control_hit	94	42	0	0
+ob	OrthoBench	43	control_hit	78	0	0	0
+ob	OrthoBench	44	control_hit	55	0	0	0
+ob	OrthoBench	45	control_hit	325	171	0	0
+ob	OrthoBench	46	control_hit	412	90	0	0
+ob	OrthoBench	47	control_hit	562	105	0	0
+ob	OrthoBench	48	control_hit	29	0	0	0
+ob	OrthoBench	49	control_hit	66	0	0	0
+ob	OrthoBench	50	control_hit	69	51	0	0
+ob	OrthoBench	51	control_hit	91	0	0	0
+ob	OrthoBench	52	control_hit	45	0	0	0
+ob	OrthoBench	53	control_hit	448	0	0	0
+ob	OrthoBench	54	control_hit	351	0	0	0
+ob	OrthoBench	55	control_hit	21	0	0	0
+ob	OrthoBench	56	control_hit	91	0	0	0
+ob	OrthoBench	57	control_hit	123	5	0	0
+ob	OrthoBench	58	control_hit	45	0	0	0
+ob	OrthoBench	59	control_hit	2016	0	0	0
+ob	OrthoBench	60	control_hit	115	99	0	0
+ob	OrthoBench	61	control_hit	55	0	0	0
+ob	OrthoBench	62	control_hit	171	0	0	0
+ob	OrthoBench	63	control_hit	45	0	0	0
+ob	OrthoBench	64	control_hit	28	0	0	0
+ob	OrthoBench	65	control_hit	78	0	0	0
+ob	OrthoBench	66	control_hit	66	0	0	0
+ob	OrthoBench	67	control_hit	325	0	0	0
+ob	OrthoBench	68	control_hit	91	107	0	0
+ob	OrthoBench	69	control_hit	66	0	0	0
+ob	OrthoBench	10	membership	0	0	11	374
+ob	OrthoBench	12	membership	0	0	8	2
+ob	OrthoBench	20	membership	0	0	721	85
+ob	OrthoBench	53	membership	0	0	5	0
+ob	OrthoBench	60	membership	0	0	0	140
+ob	OrthoBench	0	root_split	0	0	14	0
+ob	OrthoBench	7	root_split	0	0	12	0
+ob	OrthoBench	10	root_split	0	0	0	92
+ob	OrthoBench	41	root_split	0	0	16	0
+ob	OrthoBench	5	transient_cluster	0	0	41	2
+ob	OrthoBench	6	transient_cluster	0	0	5	0
+ob	OrthoBench	19	transient_cluster	0	0	23	2
+ob	OrthoBench	34	transient_cluster	0	0	52	0
+ob	OrthoBench	1	different_leiden	0	0	30	0
+ob	OrthoBench	2	different_leiden	0	0	40	8
+ob	OrthoBench	3	different_leiden	0	0	11	0
+ob	OrthoBench	4	different_leiden	0	0	90	3
+ob	OrthoBench	5	different_leiden	0	0	41	2
+ob	OrthoBench	6	different_leiden	0	0	507	24
+ob	OrthoBench	7	different_leiden	0	0	13	0
+ob	OrthoBench	8	different_leiden	0	0	57	0
+ob	OrthoBench	10	different_leiden	0	0	202	875
+ob	OrthoBench	11	different_leiden	42	0	131	0
+ob	OrthoBench	12	different_leiden	0	0	1	0
+ob	OrthoBench	13	different_leiden	0	0	99	0
+ob	OrthoBench	15	different_leiden	0	0	47	0
+ob	OrthoBench	19	different_leiden	0	0	0	26
+ob	OrthoBench	20	different_leiden	0	0	1292	902
+ob	OrthoBench	21	different_leiden	0	0	21	1
+ob	OrthoBench	22	different_leiden	0	0	1968	0
+ob	OrthoBench	26	different_leiden	0	0	69	0
+ob	OrthoBench	27	different_leiden	0	0	110	0
+ob	OrthoBench	30	different_leiden	31	0	0	0
+ob	OrthoBench	32	different_leiden	0	0	0	28
+ob	OrthoBench	34	different_leiden	0	0	28	0
+ob	OrthoBench	36	different_leiden	0	0	31	0
+ob	OrthoBench	38	different_leiden	0	0	51	19
+ob	OrthoBench	44	different_leiden	0	0	11	0
+ob	OrthoBench	46	different_leiden	116	4	0	0
+ob	OrthoBench	52	different_leiden	0	0	10	0
+ob	OrthoBench	57	different_leiden	0	0	310	387
+ob	OrthoBench	59	different_leiden	0	0	43	0
+ob	OrthoBench	60	different_leiden	0	0	21	0
+ob	OrthoBench	63	different_leiden	0	0	0	1
+ob	OrthoBench	64	different_leiden	0	0	8	0
+ob	OrthoBench	69	different_leiden	0	0	12	0
+ob	OrthoBench	1	discarded_edge	0	0	7	0
+ob	OrthoBench	2	discarded_edge	0	0	2	0
+ob	OrthoBench	5	discarded_edge	0	0	7	1
+ob	OrthoBench	6	discarded_edge	0	0	6	0
+ob	OrthoBench	8	discarded_edge	0	0	8	0
+ob	OrthoBench	10	discarded_edge	0	0	0	2
+ob	OrthoBench	12	discarded_edge	0	0	5	1
+ob	OrthoBench	13	discarded_edge	0	0	1	0
+ob	OrthoBench	19	discarded_edge	0	0	22	1
+ob	OrthoBench	20	discarded_edge	0	0	12	0
+ob	OrthoBench	27	discarded_edge	0	0	1	0
+ob	OrthoBench	28	discarded_edge	3	0	0	0
+ob	OrthoBench	34	discarded_edge	0	0	0	2
+ob	OrthoBench	35	discarded_edge	0	0	14	0
+ob	OrthoBench	36	discarded_edge	0	0	1	0
+ob	OrthoBench	47	discarded_edge	0	0	0	64
+ob	OrthoBench	49	discarded_edge	0	0	0	2
+ob	OrthoBench	52	discarded_edge	0	0	0	1
+ob	OrthoBench	53	discarded_edge	0	0	1	4
+ob	OrthoBench	57	discarded_edge	0	0	2	1
+ob	OrthoBench	63	discarded_edge	0	0	0	3
+ob	OrthoBench	68	discarded_edge	0	0	0	1
+ob	OrthoBench	1	missed_candidate_passes_hmm	0	0	67	3
+ob	OrthoBench	2	missed_candidate_passes_hmm	0	0	39	3
+ob	OrthoBench	5	missed_candidate_passes_hmm	0	0	79	44
+ob	OrthoBench	6	missed_candidate_passes_hmm	0	0	79	5
+ob	OrthoBench	8	missed_candidate_passes_hmm	0	0	26	0
+ob	OrthoBench	10	missed_candidate_passes_hmm	0	0	55	43
+ob	OrthoBench	12	missed_candidate_passes_hmm	0	0	13	6
+ob	OrthoBench	13	missed_candidate_passes_hmm	0	0	36	2
+ob	OrthoBench	16	missed_candidate_passes_hmm	0	0	28	0
+ob	OrthoBench	19	missed_candidate_passes_hmm	0	0	2	1
+ob	OrthoBench	20	missed_candidate_passes_hmm	0	0	1608	193
+ob	OrthoBench	27	missed_candidate_passes_hmm	0	0	51	0
+ob	OrthoBench	28	missed_candidate_passes_hmm	20	0	0	0
+ob	OrthoBench	32	missed_candidate_passes_hmm	0	0	14	14
+ob	OrthoBench	34	missed_candidate_passes_hmm	0	0	26	30
+ob	OrthoBench	35	missed_candidate_passes_hmm	0	0	29	0
+ob	OrthoBench	36	missed_candidate_passes_hmm	0	0	19	26
+ob	OrthoBench	39	missed_candidate_passes_hmm	0	0	0	22
+ob	OrthoBench	41	missed_candidate_passes_hmm	0	0	1	0
+ob	OrthoBench	43	missed_candidate_passes_hmm	0	0	0	3
+ob	OrthoBench	44	missed_candidate_passes_hmm	0	0	11	0
+ob	OrthoBench	46	missed_candidate_passes_hmm	0	8	0	0
+ob	OrthoBench	47	missed_candidate_passes_hmm	0	0	0	46
+ob	OrthoBench	48	missed_candidate_passes_hmm	16	0	0	0
+ob	OrthoBench	49	missed_candidate_passes_hmm	0	0	1	22
+ob	OrthoBench	50	missed_candidate_passes_hmm	0	0	3	12
+ob	OrthoBench	51	missed_candidate_passes_hmm	0	0	14	0
+ob	OrthoBench	52	missed_candidate_passes_hmm	0	0	5	1
+ob	OrthoBench	53	missed_candidate_passes_hmm	0	0	36	23
+ob	OrthoBench	56	missed_candidate_passes_hmm	0	0	14	0
+ob	OrthoBench	57	missed_candidate_passes_hmm	0	0	55	25
+ob	OrthoBench	59	missed_candidate_passes_hmm	0	0	39	9
+ob	OrthoBench	60	missed_candidate_passes_hmm	0	0	0	13
+ob	OrthoBench	63	missed_candidate_passes_hmm	0	0	0	5
+ob	OrthoBench	66	missed_candidate_passes_hmm	0	0	12	0
+ob	OrthoBench	67	missed_candidate_passes_hmm	0	0	17	0
+ob	OrthoBench	68	missed_candidate_passes_hmm	0	0	0	23
+ob	OrthoBench	1	insufficient_direct_score	0	0	11	32
+ob	OrthoBench	2	insufficient_direct_score	0	0	0	5
+ob	OrthoBench	5	insufficient_direct_score	0	0	1	6
+ob	OrthoBench	6	insufficient_direct_score	0	0	119	3
+ob	OrthoBench	8	insufficient_direct_score	0	0	8	0
+ob	OrthoBench	10	insufficient_direct_score	0	0	6	1676
+ob	OrthoBench	12	insufficient_direct_score	0	0	30	279
+ob	OrthoBench	13	insufficient_direct_score	0	0	79	21
+ob	OrthoBench	19	insufficient_direct_score	0	0	0	1
+ob	OrthoBench	20	insufficient_direct_score	0	0	361	451
+ob	OrthoBench	27	insufficient_direct_score	0	0	14	0
+ob	OrthoBench	32	insufficient_direct_score	0	0	0	1
+ob	OrthoBench	34	insufficient_direct_score	0	0	3	29
+ob	OrthoBench	35	insufficient_direct_score	0	0	1	1
+ob	OrthoBench	36	insufficient_direct_score	0	0	12	7
+ob	OrthoBench	39	insufficient_direct_score	0	0	0	1
+ob	OrthoBench	41	insufficient_direct_score	0	0	9	0
+ob	OrthoBench	43	insufficient_direct_score	0	0	0	10
+ob	OrthoBench	44	insufficient_direct_score	0	0	1	0
+ob	OrthoBench	47	insufficient_direct_score	0	0	0	3
+ob	OrthoBench	50	insufficient_direct_score	0	0	0	1
+ob	OrthoBench	52	insufficient_direct_score	0	0	6	10
+ob	OrthoBench	53	insufficient_direct_score	0	0	156	273
+ob	OrthoBench	54	insufficient_direct_score	0	0	0	55
+ob	OrthoBench	56	insufficient_direct_score	0	0	0	15
+ob	OrthoBench	57	insufficient_direct_score	0	0	46	271
+ob	OrthoBench	59	insufficient_direct_score	0	0	113	58
+ob	OrthoBench	60	insufficient_direct_score	0	0	0	47
+ob	OrthoBench	62	insufficient_direct_score	0	0	0	39
+ob	OrthoBench	63	insufficient_direct_score	0	0	0	37
+ob	OrthoBench	64	insufficient_direct_score	0	0	0	9
+ob	OrthoBench	65	insufficient_direct_score	0	0	0	13
+ob	OrthoBench	67	insufficient_direct_score	0	0	9	0
+ob	OrthoBench	68	insufficient_direct_score	0	0	0	243
+three	Three Kingdoms	0	control_hit	45	0	0	0
+three	Three Kingdoms	1	control_hit	45	0	0	0
+three	Three Kingdoms	2	control_hit	21	0	0	0
+three	Three Kingdoms	3	control_hit	21	0	0	0
+three	Three Kingdoms	4	control_hit	21	7	0	0
+three	Three Kingdoms	5	control_hit	21	7	0	0
+three	Three Kingdoms	6	control_hit	15	0	0	0
+three	Three Kingdoms	7	control_hit	1	0	0	0
+three	Three Kingdoms	8	control_hit	10	0	0	0
+three	Three Kingdoms	9	control_hit	13	15	0	0
+three	Three Kingdoms	10	control_hit	21	0	0	0
+three	Three Kingdoms	11	control_hit	21	0	0	0
+three	Three Kingdoms	12	control_hit	15	0	0	0
+three	Three Kingdoms	13	control_hit	28	0	0	0
+three	Three Kingdoms	14	control_hit	21	0	0	0
+three	Three Kingdoms	15	control_hit	28	0	0	0
+three	Three Kingdoms	16	control_hit	28	0	0	0
+three	Three Kingdoms	17	control_hit	15	0	0	0
+three	Three Kingdoms	18	control_hit	36	0	0	0
+three	Three Kingdoms	19	control_hit	36	0	0	0
+three	Three Kingdoms	20	control_hit	10	0	0	0
+three	Three Kingdoms	21	control_hit	36	0	0	0
+three	Three Kingdoms	22	control_hit	16	0	0	0
+three	Three Kingdoms	23	control_hit	36	0	0	0
+three	Three Kingdoms	24	control_hit	36	0	0	0
+three	Three Kingdoms	25	control_hit	15	0	0	0
+three	Three Kingdoms	26	control_hit	36	0	0	0
+three	Three Kingdoms	27	control_hit	21	0	0	0
+three	Three Kingdoms	28	control_hit	3	0	0	0
+three	Three Kingdoms	29	control_hit	36	0	0	0
+three	Three Kingdoms	30	control_hit	45	0	0	0
+three	Three Kingdoms	31	control_hit	45	0	0	0
+three	Three Kingdoms	32	control_hit	21	0	0	0
+three	Three Kingdoms	33	control_hit	45	0	0	0
+three	Three Kingdoms	34	control_hit	36	0	0	0
+three	Three Kingdoms	35	control_hit	1	0	0	0
+three	Three Kingdoms	36	control_hit	21	0	0	0
+three	Three Kingdoms	37	control_hit	28	0	0	0
+three	Three Kingdoms	38	control_hit	6	0	0	0
+three	Three Kingdoms	39	control_hit	28	0	0	0
+three	Three Kingdoms	40	control_hit	15	0	0	0
+three	Three Kingdoms	41	control_hit	28	0	0	0
+three	Three Kingdoms	42	control_hit	21	0	0	0
+three	Three Kingdoms	43	control_hit	45	0	0	0
+three	Three Kingdoms	44	control_hit	21	0	0	0
+three	Three Kingdoms	45	control_hit	36	0	0	0
+three	Three Kingdoms	46	control_hit	21	0	0	0
+three	Three Kingdoms	47	control_hit	34	0	0	0
+three	Three Kingdoms	48	control_hit	28	0	0	0
+three	Three Kingdoms	49	control_hit	28	0	0	0
+three	Three Kingdoms	50	control_hit	21	0	0	0
+three	Three Kingdoms	51	control_hit	3	0	0	0
+three	Three Kingdoms	52	control_hit	28	0	0	0
+three	Three Kingdoms	53	control_hit	16	0	0	0
+three	Three Kingdoms	54	control_hit	16	0	0	0
+three	Three Kingdoms	55	control_hit	21	0	0	0
+three	Three Kingdoms	56	control_hit	28	0	0	0
+three	Three Kingdoms	57	control_hit	21	0	0	0
+three	Three Kingdoms	58	control_hit	21	0	0	0
+three	Three Kingdoms	59	control_hit	7	0	0	0
+three	Three Kingdoms	60	control_hit	28	0	0	0
+three	Three Kingdoms	61	control_hit	45	0	0	0
+three	Three Kingdoms	62	control_hit	28	0	0	0
+three	Three Kingdoms	63	control_hit	15	0	0	0
+three	Three Kingdoms	64	control_hit	10	0	0	0
+three	Three Kingdoms	65	control_hit	21	0	0	0
+three	Three Kingdoms	66	control_hit	21	0	0	0
+three	Three Kingdoms	67	control_hit	9	0	0	0
+three	Three Kingdoms	68	control_hit	28	0	0	0
+three	Three Kingdoms	69	control_hit	16	0	0	0
+three	Three Kingdoms	70	control_hit	7	0	0	0
+three	Three Kingdoms	71	control_hit	28	0	0	0
+three	Three Kingdoms	72	control_hit	15	0	0	0
+three	Three Kingdoms	73	control_hit	4	0	0	0
+three	Three Kingdoms	74	control_hit	28	0	0	0
+three	Three Kingdoms	75	control_hit	21	0	0	0
+three	Three Kingdoms	76	control_hit	28	0	0	0
+three	Three Kingdoms	77	control_hit	9	0	0	0
+three	Three Kingdoms	78	control_hit	20	0	0	0
+three	Three Kingdoms	79	control_hit	45	0	0	0
+three	Three Kingdoms	80	control_hit	21	0	0	0
+three	Three Kingdoms	81	control_hit	15	0	0	0
+three	Three Kingdoms	82	control_hit	55	0	0	0
+three	Three Kingdoms	83	control_hit	28	0	0	0
+three	Three Kingdoms	84	control_hit	36	0	0	0
+three	Three Kingdoms	85	control_hit	15	0	0	0
+three	Three Kingdoms	86	control_hit	16	0	0	0
+three	Three Kingdoms	87	control_hit	28	0	0	0
+three	Three Kingdoms	88	control_hit	4	0	0	0
+three	Three Kingdoms	89	control_hit	15	0	0	0
+three	Three Kingdoms	90	control_hit	28	0	0	0
+three	Three Kingdoms	91	control_hit	3	0	0	0
+three	Three Kingdoms	92	control_hit	21	0	0	0
+three	Three Kingdoms	93	control_hit	16	0	0	0
+three	Three Kingdoms	94	control_hit	55	0	0	0
+three	Three Kingdoms	95	control_hit	21	0	0	0
+three	Three Kingdoms	96	control_hit	9	0	0	0
+three	Three Kingdoms	97	control_hit	28	0	0	0
+three	Three Kingdoms	98	control_hit	45	0	0	0
+three	Three Kingdoms	99	control_hit	9	0	0	0
+three	Three Kingdoms	100	control_hit	10	0	0	0
+three	Three Kingdoms	101	control_hit	3	0	0	0
+three	Three Kingdoms	102	control_hit	36	0	0	0
+three	Three Kingdoms	103	control_hit	36	0	0	0
+three	Three Kingdoms	104	control_hit	45	0	0	0
+three	Three Kingdoms	105	control_hit	28	0	0	0
+three	Three Kingdoms	106	control_hit	3	0	0	0
+three	Three Kingdoms	107	control_hit	15	0	0	0
+three	Three Kingdoms	108	control_hit	28	0	0	0
+three	Three Kingdoms	109	control_hit	28	0	0	0
+three	Three Kingdoms	110	control_hit	6	0	0	0
+three	Three Kingdoms	111	control_hit	21	0	0	0
+three	Three Kingdoms	112	control_hit	21	0	0	0
+three	Three Kingdoms	113	control_hit	21	0	0	0
+three	Three Kingdoms	114	control_hit	21	0	0	0
+three	Three Kingdoms	115	control_hit	1	0	0	0
+three	Three Kingdoms	116	control_hit	45	0	0	0
+three	Three Kingdoms	117	control_hit	15	0	0	0
+three	Three Kingdoms	118	control_hit	28	0	0	0
+three	Three Kingdoms	119	control_hit	36	0	0	0
+three	Three Kingdoms	120	control_hit	45	0	0	0
+three	Three Kingdoms	121	control_hit	9	0	0	0
+three	Three Kingdoms	122	control_hit	2	0	0	0
+three	Three Kingdoms	123	control_hit	28	0	0	0
+three	Three Kingdoms	124	control_hit	10	0	0	0
+three	Three Kingdoms	125	control_hit	10	0	0	0
+three	Three Kingdoms	126	control_hit	9	0	0	0
+three	Three Kingdoms	127	control_hit	36	0	0	0
+three	Three Kingdoms	128	control_hit	6	0	0	0
+three	Three Kingdoms	129	control_hit	1	0	0	0
+three	Three Kingdoms	130	control_hit	28	0	0	0
+three	Three Kingdoms	131	control_hit	6	0	0	0
+three	Three Kingdoms	132	control_hit	21	0	0	0
+three	Three Kingdoms	133	control_hit	15	0	0	0
+three	Three Kingdoms	134	control_hit	4	0	0	0
+three	Three Kingdoms	135	control_hit	16	0	0	0
+three	Three Kingdoms	136	control_hit	15	0	0	0
+three	Three Kingdoms	137	control_hit	18	0	0	0
+three	Three Kingdoms	138	control_hit	15	0	0	0
+three	Three Kingdoms	139	control_hit	15	0	0	0
+three	Three Kingdoms	140	control_hit	21	0	0	0
+three	Three Kingdoms	141	control_hit	4	0	0	0
+three	Three Kingdoms	142	control_hit	10	0	0	0
+three	Three Kingdoms	143	control_hit	28	0	0	0
+three	Three Kingdoms	144	control_hit	45	0	0	0
+three	Three Kingdoms	145	control_hit	3	0	0	0
+three	Three Kingdoms	146	control_hit	28	0	0	0
+three	Three Kingdoms	147	control_hit	1	0	0	0
+three	Three Kingdoms	148	control_hit	3	0	0	0
+three	Three Kingdoms	149	control_hit	21	0	0	0
+three	Three Kingdoms	150	control_hit	36	0	0	0
+three	Three Kingdoms	151	control_hit	36	0	0	0
+three	Three Kingdoms	152	control_hit	21	0	0	0
+three	Three Kingdoms	153	control_hit	28	0	0	0
+three	Three Kingdoms	154	control_hit	10	0	0	0
+three	Three Kingdoms	155	control_hit	7	0	0	0
+three	Three Kingdoms	156	control_hit	36	0	0	0
+three	Three Kingdoms	158	control_hit	12	16	0	0
+three	Three Kingdoms	159	control_hit	28	0	0	0
+three	Three Kingdoms	160	control_hit	22	0	0	0
+three	Three Kingdoms	161	control_hit	21	0	0	0
+three	Three Kingdoms	162	control_hit	45	0	0	0
+three	Three Kingdoms	163	control_hit	28	0	0	0
+three	Three Kingdoms	164	control_hit	36	0	0	0
+three	Three Kingdoms	165	control_hit	28	0	0	0
+three	Three Kingdoms	166	control_hit	28	0	0	0
+three	Three Kingdoms	167	control_hit	21	0	0	0
+three	Three Kingdoms	168	control_hit	45	0	0	0
+three	Three Kingdoms	169	control_hit	45	0	0	0
+three	Three Kingdoms	170	control_hit	21	0	0	0
+three	Three Kingdoms	171	control_hit	4	0	0	0
+three	Three Kingdoms	172	control_hit	28	0	0	0
+three	Three Kingdoms	173	control_hit	36	0	0	0
+three	Three Kingdoms	175	control_hit	28	0	0	0
+three	Three Kingdoms	176	control_hit	11	0	0	0
+three	Three Kingdoms	177	control_hit	28	0	0	0
+three	Three Kingdoms	178	control_hit	21	0	0	0
+three	Three Kingdoms	179	control_hit	28	0	0	0
+three	Three Kingdoms	180	control_hit	16	0	0	0
+three	Three Kingdoms	181	control_hit	21	0	0	0
+three	Three Kingdoms	182	control_hit	21	0	0	0
+three	Three Kingdoms	183	control_hit	28	0	0	0
+three	Three Kingdoms	184	control_hit	21	0	0	0
+three	Three Kingdoms	185	control_hit	10	0	0	0
+three	Three Kingdoms	186	control_hit	7	0	0	0
+three	Three Kingdoms	187	control_hit	36	0	0	0
+three	Three Kingdoms	188	control_hit	6	0	0	0
+three	Three Kingdoms	189	control_hit	21	0	0	0
+three	Three Kingdoms	190	control_hit	36	0	0	0
+three	Three Kingdoms	191	control_hit	7	0	0	0
+three	Three Kingdoms	192	control_hit	7	0	0	0
+three	Three Kingdoms	193	control_hit	45	0	0	0
+three	Three Kingdoms	194	control_hit	21	0	0	0
+three	Three Kingdoms	195	control_hit	8	0	0	0
+three	Three Kingdoms	196	control_hit	8	0	0	0
+three	Three Kingdoms	197	control_hit	21	0	0	0
+three	Three Kingdoms	198	control_hit	9	0	0	0
+three	Three Kingdoms	199	control_hit	28	0	0	0
+three	Three Kingdoms	200	control_hit	15	0	0	0
+three	Three Kingdoms	201	control_hit	36	0	0	0
+three	Three Kingdoms	202	control_hit	8	0	0	0
+three	Three Kingdoms	203	control_hit	28	0	0	0
+three	Three Kingdoms	204	control_hit	28	0	0	0
+three	Three Kingdoms	205	control_hit	16	0	0	0
+three	Three Kingdoms	206	control_hit	45	0	0	0
+three	Three Kingdoms	207	control_hit	21	0	0	0
+three	Three Kingdoms	208	control_hit	7	0	0	0
+three	Three Kingdoms	209	control_hit	28	0	0	0
+three	Three Kingdoms	210	control_hit	21	0	0	0
+three	Three Kingdoms	211	control_hit	36	0	0	0
+three	Three Kingdoms	212	control_hit	28	0	0	0
+three	Three Kingdoms	213	control_hit	21	0	0	0
+three	Three Kingdoms	214	control_hit	36	0	0	0
+three	Three Kingdoms	215	control_hit	11	0	0	0
+three	Three Kingdoms	216	control_hit	36	0	0	0
+three	Three Kingdoms	217	control_hit	12	0	0	0
+three	Three Kingdoms	218	control_hit	15	0	0	0
+three	Three Kingdoms	219	control_hit	21	0	0	0
+three	Three Kingdoms	220	control_hit	15	0	0	0
+three	Three Kingdoms	221	control_hit	15	0	0	0
+three	Three Kingdoms	222	control_hit	21	0	0	0
+three	Three Kingdoms	223	control_hit	28	0	0	0
+three	Three Kingdoms	224	control_hit	6	0	0	0
+three	Three Kingdoms	225	control_hit	21	0	0	0
+three	Three Kingdoms	226	control_hit	36	0	0	0
+three	Three Kingdoms	227	control_hit	21	0	0	0
+three	Three Kingdoms	228	control_hit	45	0	0	0
+three	Three Kingdoms	229	control_hit	28	0	0	0
+three	Three Kingdoms	230	control_hit	36	0	0	0
+three	Three Kingdoms	231	control_hit	45	0	0	0
+three	Three Kingdoms	232	control_hit	1	0	0	0
+three	Three Kingdoms	233	control_hit	6	0	0	0
+three	Three Kingdoms	234	control_hit	21	0	0	0
+three	Three Kingdoms	235	control_hit	45	0	0	0
+three	Three Kingdoms	236	control_hit	15	0	0	0
+three	Three Kingdoms	238	control_hit	10	0	0	0
+three	Three Kingdoms	239	control_hit	45	0	0	0
+three	Three Kingdoms	240	control_hit	28	0	0	0
+three	Three Kingdoms	241	control_hit	10	0	0	0
+three	Three Kingdoms	242	control_hit	10	0	0	0
+three	Three Kingdoms	243	control_hit	10	0	0	0
+three	Three Kingdoms	244	control_hit	45	0	0	0
+three	Three Kingdoms	245	control_hit	21	0	0	0
+three	Three Kingdoms	246	control_hit	4	0	0	0
+three	Three Kingdoms	247	control_hit	21	0	0	0
+three	Three Kingdoms	248	control_hit	16	0	0	0
+three	Three Kingdoms	249	control_hit	45	0	0	0
+three	Three Kingdoms	250	control_hit	36	0	0	0
+three	Three Kingdoms	251	control_hit	45	0	0	0
+three	Three Kingdoms	252	control_hit	15	0	0	0
+three	Three Kingdoms	253	control_hit	6	0	0	0
+three	Three Kingdoms	254	control_hit	28	0	0	0
+three	Three Kingdoms	196	membership	0	0	8	0
+three	Three Kingdoms	35	root_split	0	0	2	0
+three	Three Kingdoms	97	root_split	0	0	8	0
+three	Three Kingdoms	191	root_split	0	0	8	0
+three	Three Kingdoms	224	root_split	0	0	15	0
+three	Three Kingdoms	7	copy_or_refinement	1	0	4	0
+three	Three Kingdoms	70	copy_or_refinement	0	0	2	0
+three	Three Kingdoms	128	copy_or_refinement	1	0	14	0
+three	Three Kingdoms	145	copy_or_refinement	2	0	23	0
+three	Three Kingdoms	147	copy_or_refinement	0	0	1	0
+three	Three Kingdoms	155	copy_or_refinement	0	0	1	0
+three	Three Kingdoms	157	copy_or_refinement	4	0	17	0
+three	Three Kingdoms	171	copy_or_refinement	1	0	8	0
+three	Three Kingdoms	198	copy_or_refinement	0	0	3	0
+three	Three Kingdoms	232	copy_or_refinement	0	0	1	0
+three	Three Kingdoms	233	copy_or_refinement	1	0	2	0
+three	Three Kingdoms	237	copy_or_refinement	10	0	11	0
+three	Three Kingdoms	70	transient_cluster	4	0	2	0
+three	Three Kingdoms	182	transient_cluster	7	0	0	0
+three	Three Kingdoms	232	transient_cluster	0	0	2	0
+three	Three Kingdoms	233	transient_cluster	0	0	3	0
+three	Three Kingdoms	242	transient_cluster	0	0	5	0
+three	Three Kingdoms	4	different_leiden	0	0	0	8
+three	Three Kingdoms	6	different_leiden	6	0	0	0
+three	Three Kingdoms	7	different_leiden	0	0	9	0
+three	Three Kingdoms	14	different_leiden	7	0	0	0
+three	Three Kingdoms	28	different_leiden	4	0	0	0
+three	Three Kingdoms	36	different_leiden	0	0	0	7
+three	Three Kingdoms	38	different_leiden	9	0	0	0
+three	Three Kingdoms	51	different_leiden	0	0	3	0
+three	Three Kingdoms	57	different_leiden	0	0	0	7
+three	Three Kingdoms	59	different_leiden	8	0	0	0
+three	Three Kingdoms	64	different_leiden	5	0	0	0
+three	Three Kingdoms	66	different_leiden	5	0	0	0
+three	Three Kingdoms	67	different_leiden	0	0	12	0
+three	Three Kingdoms	69	different_leiden	0	0	12	0
+three	Three Kingdoms	70	different_leiden	4	0	2	0
+three	Three Kingdoms	73	different_leiden	0	0	6	0
+three	Three Kingdoms	77	different_leiden	12	0	0	0
+three	Three Kingdoms	78	different_leiden	25	0	0	0
+three	Three Kingdoms	85	different_leiden	6	0	0	0
+three	Three Kingdoms	86	different_leiden	12	0	0	0
+three	Three Kingdoms	88	different_leiden	6	0	0	0
+three	Three Kingdoms	93	different_leiden	20	0	0	0
+three	Three Kingdoms	96	different_leiden	0	0	12	0
+three	Three Kingdoms	99	different_leiden	12	0	0	0
+three	Three Kingdoms	106	different_leiden	4	0	0	0
+three	Three Kingdoms	110	different_leiden	0	0	4	0
+three	Three Kingdoms	128	different_leiden	0	0	7	0
+three	Three Kingdoms	129	different_leiden	0	0	2	0
+three	Three Kingdoms	134	different_leiden	6	0	0	0
+three	Three Kingdoms	135	different_leiden	12	0	0	0
+three	Three Kingdoms	142	different_leiden	11	0	0	0
+three	Three Kingdoms	147	different_leiden	3	0	10	0
+three	Three Kingdoms	148	different_leiden	3	0	0	0
+three	Three Kingdoms	154	different_leiden	0	0	11	0
+three	Three Kingdoms	155	different_leiden	8	0	5	0
+three	Three Kingdoms	160	different_leiden	14	0	0	0
+three	Three Kingdoms	161	different_leiden	7	0	0	0
+three	Three Kingdoms	171	different_leiden	6	0	17	0
+three	Three Kingdoms	180	different_leiden	12	0	0	0
+three	Three Kingdoms	186	different_leiden	0	0	14	0
+three	Three Kingdoms	192	different_leiden	0	0	8	6
+three	Three Kingdoms	195	different_leiden	20	0	0	0
+three	Three Kingdoms	196	different_leiden	0	0	12	0
+three	Three Kingdoms	198	different_leiden	0	0	0	16
+three	Three Kingdoms	200	different_leiden	6	0	0	0
+three	Three Kingdoms	202	different_leiden	20	0	0	0
+three	Three Kingdoms	208	different_leiden	8	0	0	0
+three	Three Kingdoms	215	different_leiden	0	0	10	0
+three	Three Kingdoms	217	different_leiden	0	0	16	0
+three	Three Kingdoms	221	different_leiden	6	0	0	0
+three	Three Kingdoms	232	different_leiden	3	0	14	0
+three	Three Kingdoms	233	different_leiden	0	0	16	0
+three	Three Kingdoms	238	different_leiden	12	14	0	0
+three	Three Kingdoms	243	different_leiden	5	0	0	0
+three	Three Kingdoms	246	different_leiden	6	0	0	0
+three	Three Kingdoms	248	different_leiden	12	0	0	0
+three	Three Kingdoms	253	different_leiden	9	0	0	0
+three	Three Kingdoms	254	different_leiden	8	0	0	0
+three	Three Kingdoms	0	discarded_edge	1	0	0	0
+three	Three Kingdoms	6	discarded_edge	1	0	0	0
+three	Three Kingdoms	22	discarded_edge	0	0	1	0
+three	Three Kingdoms	45	discarded_edge	1	0	0	0
+three	Three Kingdoms	47	discarded_edge	1	0	0	0
+three	Three Kingdoms	64	discarded_edge	0	0	1	0
+three	Three Kingdoms	67	discarded_edge	0	0	1	0
+three	Three Kingdoms	99	discarded_edge	1	0	0	0
+three	Three Kingdoms	101	discarded_edge	1	0	0	0
+three	Three Kingdoms	120	discarded_edge	2	0	0	0
+three	Three Kingdoms	124	discarded_edge	0	0	3	0
+three	Three Kingdoms	126	discarded_edge	0	0	5	0
+three	Three Kingdoms	131	discarded_edge	1	0	0	0
+three	Three Kingdoms	140	discarded_edge	1	0	0	0
+three	Three Kingdoms	141	discarded_edge	1	0	0	0
+three	Three Kingdoms	144	discarded_edge	0	0	9	0
+three	Three Kingdoms	148	discarded_edge	0	0	1	0
+three	Three Kingdoms	159	discarded_edge	1	0	0	0
+three	Three Kingdoms	165	discarded_edge	0	0	1	0
+three	Three Kingdoms	176	discarded_edge	0	0	1	0
+three	Three Kingdoms	183	discarded_edge	0	0	1	0
+three	Three Kingdoms	246	discarded_edge	1	0	0	0
+three	Three Kingdoms	0	missed_candidate_passes_hmm	9	0	0	0
+three	Three Kingdoms	4	missed_candidate_passes_hmm	0	0	0	4
+three	Three Kingdoms	6	missed_candidate_passes_hmm	2	0	0	0
+three	Three Kingdoms	7	missed_candidate_passes_hmm	0	0	3	0
+three	Three Kingdoms	8	missed_candidate_passes_hmm	0	0	9	0
+three	Three Kingdoms	10	missed_candidate_passes_hmm	7	0	0	0
+three	Three Kingdoms	13	missed_candidate_passes_hmm	8	0	0	0
+three	Three Kingdoms	20	missed_candidate_passes_hmm	5	0	0	0
+three	Three Kingdoms	22	missed_candidate_passes_hmm	0	0	2	0
+three	Three Kingdoms	23	missed_candidate_passes_hmm	0	0	9	0
+three	Three Kingdoms	27	missed_candidate_passes_hmm	6	0	0	0
+three	Three Kingdoms	28	missed_candidate_passes_hmm	13	0	0	0
+three	Three Kingdoms	32	missed_candidate_passes_hmm	0	0	15	0
+three	Three Kingdoms	35	missed_candidate_passes_hmm	0	0	3	0
+three	Three Kingdoms	36	missed_candidate_passes_hmm	0	0	2	0
+three	Three Kingdoms	39	missed_candidate_passes_hmm	8	0	0	0
+three	Three Kingdoms	40	missed_candidate_passes_hmm	6	0	0	0
+three	Three Kingdoms	45	missed_candidate_passes_hmm	8	0	0	0
+three	Three Kingdoms	47	missed_candidate_passes_hmm	3	0	0	0
+three	Three Kingdoms	51	missed_candidate_passes_hmm	0	0	7	0
+three	Three Kingdoms	53	missed_candidate_passes_hmm	20	0	0	0
+three	Three Kingdoms	54	missed_candidate_passes_hmm	2	0	17	0
+three	Three Kingdoms	57	missed_candidate_passes_hmm	7	0	0	1
+three	Three Kingdoms	59	missed_candidate_passes_hmm	13	0	0	0
+three	Three Kingdoms	64	missed_candidate_passes_hmm	0	0	3	0
+three	Three Kingdoms	66	missed_candidate_passes_hmm	2	0	0	0
+three	Three Kingdoms	67	missed_candidate_passes_hmm	0	0	13	0
+three	Three Kingdoms	72	missed_candidate_passes_hmm	0	0	6	0
+three	Three Kingdoms	73	missed_candidate_passes_hmm	2	0	5	0
+three	Three Kingdoms	78	missed_candidate_passes_hmm	10	0	0	0
+three	Three Kingdoms	83	missed_candidate_passes_hmm	0	0	1	0
+three	Three Kingdoms	85	missed_candidate_passes_hmm	0	0	6	0
+three	Three Kingdoms	88	missed_candidate_passes_hmm	5	0	0	0
+three	Three Kingdoms	90	missed_candidate_passes_hmm	8	0	0	0
+three	Three Kingdoms	91	missed_candidate_passes_hmm	0	0	1	3
+three	Three Kingdoms	96	missed_candidate_passes_hmm	0	0	7	0
+three	Three Kingdoms	99	missed_candidate_passes_hmm	4	0	0	0
+three	Three Kingdoms	101	missed_candidate_passes_hmm	2	0	13	0
+three	Three Kingdoms	106	missed_candidate_passes_hmm	4	0	4	0
+three	Three Kingdoms	108	missed_candidate_passes_hmm	0	0	9	0
+three	Three Kingdoms	110	missed_candidate_passes_hmm	0	0	5	0
+three	Three Kingdoms	113	missed_candidate_passes_hmm	0	0	7	0
+three	Three Kingdoms	120	missed_candidate_passes_hmm	8	0	0	0
+three	Three Kingdoms	121	missed_candidate_passes_hmm	0	0	12	0
+three	Three Kingdoms	122	missed_candidate_passes_hmm	0	0	8	0
+three	Three Kingdoms	124	missed_candidate_passes_hmm	0	0	2	6
+three	Three Kingdoms	125	missed_candidate_passes_hmm	0	0	5	0
+three	Three Kingdoms	126	missed_candidate_passes_hmm	0	0	4	0
+three	Three Kingdoms	129	missed_candidate_passes_hmm	0	0	4	0
+three	Three Kingdoms	131	missed_candidate_passes_hmm	0	0	10	0
+three	Three Kingdoms	132	missed_candidate_passes_hmm	0	0	0	1
+three	Three Kingdoms	134	missed_candidate_passes_hmm	0	0	9	0
+three	Three Kingdoms	136	missed_candidate_passes_hmm	0	0	6	0
+three	Three Kingdoms	137	missed_candidate_passes_hmm	18	0	8	0
+three	Three Kingdoms	140	missed_candidate_passes_hmm	6	0	0	0
+three	Three Kingdoms	141	missed_candidate_passes_hmm	5	0	5	0
+three	Three Kingdoms	146	missed_candidate_passes_hmm	0	0	1	0
+three	Three Kingdoms	148	missed_candidate_passes_hmm	0	0	7	0
+three	Three Kingdoms	157	missed_candidate_passes_hmm	0	0	7	0
+three	Three Kingdoms	159	missed_candidate_passes_hmm	7	0	0	0
+three	Three Kingdoms	165	missed_candidate_passes_hmm	0	0	16	0
+three	Three Kingdoms	167	missed_candidate_passes_hmm	0	0	7	0
+three	Three Kingdoms	176	missed_candidate_passes_hmm	0	0	24	0
+three	Three Kingdoms	179	missed_candidate_passes_hmm	0	0	3	0
+three	Three Kingdoms	181	missed_candidate_passes_hmm	7	0	0	0
+three	Three Kingdoms	183	missed_candidate_passes_hmm	0	0	13	0
+three	Three Kingdoms	184	missed_candidate_passes_hmm	0	0	7	0
+three	Three Kingdoms	188	missed_candidate_passes_hmm	0	0	2	0
+three	Three Kingdoms	192	missed_candidate_passes_hmm	0	0	1	1
+three	Three Kingdoms	194	missed_candidate_passes_hmm	6	0	0	0
+three	Three Kingdoms	195	missed_candidate_passes_hmm	8	0	0	0
+three	Three Kingdoms	205	missed_candidate_passes_hmm	0	0	9	0
+three	Three Kingdoms	208	missed_candidate_passes_hmm	6	0	0	0
+three	Three Kingdoms	238	missed_candidate_passes_hmm	0	0	0	3
+three	Three Kingdoms	241	missed_candidate_passes_hmm	0	0	18	3
+three	Three Kingdoms	245	missed_candidate_passes_hmm	0	0	1	0
+three	Three Kingdoms	246	missed_candidate_passes_hmm	10	0	0	0
+three	Three Kingdoms	253	missed_candidate_passes_hmm	0	0	3	0
+three	Three Kingdoms	4	insufficient_direct_score	0	0	0	5
+three	Three Kingdoms	6	insufficient_direct_score	4	0	0	0
+three	Three Kingdoms	7	insufficient_direct_score	0	0	3	0
+three	Three Kingdoms	8	insufficient_direct_score	0	0	2	0
+three	Three Kingdoms	22	insufficient_direct_score	0	0	17	0
+three	Three Kingdoms	27	insufficient_direct_score	1	0	0	0
+three	Three Kingdoms	28	insufficient_direct_score	1	0	0	0
+three	Three Kingdoms	35	insufficient_direct_score	0	0	0	4
+three	Three Kingdoms	36	insufficient_direct_score	0	0	5	1
+three	Three Kingdoms	47	insufficient_direct_score	28	0	0	0
+three	Three Kingdoms	51	insufficient_direct_score	0	0	2	0
+three	Three Kingdoms	54	insufficient_direct_score	0	0	1	0
+three	Three Kingdoms	64	insufficient_direct_score	0	0	2	0
+three	Three Kingdoms	67	insufficient_direct_score	0	0	1	0
+three	Three Kingdoms	73	insufficient_direct_score	0	0	4	0
+three	Three Kingdoms	83	insufficient_direct_score	0	0	7	0
+three	Three Kingdoms	85	insufficient_direct_score	0	0	1	0
+three	Three Kingdoms	91	insufficient_direct_score	0	0	0	8
+three	Three Kingdoms	96	insufficient_direct_score	0	0	8	0
+three	Three Kingdoms	99	insufficient_direct_score	2	0	0	0
+three	Three Kingdoms	101	insufficient_direct_score	0	0	2	0
+three	Three Kingdoms	106	insufficient_direct_score	4	0	9	0
+three	Three Kingdoms	108	insufficient_direct_score	0	0	8	0
+three	Three Kingdoms	110	insufficient_direct_score	0	0	0	6
+three	Three Kingdoms	126	insufficient_direct_score	0	0	3	0
+three	Three Kingdoms	129	insufficient_direct_score	0	0	3	0
+three	Three Kingdoms	131	insufficient_direct_score	0	0	11	0
+three	Three Kingdoms	132	insufficient_direct_score	0	0	0	6
+three	Three Kingdoms	134	insufficient_direct_score	0	0	17	0
+three	Three Kingdoms	137	insufficient_direct_score	0	0	1	0
+three	Three Kingdoms	144	insufficient_direct_score	0	0	1	0
+three	Three Kingdoms	146	insufficient_direct_score	0	0	7	0
+three	Three Kingdoms	148	insufficient_direct_score	0	0	7	0
+three	Three Kingdoms	174	insufficient_direct_score	0	0	10	0
+three	Three Kingdoms	179	insufficient_direct_score	0	0	5	0
+three	Three Kingdoms	183	insufficient_direct_score	0	0	3	0
+three	Three Kingdoms	188	insufficient_direct_score	0	0	13	0
+three	Three Kingdoms	192	insufficient_direct_score	0	0	5	0
+three	Three Kingdoms	194	insufficient_direct_score	1	0	0	0
+three	Three Kingdoms	205	insufficient_direct_score	0	0	3	0
+three	Three Kingdoms	230	insufficient_direct_score	0	0	9	0
+three	Three Kingdoms	238	insufficient_direct_score	0	0	0	6
+three	Three Kingdoms	241	insufficient_direct_score	0	0	0	5
+three	Three Kingdoms	245	insufficient_direct_score	0	0	6	0
+three	Three Kingdoms	253	insufficient_direct_score	0	0	3	0
+qfo	VGNC	0	control_hit	19600	68	7	0
+qfo	VGNC	0	within_species	0	0	0	2
+qfo	VGNC	0	membership	0	0	1	0
+qfo	VGNC	0	duplication	9	3	341	128
+qfo	VGNC	0	copy_or_refinement	2379	14	670	92
+qfo	VGNC	0	transient_cluster	0	0	21	1
+qfo	VGNC	0	different_leiden	20	0	389	74
+qfo	VGNC	0	discarded_edge	0	0	11	2
+qfo	VGNC	0	missed_candidate_passes_hmm	24	0	40	2
+qfo	VGNC	0	insufficient_direct_score	0	0	7	29
+qfo	SwissTrees	0	control_hit	164	26	0	0
+qfo	SwissTrees	1	control_hit	124	0	0	0
+qfo	SwissTrees	2	control_hit	45	0	8	0
+qfo	SwissTrees	3	control_hit	392	0	0	0
+qfo	SwissTrees	4	control_hit	31	2	0	1
+qfo	SwissTrees	5	control_hit	125	0	0	0
+qfo	SwissTrees	6	control_hit	63	0	0	0
+qfo	SwissTrees	7	control_hit	3	0	0	0
+qfo	SwissTrees	8	control_hit	45	3	0	0
+qfo	SwissTrees	9	control_hit	18	0	0	0
+qfo	SwissTrees	10	control_hit	417	0	0	0
+qfo	SwissTrees	11	control_hit	166	0	0	0
+qfo	SwissTrees	12	control_hit	428	0	0	0
+qfo	SwissTrees	13	control_hit	15	28	0	0
+qfo	SwissTrees	14	control_hit	685	0	0	0
+qfo	SwissTrees	15	control_hit	31	0	0	0
+qfo	SwissTrees	16	control_hit	83	29	0	0
+qfo	SwissTrees	17	control_hit	330	0	0	0
+qfo	SwissTrees	13	within_species	0	0	0	1
+qfo	SwissTrees	17	within_species	0	0	0	2
+qfo	SwissTrees	4	membership	0	0	2	0
+qfo	SwissTrees	3	duplication	0	0	6	0
+qfo	SwissTrees	4	duplication	0	0	8	5
+qfo	SwissTrees	5	duplication	0	0	1	0
+qfo	SwissTrees	7	duplication	0	0	1	1
+qfo	SwissTrees	8	duplication	0	0	6	0
+qfo	SwissTrees	10	duplication	0	0	16	0
+qfo	SwissTrees	12	duplication	0	0	1	0
+qfo	SwissTrees	13	duplication	0	0	0	19
+qfo	SwissTrees	14	duplication	0	0	0	44
+qfo	SwissTrees	10	copy_or_refinement	0	0	48	0
+qfo	SwissTrees	3	different_leiden	2	47	99	27
+qfo	SwissTrees	7	different_leiden	0	0	0	3
+qfo	SwissTrees	8	different_leiden	0	0	37	61
+qfo	SwissTrees	12	different_leiden	0	0	64	0
+qfo	SwissTrees	16	different_leiden	0	0	2	0
+qfo	SwissTrees	2	discarded_edge	0	0	0	2
+qfo	SwissTrees	11	discarded_edge	0	3	0	0
+qfo	SwissTrees	1	missed_candidate_passes_hmm	3	0	106	0
+qfo	SwissTrees	2	missed_candidate_passes_hmm	0	0	11	8
+qfo	SwissTrees	3	missed_candidate_passes_hmm	0	0	22	0
+qfo	SwissTrees	4	missed_candidate_passes_hmm	0	0	1	0
+qfo	SwissTrees	11	missed_candidate_passes_hmm	0	6	0	0
+qfo	SwissTrees	1	insufficient_direct_score	3	0	16	244
+qfo	SwissTrees	2	insufficient_direct_score	0	0	12	3
+qfo	SwissTrees	3	insufficient_direct_score	0	0	2	1
+qfo	SwissTrees	5	insufficient_direct_score	0	0	0	27
+qfo	SwissTrees	9	insufficient_direct_score	0	0	0	12
+qfo	SwissTrees	11	insufficient_direct_score	0	12	0	0
+qfo	SwissTrees	12	insufficient_direct_score	0	0	0	32
+qfo	SwissTrees	17	insufficient_direct_score	0	0	0	25
+qfo	TreeFam-A	0	control_hit	19012	648	75	7
+qfo	TreeFam-A	0	within_species	0	0	0	592
+qfo	TreeFam-A	0	membership	0	0	99	1
+qfo	TreeFam-A	0	root_split	0	0	9	0
+qfo	TreeFam-A	0	duplication	99	14	1471	1594
+qfo	TreeFam-A	0	copy_or_refinement	1208	35	5384	3655
+qfo	TreeFam-A	0	transient_cluster	0	0	62	20
+qfo	TreeFam-A	0	different_leiden	258	56	2291	5765
+qfo	TreeFam-A	0	discarded_edge	1	0	1	0
+qfo	TreeFam-A	0	missed_candidate_passes_hmm	19	3	108	28
+qfo	TreeFam-A	0	insufficient_direct_score	3	0	57	967
