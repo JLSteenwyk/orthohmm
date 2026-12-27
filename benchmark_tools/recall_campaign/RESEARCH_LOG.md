@@ -13462,3 +13462,18 @@ to LOOKUP_CHALLENGE.md; removed the repeated path and retested.
 All 19 focused tests passed including R910 synthetic table tests.
 R820 111271 observed families with no_large guide completed and
 collected, 24,295 reused trees, 5,937,088 pairs. R813 now running.
+
+## R910-R912 methods and verification before readout
+
+2026-12-27 20:48 UTC. R813 active, R814-815 not submitted.
+The design was locked in 2ba6e733 before R813. R910 verifies
+the 8 original pair sets and retained, added and lost counts.
+R911 uses array algebra, R912 scalar resummation in a different
+order. The protocol's 14 nonempty support/corroboration classes
+give 16,384 decision functions including the unchanged result.
+The maximum over those functions is not a method. The tests
+exercise all 255 observed membership combinations, missing
+positives, VGNC exclusions, macro smoothing, ties, duplicate
+functions and tampered summary rejection. 23 tests passed:
+test_split_limit.py, test_split_support.py, test_copy_responses.py,
+test_copy_joint.py. Require complete R817 before the real read.
