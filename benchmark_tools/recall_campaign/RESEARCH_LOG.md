@@ -13621,3 +13621,10 @@ rooting checks nor accounting of the 507 raw trees available only
 in the research archive. No deployment decisions from projections.
 R814 secondary_search 609.67s; 24,178 raw trees loaded; reconciliation
 in progress. 226+ GiB available. R541D active.
+
+R929. R844: a single cutoff added just one VGNC TP at all prior
+precisions. Test whether common reciprocal partners of two endpoint
+proteins form a complete clique at *different* attachments of the
+guide path. Prior R235 and R236 treated third-species votes for a
+different set of choices. Keep this independent of the large-copy
+split and the R914/922/926 outcomes. No changes to the frozen option.

@@ -97,3 +97,4 @@ R927 111364 submitted. Collect audit scores work all. R926
 guide_qfo.py R926-qfo 1p 24 GiB 2h frozen01 after collecting R922.
 Collect audit scores units work qfo then R928 guide_summary.run.
 No change to R138 while any secondary analysis is in progress.
+R929..932 path quartets (PATH_QUARTETS.md) fixed before running. Next available R933.
