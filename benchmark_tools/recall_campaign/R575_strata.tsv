@@ -1,0 +1,15 @@
+dataset	mode	stage	condition	policy	cases	active	added_tp	added_fp	marginal	declines	passed	worst_f1	d_precision	d_recall	d_f1
+dev	seq	dev	baseline	rank1.drop.primary.all	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	dev	divergent	rank1.drop.primary.all	10	1	30	0	1.0	0	True	0.0	1.6515572120057164e-05	0.0010402219140083213	0.0006240369799691781
+dev	seq	dev	divergent_turnover	rank1.drop.primary.all	10	3	247	0	1.0	0	True	0.0	0.0012892407501637116	0.007790366891579148	0.006490073468329171
+dev	seq	dev	missing20	rank1.drop.primary.all	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	dev	taxon_count_control	rank1.drop.primary.all	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	dev	turnover	rank1.drop.primary.all	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	dev	uneven_taxa	rank1.drop.primary.all	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	baseline	rank1.drop.primary.all	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	divergent	rank1.drop.primary.all	5	1	12	0	1.0	0	True	0.0	4.31282346175843e-05	0.0008633093525179936	0.0010771646247297428
+dev	seq	validation	divergent_turnover	rank1.drop.primary.all	5	4	172	0	1.0	0	True	0.0	0.0012632381464746211	0.010198815540176698	0.00817413329266441
+dev	seq	validation	missing20	rank1.drop.primary.all	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	taxon_count_control	rank1.drop.primary.all	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	turnover	rank1.drop.primary.all	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	uneven_taxa	rank1.drop.primary.all	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0

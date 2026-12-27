@@ -1,0 +1,3 @@
+dataset	policy	rule	active24	active40	passed	advance
+dev	rank1	rank1.drop.primary.all	10	10	3	False
+dev	cheap	targeted.drop.only.all	10	10	3	False

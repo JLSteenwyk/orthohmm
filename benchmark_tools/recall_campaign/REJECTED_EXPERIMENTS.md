@@ -422,3 +422,19 @@ R528..529, 13,768 joint pairs of current sources. Marginal utility
 under precision constraints +.000855 five-way F1 for 38k additional
 CPU s in the QfO complement alone. No gain on Swiss or TreeFam-A
 for the strongest point-protected policy. Not sufficient to advance.
+
+R574. No Phy partition under taxon-influence intersections protects
+all five benchmarks. Full-only F1 .83986 improves by .01576 but
+loses 1.116 precision points on TreeFam-A, .756 on OrthoBench
+and .065 on VGNC. Even protecting all drop and primary partitions
+is insufficient. Do not turn aggregate gains into a default.
+
+R546 and R554. Whole sources and connected atoms from HMM
+recalibrated MCL contexts each admit some precision-safe rules but
+best dMean .00064 / .000157 respectively. No R169 advance. R578
+no point protection on Phy. R573/577 Seq both survive R575/579;
+reject on R581, 40-taxon ordinary turnover mean precision declines
+for both including the cheap one (+909 TP, +878 FP, dP -.0001643).
+R582 suggests substantial extra ranking cost for rank-one (+31-56%
+CPU) even if single-top evidence had passed. No re-selection on
+these failures, no use of final evaluation panels.

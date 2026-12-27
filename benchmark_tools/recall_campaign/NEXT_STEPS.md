@@ -6,13 +6,13 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-26 23:55 UTC
+Updated 2026-12-27 00:23 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
   tuning sets. R273b matched comparison, R330 paired OrthoFinder.
   Hold publication updates for final independent validation.
-- R179 AB audited 24/36; C 8/12 finished; active 108103..114; audit 108115.
+- R179 AB audited 24/36; C 8/12 finished; C09 active; active 108103..114; audit 108115.
   Do not duplicate. Use timing_statistics.py ABC once verified.
 - R338 failed R355. R379 passed R384 on 92/120, but
   R385 YGOB dP -.000185485. Reject. R399b 167/168 direct.
@@ -84,9 +84,13 @@ Updated 2026-12-26 23:55 UTC
   check pushed revisions. Finish complete trade-off reports and
   publication bundle separately in research, never in application.
 
-- R544c complete; R545 QfO replay. Collect R545 counts, R553
-  capacity and R546 screen; require potential for R554 as recorded.
-- R563 engine verified. R564a/b R565 R567a/b R568 OB Three completed
-  109110..27; QfO dependencies R545, R558. Collect each using totals
-  (R564/567) and capacity (R565/568). R566/569 conditional on all.
-  See 23:47 entry. No reruns of independent data. No public changes.
+- R545/6 R553/4 collected; both below .002. R564a and R567a
+  verified. R557b QfO active; R558/9 R564b R565 R567b R568
+  after automatic. Collect all on completion. R566/569 if ceiling
+  passes (see 23:47 entry). No tests on held-out labels.
+- R570b..582 verified. Both Seq nominations failed R581. R583
+  identify shared errors vs R472. No re-selection on R581.
+- 783 tests passed frozen01. Finalize tradeoffs/observed_limits
+  and status_audit after remaining experiments, itemize frozen vs
+  release replay. Report and reproduction guide, then publication
+  only after final independent validation. Check remote CI.

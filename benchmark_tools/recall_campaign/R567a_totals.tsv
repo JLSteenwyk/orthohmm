@@ -1,0 +1,4 @@
+dataset	domain	total	unresolved	contracted	mixed	different	other	genes	compressed	added	final
+ob	core	1181	157	62	95	0	0	12476	560	78224	248800
+three	core	1986	987	975	11	0	1	58412	9480	500932	640394
+qfo	core	3616	341	4	337	0	0	55694	15	663	1080192

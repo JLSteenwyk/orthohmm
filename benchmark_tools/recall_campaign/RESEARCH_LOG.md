@@ -8824,3 +8824,180 @@ Projected upper bounds are not predictions. No rule selected.
     # after verified and sufficiently large opportunities only
     python screen_margins.py D R566-D R565
     python screen_margins.py D R569-D R568
+
+### 23:57 UTC R570..574. Taxon influence on constrained HMM grouping
+
+The best *unconstrained mean* through R513, R0181 single_overlap,
+has .839224 Phy but minimum dP -.013056 vs R135. Its endpoint vector
+does not describe a safe improvement. It also predates R138. Can a
+frozen set of intact source groups safely admit additional HMM links
+that are stable to deliberate changes in evidence from any individual
+taxon? This is not resampling a reference, nor R162 omission of scored
+labels, R269 local paths, R248 column resampling, or R352 guide
+stability. A single changed species can reverse priority, block
+transitive joins or create new ones throughout the constrained
+agglomeration. Hold present groups and their taxon masks fixed;
+permit no gene, membership or native pair loss and no joining of
+parts of disrupted old families. No production exceptions by dataset.
+
+R570: recover both R0180 and R0181 single_overlap (including full
+scoring of original control and opportunity on the current partition)
+from hashed sparse nominations. Cap 100 Seq, 200 Phy. Project original
+evidence, including the R011 rank-one supplementary search, to whole
+intact R135 sources disjoint in taxa. Measure perfect optimistic
+opportunity in both projections before perturbations. Do not assume
+the missing taxon matrix has the same cost as R138; include upstream
+requirements if an arm advances. If >=.002 gain in the optimistic
+rank-one projection, proceed with R571. Estimate <2 GiB total with
+431+ GiB currently available. No novel alignment or external engine.
+
+R571: recompute the complete group priority and constrained fusion
+after setting all votes involving one taxon to zero or twice their
+weight (two sensitivity panels). Use the complete algorithm once per
+taxon per mode, not gene-wise scores. Deterministic pair and tie
+order, sum in the same sequence as the complete arms including zeros.
+Require the unperturbed projection to match the original reduction.
+R572: characterize the loss budget after intersecting partitions.
+R573/574: Seq/Phy respectively; if scope exists, use intersection
+of full with none, deletions, doublings, or both, with/without
+intersection with R0180 (primary-only nominations); require no other
+support, incident reciprocal support per source, or incident reciprocal
+support with a 15% margin per source. Veto whole new components, not
+individual calls. Twenty-four settings per mode. Include all controls,
+rescore new native pair closures between these disjoint whole sources
+only, and keep previous within-source decisions. Require >=.002 F1
+gain on average and no F1 or precision loss per endpoint (R169),
+inspect every negative change, then cost and transfer. No independent
+outcome data for selection.
+
+### 2026-12-27 00:05 UTC. Perturbation results and independent cost controls
+
+R570 failed 109128..30 before any score: R018*_scores has run,
+not dataset. SHA a1d5e588d3a7b6fd5ff23936829fbb699c615a6e891c0f39e4e316954057af5f.
+R570b 109131..33 schema fixture; checked every original field against
+per-dataset files, independently enumerated calls, memberships and all
+20 P/R/F/count vectors unchanged. R0181 gave .013765 and .017254
+upper mean gain on Seq and Phy sides of R135. R571 109134..6:
+408 re-fusions. QfO 2,037,868 proposed Phy additions; mean lost 122,596
+(zero), 149,880 (double), gained 92,876 / 148,675. This is variation
+among alternative proposals, not sensitivity of actual submitted tools.
+
+R572 109137..9 controls recovered exactly. R573/574 109140..5.
+Seq six of 24 meet R169, Phy zero. Phy full now .83986 (+.01576,
+rank 4.4) but dP losses .00756/.00065/.01116 on OB/VGNC/TreeFam-A.
+Even deletion-stable plus primary agreement gives -0.0000434 VGNC
+(61/1) and -.001184 TF (380/44). No Phy promotion. Lock R573
+drop.primary.all on Seq, largest mean, .7548112363 (+.00358855)
+rank 7.0. Adds 179/0 Three, 70/2 VGNC, 135/0 TreeFam-A.
+OB/Swiss no TP change. R008 QfO top-four search cost 72338 CPU s;
+using rank one would not necessarily decrease seed search cost.
+Neither point gains nor simulated performance can waive cost checks.
+
+    python taxon_influence.py D R570b-D
+    python other_reports.py R570b replay capacity
+    python perturb_grouping.py D R571-D
+    python partition_influence.py D R572-D
+    python screen_influence.py D R573-D seq
+    python screen_influence.py D R574-D phy
+
+R575: expose ONLY the R573 winner on the 105 existing R034/R102
+training/validation histories; no peeking at confirmation. Replay
+primary plus exactly top-one R008, require R133 controls exactly,
+count changed pair calls and summed search work. If no effects,
+only justify a larger heterogeneous stress test if cost credible.
+Separate gates on each of the 14 stage x condition cells: mean
+precision, recall and F1 each >= R138, no case dF1 below -.005;
+inspect point losses, require activity in both stages.
+
+R576: repeat perturbations on primary HMM votes alone and on
+primary plus the R138-available R053 targeted HMM search (no extra
+general search). Reproduce R570b primary-only votes & labels.
+R577 Seq R578 Phy, identical four perturbations and three contact
+guards; intersect with primary where nonredundant (36 per mode).
+R169 unchanged. If qualified, take the greatest mean in each mode,
+ties by less search then fewer perturbations then lexical. Assess
+R579 on the exposed cases above with the same R575 guards (only
+eligible phylogenies and report incomplete denominator). No hidden
+labels used for selection; any qualified rule still requires new
+histories, transfer, cost verification, exact CLI and review. <3 GiB
+additional compared with 432 GiB free.
+
+### 2026-12-27 00:12 UTC. R575-8 results and R580-2 gates
+
+R575 109155 verifies all 105 R133 exposed controls; R573
+drop.primary.all adds 461 true, no false calls, activity 4/70
+development and 5/35 old validation. Importantly R008-style
+search tested 545401 pairs in 30.23 CPU s but added ZERO new
+significant hits on these small histories. The apparent benefit
+on this panel is grouping, not evidence of rank-one transfer.
+R576 primary-only reconstructed all old votes and both R570b
+partitions across all three inputs; R577/578 preserve original
+controls. R577 18/36 point gates, 14/36 effect, lock
+targeted.drop.only.all mean .75410978 (+.002887, rank 7.2).
+135/0 Three, 74/2 VGNC, 127/1 TreeFam-A, no OB or Swiss delta.
+R578 0/36 Phy clear point gates. R579 109156 Seq only.
+R575 and R579 use same stage conditions, no substitution by outcome.
+
+R580: apply each surviving locked Seq rule to R265 and R316,
+24+40 taxa x 10 history pairs (turnover and divergent turnover).
+These are development-exposed due to prior use, NOT independent
+evidence. Preserve every baseline call, labels and CLI output,
+measure new candidates, novel significant HMM scores, actual
+sum of extra computation. Verify every baseline using retained
+receipts, unmodified inputs, same replay, and the independent
+partition scorer. R581 independent readback: require mean dP,
+dR and dF >=0 per size x condition, no dF<-.005 history, activity
+in >=2 seeds per size; inspect individual losses and paired 20k
+seed intervals (61125). Never regard a no-op as validation.
+If either passes also require R582 resource and empirical tests
+on a different organism group. R582 assess R573 cost separately:
+use ten equal-count bins of target residue size in each real
+input, take the upper median target in each and 1/32 of queries
+(stratified deterministic index from all proteomes, constant
+stride 32), score top-one with full target postings, require
+exact top-one identity vs R008 and scale variable work as a
+coarse CPU estimate, not official timing. Avoid another full input
+search until economically justified. Test targeted/no-new-search
+candidate independently of rank-one feasibility. No new runs on
+final panels. Estimated <2 GiB additional; 430 GiB free.
+
+### 2026-12-27 00:23 UTC. R545-6, 553-4 and 564a/567a closed; R575-82
+
+6783/6783 accepted contexts R545 both rootings. R546: 10/126
+nondecreasing, 0 substantial (best .8247439; unrestricted .8349899
+decreases precision on OB/VGNC/TreeFam). R553 atom/source optimistic
+dMeans .008054/.007896 did justify R554 109158..60 (QfO OB Three);
+58/132 pass point gates but best dMean .0001567601; unrestricted
+.83128675 decreases P on the same endpoints. Reject both. R564a
+5,298/6,783 resolved. R567a recovered 1,041 with homogeneous copies.
+Await R557b complementary large contexts.
+
+R579 109156 cached nomination 715/0 TP/FP in 17/105. R580 109157,
+109161..3 and R581 109164 fresh inference of both locked rules on
+40 exposed control runs, 80 independent partition checks, no
+existing pairs lost; see cases, verified, intervals, decision.
+First unit fixture used obsolete project_cpu field; switched to
+projection_cpu before running review. 24/40 divergent turnover
+cheap rule dR .02388/.00919 with dP .00673/.00476 but 40 ordinary
+dP -.0001643435 [-.0007158, .0003123] 909 TP and 878 FP (active
+3/10). Rank1 dP -.00010929 [-.000664, .000336], 535 TP/462 FP
+(active 2/10). Rejected even though uncertainty includes zero.
+No transfer to unexposed panels. R583 addresses overlap with R472
+by comparing actual paired predictions, not totals, and ancestry
+within proposed joins; no reselection. Preserve even weak evidence.
+
+R582 109165..7 (OB Three QfO), four threads. Projection using
+top1 in R008: all 184,801 significant hits identical in ID order,
+rank, score, seed support of 523,542 candidates. Projected CPU
++49.0%, +55.8%, +31.3% of R145/146/144 Seq, respectively. Most
+cost is priority ranking, not scoring. Descriptive CPU estimates
+with single target per bin; not timing trials or precise bounds.
+Rank1 cannot be justified over R576 using cached results. 783
+research tests passed on frozen01. No public or manuscript edits.
+
+    python influence_transfer.py R580-pI I    # I=0..3
+    python influence_review.py R581-dev
+    python rank_cost.py DS R582-DS           # head35/new
+    python other_reports.py R580 cases --datasets p0 p1 p2 p3
+    python other_reports.py R581 verified intervals decision --datasets dev
+    python other_reports.py R582 blocks estimate
