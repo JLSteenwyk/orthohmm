@@ -696,6 +696,18 @@ The [empirical envelopes](R645_envelopes.tsv) and
   Even without the precision constraint the best observed Phy
   mean rank was 4.1. No result justified changing the guards.
 
+Dropping one benchmark could conceal losses. Among distinct Phy
+precision-recall profiles, 2,239 matched or exceeded both controls
+in precision and F1 on the four endpoints other than TreeFam-A.
+Restoring TreeFam-A ruled out 672, all on precision despite higher
+F1. In 40 of the 1,736 different four-endpoint profiles, settings
+identical on those four endpoints had *different* pass decisions
+once TreeFam-A was included. For Seq, omitting OrthoBench was more
+consequential: 714 of 1,580 profiles failed when it was restored.
+These are retrospective point comparisons, not validation rates.
+The methods were developed with access to all five endpoints.
+See [R806](R806_omissions.tsv) and [R807](R807_collisions.tsv).
+
 The following **optimistic calculation is not a method**. Keep
 every scored call of recovery Phy and add every eligible missed
 positive within the connected union of its expanded candidate

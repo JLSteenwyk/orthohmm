@@ -12425,3 +12425,46 @@ Additional scoring storage estimate <10 GiB total. 306 GiB free,
 Final local R805 uses copy_official.collect() after R800 tables.
 R780 representation pass p0 completed all 180, not yet read back.
 1,282 campaign tests passed (4 warnings).
+
+### 2026-12-27 13:03 UTC. R806. Sensitivity to screen coverage
+
+A retrospective question: how many distinct five-endpoint vectors
+would pass the *point* guards if one endpoint, all QfO, or both
+supporting F1 endpoints were missing? Count separately for the
+R002 + historical and the stronger also-vs-selected comparisons.
+Require no loss on any visible endpoint in either precision or F1.
+Describe both all passes and the subset with maximal visible
+unweighted mean F1. Use all ties, never a missing score to break
+them. Count unique full P/R vectors and disclose how many would be
+distinguishable given visible P/R alone. Include the 10,523 complete
+entries from R645 only, deduplicate exact P/R and verify F1,
+replicate R646 any/initial_point/all_point unique counts. No other
+gates or reweighting. Loss on P and F1 may refer to different
+omitted endpoints. This is *not* out-of-sample performance. Even
+the omitted outcomes may have shaped the rules, and the pooled
+rule set includes ineligible diagnostics. No recommendations or
+tuning based on these counts. Fixed rules, no new labels or runs.
+
+    python -B screen_omissions.py
+
+Ten focused tests passed before analysis.
+
+R806 verified all R646 counts. Of 6,765 complete distinct Phy
+vectors, 2,239 pass the initial precision and F1 guard without
+TreeFam-A. The extra 672 all fail on its precision alone (minimum
+TreeFam-A F1 difference still +2.13 pp). Without QfO 2,711/4,278
+fail when restored. Without OrthoBench the top visible-mean Phy
+profile fails on precision (-0.416 pp) and the top Seq profile
+on F1 (-9.235 pp). Omitting Three Kingdoms alone lost no initial
+rejections. All these omissions are sensitivities, not proposed
+new endpoint weights or new production rules.
+
+R807 standard-library independent readback of every "pass" row of
+R806, 28 checks, then collapse by exact visible P/R. For the original
+guard omitting TreeFam-A, 40/1736 Phy visible vectors give mixed
+outcomes on restoration (55 rejected, 81 eligible); for all QfO
+174/924 (1646 and 1074). The R807 readback does not rerank maxima.
+All source files are tracked. From the full research branch run
+python -B screen_omissions.py then python -B screen_collisions.py.
+R806 needs Python and numpy; R807 standard library only, 3.10+.
+12 checks passed before R807. All changes descriptive only.

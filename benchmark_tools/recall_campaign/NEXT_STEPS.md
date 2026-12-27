@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-27 12:55 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-27 13:06 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -97,3 +97,7 @@ queue notes are in git history and the dated research log.
     R802-804 with other_reports: use R805 copy_official.collect().
     Do not edit copy_demand, copy_phy, copy_calls or their source
     checks. No scoring of incomplete arms. 1,282 tests. See log.
+11. R806-807 retrospective screen coverage complete. Both tables
+    in audit list, reproduce using full research checkout. No change
+    to the locked evaluation or method. R793 p0/p1 passed. R782
+    p0,p1 completed, R783 readback still pending.

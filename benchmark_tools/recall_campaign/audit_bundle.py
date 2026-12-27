@@ -35,6 +35,7 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R150_conditions R152_conditions R175_scores R175_identity R175_composition
     R466_intervals R466_strata R487_intervals R487_scores R487_contrasts
     R645_envelopes R645_examples R645_sources R646_targets
+    R806_omissions R807_collisions
     R719_contrasts R720a_moves R720b_balance R721_functional R162_strata
     R723b_inventory R724_inventory R725_cases R726_replay R729_labels R730_paths
     R180_comparisons R180_concentration R732_roster R732_examples R732_events R733_omissions
