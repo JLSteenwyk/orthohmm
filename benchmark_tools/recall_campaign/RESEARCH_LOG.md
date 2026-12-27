@@ -13014,3 +13014,22 @@ R864 110930 is checking all 11 matrices across four full studies;
 R865 checks the file identities and order. R711 CPU for the batch
 setup was 0.087 to 0.815% of control CPU across the six profiled
 runs, not an estimate of speedup. 34 focused tests passed.
+
+### 2026-12-27 16:19 UTC | Both full secondary replays, R866
+
+R856e serial 110893 passed all 156 slices. The five R856 processes
+were unpaired pilots. R861c 110911 also passed both paired slices
+(104 blocks); continue all trials. R859 stock and sentinel 110903,
+110904 matched all 78 species, 17,173,639 proposals and HMM scores,
+569,944 hits and 310,151 final groups. All 1,206 checks in each
+stream were concordant. No cause assigned for previous mismatches.
+R744 preview reconciled eight arms and 164,639 files, including
+65,310 source sequence/alignment files and 32,655 reused raw gene
+trees. Verified failure logs for 110455 and 110740 and R837a counts.
+16 stock check tests passed. Full R836 and R837 required for R744.
+
+R866: predefine disjoint group constraints on QfO in
+GROUP_CONSTRAINTS.md. Measure the contribution of the output
+representation independently of algorithm. Not a new set of
+production rules or adjustment to R138 selection. Observed 274 GiB
+free; allow <2 GiB for witnesses.

@@ -70,13 +70,75 @@ def check(label, studies):
                 ledger, = records("R222_ledger",dataset=ds,mode=mode)
                 expect(row,ledger,"orthogroups genes singletons",source="experiment")
             out.append(dict(dataset=ds,mode=mode,job=jobs[ds,]["job"],source=prior["source"],
+                            series=label,observer=int(label=="R836"),primary_checkpoint=prior["search"],
                             source_job=prior["job_number"],genes=row["genes"],orthogroups=row["orthogroups"],
                             singletons=row["singletons"],**summary,**tally(row,prior["file_count"])))
     return out
 
 
+def incomplete():
+    a, = records("R808_boundary")
+    b, = records("R835_boundary")
+    seq, = records("R696_products", dataset="qfo", mode="seq", arm="recovery")
+    phy, = records("R696_products", dataset="qfo", mode="phy", arm="recovery")
+    changes = keyed(records("R835_changes"), "field")
+    if ({k for (k,), r in changes.items() if int(r["delta"])} !=
+            {"recovery_significant_hits","recovery_family_links"} or
+            any(int(r["observed"])-int(r["expected"])!=int(r["delta"]) for r in changes.values())
+            or a["worker"]!=b["worker"] or a["stock"]!=b["stock"]
+            or a["phy_edges"]!=phy["edges"] or a["source_phy"]!=phy["source"]
+            or a["source_seq"]!=seq["source"] or b["source"]!=seq["source"]):
+        raise ValueError("Unconfirmed QfO attempt")
+    for label, r, stage, status, product, search in (
+            ("R743a",a,"phy_worker","incomplete",a["seq_product"],a["phy_search"]),
+            ("R743b",b,"seq_counters","excluded",b["product"],b["primary"])):
+        job, = records(label+"_jobs")
+        if (r["dataset"]!="qfo" or job["status"]=="0" or r["attempt"]!=job["job"]
+                or r["parent"]!=job["sha256"] or r["diagnosis"]!="unresolved"
+                or r["status"]!=status or product!=seq["scientific_files"]
+                or search!=seq["search"] or r["seq_files"]!=seq["file_count"]):
+            raise ValueError("Failure evidence differs")
+        yield dict(series=label, job=r["attempt"], stage=stage, diagnosis=r["diagnosis"],
+                   seq_matching_files=r["seq_files"], eligible_pair=0,
+                   hit_change=None if r is a else changes["recovery_significant_hits",]["delta"],
+                   link_change=None if r is a else changes["recovery_family_links",]["delta"])
+
+
+def observer(total, detail, base):
+    metrics = ("tested","matching","choices","score_differences","evalue_differences",
+               "passed","shared","lost","gained")
+    if (len(detail)!=int(total["blocks"]) or total["blocks"]!=base["blocks"] or
+            any((r["block"],r["mode"])!=(str(i),total["mode"]) for i,r in enumerate(detail))
+            or any(sum(int(r[k]) for r in detail)!=int(total[k]) for k in metrics)):
+        raise ValueError("Incomplete secondary observations")
+    for r in detail:
+        if (any(int(r[k])<0 for k in metrics) or int(r["shared"])+int(r["gained"])!=int(r["passed"])
+                or int(r["matching"])<int(r["shared"]) or int(r["matching"])>int(r["tested"])
+                or int(r["tested"])-int(r["matching"])>int(r["choices"])):
+            raise ValueError("Invalid shared proposals")
+    if (total["tested"]!=base["proposals"] or total["passed"]!=base["positive"]
+            or int(total["shared"])+int(total["lost"])!=int(base["positive"])):
+        raise ValueError("Unexpected significant hit counts")
+    return dict(mode=total["mode"], **{k:int(total[k]) for k in metrics},
+                nomination_equal=int(not int(total["choices"])),
+                significant_set_equal=int(not (int(total["lost"]) or int(total["gained"]))))
+
+
 def run():
-    table(HERE/"R744_inventory.tsv",check("R742c",("ob4",))+check("R743",STUDIES))
+    initial = check("R742c",("ob4",))+check("R743",STUDIES[:-1])
+    traced = check("R836",("qfo",))
+    failures = list(incomplete())
+    if len({r["job"] for r in failures+traced})!=3:
+        raise ValueError("Shared job with excluded attempt")
+    prior, = records("R837a_parity")
+    base, = records("R810_parity")
+    by_mode = keyed(records("R837_parity"), "mode")
+    if set(by_mode)!={(m,) for m in MODES} or prior!=by_mode["seq",]:
+        raise ValueError("Traced Seq changed after readback")
+    observed = [observer(by_mode[m,],records("R837_blocks",mode=m),base) for m in MODES]
+    table(HERE/"R744_inventory.tsv",initial+traced)
+    table(HERE/"R744_exclusions.tsv",failures)
+    table(HERE/"R744_observations.tsv",observed)
 
 
 if __name__ == "__main__":

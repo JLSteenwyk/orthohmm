@@ -99,3 +99,7 @@ R856c verified. R859-stock passed 1206 checks. R743 receipt
 collection excludes QfO as planned. Next R865.
 R865 profile_scope.run() after R864. Two of 16 R861 observed.
 R856d complete. Continue at R866.
+R866 representation constraints plan before R867..870.
+R856e R859 both exact. R861a..c preflight passed. R744 summary
+adapted for separate observers; preview passed on R742c R743 R837a
+and two prior failed attempts. Use R744 only after R836 R837.
