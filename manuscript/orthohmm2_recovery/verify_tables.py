@@ -4,7 +4,7 @@ from csv import DictReader
 from hashlib import sha256
 from io import StringIO
 import json
-from math import isclose
+from math import isclose, prod
 from pathlib import Path
 from statistics import mean
 import sys
@@ -112,7 +112,45 @@ def official(p):
                 near(row[axis], int(r["retained_" + axis]) + int(r[suffix]))
 
 
+def family_omissions(p):
+    prior = {(r["configuration"], r["other"], r["metric"]): r for r in p["S4b"]}
+    guards = {(r["configuration"], int(r["at_most"]), r["endpoint"]): r for r in p["S4d"]}
+    check(len(prior) == 72 and len(guards) == 24, "family omission design")
+    counts = {1: (71, 1, 19, 1, 256), 2: (2486, 1, 172, 1, 32641)}
+    fields = ["total", "precision_ok", "recall_ok", "f1_ok", "p_f1_ok", "p_r_f1_ok"]
+    for name in ("OrthoHMM2-Seq", "OrthoHMM2-Phy"):
+        for lim, ns in counts.items():
+            parts = [guards[name, lim, e] for e in ENDPOINTS]
+            check([int(r["total"]) for r in parts] == list(ns), "subset counts")
+            for r in parts:
+                n, a, b, c, ac, abc = [int(r[k]) for k in fields]
+                check(max(0, a+c-n) <= ac <= min(a, c) <= max(a, c) <= n and
+                      max(0, ac+b-n) <= abc <= min(ac, b) <= n, "protection counts")
+            for k in fields:
+                check(prod(int(r[k]) for r in parts) == int(guards[name, lim, "joint"][k]), k)
+    grid = {}
+    for r in p["S4c"]:
+        key = r["configuration"], r["other"], r["metric"]
+        lim = int(r["at_most"])
+        near(r["observed"], prior[key]["delta"])
+        lo, hi = (float(r[k]) for k in ("minimum", "maximum"))
+        check(lo <= float(r["observed"]) <= hi, "omissions exclude observed")
+        grid[key, lim] = lo, hi
+        better, same, worse = (int(r[k]) for k in ("better", "tied", "worse"))
+        check(min(better, same, worse) >= 0 and better + same + worse ==
+              int(r["total"]) == prod(counts[lim]), "omission sum")
+        if r["metric"] == "mean_rank":
+            better, worse = worse, better
+        check((lo < 0) == (worse > 0) and (hi > 0) == (better > 0), "omission sign")
+    check(len(grid) == 144, "omission contrasts")
+    for key in prior:
+        a, b = grid[key, 1]
+        c, d = grid[key, 2]
+        check(c <= a <= b <= d, "nested contrasts")
+
+
 def invariants(p):
+    family_omissions(p)
     check(len({r["job"] for r in p["S1"]}) == 72, "S1 job repetition")
     for r in p["S1"]:
         check((r["window"] == "earlier") == (r["block"] in {"1", "2", "3"}), "S1 window")

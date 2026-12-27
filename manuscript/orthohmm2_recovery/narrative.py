@@ -108,6 +108,13 @@ def comparisons(c):
             require(float(a["recall_delta"]) > 0 and min(float(a[k + "_delta"]) for k in ("precision", "f1")) >= 0,
                     ("development guard", a))
 
+    for m in [SEQ, OH]:
+        row = one("S4c", configuration=m, other="control", metric="mean_F1", at_most=2)
+        require(float(row["minimum"]) > 0 and row["total"] == row["better"], ("omission", m))
+    r = one("S4d", configuration=OH, endpoint=SW, at_most=2)
+    cite(68, "S4d", "SwissTrees Phy precision decreases, all subsets",
+         int(r["total"]) - int(r["precision_ok"]), r["total"], style="count")
+
     def maximum(mode, cost, guard=1):
         return one("S13a", mode=mode, reference="initial", keep_f1=guard, outcome="mean_F1", cost_limit=cost)
 

@@ -186,6 +186,16 @@ def tables():
         "Recovery minus comparator. The same OrthoBench, SwissTrees and Three Kingdoms units were resampled "
         "across methods. VGNC and TreeFam-A were fixed. A negative rank change is an improvement.",
         "R695_changes", 72)
+    add("S4c", "Aggregate differences after omitting families",
+        "Omit up to one or two units per resampled benchmark in S4b. Ranges include no omissions. "
+        "Argmin and argmax give example zero-based omissions (R668 units). Counts describe overlapping "
+        "choices, not replicates or probabilities. Lower rank is better.",
+        "R942_contrasts", 144, keys=3)
+    add("S4d", "Endpoint sensitivity to family omissions",
+        "Counts of subsets with recovery at least as high as its control. Joint: all five benchmarks at once. "
+        "P: precision, R: recall. As in S4c, VGNC and TreeFam-A stay fixed. Three Kingdoms weights half of "
+        "each between-family error per family.",
+        "R942_protection", 24, keys=3)
     add("S5a", "Pair counts and scores across tools",
         "Independent read of frozen predictions. Endpoint-specific weighting and smoothing were retained. "
         "The YGOB readback here concerns OrthoHMM2 only. The pairs column counts submitted pairs where applicable.",
