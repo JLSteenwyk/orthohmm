@@ -13496,3 +13496,24 @@ of Phy CPU and 0.66% of Seq CPU in the QfO controls for the entire
 batch-profile setup. R893 does not establish a causal effect on
 repeatability. Retain the comparison scripts and scientific caveat
 instead of changing deployed numerics for an unverified benefit.
+
+## R914 to R916. Implementation and controls
+
+2026-12-27 21:06 UTC. R915 111310 pending, single CPU and
+10 GiB limit, <250 MiB new (239 GiB available at submission).
+R814 not yet submitted. R821 111272 guide swap complete. Use
+R914 only after R817. Preserve the previously specified R916
+fixed comparisons and keep the upper limits separate.
+
+family_exchange.route has no access to any reference data. It
+constructs connected components of a gene-by-family incidence
+graph. Full-set replacement must exactly reproduce the original
+calls plus selected additions; old groups cannot be split even
+without losses of called pairs. Species occupancy uses *all*
+calls and both directions. 80 random inputs checked against a
+separate set-based algorithm. A focused test exposed a duplicate
+keyword for largest block and largest final group in the QfO
+inventory; renamed the latter before any QfO scoring. All 25
+tests of the router, summary checks, input and outcome readers
+passed (test_family_exchange.py, test_exchange_summary.py,
+test_copy_responses.py, test_copy_outcomes.py).

@@ -117,3 +117,5 @@ R909 locked before R813-815. Run R910 after R817 only, then R911 and R912, no re
 
 R892/R893 exact modified postsearch challenge; no substitution. R820 collected. 111270 active R813. 241 GiB free at 20:45 UTC. Verify >=220 before R814, R815, R824 and R910.
 R913 preregistered before R814. R914 only after R817; R915 uses full 16 R793 stress cases. R916 follows. Next available ID R917.
+
+R915 111310 pending. R821 collected but commit with R822-823. R914 use frozen01 after R817, exchange_qfo.py R914-qfo. Collect R914 audit scores units, R915 audit scores, R916 exchange_summary.run. Leave BEST_CONFIG pinned. Next available R917.
