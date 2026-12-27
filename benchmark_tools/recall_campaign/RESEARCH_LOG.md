@@ -9482,3 +9482,96 @@ Slurm, D-specific serial steps, dependencies in EXPERIMENTS):
     python other_reports.py R611 joins summary --datasets audit
     python relay_pillars.py R612-ygob
     python other_reports.py R612 components summary --datasets ygob
+
+### 01:34 UTC. Timing cost interpretation
+
+R179 C completed all twelve 108103..114. Validate via 108115
+before timing updates. R613 after audit: re-read all 18 successive
+control/recovery pairs and use pre-existing stage clocks for a
+descriptive decomposition into search, profiles, trees, clustering,
+two recovery stages and remaining time. Check ratios over 1.10
+including isolated replicates. No causal adjustment for contention.
+Do NOT promote archive/runtime ratios to paired comparisons;
+tabulate paired comparisons WITHIN the 36 archived R178b records
+separately (by original blocks). Compute CPU, wall, RSS and
+anonymous/task peaks, detect identity of original and recovery
+scientific products at fixed configurations including C.
+No new inference, no replacement of slow jobs.
+
+### 01:37 UTC R179 completed; release launcher correction
+
+Audit 108115 exit 0. 36/36 fresh commands validated. Exact
+upstream search and edge identities across arms, gene trees,
+species trees and alignments per size in Phy; all six 12p links
+to the separate 8-core R145/142 controls exact. Run:
+    python timing_statistics.py ABC
+    python runtime_review.py
+
+R613 median paired wall ratio Seq 4/8/12 1.1405/.9774/1.0598;
+Phy 1.0680/.9495/.8160. Median paired CPU .976..1.065. Peak anon,
+task and RSS median ratios all <=1.025; no single memory rise
+over 10%. Five individual wall ratios over 1.10:
+A4 Seq +14.63s includes +13.48 recovery, C4 Seq +31.69s includes
++10.6 recovery +21.7 search. Added stages median 12.68% of
+4p Seq control. See R322/3 and R327: cold gather code materially
+contributes, later replaced in c2672a68 (NOT used here).
+B12 Seq +78.65s includes +46.83 recovery, +27.74 profiles.
+C8 Seq +124.66s includes +93.99 primary search. A4 Phy +154.76s
+includes +163.42 phylogeny. Only CPU ratio >1.10 is C8 Phy
++5255.07s including +4912.23 in unchanged phylogeny. Report
+variation, not a speedup. R178b earlier matched OF3 vs e5c
+Phy block ratios (OF/e5c) .920/1.366/1.031, Seq same-mode
+7.879/3.780/3.399. Do not pair R179 with R178b.
+
+Release checks: 109030 and 109033 never started inference:
+an external /usr/bin/time process made the former's initial
+sample have two processes, while the latter failed to get
+fresh_cli's exclusive lock. R541A initial manifest/samples and
+empty output preserved under production/failed_109030_R541A-ob-seq;
+109033 only a log. No changed runner. Removed ONLY ten pending
+unstarted descendants of these failed jobs, not other work.
+Restored **strict sequential** A..H direct exec python launcher
+(no /usr/bin/time) and fresh directories with identical plan,
+CPU and memory. First R541A sample verified single, no escape.
+    sbatch --hint=nomultithread --cpus-per-task=32 --mem=128G ...
+      --wrap='exec env ... python -u <campaign>/fresh_cli.py D MODE RUN --receipt release01.json --freeze-sha 3b3f56cbefc1550a429d51b9dc00350baddb325aacd3cf9e0b070dd71e41f181'
+Use regular audit jobs for release_check.py. Jobs 109279 AB
+through 109290: A/B 109279/280, check 281; C/D 282/283 check 284;
+E/F 285/286 check 287; G/H 288/289 check 290, all prefix 109.
+All pending on the previous inference; check after each Phy.
+No speed claims. Keep the exclusive lock intact.
+
+### 01:38 UTC. Targeted small-panel follow-up
+
+R614/615 separate engineering check of the lone R179 cell with
+>10% median wall increase: ob4 Seq. Lock a three-way Latin square
+of fresh 32-core,128 GiB runs, original e5c vs R138 vs complete
+R540 at unchanged canonical settings. Same included stages and
+monitor; one cell only (post hoc). Three consecutive blocks with
+order balanced per arm. Compare timings by block (ratios), never
+pool with R179. Require equality with R179 signatures per arm
+and between R540 and R138. No claim about universal acceleration
+or isolating just one change (also profile batching etc.). Schedule
+only if feasible after ensuring priority to R541..2, estimate
+<4 GiB and 15..35 minutes, 397 GiB free. R615 reproduction
+audit. This is a diagnostic, not a selection experiment.
+
+### 01:44 UTC: R599 completed and R614/615 scheduled
+
+R599a/b QfO verified 109213 and 109216; no jobs missing.
+Use other_reports.collect for diagnostic and then
+screen_report.summarize (Seq vs e5c, not followup.report which
+requires additional vs_selected fields and correctly did not
+accept these earlier-stage measurements). Both fail. Means .711237
+and .707699 vs .697506 original, but OB P -.13305/-.06907.
+R599b VGNC F1 -.003974, Swiss -.003334, TreeFam +.011113,
+Three +.069787 vs original. Profile expansion does not repair
+the shift caused by adding these early. Do not deploy.
+
+R614 lock bdf1f613a53471237807d4f762d9983d059b7fc037c20dfab7af4e3d0e52c53d.
+Jobs {"R614A1-ob4-seq":109302,"R614A2-ob4-seq":109303,"R614A3-ob4-seq":109304,"R614B1-ob4-seq":109305,"R614B2-ob4-seq":109306,"R614B3-ob4-seq":109307,"R614C1-ob4-seq":109308,"R614C2-ob4-seq":109309,"R614C3-ob4-seq":109310}.
+Use the R541 direct-exec pattern, start after 109290, all jobs
+chained afterok. For the original use --freeze-sha <panel digest>
+and no --receipt. R615 109311 after 109310, small_panel.py R615-ob4
+<plan digest>. 397 GiB free at submission. Collect R615 only after
+all nine verified. No edits to frozen code/inference or R179 protocol.

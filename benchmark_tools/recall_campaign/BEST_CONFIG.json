@@ -1,5 +1,5 @@
 {
-  "state": "scientific_identity_verified_timing_running",
+  "state": "scientific_identity_verified_R179_complete_release_replay_in_progress",
   "screen_leaders": {
     "cost_checkpoint": "R069-stable",
     "dual_search": "R077-dual",
@@ -19,8 +19,13 @@
     "reserved_simulations": "R150 (70 case pairs per mode); R152 (10 per mode)",
     "independent_scientific_identity": "R222_ledger.tsv (all 8 CLI cases)",
     "transfer_limits": "YGOB Phy P -0.000684; investigate small simulation losses. No default change.",
-    "timing": "R179_plan.tsv; record actual replicates and concurrent usage separately.",
-    "previous_settings_sha256": "b07cbac60b7b3a87600f868ccd07e4130bd5e8cef214deb9ad4bf88182cc0b64"
+    "timing": "R179_records.tsv and R179_ratios.tsv, 36 fresh runs; R613_attribution.tsv. R614 separate post hoc.",
+    "previous_settings_sha256": "b07cbac60b7b3a87600f868ccd07e4130bd5e8cef214deb9ad4bf88182cc0b64",
+    "deployment": {
+      "app": "f9409c9d112710883f15335dc6853a5f55160ca8",
+      "freeze_sha256": "3b3f56cbefc1550a429d51b9dc00350baddb325aacd3cf9e0b070dd71e41f181",
+      "identity": "R541/542 in progress; use R138 for any scientific claim"
+    }
   },
   "app": "e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb",
   "research_parent": "44d8e6f5b29ffd4018b5fb1b822b5ee12ddce004",
@@ -65,8 +70,6 @@
     73261105
   ],
   "caveats": [
-    "Development exposures only, joint gate met in replay but below research targets",
-    "Check runtime, transfer, partition and pair consistency on actual CLI before confirmation",
     "Alternative rooting can lose as well as gain TP",
     "R108 development-exposed; R137 recheck only. Final runs started after freeze; no further tuning.",
     "R134-selected before recheck, exploratory R108 not counted as confirmation.",
@@ -75,7 +78,8 @@
     "R150 passed all per-condition F1 gates. Phy divergent dP -0.002007, 32 new errors from one family. R162: historical OB validation-half precision lower both arms. No promotion.",
     "R158 YGOB transfer F1 up in both modes; Phy P fell .000684 (653 extra errors). R180 vs OF-Phy F1 difference inconclusive. Keep recovery opt-in.",
     "R466 duplicated-founder transfer stress: R138 vs original Phy accelerated native dP -0.004065 (24) / -0.007096 (44). F1 higher but no default. See R466_intervals.",
-    "R487 128/128 original vs optional matched runs. Full24 Phy dP -0.01416 plain, -0.01165 permuted, all eight seeds in each. Artificial stress regimes, not representative prevalence. No promotion."
+    "R487 128/128 original vs optional matched runs. Full24 Phy dP -0.01416 plain, -0.01165 permuted, all eight seeds in each. Artificial stress regimes, not representative prevalence. No promotion.",
+    "R510 transfer: small negative Phy dP on both partial synteny panels; intervals include zero. R179 ob4 Seq median paired wall +14.05%, one of six cells above 10%."
   ],
   "additional_large_seeds": [
     73261301,
@@ -84,5 +88,6 @@
   "recheck_seeds": [
     73261401,
     73261405
-  ]
+  ],
+  "previous_update_sha256": "cf719fe645666e14f1ca750be9db5040dafa8814480dc2fbb6ffa8773527000a"
 }

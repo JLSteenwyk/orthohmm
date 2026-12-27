@@ -1,0 +1,2 @@
+run	experiment	mode	mean_F1	mean_rank	primary_mean_F1	dataset_balanced_F1	primary_joint_frontier	precision_gate	f1_gate	min_dp	min_df	substantive	historical_p
+R599a	relay_full	seq	0.7112370185830876	7.4	0.6720621602344132	0.7453942519605102	False	False	False	-0.13304564297282828	-0.029685358203237477	True	False

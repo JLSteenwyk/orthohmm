@@ -455,3 +455,8 @@ R601 Seq led by mutual.boost.only.reciprocal.new through two
 stress panels R607 and R608, but fails YGOB R610 dP -.00067082
 (P CI below zero), dF1 -.00010648. R611 and R612 diagnostics
 only. R609 global species traversal 0/72 despite higher coverage.
+
+R599a/b confirmed all three datasets, see R599{a,b}_screen and
+diagnostic. Pre-edge relay (full or mutual) increases Three recall
+but costs .13305/.06907 OB precision. Do not insert broadly before
+graph inference. The separate post-clustering trial also failed transfer.
