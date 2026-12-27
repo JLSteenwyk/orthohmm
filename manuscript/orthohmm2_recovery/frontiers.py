@@ -137,7 +137,7 @@ def graph(fig,x,y,w,h,letter,view,data):
         a,b = xy[i]
         if points[i]:
             ax.plot(a,b,"o",ms=7.4,mew=.7,mec=INK,mfc="white",zorder=3)
-        ax.plot(a,b,"o",ms=4.65,mew=.4,mec=INK,mfc=COLORS[data.names[i]],zorder=4)
+        ax.plot(a,b,"o",ms=4.65,mew=.45,mec=INK,mfc=COLORS[data.names[i]],zorder=4)
     if view==1:
         # Seven high-precision points are redrawn and identified separately in D.
         drawn = np.flatnonzero(xy[:,1]<98)
@@ -190,5 +190,4 @@ if __name__=="__main__":
     if args.proofs:
         for choice in ("table","plots","columns"):
             figure3(args.out/"drafts",panel_data,choice,True)
-    else:
-        figure3(args.out,panel_data)
+    figure3(args.out,panel_data)

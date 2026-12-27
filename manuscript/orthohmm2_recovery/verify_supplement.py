@@ -1,0 +1,150 @@
+"""PDF readback independent of the plotting modules, including the two timing studies."""
+import json
+import math
+from collections import Counter
+from csv import DictReader
+from hashlib import sha256
+from pathlib import Path
+from statistics import mean, median
+import sys
+import pymupdf
+
+from evidence import TESTS,at,ball,inputs,legend,near,reader,text_region
+from legend import FIGURES,title
+
+
+def inspect_figure(out,key):
+    stem = "Figure_"+key if key!="GA" else "graphical_abstract"
+    pdf = out/(stem+".pdf")
+    report = json.loads((out/"iris"/key/"report.json").read_text())
+    fingerprint = sha256(pdf.read_bytes()).hexdigest()
+    if (fingerprint!=report["sha256"] or report["fixes"] or not all("Arial" in s for s in report["fonts"])
+            or report["min_stroke_pt"]<.44 or report["raster_ppi"]):
+        raise ValueError(("Missing or failed vector proof",stem))
+    if key=="GA" and (min(report["body_pt"])<12 or max(report["body_pt"])>16):
+        raise ValueError("Graphical abstract typography")
+    for ext in (".png",".svg"):
+        if not (out/(stem+ext)).is_file():
+            raise FileNotFoundError((stem,ext))
+    page = pymupdf.open(pdf)[0]
+    if not near(page.rect.width,540 if key=="GA" else 500) or page.rect.height>570:
+        raise ValueError("Print size")
+    expected = (title(key)+". "+FIGURES[key][1],FIGURES[key][2])
+    for k,v in zip(["caption","alt"],expected):
+        if (out/"evidence"/f"Figure_{key}.{k}.txt").read_text().strip()!=v:
+            raise ValueError("Stale proof text")
+    return page,dict(key=key,file=pdf.name,sha256=fingerprint,screened=report["mark_visibility"]["screened"])
+
+
+def scaling(page,colors):
+    geometry = list(ball(page.get_drawings(),3.85))
+    raw = (reader("R178b_controls"),reader("R179_records"))
+    counts = Counter()
+    for w,rows in enumerate(raw):
+        for n in (4,8,12):
+            for j in range(4):
+                if not w:
+                    code = ["new-seq","new-phy","of-seq","of-phy"][j]
+                    name = ("OrthoHMM2" if code.startswith("new") else "OrthoFinder")+"-"+code[-3:].capitalize()
+                    obs = [r for r in rows if int(r["size"])==n and r["method"]==code]
+                else:
+                    mode = ("seq","phy")[j//2]
+                    name = "OrthoHMM2-"+mode.capitalize()
+                    obs = [r for r in rows if int(r["size"])==n and r["mode"]==mode and
+                           (r["recovery"]=="True")==bool(j%2)]
+                if sorted(r["block"] for r in obs)!=list("ABC" if w else "123"):
+                    raise ValueError("Incomplete timing block")
+                obs.sort(key=lambda r:r["block"])
+                y = w*248+53+(n//4-1)*63+j*15.6
+                text_region(page,(32,y-7,119,y+7),name)
+                for x,k,d,a,b in [(171,"wall_s",60,.5,100),(281,"cpu_s",3600,.1,30),
+                                  (391,"task_memory_peak_bytes",2**30,1,16)]:
+                    values = [float(r[k])/d for r in obs]
+                    for idx,v in enumerate(values):
+                        expected = x+73*math.log(v/a,b/a)
+                        at(geometry,(expected,y+(idx-1)*4.25,colors[name]))
+                        counts[k]+=1
+                    text_region(page,(x+74,y-6,x+105,y+6),f"{median(values):.2f}")
+    if geometry or set(counts.values())!={72}:
+        raise ValueError("Number of printed timings")
+    return dict(counts)
+
+
+def coverage(pages,data,names):
+    raw = reader("R734_scores")
+    species = reader("R734_species")
+    cov = {m:100*sum(int(r["covered"]) for r in species if r["configuration"]==m)/984137
+           for m in names}
+    order = sorted(names,key=lambda m:-cov[m])
+    for i,m in enumerate(names):
+        y = 64+20*i
+        text_region(pages["S1"],(11,y-8,103,y+8),m)
+        for x,ep in zip((123,168,216,268,319),TESTS):
+            text_region(pages["S1"],(x-18,y-8,x+18,y+7),f"{data[m][ep][-1]*100:.2f}")
+        y1 = 51+17.2*order.index(m)
+        text_region(pages["S6"],(2,y1-7,98,y1+7),m)
+        text_region(pages["S6"],(207,y1-7,235,y1+7),f"{cov[m]:.2f}")
+        for label,x,q in (("GO",374,360),("EC",423,428),("FAS",472,494)):
+            r, = (r for r in raw if r["configuration"]==m and r["metric"]==label)
+            text_region(pages["S1"],(x-20,y-8,x+20,y+7),f"{float(r['score']):.4f}")
+            text_region(pages["S6"],(234,y1-7,295,y1+7),f"{int(r['pairs']):,}")
+            text_region(pages["S6"],(q-54,y1-7,q+2,y1+7),f"{int(r['scored']):,}")
+    return dict(f1=50,conditional=30,proteomes=len(species))
+
+
+def historical(page):
+    root = Path(__file__).resolve().parent.parent
+    file = root/"hmm_frontier_20261201_supplemental_timing/figure_style_review_20261201/generation_repeats.tsv"
+    with file.open() as f:
+        rows = list(DictReader(f,delimiter="\t"))
+    for j,key in enumerate(("elapsed_s","search_s")):
+        for i,name in enumerate(("original","sensitive","phylogeny")):
+            y = j*192+66+32*i
+            selected = sorted((int(r["repeat"]),float(r[key])) for r in rows if r["method"]==name)
+            for b,v in selected:
+                x = 306+40*(b-1)
+                text_region(page,(x-19,y-7,x+19,y+7),f"{v:.2f}")
+            text_region(page,(417,y-7,457,y+7),f"{median(v for _,v in selected):.2f}")
+    return len(rows)*2
+
+
+def simulate(page):
+    raw = reader("R716b_counts")
+    n = 0
+    for i,mode in enumerate(("phy","seq")):
+        for phase,conditions,top in (
+            ("final","baseline turnover divergent divergent_turnover missing20 uneven_taxa taxon_count_control all",65),
+            ("additional_large","baseline turnover all",201)):
+            for j,c in enumerate(conditions.split()):
+                y = top+266*i+14.4*(j+1)
+                for x,k in zip((105,150,199),("original","recovery","orthofinder")):
+                    part = [r for r in raw if r["phase"]==phase and r["mode"]==mode and r["arm"]==k
+                            and c in (r["condition"],"all")]
+                    f = mean(100*float(r["f1"]) for r in part)
+                    text_region(page,(x-20,y-7,x+20,y+7),f"{f:.2f}")
+                    n += 1
+    return n
+
+
+def run(out):
+    pages,checks = {},[]
+    for key in sorted(FIGURES):
+        page,receipt = inspect_figure(out,key)
+        pages[key] = page
+        checks.append(receipt)
+    data,controls = inputs()
+    mean_f = lambda r:100*mean(v[2] for v in r.values())
+    names = sorted(data,key=lambda m:-mean_f(data[m]))
+    colors = legend(pages["3"],names)
+    for y,k in zip((168,195),("OrthoHMM2-Seq","OrthoHMM2-Phy")):
+        for x,values in [(245,controls),(445,data)]:
+            text_region(pages["GA"],(x-38,y-10,x+38,y+10),f"{mean_f(values[k]):.2f}%")
+    summary = {"graphics":len(pages),"timing":scaling(pages["S7"],colors),
+               "coverage":coverage(pages,data,names),"small":historical(pages["S2"]),
+               "simulation_levels":simulate(pages["S9"])}
+    print(summary)
+    (out/"evidence"/"verification.json").write_text(json.dumps(dict(summary=summary,files=checks),indent=2)+"\n")
+
+
+if __name__=="__main__":
+    run(Path(sys.argv[1]))

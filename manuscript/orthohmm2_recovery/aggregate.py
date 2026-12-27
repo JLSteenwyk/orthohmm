@@ -138,5 +138,4 @@ if __name__=="__main__":
     if args.proofs:
         for choice in ("aligned","matrix","effect"):
             figure2(args.out/"drafts",data,choice,True)
-    else:
-        figure2(args.out,data)
+    figure2(args.out,data)

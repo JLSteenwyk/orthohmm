@@ -22,6 +22,13 @@ python workflow.py "$OUT"
 python aggregate.py "$OUT" --proofs
 python frontiers.py "$OUT" --proofs
 python transfer.py "$OUT" --proofs
+python conditions.py "$OUT"
+python families.py "$OUT"
+python expansion.py "$OUT" --proofs
+python scaling.py "$OUT" --proofs
+python losses.py "$OUT" --proofs
+python simulation_panel.py "$OUT"
+python overview.py "$OUT"
 python legend.py "$OUT"
 uv run --isolated --no-project --python 3.12 --with pymupdf==1.27.2.3 python -B evidence.py "$OUT"
 ```
@@ -67,3 +74,37 @@ Panel design and validation:
 Inspect the color, grayscale and color-vision proofs at final size. Do not
 use a simplified schematic to claim that a family join inferred a new
 speciation or that an increase in F1 implies an increase in precision.
+
+## Supplementary material
+
+S1 gives all eight endpoints; conditional measures have no F1 weighting.
+S2 preserves the earlier three-bacterium comparison. S3 and S4 reuse
+the reviewed December layouts but refresh every comparison and check the
+worked example against R732. S5 keeps the unreconciled provisional groups
+separate and cross-checks decomposition terms against R756/R757. It
+supersedes the old factorial plate, not the underlying historical study.
+S6 replaces the duplicated QfO plot with denominator and shared-pair
+evidence. S7 uses 72 direct measurements in two windows. Compare
+configurations only within windows. S8 distinguishes different measures
+of support from actual pair recovery. S9 uses only the original 80 cases
+and identical conditions for both tools, not re-labelled replicates.
+No reserve seed is consumed.
+
+For the supplemental plates set n to S1..S9 and panels to AB, AB, ABC,
+ABC, ABC, ABC, AB, ABC, AB respectively. Use the original diagram
+`graphical_abstract.pdf` with n=GA, placed width 190.5 and no panels
+argument. Its legend file is for review only, not a submission caption.
+The two score rows are paired changes across the five comparison
+benchmarks, not a claim of universal improvement. After running Iris on
+all plates, run the secondary readback from this directory:
+
+```sh
+uv run --isolated --no-project --python 3.12 --with pymupdf==1.27.2.3 python -B verify_supplement.py "$OUT"
+```
+
+It verifies hashes, print geometry, proof text, the summary in the
+graphical abstract, the three timing measures for all 72 jobs, 18 small
+runtime measurements, the five-score matrix and 30 functional score
+populations, protein counts for 78 proteomes per configuration and 66
+simulation F1 means. A green proof is not a substitute for a source
+audit or reading the page at final size.

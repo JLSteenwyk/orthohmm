@@ -93,3 +93,9 @@ available after R892_jobs; if failed use limited scopes only.
 R138 biology is independently verified. Prepare figures in
 manuscript/orthohmm2_recovery, no change to prior inputs or live
 text until final checks. Next available experiment ID R899.
+
+18:34 UTC: R798 collected. R799 111161 then R800 neither 111162,
+R804 111163. Check R800 no_large 110731, R803 110733. Follow points
+5-6 after receipts. Preserve all dependencies. R892 running.
+Artifacts in manuscript/orthohmm2_recovery (see README). No Google
+write yet. Next experiment ID R899.

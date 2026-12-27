@@ -13238,3 +13238,21 @@ R896 and R897 were queued as ten separate parts in order,
 111086..111095 and 111096..111105 respectively. Preserve all pinned
 dependencies through collection. R892 and both large QfO jobs
 remain in progress. No template or live document was overwritten.
+
+## 2026-12-27, 18:34 UTC: component checks, not new selection
+
+R798 110729 finished. The no-large intervention yielded 7,515,383
+native pairs (control 5,953,050) and 24,178 reconciled families, 2,423
+new and 21,755 with matched raw trees. Do not infer precision or
+recall from call counts. R799 111161 queued after the R797/R798
+receipts with 264 GiB free; allow about 3 GiB. R800 no_large 110731,
+neither 111162; R804 111163 after R803 and final native readback.
+
+The manuscript proof checks cover four main plates, S1-S9 and an
+original graphical abstract. Evidence and scripts are separated
+from generated files and the original journal submission. Iris,
+including grayscale and color vision outputs, reports no automated
+fixes. The PDF readback verifies 216 resource points in addition
+to the analytical and historical numbers. Running with --proofs now
+always emits a master. All numbers reflect the locked method, not
+the exposed ablations or engineering experiments.
