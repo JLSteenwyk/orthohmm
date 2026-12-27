@@ -79,7 +79,9 @@ def bound(actual, log, job, standard, launches, previous):
                 (("FAILED", "1:0") if proof["exit"] else ("COMPLETED", "0:0"))):
             raise ValueError(("Scheduler/monitor conflict", job))
         return proof["run"], str(proof["exit"]), proof["source"]
-    if actual.get("state")=="FAILED" and log and "Command terminated by signal" in log.read_text(errors="replace"):
+    # The original ledger already binds every field for its interrupted jobs.
+    if (job not in previous and actual.get("state")=="FAILED" and log
+            and "Command terminated by signal" in log.read_text(errors="replace")):
         proof, = (r for path in HERE.glob("R*_failure.tsv") for r in rows(path)
                   if r.get("job")==str(job) and "signal" in r)
         run = proof["run"]

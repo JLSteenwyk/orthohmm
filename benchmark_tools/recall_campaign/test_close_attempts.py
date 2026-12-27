@@ -29,6 +29,8 @@ def test_signal_requires_declared_failure(tmp_path,monkeypatch):
         c.table(tmp_path/"EXPERIMENTS.tsv",[dict(good,**kw)])
     status()
     assert c.bound(row,log,312,{},{},{})==("R851","signal_11",c.digest(log))
+    history = dict(row,log_sha256=c.digest(log))
+    assert c.bound(history,log,311,{},{},{311:history})==("R655","historical",c.digest(log))
     for bad in (dict(decision="verified"),dict(wall_s="R851_jobs")):
         status(**bad)
         with pytest.raises(ValueError,match="Missing interrupted"):

@@ -1,0 +1,2 @@
+dataset	mode	blocks	tested	matching	choices	score_differences	evalue_differences	passed	shared	lost	gained	reordered_queries	reordered_targets	reordered_rows	hits
+qfo	seq	5	17173639	17173635	4	0	0	569944	569944	0	0	0	0	0	7051ae49904f3b60d7434f0982052a8652c4110adba01322e902b223f8d8cbdf

@@ -12951,3 +12951,38 @@ R854 is a microcheck only; stock includes construction of other
 profile arrays and alternatives do not. A fairer full profile trial
 is necessary; the 256-row indexed version took longer than stock.
 No software change from this comparison.
+
+### 2026-12-27 15:55 UTC | first observed live nomination difference
+
+R852e 110883 packaged 1 core and R853b 110885 profiled 4 core
+narrow replay both finished all three exact passes. Do not treat the
+latter as invalidating R852b. R855 110888 and R857 used 52 QfO
+chunks in six alternating orders, matched complete arrays for every
+profile build. Median time 1.131 vs 0.680 s for all 107.57 M residues;
+median wall ratio .6024. This is not a CLI speed comparison. R856a
+110889 packaged scorer, candidate lookup, three passes all exact.
+R856b..e follow serially. Candidate is a research overlay only.
+
+R837a 110900 after the observed R836 Seq hits were written by
+110817. Same order of representatives and database, 17,173,635
+common proposals, all normalized scores and E-values exact, all
+569,944 significant hits identical. Four rejected proposals changed
+in the final block. R858 110901 constructed a dictionary of six-letter
+words directly from nine-class sequences and replayed both production
+selectors. All chose R809 for the four discordant comparisons, all
+for one 475-residue representative; none of the alternatives were tied
+for best. For these eight pairs, full scalar HMM scoring reproduced
+each reported score and E-value. Smallest E 7.113; none close to 1e-4.
+There is a real discrepancy in rejected candidates, not just a rounding
+issue. It does not establish the cause of R743b or R541C.
+R859 replays from R708 with before/after checks on encoded material.
+No cached result used as a performance comparison. 29 focused tests passed.
+
+R831 preview after extension through 110904: first preview stopped
+because the new interrupted-job reader tried to read historical
+R515 job 108940 as a new failure. Preserve previous binding:
+R655 already checks every field, scheduler state, and log hash.
+Second check verified 2195 (2020 completed, 150 failed, 24
+cancelled, one timeout); 7 in flight, 14 awaiting collection.
+Includes separate signal records 110596 and 110878. Not final
+closure. 37 targeted tests passed after the adjustment.

@@ -1,0 +1,6 @@
+dataset	mode	block	tested	matching	choices	score_differences	evalue_differences	passed	shared	lost	gained
+qfo	seq	0	3722466	3722466	0	0	0	124048	124048	0	0
+qfo	seq	1	3779680	3779680	0	0	0	114160	114160	0	0
+qfo	seq	2	3717635	3717635	0	0	0	148807	148807	0	0
+qfo	seq	3	3754858	3754858	0	0	0	109751	109751	0	0
+qfo	seq	4	2199000	2198996	4	0	0	73178	73178	0	0
