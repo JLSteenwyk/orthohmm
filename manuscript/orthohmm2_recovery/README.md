@@ -28,6 +28,7 @@ python expansion.py "$OUT" --proofs
 python scaling.py "$OUT" --proofs
 python losses.py "$OUT" --proofs
 python simulation_panel.py "$OUT"
+python taxon_panel.py "$OUT" --proofs
 python overview.py "$OUT"
 python legend.py "$OUT"
 uv run --isolated --no-project --python 3.12 --with pymupdf==1.27.2.3 python -B evidence.py "$OUT"
@@ -88,10 +89,13 @@ evidence. S7 uses 72 direct measurements in two windows. Compare
 configurations only within windows. S8 distinguishes different measures
 of support from actual pair recovery. S9 uses only the original 80 cases
 and identical conditions for both tools, not re-labelled replicates.
-No reserve seed is consumed.
+S10 evaluates the same 48 simulated species in four nested inputs. Its
+shaded region identifies where the large-copy split operates. An unmarked
+trajectory and a dashed separator were also reviewed. The paired effects
+in panels B and C are different contrasts. No reserve seed is consumed.
 
-For the supplemental plates set n to S1..S9 and panels to AB, AB, ABC,
-ABC, ABC, ABC, AB, ABC, AB respectively. Use the original diagram
+For the supplemental plates set n to S1..S10 and panels to AB, AB, ABC,
+ABC, ABC, ABC, AB, ABC, AB and ABC respectively. Use the original diagram
 `graphical_abstract.pdf` with n=GA, placed width 190.5 and no panels
 argument. Its legend file is for review only, not a submission caption.
 The two score rows are paired changes across the five comparison
@@ -106,7 +110,8 @@ It verifies hashes, print geometry, proof text, the summary in the
 graphical abstract, the three timing measures for all 72 jobs, 18 small
 runtime measurements, the five-score matrix and 30 functional score
 populations, protein counts for 78 proteomes per configuration and 66
-simulation F1 means. A green proof is not a substitute for a source
+simulation F1 means. S10 adds 24 means, 36 contrasts and 36 intervals
+for the same 48 species. A green proof is not a substitute for a source
 audit or reading the page at final size.
 
 ## Supplementary tables
@@ -131,3 +136,7 @@ family and guide decomposition, module attribution and simulated F1.
 The TSV file inventory includes a SHA256SUMS manifest. These are
 compilations of existing (partly overlapping) evidence. Do not treat
 the number of rows as the number of independent samples.
+
+Use R902, not the archival R719, for S6a and both paired plots.
+The one metadata correction identifies YGOB Phy as group membership
+rather than native pairs. No plotted score or uncertainty limit changed.

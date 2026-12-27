@@ -197,7 +197,7 @@ def tables():
     add("S6a", "What changed with family recovery",
         "Recovery minus control, both modes. Paired 95% limits use the stated units. Added PPV uses OrthoBench "
         "weights there and raw counts elsewhere. Keep development, transfer, post-lock and stress series separate.",
-        "R719_contrasts", 54, keys=3)
+        "R902_contrasts", 54, keys=3)
     add("S6b", "Family-level contrasts and simultaneous intervals",
         "100,000 paired draws per endpoint. Both marginal and adjusted limits are given; the latter cover 48 contrasts "
         "within each endpoint. No comparable family resampling for VGNC or pooled TreeFam-A.",

@@ -13294,3 +13294,25 @@ away from the current threshold. Eight tests passed. 261 GiB free.
 
     python score_stress.py R900-STUDY
     python other_reports.py R900 checks scores
+
+### R902. Product and figure audit, 19:10 UTC
+
+The archival contrast table R719 called the Phy YGOB endpoint native.
+The underlying R158 score, the R662 membership cells and the four
+independent R827 reads match on all counts, rates and group totals.
+R902 corrects a single string (row 13 including header), not a score,
+interval, denominator, input or acceptance decision. Use R902 for S6a
+and for the figures. The earlier SHA-bound R719 is retained.
+Nineteen targeted tests including negative controls passed. A test
+fixture first looked for the capitalized endpoint in a lowercase
+study field; it now mutates the filtered rows directly.
+
+    python transfer_products.py
+    python report_cards.py
+
+S10 shows the four shared-48-species analyses, with two fixed
+refinement controls. The independent PDF reader checked 24 means,
+36 contrasts and 36 paired limits. All 15 PDF proofs passed Iris.
+Re-export and readback passed 25 parts, 2,599 rows and 47,142 cells.
+See manuscript/orthohmm2_recovery for commands. No new hypothesis,
+choice of default, or live document write.

@@ -356,7 +356,7 @@ labels, groups and calls. Unknown labels are not true negatives.
   new calls would reduce precision to 95.85%. Removing 28 prior
   errors while losing 82 positives changed the outcome. The union
   is a label-based calculation, not necessarily a valid tree.
-  [R719](R719_contrasts.tsv) and [R720b](R720b_balance.tsv) separate
+  [R902](R902_contrasts.tsv) and [R720b](R720b_balance.tsv) separate
   contributions to changes in precision and recall.
 - The matched family intervals in [R493](R493_deltas.tsv) include
   zero for the Phy precision changes in OrthoBench and SwissTrees.
@@ -701,7 +701,10 @@ checks, not another independent set of 80 cases.
 Changes are in pp with descriptive paired 95% intervals. Units are
 YGOB pillars, consecutive 50-pillar blocks for the synteny studies
 or simulation seeds. Rows sharing genes or histories are not
-independent. R719 contains the additional conditions and scopes.
+independent. [R902](R902_contrasts.tsv) contains the additional
+conditions and scopes. The four YGOB scores use co-membership in
+reported groups, not native pair calls. R902 corrects the YGOB Phy
+product field in R719 only. The estimates and intervals are identical.
 
 <!-- transfer -->
 | Panel | Mode | Units | dP (pp) | dR (pp) | dF1 (pp) |

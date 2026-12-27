@@ -185,6 +185,20 @@ FIGURES = {
         "Mean Phy F1 rose from 91.08% to 92.97% in the main series, compared with 93.62% for "
         "OrthoFinder-Phy. Recovery improved both modes most under high sequence divergence."
     ),
+    "S10": (
+        "Sensitivity to the number of species in the input",
+        "A, Mean F1 for the same 48 species across eight simulated histories. Within each history, "
+        "one species was added at a time without changing the original sequences. Dashed lines and "
+        "open circles denote controls. Solid lines and filled circles denote recovery or OrthoFinder "
+        "v3.1.5. The vertical scales differ. Shading in A and B marks the two input sizes at which "
+        "OrthoHMM2 applies the large-copy split during refinement. B, Recovery minus control. "
+        "C, Effect of disabling this split with recovery enabled, a post hoc diagnostic. Circles and "
+        "lines in B and C give mean differences and paired 95% intervals from 20,000 resamples of "
+        "histories. Nested inputs are not independent replicates.",
+        "At 50 input species, recovery gained 11.60 points of recall and lost 1.21 points of precision "
+        "in OrthoHMM2-Phy. Omitting the large-copy split increased Phy F1 by 5.55 points but decreased "
+        "Seq precision by 5.91 points."
+    ),
     "GA": (
         "Graphical abstract",
         "A schematic example of recovery and paired changes in mean F1 on the five benchmarks.",

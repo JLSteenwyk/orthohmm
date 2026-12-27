@@ -37,9 +37,9 @@ def contrast():
                     table[j,name,k] = tuple(100*float(r[t]) for t in ("mean","low","high"))
                 continue
             if j<5:
-                r = one("R719_contrasts",mode=mode,study="principal",setting=label)
+                r = one("R902_contrasts",mode=mode,study="principal",setting=label)
             else:
-                r = one("R719_contrasts",mode=mode,study=("YGOB","Zombi_70","Zombi_10")[j-5],setting="all")
+                r = one("R902_contrasts",mode=mode,study=("YGOB","Zombi_70","Zombi_10")[j-5],setting="all")
             for k in METRICS:
                 equal(float(r[k+"_delta"]),float(r[k+"_recovery"])-float(r[k+"_control"]))
                 if j<5:

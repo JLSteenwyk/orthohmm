@@ -26,7 +26,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     product_effects product_gaps
     root_effects
     representations representation_summary representation_audit
-    stock_summary""".split()
+    stock_summary
+    transfer_products""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -88,7 +89,8 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R836_jobs R808_boundary R835_boundary R835_changes R890b_boundary R890b_layers R837a_parity
     R837a_blocks R837b_parity R837b_blocks R889b_counts R889b_details R744_exclusions R744_inventory
     R744_observations R862_attempts R862_pairs R873_attempts R873_events R880_outcomes
-    R708_jobs R708_checks R767_checks""".split()
+    R708_jobs R708_checks R767_checks
+    R902_contrasts R902_jobs""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md

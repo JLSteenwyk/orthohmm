@@ -59,7 +59,7 @@ def secondary():
 
 
 def principal():
-    scores = records("R719_contrasts", study="principal")
+    scores = records("R902_contrasts", study="principal")
     out = []
     for r in scores:
         metrics = [f"{pct(r[m+'_control'])} to {pct(r[m+'_recovery'])}" for m in ("precision","recall","f1")]
@@ -104,7 +104,7 @@ def transfer():
               "founder_24":"Doubled founders, 24", "founder_44":"Doubled founders, 44",
               "order_full24":"Segment order, 24"}
     out = []
-    for r in records("R719_contrasts"):
+    for r in records("R902_contrasts"):
         s, condition = r["study"], r["setting"]
         if s not in labels or condition not in ("high","all","accelerated","plain","moved"):
             continue

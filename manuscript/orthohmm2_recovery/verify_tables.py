@@ -97,6 +97,9 @@ def official(p):
             near(r["primary_mean_F1"], mean(vals[:3]))
             near(r["dataset_balanced_F1"], (vals[0] + mean(vals[1:4]) + vals[4]) / 3)
     for r in p["S6a"]:
+        group = r["setting"] in ("OrthoBench","Three Kingdoms") or r["study"] == "YGOB"
+        check(r["product"] == ("membership" if group or r["mode"] == "seq" else "native"),
+              ("Wrong comparison product",r["study"],r["mode"]))
         if r["study"] != "principal":
             continue
         name = "OrthoHMM2-" + r["mode"].title()

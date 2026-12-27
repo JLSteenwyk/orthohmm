@@ -59,11 +59,13 @@ Look in `benchmark_tools/recall_campaign/`:
   raw counts from changes on the weighted recall scale. The
   total rows must reproduce both control and comparator contrasts
   and the recorded intervals on the three resampled references.
-- **Where did precision fall?** R719_contrasts contrasts recovery
+- **Where did precision fall?** R902_contrasts compares recovery
   against the same execution mode without it. Interval endpoints
   apply to paired changes, not absolute scores. Missing intervals
   are not zeros. Rows share seeds, scopes and inputs; do not pool
-  them. R720a records family-level changes; R720b breaks changes
+  them. R902 preserves all estimates and corrects the historical R719
+  YGOB Phy product label to membership (R158, R662 and R827).
+  R720a records family-level changes; R720b breaks changes
   in precision and recall into contributions from added and lost
   calls. Its union columns assume retaining every control call, a
   diagnostic calculation rather than an executable method. R721

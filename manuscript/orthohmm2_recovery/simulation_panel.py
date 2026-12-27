@@ -21,7 +21,7 @@ PANELS = [("final","Zombi_70",list(NAMES),10),("additional_large","Zombi_10",
 def compare():
     verified = rows("R716b_counts")
     delta = index(rows("R654_contrasts",arm="recovery",metric="f1"),"panel","mode","condition")
-    paired = index(rows("R719_contrasts",tier="post_lock"),"study","mode","setting")
+    paired = index(rows("R902_contrasts",tier="post_lock"),"study","mode","setting")
     data = {}
     if len(index(verified,"phase","seed","condition","mode","arm"))!=480:
         raise ValueError("Wrong experiment count")

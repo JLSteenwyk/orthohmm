@@ -126,6 +126,65 @@ def simulate(page):
     return n
 
 
+def taxon_panel(page, colors):
+    shapes = page.get_drawings()
+    trajectories = list(ball(shapes, 5.6))
+    estimates = list(ball(shapes, 5.4))
+    intervals = [p["rect"] for p in shapes if p["type"]=="s" and near(p["width"], .92)]
+    original = reader("R752_counts")
+    controls = reader("R793_scores")
+    statistics = [reader("R707_effects"), reader("R794_effects")]
+
+    def rates(data, mode, n, arm, policy=None):
+        calls = {}
+        for r in data:
+            if (r["scope"]!="shared48" or r["mode"]!=mode or int(r["taxa"])!=n
+                    or r["arm"]!=arm or r.get("policy")!=policy):
+                continue
+            seed = int(r["seed"])
+            tp,fp,fn = (int(r[k]) for k in ("tp","fp","fn"))
+            if seed in calls or tp+fp != int(r["calls"]) or r["status"]!="complete":
+                raise ValueError("Invalid simulation counts")
+            calls[seed] = (tp/(tp+fp), tp/(tp+fn), 2*tp/(2*tp+fp+fn))
+        if sorted(calls)!=list(range(73265301,73265309)):
+            raise ValueError("Expected eight input histories")
+        return [100*mean(field) for field in zip(*calls.values(), strict=True)]
+
+    for j,mode in enumerate(("phy","seq")):
+        name = "OrthoHMM2-"+mode.title()
+        peer = "OrthoFinder-"+mode.title()
+        for n in range(48,52):
+            values = {}
+            for arm, color in (("control","#ffffff"), ("recovery",colors[name]), ("of",colors[peer])):
+                values[arm] = rates(original, mode, n, arm)
+                y = 25 + (98-20*j-values[arm][2])*6.8
+                at(trajectories,(26+249*j+39*(n-48),y,color))
+            ref = values["recovery"]
+            cases = [(ref,values["control"],229+17*(n-48+4*j)+4*j,"vs_control")]
+            if n>=50:
+                if rates(controls,mode,n,"recovery","observed") != ref:
+                    raise ValueError("Ablation input drift")
+                cases.append((rates(controls,mode,n,"recovery","no_large"),ref,
+                              428+17*(n-50+2*j)+4*j,"no_large_minus_observed"))
+            for k,(new,old,y,contrast) in enumerate(cases):
+                for c,(key,lo,width) in enumerate((("precision",-10,15),("recall",0,16),("f1",-3,15))):
+                    x = 108+c*131
+                    v = new[c]-old[c]
+                    at(estimates,(x+81*(v-lo)/width,y,colors[name]))
+                    label = f"{v:+.2f}".replace("-","\N{MINUS SIGN}")
+                    text_region(page,(x+88,y-7,x+125,y+7),label)
+                    row, = (r for r in statistics[k] if r["arm"]=="recovery" and r["mode"]==mode
+                           and int(r["taxa"])==n and r["scope"]=="shared48" and r["contrast"]==contrast
+                           and r["measure"]==key)
+                    a,b = [x+81*(100*float(row[q])-lo)/width for q in ("low","high")]
+                    seg, = [s for s in intervals if near(s.y0,y) and near(s.y1,y)
+                            and near(s.x0,a) and near(s.x1,b)]
+                    intervals.remove(seg)
+    if trajectories or estimates or intervals:
+        raise ValueError("Unused marks on S10")
+    return dict(levels=24, paired_estimates=36, paired_intervals=36)
+
+
 def run(out):
     pages,checks = {},[]
     for key in sorted(FIGURES):
@@ -141,7 +200,7 @@ def run(out):
             text_region(pages["GA"],(x-38,y-10,x+38,y+10),f"{mean_f(values[k]):.2f}%")
     summary = {"graphics":len(pages),"timing":scaling(pages["S7"],colors),
                "coverage":coverage(pages,data,names),"small":historical(pages["S2"]),
-               "simulation_levels":simulate(pages["S9"])}
+               "simulation_levels":simulate(pages["S9"]),"sampling":taxon_panel(pages["S10"],colors)}
     print(summary)
     (out/"evidence"/"verification.json").write_text(json.dumps(dict(summary=summary,files=checks),indent=2)+"\n")
 
