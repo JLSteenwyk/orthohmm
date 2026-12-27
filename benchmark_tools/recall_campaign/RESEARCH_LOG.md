@@ -10138,3 +10138,153 @@ R541B still active. Disk 412 GiB free.
     python other_reports.py R638 costs
     python component_bound.py DS R639-DS
     python other_reports.py R639 bounds
+
+### R640..643 plan (2026-12-27 02:59 UTC)
+
+The distinction between one partner per source and accepting an
+entire transitive component matters: R628, R634 and R639 bound
+those strategies separately. R638 base TF: one decision accounts
+for 8554 TP and 6849 FP in the all-size analysis. Test robustness
+to deleting individual uncertain bridges *before* applying closure,
+rather than vetoing or accepting those huge effects as units. Do not
+design a criterion around the identity, size or taxon of any case.
+
+R640 on each of the nine sources R635: intersect completions under
+deletion of (E) each single inter-atom link or (G) all optional
+links anchored at any one gene. Existing clean R625 calls are
+protected and all other calls remain in the predictions; single
+gene deletion here means only new link incidence, not deleting
+any gene, tree member or prior assertion. This is NOT support
+from independent replicate data. Both E and G are closed
+intersections; G subset of E subset of full. Re-evaluate at
+EACH guide node, not just on the whole graph. Represent each
+original gene x by original x and proxy p(x) linked permanently,
+with the clean clade-restricted skeleton linking original
+vertices, proposed matches linking proxies. In undirected DFS,
+a proposed parent edge ending at v is a bridge if low[v]
+exceeds the discovery time of its parent. Removing a proxy separates
+a child subtree iff no vertex therein can reach a strict ancestor of
+that proxy via a back edge. Thus in each case uniting across all
+remaining DFS-tree edges gives exactly the robust equivalence
+classes restricted back to original genes. Test against all
+729 colourings of pairs by absent / prior / optional for four
+genes, direct controls and random multicopy examples.
+
+R641 check extra pairs, membership, costs and P/R potential;
+replay original R635 as a nested control, no sampling of outputs.
+Consider only G and E on each graph, not another Cartesian screen.
+Limited as in R636 and unlimited if <=12M pairs/dataset. R642
+if >=.002 mean TP-only ceiling, test all five R637 guards at
+both resource levels where eligible. R169 gates. No training on
+transfer sets; no additional public flags. R643 if needed diagnose
+the difference and decide next steps. Estimate 1 GiB at 412 GiB
+free. No new primary inference or timings during R541.
+
+### 03:06 UTC checkpoint
+
+R541 A/B verified R542-ob 109281 search, graph and all products
+8/43824 files, including singleton counters, with 20 stage records.
+Audit jobs can overlap later inference; no two fresh inference
+commands overlap. R541C 109282 running. R542/615 records.tsv
+already includes dataset; deployment_report.py validates those
+fields instead of double-inserting them with other_reports.
+Use "python deployment_report.py R542 --check ob" for read-only
+one-cohort validation; without --check for the complete report
+(R542 or R615) only after all scheduled cells. R640 Slurm
+109433..5; before submission a randomized 3-level proxy chain
+exposed incomplete path compression in the *new* experimental
+code only; now assigns the actual root explicitly. All 729
+four-gene graphs, twenty random multicopy examples at three
+densities, comparator and dropout tests pass.
+
+R644 (independent of R640..643). Characterize which kinds of
+original omissions the frozen R138 procedure fixes in each
+mode. Do not tune. Join R005 original positive observations to
+R135 and verify R493 changes, R005 partition and R006 strata.
+Measure gain, removed positives and separate FP addition/removal,
+raw positive sensitivity, incidence in distant, sparse and
+unequal-rate pairs. Repeat R006 length/entropy, Pfam annotations
+and stratum definitions. Extend with prespecified guide-only
+proxies: a tip is isolated if its nearest-neighbor distance is
+in the upper third across sampled tips. Rate contrast is length
+from immediate parent divided by median parent-to-sister-tip
+distance (>=2; exclude zero denominators from comparisons).
+These lengths are inferred from marker data; they are neither
+measurements of true rates nor independent evolutionary truth.
+R006 direct-search failures overlap the stage partition. Report
+new vs lost calls separately. Counts for conditional strata are
+not estimates of benchmark precision or a new benchmark. If
+R642 opens new nomination, this control remains fixed.
+
+### 03:15 UTC diagnostic checks
+
+R644 109439..41 QfO failed validation: new descriptive strata did
+not apply the R005 cross-taxon mask to pre/post refinement. Applying
+eligible removes differences at 2 VGNC and 136 TreeFam positives
+(0 SwissTrees) for both_survive_refinement. R644b 109445..7 now
+passed Seq but failed on an empty SwissTrees new FP set (legacy
+swiss_masks expects nonempty input). R644c 109448..50 uses the
+entire fixed reference for macros then subsets the boolean masks.
+All original n/misses and net accounting match, no inference or
+accuracy changed. R642 running on 30 eligible x five guards.
+
+R643: Pair each R642 policy to R637 when the same limited policy
+exists; also directly compare edge and gene survival among common
+arms in both scopes. Recheck counts, eligibility and precision
+relative to the frozen reference. Report counts without pooling
+benchmarks. Dropping links can admit different small components
+or change a downstream veto, so reduced FP is NOT guaranteed.
+Resources are research job totals, not standalone CLI times.
+
+### 03:18 UTC. R640..644c decision
+
+R640 109433..5, R641 109436..8, R642 109442..4, R643 local
+paired audit. Jobs tables give /usr/bin/time -v incl imports;
+R643 local log timed in child (inheritance can inflate maxRSS on
+shell launch; use local-R643.log only). All 30 eligible graphs
+passed their open-label check. Even rejecting every addition
+depending on a single new link, unrestricted parsimony suggests
+6,469 additional TF positives but 1,613 additional false calls
+(marginal P .8004); P .917172, mean .846904, also 85 VGNC and
+two OB false calls. Requiring independence of any one *gene* as
+well reduces those TF counts to 889 and 196, P .95305. Size and
+other vetoes can change both ways (not necessarily nested). Across
+30 matched full pairs median gene minus edge mean F1 is -.001752;
+45 limited pairs -.001059, four point passes each in the latter.
+R643 verifies 825 matched endpoint comparisons. Overall 12/150
+pass all point checks; best +.0004292 <.002 (base.edge.limited.all).
+No transfer or deployment. Cost QfO R640..642 402+79+244 CPU s,
+including validation and multiple alternatives; not standalone.
+Reproduce using <script> <ds> <RNNN-ds> in frozen path, then
+other_reports.collect R640 census, R641 capacity, followup.report
+R642 and python dropout_contrast.py. Same for observed_rescue.py
+R644c traits origins. R644 and R644b jobs and reasons retained.
+
+R644c raw endpoint decompositions (not official estimators). Of
+new TP, 2393/2449 VGNC and 1243/1696 TF were already together
+pre-refinement and lost there. In contrast 193/240 OB, 49/76
+SwissTrees and 356/676 Three were in separate clusters inside
+a common graph component. Three also recovers 235 where a
+missed candidate could have passed HMM. 9039 TF pre-refinement
+misses still uncorrected plus 8056 co-component separations,
+not including 82 previously true calls removed. Phy far-pair
+raw recall gains OB .0186, Three .1213, Swiss .0028, TF .0245
+vs near .0000, .0676, -.0063, .0578, respectively. VGNC distance
+cutoffs collapse; no near positives. Rate >=2 empty on three
+endpoints: no estimate there. Pfam changes Swiss +.0114 raw but
+upper duplication -.0005. Overlapping descriptive strata,
+not causal or an independent test. 979 campaign tests passed.
+
+### Scientific selection closed
+
+The precommitted R138 option remains the final biological method;
+no subsequent policy earns replacement. The later development
+screens do not grant new confirmations. Do not reuse holdouts or
+open seeds 73261501..10 and 73261601..05. The reserved panel was
+for a replacement *only*. Use R138 and R222 for publication and
+validate the same procedure in R540, not a new method. Preserve
+both modes and defaults. R645 update tradeoffs.run through R644;
+R646 observed_limits on R645; R647 update status audit through
+109450. Assess exclusions, paired estimates and generalization
+risks; prepare reproducibility and reporting. R541C in progress;
+use deployment_report after R542 and R615 not other_reports.

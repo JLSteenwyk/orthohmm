@@ -1,0 +1,826 @@
+control	treatment	endpoint	scope	added_tp_a	added_tp_b	change_added_tp	added_fp_a	added_fp_b	change_added_fp	change_precision	change_recall	change_f1
+base-open	base.edge.limited.open	OrthoBench	limited	286	273	-13	1883	1189	-694	0.033193239341104075	0.00036291981875924417	0.016248498934364863
+base-open	base.edge.limited.open	VGNC	limited	137	172	35	5	5	0	1.2680610539383963e-06	0.0014623548090582084	0.0007847191150243127
+base-open	base.edge.limited.open	SwissTrees	limited	29	29	0	112	53	-59	0.01836344000000001	0.0	0.007314129013180737
+base-open	base.edge.limited.open	TreeFam-A	limited	549	681	132	492	790	298	-0.011475820000000025	0.0030312699999999193	-0.0002652820095457864
+base-open	base.edge.limited.open	Three Kingdoms	limited	172	148	-24	49	49	0	-2.7244449152030725e-05	-0.0032644178454842576	-0.0018328575186070672
+base-roots	base.edge.limited.roots	OrthoBench	limited	157	145	-12	946	467	-479	0.02093755790941798	-0.0005506481587702616	0.009138158749967928
+base-roots	base.edge.limited.roots	VGNC	limited	102	132	30	5	5	0	1.0905757955592676e-06	0.0012534469791928293	0.0006737090429133064
+base-roots	base.edge.limited.roots	SwissTrees	limited	29	29	0	0	0	0	0.0	0.0	0.0
+base-roots	base.edge.limited.roots	TreeFam-A	limited	183	271	88	198	273	75	-0.0029424799999999696	0.0020208500000000185	0.001053503379731091
+base-roots	base.edge.limited.roots	Three Kingdoms	limited	130	124	-6	49	49	0	-6.88003190085773e-06	-0.0008161044613711477	-0.00046039406314557496
+base-disjoint	base.edge.limited.disjoint	OrthoBench	limited	21	0	-21	5	0	-5	8.292308066870646e-07	-0.0007642616686380777	-0.00045105798541533737
+base-disjoint	base.edge.limited.disjoint	VGNC	limited	43	58	15	0	0	0	3.96361987231586e-07	0.0006267234895963592	0.0003378293457689807
+base-disjoint	base.edge.limited.disjoint	SwissTrees	limited	0	0	0	40	21	-19	0.008280300000000018	0.0	0.003217662582527314
+base-disjoint	base.edge.limited.disjoint	TreeFam-A	limited	44	47	3	7	13	6	-0.0002524400000000204	6.889999999998286e-05	2.288883555912058e-06
+base-disjoint	base.edge.limited.disjoint	Three Kingdoms	limited	31	34	3	0	0	0	0.0	0.0004080522306855183	0.00023347246553440115
+base-covered	base.edge.limited.covered	OrthoBench	limited	155	163	8	1140	1050	-90	0.011655797454358408	0.0011271814873970998	0.0060830749658741246
+base-covered	base.edge.limited.covered	VGNC	limited	112	103	-9	5	4	-1	4.460624281332759e-05	-0.0003760340937578599	-0.00018134970351901814
+base-covered	base.edge.limited.covered	SwissTrees	limited	0	0	0	71	21	-50	0.014856879999999961	0.0	0.0057959800602434
+base-covered	base.edge.limited.covered	TreeFam-A	limited	267	227	-40	115	90	-25	0.0009783399999999665	-0.0009185700000000074	-0.0005675200068295805
+base-covered	base.edge.limited.covered	Three Kingdoms	limited	158	125	-33	49	49	0	-3.76730935365277e-05	-0.004488574537540813	-0.002526891933165021
+base-all	base.edge.limited.all	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+base-all	base.edge.limited.all	VGNC	limited	37	29	-8	0	0	0	-2.117270080370659e-07	-0.0003342525277847397	-0.00018031247532845907
+base-all	base.edge.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+base-all	base.edge.limited.all	TreeFam-A	limited	8	8	0	0	0	0	0.0	0.0	0.0
+base-all	base.edge.limited.all	Three Kingdoms	limited	17	17	0	0	0	0	0.0	0.0	0.0
+base-open	base.gene.limited.open	OrthoBench	limited	286	40	-246	1883	318	-1565	0.09030596170365579	-0.00915025561378624	0.03679591918772118
+base-open	base.gene.limited.open	VGNC	limited	137	13	-124	5	1	-4	0.00017596422164634085	-0.005180914180663465	-0.002706363225415287
+base-open	base.gene.limited.open	SwissTrees	limited	29	0	-29	112	53	-59	0.018347259999999976	-0.003045579999999992	0.005420094637643147
+base-open	base.gene.limited.open	TreeFam-A	limited	549	729	180	492	432	-60	0.0028681600000000085	0.004133559999999981	0.004201377268717832
+base-open	base.gene.limited.open	Three Kingdoms	limited	172	96	-76	49	0	-49	0.007444545730780905	-0.010337323177366686	-0.002519133084938452
+base.edge.limited.open	base.gene.limited.open	OrthoBench	limited	273	40	-233	1189	318	-871	0.057112722362551716	-0.009513175432545484	0.02054742025335632
+base.edge.limited.open	base.gene.limited.open	VGNC	limited	172	13	-159	5	1	-4	0.00017469616059240245	-0.0066432689897216735	-0.0034910823404395996
+base.edge.limited.open	base.gene.limited.open	SwissTrees	limited	29	0	-29	53	53	0	-1.618000000003228e-05	-0.003045579999999992	-0.00189403437553759
+base.edge.limited.open	base.gene.limited.open	TreeFam-A	limited	681	729	48	790	432	-358	0.014343980000000034	0.0011022900000000613	0.004466659278263618
+base.edge.limited.open	base.gene.limited.open	Three Kingdoms	limited	148	96	-52	49	0	-49	0.007471790179932936	-0.007072905331882429	-0.0006862755663313846
+base-roots	base.gene.limited.roots	OrthoBench	limited	157	24	-133	946	88	-858	0.05749713975913828	-0.006103017093036622	0.021739174097441638
+base-roots	base.gene.limited.roots	VGNC	limited	102	7	-95	5	1	-4	0.00017706492415359154	-0.003969248767443756	-0.002055823578797744
+base-roots	base.gene.limited.roots	SwissTrees	limited	29	0	-29	0	0	0	-1.6179999999921257e-05	-0.003045579999999992	-0.0019376925002340117
+base-roots	base.gene.limited.roots	TreeFam-A	limited	183	152	-31	198	73	-125	0.005223239999999962	-0.0007118899999999928	0.0005989142437321515
+base-roots	base.gene.limited.roots	Three Kingdoms	limited	130	60	-70	49	0	-49	0.007492354740061158	-0.00952121871599565	-0.0020906943941050304
+base.edge.limited.roots	base.gene.limited.roots	OrthoBench	limited	145	24	-121	467	88	-379	0.0365595818497203	-0.005552368934266361	0.01260101534747371
+base.edge.limited.roots	base.gene.limited.roots	VGNC	limited	132	7	-125	5	1	-4	0.00017597434835803227	-0.005222695746636585	-0.0027295326217110505
+base.edge.limited.roots	base.gene.limited.roots	SwissTrees	limited	29	0	-29	0	0	0	-1.6179999999921257e-05	-0.003045579999999992	-0.0019376925002340117
+base.edge.limited.roots	base.gene.limited.roots	TreeFam-A	limited	271	152	-119	273	73	-200	0.008165719999999932	-0.0027327400000000113	-0.0004545891359989396
+base.edge.limited.roots	base.gene.limited.roots	Three Kingdoms	limited	124	60	-64	49	0	-49	0.007499234771962016	-0.008705114254624502	-0.0016303003309594555
+base-disjoint	base.gene.limited.disjoint	OrthoBench	limited	21	0	-21	5	0	-5	8.292308066870646e-07	-0.0007642616686380777	-0.00045105798541533737
+base-disjoint	base.gene.limited.disjoint	VGNC	limited	43	13	-30	0	0	0	-7.943349837891134e-07	-0.0012534469791927183	-0.000676318557439104
+base-disjoint	base.gene.limited.disjoint	SwissTrees	limited	0	0	0	40	53	13	-0.003524599999999989	0.0	-0.0013792853669620797
+base-disjoint	base.gene.limited.disjoint	TreeFam-A	limited	44	54	10	7	11	4	-0.00015368999999998412	0.00022965000000002567	0.00016549232492413246
+base-disjoint	base.gene.limited.disjoint	Three Kingdoms	limited	31	31	0	0	0	0	0.0	0.0	0.0
+base.edge.limited.disjoint	base.gene.limited.disjoint	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+base.edge.limited.disjoint	base.gene.limited.disjoint	VGNC	limited	58	13	-45	0	0	0	-1.1906969710206994e-06	-0.0018801704687890775	-0.0010141479032080847
+base.edge.limited.disjoint	base.gene.limited.disjoint	SwissTrees	limited	0	0	0	21	53	32	-0.011804900000000007	0.0	-0.004596947949489394
+base.edge.limited.disjoint	base.gene.limited.disjoint	TreeFam-A	limited	47	54	7	13	11	-2	9.875000000003631e-05	0.0001607500000000428	0.0001632034413682204
+base.edge.limited.disjoint	base.gene.limited.disjoint	Three Kingdoms	limited	34	31	-3	0	0	0	0.0	-0.0004080522306855183	-0.00023347246553440115
+base-covered	base.gene.limited.covered	OrthoBench	limited	155	40	-115	1140	318	-822	0.065499064645264	-0.003338385823087875	0.027773733906742648
+base-covered	base.gene.limited.covered	VGNC	limited	112	10	-102	5	1	-4	0.00017678675883092687	-0.0042617197292554865	-0.00221280151727421
+base-covered	base.gene.limited.covered	SwissTrees	limited	0	0	0	71	21	-50	0.014856879999999961	0.0	0.0057959800602434
+base-covered	base.gene.limited.covered	TreeFam-A	limited	267	246	-21	115	249	134	-0.005666680000000035	-0.0004822500000000174	-0.0017472544892046526
+base-covered	base.gene.limited.covered	Three Kingdoms	limited	158	82	-76	49	0	-49	0.007460414129110804	-0.010337323177366686	-0.002531370686530643
+base.edge.limited.covered	base.gene.limited.covered	OrthoBench	limited	163	40	-123	1050	318	-732	0.0538432671909056	-0.004465567310484975	0.021690658940868524
+base.edge.limited.covered	base.gene.limited.covered	VGNC	limited	103	10	-93	4	1	-3	0.00013218051601759928	-0.0038856856354976266	-0.002031451813755192
+base.edge.limited.covered	base.gene.limited.covered	SwissTrees	limited	0	0	0	21	21	0	0.0	0.0	0.0
+base.edge.limited.covered	base.gene.limited.covered	TreeFam-A	limited	227	246	19	90	249	159	-0.0066450200000000015	0.00043631999999999005	-0.0011797344823750722
+base.edge.limited.covered	base.gene.limited.covered	Three Kingdoms	limited	125	82	-43	49	0	-49	0.007498087222647332	-0.005848748639825874	-4.47875336562209e-06
+base-all	base.gene.limited.all	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+base-all	base.gene.limited.all	VGNC	limited	37	4	-33	0	0	0	-8.743603702177083e-07	-0.001378791677112079	-0.0007441925971808372
+base-all	base.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+base-all	base.gene.limited.all	TreeFam-A	limited	8	4	-4	0	0	0	-7.260000000064437e-06	-9.185999999999916e-05	-8.210130900354606e-05
+base-all	base.gene.limited.all	Three Kingdoms	limited	17	14	-3	0	0	0	0.0	-0.0004080522306855183	-0.000234051041400396
+base.edge.limited.all	base.gene.limited.all	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+base.edge.limited.all	base.gene.limited.all	VGNC	limited	29	4	-25	0	0	0	-6.626333621806424e-07	-0.0010445391493273393	-0.0005638801218523781
+base.edge.limited.all	base.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+base.edge.limited.all	base.gene.limited.all	TreeFam-A	limited	8	4	-4	0	0	0	-7.260000000064437e-06	-9.185999999999916e-05	-8.210130900354606e-05
+base.edge.limited.all	base.gene.limited.all	Three Kingdoms	limited	17	14	-3	0	0	0	0.0	-0.0004080522306855183	-0.000234051041400396
+iter-open	iter.edge.limited.open	OrthoBench	limited	289	446	157	2005	1072	-933	0.0553361109811521	0.0017844228393011363	0.02766286481945346
+iter-open	iter.edge.limited.open	VGNC	limited	221	231	10	19	19	0	6.391810811745557e-07	0.0004178156597308691	0.00022350886331379272
+iter-open	iter.edge.limited.open	SwissTrees	limited	0	0	0	94	27	-67	0.01767399000000003	0.0	0.0069523458876553645
+iter-open	iter.edge.limited.open	TreeFam-A	limited	705	761	56	914	703	-211	0.00839828999999992	0.0012860000000000094	0.0031730137938950076
+iter-open	iter.edge.limited.open	Three Kingdoms	limited	176	166	-10	0	0	0	0.0	-0.001360174102285061	-0.0007627923701734041
+iter-roots	iter.edge.limited.roots	OrthoBench	limited	146	318	172	1249	624	-625	0.046681226306399703	0.0019262638327481874	0.022504762626750274
+iter-roots	iter.edge.limited.roots	VGNC	limited	180	191	11	11	15	4	-0.0001783610176547823	0.0004595972257039893	0.00016292726325628504
+iter-roots	iter.edge.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+iter-roots	iter.edge.limited.roots	TreeFam-A	limited	203	408	205	199	457	258	-0.010186600000000046	0.004707669999999997	0.0016264548304415483
+iter-roots	iter.edge.limited.roots	Three Kingdoms	limited	134	126	-8	0	0	0	0.0	-0.0010881392818280489	-0.000613853984962609
+iter-disjoint	iter.edge.limited.disjoint	OrthoBench	limited	36	25	-11	34	50	16	-0.0009488510345249113	0.0002452599557741797	-0.00025345166608625735
+iter-disjoint	iter.edge.limited.disjoint	VGNC	limited	114	142	28	6	4	-2	9.077941493951247e-05	0.001169883847246589	0.0006701888474628381
+iter-disjoint	iter.edge.limited.disjoint	SwissTrees	limited	0	0	0	22	27	5	-0.00421404000000003	0.0	-0.0016361345267535965
+iter-disjoint	iter.edge.limited.disjoint	TreeFam-A	limited	51	59	8	14	23	9	-0.00037170999999991405	0.00018371999999999833	7.512230677697573e-05
+iter-disjoint	iter.edge.limited.disjoint	Three Kingdoms	limited	59	55	-4	0	0	0	0.0	-0.0005440696409140244	-0.00031018987231745676
+iter-covered	iter.edge.limited.covered	OrthoBench	limited	158	127	-31	1059	707	-352	0.0267727306218295	-0.0015332648945127758	0.01160985258580638
+iter-covered	iter.edge.limited.covered	VGNC	limited	193	179	-14	14	15	1	-4.549873848891384e-05	-0.00058494192362335	-0.0003342957812695335
+iter-covered	iter.edge.limited.covered	SwissTrees	limited	0	0	0	53	27	-26	0.002362540000000024	0.0	0.0009208678338672449
+iter-covered	iter.edge.limited.covered	TreeFam-A	limited	343	498	155	224	297	73	-0.0026795800000000147	0.0035594500000000195	0.002416006788365399
+iter-covered	iter.edge.limited.covered	Three Kingdoms	limited	162	141	-21	0	0	0	0.0	-0.0028563656147987393	-0.0016063738055942522
+iter-all	iter.edge.limited.all	OrthoBench	limited	1	11	10	16	11	-5	-9.367872480470218e-05	0.0010095216244120353	0.0005565261149838019
+iter-all	iter.edge.limited.all	VGNC	limited	97	100	3	3	3	0	9.711888915298061e-08	0.00012534469791924963	6.742511275703578e-05
+iter-all	iter.edge.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+iter-all	iter.edge.limited.all	TreeFam-A	limited	12	16	4	0	0	0	7.260000000064437e-06	9.185999999999916e-05	8.208254536701265e-05
+iter-all	iter.edge.limited.all	Three Kingdoms	limited	45	28	-17	0	0	0	0.0	-0.002312295973884604	-0.0013222414599483034
+iter-open	iter.gene.limited.open	OrthoBench	limited	289	264	-25	2005	608	-1397	0.1047249138744929	-0.0075037096488362875	0.04457881024424726
+iter-open	iter.gene.limited.open	VGNC	limited	221	23	-198	19	1	-18	0.0007985472037510544	-0.008272750062672363	-0.004070350917873777
+iter-open	iter.gene.limited.open	SwissTrees	limited	0	0	0	94	21	-73	0.023200070000000017	0.0	0.00909622161189183
+iter-open	iter.gene.limited.open	TreeFam-A	limited	705	766	61	914	371	-543	0.02164484	0.0014008199999999693	0.006534892209613341
+iter-open	iter.gene.limited.open	Three Kingdoms	limited	176	110	-66	0	0	0	0.0	-0.008977149075081625	-0.005054825220083048
+iter.edge.limited.open	iter.gene.limited.open	OrthoBench	limited	446	264	-182	1072	608	-464	0.0493888028933408	-0.009288132488137424	0.0169159454247938
+iter.edge.limited.open	iter.gene.limited.open	VGNC	limited	231	23	-208	19	1	-18	0.0007979080226698798	-0.008690565722403232	-0.00429385978118757
+iter.edge.limited.open	iter.gene.limited.open	SwissTrees	limited	0	0	0	27	21	-6	0.005526079999999989	0.0	0.002143875724236466
+iter.edge.limited.open	iter.gene.limited.open	TreeFam-A	limited	761	766	5	703	371	-332	0.013246550000000079	0.00011481999999995995	0.0033618784157183335
+iter.edge.limited.open	iter.gene.limited.open	Three Kingdoms	limited	166	110	-56	0	0	0	0.0	-0.007616974972796564	-0.004292032849909644
+iter-roots	iter.gene.limited.roots	OrthoBench	limited	146	248	102	1249	505	-744	0.0798093252277342	-0.003401062157110224	0.03385222952312139
+iter-roots	iter.gene.limited.roots	VGNC	limited	180	15	-165	11	1	-10	0.0004430523068390535	-0.006893958385560284	-0.0035000908310210965
+iter-roots	iter.gene.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+iter-roots	iter.gene.limited.roots	TreeFam-A	limited	203	228	25	199	158	-41	0.0017763699999999716	0.000574109999999961	0.000912851264214587
+iter-roots	iter.gene.limited.roots	Three Kingdoms	limited	134	66	-68	0	0	0	0.0	-0.009249183895538637	-0.0052404793549702955
+iter.edge.limited.roots	iter.gene.limited.roots	OrthoBench	limited	318	248	-70	624	505	-119	0.0331280989213345	-0.005327325989858411	0.011347466896371117
+iter.edge.limited.roots	iter.gene.limited.roots	VGNC	limited	191	15	-176	15	1	-14	0.0006214133244938358	-0.007353555611264273	-0.0036630180942773816
+iter.edge.limited.roots	iter.gene.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+iter.edge.limited.roots	iter.gene.limited.roots	TreeFam-A	limited	408	228	-180	457	158	-299	0.011962970000000017	-0.004133560000000036	-0.0007136035662269613
+iter.edge.limited.roots	iter.gene.limited.roots	Three Kingdoms	limited	126	66	-60	0	0	0	0.0	-0.008161044613710589	-0.0046266253700076865
+iter-disjoint	iter.gene.limited.disjoint	OrthoBench	limited	36	0	-36	34	0	-34	0.0015858823750195539	-0.0018655579861783789	-0.0004376591207498892
+iter-disjoint	iter.gene.limited.disjoint	VGNC	limited	114	17	-97	6	0	-6	0.0002669456334410958	-0.004052811899389996	-0.0020581241927257743
+iter-disjoint	iter.gene.limited.disjoint	SwissTrees	limited	0	0	0	22	21	-1	0.0013120399999999588	0.0	0.0005077411974828694
+iter-disjoint	iter.gene.limited.disjoint	TreeFam-A	limited	51	53	2	14	13	-1	4.663000000004747e-05	4.593000000002734e-05	5.085862961118348e-05
+iter-disjoint	iter.gene.limited.disjoint	Three Kingdoms	limited	59	53	-6	0	0	0	0.0	-0.0008161044613711477	-0.0004653524076058124
+iter.edge.limited.disjoint	iter.gene.limited.disjoint	OrthoBench	limited	25	0	-25	50	0	-50	0.002534733409544465	-0.0021108179419525586	-0.00018420745466363186
+iter.edge.limited.disjoint	iter.gene.limited.disjoint	VGNC	limited	142	17	-125	4	0	-4	0.00017616621850158332	-0.005222695746636585	-0.0027283130401886124
+iter.edge.limited.disjoint	iter.gene.limited.disjoint	SwissTrees	limited	0	0	0	27	21	-6	0.005526079999999989	0.0	0.002143875724236466
+iter.edge.limited.disjoint	iter.gene.limited.disjoint	TreeFam-A	limited	59	53	-6	23	13	-10	0.0004183399999999615	-0.000137789999999971	-2.4263677165792252e-05
+iter.edge.limited.disjoint	iter.gene.limited.disjoint	Three Kingdoms	limited	55	53	-2	0	0	0	0.0	-0.00027203482045712324	-0.00015516253528835566
+iter-covered	iter.gene.limited.covered	OrthoBench	limited	158	69	-89	1059	494	-565	0.0713652873439724	-0.004718380289613799	0.02946720714896478
+iter-covered	iter.gene.limited.covered	VGNC	limited	193	14	-179	14	1	-13	0.0005765598871039224	-0.007478900309183634	-0.0037511831954030184
+iter-covered	iter.gene.limited.covered	SwissTrees	limited	0	0	0	53	21	-32	0.007888620000000013	0.0	0.003064743558103711
+iter-covered	iter.gene.limited.covered	TreeFam-A	limited	343	255	-88	224	82	-142	0.005783309999999986	-0.0020208599999999577	-0.00038699895394400663
+iter-covered	iter.gene.limited.covered	Three Kingdoms	limited	162	82	-80	0	0	0	0.0	-0.010881392818280822	-0.0061456919043001434
+iter.edge.limited.covered	iter.gene.limited.covered	OrthoBench	limited	127	69	-58	707	494	-213	0.044592556722142906	-0.0031851153951010236	0.0178573545631584
+iter.edge.limited.covered	iter.gene.limited.covered	VGNC	limited	179	14	-165	15	1	-14	0.0006220586255928362	-0.006893958385560284	-0.003416887414133485
+iter.edge.limited.covered	iter.gene.limited.covered	SwissTrees	limited	0	0	0	27	21	-6	0.005526079999999989	0.0	0.002143875724236466
+iter.edge.limited.covered	iter.gene.limited.covered	TreeFam-A	limited	498	255	-243	297	82	-215	0.00846289	-0.005580309999999977	-0.0028030057423094057
+iter.edge.limited.covered	iter.gene.limited.covered	Three Kingdoms	limited	141	82	-59	0	0	0	0.0	-0.008025027203482082	-0.004539318098705891
+iter-all	iter.gene.limited.all	OrthoBench	limited	1	0	-1	16	0	-16	0.0007051801840987082	-4.588734656418847e-05	0.00026685904888368306
+iter-all	iter.gene.limited.all	VGNC	limited	97	8	-89	3	0	-3	0.00013252250320205938	-0.0037185593716052567	-0.0019417360987205035
+iter-all	iter.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+iter-all	iter.gene.limited.all	TreeFam-A	limited	12	4	-8	0	0	0	-1.4520000000017852e-05	-0.00018371999999999833	-0.00016419323522709472
+iter-all	iter.gene.limited.all	Three Kingdoms	limited	45	14	-31	0	0	0	0.0	-0.0042165397170838	-0.0024136052902850036
+iter.edge.limited.all	iter.gene.limited.all	OrthoBench	limited	11	0	-11	11	0	-11	0.0007988589089034104	-0.0010554089709762238	-0.00028966706610011883
+iter.edge.limited.all	iter.gene.limited.all	VGNC	limited	100	8	-92	3	0	-3	0.0001324253843129064	-0.0038439040695245064	-0.0020091612114775392
+iter.edge.limited.all	iter.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+iter.edge.limited.all	iter.gene.limited.all	TreeFam-A	limited	16	4	-12	0	0	0	-2.178000000008229e-05	-0.0002755799999999975	-0.0002462757805941074
+iter.edge.limited.all	iter.gene.limited.all	Three Kingdoms	limited	28	14	-14	0	0	0	0.0	-0.0019042437431991965	-0.0010913638303367001
+stable-open	stable.edge.limited.open	OrthoBench	limited	367	429	62	1722	915	-807	0.051566813452676996	2.6080853595233933e-05	0.02357096163014427
+stable-open	stable.edge.limited.open	VGNC	limited	151	128	-23	12	2	-10	0.00044757380358106946	-0.0009609760173810988	-0.00030755404737869974
+stable-open	stable.edge.limited.open	SwissTrees	limited	0	49	49	61	287	226	-0.009569720000000004	0.004521960000000047	-0.0010228006500233588
+stable-open	stable.edge.limited.open	TreeFam-A	limited	1262	1402	140	505	877	372	-0.013940490000000083	0.0032149899999999176	-0.0009223041548572786
+stable-open	stable.edge.limited.open	Three Kingdoms	limited	233	135	-98	0	0	0	0.0	-0.013329706202393932	-0.007461477848494269
+stable-roots	stable.edge.limited.roots	OrthoBench	limited	36	313	277	559	409	-150	0.03303794332495791	0.004060040902904571	0.016625466956575408
+stable-roots	stable.edge.limited.roots	VGNC	limited	107	93	-14	8	0	-8	0.0003590528411074878	-0.0005849419236232389	-0.00014785754186785738
+stable-roots	stable.edge.limited.roots	SwissTrees	limited	0	49	49	0	260	260	-0.01905476000000006	0.004521960000000047	-0.004524213423044654
+stable-roots	stable.edge.limited.roots	TreeFam-A	limited	563	646	83	224	196	-28	0.0013282500000000308	0.0019060400000000532	0.0019474506403919234
+stable-roots	stable.edge.limited.roots	Three Kingdoms	limited	183	81	-102	0	0	0	0.0	-0.013873775843307956	-0.007824482773041153
+stable-disjoint	stable.edge.limited.disjoint	OrthoBench	limited	35	25	-10	61	24	-37	0.0015855637034211112	0.00029114730233825714	0.00083598957150266
+stable-disjoint	stable.edge.limited.disjoint	VGNC	limited	66	56	-10	0	0	0	-2.6399130781395996e-07	-0.0004178156597308691	-0.00022511703321925758
+stable-disjoint	stable.edge.limited.disjoint	SwissTrees	limited	0	0	0	29	27	-2	0.0015964199999999318	0.0	0.0006219667574357546
+stable-disjoint	stable.edge.limited.disjoint	TreeFam-A	limited	115	193	78	23	48	25	-0.000922489999999998	0.0017912099999999875	0.0013463440794547754
+stable-disjoint	stable.edge.limited.disjoint	Three Kingdoms	limited	99	57	-42	0	0	0	0.0	-0.0057127312295973676	-0.003247089613590992
+stable-covered	stable.edge.limited.covered	OrthoBench	limited	323	115	-208	1074	218	-856	0.04567411322848214	-0.004325107351647595	0.017737133668574767
+stable-covered	stable.edge.limited.covered	VGNC	limited	76	61	-15	8	2	-6	0.00026946098565461263	-0.0006267234895963592	-0.0002124961858086527
+stable-covered	stable.edge.limited.covered	SwissTrees	limited	0	49	49	61	287	226	-0.009569720000000004	0.004521960000000047	-0.0010228006500233588
+stable-covered	stable.edge.limited.covered	TreeFam-A	limited	546	656	110	187	181	-6	0.00047269999999999257	0.002526069999999936	0.0022737747810952502
+stable-covered	stable.edge.limited.covered	Three Kingdoms	limited	192	116	-76	0	0	0	0.0	-0.010337323177366686	-0.0058114876135539895
+stable-all	stable.edge.limited.all	OrthoBench	limited	0	11	11	12	11	-1	0.0005706987684662712	0.0010554089709762238	0.0008608177505439185
+stable-all	stable.edge.limited.all	VGNC	limited	38	29	-9	0	0	0	-2.3818213912285557e-07	-0.0003760340937577489	-0.00020284713468521343
+stable-all	stable.edge.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+stable-all	stable.edge.limited.all	TreeFam-A	limited	70	93	23	12	4	-8	0.00038525000000000365	0.0005281800000000447	0.000549965140335118
+stable-all	stable.edge.limited.all	Three Kingdoms	limited	50	22	-28	0	0	0	0.0	-0.003808487486398171	-0.0021779692898352687
+stable.edge.all.open	stable.gene.all.open	OrthoBench	all	1164	60	-1104	1296	81	-1215	0.03305043888607284	-0.016553794606966377	0.004901548151038049
+stable.edge.all.open	stable.gene.all.open	VGNC	all	135	29	-106	2	0	-2	8.697353662645568e-05	-0.004428845993147745	-0.002342371447351721
+stable.edge.all.open	stable.gene.all.open	SwissTrees	all	49	0	-49	287	21	-266	0.024580839999999937	-0.004521960000000047	0.006879493222551991
+stable.edge.all.open	stable.gene.all.open	TreeFam-A	all	1628	1008	-620	920	248	-672	0.024547369999999957	-0.014237819999999957	-0.005532810903743468
+stable.edge.all.open	stable.gene.all.open	Three Kingdoms	all	148	83	-65	0	0	0	0.0	-0.008841131664853119	-0.0049980558119300245
+stable.edge.all.roots	stable.gene.all.roots	OrthoBench	all	313	44	-269	562	68	-494	0.009069269677383862	-0.005226076358423537	0.0007752616597418438
+stable.edge.all.roots	stable.gene.all.roots	VGNC	all	93	23	-70	0	0	0	-1.8484434072263412e-06	-0.0029247096181165277	-0.001576025126208025
+stable.edge.all.roots	stable.gene.all.roots	SwissTrees	all	49	0	-49	260	0	-260	0.01905476000000006	-0.004521960000000047	0.004524213423044654
+stable.edge.all.roots	stable.gene.all.roots	TreeFam-A	all	646	429	-217	196	76	-120	0.004569289999999948	-0.004983240000000055	-0.0031891716945809945
+stable.edge.all.roots	stable.gene.all.roots	Three Kingdoms	all	94	53	-41	0	0	0	0.0	-0.0055767138193689725	-0.003171847223141122
+stable.edge.all.disjoint	stable.gene.all.disjoint	OrthoBench	all	25	16	-9	24	0	-24	0.002042962327233333	-0.0004221635883905339	0.0006058470231923296
+stable.edge.all.disjoint	stable.gene.all.disjoint	VGNC	all	56	19	-37	0	0	0	-9.788405324062666e-07	-0.0015459179410044488	-0.0008337825303674773
+stable.edge.all.disjoint	stable.gene.all.disjoint	SwissTrees	all	0	0	0	27	21	-6	0.005526079999999989	0.0	0.002143875724236466
+stable.edge.all.disjoint	stable.gene.all.disjoint	TreeFam-A	all	193	368	175	48	64	16	-0.0003504699999999916	0.004018740000000021	0.003402235778643292
+stable.edge.all.disjoint	stable.gene.all.disjoint	Three Kingdoms	all	57	39	-18	0	0	0	0.0	-0.002448313384113221	-0.001397681430532316
+stable.edge.all.covered	stable.gene.all.covered	OrthoBench	all	115	0	-115	218	3	-215	0.012270515211145083	-0.004722144251701366	0.0024115429201588823
+stable.edge.all.covered	stable.gene.all.covered	VGNC	all	61	16	-45	2	0	-2	8.887533760915112e-05	-0.0018801704687891885	-0.0009723202682568877
+stable.edge.all.covered	stable.gene.all.covered	SwissTrees	all	49	0	-49	287	21	-266	0.024580839999999937	-0.004521960000000047	0.006879493222551991
+stable.edge.all.covered	stable.gene.all.covered	TreeFam-A	all	692	473	-219	181	85	-96	0.0035623599999999866	-0.005029169999999916	-0.0034607174497096604
+stable.edge.all.covered	stable.gene.all.covered	Three Kingdoms	all	129	59	-70	0	0	0	0.0	-0.00952121871599565	-0.005399302690087371
+stable.edge.all.all	stable.gene.all.all	OrthoBench	all	11	0	-11	11	0	-11	0.0007988589089034104	-0.0010554089709762238	-0.00028966706610011883
+stable.edge.all.all	stable.gene.all.all	VGNC	all	29	10	-19	0	0	0	-5.034648778989848e-07	-0.00079384975348884	-0.00042849308470416236
+stable.edge.all.all	stable.gene.all.all	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+stable.edge.all.all	stable.gene.all.all	TreeFam-A	all	93	115	22	4	5	1	-3.1299999999623296e-06	0.0005052099999999782	0.00044030386924454046
+stable.edge.all.all	stable.gene.all.all	Three Kingdoms	all	22	4	-18	0	0	0	0.0	-0.002448313384113221	-0.0014048184318937729
+stable-open	stable.gene.limited.open	OrthoBench	limited	367	60	-307	1722	81	-1641	0.08000993461063799	-0.008186578337591177	0.031076234890221266
+stable-open	stable.gene.limited.open	VGNC	limited	151	29	-122	12	0	-12	0.0005347591775063387	-0.005097351048717225	-0.0024928246667691445
+stable-open	stable.gene.limited.open	SwissTrees	limited	0	0	0	61	21	-40	0.015011119999999933	0.0	0.005856692572528632
+stable-open	stable.gene.limited.open	TreeFam-A	limited	1262	948	-314	505	237	-268	0.009980129999999976	-0.007210770000000033	-0.003557909287232097
+stable-open	stable.gene.limited.open	Three Kingdoms	limited	233	70	-163	0	0	0	0.0	-0.02217083786724705	-0.012468944200034748
+stable.edge.limited.open	stable.gene.limited.open	OrthoBench	limited	429	60	-369	915	81	-834	0.028443121157960993	-0.008212659191186411	0.0075052732600769945
+stable.edge.limited.open	stable.gene.limited.open	VGNC	limited	128	29	-99	2	0	-2	8.718537392526926e-05	-0.004136375031336126	-0.0021852706193904448
+stable.edge.limited.open	stable.gene.limited.open	SwissTrees	limited	49	0	-49	287	21	-266	0.024580839999999937	-0.004521960000000047	0.006879493222551991
+stable.edge.limited.open	stable.gene.limited.open	TreeFam-A	limited	1402	948	-454	877	237	-640	0.02392062000000006	-0.01042575999999995	-0.0026356051323748186
+stable.edge.limited.open	stable.gene.limited.open	Three Kingdoms	limited	135	70	-65	0	0	0	0.0	-0.008841131664853119	-0.005007466351540479
+stable-roots	stable.gene.limited.roots	OrthoBench	limited	36	44	8	559	68	-491	0.039053290293890264	-0.0011660354555189656	0.016100874587755665
+stable-roots	stable.gene.limited.roots	VGNC	limited	107	23	-84	8	0	-8	0.00035720439770026147	-0.0035096515417397667	-0.0017238826680758823
+stable-roots	stable.gene.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+stable-roots	stable.gene.limited.roots	TreeFam-A	limited	563	429	-134	224	76	-148	0.005897539999999979	-0.003077200000000002	-0.001241721054189071
+stable-roots	stable.gene.limited.roots	Three Kingdoms	limited	183	40	-143	0	0	0	0.0	-0.019450489662676818	-0.011002320276716882
+stable.edge.limited.roots	stable.gene.limited.roots	OrthoBench	limited	313	44	-269	409	68	-341	0.006015346968932356	-0.005226076358423537	-0.0005245923688197429
+stable.edge.limited.roots	stable.gene.limited.roots	VGNC	limited	93	23	-70	0	0	0	-1.8484434072263412e-06	-0.0029247096181165277	-0.001576025126208025
+stable.edge.limited.roots	stable.gene.limited.roots	SwissTrees	limited	49	0	-49	260	0	-260	0.01905476000000006	-0.004521960000000047	0.004524213423044654
+stable.edge.limited.roots	stable.gene.limited.roots	TreeFam-A	limited	646	429	-217	196	76	-120	0.004569289999999948	-0.004983240000000055	-0.0031891716945809945
+stable.edge.limited.roots	stable.gene.limited.roots	Three Kingdoms	limited	81	40	-41	0	0	0	0.0	-0.0055767138193688615	-0.003177837503675729
+stable-disjoint	stable.gene.limited.disjoint	OrthoBench	limited	35	16	-19	61	0	-61	0.0036285260306544442	-0.00013101628605227678	0.0014418365946949896
+stable-disjoint	stable.gene.limited.disjoint	VGNC	limited	66	19	-47	0	0	0	-1.2428318402202265e-06	-0.001963733600735318	-0.0010588995635867349
+stable-disjoint	stable.gene.limited.disjoint	SwissTrees	limited	0	0	0	29	21	-8	0.0071224999999999206	0.0	0.0027658424816722205
+stable-disjoint	stable.gene.limited.disjoint	TreeFam-A	limited	115	368	253	23	64	41	-0.0012729599999999897	0.005809950000000008	0.004748579858098068
+stable-disjoint	stable.gene.limited.disjoint	Three Kingdoms	limited	99	39	-60	0	0	0	0.0	-0.008161044613710589	-0.004644771044123308
+stable.edge.limited.disjoint	stable.gene.limited.disjoint	OrthoBench	limited	25	16	-9	24	0	-24	0.002042962327233333	-0.0004221635883905339	0.0006058470231923296
+stable.edge.limited.disjoint	stable.gene.limited.disjoint	VGNC	limited	56	19	-37	0	0	0	-9.788405324062666e-07	-0.0015459179410044488	-0.0008337825303674773
+stable.edge.limited.disjoint	stable.gene.limited.disjoint	SwissTrees	limited	0	0	0	27	21	-6	0.005526079999999989	0.0	0.002143875724236466
+stable.edge.limited.disjoint	stable.gene.limited.disjoint	TreeFam-A	limited	193	368	175	48	64	16	-0.0003504699999999916	0.004018740000000021	0.003402235778643292
+stable.edge.limited.disjoint	stable.gene.limited.disjoint	Three Kingdoms	limited	57	39	-18	0	0	0	0.0	-0.002448313384113221	-0.001397681430532316
+stable-covered	stable.gene.limited.covered	OrthoBench	limited	323	0	-323	1074	3	-1071	0.05794462843962722	-0.00904725160334896	0.02014867658873365
+stable-covered	stable.gene.limited.covered	VGNC	limited	76	16	-60	8	0	-8	0.00035833632326376375	-0.0025068939583855476	-0.0011848164540655404
+stable-covered	stable.gene.limited.covered	SwissTrees	limited	0	0	0	61	21	-40	0.015011119999999933	0.0	0.005856692572528632
+stable-covered	stable.gene.limited.covered	TreeFam-A	limited	546	434	-112	187	85	-102	0.004033990000000043	-0.0025719899999999685	-0.0012529911164923524
+stable-covered	stable.gene.limited.covered	Three Kingdoms	limited	192	46	-146	0	0	0	0.0	-0.019858541893362336	-0.011220972188868195
+stable.edge.limited.covered	stable.gene.limited.covered	OrthoBench	limited	115	0	-115	218	3	-215	0.012270515211145083	-0.004722144251701366	0.0024115429201588823
+stable.edge.limited.covered	stable.gene.limited.covered	VGNC	limited	61	16	-45	2	0	-2	8.887533760915112e-05	-0.0018801704687891885	-0.0009723202682568877
+stable.edge.limited.covered	stable.gene.limited.covered	SwissTrees	limited	49	0	-49	287	21	-266	0.024580839999999937	-0.004521960000000047	0.006879493222551991
+stable.edge.limited.covered	stable.gene.limited.covered	TreeFam-A	limited	656	434	-222	181	85	-96	0.0035612900000000502	-0.005098059999999904	-0.0035267658975876026
+stable.edge.limited.covered	stable.gene.limited.covered	Three Kingdoms	limited	116	46	-70	0	0	0	0.0	-0.00952121871599565	-0.005409484575314205
+stable-all	stable.gene.limited.all	OrthoBench	limited	0	0	0	12	0	-12	0.0013695576773696816	0.0	0.0005711506844437997
+stable-all	stable.gene.limited.all	VGNC	limited	38	10	-28	0	0	0	-7.416470170218403e-07	-0.001169883847246589	-0.0006313402193893758
+stable-all	stable.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+stable-all	stable.gene.limited.all	TreeFam-A	limited	70	115	45	12	5	-7	0.0003821200000000413	0.001033390000000023	0.0009902690095796585
+stable-all	stable.gene.limited.all	Three Kingdoms	limited	50	4	-46	0	0	0	0.0	-0.006256800870511392	-0.0035827877217290416
+stable.edge.limited.all	stable.gene.limited.all	OrthoBench	limited	11	0	-11	11	0	-11	0.0007988589089034104	-0.0010554089709762238	-0.00028966706610011883
+stable.edge.limited.all	stable.gene.limited.all	VGNC	limited	29	10	-19	0	0	0	-5.034648778989848e-07	-0.00079384975348884	-0.00042849308470416236
+stable.edge.limited.all	stable.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+stable.edge.limited.all	stable.gene.limited.all	TreeFam-A	limited	93	115	22	4	5	1	-3.1299999999623296e-06	0.0005052099999999782	0.00044030386924454046
+stable.edge.limited.all	stable.gene.limited.all	Three Kingdoms	limited	22	4	-18	0	0	0	0.0	-0.002448313384113221	-0.0014048184318937729
+global-open	global.edge.limited.open	OrthoBench	limited	13	12	-1	943	866	-77	0.0032355956213315773	-4.059265272970958e-05	0.0014043154814780134
+global-open	global.edge.limited.open	VGNC	limited	467	389	-78	29	22	-7	0.0003035454025370754	-0.0032589621459012674	-0.0015823827243335309
+global-open	global.edge.limited.open	SwissTrees	limited	67	63	-4	0	0	0	-9.399999999937236e-06	-0.0007858699999999663	-0.0004986262565475075
+global-open	global.edge.limited.open	TreeFam-A	limited	1184	1443	259	698	775	77	-0.0022372000000000503	0.00594773000000004	0.004325047777819946
+global-open	global.edge.limited.open	Three Kingdoms	limited	100	94	-6	0	0	0	0.0	-0.0008161044613710366	-0.00046259337393816935
+global-roots	global.edge.limited.roots	OrthoBench	limited	1	0	-1	70	67	-3	9.449494491131638e-05	-4.059265272993162e-05	1.5830580084363888e-05
+global-roots	global.edge.limited.roots	VGNC	limited	299	267	-32	16	16	0	-1.8447111608255184e-06	-0.0013370101111389587	-0.0007134740033447606
+global-roots	global.edge.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+global-roots	global.edge.limited.roots	TreeFam-A	limited	804	1066	262	413	493	80	-0.0025557900000000577	0.006016629999999967	0.004421125698443995
+global-roots	global.edge.limited.roots	Three Kingdoms	limited	80	80	0	0	0	0	0.0	0.0	0.0
+global-disjoint	global.edge.limited.disjoint	OrthoBench	limited	13	12	-1	4	2	-2	8.069633015406197e-05	-4.059265272970958e-05	9.710292494746753e-06
+global-disjoint	global.edge.limited.disjoint	VGNC	limited	24	19	-5	0	0	0	-1.3246681129785998e-07	-0.00020890782986549006	-0.00011275154669021514
+global-disjoint	global.edge.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+global-disjoint	global.edge.limited.disjoint	TreeFam-A	limited	35	44	9	1	1	0	1.6310000000019365e-05	0.0002066700000000199	0.00018452714417283023
+global-disjoint	global.edge.limited.disjoint	Three Kingdoms	limited	0	0	0	0	0	0	0.0	0.0	0.0
+global-covered	global.edge.limited.covered	OrthoBench	limited	13	0	-13	767	723	-44	0.0008506464422057824	-0.0010148163182464032	-0.00020748513996493578
+global-covered	global.edge.limited.covered	VGNC	limited	360	256	-104	24	14	-10	0.0004380647279786931	-0.004345282861201616	-0.0021078864375264628
+global-covered	global.edge.limited.covered	SwissTrees	limited	65	62	-3	0	0	0	-1.3599999999502899e-06	-0.00031506000000003365	-0.0001991362604207847
+global-covered	global.edge.limited.covered	TreeFam-A	limited	747	792	45	310	313	3	-2.1779999999971267e-05	0.001033390000000023	0.000870755161667347
+global-covered	global.edge.limited.covered	Three Kingdoms	limited	80	74	-6	0	0	0	0.0	-0.0008161044613710366	-0.0004639361697367228
+global-all	global.edge.limited.all	OrthoBench	limited	1	0	-1	3	1	-2	8.075890033054645e-05	-4.059265272993162e-05	9.667994747331043e-06
+global-all	global.edge.limited.all	VGNC	limited	14	7	-7	0	0	0	-1.8563786052805398e-07	-0.00029247096181161947	-0.0001579275472534114
+global-all	global.edge.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+global-all	global.edge.limited.all	TreeFam-A	limited	7	7	0	0	0	0	0.0	0.0	0.0
+global-all	global.edge.limited.all	Three Kingdoms	limited	0	0	0	0	0	0	0.0	0.0	0.0
+global-open	global.gene.limited.open	OrthoBench	limited	13	52	39	943	28	-915	0.0415933829360543	-0.00020773886985281376	0.017756733997314145
+global-open	global.gene.limited.open	VGNC	limited	467	33	-434	29	0	-29	0.0012697083551052035	-0.018133199632322183	-0.009086106862512433
+global-open	global.gene.limited.open	SwissTrees	limited	67	0	-67	0	0	0	-4.9869999999896386e-05	-0.007767920000000039	-0.004931994190330746
+global-open	global.gene.limited.open	TreeFam-A	limited	1184	522	-662	698	205	-493	0.018122349999999954	-0.015202319999999991	-0.008337209476770524
+global-open	global.gene.limited.open	Three Kingdoms	limited	100	62	-38	0	0	0	0.0	-0.005168661588683343	-0.0029365640064207277
+global.edge.limited.open	global.gene.limited.open	OrthoBench	limited	12	52	40	866	28	-838	0.038357787314722724	-0.00016714621712310418	0.01635241851583613
+global.edge.limited.open	global.gene.limited.open	VGNC	limited	389	33	-356	22	0	-22	0.0009661629525681281	-0.014874237486420916	-0.007503724138178902
+global.edge.limited.open	global.gene.limited.open	SwissTrees	limited	63	0	-63	0	0	0	-4.046999999995915e-05	-0.006982050000000073	-0.004433367933783239
+global.edge.limited.open	global.gene.limited.open	TreeFam-A	limited	1443	522	-921	775	205	-570	0.020359550000000004	-0.02115005000000003	-0.01266225725459047
+global.edge.limited.open	global.gene.limited.open	Three Kingdoms	limited	94	62	-32	0	0	0	0.0	-0.0043525571273123065	-0.0024739706324825583
+global-roots	global.gene.limited.roots	OrthoBench	limited	1	52	51	70	19	-51	0.0047977332610915635	0.0007664847956636578	0.002460048386361491
+global-roots	global.gene.limited.roots	VGNC	limited	299	19	-280	16	0	-16	0.0007051132791973114	-0.011698838472466	-0.00594304323949113
+global-roots	global.gene.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+global-roots	global.gene.limited.roots	TreeFam-A	limited	804	447	-357	413	202	-211	0.007824269999999967	-0.008198220000000034	-0.005091655348906321
+global-roots	global.gene.limited.roots	Three Kingdoms	limited	80	51	-29	0	0	0	0.0	-0.003944504896626788	-0.002246105192199921
+global.edge.limited.roots	global.gene.limited.roots	OrthoBench	limited	0	52	52	67	19	-48	0.004703238316180247	0.0008070774483935894	0.002444217806277127
+global.edge.limited.roots	global.gene.limited.roots	VGNC	limited	267	19	-248	16	0	-16	0.0007069579903581369	-0.010361828361327041	-0.00522956923614637
+global.edge.limited.roots	global.gene.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+global.edge.limited.roots	global.gene.limited.roots	TreeFam-A	limited	1066	447	-619	493	202	-291	0.010380060000000024	-0.014214850000000001	-0.009512781047350316
+global.edge.limited.roots	global.gene.limited.roots	Three Kingdoms	limited	80	51	-29	0	0	0	0.0	-0.003944504896626788	-0.002246105192199921
+global-disjoint	global.gene.limited.disjoint	OrthoBench	limited	13	0	-13	4	19	15	-0.0011107801666911943	-0.0010148163182464032	-0.0010624486808431532
+global-disjoint	global.gene.limited.disjoint	VGNC	limited	24	13	-11	0	0	0	-2.915059515995466e-07	-0.0004595972257039893	-0.0002480857034413697
+global-disjoint	global.gene.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+global-disjoint	global.gene.limited.disjoint	TreeFam-A	limited	35	56	21	1	4	3	-9.095999999997328e-05	0.00048224000000002265	0.00040087379719766503
+global-disjoint	global.gene.limited.disjoint	Three Kingdoms	limited	0	31	31	0	0	0	0.0	0.0042165397170838	0.0024185304818969966
+global.edge.limited.disjoint	global.gene.limited.disjoint	OrthoBench	limited	12	0	-12	2	19	17	-0.0011914764968452562	-0.0009742236655166936	-0.0010721589733379
+global.edge.limited.disjoint	global.gene.limited.disjoint	VGNC	limited	19	13	-6	0	0	0	-1.5903914030168664e-07	-0.00025068939583849925	-0.00013533415675115457
+global.edge.limited.disjoint	global.gene.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+global.edge.limited.disjoint	global.gene.limited.disjoint	TreeFam-A	limited	44	56	12	1	4	3	-0.00010726999999999265	0.00027557000000000276	0.0002163466530248348
+global.edge.limited.disjoint	global.gene.limited.disjoint	Three Kingdoms	limited	0	31	31	0	0	0	0.0	0.0042165397170838	0.0024185304818969966
+global-covered	global.gene.limited.covered	OrthoBench	limited	13	0	-13	767	28	-739	0.030953417467121325	-0.0010148163182464032	0.01261426268642818
+global-covered	global.gene.limited.covered	VGNC	limited	360	14	-346	24	0	-24	0.0010563553968474526	-0.014456421826690047	-0.0072464310655253605
+global-covered	global.gene.limited.covered	SwissTrees	limited	65	0	-65	0	0	0	-3.3639999999945935e-05	-0.006826300000000063	-0.004332581838532135
+global-covered	global.gene.limited.covered	TreeFam-A	limited	747	385	-362	310	112	-198	0.0074241800000000024	-0.008313049999999989	-0.005334994118112779
+global-covered	global.gene.limited.covered	Three Kingdoms	limited	80	40	-40	0	0	0	0.0	-0.005440696409140355	-0.00310055404743681
+global.edge.limited.covered	global.gene.limited.covered	OrthoBench	limited	0	0	0	723	28	-695	0.030102771024915542	0.0	0.012821747826393115
+global.edge.limited.covered	global.gene.limited.covered	VGNC	limited	256	14	-242	14	0	-14	0.0006182906688687595	-0.010111138965488431	-0.005138544627998898
+global.edge.limited.covered	global.gene.limited.covered	SwissTrees	limited	62	0	-62	0	0	0	-3.2279999999995646e-05	-0.006511240000000029	-0.00413344557811135
+global.edge.limited.covered	global.gene.limited.covered	TreeFam-A	limited	792	385	-407	313	112	-201	0.007445959999999974	-0.009346440000000011	-0.006205749279780126
+global.edge.limited.covered	global.gene.limited.covered	Three Kingdoms	limited	74	40	-34	0	0	0	0.0	-0.004624591947769319	-0.002636617877700087
+global-all	global.gene.limited.all	OrthoBench	limited	1	0	-1	3	19	16	-0.0009087339199168598	-4.059265272993162e-05	-0.0004028997924047095
+global-all	global.gene.limited.all	VGNC	limited	14	4	-10	0	0	0	-2.6523288787494437e-07	-0.0004178156597308691	-0.00022562547381854703
+global-all	global.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+global-all	global.gene.limited.all	TreeFam-A	limited	7	28	21	0	3	3	-9.10699999999709e-05	0.0004822500000000174	0.0004012649430185089
+global-all	global.gene.limited.all	Three Kingdoms	limited	0	15	15	0	0	0	0.0	0.0020402611534275916	0.0011716206203189472
+global.edge.limited.all	global.gene.limited.all	OrthoBench	limited	0	0	0	1	19	18	-0.0009894928202474063	0.0	-0.00041256778715204057
+global.edge.limited.all	global.gene.limited.all	VGNC	limited	7	4	-3	0	0	0	-7.959502734689039e-08	-0.00012534469791924963	-6.769792656513562e-05
+global.edge.limited.all	global.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+global.edge.limited.all	global.gene.limited.all	TreeFam-A	limited	7	28	21	0	3	3	-9.10699999999709e-05	0.0004822500000000174	0.0004012649430185089
+global.edge.limited.all	global.gene.limited.all	Three Kingdoms	limited	0	15	15	0	0	0	0.0	0.0020402611534275916	0.0011716206203189472
+parents-open	parents.edge.limited.open	OrthoBench	limited	0	0	0	237	235	-2	0.00010606461092732555	0.0	4.469580033383824e-05
+parents-open	parents.edge.limited.open	VGNC	limited	214	198	-16	20	16	-4	0.00017769818675006377	-0.0006685050555694794	-0.0002745737930006653
+parents-open	parents.edge.limited.open	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-open	parents.edge.limited.open	TreeFam-A	limited	1816	1773	-43	853	797	-56	0.0019751000000000074	-0.000987460000000051	-0.00027771970665591006
+parents-open	parents.edge.limited.open	Three Kingdoms	limited	83	83	0	0	0	0	0.0	0.0	0.0
+parents-roots	parents.edge.limited.roots	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-roots	parents.edge.limited.roots	VGNC	limited	172	165	-7	16	15	-1	4.435700597482661e-05	-0.00029247096181161947	-0.0001360077898954204
+parents-roots	parents.edge.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-roots	parents.edge.limited.roots	TreeFam-A	limited	1230	1208	-22	647	701	54	-0.0021495799999999843	-0.0005052100000000337	-0.0009652408633503695
+parents-roots	parents.edge.limited.roots	Three Kingdoms	limited	80	80	0	0	0	0	0.0	0.0	0.0
+parents-disjoint	parents.edge.limited.disjoint	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-disjoint	parents.edge.limited.disjoint	VGNC	limited	4	2	-2	0	0	0	-5.307533945675402e-08	-8.356313194624043e-05	-4.513684966189757e-05
+parents-disjoint	parents.edge.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-disjoint	parents.edge.limited.disjoint	TreeFam-A	limited	10	10	0	3	3	0	0.0	0.0	0.0
+parents-disjoint	parents.edge.limited.disjoint	Three Kingdoms	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-covered	parents.edge.limited.covered	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-covered	parents.edge.limited.covered	VGNC	limited	197	181	-16	18	16	-2	8.845917366695488e-05	-0.0006685050555694794	-0.0003165117206016532
+parents-covered	parents.edge.limited.covered	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-covered	parents.edge.limited.covered	TreeFam-A	limited	1535	1477	-58	628	625	-3	-3.352999999994832e-05	-0.0013319299999999812	-0.0011031081764319994
+parents-covered	parents.edge.limited.covered	Three Kingdoms	limited	83	83	0	0	0	0	0.0	0.0	0.0
+parents-all	parents.edge.limited.all	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-all	parents.edge.limited.all	VGNC	limited	2	0	-2	0	0	0	-5.308493289390981e-08	-8.356313194612941e-05	-4.5140769152074434e-05
+parents-all	parents.edge.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-all	parents.edge.limited.all	TreeFam-A	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-all	parents.edge.limited.all	Three Kingdoms	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.all.open	parents.gene.all.open	OrthoBench	all	0	0	0	235	10	-225	0.007913560225645044	0.0	0.0033170219627800535
+parents.edge.all.open	parents.gene.all.open	VGNC	all	350	14	-336	55	0	-55	0.0024304618153392354	-0.014038606166959178	-0.006378658250017599
+parents.edge.all.open	parents.gene.all.open	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.all.open	parents.gene.all.open	TreeFam-A	all	4323	701	-3622	1247	122	-1125	0.032873669999999966	-0.08317640999999998	-0.057453797772049175
+parents.edge.all.open	parents.gene.all.open	Three Kingdoms	all	108	51	-57	0	0	0	0.0	-0.00775299238302507	-0.004405814610482173
+parents.edge.all.roots	parents.gene.all.roots	OrthoBench	all	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.all.roots	parents.gene.all.roots	VGNC	all	235	14	-221	54	0	-54	0.0024014700352225082	-0.009233726080053462	-0.0038366048371554218
+parents.edge.all.roots	parents.gene.all.roots	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.all.roots	parents.gene.all.roots	TreeFam-A	all	1626	620	-1006	724	122	-602	0.021560020000000013	-0.023101999999999956	-0.013936941753684318
+parents.edge.all.roots	parents.gene.all.roots	Three Kingdoms	all	105	49	-56	0	0	0	0.0	-0.007616974972796564	-0.00433008856450523
+parents.edge.all.disjoint	parents.gene.all.disjoint	OrthoBench	all	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.all.disjoint	parents.gene.all.disjoint	VGNC	all	2	3	1	0	0	0	2.6538868769243606e-08	4.1781565973120216e-05	2.2568914735288104e-05
+parents.edge.all.disjoint	parents.gene.all.disjoint	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.all.disjoint	parents.gene.all.disjoint	TreeFam-A	all	10	19	9	3	3	0	1.637999999992701e-05	0.00020667999999995912	0.00018467319415360617
+parents.edge.all.disjoint	parents.gene.all.disjoint	Three Kingdoms	all	0	25	25	0	0	0	0.0	0.0034004352557127637	0.0019512796471755633
+parents.edge.all.covered	parents.gene.all.covered	OrthoBench	all	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.all.covered	parents.gene.all.covered	VGNC	all	245	14	-231	17	0	-17	0.000752697727512075	-0.009651541739784442	-0.00483041996570821
+parents.edge.all.covered	parents.gene.all.covered	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.all.covered	parents.gene.all.covered	TreeFam-A	all	3057	561	-2496	978	82	-896	0.02854562999999999	-0.057318689999999894	-0.03943567991794972
+parents.edge.all.covered	parents.gene.all.covered	Three Kingdoms	all	102	41	-61	0	0	0	0.0	-0.008297062023939095	-0.004720471933516102
+parents.edge.all.all	parents.gene.all.all	OrthoBench	all	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.all.all	parents.gene.all.all	VGNC	all	0	3	3	0	0	0	7.962380166315342e-08	0.00012534469791924963	6.770968388736254e-05
+parents.edge.all.all	parents.gene.all.all	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.all.all	parents.gene.all.all	TreeFam-A	all	0	17	17	0	3	3	-9.835999999996403e-05	0.0003903900000000182	0.00031929275400266466
+parents.edge.all.all	parents.gene.all.all	Three Kingdoms	all	0	15	15	0	0	0	0.0	0.0020402611534275916	0.0011716206203189472
+parents-open	parents.gene.limited.open	OrthoBench	limited	0	0	0	237	10	-227	0.00801962483657237	0.0	0.0033617177631138917
+parents-open	parents.gene.limited.open	VGNC	limited	214	14	-200	20	0	-20	0.0008885192888447024	-0.008356313194618603	-0.004075133163707667
+parents-open	parents.gene.limited.open	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-open	parents.gene.limited.open	TreeFam-A	limited	1816	679	-1137	853	122	-731	0.02600426	-0.02611032000000002	-0.015157845407228643
+parents-open	parents.gene.limited.open	Three Kingdoms	limited	83	51	-32	0	0	0	0.0	-0.0043525571273123065	-0.0024779219496716687
+parents.edge.limited.open	parents.gene.limited.open	OrthoBench	limited	0	0	0	235	10	-225	0.007913560225645044	0.0	0.0033170219627800535
+parents.edge.limited.open	parents.gene.limited.open	VGNC	limited	198	14	-184	16	0	-16	0.0007108211020946387	-0.007687808139049124	-0.0038005593707070018
+parents.edge.limited.open	parents.gene.limited.open	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.limited.open	parents.gene.limited.open	TreeFam-A	limited	1773	679	-1094	797	122	-675	0.024029159999999994	-0.02512285999999997	-0.014880125700572733
+parents.edge.limited.open	parents.gene.limited.open	Three Kingdoms	limited	83	51	-32	0	0	0	0.0	-0.0043525571273123065	-0.0024779219496716687
+parents-roots	parents.gene.limited.roots	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-roots	parents.gene.limited.roots	VGNC	limited	172	14	-158	16	0	-16	0.000712333113788266	-0.006601487423748664	-0.00321840329726486
+parents-roots	parents.gene.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-roots	parents.gene.limited.roots	TreeFam-A	limited	1230	598	-632	647	122	-525	0.01962045000000001	-0.01451339000000007	-0.00739163269402332
+parents-roots	parents.gene.limited.roots	Three Kingdoms	limited	80	49	-31	0	0	0	0.0	-0.0042165397170838	-0.002401357931707482
+parents.edge.limited.roots	parents.gene.limited.roots	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.limited.roots	parents.gene.limited.roots	VGNC	limited	165	14	-151	15	0	-15	0.0006679761078134394	-0.006309016461937045	-0.00308239550736944
+parents.edge.limited.roots	parents.gene.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.limited.roots	parents.gene.limited.roots	TreeFam-A	limited	1208	598	-610	701	122	-579	0.021770029999999996	-0.014008180000000037	-0.006426391830672951
+parents.edge.limited.roots	parents.gene.limited.roots	Three Kingdoms	limited	80	49	-31	0	0	0	0.0	-0.0042165397170838	-0.002401357931707482
+parents-disjoint	parents.gene.limited.disjoint	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-disjoint	parents.gene.limited.disjoint	VGNC	limited	4	3	-1	0	0	0	-2.6536470687510416e-08	-4.1781565973120216e-05	-2.2567934926609468e-05
+parents-disjoint	parents.gene.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-disjoint	parents.gene.limited.disjoint	TreeFam-A	limited	10	19	9	3	3	0	1.637999999992701e-05	0.00020667999999995912	0.00018467319415360617
+parents-disjoint	parents.gene.limited.disjoint	Three Kingdoms	limited	0	25	25	0	0	0	0.0	0.0034004352557127637	0.0019512796471755633
+parents.edge.limited.disjoint	parents.gene.limited.disjoint	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.limited.disjoint	parents.gene.limited.disjoint	VGNC	limited	2	3	1	0	0	0	2.6538868769243606e-08	4.1781565973120216e-05	2.2568914735288104e-05
+parents.edge.limited.disjoint	parents.gene.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.limited.disjoint	parents.gene.limited.disjoint	TreeFam-A	limited	10	19	9	3	3	0	1.637999999992701e-05	0.00020667999999995912	0.00018467319415360617
+parents.edge.limited.disjoint	parents.gene.limited.disjoint	Three Kingdoms	limited	0	25	25	0	0	0	0.0	0.0034004352557127637	0.0019512796471755633
+parents-covered	parents.gene.limited.covered	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-covered	parents.gene.limited.covered	VGNC	limited	197	14	-183	18	0	-18	0.0008002685002787002	-0.0076460265730760035	-0.0037365046347234143
+parents-covered	parents.gene.limited.covered	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-covered	parents.gene.limited.covered	TreeFam-A	limited	1535	539	-996	628	82	-546	0.019647640000000077	-0.022872369999999975	-0.01435049096462182
+parents-covered	parents.gene.limited.covered	Three Kingdoms	limited	83	41	-42	0	0	0	0.0	-0.0057127312295973676	-0.0032546371601938073
+parents.edge.limited.covered	parents.gene.limited.covered	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.limited.covered	parents.gene.limited.covered	VGNC	limited	181	14	-167	16	0	-16	0.0007118093266117453	-0.006977521517506524	-0.003419992914121761
+parents.edge.limited.covered	parents.gene.limited.covered	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.limited.covered	parents.gene.limited.covered	TreeFam-A	limited	1477	539	-938	625	82	-543	0.019681170000000026	-0.021540439999999994	-0.013247382788189821
+parents.edge.limited.covered	parents.gene.limited.covered	Three Kingdoms	limited	83	41	-42	0	0	0	0.0	-0.0057127312295973676	-0.0032546371601938073
+parents-all	parents.gene.limited.all	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-all	parents.gene.limited.all	VGNC	limited	2	3	1	0	0	0	2.6538868769243606e-08	4.1781565973120216e-05	2.2568914735288104e-05
+parents-all	parents.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents-all	parents.gene.limited.all	TreeFam-A	limited	0	17	17	0	3	3	-9.835999999996403e-05	0.0003903900000000182	0.00031929275400266466
+parents-all	parents.gene.limited.all	Three Kingdoms	limited	0	15	15	0	0	0	0.0	0.0020402611534275916	0.0011716206203189472
+parents.edge.limited.all	parents.gene.limited.all	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.limited.all	parents.gene.limited.all	VGNC	limited	0	3	3	0	0	0	7.962380166315342e-08	0.00012534469791924963	6.770968388736254e-05
+parents.edge.limited.all	parents.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parents.edge.limited.all	parents.gene.limited.all	TreeFam-A	limited	0	17	17	0	3	3	-9.835999999996403e-05	0.0003903900000000182	0.00031929275400266466
+parents.edge.limited.all	parents.gene.limited.all	Three Kingdoms	limited	0	15	15	0	0	0	0.0	0.0020402611534275916	0.0011716206203189472
+parsimony-open	parsimony.edge.limited.open	OrthoBench	limited	0	0	0	2	2	0	0.0	0.0	0.0
+parsimony-open	parsimony.edge.limited.open	VGNC	limited	321	273	-48	86	83	-3	0.00012345318898454583	-0.002005515166708438	-0.0010071186237621266
+parsimony-open	parsimony.edge.limited.open	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony-open	parsimony.edge.limited.open	TreeFam-A	limited	3115	3068	-47	1317	1291	-26	0.0007490100000000499	-0.0010793199999999947	-0.0006146802717033051
+parsimony-open	parsimony.edge.limited.open	Three Kingdoms	limited	24	24	0	0	0	0	0.0	0.0	0.0
+parsimony-roots	parsimony.edge.limited.roots	OrthoBench	limited	0	0	0	2	2	0	0.0	0.0	0.0
+parsimony-roots	parsimony.edge.limited.roots	VGNC	limited	321	273	-48	86	83	-3	0.00012345318898454583	-0.002005515166708438	-0.0010071186237621266
+parsimony-roots	parsimony.edge.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony-roots	parsimony.edge.limited.roots	TreeFam-A	limited	3115	3068	-47	1317	1291	-26	0.0007490100000000499	-0.0010793199999999947	-0.0006146802717033051
+parsimony-roots	parsimony.edge.limited.roots	Three Kingdoms	limited	24	24	0	0	0	0	0.0	0.0	0.0
+parsimony-disjoint	parsimony.edge.limited.disjoint	OrthoBench	limited	0	0	0	2	2	0	0.0	0.0	0.0
+parsimony-disjoint	parsimony.edge.limited.disjoint	VGNC	limited	6	5	-1	0	0	0	-2.653167563426706e-08	-4.1781565973009194e-05	-2.2565975500543622e-05
+parsimony-disjoint	parsimony.edge.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony-disjoint	parsimony.edge.limited.disjoint	TreeFam-A	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony-disjoint	parsimony.edge.limited.disjoint	Three Kingdoms	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony-covered	parsimony.edge.limited.covered	OrthoBench	limited	0	0	0	2	2	0	0.0	0.0	0.0
+parsimony-covered	parsimony.edge.limited.covered	VGNC	limited	316	264	-52	86	83	-3	0.000122718498419494	-0.002172641430600808	-0.001096590417672072
+parsimony-covered	parsimony.edge.limited.covered	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony-covered	parsimony.edge.limited.covered	TreeFam-A	limited	3115	3066	-49	1317	1291	-26	0.0007428200000000329	-0.0011252500000000776	-0.0006518468277082468
+parsimony-covered	parsimony.edge.limited.covered	Three Kingdoms	limited	24	24	0	0	0	0	0.0	0.0	0.0
+parsimony-all	parsimony.edge.limited.all	OrthoBench	limited	0	0	0	2	2	0	0.0	0.0	0.0
+parsimony-all	parsimony.edge.limited.all	VGNC	limited	6	5	-1	0	0	0	-2.653167563426706e-08	-4.1781565973009194e-05	-2.2565975500543622e-05
+parsimony-all	parsimony.edge.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony-all	parsimony.edge.limited.all	TreeFam-A	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony-all	parsimony.edge.limited.all	Three Kingdoms	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony.edge.all.open	parsimony.gene.all.open	OrthoBench	all	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony.edge.all.open	parsimony.gene.all.open	VGNC	all	401	14	-387	85	0	-85	0.003746148948721162	-0.016169466031586865	-0.006887265226120043
+parsimony.edge.all.open	parsimony.gene.all.open	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony.edge.all.open	parsimony.gene.all.open	TreeFam-A	all	6469	889	-5580	1613	196	-1417	0.03587596999999998	-0.12814035999999995	-0.08804989677431607
+parsimony.edge.all.open	parsimony.gene.all.open	Three Kingdoms	all	35	10	-25	0	0	0	0.0	-0.0034004352557127637	-0.0019484394579470932
+parsimony.edge.all.roots	parsimony.gene.all.roots	OrthoBench	all	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony.edge.all.roots	parsimony.gene.all.roots	VGNC	all	401	14	-387	85	0	-85	0.003746148948721162	-0.016169466031586865	-0.006887265226120043
+parsimony.edge.all.roots	parsimony.gene.all.roots	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony.edge.all.roots	parsimony.gene.all.roots	TreeFam-A	all	6469	889	-5580	1613	196	-1417	0.03587596999999998	-0.12814035999999995	-0.08804989677431607
+parsimony.edge.all.roots	parsimony.gene.all.roots	Three Kingdoms	all	35	10	-25	0	0	0	0.0	-0.0034004352557127637	-0.0019484394579470932
+parsimony.edge.all.disjoint	parsimony.gene.all.disjoint	OrthoBench	all	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony.edge.all.disjoint	parsimony.gene.all.disjoint	VGNC	all	5	2	-3	0	0	0	-7.960941250662046e-08	-0.00012534469791936065	-6.770380484344418e-05
+parsimony.edge.all.disjoint	parsimony.gene.all.disjoint	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony.edge.all.disjoint	parsimony.gene.all.disjoint	TreeFam-A	all	0	47	47	0	0	0	8.520000000000749e-05	0.0010793199999999947	0.0009641536202487089
+parsimony.edge.all.disjoint	parsimony.gene.all.disjoint	Three Kingdoms	all	0	10	10	0	0	0	0.0	0.001360174102285061	0.0007813650016147422
+parsimony.edge.all.covered	parsimony.gene.all.covered	OrthoBench	all	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony.edge.all.covered	parsimony.gene.all.covered	VGNC	all	392	14	-378	85	0	-85	0.003747874031164833	-0.015793431937829117	-0.006687597889619812
+parsimony.edge.all.covered	parsimony.gene.all.covered	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony.edge.all.covered	parsimony.gene.all.covered	TreeFam-A	all	6467	762	-5705	1613	176	-1437	0.03644610000000004	-0.13101089	-0.09035675739095184
+parsimony.edge.all.covered	parsimony.gene.all.covered	Three Kingdoms	all	35	0	-35	0	0	0	0.0	-0.004760609357997825	-0.0027298044595618354
+parsimony.edge.all.all	parsimony.gene.all.all	OrthoBench	all	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony.edge.all.all	parsimony.gene.all.all	VGNC	all	5	2	-3	0	0	0	-7.960941250662046e-08	-0.00012534469791936065	-6.770380484344418e-05
+parsimony.edge.all.all	parsimony.gene.all.all	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony.edge.all.all	parsimony.gene.all.all	TreeFam-A	all	0	45	45	0	0	0	8.158000000002552e-05	0.001033390000000023	0.0009231521325707703
+parsimony.edge.all.all	parsimony.gene.all.all	Three Kingdoms	all	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony-open	parsimony.gene.limited.open	OrthoBench	limited	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony-open	parsimony.gene.limited.open	VGNC	limited	321	14	-307	86	0	-86	0.0038057098493908814	-0.012826940753739469	-0.005088952101001576
+parsimony-open	parsimony.gene.limited.open	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony-open	parsimony.gene.limited.open	TreeFam-A	limited	3115	889	-2226	1317	196	-1121	0.036112840000000035	-0.05111836000000003	-0.031687509441002626
+parsimony-open	parsimony.gene.limited.open	Three Kingdoms	limited	24	10	-14	0	0	0	0.0	-0.0019042437431991965	-0.0010919998233965833
+parsimony.edge.limited.open	parsimony.gene.limited.open	OrthoBench	limited	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony.edge.limited.open	parsimony.gene.limited.open	VGNC	limited	273	14	-259	83	0	-83	0.0036822566604063356	-0.01082142558703103	-0.004081833477239449
+parsimony.edge.limited.open	parsimony.gene.limited.open	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony.edge.limited.open	parsimony.gene.limited.open	TreeFam-A	limited	3068	889	-2179	1291	196	-1095	0.035363829999999985	-0.050039040000000035	-0.03107282916929932
+parsimony.edge.limited.open	parsimony.gene.limited.open	Three Kingdoms	limited	24	10	-14	0	0	0	0.0	-0.0019042437431991965	-0.0010919998233965833
+parsimony-roots	parsimony.gene.limited.roots	OrthoBench	limited	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony-roots	parsimony.gene.limited.roots	VGNC	limited	321	14	-307	86	0	-86	0.0038057098493908814	-0.012826940753739469	-0.005088952101001576
+parsimony-roots	parsimony.gene.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony-roots	parsimony.gene.limited.roots	TreeFam-A	limited	3115	889	-2226	1317	196	-1121	0.036112840000000035	-0.05111836000000003	-0.031687509441002626
+parsimony-roots	parsimony.gene.limited.roots	Three Kingdoms	limited	24	10	-14	0	0	0	0.0	-0.0019042437431991965	-0.0010919998233965833
+parsimony.edge.limited.roots	parsimony.gene.limited.roots	OrthoBench	limited	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony.edge.limited.roots	parsimony.gene.limited.roots	VGNC	limited	273	14	-259	83	0	-83	0.0036822566604063356	-0.01082142558703103	-0.004081833477239449
+parsimony.edge.limited.roots	parsimony.gene.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony.edge.limited.roots	parsimony.gene.limited.roots	TreeFam-A	limited	3068	889	-2179	1291	196	-1095	0.035363829999999985	-0.050039040000000035	-0.03107282916929932
+parsimony.edge.limited.roots	parsimony.gene.limited.roots	Three Kingdoms	limited	24	10	-14	0	0	0	0.0	-0.0019042437431991965	-0.0010919998233965833
+parsimony-disjoint	parsimony.gene.limited.disjoint	OrthoBench	limited	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony-disjoint	parsimony.gene.limited.disjoint	VGNC	limited	6	2	-4	0	0	0	-1.0614108814088752e-07	-0.00016712626389236984	-9.02697803439878e-05
+parsimony-disjoint	parsimony.gene.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony-disjoint	parsimony.gene.limited.disjoint	TreeFam-A	limited	0	47	47	0	0	0	8.520000000000749e-05	0.0010793199999999947	0.0009641536202487089
+parsimony-disjoint	parsimony.gene.limited.disjoint	Three Kingdoms	limited	0	10	10	0	0	0	0.0	0.001360174102285061	0.0007813650016147422
+parsimony.edge.limited.disjoint	parsimony.gene.limited.disjoint	OrthoBench	limited	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony.edge.limited.disjoint	parsimony.gene.limited.disjoint	VGNC	limited	5	2	-3	0	0	0	-7.960941250662046e-08	-0.00012534469791936065	-6.770380484344418e-05
+parsimony.edge.limited.disjoint	parsimony.gene.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony.edge.limited.disjoint	parsimony.gene.limited.disjoint	TreeFam-A	limited	0	47	47	0	0	0	8.520000000000749e-05	0.0010793199999999947	0.0009641536202487089
+parsimony.edge.limited.disjoint	parsimony.gene.limited.disjoint	Three Kingdoms	limited	0	10	10	0	0	0	0.0	0.001360174102285061	0.0007813650016147422
+parsimony-covered	parsimony.gene.limited.covered	OrthoBench	limited	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony-covered	parsimony.gene.limited.covered	VGNC	limited	316	14	-302	86	0	-86	0.003806684635544677	-0.012618032923873979	-0.00497765325015509
+parsimony-covered	parsimony.gene.limited.covered	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony-covered	parsimony.gene.limited.covered	TreeFam-A	limited	3115	762	-2353	1317	176	-1141	0.03667751000000008	-0.05403482000000004	-0.03402812010331724
+parsimony-covered	parsimony.gene.limited.covered	Three Kingdoms	limited	24	0	-24	0	0	0	0.0	-0.0032644178454842576	-0.0018733648250113255
+parsimony.edge.limited.covered	parsimony.gene.limited.covered	OrthoBench	limited	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony.edge.limited.covered	parsimony.gene.limited.covered	VGNC	limited	264	14	-250	83	0	-83	0.003683966137125183	-0.01044539149327317	-0.0038810628324830176
+parsimony.edge.limited.covered	parsimony.gene.limited.covered	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony.edge.limited.covered	parsimony.gene.limited.covered	TreeFam-A	limited	3066	762	-2304	1291	176	-1115	0.03593469000000005	-0.05290956999999996	-0.03337627327560899
+parsimony.edge.limited.covered	parsimony.gene.limited.covered	Three Kingdoms	limited	24	0	-24	0	0	0	0.0	-0.0032644178454842576	-0.0018733648250113255
+parsimony-all	parsimony.gene.limited.all	OrthoBench	limited	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony-all	parsimony.gene.limited.all	VGNC	limited	6	2	-4	0	0	0	-1.0614108814088752e-07	-0.00016712626389236984	-9.02697803439878e-05
+parsimony-all	parsimony.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony-all	parsimony.gene.limited.all	TreeFam-A	limited	0	45	45	0	0	0	8.158000000002552e-05	0.001033390000000023	0.0009231521325707703
+parsimony-all	parsimony.gene.limited.all	Three Kingdoms	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony.edge.limited.all	parsimony.gene.limited.all	OrthoBench	limited	0	0	0	2	0	-2	7.913770789902408e-05	0.0	3.297475074559575e-05
+parsimony.edge.limited.all	parsimony.gene.limited.all	VGNC	limited	5	2	-3	0	0	0	-7.960941250662046e-08	-0.00012534469791936065	-6.770380484344418e-05
+parsimony.edge.limited.all	parsimony.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+parsimony.edge.limited.all	parsimony.gene.limited.all	TreeFam-A	limited	0	45	45	0	0	0	8.158000000002552e-05	0.001033390000000023	0.0009231521325707703
+parsimony.edge.limited.all	parsimony.gene.limited.all	Three Kingdoms	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-open	twice.edge.limited.open	OrthoBench	limited	0	0	0	1	0	-1	5.414850589058329e-05	0.0	2.2561985968172493e-05
+twice-open	twice.edge.limited.open	VGNC	limited	317	272	-45	59	53	-6	0.00025993513731448203	-0.0018801704687891885	-0.0008779313326251481
+twice-open	twice.edge.limited.open	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-open	twice.edge.limited.open	TreeFam-A	limited	3131	3072	-59	1177	1160	-17	0.0004174499999999304	-0.0013548899999999975	-0.0009267916728540326
+twice-open	twice.edge.limited.open	Three Kingdoms	limited	68	68	0	0	0	0	0.0	0.0	0.0
+twice-roots	twice.edge.limited.roots	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-roots	twice.edge.limited.roots	VGNC	limited	281	250	-31	59	53	-6	0.00026217812698092757	-0.0012952285451658385	-0.0005668283660964502
+twice-roots	twice.edge.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-roots	twice.edge.limited.roots	TreeFam-A	limited	2713	2685	-28	987	1116	129	-0.004668559999999933	-0.0006430000000000602	-0.001809610329441158
+twice-roots	twice.edge.limited.roots	Three Kingdoms	limited	65	65	0	0	0	0	0.0	0.0	0.0
+twice-disjoint	twice.edge.limited.disjoint	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-disjoint	twice.edge.limited.disjoint	VGNC	limited	14	14	0	0	0	0	0.0	0.0	0.0
+twice-disjoint	twice.edge.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-disjoint	twice.edge.limited.disjoint	TreeFam-A	limited	22	22	0	3	3	0	0.0	0.0	0.0
+twice-disjoint	twice.edge.limited.disjoint	Three Kingdoms	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-covered	twice.edge.limited.covered	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-covered	twice.edge.limited.covered	VGNC	limited	308	260	-48	59	53	-6	0.0002596434058248498	-0.002005515166708438	-0.0009452687417415007
+twice-covered	twice.edge.limited.covered	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-covered	twice.edge.limited.covered	TreeFam-A	limited	2870	2809	-61	981	964	-17	0.00043719000000008723	-0.00140081000000003	-0.0009735743200495195
+twice-covered	twice.edge.limited.covered	Three Kingdoms	limited	68	68	0	0	0	0	0.0	0.0	0.0
+twice-all	twice.edge.limited.all	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-all	twice.edge.limited.all	VGNC	limited	14	12	-2	0	0	0	-5.3027411572870164e-08	-8.356313194612941e-05	-4.511725986566795e-05
+twice-all	twice.edge.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-all	twice.edge.limited.all	TreeFam-A	limited	3	3	0	0	0	0	0.0	0.0	0.0
+twice-all	twice.edge.limited.all	Three Kingdoms	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.all.open	twice.gene.all.open	OrthoBench	all	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.all.open	twice.gene.all.open	VGNC	all	398	14	-384	55	0	-55	0.0024240480812079968	-0.016044121333667616	-0.007444624954186296
+twice.edge.all.open	twice.gene.all.open	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.all.open	twice.gene.all.open	TreeFam-A	all	4995	877	-4118	1303	173	-1130	0.03111096000000002	-0.09456666999999996	-0.06581136799861076
+twice.edge.all.open	twice.gene.all.open	Three Kingdoms	all	93	39	-54	0	0	0	0.0	-0.007344940152339552	-0.004182110668932926
+twice.edge.all.roots	twice.gene.all.roots	OrthoBench	all	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.all.roots	twice.gene.all.roots	VGNC	all	349	14	-335	55	0	-55	0.002430595725354756	-0.013996824600986058	-0.006356427192633185
+twice.edge.all.roots	twice.gene.all.roots	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.all.roots	twice.gene.all.roots	TreeFam-A	all	3933	870	-3063	1237	173	-1064	0.03186354999999996	-0.07033940999999999	-0.04764245465229966
+twice.edge.all.roots	twice.gene.all.roots	Three Kingdoms	all	90	37	-53	0	0	0	0.0	-0.007208922742111046	-0.004106153471248097
+twice.edge.all.disjoint	twice.gene.all.disjoint	OrthoBench	all	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.all.disjoint	twice.gene.all.disjoint	VGNC	all	14	3	-11	0	0	0	-2.917693585624548e-07	-0.0004595972257039893	-0.0002481934087451565
+twice.edge.all.disjoint	twice.gene.all.disjoint	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.all.disjoint	twice.gene.all.disjoint	TreeFam-A	all	22	49	27	3	3	0	4.904999999999493e-05	0.0006200299999999936	0.000553658086533293
+twice.edge.all.disjoint	twice.gene.all.disjoint	Three Kingdoms	all	0	29	29	0	0	0	0.0	0.003944504896626788	0.0022628255392054264
+twice.edge.all.covered	twice.gene.all.covered	OrthoBench	all	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.all.covered	twice.gene.all.covered	VGNC	all	352	14	-338	55	0	-55	0.0024301940309590098	-0.014122169298905307	-0.006423117494472663
+twice.edge.all.covered	twice.gene.all.covered	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.all.covered	twice.gene.all.covered	TreeFam-A	all	4048	712	-3336	1071	156	-915	0.026331849999999934	-0.07660864999999994	-0.054391923765515604
+twice.edge.all.covered	twice.gene.all.covered	Three Kingdoms	all	87	25	-62	0	0	0	0.0	-0.00843307943416749	-0.004808665691902858
+twice.edge.all.all	twice.gene.all.all	OrthoBench	all	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.all.all	twice.gene.all.all	VGNC	all	12	3	-9	0	0	0	-2.387419469895846e-07	-0.0003760340937578599	-0.00020307614887948855
+twice.edge.all.all	twice.gene.all.all	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.all.all	twice.gene.all.all	TreeFam-A	all	3	40	37	0	3	3	-6.201000000005674e-05	0.0008496800000000193	0.0007294503601817937
+twice.edge.all.all	twice.gene.all.all	Three Kingdoms	all	0	15	15	0	0	0	0.0	0.0020402611534275916	0.0011716206203189472
+twice-open	twice.gene.limited.open	OrthoBench	limited	0	0	0	1	0	-1	5.414850589058329e-05	0.0	2.2561985968172493e-05
+twice-open	twice.gene.limited.open	VGNC	limited	317	14	-303	59	0	-59	0.002612080420173135	-0.012659814489847099	-0.005561303588915156
+twice-open	twice.gene.limited.open	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-open	twice.gene.limited.open	TreeFam-A	limited	3131	855	-2276	1177	173	-1004	0.03210344999999992	-0.05226657000000001	-0.03382656511348825
+twice-open	twice.gene.limited.open	Three Kingdoms	limited	68	39	-29	0	0	0	0.0	-0.003944504896626788	-0.0022500226787866007
+twice.edge.limited.open	twice.gene.limited.open	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.limited.open	twice.gene.limited.open	VGNC	limited	272	14	-258	53	0	-53	0.002352145282858653	-0.01077964402105791	-0.004683372256290008
+twice.edge.limited.open	twice.gene.limited.open	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.limited.open	twice.gene.limited.open	TreeFam-A	limited	3072	855	-2217	1160	173	-987	0.03168599999999999	-0.050911680000000015	-0.03289977344063422
+twice.edge.limited.open	twice.gene.limited.open	Three Kingdoms	limited	68	39	-29	0	0	0	0.0	-0.003944504896626788	-0.0022500226787866007
+twice-roots	twice.gene.limited.roots	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-roots	twice.gene.limited.roots	VGNC	limited	281	14	-267	59	0	-59	0.002617205889162477	-0.01115567811481577	-0.004759247631429542
+twice-roots	twice.gene.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-roots	twice.gene.limited.roots	TreeFam-A	limited	2713	848	-1865	987	173	-814	0.02660130000000005	-0.04282827	-0.02804921033679353
+twice-roots	twice.gene.limited.roots	Three Kingdoms	limited	65	37	-28	0	0	0	0.0	-0.003808487486398282	-0.002173224772034521
+twice.edge.limited.roots	twice.gene.limited.roots	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.limited.roots	twice.gene.limited.roots	VGNC	limited	250	14	-236	53	0	-53	0.0023550277621815496	-0.009860449569649932	-0.004192419265333092
+twice.edge.limited.roots	twice.gene.limited.roots	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.limited.roots	twice.gene.limited.roots	TreeFam-A	limited	2685	848	-1837	1116	173	-943	0.03126985999999998	-0.04218526999999994	-0.02623960000735237
+twice.edge.limited.roots	twice.gene.limited.roots	Three Kingdoms	limited	65	37	-28	0	0	0	0.0	-0.003808487486398282	-0.002173224772034521
+twice-disjoint	twice.gene.limited.disjoint	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-disjoint	twice.gene.limited.disjoint	VGNC	limited	14	3	-11	0	0	0	-2.917693585624548e-07	-0.0004595972257039893	-0.0002481934087451565
+twice-disjoint	twice.gene.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-disjoint	twice.gene.limited.disjoint	TreeFam-A	limited	22	49	27	3	3	0	4.904999999999493e-05	0.0006200299999999936	0.000553658086533293
+twice-disjoint	twice.gene.limited.disjoint	Three Kingdoms	limited	0	29	29	0	0	0	0.0	0.003944504896626788	0.0022628255392054264
+twice.edge.limited.disjoint	twice.gene.limited.disjoint	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.limited.disjoint	twice.gene.limited.disjoint	VGNC	limited	14	3	-11	0	0	0	-2.917693585624548e-07	-0.0004595972257039893	-0.0002481934087451565
+twice.edge.limited.disjoint	twice.gene.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.limited.disjoint	twice.gene.limited.disjoint	TreeFam-A	limited	22	49	27	3	3	0	4.904999999999493e-05	0.0006200299999999936	0.000553658086533293
+twice.edge.limited.disjoint	twice.gene.limited.disjoint	Three Kingdoms	limited	0	29	29	0	0	0	0.0	0.003944504896626788	0.0022628255392054264
+twice-covered	twice.gene.limited.covered	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-covered	twice.gene.limited.covered	VGNC	limited	308	14	-294	59	0	-59	0.0026133602495747033	-0.012283780396089239	-0.005360906200041482
+twice-covered	twice.gene.limited.covered	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-covered	twice.gene.limited.covered	TreeFam-A	limited	2870	690	-2180	981	156	-825	0.02633775000000005	-0.05006200000000005	-0.03405176400883436
+twice-covered	twice.gene.limited.covered	Three Kingdoms	limited	68	25	-43	0	0	0	0.0	-0.005848748639825874	-0.003339640390316645
+twice.edge.limited.covered	twice.gene.limited.covered	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.limited.covered	twice.gene.limited.covered	VGNC	limited	260	14	-246	53	0	-53	0.0023537168437498535	-0.0102782652293808	-0.004415637458299981
+twice.edge.limited.covered	twice.gene.limited.covered	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.limited.covered	twice.gene.limited.covered	TreeFam-A	limited	2809	690	-2119	964	156	-808	0.02590055999999996	-0.04866119000000002	-0.03307818968878484
+twice.edge.limited.covered	twice.gene.limited.covered	Three Kingdoms	limited	68	25	-43	0	0	0	0.0	-0.005848748639825874	-0.003339640390316645
+twice-all	twice.gene.limited.all	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-all	twice.gene.limited.all	VGNC	limited	14	3	-11	0	0	0	-2.917693585624548e-07	-0.0004595972257039893	-0.0002481934087451565
+twice-all	twice.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice-all	twice.gene.limited.all	TreeFam-A	limited	3	40	37	0	3	3	-6.201000000005674e-05	0.0008496800000000193	0.0007294503601817937
+twice-all	twice.gene.limited.all	Three Kingdoms	limited	0	15	15	0	0	0	0.0	0.0020402611534275916	0.0011716206203189472
+twice.edge.limited.all	twice.gene.limited.all	OrthoBench	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.limited.all	twice.gene.limited.all	VGNC	limited	12	3	-9	0	0	0	-2.387419469895846e-07	-0.0003760340937578599	-0.00020307614887948855
+twice.edge.limited.all	twice.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+twice.edge.limited.all	twice.gene.limited.all	TreeFam-A	limited	3	40	37	0	3	3	-6.201000000005674e-05	0.0008496800000000193	0.0007294503601817937
+twice.edge.limited.all	twice.gene.limited.all	Three Kingdoms	limited	0	15	15	0	0	0	0.0	0.0020402611534275916	0.0011716206203189472
+peak-open	peak.edge.limited.open	OrthoBench	limited	923	639	-284	1252	1095	-157	0.0018859113310005782	-0.004304969356312971	-0.001408558115994829
+peak-open	peak.edge.limited.open	VGNC	limited	625	527	-98	10	9	-1	3.9706081199075705e-05	-0.004094593465363117	-0.002136818692848763
+peak-open	peak.edge.limited.open	SwissTrees	limited	90	63	-27	2	0	-2	0.0024873200000000706	-0.002504430000000002	-0.0006120502324120647
+peak-open	peak.edge.limited.open	TreeFam-A	limited	2030	1944	-86	957	914	-43	0.001334239999999931	-0.001974919999999991	-0.001227512014098986
+peak-open	peak.edge.limited.open	Three Kingdoms	limited	324	315	-9	0	0	0	0.0	-0.001224156692056555	-0.0006720598433092029
+peak-roots	peak.edge.limited.roots	OrthoBench	limited	201	435	234	757	803	46	0.00023130913136104603	0.003595670196071099	0.002091846484454707
+peak-roots	peak.edge.limited.roots	VGNC	limited	530	430	-100	7	6	-1	4.03653134571913e-05	-0.004178156597309246	-0.0021899506979058403
+peak-roots	peak.edge.limited.roots	SwissTrees	limited	89	62	-27	2	0	-2	0.0025442400000000864	-0.002504430000000002	-0.0005930970275764835
+peak-roots	peak.edge.limited.roots	TreeFam-A	limited	1146	1171	25	288	280	-8	0.00037337999999997873	0.0005741000000000218	0.000574235203429807
+peak-roots	peak.edge.limited.roots	Three Kingdoms	limited	224	231	7	0	0	0	0.0	0.0009521218715995428	0.0005296352231053403
+peak-disjoint	peak.edge.limited.disjoint	OrthoBench	limited	89	88	-1	114	113	-1	1.962829760138174e-05	-5.8633831720888985e-05	-2.5878964083569933e-05
+peak-disjoint	peak.edge.limited.disjoint	VGNC	limited	360	286	-74	1	1	0	-2.054818646235468e-06	-0.0030918358820087866	-0.001647099912752803
+peak-disjoint	peak.edge.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+peak-disjoint	peak.edge.limited.disjoint	TreeFam-A	limited	189	230	41	21	17	-4	0.0002451299999999268	0.0009415300000000237	0.0008757802478054355
+peak-disjoint	peak.edge.limited.disjoint	Three Kingdoms	limited	137	164	27	0	0	0	0.0	0.003672470076169776	0.0020656364880828892
+peak-covered	peak.edge.limited.covered	OrthoBench	limited	225	197	-28	761	703	-58	0.0023469014247997633	-0.0021107219782346975	-0.00010849904183918291
+peak-covered	peak.edge.limited.covered	VGNC	limited	484	364	-120	5	4	-1	4.0168427014264374e-05	-0.005013787916771206	-0.002638514451629548
+peak-covered	peak.edge.limited.covered	SwissTrees	limited	89	62	-27	0	0	0	-1.4239999999943187e-05	-0.002504430000000002	-0.0015822602553179355
+peak-covered	peak.edge.limited.covered	TreeFam-A	limited	1105	1086	-19	242	233	-9	0.0003242700000000154	-0.00043632000000004556	-0.00028704323122008546
+peak-covered	peak.edge.limited.covered	Three Kingdoms	limited	287	294	7	0	0	0	0.0	0.0009521218715995428	0.0005248804169343257
+peak-all	peak.edge.limited.all	OrthoBench	limited	26	25	-1	25	12	-13	0.0013843422535713135	-5.8633831720888985e-05	0.0005447833664321555
+peak-all	peak.edge.limited.all	VGNC	limited	320	217	-103	1	1	0	-2.874027423716008e-06	-0.004303501295228496	-0.0022979828908041844
+peak-all	peak.edge.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+peak-all	peak.edge.limited.all	TreeFam-A	limited	94	134	40	17	17	0	7.317000000006679e-05	0.0009185700000000074	0.0008181948327413702
+peak-all	peak.edge.limited.all	Three Kingdoms	limited	110	122	12	0	0	0	0.0	0.0016322089227420733	0.000922646351240064
+peak.edge.all.open	peak.gene.all.open	OrthoBench	all	1243	423	-820	10383	1959	-8424	0.18250984887324107	-0.025286175890042117	0.08493957845623845
+peak.edge.all.open	peak.gene.all.open	VGNC	all	552	61	-491	10	1	-9	0.00038271509856258046	-0.02051474889278848	-0.010749079395633188
+peak.edge.all.open	peak.gene.all.open	SwissTrees	all	87	0	-87	10	0	-10	0.0009973600000000582	-0.009754880000000021	-0.00577655429205115
+peak.edge.all.open	peak.gene.all.open	TreeFam-A	all	2384	1024	-1360	1033	162	-871	0.02998780000000001	-0.031231340000000052	-0.017757662533504748
+peak.edge.all.open	peak.gene.all.open	Three Kingdoms	all	363	205	-158	0	0	0	0.0	-0.02149075081610441	-0.011858683840613837
+peak.edge.all.roots	peak.gene.all.roots	OrthoBench	all	435	28	-407	1859	32	-1827	0.07563903814486228	-0.010293085730676221	0.027716563695163066
+peak.edge.all.roots	peak.gene.all.roots	VGNC	all	430	45	-385	6	1	-5	0.0002106615208183893	-0.016085902899640625	-0.008496904317165876
+peak.edge.all.roots	peak.gene.all.roots	SwissTrees	all	62	0	-62	0	0	0	-3.2279999999995646e-05	-0.006511240000000029	-0.00413344557811135
+peak.edge.all.roots	peak.gene.all.roots	TreeFam-A	all	1171	616	-555	280	89	-191	0.00670083999999993	-0.012745140000000044	-0.009174871138976193
+peak.edge.all.roots	peak.gene.all.roots	Three Kingdoms	all	234	158	-76	0	0	0	0.0	-0.010337323177366797	-0.005776443285451904
+peak.edge.all.disjoint	peak.gene.all.disjoint	OrthoBench	all	88	0	-88	113	0	-113	0.005468023069362227	-0.0054292171046648185	-0.0008906672534065851
+peak.edge.all.disjoint	peak.gene.all.disjoint	VGNC	all	286	32	-254	1	0	-1	3.793637137960992e-05	-0.01061251775716554	-0.005672939444131386
+peak.edge.all.disjoint	peak.gene.all.disjoint	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+peak.edge.all.disjoint	peak.gene.all.disjoint	TreeFam-A	all	230	291	61	17	20	3	-1.7379999999955764e-05	0.0014008199999999693	0.0012125057172653886
+peak.edge.all.disjoint	peak.gene.all.disjoint	Three Kingdoms	all	164	126	-38	0	0	0	0.0	-0.005168661588683343	-0.002909502890858673
+peak.edge.all.covered	peak.gene.all.covered	OrthoBench	all	197	134	-63	2729	1620	-1109	0.04549983359316068	-0.004337343977398267	0.018818916246713502
+peak.edge.all.covered	peak.gene.all.covered	VGNC	all	365	30	-335	4	1	-3	0.000123848692369255	-0.013996824600986058	-0.007434500488636142
+peak.edge.all.covered	peak.gene.all.covered	SwissTrees	all	62	0	-62	0	0	0	-3.2279999999995646e-05	-0.006511240000000029	-0.00413344557811135
+peak.edge.all.covered	peak.gene.all.covered	TreeFam-A	all	1114	592	-522	233	92	-141	0.004758840000000042	-0.011987320000000024	-0.009028025806976814
+peak.edge.all.covered	peak.gene.all.covered	Three Kingdoms	all	328	128	-200	0	0	0	0.0	-0.027203482045701777	-0.01513212714479617
+peak.edge.all.all	peak.gene.all.all	OrthoBench	all	25	0	-25	12	0	-12	0.0006942097596148722	-0.001560169783182297	-0.0006309208683897838
+peak.edge.all.all	peak.gene.all.all	VGNC	all	217	14	-203	1	0	-1	3.938779484990995e-05	-0.008481657892537853	-0.004538263953345334
+peak.edge.all.all	peak.gene.all.all	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+peak.edge.all.all	peak.gene.all.all	TreeFam-A	all	134	147	13	17	10	-7	0.00032324999999999715	0.0002985400000000138	0.00033489599865743624
+peak.edge.all.all	peak.gene.all.all	Three Kingdoms	all	122	62	-60	0	0	0	0.0	-0.008161044613710478	-0.00462930690133978
+peak-open	peak.gene.limited.open	OrthoBench	limited	923	114	-809	1252	92	-1160	0.05979506597156248	-0.022067105217901006	0.014274685962359035
+peak-open	peak.gene.limited.open	VGNC	limited	625	61	-564	10	1	-9	0.00037946489721074617	-0.02356480320882426	-0.01235546405666721
+peak-open	peak.gene.limited.open	SwissTrees	limited	90	0	-90	2	0	-2	0.002342580000000094	-0.010044470000000083	-0.005437093864894327
+peak-open	peak.gene.limited.open	TreeFam-A	limited	2030	995	-1035	957	162	-795	0.028203580000000006	-0.02376796999999997	-0.012330312038408398
+peak-open	peak.gene.limited.open	Three Kingdoms	limited	324	174	-150	0	0	0	0.0	-0.02040261153427636	-0.01131472538098055
+peak.edge.limited.open	peak.gene.limited.open	OrthoBench	limited	639	114	-525	1095	92	-1003	0.0579091546405619	-0.017762135861588035	0.015683244078353864
+peak.edge.limited.open	peak.gene.limited.open	VGNC	limited	527	61	-466	9	1	-8	0.00033975881601167046	-0.019470209743461142	-0.010218645363818446
+peak.edge.limited.open	peak.gene.limited.open	SwissTrees	limited	63	0	-63	0	0	0	-0.00014473999999997655	-0.007540040000000081	-0.004825043632482262
+peak.edge.limited.open	peak.gene.limited.open	TreeFam-A	limited	1944	995	-949	914	162	-752	0.026869340000000075	-0.02179304999999998	-0.011102800024309412
+peak.edge.limited.open	peak.gene.limited.open	Three Kingdoms	limited	315	174	-141	0	0	0	0.0	-0.019178454842219805	-0.010642665537671347
+peak-roots	peak.gene.limited.roots	OrthoBench	limited	201	28	-173	757	32	-725	0.04634868492396449	-0.006697415534605122	0.016222139370053235
+peak-roots	peak.gene.limited.roots	VGNC	limited	530	45	-485	7	1	-6	0.0002510268342755806	-0.02026405949694987	-0.010686855015071717
+peak-roots	peak.gene.limited.roots	SwissTrees	limited	89	0	-89	2	0	-2	0.002511960000000091	-0.009015670000000031	-0.0047265426056878335
+peak-roots	peak.gene.limited.roots	TreeFam-A	limited	1146	596	-550	288	89	-199	0.007036679999999906	-0.012630330000000023	-0.009003478352747507
+peak-roots	peak.gene.limited.roots	Three Kingdoms	limited	224	147	-77	0	0	0	0.0	-0.010473340587595192	-0.005861296469031219
+peak.edge.limited.roots	peak.gene.limited.roots	OrthoBench	limited	435	28	-407	803	32	-771	0.04611737579260344	-0.010293085730676221	0.014130292885598528
+peak.edge.limited.roots	peak.gene.limited.roots	VGNC	limited	430	45	-385	6	1	-5	0.0002106615208183893	-0.016085902899640625	-0.008496904317165876
+peak.edge.limited.roots	peak.gene.limited.roots	SwissTrees	limited	62	0	-62	0	0	0	-3.2279999999995646e-05	-0.006511240000000029	-0.00413344557811135
+peak.edge.limited.roots	peak.gene.limited.roots	TreeFam-A	limited	1171	596	-575	280	89	-191	0.006663299999999928	-0.013204430000000045	-0.009577713556177314
+peak.edge.limited.roots	peak.gene.limited.roots	Three Kingdoms	limited	231	147	-84	0	0	0	0.0	-0.011425462459194735	-0.006390931692136559
+peak-disjoint	peak.gene.limited.disjoint	OrthoBench	limited	89	0	-89	114	0	-114	0.0054876513669636084	-0.0054878509363857075	-0.0009165462174901551
+peak-disjoint	peak.gene.limited.disjoint	VGNC	limited	360	32	-328	1	0	-1	3.5881552733374455e-05	-0.013704353639174327	-0.007320039356884189
+peak-disjoint	peak.gene.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+peak-disjoint	peak.gene.limited.disjoint	TreeFam-A	limited	189	291	102	21	20	-1	0.00022774999999997103	0.002342349999999993	0.002088285965070824
+peak-disjoint	peak.gene.limited.disjoint	Three Kingdoms	limited	137	126	-11	0	0	0	0.0	-0.0014961915125135672	-0.0008438664027757836
+peak.edge.limited.disjoint	peak.gene.limited.disjoint	OrthoBench	limited	88	0	-88	113	0	-113	0.005468023069362227	-0.0054292171046648185	-0.0008906672534065851
+peak.edge.limited.disjoint	peak.gene.limited.disjoint	VGNC	limited	286	32	-254	1	0	-1	3.793637137960992e-05	-0.01061251775716554	-0.005672939444131386
+peak.edge.limited.disjoint	peak.gene.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+peak.edge.limited.disjoint	peak.gene.limited.disjoint	TreeFam-A	limited	230	291	61	17	20	3	-1.7379999999955764e-05	0.0014008199999999693	0.0012125057172653886
+peak.edge.limited.disjoint	peak.gene.limited.disjoint	Three Kingdoms	limited	164	126	-38	0	0	0	0.0	-0.005168661588683343	-0.002909502890858673
+peak-covered	peak.gene.limited.covered	OrthoBench	limited	225	112	-113	761	20	-741	0.04915633235157324	-0.007503474926609077	0.017090835963764484
+peak-covered	peak.gene.limited.covered	VGNC	limited	484	30	-454	5	1	-4	0.00016405070410829836	-0.018968830951784144	-0.010050796707531395
+peak-covered	peak.gene.limited.covered	SwissTrees	limited	89	0	-89	0	0	0	-4.651999999993883e-05	-0.009015670000000031	-0.005715705833429285
+peak-covered	peak.gene.limited.covered	TreeFam-A	limited	1105	572	-533	242	92	-150	0.005102379999999962	-0.01223993000000001	-0.00916309861358744
+peak-covered	peak.gene.limited.covered	Three Kingdoms	limited	287	117	-170	0	0	0	0.0	-0.023122959738846594	-0.01291023654581136
+peak.edge.limited.covered	peak.gene.limited.covered	OrthoBench	limited	197	112	-85	703	20	-683	0.046809430926773477	-0.00539275294837438	0.017199335005603666
+peak.edge.limited.covered	peak.gene.limited.covered	VGNC	limited	364	30	-334	4	1	-3	0.000123882277094034	-0.013955043035012937	-0.0074122822559018475
+peak.edge.limited.covered	peak.gene.limited.covered	SwissTrees	limited	62	0	-62	0	0	0	-3.2279999999995646e-05	-0.006511240000000029	-0.00413344557811135
+peak.edge.limited.covered	peak.gene.limited.covered	TreeFam-A	limited	1086	572	-514	233	92	-141	0.004778109999999947	-0.011803609999999964	-0.008876055382367354
+peak.edge.limited.covered	peak.gene.limited.covered	Three Kingdoms	limited	294	117	-177	0	0	0	0.0	-0.024075081610446136	-0.013435116962745686
+peak-all	peak.gene.limited.all	OrthoBench	limited	26	0	-26	25	0	-25	0.0020785520131861857	-0.001618803614903186	-8.613750195762826e-05
+peak-all	peak.gene.limited.all	VGNC	limited	320	14	-306	1	0	-1	3.6513767426193944e-05	-0.012785159187766348	-0.006836246844149518
+peak-all	peak.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+peak-all	peak.gene.limited.all	TreeFam-A	limited	94	147	53	17	10	-7	0.00039642000000006394	0.0012171100000000212	0.0011530908313988064
+peak-all	peak.gene.limited.all	Three Kingdoms	limited	110	62	-48	0	0	0	0.0	-0.006528835690968404	-0.0037066605500997163
+peak.edge.limited.all	peak.gene.limited.all	OrthoBench	limited	25	0	-25	12	0	-12	0.0006942097596148722	-0.001560169783182297	-0.0006309208683897838
+peak.edge.limited.all	peak.gene.limited.all	VGNC	limited	217	14	-203	1	0	-1	3.938779484990995e-05	-0.008481657892537853	-0.004538263953345334
+peak.edge.limited.all	peak.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+peak.edge.limited.all	peak.gene.limited.all	TreeFam-A	limited	134	147	13	17	10	-7	0.00032324999999999715	0.0002985400000000138	0.00033489599865743624
+peak.edge.limited.all	peak.gene.limited.all	Three Kingdoms	limited	122	62	-60	0	0	0	0.0	-0.008161044613710478	-0.00462930690133978
+balanced-open	balanced.edge.limited.open	OrthoBench	limited	683	562	-121	1948	1241	-707	0.019645257136314043	-0.0027751047648610916	0.007695206676097133
+balanced-open	balanced.edge.limited.open	VGNC	limited	619	481	-138	10	11	1	-5.032493691059514e-05	-0.005765856104286815	-0.0030626017183051912
+balanced-open	balanced.edge.limited.open	SwissTrees	limited	91	68	-23	12	10	-2	0.00239248000000003	-0.0026403799999999977	-0.0007293360607132371
+balanced-open	balanced.edge.limited.open	TreeFam-A	limited	1740	1692	-48	541	408	-133	0.005023859999999991	-0.0011022799999999	0.00039481517884432105
+balanced-open	balanced.edge.limited.open	Three Kingdoms	limited	334	352	18	0	0	0	0.0	0.002448313384113221	0.0013396294310419332
+balanced-roots	balanced.edge.limited.roots	OrthoBench	limited	394	378	-16	1048	714	-334	0.010171813340759672	-0.0011384943580531326	0.0039048074458474247
+balanced-roots	balanced.edge.limited.roots	VGNC	limited	521	407	-114	9	8	-1	3.9403393859549496e-05	-0.004763098520932596	-0.0025011939574369757
+balanced-roots	balanced.edge.limited.roots	SwissTrees	limited	90	67	-23	12	10	-2	0.002449400000000046	-0.0026403799999999977	-0.0007103751614553344
+balanced-roots	balanced.edge.limited.roots	TreeFam-A	limited	1016	1055	39	254	216	-38	0.0016171099999999772	0.0008955999999999964	0.0011529265242291586
+balanced-roots	balanced.edge.limited.roots	Three Kingdoms	limited	252	268	16	0	0	0	0.0	0.0021762785636562088	0.0012049701844605298
+balanced-disjoint	balanced.edge.limited.disjoint	OrthoBench	limited	89	74	-15	306	84	-222	0.0084435037562407	-0.0011140428026970017	0.0029336299474080896
+balanced-disjoint	balanced.edge.limited.disjoint	VGNC	limited	310	264	-46	1	1	0	-1.2814232361879618e-06	-0.0019219520347623087	-0.0010254635500145381
+balanced-disjoint	balanced.edge.limited.disjoint	SwissTrees	limited	1	0	-1	0	0	0	-4.5349999999944046e-05	-0.0005973700000000415	-0.00039668354845867615
+balanced-disjoint	balanced.edge.limited.disjoint	TreeFam-A	limited	169	184	15	17	20	3	-0.00010082000000000146	0.0003444600000000464	0.00027657247820978004
+balanced-disjoint	balanced.edge.limited.disjoint	Three Kingdoms	limited	161	205	44	0	0	0	0.0	0.00598476605005438	0.0033505002000742135
+balanced-covered	balanced.edge.limited.covered	OrthoBench	limited	223	179	-44	943	484	-459	0.012968518628658554	-0.0032130380145873882	0.004004399381128065
+balanced-covered	balanced.edge.limited.covered	VGNC	limited	482	340	-142	7	8	1	-5.003443129647511e-05	-0.005932982368179185	-0.0031695258115049807
+balanced-covered	balanced.edge.limited.covered	SwissTrees	limited	89	67	-22	0	0	0	-1.1459999999963166e-05	-0.0020430099999999562	-0.0012903373699122422
+balanced-covered	balanced.edge.limited.covered	TreeFam-A	limited	1100	1143	43	250	240	-10	0.00049099000000008	0.00098745999999994	0.0009514910974534052
+balanced-covered	balanced.edge.limited.covered	Three Kingdoms	limited	305	319	14	0	0	0	0.0	0.0019042437431990855	0.0010465449780889813
+balanced-all	balanced.edge.limited.all	OrthoBench	limited	37	22	-15	27	12	-15	0.0012698907059516262	-0.0011140428026971128	-0.00012440256773438296
+balanced-all	balanced.edge.limited.all	VGNC	limited	272	198	-74	1	1	0	-2.0710200471230067e-06	-0.0030918358820087866	-0.0016533669809809526
+balanced-all	balanced.edge.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+balanced-all	balanced.edge.limited.all	TreeFam-A	limited	99	104	5	16	16	0	9.150000000013314e-06	0.00011482000000001547	0.00010231346826139465
+balanced-all	balanced.edge.limited.all	Three Kingdoms	limited	134	143	9	0	0	0	0.0	0.001224156692056555	0.0006897384497789316
+balanced.edge.all.open	balanced.gene.all.open	OrthoBench	all	1116	287	-829	4882	893	-3989	0.08671491294873768	-0.020690954895434044	0.030396341101980084
+balanced.edge.all.open	balanced.gene.all.open	VGNC	all	505	51	-454	11	0	-11	0.00047370261661394686	-0.018968830951784144	-0.009895631671470007
+balanced.edge.all.open	balanced.gene.all.open	SwissTrees	all	68	0	-68	10	0	-10	0.0010548500000000516	-0.008001470000000066	-0.004652919468967176
+balanced.edge.all.open	balanced.gene.all.open	TreeFam-A	all	2235	923	-1312	1023	344	-679	0.022484569999999926	-0.03012905999999993	-0.018840733216148542
+balanced.edge.all.open	balanced.gene.all.open	Three Kingdoms	all	383	231	-152	0	0	0	0.0	-0.020674646354733484	-0.011370925570288182
+balanced.edge.all.roots	balanced.gene.all.roots	OrthoBench	all	378	163	-215	714	193	-521	0.03004722755191558	-0.007344244689919899	0.008754524628667548
+balanced.edge.all.roots	balanced.gene.all.roots	VGNC	all	409	40	-369	8	0	-8	0.0003450097795015816	-0.015417397844071146	-0.00808151986320016
+balanced.edge.all.roots	balanced.gene.all.roots	SwissTrees	all	67	0	-67	10	0	-10	0.0011673100000000325	-0.006972660000000075	-0.003962286960480177
+balanced.edge.all.roots	balanced.gene.all.roots	TreeFam-A	all	1074	490	-584	216	56	-160	0.005470089999999983	-0.013411099999999898	-0.010105597326138582
+balanced.edge.all.roots	balanced.gene.all.roots	Three Kingdoms	all	268	184	-84	0	0	0	0.0	-0.011425462459194846	-0.006357047944625438
+balanced.edge.all.disjoint	balanced.gene.all.disjoint	OrthoBench	all	74	16	-58	84	0	-84	0.003653619921252793	-0.0028699778148989497	-0.00015342777212701275
+balanced.edge.all.disjoint	balanced.gene.all.disjoint	VGNC	all	264	27	-237	1	0	-1	3.8417510920374376e-05	-0.009902231135622941	-0.005294958823140239
+balanced.edge.all.disjoint	balanced.gene.all.disjoint	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+balanced.edge.all.disjoint	balanced.gene.all.disjoint	TreeFam-A	all	184	253	69	20	13	-7	0.00042352000000001055	0.0015845399999999676	0.0014761999791209623
+balanced.edge.all.disjoint	balanced.gene.all.disjoint	Three Kingdoms	all	205	152	-53	0	0	0	0.0	-0.007208922742111046	-0.004038449510079256
+balanced.edge.all.covered	balanced.gene.all.covered	OrthoBench	all	249	152	-97	2988	675	-2313	0.06417814344693007	-0.005434976407296732	0.02636286230446483
+balanced.edge.all.covered	balanced.gene.all.covered	VGNC	all	343	26	-317	8	0	-8	0.00034737363702974644	-0.013244756413470449	-0.006931396396060441
+balanced.edge.all.covered	balanced.gene.all.covered	SwissTrees	all	67	0	-67	0	0	0	-3.5059999999975666e-05	-0.006972660000000075	-0.004425368463517043
+balanced.edge.all.covered	balanced.gene.all.covered	TreeFam-A	all	1172	506	-666	240	50	-190	0.006521129999999986	-0.015294180000000046	-0.011424933336744436
+balanced.edge.all.covered	balanced.gene.all.covered	Three Kingdoms	all	339	143	-196	0	0	0	0.0	-0.026659412404787863	-0.014801834689891491
+balanced.edge.all.all	balanced.gene.all.all	OrthoBench	all	22	0	-22	12	0	-12	8.976846066677258e-05	-0.0016570430703733985	-0.0009406346109144259
+balanced.edge.all.all	balanced.gene.all.all	VGNC	all	198	14	-184	1	0	-1	3.992085191062422e-05	-0.007687808139049124	-0.004113246332182574
+balanced.edge.all.all	balanced.gene.all.all	SwissTrees	all	0	0	0	0	0	0	0.0	0.0	0.0
+balanced.edge.all.all	balanced.gene.all.all	TreeFam-A	all	104	144	40	16	10	-6	0.00032980999999998595	0.0009185700000000074	0.0008772581632052745
+balanced.edge.all.all	balanced.gene.all.all	Three Kingdoms	all	143	77	-66	0	0	0	0.0	-0.008977149075081625	-0.005078989192891736
+balanced-open	balanced.gene.limited.open	OrthoBench	limited	683	265	-418	1948	253	-1695	0.06787871056157435	-0.013310440684472624	0.023087018167582185
+balanced-open	balanced.gene.limited.open	VGNC	limited	619	51	-568	10	0	-10	0.0004245020257117593	-0.02373192947271663	-0.012427939461929882
+balanced-open	balanced.gene.limited.open	SwissTrees	limited	91	0	-91	12	0	-12	0.0034473300000000817	-0.010641850000000064	-0.005382255529680413
+balanced-open	balanced.gene.limited.open	TreeFam-A	limited	1740	786	-954	541	294	-247	0.007561649999999975	-0.02190786	-0.01634345061858411
+balanced-open	balanced.gene.limited.open	Three Kingdoms	limited	334	200	-134	0	0	0	0.0	-0.01822633297062015	-0.010081750021878055
+balanced.edge.limited.open	balanced.gene.limited.open	OrthoBench	limited	562	265	-297	1241	253	-988	0.04823345342526031	-0.010535335919611533	0.015391811491485052
+balanced.edge.limited.open	balanced.gene.limited.open	VGNC	limited	481	51	-430	11	0	-11	0.00047482696262235446	-0.017966073368429814	-0.009365337743624691
+balanced.edge.limited.open	balanced.gene.limited.open	SwissTrees	limited	68	0	-68	10	0	-10	0.0010548500000000516	-0.008001470000000066	-0.004652919468967176
+balanced.edge.limited.open	balanced.gene.limited.open	TreeFam-A	limited	1692	786	-906	408	294	-114	0.0025377899999999842	-0.0208055800000001	-0.01673826579742843
+balanced.edge.limited.open	balanced.gene.limited.open	Three Kingdoms	limited	352	200	-152	0	0	0	0.0	-0.020674646354733373	-0.011421379452919989
+balanced-roots	balanced.gene.limited.roots	OrthoBench	limited	394	163	-231	1048	193	-855	0.04021904089267525	-0.008482739047973031	0.012659332074514973
+balanced-roots	balanced.gene.limited.roots	VGNC	limited	521	40	-481	9	0	-9	0.0003844957981353758	-0.020096933233057612	-0.01053836072591674
+balanced-roots	balanced.gene.limited.roots	SwissTrees	limited	90	0	-90	12	0	-12	0.0036167100000000785	-0.009613040000000073	-0.004672662121935511
+balanced-roots	balanced.gene.limited.roots	TreeFam-A	limited	1016	490	-526	254	56	-198	0.007125469999999967	-0.012079179999999967	-0.00857555290213341
+balanced-roots	balanced.gene.limited.roots	Three Kingdoms	limited	252	173	-79	0	0	0	0.0	-0.010745375408052205	-0.005990243607619905
+balanced.edge.limited.roots	balanced.gene.limited.roots	OrthoBench	limited	378	163	-215	714	193	-521	0.03004722755191558	-0.007344244689919899	0.008754524628667548
+balanced.edge.limited.roots	balanced.gene.limited.roots	VGNC	limited	407	40	-367	8	0	-8	0.0003450924042758263	-0.015333834712125016	-0.008037166768479764
+balanced.edge.limited.roots	balanced.gene.limited.roots	SwissTrees	limited	67	0	-67	10	0	-10	0.0011673100000000325	-0.006972660000000075	-0.003962286960480177
+balanced.edge.limited.roots	balanced.gene.limited.roots	TreeFam-A	limited	1055	490	-565	216	56	-160	0.00550835999999999	-0.012974779999999964	-0.009728479426362568
+balanced.edge.limited.roots	balanced.gene.limited.roots	Three Kingdoms	limited	268	173	-95	0	0	0	0.0	-0.012921653971708413	-0.007195213792080435
+balanced-disjoint	balanced.gene.limited.disjoint	OrthoBench	limited	89	16	-73	306	0	-306	0.012097123677493493	-0.003984020617595951	0.002780202175281077
+balanced-disjoint	balanced.gene.limited.disjoint	VGNC	limited	310	27	-283	1	0	-1	3.7136087684186414e-05	-0.01182418317038525	-0.006320422373154777
+balanced-disjoint	balanced.gene.limited.disjoint	SwissTrees	limited	1	0	-1	0	0	0	-4.5349999999944046e-05	-0.0005973700000000415	-0.00039668354845867615
+balanced-disjoint	balanced.gene.limited.disjoint	TreeFam-A	limited	169	253	84	17	13	-4	0.0003227000000000091	0.001929000000000014	0.0017527724573307424
+balanced-disjoint	balanced.gene.limited.disjoint	Three Kingdoms	limited	161	152	-9	0	0	0	0.0	-0.001224156692056666	-0.0006879493100050427
+balanced.edge.limited.disjoint	balanced.gene.limited.disjoint	OrthoBench	limited	74	16	-58	84	0	-84	0.003653619921252793	-0.0028699778148989497	-0.00015342777212701275
+balanced.edge.limited.disjoint	balanced.gene.limited.disjoint	VGNC	limited	264	27	-237	1	0	-1	3.8417510920374376e-05	-0.009902231135622941	-0.005294958823140239
+balanced.edge.limited.disjoint	balanced.gene.limited.disjoint	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+balanced.edge.limited.disjoint	balanced.gene.limited.disjoint	TreeFam-A	limited	184	253	69	20	13	-7	0.00042352000000001055	0.0015845399999999676	0.0014761999791209623
+balanced.edge.limited.disjoint	balanced.gene.limited.disjoint	Three Kingdoms	limited	205	152	-53	0	0	0	0.0	-0.007208922742111046	-0.004038449510079256
+balanced-covered	balanced.gene.limited.covered	OrthoBench	limited	223	130	-93	943	35	-908	0.04829160788850817	-0.007614144409499146	0.016655543701419306
+balanced-covered	balanced.gene.limited.covered	VGNC	limited	482	26	-456	7	0	-7	0.000297463877254045	-0.019052394083730273	-0.010034201785149355
+balanced-covered	balanced.gene.limited.covered	SwissTrees	limited	89	0	-89	0	0	0	-4.651999999993883e-05	-0.009015670000000031	-0.005715705833429285
+balanced-covered	balanced.gene.limited.covered	TreeFam-A	limited	1100	474	-626	250	50	-200	0.007012710000000033	-0.014375600000000044	-0.010546514569819587
+balanced-covered	balanced.gene.limited.covered	Three Kingdoms	limited	305	132	-173	0	0	0	0.0	-0.023531011969532112	-0.013106978331166919
+balanced.edge.limited.covered	balanced.gene.limited.covered	OrthoBench	limited	179	130	-49	484	35	-449	0.035323089259849616	-0.004401106394911758	0.012651144320291241
+balanced.edge.limited.covered	balanced.gene.limited.covered	VGNC	limited	340	26	-314	8	0	-8	0.0003474983085505201	-0.013119411715551088	-0.006864675973644374
+balanced.edge.limited.covered	balanced.gene.limited.covered	SwissTrees	limited	67	0	-67	0	0	0	-3.5059999999975666e-05	-0.006972660000000075	-0.004425368463517043
+balanced.edge.limited.covered	balanced.gene.limited.covered	TreeFam-A	limited	1143	474	-669	240	50	-190	0.006521719999999953	-0.015363059999999984	-0.011498005667272992
+balanced.edge.limited.covered	balanced.gene.limited.covered	Three Kingdoms	limited	319	132	-187	0	0	0	0.0	-0.025435255712731197	-0.0141535233092559
+balanced-all	balanced.gene.limited.all	OrthoBench	limited	37	0	-37	27	0	-27	0.0013596591666183988	-0.0027710858730705112	-0.0010650371786488089
+balanced-all	balanced.gene.limited.all	VGNC	limited	272	14	-258	1	0	-1	3.7849831863501215e-05	-0.01077964402105791	-0.005766613313163527
+balanced-all	balanced.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+balanced-all	balanced.gene.limited.all	TreeFam-A	limited	99	144	45	16	10	-6	0.00033895999999999926	0.001033390000000023	0.0009795716314666691
+balanced-all	balanced.gene.limited.all	Three Kingdoms	limited	134	77	-57	0	0	0	0.0	-0.00775299238302507	-0.004389250743112805
+balanced.edge.limited.all	balanced.gene.limited.all	OrthoBench	limited	22	0	-22	12	0	-12	8.976846066677258e-05	-0.0016570430703733985	-0.0009406346109144259
+balanced.edge.limited.all	balanced.gene.limited.all	VGNC	limited	198	14	-184	1	0	-1	3.992085191062422e-05	-0.007687808139049124	-0.004113246332182574
+balanced.edge.limited.all	balanced.gene.limited.all	SwissTrees	limited	0	0	0	0	0	0	0.0	0.0	0.0
+balanced.edge.limited.all	balanced.gene.limited.all	TreeFam-A	limited	104	144	40	16	10	-6	0.00032980999999998595	0.0009185700000000074	0.0008772581632052745
+balanced.edge.limited.all	balanced.gene.limited.all	Three Kingdoms	limited	143	77	-66	0	0	0	0.0	-0.008977149075081625	-0.005078989192891736

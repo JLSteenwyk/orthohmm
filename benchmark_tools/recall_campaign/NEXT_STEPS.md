@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 02:06 UTC
+Updated 2026-12-27 03:18 UTC
 
 - Frozen R138 967f2b39, R134-supported. Opt-in only, not default.
   R222 confirmed 8/8 original CLI results. Simulations R149-152,
@@ -23,24 +23,19 @@ Updated 2026-12-27 02:06 UTC
   release_check.py receipts for R542. Not additional timings.
   R614 109302..310 after 109290, audit 109311. Check disk (keep 180
   GiB free), monitor each dependency. Do not duplicate jobs.
-- Through R612 complete incl R599a/b (screen_report.summarize on
-  baseline, not followup.report). R601 Seq passed R607/608, failed
-  R610 YGOB P. R609 Phy 0/72. Do not tune on yeast or stress data.
-  Exact implementation tests R537..539, R326/7. Latest app CI passed.
-- R616..623 complete. Reject R619 clear0.pair.slot on R622.
-  R624 not triggered. R620 Phy 0/48 point. No retuning on larger
-  panel or yeast. R541A exited; B active. R179 and R599 pushed.
-- Finalize tradeoffs, observed_limits and status_audit after experiments.
-  Check remote CI. Finish report and reproduction guide with scope
-  distinctions for R138 vs R540, publication after final independent
-  validation. Preserve comments and edits; no artifacts in app.
-- R625..629 closure and positive reach complete through 109400.
-  0/72 R629 pass; R630..633 planned (see log at 02:27).
-  No additional selection on transfer data. R541B active.
-- R630..632 complete 109402..410. 0/72 R631 pass R169 and all
-  720 endpoint replays exact. R633 derive and verify price certificates.
-- R633 failed before solving, R633b verified R634 109417. .84310
-  upper bound for disjoint one-step extensions from seven pools.
-  R635+ now evaluate multi-step guide closures.
-- R635..639 verified, 946 tests, 0/195 eligible. Trial code is
-  research only. Next R640 edge-deletion robustness. R541B active.
+- R541A and B complete, R542 ob exact, R541C active 109282.
+  Validate production pairs with deployment_report.py (read-only:
+  python deployment_report.py R542 --check ob); collect full R542
+  then R615 separately. Never pair R614 or R179 to earlier OF.
+- Scientific selection CLOSED after R642. R616..643 tested
+  synchronization, forced links and dropout robustness. No trial
+  qualifies. Bounds R560b/562, R633b/634 and R639 are conditional.
+  R644c audited descriptive gain origins after two preflights.
+  Keep reserved seeds 732615xx/616xx sealed (no replacement).
+- R645..647: tradeoffs through 644, observed_limits, status_audit
+  through 109450 (later recheck when deployment complete). Research
+  CI queued; latest public application passed. Track both remotes.
+  Prepare final REPORT.md, REPRODUCE.md, compact evidence checks,
+  BEST_CONFIG.json and BENCHMARK_SUMMARY.tsv. Publish R138 results
+  following independent validation; preserve comments and edits.
+  No raw files or research items in application repo.

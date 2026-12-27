@@ -1,0 +1,56 @@
+dataset	endpoint	reason	misses	recovered	still_missing	direct	primary_edge	outside_component
+ob	OrthoBench	not_in_input	0	0	0	0	0	0
+ob	OrthoBench	within_species	0	0	0	0	0	0
+ob	OrthoBench	membership	1346	0	1346	0	0	0
+ob	OrthoBench	root_split	134	0	134	0	0	0
+ob	OrthoBench	duplication	0	0	0	0	0	0
+ob	OrthoBench	copy_or_refinement	0	0	0	0	0	0
+ob	OrthoBench	transient_cluster	125	0	125	0	0	0
+ob	OrthoBench	different_leiden	7723	193	7530	6	6	0
+ob	OrthoBench	discarded_edge	175	3	172	3	0	3
+ob	OrthoBench	missed_candidate_passes_hmm	2997	44	2953	0	0	44
+ob	OrthoBench	insufficient_direct_score	4582	0	4582	0	0	0
+three	Three Kingdoms	not_in_input	0	0	0	0	0	0
+three	Three Kingdoms	within_species	0	0	0	0	0	0
+three	Three Kingdoms	membership	8	0	8	0	0	0
+three	Three Kingdoms	root_split	33	0	33	0	0	0
+three	Three Kingdoms	duplication	0	0	0	0	0	0
+three	Three Kingdoms	copy_or_refinement	107	20	87	19	19	0
+three	Three Kingdoms	transient_cluster	23	11	12	5	4	0
+three	Three Kingdoms	different_leiden	602	356	246	59	48	0
+three	Three Kingdoms	discarded_edge	37	13	24	13	0	13
+three	Three Kingdoms	missed_candidate_passes_hmm	596	235	361	0	0	235
+three	Three Kingdoms	insufficient_direct_score	261	41	220	0	0	41
+qfo	VGNC	not_in_input	0	0	0	0	0	0
+qfo	VGNC	within_species	2	0	2	0	0	0
+qfo	VGNC	membership	1	0	1	0	0	0
+qfo	VGNC	root_split	0	0	0	0	0	0
+qfo	VGNC	duplication	481	12	469	12	12	0
+qfo	VGNC	copy_or_refinement	3155	2393	762	2385	2385	0
+qfo	VGNC	transient_cluster	22	0	22	0	0	0
+qfo	VGNC	different_leiden	483	20	463	0	0	0
+qfo	VGNC	discarded_edge	13	0	13	0	0	0
+qfo	VGNC	missed_candidate_passes_hmm	66	24	42	0	0	24
+qfo	VGNC	insufficient_direct_score	36	0	36	0	0	0
+qfo	SwissTrees	not_in_input	0	0	0	0	0	0
+qfo	SwissTrees	within_species	3	0	3	0	0	0
+qfo	SwissTrees	membership	2	0	2	0	0	0
+qfo	SwissTrees	root_split	0	0	0	0	0	0
+qfo	SwissTrees	duplication	108	0	108	0	0	0
+qfo	SwissTrees	copy_or_refinement	48	0	48	0	0	0
+qfo	SwissTrees	transient_cluster	0	0	0	0	0	0
+qfo	SwissTrees	different_leiden	342	49	293	8	8	0
+qfo	SwissTrees	discarded_edge	5	3	2	3	0	3
+qfo	SwissTrees	missed_candidate_passes_hmm	157	9	148	0	0	9
+qfo	SwissTrees	insufficient_direct_score	389	15	374	0	0	15
+qfo	TreeFam-A	not_in_input	0	0	0	0	0	0
+qfo	TreeFam-A	within_species	592	0	592	0	0	0
+qfo	TreeFam-A	membership	100	0	100	0	0	0
+qfo	TreeFam-A	root_split	9	0	9	0	0	0
+qfo	TreeFam-A	duplication	3178	113	3065	77	77	0
+qfo	TreeFam-A	copy_or_refinement	10282	1243	9039	1189	1187	0
+qfo	TreeFam-A	transient_cluster	82	0	82	0	0	0
+qfo	TreeFam-A	different_leiden	8370	314	8056	23	20	0
+qfo	TreeFam-A	discarded_edge	2	1	1	1	0	1
+qfo	TreeFam-A	missed_candidate_passes_hmm	158	22	136	0	0	22
+qfo	TreeFam-A	insufficient_direct_score	1027	3	1024	0	0	3

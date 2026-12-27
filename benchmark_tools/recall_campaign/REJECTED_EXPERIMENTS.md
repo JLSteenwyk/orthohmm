@@ -484,3 +484,13 @@ R637 unrestricted paths with component vetoes: 195 rules,
 oracle fractional whole-component selection under P guards cannot
 reach .85 among the tested alternatives (R639). No relaxation
 of gates; this does not preclude other graphs or partial joins.
+
+### R640..644c
+
+Strict support for cross-component closure removes true links as
+well as errors. R642: 150 policies, 12 preserve point gates,
+0 meet R169, best eligible mean gain .000429 before the effect
+floor. Nearly meeting the headline (.846904 mean, TF .753241)
+costs TF precision .042393 and lowers P on two other endpoints.
+No guard relaxation. R644 and R644b were failed diagnostic audits
+(eligibility and an empty stratum); only R644c used.
