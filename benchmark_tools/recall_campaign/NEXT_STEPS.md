@@ -89,3 +89,13 @@ queue notes are in git history and the dated research log.
 
 Current experimental IDs through R859. Continue at R860.
 R860 fixed protocol before R861. R856b matched, c through e progress.
+16 consecutive R861 jobs (110909..924 afterany) with order
+in stability.plan(), 5e2b3f75. None excluded. Individual jobs.tsv
+for each outcome, *_failure.tsv for signals. R862 after collection.
+Do not edit stability.signatures() files. Next ID R862.
+R861a first process confirmed. R862 stability_cohort.collect(save=True)
+after all. R863 scalar reversed exact. R864 profile inventory 110930.
+R856c verified. R859-stock passed 1206 checks. R743 receipt
+collection excludes QfO as planned. Next R865.
+R865 profile_scope.run() after R864. Two of 16 R861 observed.
+R856d complete. Continue at R866.

@@ -1,0 +1,17 @@
+run	pair	slot	build	builder	job	tag
+R861a	0	0	release	stock	110909	r861arelease
+R861b	0	1	release	sentinel	110910	r861brelease
+R861c	1	0	small	sentinel	110911	r861csmall
+R861d	1	1	small	stock	110912	r861dsmall
+R861e	2	0	shuffle	stock	110913	r861eshuffle
+R861f	2	1	shuffle	sentinel	110914	r861fshuffle
+R861g	3	0	moderate	sentinel	110915	r861gmoderate
+R861h	3	1	moderate	stock	110916	r861hmoderate
+R861i	4	0	moderate	stock	110917	r861imoderate
+R861j	4	1	moderate	sentinel	110918	r861jmoderate
+R861k	5	0	shuffle	sentinel	110919	r861kshuffle
+R861l	5	1	shuffle	stock	110920	r861lshuffle
+R861m	6	0	small	stock	110921	r861msmall
+R861n	6	1	small	sentinel	110922	r861nsmall
+R861o	7	0	release	sentinel	110923	r861orelease
+R861p	7	1	release	stock	110924	r861prelease

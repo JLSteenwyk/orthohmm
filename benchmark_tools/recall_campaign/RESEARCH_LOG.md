@@ -12995,3 +12995,22 @@ changes to selection. See PROFILE_STABILITY.md. Require 220 GiB
 free before each run. 274 GiB free at 16:00 UTC. Use one
 consecutive 4-CPU, 12 GiB, 60 min series (afterany, no dropping
 failed runs). No replacement of genuine disagreements.
+
+### 2026-12-27 16:13 UTC | Numerical controls and inventory
+
+R743 collected for OB, Three Kingdoms and YGOB. The QfO attempts
+remain separate; R836 with the nomination trace is still in progress.
+R856c (110891) and d (110892) matched all three complete passes
+after changing batch assembly in the research process. R859 stock
+110903 matched all 17,173,639 nominations including the four R837a
+exceptions, scores, hits, and 1,206 full/reduced encoding checks.
+Final partition matched (310,151 groups). Alternative in progress.
+
+R863 110925 permuted the independent scalar results and passed
+on all 52 R852a raw integer slices plus the significant and scaled
+scores; R862 verified the first two completed R861 processes,
+104 slices each. All sixteen job numbers fixed in R861_plan.
+R864 110930 is checking all 11 matrices across four full studies;
+R865 checks the file identities and order. R711 CPU for the batch
+setup was 0.087 to 0.815% of control CPU across the six profiled
+runs, not an estimate of speedup. 34 focused tests passed.
