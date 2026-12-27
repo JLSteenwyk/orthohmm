@@ -140,3 +140,27 @@ the number of rows as the number of independent samples.
 Use R902, not the archival R719, for S6a and both paired plots.
 The one metadata correction identifies YGOB Phy as group membership
 rather than native pairs. No plotted score or uncertainty limit changed.
+
+## Supplementary data for review
+
+After verifying the 15 plates and the table exports, run the following
+with Arial Regular and Bold installed and on the fontconfig path. These
+checks used Python 3.10, PyMuPDF 1.27.2.3 and NumPy 2.2.6.
+
+```sh
+python -B plate_book.py "$OUT"
+python -B verify_book.py "$OUT"
+```
+
+The separate file `Supplementary_Data.pdf` contains an index of
+figures and tables, a bookmark and a page per figure (S1 to S10),
+captions and plain-language alternative text. The figure numbers
+are not page numbers. Tables are supplied as the workbook and ZIP.
+The program runs only on prints that passed the figure readback.
+It embeds the original vector streams at 500 pt width rather than
+replotting. The reader compares each stream byte for byte, checks
+rendered colors and placements, reads all captions and alternative
+text from the printed document, follows internal links, and counts
+rows in every accompanying table. Nominal frame dimensions are
+596 by 842 points; trimming the PDF to a data panel alone would drop
+the alternative text. No generated PDF goes into the application.

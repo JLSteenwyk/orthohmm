@@ -13316,3 +13316,18 @@ refinement controls. The independent PDF reader checked 24 means,
 Re-export and readback passed 25 parts, 2,599 rows and 47,142 cells.
 See manuscript/orthohmm2_recovery for commands. No new hypothesis,
 choice of default, or live document write.
+
+### Publication proofs, 19:23 UTC
+
+Ten supplementary figures assembled as vector pages after independent
+verification of plated results. Read the PDF content and links back,
+checked the table counts from each machine-readable part, confirmed
+the exact same PDF instructions and measured at most 7/255 edge
+interpolation differences after rendering at 144 dpi. The first
+reader did not normalize an Arial alias for semicolon; use Unicode
+canonical equivalence and the alias for the displayed hyphen. Two
+builds on this host had SHA256
+e41ae1426c0d8bc411e3f77dcc49a68a42632618bb7ab05f1f16ebdd3da6dbc4.
+See manuscript/orthohmm2_recovery/README.md. No publication edit
+or change to frozen benchmarks. R799 active, R803 active, R900-ob
+111204 pending; R541D search at 89.6%, R892 Phy active.
