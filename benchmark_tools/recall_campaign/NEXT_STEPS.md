@@ -64,3 +64,14 @@ Updated 2026-12-27 03:47 UTC
   No tuning or re-opening selection. R541 and R614 priority.
 - R651 complete, R652 last batch running, 109496 pending.
   R658 109563 remaining last two 16-taxon checks.
+- R651..4 and R658 complete, simulation paired effects in
+  R654_contrasts, all 24 CPU wheel checks identical. R660..665
+  done on YGOB only. R661 109662 QfO running, Three and OB
+  follow. Other R662..665 queue: Three 109692..695, OB 109696..699,
+  QfO 109700..703. R666 109704 Nextflow after R662-QfO.
+- R667 all raw sources rehashed. R668 OB/Three completed;
+  QfO 109672. Collect scores units agreement after all with
+  other_reports, then R669 and R670. Do not edit matched_calls.py.
+
+- R667..670 done. 109720/109731 R671; check margins against
+  R653 and R654 before reporting. Do not retune.

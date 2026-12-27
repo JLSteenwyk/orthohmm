@@ -1,0 +1,31 @@
+endpoint	configuration	families	draws	frontier	frontier_fraction	best_or_tied_fraction	observed_rank	rank_low	rank_median	rank_high
+OrthoBench	Broccoli	70	20000	False	0.2783	0.0163	4.0	2.0	4.0	6.0
+OrthoBench	FastOMA	70	20000	False	0.0014	0.0	10.0	9.0	10.0	10.0
+OrthoBench	Hieranoid 2	70	20000	False	0.2344	0.0	5.0	4.0	6.0	8.0
+OrthoBench	OrthoFinder-Phy	70	20000	True	0.99815	0.2732	2.0	1.0	2.0	4.0
+OrthoBench	OrthoFinder-Seq	70	20000	True	0.87065	5e-05	6.0	4.0	6.0	8.0
+OrthoBench	OrthoHMM2-Phy	70	20000	True	0.9934	0.69365	1.0	1.0	1.0	3.0
+OrthoBench	OrthoHMM2-Seq	70	20000	False	0.27555	0.0148	3.0	2.0	3.0	4.0
+OrthoBench	OrthoMCL	70	20000	False	0.01025	0.0	7.0	5.0	7.0	8.0
+OrthoBench	ProteinOrtho	70	20000	True	0.99995	0.0	9.0	8.0	9.0	9.0
+OrthoBench	SonicParanoid	70	20000	False	0.03245	0.00205	8.0	3.0	8.0	10.0
+SwissTrees	Broccoli	18	20000	False	0.24275	0.0465	3.0	1.0	3.0	5.0
+SwissTrees	FastOMA	18	20000	False	0.017	0.0008	6.0	3.0	6.0	7.0
+SwissTrees	Hieranoid 2	18	20000	False	0.02445	0.0	5.0	4.0	5.0	8.0
+SwissTrees	OrthoFinder-Phy	18	20000	True	0.7755	0.6704	1.0	1.0	1.0	4.0
+SwissTrees	OrthoFinder-Seq	18	20000	True	1.0	0.0012	10.0	6.0	10.0	10.0
+SwissTrees	OrthoHMM2-Phy	18	20000	True	0.9342	0.27595	2.0	1.0	2.0	4.0
+SwissTrees	OrthoHMM2-Seq	18	20000	False	0.196	0.0	9.0	7.0	9.0	10.0
+SwissTrees	OrthoMCL	18	20000	False	0.0036	0.0	7.0	4.0	7.0	8.0
+SwissTrees	ProteinOrtho	18	20000	False	0.0	0.0	8.0	7.0	8.0	10.0
+SwissTrees	SonicParanoid	18	20000	False	0.0622	0.00515	4.0	2.0	4.0	6.0
+Three Kingdoms	Broccoli	255	20000	False	0.0158	0.00355	5.0	3.0	5.0	5.0
+Three Kingdoms	FastOMA	255	20000	False	0.0	0.0	10.0	10.0	10.0	10.0
+Three Kingdoms	Hieranoid 2	255	20000	False	0.0	0.0	6.0	6.0	6.0	6.0
+Three Kingdoms	OrthoFinder-Phy	255	20000	False	0.34285	0.0956	4.0	1.0	3.0	5.0
+Three Kingdoms	OrthoFinder-Seq	255	20000	False	0.6163	0.26635	2.0	1.0	2.0	5.0
+Three Kingdoms	OrthoHMM2-Phy	255	20000	False	0.0	0.0	8.0	7.0	8.0	8.0
+Three Kingdoms	OrthoHMM2-Seq	255	20000	False	0.0	0.0	9.0	8.0	9.0	9.0
+Three Kingdoms	OrthoMCL	255	20000	True	0.4104	0.1392	3.0	1.0	3.0	4.0
+Three Kingdoms	ProteinOrtho	255	20000	False	0.0	0.0	7.0	7.0	7.0	9.0
+Three Kingdoms	SonicParanoid	255	20000	True	0.8157	0.49665	1.0	1.0	2.0	4.0

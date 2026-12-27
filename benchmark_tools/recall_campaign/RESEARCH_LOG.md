@@ -10590,3 +10590,110 @@ respectively sources, trees, trees, 'cells differences', guides,
 guides, 'cells differences effects'. R666 is a separate QfO
 official assessment under recall_20261225/official with one fresh
 offline work directory. Keep Nextflow record and logs.
+
+### 04:27 UTC. R653..654: simulation comparison
+
+All 160 OrthoFinder 3.1.5 runs completed, exactly 80 in each
+independent product. 109496 rederived reference and overlap counts
+with both OrthoHMM2 arms for each case. The 20,000 paired
+seed-block resamples preserve simulation-condition nesting. One
+realization per tool per input, no claim of inter-run stability
+or timing. Mean signed differences from the corresponding
+OrthoFinder3 configuration (fractions; 95% percentile limits):
+
+    70 cases                     control    recovery    OF      recovery - OF [interval]
+    Seq F1                        .86830     .89340   .91263   -.019230 [-.029163,-.009890]
+    Phy F1                        .91081     .92969   .93616   -.006467 [-.016724, .002551]
+    Phy precision                            .99703   .99542    .001614 [ .000437, .002761]
+    Phy recall                               .89607   .90591   -.009841 [-.026112, .004578]
+    Separate 10 larger cases
+    Seq F1                        .93053     .95108   .94017    .010910 [ .000461, .021827]
+    Phy F1                        .99153     .99198   .99074    .001236 [-.008355, .015895]
+
+The interval covering zero does not establish equivalence. Under
+divergence alone Phy dF -.03682 [-.07059,-.00849]; missing20
++.00951 [+.00523,+.01386]. Seq divergence with turnover dF
+-.06208 [-.09962,-.02875]. Do not tune on these effects. Of the
+4,779 true pairs added across primary Phy cases 3,812 are in
+OrthoFinder3, 967 absent; 62 original truths were lost. False pairs
++42, -35. Counts are sums across conditions, not weights in the
+averages. The one-family concentration noted previously remains.
+R661 YGOB 109608 verified exact including 533,892 native pairs
+and 1,565 cached raw trees, fresh species guide. R661 serial
+109662..664 in the order QfO, Three, OB.
+
+### R667-670 prospective, no reselection
+
+For the ten-way comparisons, the original score panel is verified,
+but the R330 paired error decomposition covered only OrthoFinder.
+Check all other retained calls directly. No new competitor
+inference needed. R667 rehash all 24 raw sources including both
+OrthoFinder3 products. R668 reproduce all 40 P/R/F1 triples before
+using overlaps (R330 tolerance 1e-11, report the actual maximum
+difference). Do not discard unassigned genes, change units, or
+assume overlapping Broccoli groups form a partition. Preserve
+official OB weights, within-marker Three, native submitted QfO pairs.
+R669 paired uncertainty vs eight methods and frequencies of
+frontier membership for *cluster-resampleable endpoints only*:
+OB RefOGs, SwissTrees reference families and BUSCO groups; same
+20,000 bootstrap draws and seed 61125 within each for all methods.
+Conditional on predictions, not a general superiority test. No
+interval from reweighting individual pairs, no VGNC/TreeFam-A
+pseudo-replicates, no pooling with correlated QfO strata. R670
+summarize jointly held and exclusive reference support among
+recovered calls. Never use any external calls for inference.
+~360 GiB free, estimate <2 GiB writes; keep 200 GiB reserve.
+
+### 04:39 UTC. R658 and R660..665 YGOB verified
+
+All 24 wheel checks pass, no missing cases, all repeated file
+fingerprints, products, scores, pairs and reconciliation outputs
+matched R150/R152. No attribution of CPU timing to JIT etc. as
+the matrix changes more than one factor. No evidence about ARM.
+R660..665 pilot YGOB 109609 109608 109679..109682: unexpanded
+Phy F1 .916790, expanded .922337, recovery .925499. Unreconciled
+closure after expansion worsens membership F1 .820386 to .814315.
+Different marker sets, all 14 internal non-root species clades
+shared. Guide swaps no effect. Expansion dP -.005672 [sum of
+both order effects averaged], dR +.015529, +9272 net TP;
+recovery further dP -.000684, dR +.006696 +3998 TP. Do NOT
+conflate these increments or generalize from one lineage.
+R667 109666: all 24 sources present. R668 109667/8 passed, 109672
+still running. All 1026 campaign tests pass, including overlap,
+multiplicity, score precision and resampling direction.
+
+### R671/672 proposed: distinguish direct evidence loss from family separation
+
+The R654 comparison identified divergent histories as the main
+residual transfer problem. Post-selection explanation only.
+Repeat the R003 exact directional trace on all 80 used cases,
+R147..148 truth probes only, no new simulations or fitted
+weights. Require identical initial HMM and graph files between
+all four CLI results. Check the full native target background
+and the first 100 candidates vs prefixes of 5000, exact hit
+flags and scores. Also rescore outside the prefilter as a diagnostic,
+not as an inferred call. Account for indirect graph connectivity.
+For each true relationship and mode reproduce the R653 3-bit
+membership pattern (control, recovery, OrthoFinder). Separate
+the latest joint opportunity for lost relationships from marginal
+stage overlaps. Report counts for all histories, not just improved
+ones. Explore OF-only calls and joint omissions without allowing
+comparator data into predictions or re-opening any acceptance gate.
+Reserve <1 GiB, >350 GiB free.
+
+### 04:46 UTC. R667..670 ten-way support
+
+R668 109672 finished; 40 peer triples, absolute error at most
+4.31e-12. R669 F1 difference vs OrthoFinder-Phy on OB +.01989
+[-.03844, +.08603], SwissTrees -.01229 [-.06259, +.04080],
+Three -.06085 [-.07859, -.04470]. Recovery Phy on the P/R
+frontier for 99.34%, 93.42% and 0% of within-endpoint draws;
+best or tied F1 for 69.365%, 27.595% and 0%. Only 18 SwissTrees
+units. Family bootstrap estimates conditional on inputs and
+analysis, not probabilities of a universally best method.
+R670 every Phy positive added (240/2449/76/1696/676) also has
+at least one peer; 13/20 OB and 85/91 TreeFam-A false additions
+also have peer calls. Agreement alone is NOT validation. See
+spectrum for calls lost or jointly absent too.
+R671 109720 passed on the ten larger histories; 109731 final
+set diagnostics in progress. Selection unchanged.

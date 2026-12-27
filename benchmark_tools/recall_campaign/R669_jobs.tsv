@@ -1,0 +1,2 @@
+run	dataset	job	status	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R669	OrthoBench SwissTrees Three	local	0	6.0	1.47	50884	8c95e551581f29f2ef417e3effe1886426a968a90013bb0792cd5e8a53585369
