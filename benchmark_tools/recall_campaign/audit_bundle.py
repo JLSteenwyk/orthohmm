@@ -1,0 +1,74 @@
+"""Build a fixed-order, timestamp-independent ZIP for the compact evidence audit."""
+import argparse
+from hashlib import sha256
+from pathlib import Path
+import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SUBDIR = Path("benchmark_tools/recall_campaign")
+MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tables factorial_summary
+    final_scores matched_frontiers matched_overlap panel portable_audit precision_headroom report
+    screen_report sim_compare_report sim_loss_report stage_ledger wheel_check""".split()
+TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
+    R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
+    R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
+    R164_channels R166_clusters R166_changes R166_concentration R178b_controls R179_plan R179_records
+    R179_ratios R179_summary R179_paired R179_across_cpus R179_stages R222_ledger R273b_points
+    R330_scores R330_uncertainty R492_audit R493_methods R493_deltas R510_scores R511_intervals
+    R530_scores R531_attribution R560b_bounds R561_opportunity R562_check R613_archived
+    R613_archive_summary R613_attribution R644c_origins R644c_traits R645_counts R646_limits
+    R648_targets R648_inputs R649_stages R649_misses R649_sources R650_plan R653_overlap
+    R653_scores R654_contrasts R654_shared R657b_builds R658_replay R667_inventory R668_agreement
+    R668_scores R668_units R669_deltas R669_frequency R670_spectrum R670_overlaps R671_inputs
+    R671_margins R672_losses R678_units R679_envelope""".split()
+DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json"]
+
+
+def paths():
+    yield Path("benchmark_tools/results/matched_comparator_panel_final_20261219/benchmark_precision_recall_f1.tsv")
+    yield Path("manuscript/orthohmm2_nar_20261220/Table_S4.tsv")
+    for k in DOCS:
+        yield SUBDIR/k
+    for name in MODULES:
+        yield SUBDIR/(name+".py")
+    for name in TABLES:
+        yield SUBDIR/(name+".tsv")
+
+
+def files():
+    names = list(paths())
+    if len(set(names))!=len(names):
+        raise ValueError("Duplicate payload")
+    for p in sorted(names):
+        file = ROOT/p
+        if not file.is_file() or file.resolve()!=file or file.suffix not in (".py",".tsv",".json"):
+            raise ValueError(("Need regular text file",p))
+        data = file.read_bytes()
+        if any(mark in data for mark in (b"\0",b"/mnt/",b"/home/",b"/tmp/")):
+            raise ValueError(("Nonportable file",p))
+        yield p.as_posix(),data
+    yield "README.md",(ROOT/SUBDIR/"AUDIT.md").read_bytes()
+
+
+def add(archive,name,data):
+    item = zipfile.ZipInfo(name)
+    item.external_attr = 0o100644<<16
+    item.create_system = 3
+    archive.writestr(item,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+
+
+def build(dest):
+    payload = list(files())
+    manifest = "".join(f"{sha256(data).hexdigest()}  {name}\n" for name,data in payload)
+    with zipfile.ZipFile(dest,"x") as archive:
+        for name,data in payload:
+            add(archive,name,data)
+        add(archive,"SHA256SUMS",manifest.encode())
+    print(len(payload),"files + SHA256SUMS",sha256(dest.read_bytes()).hexdigest(),dest.name)
+
+
+if __name__=="__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("destination",type=Path)
+    build(p.parse_args().destination)

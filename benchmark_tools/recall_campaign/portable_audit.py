@@ -1,0 +1,198 @@
+"""Verify key reported results using only the research checkout and NumPy.
+
+No scientific input files, installed OrthoHMM, network access, or writable
+research folder are needed. This verifies compact evidence, not raw predictions.
+"""
+from math import isclose
+from statistics import median
+from unittest.mock import patch
+
+import boundary_table
+from common import HERE
+import confirmation_summary
+from endpoint_tables import keyed
+import factorial_summary
+import final_scores
+import matched_frontiers
+import matched_overlap
+from panel import rows
+import sim_compare_report
+import sim_loss_report
+import stage_ledger
+import wheel_check
+
+COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
+
+
+def require(test,detail):
+    if not test:
+        raise ValueError(detail)
+
+
+def same(a,b):
+    if str(a)==str(b):
+        return True
+    if isinstance(b,(str,int,bool)):
+        return False
+    try:
+        return isclose(float(a),float(b),rel_tol=1e-13,abs_tol=1e-13)
+    except (TypeError,ValueError):
+        return False
+
+
+def match(path,computed):
+    expected = list(rows(path))
+    require(len(expected)==len(computed)>0,("Number of rows",path.name))
+    for i,(r,c) in enumerate(zip(expected,computed,strict=True),2):
+        require(set(c)<=set(r),("Extra columns",path.name,i))
+        for key,val in r.items():
+            value = "NA" if c.get(key) is None else c[key]
+            require(same(val,value),(path.name,i,key,val,value))
+
+
+def replay(module,targets):
+    pending = {HERE/(r+".tsv") for r in targets}
+
+    def compare(path,content):
+        require(path in pending,("Unexpected report",path))
+        pending.remove(path)
+        match(path,list(content))
+
+    # Only the final TSV writer is substituted. Use the same analysis,
+    # compare each generated row to the checked-in file, write nothing.
+    with patch.object(module,"table",compare):
+        (module.main if module is confirmation_summary else module.run)()
+    require(not pending,("Skipped reports",pending))
+
+
+def rates(r):
+    tp,fp,fn = [int(float(r[k])) for k in ("tp","fp","fn")]
+    require(min(tp,fp,fn)>=0 and tp+fp and tp+fn,"Invalid counts")
+    expected = dict(precision=tp/(tp+fp),recall=tp/(tp+fn),f1=2*tp/(2*tp+fp+fn),fnr=fn/(tp+fn))
+    if "tn" in r:
+        tn = int(r["tn"])
+        require(tp+fp+tn+fn==int(r["n"]) and tn>=0,"Different synteny panel")
+        expected["fpr"] = fp/(fp+tn)
+    for k,v in expected.items():
+        require(same(r[k],v),("Wrong rate",k,r[k],v))
+
+
+def transfer():
+    data = keyed(rows(HERE/"R158_scores.tsv"),"mode","arm")
+    contrasts = keyed(rows(HERE/"R158_paired.tsv"),"mode")
+    require(len(data)==4 and len(contrasts)==2,"Missing yeast scores")
+    for mode in ("seq","phy"):
+        base,new = (data[mode,k] for k in ("control","recovery"))
+        rates(base)
+        rates(new)
+        pair = contrasts[mode,]
+        for k in ("precision","recall","f1"):
+            require(same(pair["d_"+k],float(new[k])-float(base[k])),("Wrong yeast delta",mode,k))
+        for k,lost in (("tp","lost_tp"),("fp","removed_fp")):
+            kept = int(pair["retained_"+k])
+            require(kept+int(pair[lost])==float(base[k]) and kept+int(pair["added_"+k])==float(new[k]),
+                    ("Wrong yeast overlap",mode,k))
+    cols = ("dataset","mode","endpoint","subset")
+    frames = keyed(rows(HERE/"R510_scores.tsv"),*cols,"arm","scope")
+    tests = keyed(rows(HERE/"R511_intervals.tsv"),*cols,"against","metric")
+    require(len(frames)==216 and len(tests)==180,"Incomplete external contrasts")
+    for key,r in frames.items():
+        if key[-1]=="pooled":
+            rates(r)
+    for key,r in tests.items():
+        ref,metric = key[-2:]
+        a,b = [float(frames[key[:-2]+(arm,"pooled")][metric]) for arm in (ref,"recovery")]
+        for k,v in (("reference",a),("recovery",b),("delta",b-a)):
+            require(same(r[k],v),("Different synteny contrast",key,k))
+
+
+def timing_plan():
+    records = list(rows(HERE/"R179_records.tsv"))
+    prior = list(rows(HERE/"R178b_controls.tsv"))
+    plan = list(rows(HERE/"R179_plan.tsv"))
+    require(len(records)==len(prior)==len(plan)==36 and
+            len({r["job"] for r in records+prior})==72,"Expected distinct 36 + 36 timings")
+    for r,p in zip(records,plan,strict=True):
+        require((p["cores"],p["memory_gib"])==("32","128")
+                and all(r[k]==p[k] for k in ("run","block","position","size","mode","arm","freeze")),
+                ("Unplanned timing",r["job"]))
+    require(all(float(a["launch_time"])<float(b["launch_time"]) for a,b in zip(records,records[1:])),
+            "Wrong launch order")
+    links = keyed(rows(HERE/"R179_across_cpus.tsv"),"timing_job")
+    require(len(links)==6,"Missing CPU check")
+    for r in records:
+        if r["size"]=="12" and r["arm"]=="candidate":
+            check = links.pop((r["job"],))
+            require(check["timing_receipt"]==r["receipt"] and check["matched"]=="True","Wrong CPU link")
+    require(not links,"Surplus CPU checks")
+    return records,prior
+
+
+def variability(values,reported):
+    require(len(values)==int(reported["n"])==3,"Not triplicate")
+    m = median(values)
+    for k,v in (("median",m),("minimum",min(values)),("maximum",max(values)),
+                ("mad",median(abs(x-m) for x in values))):
+        require(same(reported[k],v),("Bad timing statistic",k,reported[k],v))
+
+
+def timings():
+    records,prior = timing_plan()
+    fresh = keyed(records,"block","size","mode","arm")
+    old = keyed(prior,"block","size","method")
+    detail = keyed(rows(HERE/"R179_paired.tsv"),"block","size","mode","metric")
+    aggregate = keyed(rows(HERE/"R179_ratios.tsv"),"size","mode","metric")
+    archived = keyed(rows(HERE/"R613_archived.tsv"),"block","size","mode","comparator_mode","metric")
+    historical = keyed(rows(HERE/"R613_archive_summary.tsv"),"size","mode","comparator_mode","metric")
+    for size in ("4","8","12"):
+        for mode in ("seq","phy"):
+            for k in COSTS:
+                group = []
+                for block in "ABC":
+                    x,y = (fresh[block,size,mode,arm] for arm in ("control","candidate"))
+                    row = detail.pop((block,size,mode,k))
+                    ratio = float(y[k])/float(x[k])
+                    require((x["job"],y["job"])==(row["control"],row["recovery"])
+                        and abs(int(x["position"])-int(y["position"]))==1
+                        and all(x[key]==y[key] for key in ("search_data","edges","genes","tree"))
+                        and same(row["recovery_over_control"],ratio),("Wrong pair",block,size,mode,k))
+                    group.append(ratio)
+                summary = aggregate.pop((size,mode,k))
+                variability(group,summary)
+                require(int(summary["over_10pct"])==sum(x>1.10 for x in group)
+                        and str(median(group)>1.10)==summary["median_over_10pct"],"Wrong overhead count")
+                for method in ("seq","phy"):
+                    ratios = []
+                    for b in ("1","2","3"):
+                        x,y = old[b,size,"new-"+mode],old[b,size,"of-"+method]
+                        r = archived.pop((b,size,mode,method,k))
+                        ratio = float(y[k])/float(x[k])
+                        require((x["job"],y["job"])==(r["e5c_job"],r["of_job"])
+                                and same(r["of_over_e5c"],ratio),"Bad historical contrast")
+                        ratios.append(ratio)
+                    variability(ratios,historical.pop((size,mode,method,k)))
+    require(not (detail or aggregate or archived or historical),"Unexpected timings")
+
+
+def run():
+    final_scores.run()
+    for module,targets in (
+        (stage_ledger,("R649_stages","R649_misses","R649_sources")),
+        (factorial_summary,("R531_attribution",)),
+        (boundary_table,("R679_envelope",)),
+        (confirmation_summary,("R166_clusters","R166_changes","R166_concentration")),
+        (sim_compare_report,("R654_contrasts","R654_shared")),
+        (sim_loss_report,("R672_losses",)),
+        (matched_frontiers,("R669_frequency","R669_deltas")),
+        (matched_overlap,("R670_spectrum","R670_overlaps")),
+    ):
+        replay(module,targets)
+        print("Verified",", ".join(targets))
+    transfer()
+    timings()
+    require(wheel_check.run()==24,"Missing wheel runs")
+    print("Verified YGOB and synteny point estimates, 72 timings in two panels and 24 wheel receipts.")
+
+
+if __name__=="__main__":
+    run()

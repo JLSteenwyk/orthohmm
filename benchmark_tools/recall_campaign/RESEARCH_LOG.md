@@ -10763,3 +10763,53 @@ afterok chains, 109777/109780 and 109783..795, 4 physical CPUs
 10 GiB allocated per 7 cases. First base search 29,790 candidates
 and 4,416 hits in both modes; R675b first Seq 251,826 candidates
 and 4,416 hits. Cost inferences limited to within-panel diagnostics.
+
+### 05:04 UTC R677 verification and R678..680 compact replay
+
+R674b/5b first shards complete, R676 and later shards active.
+R677 109801 afterok both tails. Cross-check numerical evidence
+and sets from raw outputs, candidate counts and nested scores.
+Report all attempts and paired complete cases, preserving failures.
+Extra direct nominations not in the true set can include genuine
+homologs; they are not necessarily false ortholog calls.
+
+R678 regenerate R562-compatible contingency rows by scoring unit,
+including weight divisors and macro priors. No family labels or
+raw predictions. Include independent pre-refinement and R543
+calibrated-network joins by iterated bipartite reachability. Require
+exact recovery of R560b and R562 scores within 1e-13. R679
+reconstruct bounds and thresholds from the counts alone; include
+the numerical cost of crossing a fixed family boundary in the
+pooled endpoints where it is identifiable. R680 verify the
+central summaries and times with no raw paths, using only tracked
+records, including a fresh export without the application tree.
+Predictions and scientific decisions unchanged. <50 MiB new
+research data with >345 GiB available.
+
+### 05:13 UTC. Portable evidence R678..680
+
+109810..109812 independent bipartite re-check passed. All 91 units,
+80 scenarios and 16 aggregate summaries reproduced to 1e-13 from
+compact counts. R680 two identical ZIPs (Python 3.10.13, NumPy
+2.2.6, 103 files + SHA256SUMS, SHA256
+4034d919b6bab3dd96c31afb36ba114901fe6721f677a4efb5a4d4b50ce7ddb4).
+Extracted into a new folder, removed PYTHONPATH, pointed OH_ARCHIVE
+to a nonexistent path, Python -B. No input directory or application
+required. This is derived-table arithmetic, NOT replay of scientific
+predictions. Includes the current BEST_CONFIG, so regenerate once
+deployment and publication reporting are finalized. 1047 campaign
+tests passed with R138, 4 warnings. R677 readback 42 observations
+on first development shard, 42 pairwise contrasts (3 arms).
+Keep launch 109801 after the last shards.
+
+### R681..682. Reproducibility crosswalk
+
+Audit first-parent Git history through the next recording commit:
+the research column denotes the development base plus working
+scripts, not necessarily a checkout of the committed script. Link
+every registered experiment at a fixed snapshot to its original
+entry, most recent edit, actual code introduction, output table
+versions and any changes. Keep provenance and absent conditional
+experiments explicit. Do not infer what exact source bytes ran
+from a later tree. Prefer raw job receipt hashes wherever available.
+Check both source and application histories. No new inference.
