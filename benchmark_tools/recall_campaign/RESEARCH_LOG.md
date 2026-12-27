@@ -13610,3 +13610,14 @@ it started. R922 111358 uses copy_frozen.setup and the original
 control and transfer file identities. Verified in the actual
 worker environment before launch. 28 focused tests passed. No
 change to the scoring or event rules.
+
+R925 protocol 73bc19c4 fixed before R922 and R914. R927 111364:
+one-guide candidate substitution on 16 exposed histories; 1 physical
+core 10 GiB 2h. R926 requires R922 data first. The QfO package,
+tree-inventory and constants preflight passed. Fifty focused tests
+passed including 240 random routing problems and strict endpoint
+gates. The prescreen must not lose an eligible block; skip neither
+rooting checks nor accounting of the 507 raw trees available only
+in the research archive. No deployment decisions from projections.
+R814 secondary_search 609.67s; 24,178 raw trees loaded; reconciliation
+in progress. 226+ GiB available. R541D active.

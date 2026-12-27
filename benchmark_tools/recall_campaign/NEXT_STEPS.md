@@ -92,3 +92,8 @@ Next available experiment ID R925. Earlier queue history in the
 research log and git commits. No automatic promotion from checks.
 
 R925 locked before R922 and R914: SINGLE_GUIDE_COST.md. R926 after R922; R927 all addressed 50/51 histories. R928 summaries. Next R929.
+
+R927 111364 submitted. Collect audit scores work all. R926
+guide_qfo.py R926-qfo 1p 24 GiB 2h frozen01 after collecting R922.
+Collect audit scores units work qfo then R928 guide_summary.run.
+No change to R138 while any secondary analysis is in progress.

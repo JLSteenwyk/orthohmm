@@ -86,7 +86,7 @@ def metrics():
     return estimates, intervals
 
 
-def panel(estimates):
+def panel(estimates, order=ORDER, kinds=("observed","perfect_additions"), primary="block"):
     base = anchor("R138")
     r002 = anchor("R002")
     controls = {"R138":base[PHY],"historical":anchor("historical")[PHY],"R002":r002[PHY]}
@@ -97,10 +97,10 @@ def panel(estimates):
         if int(ref["species"])>=50 or values(ref)!=base[PHY][ep]:
             raise ValueError("Other panels not guaranteed unchanged")
     full = keyed(estimates,"rule","kind","endpoint")
-    if len(full)!=36:
+    if len(full)!=len(order)*len(kinds)*len(QFO) or primary not in order:
         raise ValueError("Incomplete rule grid")
-    for label in ORDER:
-        for kind in ("observed","perfect_additions"):
+    for label in order:
+        for kind in kinds:
             y = base[PHY].copy()
             for ep in QFO:
                 y[ep] = values(full[label,kind,ep])
@@ -114,7 +114,7 @@ def panel(estimates):
             stable = min(flags.values())>=0 and y["Three Kingdoms"][0]==1
             delta = now["mean_F1"]-chosen["mean_F1"]
             point = stable and target and now["mean_rank"]<old["mean_rank"] and delta>=.002
-            lead = label=="block" and kind=="observed"
+            lead = label==primary and kind=="observed"
             yield dict(rule=label,kind=kind,primary=int(lead),**now,**flags,delta_mean=delta,
                        delta_rank=now["mean_rank"]-chosen["mean_rank"],recall_goal=int(target),
                        no_loss=int(stable),effect=int(delta>=.002),pass_point=int(point),eligible=int(lead and point))
