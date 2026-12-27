@@ -166,7 +166,7 @@ def study(ds):
 def official():
     ref, = records("R747a_pairs")
     alt, = records("R747b_pairs")
-    if (ref["assessment"]!="R155" or alt["assessment"]!="R666" or
+    if (ref["assessment"]!="R155" or alt["assessment"]!="R666b" or
             any(ref[k]!=alt[k] for k in ("names","species"))):
         raise ValueError("Different QfO submissions")
     p = item("qfo","R222_ledger",mode="phy")
@@ -179,8 +179,9 @@ def official():
         check1 = item("qfo","R662_cells",cell=A,endpoint=ep)
         if (v["source"]!=check1["source_sha"] or v["pair_sha"]!=alt["packed"]
                 or v["cells"]!=item("qfo","R662_jobs")["sha256"] or v["submitted"]!=alt["count"]
-                or v["job"]!=item("qfo","R666_jobs")["job"]
-                or v["submitted"]!=v["retained"] or v["assessment"]!=item("qfo","R666_jobs")["sha256"]):
+                or v["job"]!=item("qfo","R666b_jobs")["job"]
+                or v["outside_roots"]!=check1["pairs_outside_final_groups"]
+                or v["submitted"]!=v["retained"] or v["assessment"]!=item("qfo","R666b_jobs")["sha256"]):
             raise ValueError("Unmatched official assessment")
         for k in M:
             check(v[k],check1[k],k)

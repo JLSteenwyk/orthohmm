@@ -125,3 +125,17 @@ Updated 2026-12-27 10:06 UTC
   and R755_origins. Explain optional dense_pairs scoring.
 - R660-QfO 109613 nearing end of trees; check R662..666. R743
   OB complete, Three active; deployment command C still active.
+- R660/R662 complete and collected. R666 failed strict assumption
+  about native pairs and root groups before submission 109704.
+  R666b after accounting for cross-root pairs: 110527; redirected
+  job 110466 R747b afterok:110527. Same R747/R748 commands but
+  use R666b_jobs for successful run. R666_jobs preserves failure.
+  Collect R663..5 after QfO. R756..759 add policy controls and
+  joint uncertainty; see log. Preserve all unfiltered pairs.
+
+- R663 collected. R756 OB and Three passed. R756a (110531)
+  failed on integer YGOB group names. Change to str(g) only for
+  YGOB, preserve empty failed destination separately and resubmit.
+  R756 QfO 110533 afterok:109702. Collect R756 policy scores then
+  R757 expansion_policy.run(), R758..759. Include in portable audit.
+  Pin the two driver revisions on respective datasets.

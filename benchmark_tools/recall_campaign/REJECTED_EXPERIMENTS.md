@@ -507,3 +507,13 @@ speed claim or a production change. R677_performance and
 R677_paired separate attempt, success and resource denominators.
 R674/R675 draft failures predated inference; R681 failed inventory
 is replaced by R681b.
+
+R666 (109704) stopped at validation before QfO submission. Input
+family membership and final root membership are not interchangeable
+in the absence of the satellite pass. R666b preserves the original
+pairs, checks both boundaries separately and uses unchanged scoring.
+Do not remove cross-root predictions from the native ablation.
+
+R756a (110531) failed at the YGOB interface: the evaluator requires
+text group names even for an internally indexed partition. This
+was unrelated to inference or membership. Do not score this attempt.

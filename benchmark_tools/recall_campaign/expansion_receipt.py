@@ -13,6 +13,7 @@ from validation_register import records
 
 ENDPOINTS = ("VGNC","SwissTrees","TreeFam-A")
 PIN = "8405c85224ef9dbf41d4baf8d72c1a2b4a1854e7f0af2d3d83f303a898b31df0"
+ORIGINAL = "R666b"
 
 
 def unpack(run,arm):
@@ -70,30 +71,31 @@ def audit(cells,stage,scores,job):
     targets = [r for r in cells if r["cell"]=="original_phy"]
     if len(targets)!=3 or {r["endpoint"] for r in targets}!=set(ENDPOINTS):
         raise ValueError("Missing original cells")
+    outside = int(targets[0]["pairs_outside_final_groups"])
     for row in targets:
         name = row["endpoint"]
         r = scores[name+" F"]
         if (row["unit"]!="native" or row["source_sha"]!=stage["freeze"]
                 or stage["total"]!=int(row["predicted_cross_species_pairs"])
-                or int(row["pairs_outside_final_groups"])!=0 or any(
+                or not 0<=outside<=stage["total"] or int(row["pairs_outside_final_groups"])!=outside or any(
                     not (0<=r[k]<=1 and isclose(float(row[k]),r[k],rel_tol=0,abs_tol=1e-14))
                     for k in ("precision","recall","f1"))):
             raise ValueError("Incompatible R662 result")
         yield dict(endpoint=name,job=job["job"],assessment=job["sha256"],
                 source=stage["freeze"],cells=stage["source"],pair_sha=stage["pair_sha"],
-                submitted=stage["total"],retained=stage["retained"],**r)
+                submitted=stage["total"],retained=stage["retained"],outside_roots=outside,**r)
 
 
 def run():
-    stage, scores, controls = unpack("R666","original")
+    stage, scores, controls = unpack(ORIGINAL,"original")
     root = REC/"results/R662-qfo"
     proof = root/"verified.json"
     if (reference()!=controls or stage["freeze"]!=digest(REC/"results/R660-qfo/verified.json")
             or stage["source"]!=digest(proof) or digest(root/"cells.tsv")!=read(proof)["files"]["cells.tsv"]):
         raise ValueError("Non-equivalent source or references")
-    job = cost(REC/"official/R666/verified.json")
+    job = cost(REC/"official"/ORIGINAL/"verified.json")
     results = list(audit(rows(root/"cells.tsv"),stage,scores,job))
-    table(HERE/"R666_jobs.tsv",[dict(run="R666",dataset="qfo",**job)])
+    table(HERE/(ORIGINAL+"_jobs.tsv"),[dict(run=ORIGINAL,dataset="qfo",**job)])
     table(HERE/"R747_native.tsv",results)
 
 

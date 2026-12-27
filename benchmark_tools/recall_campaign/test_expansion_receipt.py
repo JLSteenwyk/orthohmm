@@ -15,6 +15,10 @@ def test_original_guide_score_receipt():
                   **scores[e+" F"]) for e in ENDPOINTS]
     check = lambda v: list(audit(v,stage,scores,dict(job="1",sha256="pin")))
     assert len(check(cells))==3
+    crossing = [dict(x,pairs_outside_final_groups=4) for x in cells]
+    assert [r["outside_roots"] for r in check(crossing)]==[4]*3
+    with pytest.raises(ValueError):
+        check([dict(x,pairs_outside_final_groups=13) for x in cells])
     for change in (dict(precision=.79),dict(f1="nan"),dict(unit="membership"),
                    dict(cell="expanded_phy"),dict(predicted_cross_species_pairs=13),
                    dict(source_sha="earlier"),dict(pairs_outside_final_groups=1)):

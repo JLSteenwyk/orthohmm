@@ -67,7 +67,7 @@ def run(label):
         parent = REC/"production/R139-qfo-phy"
         raw = r["pairs"]
     elif label=="R747b-qfo":
-        run, arm = "R666","original"
+        run, arm = scorer.ORIGINAL,"original"
         parent = REC/"results/R660-qfo"
         raw = read(parent/"verified.json")["files"][NATIVE.as_posix()]
     else:

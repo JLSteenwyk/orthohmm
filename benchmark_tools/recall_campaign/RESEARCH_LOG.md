@@ -11824,3 +11824,69 @@ Do not install the research branch as OrthoHMM.
 
 R751 and R752 one job per p0..7. Use R702..707 for the original
 experimental design, not the regenerated panel as a second sample.
+
+### 10:18 UTC. Original-family evaluation: root membership is not a native pair rule
+
+R660 completed all four. R662 reproduced both control and recovery
+arms in the six-state design. Original families yielded 5,111,949
+QfO calls; 181,650 span final root groups (6,645 OB, 7,171 Three,
+8,509 YGOB). R666 109704 stopped *before submission*: the driver
+expected no such pairs. This invariant holds when the production
+satellite constraint pass filters pair calls, but does not hold
+without it. Under the overlap root rule, a duplication beneath a
+mapping conflict can split root groups even when a pair at the
+ancestor is called with medium confidence. The historical ablation
+therefore bundles multiple changes. Do not alter any native pair.
+
+R666b 110527 uses the verified input family boundary instead in
+the serialization check (independently check the number crossing
+final roots against R662). Same pair file, exact same pinned
+official_recall.py including serialize, filter, scoring and
+agreement; 5,111,949 submitted. 16 focused tests passed. Preserve
+failed R666 destination. R747b dependency corrected before start.
+Reproduce with expansion_official.py R666b. No output deletion.
+
+Before reconstructing the missing policy controls: R756..759 are
+post hoc sensitivity analyses, not a search for a preferred arm.
+R756 replay node decisions from the four raw R660/663/664/661
+reconciliation tables and verify the resulting pairs and roots
+against the delivered files. Show raw, root-only (no detachment)
+and delivered. R757 define A,B,C,D in the R665 order; a,b,c,d
+are their common root-filter counterparts. Decompose the actual
+D-A difference into a-A, half-sum family and guide contributions
+on a,b,c,d, and D-d. Report both orders including adverse effects.
+Do not infer a pure family effect from the native contrast.
+
+R758/R759 use common family counts on OB, SwissTrees, Three and
+YGOB, with the published estimator for each. No family intervals
+for pooled TreeFam-A or VGNC. Joint 100,000 paired family draws,
+PCG64 61130 per endpoint. Descriptive central 95% and Bonferroni
+percentile limits for 48 quantities per endpoint (not simultaneous
+across datasets or adaptive discovery). For precision/recall/F1:
+A-Seq, D-Join, (D-Join)-(A-Seq), Join-Seq, D-A, RP-D, RS-Seq, RP-RS,
+RP-OFPhy, RS-OFSeq, native family and guide, matched family and
+guide, a-A and D-d. Join is provisional expanded closure, RS/RP are
+the frozen opt-in arms. Existing estimates remain available. These
+uncertainties describe reference sampling, not benchmark selection.
+Do not train or change candidates, thresholds, or official metrics.
+
+### 10:23 UTC. First independent replay and species guide contrast
+
+R663 passed all four. With original-family raw trees held fixed,
+the guide swaps retain 10/10 internal nonroot clades on OB and
+14/14 on YGOB. Only 8/10 and 39/76 are shared on Three and QfO;
+measure the score effect rather than inferring it from distances.
+R756 reads one family at a time, verifies child sets and species
+overlap, enumerates the non-overlap sibling calls and bypass pairs,
+and reconstructs maximal subtrees without a nested root overlap.
+It requires all cross-root events to be uncertain, medium and mapped
+conflicts; exact sorted native calls; and, for the expanded arms,
+root refinements and agreement with the membership audit. All four
+cells passed on OB and Three with c768adb3da94cb83d974397215f47be90196c0fd2d94682584c25ebf9a81050d.
+R756a YGOB 110531 reached scoring but its group names were integers.
+Preserve failed log and empty directory. R756 QfO queued after 109702.
+Separate data collection from R757 analysis.
+Tests: 1,189 passed before R756/757; 26/26 focused including 10
+new policy tests passed. Wrapper: expansion_layers.py R756-ob;
+collect policy scores from all four, keep units.npz in scratch.
+R666b still running at Nextflow; do not yet count as validated.

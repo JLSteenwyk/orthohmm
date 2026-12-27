@@ -3,8 +3,10 @@ import shutil
 import sys
 from unittest.mock import patch
 
+import numpy as np
+
 import official_recall as official
-from common import REC,digest,read
+from common import REC,WORKING,digest,frozen,labels,read,read_groups
 import expansion_outcomes as study
 from panel import rows
 
@@ -13,13 +15,22 @@ CELLS = REC/"results/R662-qfo"
 REFERENCE = REC/"results/R660-qfo"
 
 
-def expected(records,source,count):
+def expected(records,source,count,outside=0):
     fixed = [r for r in records if r["cell"]=="original_phy"]
-    if (len(fixed)!=3 or {r["endpoint"] for r in fixed}!={"VGNC","SwissTrees","TreeFam-A"}
-            or any(r["unit"]!="native" or r["source_sha"]!=source or int(r["pairs_outside_final_groups"])!=0
+    if (not 0<=outside<=count or len(fixed)!=3 or {r["endpoint"] for r in fixed}!={"VGNC","SwissTrees","TreeFam-A"}
+            or any(r["unit"]!="native" or r["source_sha"]!=source or int(r["pairs_outside_final_groups"])!=outside
                    or int(r["predicted_cross_species_pairs"])!=count for r in fixed)):
         raise ValueError("Unexpected input source or unit")
     return {r["endpoint"]:r for r in fixed}
+
+
+def check_calls(seed,roots,calls):
+    # No satellite constraints in this arm. Pair events are local to the
+    # input family, but may cross root groups split by a nested duplication.
+    a,b = np.divmod(calls,len(seed))
+    if len(roots)!=len(seed) or np.any(seed[a]!=seed[b]):
+        raise ValueError("Crosses input family")
+    return int(np.count_nonzero(roots[a]!=roots[b]))
 
 
 def projection(mode,arm,sha):
@@ -35,8 +46,15 @@ def projection(mode,arm,sha):
     groups,pairs,evidence = study.read_phy(d,"R660","original",study.phy.__file__)
     if evidence!=sha:
         raise ValueError("Wrong membership source")
-    estimates = expected(rows(CELLS/"cells.tsv"),evidence,len(pairs))
-    return d,groups,pairs,estimates,digest(rc)
+    path = frozen("qfo","seq")/"out"/WORKING/study.src.CLUSTERS
+    if digest(path)!=study.phy.spec("qfo")["seed_sha"]:
+        raise ValueError("Changed input families")
+    seeds = labels(read_groups(path,d.ids),d.n)
+    outside = check_calls(seeds,groups,pairs)
+    estimates = expected(rows(CELLS/"cells.tsv"),evidence,len(pairs),outside)
+    print("native pairs outside root groups",outside,flush=True)
+    # The serializer checks co-membership, never converts to group closure.
+    return d,seeds,pairs,estimates,digest(rc)
 
 
 def run(name):
