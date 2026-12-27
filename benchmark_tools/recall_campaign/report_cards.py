@@ -123,6 +123,23 @@ def coverage():
     return md(["Configuration","Submitted","Proteins (%)","GO","GO n","EC","EC n","FAS","FAS n"],out)
 
 
+def lengths():
+    cells = keyed(records("R738_contrasts",stratum="length_ratio_lt0.5"),"endpoint","unit")
+    limits = keyed(records("R740_limits",axis="unequal",rule="all_missed"),"endpoint")
+    data = []
+    for e in ENDPOINTS:
+        a = cells[e,"raw"]
+        b = cells.get((e,"label"))
+        c = cells[e,"species"]
+        z = limits[e,]
+        check(a["a_n"],z["n"],"positive count")
+        data.append([e,f"{int(z['n']):,}",*[pct(a[k]) for k in ("a_control","a_recovery","a_peer",
+                     "b_recovery")],pp(b["recovery_gap"]) if b else "NA",pp(c["recovery_gap"]),
+                     f"{int(z['added']):,}",pp(z["delta_f1"])])
+    return md(["Endpoint","Unequal n","Control","Recovery","OF-Phy","Recovery similar","Label gap (pp)",
+               "Taxon gap (pp)","All missing","F1 limit gain (pp)"],data)
+
+
 def gaps():
     data = keyed(records("R730_paths"), "endpoint","scope")
     result = []
@@ -165,7 +182,7 @@ def cost():
 
 
 CARDS = dict(funnel=funnel, principal=principal, methods=methods, limitations=limitations,
-             transfer=transfer, functions=functions, coverage=coverage, cost=cost, gaps=gaps)
+             transfer=transfer, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)
 
 
 def render(name):

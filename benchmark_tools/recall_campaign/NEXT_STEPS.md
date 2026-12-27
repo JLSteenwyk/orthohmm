@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 08:45 UTC
+Updated 2026-12-27 09:06 UTC
 
 - Science locked. R138 967f2b39 (R134-supported) opt-in only.
   Do not tune on R137, R149..152, R158, R466/487, R510 or later
@@ -91,3 +91,7 @@ Updated 2026-12-27 08:45 UTC
   in R735_coverage, not population column for FAS. Zero changes on
   shared scored pairs in R735_overlap. R736 isolated export passed
   with 200 payload files, 9 checked tables. No publication edits yet.
+- R737..741 complete. Unweighted cross-species retention by
+  length/traits vs within-label, within-taxon summaries (R738)
+  are distinct from official scores (R740 limits only). R741
+  isolated 216 files / 10 report tables checked. No new tuning.

@@ -4,8 +4,11 @@ No scientific input files, installed OrthoHMM, network access, or writable
 research folder are needed. This verifies compact evidence, not raw predictions.
 """
 from math import isclose
+from pathlib import Path
 from statistics import median
 from unittest.mock import patch
+
+import numpy as np
 
 import boundary_table
 from common import HERE, read
@@ -32,6 +35,8 @@ import report_cards
 import recall_points
 import reference_influence
 import function_summary
+import risk_balance
+import length_budget
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -284,6 +289,55 @@ def examples():
             "Unverified gene tree illustration")
 
 
+def lengths():
+    lookup = validation_register.records
+    for ds in ("ob","three","qfo"):
+        inputs = keyed(lookup("R696_inputs",dataset=ds),"filename")
+        tips = keyed(lookup("R737_tips",dataset=ds),"proteome")
+        files = keyed(lookup("R739_lengths",dataset=ds),"filename")
+        require(inputs.keys()==files.keys() and {Path(k).stem for (k,) in files}=={k for k, in tips},
+                "Different FASTA inventory")
+        genes = sum(int(r["genes"]) for r in files.values())
+        require({genes}=={int(r["genes"]) for r in lookup("R696_products",dataset=ds)},"Protein census")
+        for (name,),row in files.items():
+            require(int(row["residues"])>=int(row["genes"])>0 and
+                    row["flagged"]==tips[Path(name).stem,]["flagged"],"Changed header counts")
+    # R304 is an older development perturbation. Keep abstentions and
+    # reproduce the paired resampling among completed seeds, not proteins.
+    rng = np.random.default_rng(61125)
+    draws = {n:rng.integers(n,size=(20000,n)) for n in range(2,11)}
+    for mode in ("phy","seq"):
+        cases = keyed(lookup("R304_scores",scope="affected",mode=mode,arm="recovery"),
+                      "condition","seed","context")
+        for condition in ("baseline","divergent"):
+            values = []
+            for seed in range(20261101,20261111):
+                a,b = [cases[condition,str(seed),key] for key in ("clean","censored")]
+                require(a["positives"]==b["positives"],"Censoring changed truth")
+                for v in (a,b):
+                    if v["status"]=="complete":
+                        require(same(v["recall"],int(v["tp"])/int(v["positives"])),"Changed recall")
+                    else:
+                        require(v["status"]=="no_connected_markers" and v["recall"]=="NA",
+                                "Changed abstention")
+                if a["status"]==b["status"]=="complete":
+                    values.append(float(b["recall"])-float(a["recall"]))
+            ref, = lookup("R304_intervals",mode=mode,condition=condition,metric="recall",
+                          scope="affected",contrast="recovery_penalty")
+            d = np.asarray(values)
+            low,high = np.quantile(d[draws[len(d)]].mean(axis=1),[.025,.975])
+            for field,x in dict(attempted=10,complete=len(d),mean=d.mean(),lo=low,hi=high).items():
+                validation_register.check(ref[field],x,field)
+        for v in lookup("R310_space",mode=mode,policy="length_only"):
+            ref, = lookup("R492_audit",mode=mode,arm="recovery",endpoint=v["endpoint"])
+            # The raw FN includes within-species positives even when the
+            # QfO submission cannot contain such pairs.
+            require(int(ref["fn"])==int(v["available"])+int(v["unrecovered"])
+                    and int(ref["eligible_positives"])-int(ref["tp"])==int(v["eligible"]),
+                    "Length opportunities")
+            validation_register.check(float(v["max_f1"])-float(ref["f1"]),v["max_gain"],"length gain")
+
+
 def run():
     final_scores.run()
     for module,targets in (
@@ -306,11 +360,14 @@ def run():
         (recall_points,("R730_paths",)),
         (reference_influence,("R733_omissions",)),
         (function_summary,("R735_coverage","R735_overlap")),
+        (risk_balance,("R738_contrasts",)),
+        (length_budget,("R740_limits","R740_evidence","R740_averages")),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))
     transfer()
     examples()
+    lengths()
     timings()
     simulations()
     print("Verified two 80-case regenerations, 480 readbacks and eight stock installation runs.")

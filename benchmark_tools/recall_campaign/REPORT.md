@@ -98,6 +98,65 @@ the latest available evidence, not a proof of causation.
   particular evolutionary events. See [R162](R162_strata.tsv)
   and [R644c](R644c_traits.tsv).
 
+### Why length matters
+
+For descriptive comparisons only, keep cross-species positive
+pairs. Unequal means a shorter-to-longer protein length ratio below
+0.5; similar means at least 0.8. The first four rates are unweighted
+percentages of pairs retained. The next two columns compare recovery
+Phy on unequal minus similar pairs, averaging differences within
+reference labels or within unordered species pairs separately. Each
+unit must contribute observations on both sides and receives equal
+weight. TreeFam-A lacks a usable family breakdown. VGNC units are
+nomenclature labels. The last column is an optimistic change in
+**official** F1 assuming all missed unequal positives could be added
+with no extra false positives or lost calls.
+
+<!-- lengths -->
+| Endpoint | Unequal n | Control | Recovery | OF-Phy | Recovery similar | Label gap (pp) | Taxon gap (pp) | All missing | F1 limit gain (pp) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| OrthoBench | 6,888 | 10.73 | 10.80 | 60.83 | 77.72 | -54.08 | -65.98 | 6,144 | +7.23 |
+| VGNC | 309 | 58.25 | 59.22 | 82.85 | 93.77 | -37.17 | -29.61 | 126 | +0.28 |
+| SwissTrees | 241 | 15.35 | 15.35 | 34.44 | 85.00 | -67.51 | -55.63 | 204 | +4.31 |
+| TreeFam-A | 2,871 | 5.29 | 5.75 | 20.31 | 57.52 | NA | -53.76 | 2,706 | +5.34 |
+| Three Kingdoms | 147 | 27.21 | 32.65 | 78.91 | 90.47 | -44.67 | -50.20 | 99 | +0.77 |
+<!-- /lengths -->
+
+The difference persisted within 50 OrthoBench families, 11 SwissTrees,
+30 Three Kingdoms families and 113 VGNC labels. Composition mattered
+more for other contrasts. On OrthoBench, pooled retention was 8.71 pp
+higher on the most distant than on the closest pairs; the mean
+difference within the 66 families spanning these groups was -15.53 pp.
+These are different estimands. Comparisons with no overlapping units
+are missing, not zero. [R737](R737_design.tsv) records cutpoints;
+[R738](R738_contrasts.tsv) reports every contrast, including empty
+ones. Tip isolation and relative terminal path lengths are proxies,
+not known sampling probabilities or evolutionary rates.
+
+Of 6,144 missed unequal OrthoBench pairs, 3,246 were connected
+by the initial graph but remained separate in clustering. For
+TreeFam-A the count was 1,994 of 2,706. Even adding **every**
+missing unequal positive also found by OrthoFinder-Phy, with no
+new errors, gives 83.77% mean F1. Without that restriction the
+upper limit is 86.00%. These label-based additions need not be
+compatible with any partition. In a different calculation, only
+564 misses had evidence between taxonomically disjoint surviving
+groups that met the leader margin but not the Phy length criterion
+(0.75). Even perfect use of those cases would add at most 0.49 pp
+to the mean. A general limit on length-based methods does not
+follow. See [R740](R740_limits.tsv), [origins](R740_evidence.tsv),
+[means](R740_averages.tsv) and [R310](R310_space.tsv).
+
+Only 22 QfO inputs had an explicit fragment tag and none participated
+in a positive pair. The length deficit does not diagnose fragmented
+genes. In an earlier [development perturbation](R304_intervals.tsv),
+retaining only half of each selected sequence (about one quarter
+of proteins per taxon) lowered recovery Phy recall on affected pairs
+by 0.82 pp in the baseline condition (10/10 completed comparisons)
+and by 20.99 pp under divergence (9/10). The latter missing history
+lacked connected markers in both versions. This perturbation tests
+sensitivity, not the frequency of truncation in real proteomes.
+
 ## How recovery works
 
 The first HMM search and primary graph are unchanged. For each

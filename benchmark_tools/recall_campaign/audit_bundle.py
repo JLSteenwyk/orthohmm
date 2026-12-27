@@ -12,7 +12,7 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     screen_report sim_compare_report sim_loss_report specimen_links standalone_check
     stage_ledger tier_report wheel_check stage_costs campaign_drift reserve_panel simulate_check
     synthetic_pairs validation_register precision_balance functional_balance report_cards recall_points
-    reference_influence function_summary""".split()
+    reference_influence function_summary risk_balance length_budget""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -36,7 +36,10 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R719_contrasts R720a_moves R720b_balance R721_functional R162_strata
     R723b_inventory R724_inventory R725_cases R726_replay R729_labels R730_paths
     R180_comparisons R180_concentration R732_roster R732_examples R732_events R733_omissions
-    R734_species R734_scores R735_coverage R735_overlap""".split()
+    R734_species R734_scores R735_coverage R735_overlap TRACE_strata
+    R737_matched R737_tips R737_census R737_design R738_contrasts R739_lengths
+    R739_cells R740_limits R740_evidence R740_averages
+    R304_scores R304_intervals R310_space""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md

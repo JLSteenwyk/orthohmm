@@ -1,0 +1,41 @@
+endpoint	scope	both	oh_only	of_only	neither	n	control	recovery	peer	missed
+OrthoBench	control_hit	536	203	0	0	739	739	739	536	0
+OrthoBench	ineligible	0	0	0	0	0	0	0	0	0
+OrthoBench	candidate	0	0	67	85	152	0	0	67	152
+OrthoBench	earlier_partition	0	0	0	0	0	0	0	0	0
+OrthoBench	connected	1	0	2386	860	3247	0	1	2387	3246
+OrthoBench	significant	0	0	56	64	120	0	0	56	120
+OrthoBench	unscored_passing	0	4	639	243	886	0	4	639	882
+OrthoBench	weak	0	0	505	1239	1744	0	0	505	1744
+VGNC	control_hit	167	13	0	0	180	180	180	167	0
+VGNC	ineligible	0	0	0	0	0	0	0	0	0
+VGNC	candidate	0	3	11	4	18	0	3	11	15
+VGNC	earlier_partition	0	0	8	3	11	0	0	8	11
+VGNC	connected	0	0	49	25	74	0	0	49	74
+VGNC	significant	0	0	8	2	10	0	0	8	10
+VGNC	unscored_passing	0	0	11	0	11	0	0	11	11
+VGNC	weak	0	0	2	3	5	0	0	2	5
+SwissTrees	control_hit	10	27	0	0	37	37	37	10	0
+SwissTrees	ineligible	0	0	0	0	0	0	0	0	0
+SwissTrees	candidate	0	0	0	3	3	0	0	0	3
+SwissTrees	earlier_partition	0	0	1	0	1	0	0	1	1
+SwissTrees	connected	0	0	72	36	108	0	0	72	108
+SwissTrees	significant	0	0	0	2	2	0	0	0	2
+SwissTrees	unscored_passing	0	0	0	8	8	0	0	0	8
+SwissTrees	weak	0	0	0	82	82	0	0	0	82
+TreeFam-A	control_hit	141	11	0	0	152	152	152	141	0
+TreeFam-A	ineligible	0	0	0	0	0	0	0	0	0
+TreeFam-A	candidate	1	4	22	19	46	0	5	23	41
+TreeFam-A	earlier_partition	0	0	40	30	70	0	0	40	70
+TreeFam-A	connected	8	0	342	1652	2002	0	8	350	1994
+TreeFam-A	significant	0	0	0	0	0	0	0	0	0
+TreeFam-A	unscored_passing	0	0	21	5	26	0	0	21	26
+TreeFam-A	weak	0	0	8	567	575	0	0	8	575
+Three Kingdoms	control_hit	38	2	0	0	40	40	40	38	0
+Three Kingdoms	ineligible	0	0	0	0	0	0	0	0	0
+Three Kingdoms	candidate	0	0	0	0	0	0	0	0	0
+Three Kingdoms	earlier_partition	0	0	0	0	0	0	0	0	0
+Three Kingdoms	connected	8	0	9	14	31	0	8	17	23
+Three Kingdoms	significant	0	0	16	0	16	0	0	16	16
+Three Kingdoms	unscored_passing	0	0	24	6	30	0	0	24	30
+Three Kingdoms	weak	0	0	21	9	30	0	0	21	30

@@ -69,6 +69,23 @@ Look in `benchmark_tools/recall_campaign/`:
   raw function scores, not the portable export. Its binding field
   distinguishes execution receipts from later checksums and
   retrospective file readback.
+- **Which positive pairs are difficult?** R737_census reports
+  all and cross-species observations; the matched table adds
+  counts across units with the same (a_n,b_n) denominators per
+  unit. R738_contrasts compares a = stratum with b = reference.
+  "raw" pools cross-species positives; the two matched rows
+  separately average within labels and species pairs. In these rows
+  a_n and b_n are the TOTAL observations contributing to that
+  contrast; a_only and b_only count unmatched units, not pairs.
+  The gain is recovery minus control and vs_peer refers to
+  OrthoFinder-Phy. All gaps are a minus b on the fraction scale.
+  Control graph strata are not independent traits. R739 checks
+  sequence lengths, and R740 calculates optimistic F1 limits for
+  adding selected cross-species positives without introducing
+  errors, not a new method. The compact audit also checks the
+  R304 simulated truncation contrasts and R310 leader opportunity
+  calculations. R310 unrecovered includes all remaining FN, not
+  just eligible ones.
 - **Which alternatives?** R645 lists the source screens and
   objective envelopes; R646 distinguishes post-selection exploratory
   projections from a production choice. The source screens in the

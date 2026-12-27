@@ -1,0 +1,265 @@
+dataset	endpoint	stratum	scope	n	control	recovery	peer	added	lost	oh_only	of_only
+ob	OrthoBench	all	all	39242	22160	22400	29993	240	0	2022	9615
+ob	OrthoBench	all	cross	35107	20010	20250	27085	240	0	1774	8609
+ob	OrthoBench	short_min_lt150	all	10151	3994	3994	7677	0	0	467	4150
+ob	OrthoBench	short_min_lt150	cross	9052	3540	3540	6853	0	0	391	3704
+ob	OrthoBench	both_150_999	all	19543	12634	12832	13568	198	0	1261	1997
+ob	OrthoBench	both_150_999	cross	17469	11517	11715	12363	198	0	1120	1768
+ob	OrthoBench	long_max_ge1000	all	11088	5532	5574	9437	42	0	294	4157
+ob	OrthoBench	long_max_ge1000	cross	9951	4953	4995	8471	42	0	263	3739
+ob	OrthoBench	length_ratio_lt0.5	all	7681	823	828	4667	5	0	236	4075
+ob	OrthoBench	length_ratio_lt0.5	cross	6888	739	744	4190	5	0	207	3653
+ob	OrthoBench	length_ratio_ge0.8	all	23383	17802	17989	19968	187	0	1231	3210
+ob	OrthoBench	length_ratio_ge0.8	cross	20949	16094	16281	18047	187	0	1084	2850
+ob	OrthoBench	entropy_min_lt3.5	all	1309	163	167	510	4	0	113	456
+ob	OrthoBench	entropy_min_lt3.5	cross	1146	141	145	441	4	0	100	396
+ob	OrthoBench	entropy_min_ge3.5	all	37933	21997	22233	29483	236	0	1909	9159
+ob	OrthoBench	entropy_min_ge3.5	cross	33961	19869	20105	26644	236	0	1674	8213
+ob	OrthoBench	has_unknown	all	1271	702	712	1097	10	0	92	477
+ob	OrthoBench	has_unknown	cross	1063	557	567	912	10	0	80	425
+ob	OrthoBench	known	all	37971	21458	21688	28896	230	0	1930	9138
+ob	OrthoBench	known	cross	34044	19453	19683	26173	230	0	1694	8184
+ob	OrthoBench	far	all	12655	7410	7645	10269	235	0	566	3190
+ob	OrthoBench	far	cross	12655	7410	7645	10269	235	0	566	3190
+ob	OrthoBench	near	all	11448	5919	5919	8224	0	0	561	2866
+ob	OrthoBench	near	cross	11448	5919	5919	8224	0	0	561	2866
+ob	OrthoBench	isolation_high	all	18602	11429	11669	15230	240	0	912	4473
+ob	OrthoBench	isolation_high	cross	17133	10537	10777	14124	240	0	848	4195
+ob	OrthoBench	isolation_low	all	12033	6036	6036	8488	0	0	615	3067
+ob	OrthoBench	isolation_low	cross	9860	5043	5043	7019	0	0	481	2457
+ob	OrthoBench	excess_high	all	16605	8710	8917	12453	207	0	876	4412
+ob	OrthoBench	excess_high	cross	15638	8258	8465	11772	207	0	804	4111
+ob	OrthoBench	excess_low	all	12112	7153	7176	9208	23	0	608	2640
+ob	OrthoBench	excess_low	cross	9716	5866	5889	7551	23	0	476	2138
+ob	OrthoBench	group_ge150	all	0	0	0	0	0	0	0	0
+ob	OrthoBench	group_ge150	cross	0	0	0	0	0	0	0	0
+ob	OrthoBench	group_lt20	all	15667	4909	4966	10706	57	0	612	6352
+ob	OrthoBench	group_lt20	cross	13871	4541	4598	9644	57	0	532	5578
+ob	OrthoBench	isolate	all	3297	708	739	1687	31	0	364	1312
+ob	OrthoBench	isolate	cross	2767	602	633	1490	31	0	302	1159
+ob	OrthoBench	degree_ge3	all	31640	20208	20279	25425	71	0	1496	6642
+ob	OrthoBench	degree_ge3	cross	28520	18342	18413	23023	71	0	1328	5938
+ob	OrthoBench	seq_singleton	all	3762	587	687	2399	100	0	95	1807
+ob	OrthoBench	seq_singleton	cross	3279	547	647	2191	100	0	84	1628
+ob	OrthoBench	both_non_single	all	35480	21573	21713	27594	140	0	1927	7808
+ob	OrthoBench	both_non_single	cross	31828	19463	19603	24894	140	0	1690	6981
+ob	OrthoBench	indirect	all	23306	8093	8324	15558	231	0	914	8148
+ob	OrthoBench	indirect	cross	20731	7286	7517	14035	231	0	795	7313
+ob	OrthoBench	has_hit	all	15936	14067	14076	14435	9	0	1108	1467
+ob	OrthoBench	has_hit	cross	14376	12724	12733	13050	9	0	979	1296
+three	Three Kingdoms	all	all	7352	5685	6361	7186	676	0	59	884
+three	Three Kingdoms	all	cross	7352	5685	6361	7186	676	0	59	884
+three	Three Kingdoms	short_min_lt150	all	352	230	262	346	32	0	0	84
+three	Three Kingdoms	short_min_lt150	cross	352	230	262	346	32	0	0	84
+three	Three Kingdoms	both_150_999	all	6325	5054	5612	6181	558	0	59	628
+three	Three Kingdoms	both_150_999	cross	6325	5054	5612	6181	558	0	59	628
+three	Three Kingdoms	long_max_ge1000	all	675	401	487	659	86	0	0	172
+three	Three Kingdoms	long_max_ge1000	cross	675	401	487	659	86	0	0	172
+three	Three Kingdoms	length_ratio_lt0.5	all	147	40	48	116	8	0	2	70
+three	Three Kingdoms	length_ratio_lt0.5	cross	147	40	48	116	8	0	2	70
+three	Three Kingdoms	length_ratio_ge0.8	all	6108	5022	5526	6022	504	0	35	531
+three	Three Kingdoms	length_ratio_ge0.8	cross	6108	5022	5526	6022	504	0	35	531
+three	Three Kingdoms	entropy_min_lt3.5	all	7	7	7	7	0	0	0	0
+three	Three Kingdoms	entropy_min_lt3.5	cross	7	7	7	7	0	0	0	0
+three	Three Kingdoms	entropy_min_ge3.5	all	7345	5678	6354	7179	676	0	59	884
+three	Three Kingdoms	entropy_min_ge3.5	cross	7345	5678	6354	7179	676	0	59	884
+three	Three Kingdoms	has_unknown	all	32	30	32	32	2	0	0	0
+three	Three Kingdoms	has_unknown	cross	32	30	32	32	2	0	0	0
+three	Three Kingdoms	known	all	7320	5655	6329	7154	674	0	59	884
+three	Three Kingdoms	known	cross	7320	5655	6329	7154	674	0	59	884
+three	Three Kingdoms	far	all	2482	1825	2126	2405	301	0	34	313
+three	Three Kingdoms	far	cross	2482	1825	2126	2405	301	0	34	313
+three	Three Kingdoms	near	all	2277	1863	2017	2240	154	0	4	227
+three	Three Kingdoms	near	cross	2277	1863	2017	2240	154	0	4	227
+three	Three Kingdoms	isolation_high	all	3141	2340	2639	3058	299	0	18	437
+three	Three Kingdoms	isolation_high	cross	3141	2340	2639	3058	299	0	18	437
+three	Three Kingdoms	isolation_low	all	1828	1539	1679	1792	140	0	15	128
+three	Three Kingdoms	isolation_low	cross	1828	1539	1679	1792	140	0	15	128
+three	Three Kingdoms	excess_high	all	3455	2636	2970	3346	334	0	25	401
+three	Three Kingdoms	excess_high	cross	3455	2636	2970	3346	334	0	25	401
+three	Three Kingdoms	excess_low	all	2136	1677	1863	2101	186	0	19	257
+three	Three Kingdoms	excess_low	cross	2136	1677	1863	2101	186	0	19	257
+three	Three Kingdoms	group_ge150	all	0	0	0	0	0	0	0	0
+three	Three Kingdoms	group_ge150	cross	0	0	0	0	0	0	0	0
+three	Three Kingdoms	group_lt20	all	5083	3840	4418	4972	578	0	43	597
+three	Three Kingdoms	group_lt20	cross	5083	3840	4418	4972	578	0	43	597
+three	Three Kingdoms	isolate	all	710	29	220	652	191	0	0	432
+three	Three Kingdoms	isolate	cross	710	29	220	652	191	0	0	432
+three	Three Kingdoms	degree_ge3	all	5481	4892	5157	5400	265	0	42	285
+three	Three Kingdoms	degree_ge3	cross	5481	4892	5157	5400	265	0	42	285
+three	Three Kingdoms	seq_singleton	all	1134	196	454	1059	258	0	0	605
+three	Three Kingdoms	seq_singleton	cross	1134	196	454	1059	258	0	0	605
+three	Three Kingdoms	both_non_single	all	6218	5489	5907	6127	418	0	59	279
+three	Three Kingdoms	both_non_single	cross	6218	5489	5907	6127	418	0	59	279
+three	Three Kingdoms	indirect	all	3692	2242	2822	3559	580	0	31	768
+three	Three Kingdoms	indirect	cross	3692	2242	2822	3559	580	0	31	768
+three	Three Kingdoms	has_hit	all	3660	3443	3539	3627	96	0	28	116
+three	Three Kingdoms	has_hit	cross	3660	3443	3539	3627	96	0	28	116
+qfo	VGNC	all	all	23934	19675	22117	23519	2449	7	85	1487
+qfo	VGNC	all	cross	23932	19675	22117	23519	2449	7	85	1487
+qfo	VGNC	short_min_lt150	all	1826	1452	1527	1660	75	0	22	155
+qfo	VGNC	short_min_lt150	cross	1824	1452	1527	1660	75	0	22	155
+qfo	VGNC	both_150_999	all	19060	15434	17652	18847	2225	7	46	1241
+qfo	VGNC	both_150_999	cross	19060	15434	17652	18847	2225	7	46	1241
+qfo	VGNC	long_max_ge1000	all	3050	2791	2940	3012	149	0	19	91
+qfo	VGNC	long_max_ge1000	cross	3050	2791	2940	3012	149	0	19	91
+qfo	VGNC	length_ratio_lt0.5	all	310	180	183	256	3	0	16	89
+qfo	VGNC	length_ratio_lt0.5	cross	309	180	183	256	3	0	16	89
+qfo	VGNC	length_ratio_ge0.8	all	22318	18519	20927	22062	2415	7	56	1191
+qfo	VGNC	length_ratio_ge0.8	cross	22317	18519	20927	22062	2415	7	56	1191
+qfo	VGNC	entropy_min_lt3.5	all	123	38	93	105	55	0	9	21
+qfo	VGNC	entropy_min_lt3.5	cross	123	38	93	105	55	0	9	21
+qfo	VGNC	entropy_min_ge3.5	all	23811	19637	22024	23414	2394	7	76	1466
+qfo	VGNC	entropy_min_ge3.5	cross	23809	19637	22024	23414	2394	7	76	1466
+qfo	VGNC	has_unknown	all	112	88	98	110	10	0	1	13
+qfo	VGNC	has_unknown	cross	112	88	98	110	10	0	1	13
+qfo	VGNC	known	all	23822	19587	22019	23409	2439	7	84	1474
+qfo	VGNC	known	cross	23820	19587	22019	23409	2439	7	84	1474
+qfo	VGNC	fragment	all	0	0	0	0	0	0	0	0
+qfo	VGNC	fragment	cross	0	0	0	0	0	0	0	0
+qfo	VGNC	unflagged	all	23934	19675	22117	23519	2449	7	85	1487
+qfo	VGNC	unflagged	cross	23932	19675	22117	23519	2449	7	85	1487
+qfo	VGNC	far	all	23932	19675	22117	23519	2449	7	85	1487
+qfo	VGNC	far	cross	23932	19675	22117	23519	2449	7	85	1487
+qfo	VGNC	near	all	0	0	0	0	0	0	0	0
+qfo	VGNC	near	cross	0	0	0	0	0	0	0	0
+qfo	VGNC	isolation_high	all	23934	19675	22117	23519	2449	7	85	1487
+qfo	VGNC	isolation_high	cross	23932	19675	22117	23519	2449	7	85	1487
+qfo	VGNC	isolation_low	all	0	0	0	0	0	0	0	0
+qfo	VGNC	isolation_low	cross	0	0	0	0	0	0	0	0
+qfo	VGNC	excess_high	all	23934	19675	22117	23519	2449	7	85	1487
+qfo	VGNC	excess_high	cross	23932	19675	22117	23519	2449	7	85	1487
+qfo	VGNC	excess_low	all	0	0	0	0	0	0	0	0
+qfo	VGNC	excess_low	cross	0	0	0	0	0	0	0	0
+qfo	VGNC	group_ge150	all	3691	224	2617	3544	2395	2	17	944
+qfo	VGNC	group_ge150	cross	3691	224	2617	3544	2395	2	17	944
+qfo	VGNC	group_lt20	all	6558	6329	6372	6511	48	5	26	165
+qfo	VGNC	group_lt20	cross	6558	6329	6372	6511	48	5	26	165
+qfo	VGNC	isolate	all	67	8	17	56	11	2	1	40
+qfo	VGNC	isolate	cross	67	8	17	56	11	2	1	40
+qfo	VGNC	degree_ge3	all	23594	19504	21910	23224	2411	5	78	1392
+qfo	VGNC	degree_ge3	cross	23592	19504	21910	23224	2411	5	78	1392
+qfo	VGNC	seq_singleton	all	3687	111	2520	3536	2411	2	15	1031
+qfo	VGNC	seq_singleton	cross	3687	111	2520	3536	2411	2	15	1031
+qfo	VGNC	both_non_single	all	20247	19564	19597	19983	38	5	70	456
+qfo	VGNC	both_non_single	cross	20245	19564	19597	19983	38	5	70	456
+qfo	VGNC	indirect	all	1002	487	538	891	52	1	7	360
+qfo	VGNC	indirect	cross	1002	487	538	891	52	1	7	360
+qfo	VGNC	has_hit	all	22932	19188	21579	22628	2397	6	78	1127
+qfo	VGNC	has_hit	cross	22930	19188	21579	22628	2397	6	78	1127
+qfo	SwissTrees	all	all	4316	3262	3329	3642	76	9	156	469
+qfo	SwissTrees	all	cross	4313	3262	3329	3642	76	9	156	469
+qfo	SwissTrees	short_min_lt150	all	689	166	172	281	6	0	27	136
+qfo	SwissTrees	short_min_lt150	cross	686	166	172	281	6	0	27	136
+qfo	SwissTrees	both_150_999	all	3604	3084	3145	3349	70	9	129	333
+qfo	SwissTrees	both_150_999	cross	3604	3084	3145	3349	70	9	129	333
+qfo	SwissTrees	long_max_ge1000	all	23	12	12	12	0	0	0	0
+qfo	SwissTrees	long_max_ge1000	cross	23	12	12	12	0	0	0	0
+qfo	SwissTrees	length_ratio_lt0.5	all	244	37	37	83	0	0	27	73
+qfo	SwissTrees	length_ratio_lt0.5	cross	241	37	37	83	0	0	27	73
+qfo	SwissTrees	length_ratio_ge0.8	all	3399	2857	2889	3077	41	9	80	268
+qfo	SwissTrees	length_ratio_ge0.8	cross	3399	2857	2889	3077	41	9	80	268
+qfo	SwissTrees	entropy_min_lt3.5	all	0	0	0	0	0	0	0	0
+qfo	SwissTrees	entropy_min_lt3.5	cross	0	0	0	0	0	0	0	0
+qfo	SwissTrees	entropy_min_ge3.5	all	4316	3262	3329	3642	76	9	156	469
+qfo	SwissTrees	entropy_min_ge3.5	cross	4313	3262	3329	3642	76	9	156	469
+qfo	SwissTrees	has_unknown	all	0	0	0	0	0	0	0	0
+qfo	SwissTrees	has_unknown	cross	0	0	0	0	0	0	0	0
+qfo	SwissTrees	known	all	4316	3262	3329	3642	76	9	156	469
+qfo	SwissTrees	known	cross	4313	3262	3329	3642	76	9	156	469
+qfo	SwissTrees	fragment	all	0	0	0	0	0	0	0	0
+qfo	SwissTrees	fragment	cross	0	0	0	0	0	0	0	0
+qfo	SwissTrees	unflagged	all	4316	3262	3329	3642	76	9	156	469
+qfo	SwissTrees	unflagged	cross	4313	3262	3329	3642	76	9	156	469
+qfo	SwissTrees	far	all	1440	1052	1056	1150	4	0	30	124
+qfo	SwissTrees	far	cross	1440	1052	1056	1150	4	0	30	124
+qfo	SwissTrees	near	all	1431	1283	1274	1333	0	9	34	93
+qfo	SwissTrees	near	cross	1431	1283	1274	1333	0	9	34	93
+qfo	SwissTrees	isolation_high	all	1720	1166	1242	1345	76	0	114	217
+qfo	SwissTrees	isolation_high	cross	1719	1166	1242	1345	76	0	114	217
+qfo	SwissTrees	isolation_low	all	1358	1269	1260	1300	0	9	34	74
+qfo	SwissTrees	isolation_low	cross	1356	1269	1260	1300	0	9	34	74
+qfo	SwissTrees	excess_high	all	1590	1265	1279	1387	16	2	46	154
+qfo	SwissTrees	excess_high	cross	1589	1265	1279	1387	16	2	46	154
+qfo	SwissTrees	excess_low	all	1380	994	1022	1133	33	5	75	186
+qfo	SwissTrees	excess_low	cross	1378	994	1022	1133	33	5	75	186
+qfo	SwissTrees	Pfam_diff	all	1398	900	916	1080	25	9	65	229
+qfo	SwissTrees	Pfam_diff	cross	1396	900	916	1080	25	9	65	229
+qfo	SwissTrees	Pfam_same	all	2918	2362	2413	2562	51	0	91	240
+qfo	SwissTrees	Pfam_same	cross	2917	2362	2413	2562	51	0	91	240
+qfo	SwissTrees	multiple_Pfam	all	2205	1721	1761	1944	49	9	106	289
+qfo	SwissTrees	multiple_Pfam	cross	2203	1721	1761	1944	49	9	106	289
+qfo	SwissTrees	at_most_one_Pfam	all	2111	1541	1568	1698	27	0	50	180
+qfo	SwissTrees	at_most_one_Pfam	cross	2110	1541	1568	1698	27	0	50	180
+qfo	SwissTrees	upper_dup	all	2028	1701	1700	1760	0	1	62	122
+qfo	SwissTrees	upper_dup	cross	2025	1701	1700	1760	0	1	62	122
+qfo	SwissTrees	lower_dup	all	2288	1561	1629	1882	76	8	94	347
+qfo	SwissTrees	lower_dup	cross	2288	1561	1629	1882	76	8	94	347
+qfo	SwissTrees	group_ge150	all	402	330	330	344	0	0	0	14
+qfo	SwissTrees	group_ge150	cross	400	330	330	344	0	0	0	14
+qfo	SwissTrees	group_lt20	all	333	135	133	194	7	9	3	64
+qfo	SwissTrees	group_lt20	cross	333	135	133	194	7	9	3	64
+qfo	SwissTrees	isolate	all	351	6	32	100	27	1	21	89
+qfo	SwissTrees	isolate	cross	351	6	32	100	27	1	21	89
+qfo	SwissTrees	degree_ge3	all	3705	3154	3195	3361	49	8	133	299
+qfo	SwissTrees	degree_ge3	cross	3702	3154	3195	3361	49	8	133	299
+qfo	SwissTrees	seq_singleton	all	659	91	143	347	52	0	46	250
+qfo	SwissTrees	seq_singleton	cross	659	91	143	347	52	0	46	250
+qfo	SwissTrees	both_non_single	all	3657	3171	3186	3295	24	9	110	219
+qfo	SwissTrees	both_non_single	cross	3654	3171	3186	3295	24	9	110	219
+qfo	SwissTrees	indirect	all	1939	1019	1084	1380	65	0	83	379
+qfo	SwissTrees	indirect	cross	1936	1019	1084	1380	65	0	83	379
+qfo	SwissTrees	has_hit	all	2377	2243	2245	2262	11	9	73	90
+qfo	SwissTrees	has_hit	cross	2377	2243	2245	2262	11	9	73	90
+qfo	TreeFam-A	all	all	43542	19742	21356	30157	1696	82	756	9557
+qfo	TreeFam-A	all	cross	42950	19742	21356	30157	1696	82	756	9557
+qfo	TreeFam-A	short_min_lt150	all	2891	1258	1320	1716	77	15	99	495
+qfo	TreeFam-A	short_min_lt150	cross	2852	1258	1320	1716	77	15	99	495
+qfo	TreeFam-A	both_150_999	all	34875	16056	17477	24829	1486	65	531	7883
+qfo	TreeFam-A	both_150_999	cross	34433	16056	17477	24829	1486	65	531	7883
+qfo	TreeFam-A	long_max_ge1000	all	5804	2428	2559	3612	133	2	126	1179
+qfo	TreeFam-A	long_max_ge1000	cross	5693	2428	2559	3612	133	2	126	1179
+qfo	TreeFam-A	length_ratio_lt0.5	all	2913	152	165	583	13	0	15	433
+qfo	TreeFam-A	length_ratio_lt0.5	cross	2871	152	165	583	13	0	15	433
+qfo	TreeFam-A	length_ratio_ge0.8	all	33918	17850	19296	26163	1526	80	575	7442
+qfo	TreeFam-A	length_ratio_ge0.8	cross	33549	17850	19296	26163	1526	80	575	7442
+qfo	TreeFam-A	entropy_min_lt3.5	all	55	2	11	22	9	0	0	11
+qfo	TreeFam-A	entropy_min_lt3.5	cross	50	2	11	22	9	0	0	11
+qfo	TreeFam-A	entropy_min_ge3.5	all	43487	19740	21345	30135	1687	82	756	9546
+qfo	TreeFam-A	entropy_min_ge3.5	cross	42900	19740	21345	30135	1687	82	756	9546
+qfo	TreeFam-A	has_unknown	all	170	47	57	102	10	0	1	46
+qfo	TreeFam-A	has_unknown	cross	168	47	57	102	10	0	1	46
+qfo	TreeFam-A	known	all	43372	19695	21299	30055	1686	82	755	9511
+qfo	TreeFam-A	known	cross	42782	19695	21299	30055	1686	82	755	9511
+qfo	TreeFam-A	fragment	all	0	0	0	0	0	0	0	0
+qfo	TreeFam-A	fragment	cross	0	0	0	0	0	0	0	0
+qfo	TreeFam-A	unflagged	all	43542	19742	21356	30157	1696	82	756	9557
+qfo	TreeFam-A	unflagged	cross	42950	19742	21356	30157	1696	82	756	9557
+qfo	TreeFam-A	far	all	14557	5598	5955	9122	392	35	339	3506
+qfo	TreeFam-A	far	cross	14557	5598	5955	9122	392	35	339	3506
+qfo	TreeFam-A	near	all	13817	8090	8889	10752	824	25	143	2006
+qfo	TreeFam-A	near	cross	13817	8090	8889	10752	824	25	143	2006
+qfo	TreeFam-A	isolation_high	all	14453	5637	6045	8852	426	18	281	3088
+qfo	TreeFam-A	isolation_high	cross	14409	5637	6045	8852	426	18	281	3088
+qfo	TreeFam-A	isolation_low	all	13523	6716	7405	9924	708	19	174	2693
+qfo	TreeFam-A	isolation_low	cross	13061	6716	7405	9924	708	19	174	2693
+qfo	TreeFam-A	excess_high	all	19043	8805	9403	13719	639	41	412	4728
+qfo	TreeFam-A	excess_high	cross	18965	8805	9403	13719	639	41	412	4728
+qfo	TreeFam-A	excess_low	all	10053	5381	5992	6844	617	6	82	934
+qfo	TreeFam-A	excess_low	cross	9644	5381	5992	6844	617	6	82	934
+qfo	TreeFam-A	group_ge150	all	14096	836	2059	8003	1223	0	43	5987
+qfo	TreeFam-A	group_ge150	cross	13893	836	2059	8003	1223	0	43	5987
+qfo	TreeFam-A	group_lt20	all	1905	977	1113	1418	141	5	42	347
+qfo	TreeFam-A	group_lt20	cross	1870	977	1113	1418	141	5	42	347
+qfo	TreeFam-A	isolate	all	830	3	26	158	23	0	3	135
+qfo	TreeFam-A	isolate	cross	824	3	26	158	23	0	3	135
+qfo	TreeFam-A	degree_ge3	all	41780	19521	21069	29513	1622	74	735	9179
+qfo	TreeFam-A	degree_ge3	cross	41206	19521	21069	29513	1622	74	735	9179
+qfo	TreeFam-A	seq_singleton	all	14520	318	1610	7863	1293	1	58	6311
+qfo	TreeFam-A	seq_singleton	cross	14306	318	1610	7863	1293	1	58	6311
+qfo	TreeFam-A	both_non_single	all	29022	19424	19746	22294	403	81	698	3246
+qfo	TreeFam-A	both_non_single	cross	28644	19424	19746	22294	403	81	698	3246
+qfo	TreeFam-A	indirect	all	21535	6672	7039	11778	406	39	431	5170
+qfo	TreeFam-A	indirect	cross	21145	6672	7039	11778	406	39	431	5170
+qfo	TreeFam-A	has_hit	all	22007	13070	14317	18379	1290	43	325	4387
+qfo	TreeFam-A	has_hit	cross	21805	13070	14317	18379	1290	43	325	4387

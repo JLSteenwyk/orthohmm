@@ -1,0 +1,67 @@
+dataset	endpoint	stratum	reference	q33	q67
+ob	OrthoBench	short_min_lt150	both_150_999	NA	NA
+ob	OrthoBench	long_max_ge1000	both_150_999	NA	NA
+ob	OrthoBench	length_ratio_lt0.5	length_ratio_ge0.8	NA	NA
+ob	OrthoBench	entropy_min_lt3.5	entropy_min_ge3.5	NA	NA
+ob	OrthoBench	has_unknown	known	NA	NA
+ob	OrthoBench	far	near	0.216675091	0.516765306
+ob	OrthoBench	isolation_high	isolation_low	0.20260736499999998	0.330271165
+ob	OrthoBench	excess_high	excess_low	0.1034493235032002	0.1532857992689933
+ob	OrthoBench	group_ge150	group_lt20	NA	NA
+ob	OrthoBench	isolate	degree_ge3	NA	NA
+ob	OrthoBench	seq_singleton	both_non_single	NA	NA
+ob	OrthoBench	indirect	has_hit	NA	NA
+three	Three Kingdoms	short_min_lt150	both_150_999	NA	NA
+three	Three Kingdoms	long_max_ge1000	both_150_999	NA	NA
+three	Three Kingdoms	length_ratio_lt0.5	length_ratio_ge0.8	NA	NA
+three	Three Kingdoms	entropy_min_lt3.5	entropy_min_ge3.5	NA	NA
+three	Three Kingdoms	has_unknown	known	NA	NA
+three	Three Kingdoms	far	near	1.738841642	1.9889799769999998
+three	Three Kingdoms	isolation_high	isolation_low	1.2580696599999999	1.323482278
+three	Three Kingdoms	excess_high	excess_low	-0.08228970426015443	0.08228970426015443
+three	Three Kingdoms	group_ge150	group_lt20	NA	NA
+three	Three Kingdoms	isolate	degree_ge3	NA	NA
+three	Three Kingdoms	seq_singleton	both_non_single	NA	NA
+three	Three Kingdoms	indirect	has_hit	NA	NA
+qfo	VGNC	short_min_lt150	both_150_999	NA	NA
+qfo	VGNC	long_max_ge1000	both_150_999	NA	NA
+qfo	VGNC	length_ratio_lt0.5	length_ratio_ge0.8	NA	NA
+qfo	VGNC	entropy_min_lt3.5	entropy_min_ge3.5	NA	NA
+qfo	VGNC	has_unknown	known	NA	NA
+qfo	VGNC	fragment	unflagged	NA	NA
+qfo	VGNC	far	near	0.01043115	0.01043115
+qfo	VGNC	isolation_high	isolation_low	0.01043115	0.01043115
+qfo	VGNC	excess_high	excess_low	-0.20208637219277736	-0.20208637219277736
+qfo	VGNC	group_ge150	group_lt20	NA	NA
+qfo	VGNC	isolate	degree_ge3	NA	NA
+qfo	VGNC	seq_singleton	both_non_single	NA	NA
+qfo	VGNC	indirect	has_hit	NA	NA
+qfo	SwissTrees	short_min_lt150	both_150_999	NA	NA
+qfo	SwissTrees	long_max_ge1000	both_150_999	NA	NA
+qfo	SwissTrees	length_ratio_lt0.5	length_ratio_ge0.8	NA	NA
+qfo	SwissTrees	entropy_min_lt3.5	entropy_min_ge3.5	NA	NA
+qfo	SwissTrees	has_unknown	known	NA	NA
+qfo	SwissTrees	fragment	unflagged	NA	NA
+qfo	SwissTrees	far	near	1.268910775	2.4268187240000003
+qfo	SwissTrees	isolation_high	isolation_low	0.8042686809999999	1.245990843
+qfo	SwissTrees	excess_high	excess_low	-0.050981738349876266	0.07806221474775027
+qfo	SwissTrees	Pfam_diff	Pfam_same	NA	NA
+qfo	SwissTrees	multiple_Pfam	at_most_one_Pfam	NA	NA
+qfo	SwissTrees	upper_dup	lower_dup	NA	NA
+qfo	SwissTrees	group_ge150	group_lt20	NA	NA
+qfo	SwissTrees	isolate	degree_ge3	NA	NA
+qfo	SwissTrees	seq_singleton	both_non_single	NA	NA
+qfo	SwissTrees	indirect	has_hit	NA	NA
+qfo	TreeFam-A	short_min_lt150	both_150_999	NA	NA
+qfo	TreeFam-A	long_max_ge1000	both_150_999	NA	NA
+qfo	TreeFam-A	length_ratio_lt0.5	length_ratio_ge0.8	NA	NA
+qfo	TreeFam-A	entropy_min_lt3.5	entropy_min_ge3.5	NA	NA
+qfo	TreeFam-A	has_unknown	known	NA	NA
+qfo	TreeFam-A	fragment	unflagged	NA	NA
+qfo	TreeFam-A	far	near	1.906075253	2.552383871
+qfo	TreeFam-A	isolation_high	isolation_low	1.172846237	1.6412453120000001
+qfo	TreeFam-A	excess_high	excess_low	-0.04255033560720719	0.0680624300769747
+qfo	TreeFam-A	group_ge150	group_lt20	NA	NA
+qfo	TreeFam-A	isolate	degree_ge3	NA	NA
+qfo	TreeFam-A	seq_singleton	both_non_single	NA	NA
+qfo	TreeFam-A	indirect	has_hit	NA	NA

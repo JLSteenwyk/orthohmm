@@ -11486,3 +11486,114 @@ One 20 GiB Slurm scorer; <0.1 GiB new data on 312 GiB free.
 R732..736 research suite against frozen01: 1,140 passed, four warnings.
 R541C and R660 still running, broad studies continuing. No production
 changes. Filesystem 312 GiB free.
+
+### 08:47 UTC. R737..739 matched descriptive analyses (post-selection)
+
+Do the unadjusted protein contrasts in TRACE_strata and R162
+persist *within* a reference label or the same unordered species
+pair? Association only. No refitting, confidence intervals, testing
+or rank changes. R737 read the R729 native Phy panel against
+R005, plus R003 lengths and composition. Retain all raw positives
+for reconciliation, including within-species, and separately
+analyze only cross-species positives on every endpoint (not the
+official metric). Use the existing thresholds in R006 and R162,
+and the following specified contrasts. Focus on length imbalance
+and missing primary direct evidence (particularly TreeFam-A and
+Three); show all contrasts regardless of direction.
+
+- At least one length <150 or >=1000 vs both 150..999 (separate
+  comparisons); shorter/longer <0.5 vs >=0.8; at least one low
+  entropy (<3.5 bits) vs neither, unknown residues vs none; QfO
+  UniProt "(Fragment)" or "(Fragments)" in at least one input
+  description vs neither (unflagged does not imply complete).
+- Species path length upper vs lower thirds as in R006. Additional
+  proxies: max of the two nearest-other-tip distances (sampling
+  isolation), max of two terminal relative excesses (tip branch
+  minus mean parent-to-sister-tip path divided by their sum).
+  Upper vs lower thirds among cross-species positives, same
+  strict lower bound and inclusive upper group as R006. Empty
+  groups reported. Not dates, known rates or random sampling.
+- SwissTrees differing ordered Pfam annotations, multiple entries,
+  upper reference duplication stratum vs their complements.
+  Large vs small pre-refinement families (>=150 vs <20); either
+  member with no incident primary edge vs minimum degree >=3;
+  either Seq singleton vs neither; no direct significant HMM hit
+  vs a hit. These last four properties use the control pipeline,
+  not independent biological features.
+- R738 compare positive retention of control, recovery and
+  OrthoFinder-Phy in each group. Also contrast within labels
+  (no family adjustment in pooled TreeFam-A; VGNC nomenclature
+  labels are NOT independent families) and within unordered
+  taxon pairs, separately. Equal weight to each unit represented
+  on both sides. Report denominators, lost and gained positives
+  and unmatched groups explicitly; no comparison without overlap.
+  This changes the estimand; do not treat it as official recall.
+  No causal interpretation. R739 independent header and arithmetic
+  checks plus audit packet. Reuse frozen products; one core per
+  readback, sequential, <=8 GiB RAM, <0.2 GiB new disk on 312
+  GiB free. No new learner or default, no unexamined seeds.
+
+### 08:54 UTC. R739 readback, R740 extreme-length opportunities
+
+R737 110376..8 and R738 local: the length imbalance deficit was
+present even within labels. R739 validate headers, flags and lengths
+using a second parser on the R138 inputs verified in R696, then
+read the original trace and native calls as in R729. Partition
+R729 by positive lengths, direct evidence and cross-species
+eligibility. R740 reconcile those cells to R678 units, R730 scopes
+and R737 strata. Keep all false positives and predictions. For
+cross-species pairs only, report optimistic effects on official
+F1 of adding (i) all missing positives with min length <150,
+(ii) shorter/longer <0.5, (iii) either condition, (iv) lacking
+a direct significant hit, (v) either length criterion or lacking
+a hit, (vi) the complementary cross-species cases and (vii) all
+cross-species cases. Also restrict to positives recovered by
+OrthoFinder-Phy as a separate indicator of overlap. No method
+selection: these calculations use labels, ignore transitivity/
+compatibility, introduce zero errors by construction and are not
+attainable results. No precision inference. Decompose (ii) by
+original evidence to distinguish alignment opportunities from
+clustering for the short/long pairs. Earlier censoring and terminal
+placement (R302..313) remain the actual experiments. No inference
+rerun, temporary files or >0.1 GiB new data, one Slurm core with
+8 GiB per sequential reader. R741 combine all diagnostics in a
+new isolated audit export.
+
+### 09:03 UTC. R737..741 descriptive evidence
+
+- R737 matched_risks.py R737-d (110376..8), R738 risk_balance.run.
+  Across 66 contrasts, retain units having both exposure categories,
+  count others explicitly. 185 summaries incl empty comparisons.
+  Each matched row has denominator per contributing unit (R737)
+  vs total (R738). Equal weight across units, not opportunities.
+  OrthoBench distant minus near changes from +8.71 pp pooled to
+  -15.53 pp averaged over 66 overlapping families. SwissTrees
+  mismatching Pfam vs same, -17.11 pp pooled and -25.63 pp
+  within 14 overlapping labels. Upper duplication informative
+  between families only; VGNC tertile ties, do not infer equivalence.
+  Not directly the R644c sampling cut (median sister and quantile
+  over taxa there, mean sister and cross-pair quantile here).
+- R739 length_cells.py R739-d (110387..9): second parser matches
+  1,678,732 proteins / 768,594,479 residues across 102 proteomes
+  and all fragment labels. None of 22 tagged QfO proteins appears
+  in a positive example. No inferred annotation-error prevalence.
+  R740 length_budget.run: extreme length ratio misses despite
+  graph connectivity (no common earlier partition) account for
+  3,246/6,144 and 1,994/2,706 cross-species unresolved unequal pairs
+  on OB and TreeFam-A. The optimistic all-error-free mean adding
+  only <0.5 ratio missing positives is 85.996%; restricted to those
+  that full OF3 did call gives 83.766%. Neither is achievable by
+  simply changing a length gate (R310). R304 divergent perturbation
+  among affected pairs dR -20.99 pp, 9/10 completed Phy contrasts.
+- R741 new audit_bundle.build readback with portable_audit.py and
+  checksums; archive disabled. 216 files, 10 tables. Local preflight
+  corrected R310 bookkeeping assumption: raw unrecovered includes
+  within-species QfO positives, eligible excludes these. Checked
+  both totals. No rescoring. Digest
+  00ab01bade39280756be6afe7538efe8ac751ad24a50cf511a75a6c641f65225.
+  Research base e590a0cb. Fresh release runs and larger stresses
+  remain independent of these descriptive analyses.
+
+R737..741 full research suite 1,162 passed, 4 warnings in frozen01.
+18 individual checks before archiving, 4 more corruption checks
+included in full run. Disk 311 GiB free. R541C advancing.
