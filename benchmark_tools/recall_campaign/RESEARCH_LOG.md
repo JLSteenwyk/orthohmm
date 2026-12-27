@@ -9575,3 +9575,159 @@ chained afterok. For the original use --freeze-sha <panel digest>
 and no --receipt. R615 109311 after 109310, small_panel.py R615-ob4
 <plan digest>. 397 GiB free at submission. Collect R615 only after
 all nine verified. No edits to frozen code/inference or R179 protocol.
+
+### 2026-12-27 01:49 UTC. R616/617: synchronize partial species matches
+
+R597 demonstrates missed direct evidence. Simply injecting it before
+the first partition (R599) or adding weak joins at the end (R601)
+did not protect precision. R525 puts 13,736 missing TreeFam-A TP in
+one alternative substrate, but co-assignment would add 14,127 FP.
+Test a different model: reconcile competing partial bijections for
+every species pair by composing them across *all* distinct third
+species, synchronously across the data. No requirement to be in
+the same earlier partition. Unlike R269 path completion of native
+calls, R320/321 intra-family slot assignment or R605 guide traversal,
+the same genes can change partners in both directions between rounds,
+without any annotated family, taxonomy or external scores.
+
+R616 input: primary and R053 representative HMM hits as R138. Two
+fixed anchors: unique bilateral best across species, or additionally
+>=15% gap to runner-up on both sides. Each round, every third species
+with an established two-step map from x to any member of the target
+species casts one vote for that member. Add one vote from the fixed
+original reciprocal match if present. Accept only strict majority
+of cast votes from both directions and >=2 matching votes if not
+anchored. Test rounds 0 (anchor), 1 and 2. No convergence shopping.
+Maintain separately the counts from the untouched anchor; second
+round consistency is not independent evidence. Verify permutation
+invariance, missing and duplicate cases, ties and independent counts.
+R617 quantify eligible gain at these settings and contamination cost
+in both modes as projections, not scores. Only proceed to full group
+projections if pooled positive-only opportunity exceeds R169 +.002.
+Keep prior confirmation sets closed. 408 GiB free, new files budget
+<3 GiB. Scientific diagnostic runs 1 CPU each (<24 GiB), not timings.
+
+R616 109316..8. Nine tests: five shuffled random graphs against
+independent enumerate-and-count, tie and symmetry fixtures. R617
+evaluate whole intact sources already accepted at R135, disjoint
+taxa only; no splitting of original Seq groups or Phy candidates.
+For each layer and round, quantify the TP-only upper opportunity
+through a direct source contact, plus the subset connected by at
+least one newly synchronized match. Projection for contamination:
+reciprocally unique maximum sum of agreeing votes (original anchor
+vote plus third species traversals) over synchronized pairs of
+genes, divided by geometric mean of source sizes. No second
+opportunities after removing conflicts; no chaining; protected
+current calls. One projection per layer and round, not tuned.
+No reference features or feedback into the map. Keep all arms.
+Decision on testing further safeguards uses the TP opportunity,
+not this one arbitrary weighting.
+
+### 01:55 UTC R616/617 observed; R618..620 design
+
+R616 QfO 1 CPU 94.15 s peak 3,513,384 KiB; unique map 3,021,153
+pairs, round 2 4,600,987 of which 2,026,618 novel and 217,540
+novel with no originally shared third. R617 109319..21:
+using new-only contacts, mean TP opportunity (not an attainable
+output) up to .00650 Phy/.00281 Seq, clearing .002 on both.
+Projection all six policies per mode failed P vs R135 on OB. One
+passes against e5c only. In Phy, each introduces one VGNC FP,
+no new Swiss calls; in clear2 Seq OB 163 TP and 259 FP vs R135.
+
+Test an explicit all-species conflict veto on whole proposed joins.
+R618 quantify three forms of disagreement. Slot: any member from A
+points to a taxon present in B but a different source, or vice versa.
+Witness: both ends of a proposed gene pair have a match to a distinct
+third species, but those genes belong to different accepted sources.
+Separate witnesses/slots on ORIGINAL anchor and round under test.
+Keep disagreements even if partners are displaced in later rounds.
+Unique and clear anchors; do not condition on benchmark scores.
+Report coverage of passing voters and labels only after scoring.
+R619 (Seq), R620 (Phy) retrospectively check that the reciprocal
+projection with no veto reproduces R617 exactly first. Apply each:
+slot only, both, both + no duplicate species across either source,
+both + at least one ORIGINAL shared third per source-pair proposal.
+Projection either R617 reciprocal uniqueness before veto, or admit
+only entire complete connected components in the allowed graph
+after veto (no transitive additions without a direct contact between
+sources). Six maps x 4 veto levels x 2 joining rules = 48 per mode.
+No splitting of any asserted parents; no moving a taxon into another
+copy by selecting among ties. Old native roots untouched; all new
+cross-root relationships declared. R169 gates incl +.002 vs R135,
+lock only the largest mean per mode (then ascending policy name)
+for exposed stress tests if any passes. No new dependencies in
+application. 418 GiB free. Budget <2 GiB additional evidence.
+
+### 01:59 UTC. R618..620 check; R621, conditional R622
+
+109323..5 R618 verified. R619 109328..30 24/48 pass point
+and effect; R620 109331..33 0/48. Each reproduces all R617
+metrics before veto. Locked Seq clear0.pair.slot at .75437313
+(+.00315045 vs R135), gains OB 148 TP/20 FP, VGNC 71/0, Swiss
+0/0, TF 88/6, Three 123/0. No iterative correction selected.
+Evaluate the single locked rule without other arms on exposed
+R034/R102 (dev / earlier validation) under R607 criteria (all
+14 mean condition-by-stage P/R/F1 nondecreasing, no dF < -.005
+per case, active on both sets). Then R622 exposed R265/316 via
+R580 controls if all pass; R608 thresholds including >=2 active
+seeds per size with every P/R/F1 condition mean nondecreasing.
+No modifying the winner if it fails. No new holdout exposure.
+R541A completed 109279 partition and output match, not certified
+until paired R542. R541B running; no release timing claims.
+
+### 02:02 UTC R621 completed; larger challenge and error check
+
+109338 verified, 29/105 active, 1662 TP and 1 FP, all 14
+condition-stage checks passed, one small precision loss in divergent
+20261110 (+11 TP/1 FP, dP -.0004094). R622 running 109343.
+R623 re-examine every added error of R621 and every challenge
+join from R622. Compare observed original matches to closure for
+the small trial. Test whether larger-case errors also arose in the
+R608 relay intervention using actual pair overlap. R624 ONLY if
+R622 all four pass and activity criterion met: one unmodified
+transfer to YGOB against R141. Require P nondecreasing, recall
+and F1 improve. Record every output, no yeast-based selection.
+R621/R622 are development-exposed, not independent confirmation.
+
+### 02:05 UTC. R621..623. Reject; R624 not triggered
+
+R622 109343, 40 exposed cases, 3/4 conditions pass, failed
+40-taxon turnover dP -.000011098 [-.000421,+.000359], dR
++.000586 and dF +.000168. Not significant evidence of harm,
+but fails strict mean guard. All 416 new FP in that condition
+are a single within-locus merger (also all 416 in R608 for
+this seed). No changes using that case; no yeast evaluation.
+R623 109344 31,040 more TP, 1,386 more FP (1,323 within locus,
+1,079 also R608) total; largest product 21x21=441 entirely
+wrong. In R621 the single extra error came from one 2x6 union
+where the 1 direct match was correct (11 TP / 1 FP overall).
+
+    # All use frozen01. D=ob,three,qfo. One CPU except R622 (2).
+    python species_sync.py D R616-D
+    python other_reports.py R616 census
+    python sync_reach.py D R617-D
+    python other_reports.py R617 capacity
+    python screen_report.py R617
+    python sync_conflict.py D R618-D
+    python other_reports.py R618 census
+    python sync_screen.py D R619-D seq
+    python sync_screen.py D R620-D phy
+    python -c "from followup import report; report('R619',['ob','three','qfo'],'seq')"
+    python followup.py R620
+    python sync_exposure.py R621-dev
+    python other_reports.py R621 strata cases --datasets dev
+    python sync_transfer.py R622-dev
+    python other_reports.py R622 cases intervals decision --datasets dev
+    python sync_errors.py R623-audit
+    python other_reports.py R623 exposure summary joins --datasets audit
+
+R617 _screen flags reflect e5c, not R135; recheck vs_selected
+fields as a separate contrast. No R617 arm meets the R169
+point gate. R619 winner uses clear0 (no iterations), unlike
+the broader reach probes. R622 policy guard = clear0.pair.slot.
+cheap = preexisting R580 targeted.drop.only.all for comparison.
+No supplemental HMM search in this nomination beyond R138.
+R541A finished but awaiting R542. Release not substituted for
+R138. Reconciled superseded early register entries R154/155,
+R221, R227, R451/474/589; use CLI records not audit-job cost
+for R179 timings. Nothing changed in scientific evidence.

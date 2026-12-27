@@ -1,0 +1,15 @@
+dataset	mode	stage	condition	policy	cases	active	added_tp	added_fp	marginal	declines	passed	worst_f1	d_precision	d_recall	d_f1
+dev	seq	dev	baseline	clear0.pair.slot	10	1	24	0	1.0	0	True	0.0	7.838571948202145e-05	0.000793126239259745	0.0004012620347733309
+dev	seq	dev	divergent	clear0.pair.slot	10	6	119	1	0.9916666666666667	1	True	0.0	2.8616903621780932e-05	0.004142348563406645	0.0031951782181720402
+dev	seq	dev	divergent_turnover	clear0.pair.slot	10	10	873	0	1.0	0	True	0.0021785725382303944	0.003572729484660875	0.02817995522190424	0.02289332472773095
+dev	seq	dev	missing20	clear0.pair.slot	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	dev	taxon_count_control	clear0.pair.slot	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	dev	turnover	clear0.pair.slot	10	1	24	0	1.0	0	True	0.0	0.00016291846188355442	0.0006555585905490324	0.0003131065189483251
+dev	seq	dev	uneven_taxa	clear0.pair.slot	10	1	12	0	1.0	0	True	0.0	0.00011838746058187021	0.001098901098901095	0.0005688315213990492
+dev	seq	validation	baseline	clear0.pair.slot	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	divergent	clear0.pair.slot	5	4	139	0	1.0	0	True	0.0	0.0003852455493017715	0.00956403465416975	0.00832266202287434
+dev	seq	validation	divergent_turnover	clear0.pair.slot	5	5	451	0	1.0	0	True	0.007239598681401449	0.0035070357044530986	0.02741733355522279	0.02159428211658484
+dev	seq	validation	missing20	clear0.pair.slot	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	taxon_count_control	clear0.pair.slot	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	turnover	clear0.pair.slot	5	1	20	0	1.0	0	True	0.0	0.0002073882650096781	0.001354096140826	0.0006933799745509006
+dev	seq	validation	uneven_taxa	clear0.pair.slot	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0

@@ -460,3 +460,10 @@ R599a/b confirmed all three datasets, see R599{a,b}_screen and
 diagnostic. Pre-edge relay (full or mutual) increases Three recall
 but costs .13305/.06907 OB precision. Do not insert broadly before
 graph inference. The separate post-clustering trial also failed transfer.
+
+R616..624: synchronized partial species matches. R617 unguarded
+projection, 12/12 fail OB P vs R135. R620 0/48 Phy. R619 winner
+clear0.pair.slot, mean +.00315 passes R621 105 cases, fails R622
+40-taxon turnover P -0.0000111. R623: the sole merger introducing
+416 FP in this condition reproduced the same error as R608. R624
+not triggered. Neither use agreement as proof nor tune on the failure.

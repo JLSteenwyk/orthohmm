@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 01:44 UTC
+Updated 2026-12-27 02:06 UTC
 
 - Frozen R138 967f2b39, R134-supported. Opt-in only, not default.
   R222 confirmed 8/8 original CLI results. Simulations R149-152,
@@ -27,6 +27,9 @@ Updated 2026-12-27 01:44 UTC
   baseline, not followup.report). R601 Seq passed R607/608, failed
   R610 YGOB P. R609 Phy 0/72. Do not tune on yeast or stress data.
   Exact implementation tests R537..539, R326/7. Latest app CI passed.
+- R616..623 complete. Reject R619 clear0.pair.slot on R622.
+  R624 not triggered. R620 Phy 0/48 point. No retuning on larger
+  panel or yeast. R541A exited; B active. R179 and R599 pushed.
 - Finalize tradeoffs, observed_limits and status_audit after experiments.
   Check remote CI. Finish report and reproduction guide with scope
   distinctions for R138 vs R540, publication after final independent
