@@ -113,6 +113,16 @@ def functions():
     return md(["Mode","Measure","Control","Recovery","Scored before","Scored after","Shared","Changed"],out)
 
 
+def coverage():
+    out = []
+    for r in sorted(records("R735_coverage"), key=lambda r: -int(r["covered"])):
+        entries = [r["configuration"],f"{int(r['pairs']):,}",pct(r["coverage"])]
+        for m in ("GO","EC","FAS"):
+            entries.extend([f"{float(r[m]):.5f}", f"{int(r[m + '_n']):,}"])
+        out.append(entries)
+    return md(["Configuration","Submitted","Proteins (%)","GO","GO n","EC","EC n","FAS","FAS n"],out)
+
+
 def gaps():
     data = keyed(records("R730_paths"), "endpoint","scope")
     result = []
@@ -155,7 +165,7 @@ def cost():
 
 
 CARDS = dict(funnel=funnel, principal=principal, methods=methods, limitations=limitations,
-             transfer=transfer, functions=functions, cost=cost, gaps=gaps)
+             transfer=transfer, functions=functions, coverage=coverage, cost=cost, gaps=gaps)
 
 
 def render(name):

@@ -58,6 +58,17 @@ Look in `benchmark_tools/recall_campaign/`:
   diagnostic calculation rather than an executable method. R721
   examines composition of scored functional subsets. FAS samples
   are unmatched. GO, EC and FAS are not F1 benchmarks.
+- **Which subsets?** R732 links the OrthoBench labels and two
+  examples to their records. R733 repeats the weighted comparison
+  after each single-family omission and reports exact family wins,
+  losses and ties. R734 records the scored subsets of each of the
+  ten QfO submissions. R735 checks the counts and score arithmetic
+  against the external and recovery panels. The overlap unit is
+  one pair scored on the same metric, relative to recovery Phy.
+  Attribution is conditional on those subsets. Only R734 reads
+  raw function scores, not the portable export. Its binding field
+  distinguishes execution receipts from later checksums and
+  retrospective file readback.
 - **Which alternatives?** R645 lists the source screens and
   objective envelopes; R646 distinguishes post-selection exploratory
   projections from a production choice. The source screens in the

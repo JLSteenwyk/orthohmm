@@ -11412,3 +11412,77 @@ R731 fresh export as in R728. 188 payload files, SHA-256
 26 focused and 1122 full frozen01 tests passed (4 full-suite
 warnings). No change in scientific decisions, seeds or the live
 manuscript. Active R541C and R660, broad correctness jobs ongoing.
+
+### 08:17 UTC. R732/733 validate unchanged example selection
+
+Before reusing any family example, check the ID linkage against
+fresh scientific products. These are the three examples used in
+the existing text, selected before this campaign. Treat as
+illustrations, not sampling or optimization. Preliminary R142/R145
+readback suggests that the two parts of RefOG049 now form one
+group. R732 check RefOG025 and RefOG049 against membership, source
+protein headers and the recovery evidence table, and Family0022538
+against root groups, calls, event labels and the earlier supplement
+inventory. Record actual source identifiers. R733 recompute all
+70 family-specific effects, exact signs and all weighted single-
+family omissions from the R668 and R694b counts, including the old
+control. No special cases in inference. No change to the manuscript
+before final independent validation. One 8 GiB core for product
+audit, <0.05 GiB on 314 GiB free.
+
+### 08:27 UTC. R734..735 QfO coverage and conditional similarity
+
+Existing plots used historical pair pools. Check 10 matched pair
+sets in the panel with R138 replacing the two historical OrthoHMM2
+rows. R734 read the frozen R154/R155 conversions linked to the CLI
+by R175, and R667/R668 comparator conversions. Validate cross-species
+support per input proteome vs R696, the eight external counts vs the
+pre-existing qfo_pair_coverage.json, and the two application counts
+vs R492. Check submitted, eligible/assessed and actually scored pair
+counts separately. Recover raw functional samples from the original
+files and compare each scored set with R138-Phy; no pooling, testing
+or assumptions of independent pairs. Check direct hashes where
+available, distinguish retrospective bindings. If a sample is unavailable
+or does not reproduce, document rather than substitute. No unseeded FAS
+reruns. R735 arithmetic recheck using counts alone. No new inference.
+One 20 GiB Slurm scorer; <0.1 GiB new data on 312 GiB free.
+
+### 08:43 UTC. R732..736 family and function results
+
+- R732 (110344, case_check.py R732-ob) confirms 13 RefOG025
+  members (including human TRAF4) in all three groups. OrthoFinder
+  also groups 48 others with them, 624 FP. For RefOG049 (human
+  FTCD) two intact families (8,2) joined as Recovery0000962,
+  29 to 45 TP without FP. The 16 additions are medium-confidence
+  links, not evaluated on a single new gene tree. Family0022538
+  remains a distinct example (R732_events). R733 unweighted exact
+  wins/ties/losses 23/10/37 to 26/10/34 vs full OF3. Worst single
+  deletion of 70 remains RefOG025, -0.504 to +0.121 pp. Not a
+  resolved population ranking (R669).
+- R734 (110370, function_panel.py R734-qfo) checks 269,751,549
+  submitted pair records and 9,914,869 scored records over 30 raw
+  samples. FAS actual sample count differs substantially from the
+  eligible count, even for 2,744,946 ProteinOrtho scored pairs.
+  No re-sampling. All 780 proteome counts available. These are
+  records, not counts of independent or distinct pairs across tools.
+- R735 local arithmetic: in a preflight the self-overlap GO row
+  had remainder 7.28e-12 in a sum of 47,478.86 (one binary64 ulp,
+  reordered summation); handle up to eight ulps in an EMPTY subset
+  only. No change to scores, thresholds or precision criteria. All
+  raw means reproduce at the scoring file precision. OrthoHMM2-Phy
+  with recovery covered 616,121 of 984,137 proteins. GO/EC means
+  higher than OF3-Phy despite *identical* scores on shared pairs;
+  only 262 common FAS pairs. See R735_overlap; ratios vs recovery
+  Phy are conditional on both related samples. Score files with
+  later hash or retrospective binding identified in R734_scores.
+- R736 isolated ZIP SHA-256
+  640b711440c59a52801f18c19937f1fbb1b050bf3218cbd67460dc2a8fa025fa.
+  200 files verified, nine report tables exact, no archive or
+  network access required. Local timed calls reference_influence.run
+  and function_summary.run, then audit_bundle.build, sha256sum -c
+  and portable_audit.py. Authored against 57579e00. Manuscript
+  unchanged pending independent validation.
+
+R732..736 research suite against frozen01: 1,140 passed, four warnings.
+R541C and R660 still running, broad studies continuing. No production
+changes. Filesystem 312 GiB free.

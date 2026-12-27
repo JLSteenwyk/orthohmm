@@ -237,6 +237,25 @@ contrasts, not evidence that every point ordering is stable.
 For example the OrthoBench difference between Phy methods was
 +1.99 pp, with a paired 95% interval of -3.84 to +8.60 pp.
 
+The point ranking is not a count of family wins. OrthoHMM2-Phy with
+recovery scored higher than OrthoFinder-Phy on 26 of 70 families,
+tied on 10 and scored lower on 34. Leaving out one family at a time,
+the narrowest weighted lead was +0.12 pp after omitting RefOG025,
+which includes human TRAF4. Without recovery the same omission
+reversed the ordering (-0.50 pp). Both OrthoHMM2 versions placed
+the 13 reference members together. The OrthoFinder-Phy group also
+contained 48 other proteins, including human TRAF1, TRAF2, TRAF3
+and TRAF5, giving 624 extra pairs with reference members.
+
+In RefOG049 (human FTCD), recovery joined two intact families of
+eight and two proteins and increased the number of recovered pairs
+from 29 to 45, without adding an off-reference protein. These 16
+new pairs crossed the family boundary; none was evaluated in a
+joint gene tree. They have medium confidence, not the status of a
+reconciled speciation. These are illustrative cases, not independent
+tests. See [R732](R732_examples.tsv), [event types](R732_events.tsv)
+and [R733](R733_omissions.tsv).
+
 In 20,000 paired resamples of OrthoBench, SwissTrees and Three Kingdoms
 families, the five-score change versus control was +3.16 pp
 [+2.77, +3.58] for Phy and +5.37 pp [+4.90, +5.90] for Seq.
@@ -375,6 +394,42 @@ different sets of pairs receiving scores. FAS randomly subsamples
 without a user-supplied seed; the two retained samples are not
 matched. Do not treat its sample fractions as complete annotation
 coverage. See [R721](R721_functional.tsv).
+
+[R734](R734_scores.tsv) checks the raw scored subsets of all ten
+configurations. Proteins (%) is the fraction of 984,137 QfO input
+proteins participating in at least one submitted cross-species pair,
+not recall. Each n is the **number actually scored**. FAS eligibility
+was the submitted count, even for independently subsampled runs.
+
+<!-- coverage -->
+| Configuration | Submitted | Proteins (%) | GO | GO n | EC | EC n | FAS | FAS n |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| OrthoFinder-Seq | 163,277,439 | 76.22 | 0.40704 | 1,979,084 | 0.75364 | 1,660,940 | 0.56175 | 10,933 |
+| OrthoFinder-Phy | 14,215,382 | 74.67 | 0.46955 | 163,557 | 0.93613 | 175,361 | 0.69142 | 53,367 |
+| Broccoli | 14,898,908 | 71.48 | 0.46598 | 166,769 | 0.91687 | 190,000 | 0.67824 | 45,445 |
+| SonicParanoid | 15,248,739 | 68.83 | 0.45438 | 197,930 | 0.87276 | 244,356 | 0.73668 | 53,329 |
+| Hieranoid 2 | 10,411,881 | 65.95 | 0.46448 | 146,269 | 0.94138 | 165,960 | 0.74332 | 83,290 |
+| OrthoMCL | 14,378,089 | 65.12 | 0.46375 | 175,181 | 0.92133 | 220,622 | 0.73375 | 102,197 |
+| OrthoHMM2-Seq | 10,764,572 | 63.74 | 0.47254 | 166,541 | 0.92497 | 208,534 | 0.76041 | 39,685 |
+| OrthoHMM2-Phy | 6,852,974 | 62.61 | 0.48713 | 97,467 | 0.95604 | 127,032 | 0.74556 | 95,376 |
+| FastOMA | 15,008,180 | 59.47 | 0.43689 | 171,132 | 0.89717 | 178,598 | 0.65437 | 18,224 |
+| ProteinOrtho | 4,695,385 | 55.57 | 0.48634 | 89,609 | 0.96317 | 143,135 | 0.81359 | 2,744,946 |
+<!-- /coverage -->
+
+OrthoHMM2-Phy covered 616,121 proteins (62.61%) versus 74.67% for
+OrthoFinder-Phy. Higher mean GO and EC scores for OrthoHMM2-Phy do
+not mean that the same predictions received better scores. The shared
+84,253 GO pairs had the same mean (0.49318), as did the shared 107,080
+EC pairs (0.97073). The latter accounted for 84.29% and 61.06% of
+the respective EC samples. On the remaining EC pairs the ordering
+reversed (0.87719 versus 0.88187). Only 262 FAS pairs were scored in
+both runs, making a same-set explanation of the overall FAS gap
+particularly inappropriate. [R735](R735_overlap.tsv) gives all paired
+contrasts against recovery Phy. No pair scored by two methods in
+these contrasts changed its value. Of the 30 raw files, 6 had recovery
+scoring receipts, 6 comparator execution hashes, 12 later hashes and
+6 retrospective readbacks (Broccoli and Hieranoid 2). Retrospective
+agreement is not proof of the original execution environment.
 
 ## Efficiency
 

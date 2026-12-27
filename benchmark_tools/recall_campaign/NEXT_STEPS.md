@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 08:12 UTC
+Updated 2026-12-27 08:45 UTC
 
 - Science locked. R138 967f2b39 (R134-supported) opt-in only.
   Do not tune on R137, R149..152, R158, R466/487, R510 or later
@@ -85,3 +85,9 @@ Updated 2026-12-27 08:12 UTC
   recall scales before rounding, not raw fractions; both differences
   OH-recovery minus control / minus OF3-Phy. Do not train on these
   results. R731 portable replay with eight report tables verified.
+- R732..736 complete. Use R732_examples and R732_events (two distinct
+  examples, no gene-tree inference across RefOG049 parts). RefOG025
+  omission no longer reverses OrthoBench lead. Functional sample sizes
+  in R735_coverage, not population column for FAS. Zero changes on
+  shared scored pairs in R735_overlap. R736 isolated export passed
+  with 200 payload files, 9 checked tables. No publication edits yet.

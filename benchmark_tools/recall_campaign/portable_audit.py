@@ -30,6 +30,8 @@ import precision_balance
 import functional_balance
 import report_cards
 import recall_points
+import reference_influence
+import function_summary
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -247,6 +249,41 @@ def simulations():
                 and r["output"]==runs["R150"][key+(m,)]["output_sha256"],"Different wheel run")
 
 
+def examples():
+    labels = keyed(rows(HERE/"R732_roster.tsv"),"label")
+    data = keyed(rows(HERE/"R732_examples.tsv"),"label","arm")
+    example = "RefOG049"
+    require(len(data)==6,"Missing family examples")
+    for label in ("RefOG025",example):
+        info = labels[label,]
+        n = int(info["n"])
+        require(info["uncertain"]=="0","Uncertainty not handled in example")
+        for arm in ("control","recovery","peer"):
+            r = data[label,arm]
+            method = "OrthoFinder-Phy" if arm=="peer" else "OrthoHMM2-Phy"
+            source = "R694b_units" if arm=="control" else "R668_units"
+            ref, = validation_register.records(source,index=info["index"],endpoint="OrthoBench",
+                                               configuration=method)
+            parts = list(map(int,r["parts"].split(",")))
+            tp = sum(i*(i-1)//2 for i in parts)
+            added = int(r["added_genes"])
+            require(min(parts)>0 and n==sum(parts)==int(r["n"]) and added>=0
+                    and (not added or len(parts)==1),"Count mismatch in family example")
+            for field,v in dict(tp=tp,fp=n*added,fn=n*(n-1)//2-tp).items():
+                require(int(r[field])==v==float(ref[field]),("Family discrepancy",label,arm,field))
+    events = keyed(rows(HERE/"R732_events.tsv"),"label")
+    join = events[example,]
+    a,b = map(int,data[example,"control"]["parts"].split(","))
+    require(join["evidence"]=="hmm_complement" and join["tree"]=="NA" and
+            len(set(join["parts"].split(",")))==2 and a+b==int(join["n"])
+            and int(join["between"])==a*b==int(data[example,"recovery"]["tp"])
+            -int(data[example,"control"]["tp"]),"Not a whole-family recovery")
+    tree = events["Family0022538",]
+    require(tree["evidence"]=="two_speciations" and int(tree["sequence_cross"])==4
+            and int(tree["between"])==2 and len(tree["tree"])==len(tree["alignment"])==64,
+            "Unverified gene tree illustration")
+
+
 def run():
     final_scores.run()
     for module,targets in (
@@ -267,10 +304,13 @@ def run():
         (precision_balance,("R720b_balance",)),
         (functional_balance,("R721_functional",)),
         (recall_points,("R730_paths",)),
+        (reference_influence,("R733_omissions",)),
+        (function_summary,("R735_coverage","R735_overlap")),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))
     transfer()
+    examples()
     timings()
     simulations()
     print("Verified two 80-case regenerations, 480 readbacks and eight stock installation runs.")
