@@ -57,7 +57,12 @@ def bracket(policy,query,target,*args,**options):
         return SEARCH(query,target,*args,**options)
 
 
+def main():
+    # The production parser consumes sys.argv, not the argument to main.
+    policy = sys.argv.pop(1)
+    with patch.object(engine,"search_species_pair_indexed",lambda *a,**kw:bracket(policy,*a,**kw)):
+        orthohmm.main(sys.argv[1:])
+
+
 if __name__=="__main__":
-    policy = sys.argv[1]
-    engine.search_species_pair_indexed = lambda *a,**kw:bracket(policy,*a,**kw)
-    orthohmm.main(sys.argv[2:])
+    main()

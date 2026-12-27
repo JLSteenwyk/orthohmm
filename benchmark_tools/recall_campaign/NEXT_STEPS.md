@@ -78,3 +78,7 @@ Updated 2026-12-27 03:47 UTC
 - R671/2 done. R673..677 diagnostic design recorded before
   new exposures. Frozen method and reserved seeds unchanged.
   Use the 35 R102/R108 already exposed development cases only.
+- R673b lock 109775 (SHA in R673b_jobs), R674b R675b R676 in
+  two 4p chains from 109777/109780 through 109795. Verify 5
+  p0..4 per arm. Do not edit filter_bound.py filter_trial.py.
+  R661 expanded controls identical all four cohorts; R660 underway.

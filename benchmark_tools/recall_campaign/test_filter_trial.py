@@ -41,3 +41,11 @@ def test_bracket_relaxation(monkeypatch):
         assert probe.nominate(policy,q,t,**options)[0].tolist()==ids
     with pytest.raises(ValueError):
         probe.nominate("other",q,t,**options)
+
+
+def test_trial_argument_is_not_passed_to_cli(monkeypatch):
+    monkeypatch.setattr(probe.sys,"argv",["script","all","input","--family_recovery"])
+    argv = []
+    monkeypatch.setattr(probe.orthohmm,"main",lambda args:argv.extend((args,probe.sys.argv[1:])))
+    probe.main()
+    assert argv==[["input","--family_recovery"]]*2

@@ -10750,3 +10750,16 @@ R675 109770 stopped before inference: R138 main(argv) ignores argv
 and calls parse_args() on the process. Preserve these logs and
 receipts, correct the invocation only and pin the new paired code
 in R673b. Fresh R674b/R675b and R676.
+
+### 04:59 UTC. R661 positive controls and R673b identity
+
+R661 109608 109662..4. Expanded positive controls exact for all
+four cohorts. QfO 5,953,050 accepted ortholog pairs; native
+83ff64afcc8ee292ad6bddb7b2e25903d9dfcec7d9475f1d7651dfcf6c4893e7.
+R660, R541 C both still running. R673b 109775 plan byte-identical,
+corrected wrapper removes the experiment label before CLI parsing.
+Eight filter-specific tests pass. R674b R675b R676 in two
+afterok chains, 109777/109780 and 109783..795, 4 physical CPUs
+10 GiB allocated per 7 cases. First base search 29,790 candidates
+and 4,416 hits in both modes; R675b first Seq 251,826 candidates
+and 4,416 hits. Cost inferences limited to within-panel diagnostics.

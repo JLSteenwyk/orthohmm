@@ -15,13 +15,13 @@ from report import table
 cli = baseline.path_cli
 audit = baseline.cli.audit
 MODES = ("seq","phy")
-ARMS = {"R674":"base","R675":"one","R676":"all"}
+ARMS = {"R674b":"base","R675b":"one","R676":"all"}
 MANIFEST = REC/"simulation"/"validation"/"verified.json"
 STAMP = "86c3da7e3a93b06e4706bf46083dd15f02f14f44412fb60e592a4174c34e41ea"
 CODES = ("filter_bound.py","filter_trial.py","sim_cli.py","order_experiment.py",
          "fragment_runs.py","founder_controls.py","stress_cli.py")
 WRAPPER = HERE/"filter_trial.py"
-ROOT = REC/"results"/"R673-all"
+ROOT = REC/"results"/"R673b-all"
 
 
 def code():
@@ -167,7 +167,7 @@ def run(label,stamp):
 
 
 if __name__=="__main__":
-    if sys.argv[1]=="R673-all":
+    if sys.argv[1]=="R673b-all":
         lock()
     else:
         run(*sys.argv[1:])
