@@ -26,7 +26,7 @@ def unique(rows):
     return data
 
 
-def check(r, old=False):
+def check(r, old=False, withdrawal=False):
     ok = r["state"] == "COMPLETED"
     started = r["started"] == "True"
     if (r["state"] not in STATES or r["started"] not in ("True", "False")
@@ -36,7 +36,7 @@ def check(r, old=False):
             or not started and r["state"] != "CANCELLED"
             or int(r["requested_cpus"]) <= 0 or int(r["allocation_s"]) < 0
             or not (re.fullmatch("[a-f0-9]{64}", r["log_sha256"])
-                    or old and not ok and r["log_sha256"] == "NA")):
+                    or (old or withdrawal) and not ok and r["log_sha256"] == "NA")):
         raise ValueError(("Invalid scheduler record", r["job"]))
 
 
@@ -58,10 +58,18 @@ def reconcile(initial, commands, extension, launches, signals):
         elif row["R647_runs"] != "NA":
             raise ValueError("Missing original command")
     for j, r in late.items():
-        check(r)
+        withdrawn = j=="111337"
+        check(r,withdrawal=withdrawn)
         if (r["R647_runs"] != "NA" or (j in earlier and
                 any(earlier[j][k] != r[k] for k in FIELDS))):
             raise ValueError(("Changed prior allocation", j))
+        if withdrawn:
+            observed = tuple(r[k] for k in ("task","runs","state","started","command","exit_signal",
+                                           "allocation_s","requested_cpus","requested_ram","log_sha256","source"))
+            if (j in earlier or j in special or j in interrupted or observed!=(
+                    "r922qfo","R922a","CANCELLED","False","not_started","0:0","0","1","24G","NA","NA")):
+                raise ValueError("Incorrect withdrawal")
+            continue
         zero = r["command"] == "0"
         if (r["state"] != ("COMPLETED" if zero else "FAILED") or not r["runs"]
                 or not re.fullmatch("[a-f0-9]{64}", r["source"])):
@@ -95,7 +103,7 @@ def reconcile(initial, commands, extension, launches, signals):
         counts[state, "archived_log"] += r["log_sha256"] != "NA"
         counts[state, "monitored_cli"] += j in special
         counts[state, "interrupted_harness"] += j in interrupted
-        counts[state, "commands"] += j in logged or j in late
+        counts[state, "commands"] += j in logged or (j in late and late[j]["command"]!="not_started")
     fields = ("allocations", "prior", "new", "rebound", "started", "archived_log",
               "monitored_cli", "interrupted_harness", "commands")
     result = [dict(state=s, **{k:counts[s, k] for k in fields}) for s in STATES]
@@ -122,7 +130,10 @@ def run():
     earlier, commands = records("R655_attempts"), records("R647_status")
     if len(earlier) != 1863 or len(commands) != 1596 or len(signals) != 2:
         raise ValueError("Changed historical scope")
-    result = reconcile(earlier, commands, records("R917_extension"), launches, signals)
+    late = records("R917_extension")
+    if "111337" not in unique(late):
+        raise ValueError("Missing withdrawal")
+    result = reconcile(earlier, commands, late, launches, signals)
     table(HERE/"R918_dispositions.tsv", result)
 
 

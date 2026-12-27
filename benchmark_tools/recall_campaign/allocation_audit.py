@@ -15,6 +15,8 @@ FIRST = 106653
 REGISTRY = 109450
 # R541C was running at the initial audit. Keep that snapshot immutable.
 DEFERRED = {109282}
+# Post-snapshot withdrawals do not appear in the log directory.
+WITHDRAWN = {111337: ("r922qfo", "R922a")}
 FIELDS = ("JobIDRaw","JobName","WorkDir","State","ExitCode","ElapsedRaw","ReqCPUS","ReqMem","Start")
 # Four regeneration jobs ran inside their extracted, isolated packets.
 EXTRACTS = {110170: "R715a", 110171: "R715a", 110240: "R722", 110241: "R722"}
@@ -67,7 +69,9 @@ def record(job,row,log,prior):
             state=="COMPLETED" and (tag!="0:0" or not launched)):
         raise ValueError(("Nonfinal or inconsistent allocation",job))
     if log is None:
-        if job not in EXTRA or state=="COMPLETED" or prior:
+        unstarted = (job in WITHDRAWN and name==WITHDRAWN[job][0] and not launched and
+                     state=="CANCELLED" and tag=="0:0" and int(row["ElapsedRaw"])==0)
+        if not (job in EXTRA or unstarted) or state=="COMPLETED" or prior:
             raise ValueError(("Unexplained missing log",job))
     elif log.name!=f"{name}-{job}.log":
         raise ValueError(("Mismatched log",job))

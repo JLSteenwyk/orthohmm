@@ -40,6 +40,17 @@ def test_exit_and_signal_are_not_exchangeable():
         a.reconcile([], [], [child, dict(harness, command="0")], [launch], [signal])
 
 
+def test_late_cancellation_is_not_a_command():
+    row = entry(111337,"CANCELLED",task="r922qfo",runs="R922a",command="not_started",started="False",
+                requested_cpus="1",requested_ram="24G",allocation_s="0",source="NA",log_sha256="NA")
+    out = a.reconcile([],[],[row],[],[])[-1]
+    assert out["allocations"]==1 and not out["commands"] and not out["started"]
+    for key,value in (("started","True"),("command","0"),("task","r922bqfo"),("job","111338"),
+                      ("state","COMPLETED"),("log_sha256","c"*64)):
+        with pytest.raises(ValueError):
+            a.reconcile([],[],[{**row,key:value}],[],[])
+
+
 def test_historical_logs_and_exits_match():
     row = entry(14, R647_runs="R008")
     initial = dict(job="14", runs="R008", log_sha256=row["log_sha256"], exit="0")

@@ -17,6 +17,18 @@ def test_exact_historic_fields():
         c.unique([dict(job=17),dict(job="17")])
 
 
+def test_withdrawn_reader_not_started():
+    raw = dict(JobName="oh-r922qfo",State="CANCELLED by user",ExitCode="0:0",Start="None",
+               ReqCPUS="1",ReqMem="24G",ElapsedRaw="0")
+    actual = c.record(111337,raw,None,None)
+    assert c.bound(actual,None,111337,{},{},{})==("R922a","not_started",None)
+    for fields in (dict(Start="time"),dict(State="FAILED"),dict(ElapsedRaw="7"),dict(JobName="oh-r922bqfo")):
+        with pytest.raises(ValueError):
+            c.record(111337,dict(raw,**fields),None,None)
+    with pytest.raises(ValueError):
+        c.bound(actual,"log",111337,{},{},{})
+
+
 def test_signal_requires_declared_failure(tmp_path,monkeypatch):
     log = tmp_path/"failed.log"
     log.write_text("Command terminated by signal 11\nExit status: 0\n")

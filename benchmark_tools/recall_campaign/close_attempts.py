@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 import re
 
-from allocation_audit import EXTRA, EXTRACTS, bindings, record, scheduled
+from allocation_audit import EXTRA, EXTRACTS, WITHDRAWN, bindings, record, scheduled
 from common import HERE, REC, digest, read
 from panel import rows
 from report import table
@@ -65,6 +65,15 @@ def production():
 
 
 def bound(actual, log, job, standard, launches, previous):
+    if job in WITHDRAWN:
+        task,run = WITHDRAWN[job]
+        trial, = (r for r in rows(HERE/"EXPERIMENTS.tsv") if r["id"]==run)
+        if (log or actual["started"] or actual["task"]!=task or actual["state"]!="CANCELLED"
+                or actual["exit_signal"]!="0:0" or actual["allocation_s"] or actual["log_sha256"]
+                or job in standard or job in launches or job in previous
+                or trial["decision"]!="cancelled" or str(job) not in trial["configuration"].split()):
+            raise ValueError(("Invalid withdrawal",job))
+        return run, "not_started", None
     if job in standard:
         proof = standard[job]
         if (actual["log_sha256"] != proof["log_sha256"] or
@@ -105,7 +114,7 @@ def audit(last, preview=False):
     first = unique(rows(HERE/"R647_status.tsv"))
     standard = unique(collect(last))
     launches = unique(production())
-    ids = set(logs) | EXTRA
+    ids = set(logs) | EXTRA | {j for j in WITHDRAWN if j<=last}
     if (not previous.keys() <= ids or not launches.keys() <= ids or
             not standard.keys() <= ids or standard.keys() & launches.keys() or
             not first.keys() <= standard.keys() or

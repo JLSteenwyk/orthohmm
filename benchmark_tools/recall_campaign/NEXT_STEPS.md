@@ -99,3 +99,10 @@ R929..932 path quartets (PATH_QUARTETS.md) fixed before running. Next available 
 R930 111372..4, frozen01 (ob,three,qfo order). Collect graph audit
 scores units. R931 path_confirm.py R931-DATASET frozen01, 1p16GiB
 2h, collect checks and parts. R932 path_effects.run. See protocol.
+R933..936 registered in COPY_PHASE.md before results. Next unused R937.
+
+R815-qfo destination prepared exclusively for this launch on
+a second NVMe (local link in REC/results; see log, preserve its
+target with the rest of the campaign). R815 still unsubmitted at
+22:35. R917 handles the cancelled 111337. R825 packaged already,
+include only R817 at collection.

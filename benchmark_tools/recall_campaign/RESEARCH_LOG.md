@@ -13645,3 +13645,27 @@ report checks, then 43 focused tests including report and guard
 checks passed. R930..932 methodology recorded before the graph jobs
 left the queue. R932 Three Kingdoms uses existing half incidence per
 affected family and seed 61931.
+
+R917 interim: scheduler recorded cancellation of R922a (111337)
+before start. Therefore no log, start, command or output. Extended
+withdrawal binding requires the exact archival id, task, request,
+nonexecution, zero allocation seconds and R922a registration. The
+original R647/R655 are unchanged. 15 tests passed; a preview through
+111374 verified 2,289 distinct allocations (3 rebound), 20 deferred
+at 22:31 UTC among already created logs. Unstarted jobs are not
+in the completed-job count.
+
+Storage: the project volume had 224.8 GiB free at 22:29, with
+the R896 220 GiB minimum checked before every cell and both
+R814/R815 expected to write around 2 GiB each. Pre-created an empty
+private output for *only* R815 on a second local NVMe with 635 GiB
+free, linked from REC/results/R815-qfo. No previous work moved,
+deleted or changed. Production timing stays on the original disk.
+Copy the target contents, not a dangling link, on archival export.
+The project volume must still have 220 GiB free before R815/R910.
+
+R933..936: new development question, exchanging proteins between
+existing Seq assignments under a complete and redundant HMM match.
+No duplicate-free sequence joins or inferred guide. Control tests
+of weaker evidence never eligible for promotion. R930 outcomes
+still unknown. COPY_PHASE.md locked before generating assignments.
