@@ -13209,3 +13209,17 @@ distinguish causes. R861n verified (14/16 attempts available).
 * R891 recorded prospectively for the long postsearch contrast.
   Stock R724 interpreter, modified research worker, no relaxation
   of input or product gates and no extrapolation to accuracy.
+
+R894 verifies 448 isolated files and 17 numeric report cards.
+R892 111052 uses the preregistered replacement table and input
+checks, under the stock interpreter. Retain both observations.
+
+R895 after inspecting R888. The main gene rename first differed
+at raw topology in three recovery Phy comparisons (three changed
+pair sets), rooted topology in ten (nine changed) and reported
+partition in 15 (15 changed). No switch examined in this study
+is a proposal for a new default. The reciprocal tie experiment
+is diagnostic only. R895a/b are excluded deployment preflights.
+A four-leaf tree with three duplications, zero losses for every
+root, and reversed names verifies that the split can change with
+constant minimum duplication/loss score.

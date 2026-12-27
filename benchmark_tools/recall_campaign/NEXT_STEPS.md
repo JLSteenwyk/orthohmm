@@ -81,3 +81,6 @@ R866..877, R882..887 complete. Cite PRODUCT_PATHS.md, R885_losses,
 R887_effects in report. No change to selected methods. Next R891.
 R890b verified all upstream evidence. R744 records partial observations only for R836.
 R891 preregistered; use lookup_challenge.py R892-qfo. Then R893. No stock or R138 substitution.
+R892 111052 at 17:36 UTC; R893 after complete trace. R894 isolated passed.
+R895: no tuning or mixing feasibility and challenge cells. Keep BEST_CONFIG.json R781 and R782 dependencies unchanged through R897.
+R895a 111066; R895b 111071. R896..8 after pilot. Signature 9d915d9856154e91f0391662c9f8ab7ef6638032c46ef6b82fcad4edf7da7984. No edits to R781-3 code, tie_runs/tie_worker/TIE_EXPOSURE, BEST_CONFIG, profile_cli until collected.

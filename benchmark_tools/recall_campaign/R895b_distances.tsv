@@ -1,0 +1,17 @@
+dataset	case	kind	mode	arm	switch	original	switched	resolved	induced	remaining
+p0	divergent_turnover_73261201	matched	seq	recovery	sham	10	0	0	0	10
+p0	divergent_turnover_73261201	matched	seq	recovery	R	10	10	10	0	0
+p0	divergent_turnover_73261201	genes	seq	recovery	sham	10	0	0	0	10
+p0	divergent_turnover_73261201	genes	seq	recovery	R	10	10	10	0	0
+p0	divergent_turnover_73261201	matched	phy	control	sham	2	0	0	0	2
+p0	divergent_turnover_73261201	matched	phy	control	T	2	0	0	0	2
+p0	divergent_turnover_73261201	genes	phy	control	sham	2	0	0	0	2
+p0	divergent_turnover_73261201	genes	phy	control	T	2	0	0	0	2
+p0	divergent_turnover_73261201	matched	phy	recovery	sham	12	0	0	0	12
+p0	divergent_turnover_73261201	matched	phy	recovery	R	12	10	10	0	2
+p0	divergent_turnover_73261201	matched	phy	recovery	T	12	0	0	0	12
+p0	divergent_turnover_73261201	matched	phy	recovery	RT	12	10	10	0	2
+p0	divergent_turnover_73261201	genes	phy	recovery	sham	12	0	0	0	12
+p0	divergent_turnover_73261201	genes	phy	recovery	R	12	10	10	0	2
+p0	divergent_turnover_73261201	genes	phy	recovery	T	12	0	0	0	12
+p0	divergent_turnover_73261201	genes	phy	recovery	RT	12	10	10	0	2
