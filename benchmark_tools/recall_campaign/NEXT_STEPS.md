@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-27 13:06 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-27 13:18 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -40,12 +40,13 @@ queue notes are in git history and the dated research log.
    Do not use other_reports for R542/R615. Verify ledger and
    timings; never substitute a checkpoint result for production.
 3. Stock installed wheel control: R742c and first three R743
-   complete. 110455 QfO active. Collect R743 replay layers for
+   complete. 110455 QfO failed (R743a stock Phy signal 11); preserved,
+   R808 checked. Fresh identical QfO retry 110740 active. Collect R743 replay layers for
    ob three ygob qfo, then stock_summary.run() as R744.
    Primary hits and unrooted trees reused. Not fresh timings.
 4. BROAD_PROTOCOL.md R702 preregistered before generation. R703,
-   R704, R750/751 and R765 done. R705 p0..4 complete; p5..7
-   110046..48. R706 and independent R752 afterok by history.
+   R704, R750/751 and R765 done. R705 p0..5 complete; p6..7
+   110047..48. R706 and independent R752 afterok by history.
    Do not edit pinned drivers, BEST_CONFIG.json or regeneration
    inputs while active. Collect R705 attempts; R706 scores
    changes support origins; R752 counts, p0 through p7. Run
@@ -99,5 +100,11 @@ queue notes are in git history and the dated research log.
     checks. No scoring of incomplete arms. 1,282 tests. See log.
 11. R806-807 retrospective screen coverage complete. Both tables
     in audit list, reproduce using full research checkout. No change
-    to the locked evaluation or method. R793 p0/p1 passed. R782
+    to the locked evaluation or method. R793 p0..2 passed. R782
     p0,p1 completed, R783 readback still pending.
+12. R809 all-candidate secondary numerical check, release01,
+    4 cores 110741 native then 110742 scalar. R810 one core
+    110751 after both. Collect R809 blocks checks choices on native
+    scalar; R810 parity blocks on qfo. Keep scripts unchanged while
+    active. These are checks, not evidence of R541C timings or
+    resolution of prior failures. See log.

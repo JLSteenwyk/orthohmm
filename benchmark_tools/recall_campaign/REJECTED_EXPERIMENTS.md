@@ -539,3 +539,11 @@ imports and verifies the exact paths in a spawn child before use.
 This issue was confined to the research launcher.
 
 R788 job 110680 failed before input read: run(sys.argv[1:]) supplied list, not string. R788b corrected CLI parsing and added test.
+
+R743a 110455 installed stock graph QfO returned no paired result.
+Phy worker signal 11 after the secondary search, traceback in GC
+while reading candidate labels. All preserved products through
+expansion matched R139; see R808. Neither correct final native
+pairs nor a diagnosis follow from the observed stack. Retry the
+same protocol in an empty folder, without accepting any partial
+readback or weakening the ranking checks.

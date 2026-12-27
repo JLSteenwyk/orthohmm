@@ -12468,3 +12468,61 @@ All source files are tracked. From the full research branch run
 python -B screen_omissions.py then python -B screen_collisions.py.
 R806 needs Python and numpy; R807 standard library only, 3.10+.
 12 checks passed before R807. All changes descriptive only.
+
+### 2026-12-27 13:14 UTC. R743a, R808 and R809-810
+
+110455 failed after 8,875 s. Installed stock postsearch QfO Seq
+returned successfully but Phy stopped on signal 11. The worker
+trace in results/failed_110455_R743-qfo/phy/replay.log shows GC
+during read_index_clusters at recovery_pipeline.py:47, after the
+secondary search and before ranking. No completed paired result.
+Different observations at failure from R541C. Do not attribute a
+cause or count intact Seq as a paired pass. Kept the entire attempt
+(moved from results/R743-qfo). R808 will audit the failed boundary.
+R743 second QfO attempt 110740 from 13:12 UTC with identical 4p,
+32 GiB, 6.5 h and the same two-mode launcher in a new directory.
+305 GiB free then, 6.2 GiB in the preserved attempt; estimate <12
+GiB additional. No changes to the R724 package or workers.
+
+R809. Test if secondary numerical results, including nonsignificant
+hits, depend on the scoring or positional proposal implementation.
+R770 checked the 569,944 significant hits; here materialize every
+proposal and raw score, E-value and normalized score, including
+17,173,639 - 569,944 nonsignificant proposals. Use the R709 frozen
+secondary component on the preserved R708 refined partition. Compare
+production C proposal + native vectorized path with Numba proposal
++ scalar int32 xdrop=0. The index builder, profile construction,
+E-value function and inputs are shared, not independently validated
+through this contrast. Check at each stage, no tolerance and no
+silent fallback to other kernels. Verify all recovery counts and
+final Seq partition. This diagnostic cannot reconstruct unretained
+failed process memory. R810 independent comparison after both.
+4 physical cores 12 GiB, native then scalar, up to 90 min and 5h
+respectively. Release01 environment, separate Numba caches.
+302 GiB free, estimate under 2 GiB including numerical vectors.
+10 targeted tests passed. Neither timings nor new model selection.
+
+    python secondary_matrix.py R809-native
+    python secondary_matrix.py R809-scalar
+
+R808 (replay_failure.py R808-qfo, 110747, frozen01 parent, one
+core) independently rechecked the surviving files. Exact vs R144
+all 8 Seq files. Matches for the four passes in each arm vs R001;
+Phy primary arrays vs R139, final edges and all three expansion
+files (including the identical active clustered file). No completed
+Phy inference. Prior 109282 cache inventory shows secondary JIT
+entries including multiple_database_evalues, but no _query_index.
+That is not a stack trace or proof that these failures are related.
+
+R809 110741, 110742; R810 110751 on both successes. Twenty-two
+targeted checks passed. R809 keeps binary vectors locally only;
+R810 compares their payloads directly, checks layout, E-value
+equality cases, score populations, thresholded counts, source,
+ordering and final recovery concordance. At 13:17 the native arm
+has recorded its first 3,722,466 proposals. Do not refer to this as
+backend equivalence until both complete and the readback passes.
+
+    python other_reports.py R808 boundary layers --datasets qfo
+    python other_reports.py R809 blocks checks choices --datasets native scalar
+    python secondary_parity.py R810-qfo
+    python other_reports.py R810 parity blocks --datasets qfo
