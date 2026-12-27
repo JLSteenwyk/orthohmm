@@ -1,0 +1,2 @@
+run	dataset	job	status	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R655	REC logs through 109450	local	0	3.31	1.64	62976	e3e42d09c5520ff79455f2b47a27732043424986fe62e4001b074d20d94ba56f

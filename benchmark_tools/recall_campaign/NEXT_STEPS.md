@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 03:31 UTC
+Updated 2026-12-27 03:47 UTC
 
 - Frozen R138 967f2b39, R134-supported. Opt-in only, not default.
   R222 confirmed 8/8 original CLI results. Simulations R149-152,
@@ -40,8 +40,13 @@ Updated 2026-12-27 03:31 UTC
   109454+109470..6 Phy; two serial streams of independent
   OrthoFinder3 simulation comparisons on R147 & R148 *only*.
   Do not edit sim_competitor.py. Plan and R650_jobs.tsv contain
-  hashes. R653 audit outputs then R654 seed-paired contrasts.
+  hashes. R653-all 109496 scheduled after both; R654 via sim_compare_report.collect then .run.
   NOT for selection or timing. R541C remains active.
+- R655 allocated attempts through 109450 excluding R541C. R656 all
+  selected records linked to 183 completed tasks and verified 720
+  children; no inference changes. Re-run allocation_audit with new
+  label and latest cutoff after final deployments, keep R655 and
+  R647 intact. R653 script pinned; see end of RESEARCH_LOG.
 - Check both remotes and CI, campaign tests. Complete REPORT.md,
   REPRODUCE.md, evidence checks and BEST_CONFIG.json. Publish
   validated R138 results only after independent validation; preserve

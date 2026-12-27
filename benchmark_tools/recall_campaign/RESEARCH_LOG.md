@@ -10383,3 +10383,76 @@ Slurm allocation per ten-case batch, -p all -w bizon --ntasks=1
 R652 Phy 109454 / 109470..6 afterok. First 641-protein case
 completed both modes; additional cases running. 990 tests passed.
 No inference changes. R541C 109282 active; no new timed jobs.
+
+### 03:39 UTC R653 checks and R655 scope
+
+First rehearsal of R653 against R651/652p0 exposed reference
+families with zero observed descendants (240 empty founder slots
+across 80 simulated inputs, incl projected inputs; not 240 independent
+extinction events). Allow only empty truth slots for concordance
+with R149..152. Keep strict predicted and reference inventories for
+observed genes. Use numeric seed keys for joins. Initial ten cases
+in each mode verified exactly, including the three-way call patterns.
+R653-all 109496 afterok 109469 and 109476. Unchanged inference.
+
+R655 extend attempt accounting beyond the *_jobs receipt filter.
+Tie scheduler results to retained REC/logs with digest and verify
+every R647 row. Include known unlaunched dependencies and probes
+with no retained log; do not equate Slurm completion with a
+validated result. R541C and later releases, simulation comparison
+batches and downstream changes will be audited when complete.
+Keep scheduler elapsed distinct from benchmark wall, do not
+substitute empty scheduler memory or zeros for process resources.
+Repair obsolete draft resource references (R070 evidence only,
+R520 R521 superseded by suffixed IDs, R535 excluded before scoring)
+without changing archived trials. The numbered R647 snapshot refers
+to the record at 2283c0be before R535 log extraction.
+
+### 03:43 UTC. R655 results and R656 design
+
+R655 snapshots published REC log digests through job 109450
+except 109282 (active), plus known dependencies and two probes.
+1863 distinct allocations: 1728 complete, 110 failed attempts,
+24 cancellations (16 without start), one timeout. The latter
+R218 QfO partial is not a completed runtime. All 1596 R647
+statuses and digests agree; all 1844 named logs in scope have
+a matching job name and project working directory. Jobs 108858
+and 108859 (R490probe) failed, no named campaign log; cancelled
+107436 also no named log. No use of probe output. No claim this
+counts all shell processes (e.g. local table aggregations or
+unobserved never-started dependencies).
+
+R656 independent binding: publication inputs must have final
+COMPLETED and 0:0 in Slurm. Check trace receipts, eligibility,
+official QfO assessments, timing-plan receipts, all eight CLI
+results, and selected simulation, stress, transfer and limiting
+experiments against R655. Verify digests of the files named
+in those top-level receipts, retaining a compact hash inventory.
+This complements, not replaces, per-output scientific audits.
+No recounting predictions or ranking on different cohorts.
+
+### 03:47 UTC. R656 verified
+
+R656 109540 183/183 publication jobs complete. 720 named
+children, 2018566861 bytes rehashed. Includes all R139..146
+recovery executions, 36 R179 timings, 21 trace jobs, confirmation
+and transfer sources, R539 test logs, scheduled official and
+analysis receipts. R175_identity.scoring_sha256 refers to the
+*score table*, R175_scores.assessment to the *official receipt*;
+the first crosswalk draft confused those two. Now verifies
+both, plus audit hashes and pre-campaign qcan23 native control.
+All twelve assessment scores match, mapping loss zero. Not a
+fresh execution of the QfO server. Corrected R070, R520-521,
+R535 and R222 table references. 998 campaign tests passed.
+
+    python allocation_audit.py  # scheduler needed on original host
+    python publication_receipts.py R656-all
+    python other_reports.py R656 receipts --datasets all
+    # After R653-all finishes use original e5c native environment:
+    python -c 'import sim_compare_report as m; m.collect()'
+    python sim_compare_report.py
+
+Retain R655 initial attempts table. For final roll-up call
+allocation_audit.run("R<new>", <max_job_id>) and status_audit
+on the expanded tables. Do not rewrite earlier R647 or R536.
+R650..2 must not be modified while active, nor R653 after queue.
