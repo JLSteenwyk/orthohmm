@@ -26,12 +26,10 @@ Updated 2026-12-27 10:06 UTC
   deployment_report.one("R542") on full completion. R614 109302..310
   after 109290, R615 109311; deployment_report.one("R615") only
   after successful audit. Do NOT use other_reports for those two.
-- R659/661 complete. R660 YGOB and Three passed, QfO 109613,
-  OB 109615 complete. R662..665 YGOB 109679..682 and
-  Three 109692..695 complete; OB 109696..699 complete, QfO 109700..703, R666
-  official offline 109704. Collect R660 trees; R662 cells
-  differences; R663/664 guides; R665 cells differences effects
-  across ob three qfo ygob via other_reports. R666 official path.
+- R659..665 complete. R666 failed pre-submit because the
+  unexpanded workflow can emit pairs across root groups. R666b
+  110527 verifies original pair files against input families,
+  actual cross-root counts and unchanged offline QfO engine.
   Never edit scripts pinned by scheduled runs.
 - R650..658 and R667..698 complete. R677 diagnostic only: widening
   primary search improves divergent Phy and loses Seq precision.
@@ -106,9 +104,9 @@ Updated 2026-12-27 10:06 UTC
   10 report tables in 222-file isolated packet. Do not replace
   R138 with release01 in the timing or biological study.
 - R747a independent QfO pair conversion (R155) passed. Job 110466
-  R747b repeat R666 after 109704; other_reports R747b pairs
+  R747b repeat R666b after 110527; other_reports R747b pairs
   --datasets qfo then expansion_receipt.run() as R747 which also
-  emits R666_jobs.tsv. R748 expansion_summary.run() after this
+  emits R666b_jobs.tsv. R748 expansion_summary.run() after this
   and global collection R660,662..665. R749 export audit. R747
   and R748 are readbacks, not replacements for any inference.
 - R750 and R751 completed. Eight histories regenerated in
@@ -123,19 +121,14 @@ Updated 2026-12-27 10:06 UTC
   R704/R705 attempts, R706 scores changes origins support, R707
   effects changes support, R751_cases, R752_counts, R753_verified
   and R755_origins. Explain optional dense_pairs scoring.
-- R660-QfO 109613 nearing end of trees; check R662..666. R743
-  OB complete, Three active; deployment command C still active.
-- R660/R662 complete and collected. R666 failed strict assumption
-  about native pairs and root groups before submission 109704.
-  R666b after accounting for cross-root pairs: 110527; redirected
-  job 110466 R747b afterok:110527. Same R747/R748 commands but
-  use R666b_jobs for successful run. R666_jobs preserves failure.
-  Collect R663..5 after QfO. R756..759 add policy controls and
-  joint uncertainty; see log. Preserve all unfiltered pairs.
-
-- R663 collected. R756 OB and Three passed. R756a (110531)
-  failed on integer YGOB group names. Change to str(g) only for
-  YGOB, preserve empty failed destination separately and resubmit.
-  R756 QfO 110533 afterok:109702. Collect R756 policy scores then
-  R757 expansion_policy.run(), R758..759. Include in portable audit.
-  Pin the two driver revisions on respective datasets.
+- R756..761 complete (including fixes R756a, R758a). R756..757
+  separate family re-estimation, guide, root and satellite policy;
+  use R759 paired intervals (the correction is per endpoint,
+  not across endpoints). R761 sparsity is a sensitivity analysis,
+  not guide correctness. 110556 Three and 110557 QfO afterok
+  R762 guide occupancy; collect counts calls --datasets three qfo.
+  R763 guide_balance.run() and R749 export: add expansion_summary,
+  expansion_policy, expansion_intervals, expansion_marker_support
+  and guide_balance with relevant tables, adjust report, test in
+  clean isolated ZIP. R743 OB and Three complete. R541C retry
+  in clustering. 315 GiB free, maintain safety margin.

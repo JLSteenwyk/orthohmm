@@ -1,7 +1,15 @@
 import numpy as np
 import pytest
 
-from expansion_layers import partition,policy
+from expansion_layers import partition,policy,pillars
+
+
+def test_pillar_labels_are_nonempty_text():
+    class Input:
+        names = ["a","b","c"]
+    result,counts = pillars(Input,np.array([0,0,3]),{"p":["a","b"],"q":["c"]},set(Input.names))
+    assert result["tp"]==1 and result["f1"]==1
+    assert counts.tolist()==[[1,0,0],[0,0,0]]
 
 
 def fixture():

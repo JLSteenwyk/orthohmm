@@ -11890,3 +11890,87 @@ Tests: 1,189 passed before R756/757; 26/26 focused including 10
 new policy tests passed. Wrapper: expansion_layers.py R756-ob;
 collect policy scores from all four, keep units.npz in scratch.
 R666b still running at Nextflow; do not yet count as validated.
+
+### 10:30 UTC. Marker follow-up design before alignments and unrooted splits
+
+R760/761 prompted by the R663 rooted comparison, not prespecified.
+Recover original and expanded single-copy markers, validate each
+supermatrix, count shared marker sets by exact genes rather than
+family index and compare inherited guides ignoring the root.
+Retain the full comparison and report the induced trees after
+requiring at least two or at least four selected markers on each
+side for each taxon. Use identical intersections, collapse duplicate
+splits, omit trivial splits, give denominators. These are not
+new guides, a support probability or a topology gold standard.
+No new searches or models. Current free 300 GiB; <5 MiB persisted.
+R758a, job 110538, TypeError before data access (driver SHA
+5a9ff40022a948644a2bdce76634deea8d5f1389f3131004e72b23c681e2d950,
+missing sys.argv[1] in __main__). Retry 110540 passed. A preview
+requested Three shortly before its receipt; repeat after completion
+verified 48 effects each on OB, Three and YGOB. R756a failed
+empty destination moved to results/failed_110531_R756-ygob.
+R756 driver revision changes only data[str(g)] rather than data[g]
+for YGOB; now bd49c4d89ef56226529a8dccb951ea697c129b9fb8e63850741c71d9c028e451.
+Text-label regression and 33 targeted tests passed. Jobs 110535
+YGOB, 110541/542 OB and Three paired counts complete. QfO pending.
+
+### 10:36 UTC. What changed when the species guides differed?
+
+Both R665 swaps complete. All 16 policy replays in R756 agree
+exactly with emitted calls. R757 reconciles the native differences.
+R760/761: on QfO, 39/75 unrooted splits shared, 37/54 when requiring
+two markers in both arms, 40/42 requiring four. Selected markers:
+18 vs 25 (3 identical); tips on a single marker 3 vs 19. This does
+not estimate topology accuracy and could reflect a different
+sampling of taxa. Follow-up R762/763 retrospective census on the
+two panels with different species trees. Attribute changed
+reference decisions and native calls to the lesser number of
+markers covering either tip in either guide (1, 2-3, >=4 and
+unmapped). A->B, C->D matched swaps; joint expansion and both
+opt-in contrasts as controls. Retain missing relationships and
+all reference denominators; raw counts never replace SwissTrees
+or TreeFam-A estimators. No retuning. Expected <2 MiB output.
+
+### 10:39 UTC. R664..665, R756..761 results and reproducibility
+
+R664+665 collected, all four datasets passed. R756 events,
+root-only and delivered layers verified. Input populations and
+reference conventions unchanged: group scores for OB, Three,
+YGOB, native pairs for QfO. Under equal root filtering, the
+two-order family and guide terms (percentage points F1) were
+-0.697 and zero OB (+1.492 satellite), +4.867 and +0.114 Three
+(-0.069 satellite), +0.454 and zero YGOB (+0.101 satellite).
+On QfO, the corresponding pairs of terms were +0.396 and +0.001
+VGNC, +3.366 and +1.276 SwissTrees, +1.629 and +0.705 TreeFam-A.
+Root containment alone reduces original TreeFam-A F1 0.656 pp.
+No interpretations of unmatched effects as a single operation.
+
+R758 pools exact identical sufficient-statistic rows with multiplicity,
+not similarly sized families. R759 applies multinomial sampling on
+their integer frequencies; all 14 point estimates per endpoint
+checked before intervals. 100,000 draws per endpoint. Only Three
+and YGOB recovery Phy F1 gains have positive Bonferroni lower bounds
+among the four family-resolved endpoints. Yeast Phy precision
+change -0.0684 pp (adjusted -0.1136 to -0.0350). Not an argument
+for default promotion. Guide variation, especially with sparse
+membership, does not establish topology correctness. Use R761
+denominators. 1,209 tests passed with four warnings before R762;
+three targeted checks of binning and contrasts passed separately.
+
+    python expansion_layers.py R756-ob
+    python other_reports.py R756 policy scores --datasets ob three qfo ygob
+    python expansion_policy.py
+    python expansion_counts.py R758-ob
+    python other_reports.py R758 proof units --datasets ob three qfo ygob
+    python expansion_intervals.py
+    python expansion_markers.py R760-ob
+    python other_reports.py R760 sources markers topology --datasets ob three qfo ygob
+    python expansion_marker_support.py
+    python guide_strata.py R762-three
+
+One job per dataset (R762 only three and qfo). For original
+receipt identity use R756 96b81240 only for ob and three, text
+labels revision for qfo and ygob. Regeneration on new job IDs
+changes execution receipts. Full source paths in the local logs.
+R760 on e5c44d89 standard campaign path. 110547/553..555. R758
+110540..543. Guide contrast runs 110556 and 110557.

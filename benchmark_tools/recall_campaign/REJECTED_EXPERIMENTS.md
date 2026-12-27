@@ -517,3 +517,6 @@ Do not remove cross-root predictions from the native ablation.
 R756a (110531) failed at the YGOB interface: the evaluator requires
 text group names even for an internally indexed partition. This
 was unrelated to inference or membership. Do not score this attempt.
+
+R758a 110538 did not pass the label argument to run(); failed
+before data or outputs. Only the invocation was corrected.

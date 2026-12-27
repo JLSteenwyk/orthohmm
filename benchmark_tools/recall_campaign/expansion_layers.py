@@ -137,7 +137,7 @@ def policy(expanded,pre,post,raw,emitted,stats,manifest):
 def pillars(d,groups,refs,universe):
     data = defaultdict(list)
     for i,g in enumerate(groups):
-        data[g].append(d.names[i])
+        data[str(g)].append(d.names[i])
     summary = yeast.score_groups(data,refs,universe)
     records = sorted(summary["records"],key=lambda r:r["pillar"])
     ts = np.array([[v[k] for k in COUNTS] for v in records],float)
