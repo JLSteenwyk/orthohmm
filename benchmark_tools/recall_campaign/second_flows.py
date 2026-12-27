@@ -1,4 +1,5 @@
 """R833. Where could the *direct* secondary search supply evidence for scored pairs?"""
+import csv
 import os
 import sys
 
@@ -125,6 +126,17 @@ def one(ref,mode,old,new,op,first,trace,ev):
     return positives,errors
 
 
+def export(dest,name,data):
+    path = dest/(name+".tsv")
+    if data or name!="errors":
+        table(path,data)
+        return
+    # A verified zero FP union has a schema but no observations.
+    with path.open("x",newline="") as handle:
+        csv.writer(handle,delimiter="\t",lineterminator="\n").writerow(
+            ("mode","endpoint","primary","stage",*NEGATIVE[1:]))
+
+
 def run(label):
     if task_cpus()!=1:
         raise ValueError("Single evaluator")
@@ -158,7 +170,7 @@ def run(label):
                 output[column].extend(dict(mode=mode,endpoint=ref.name,**r) for r in items)
             print(mode,ref.name,len(data[0]),len(data[1]),flush=True)
     for name,records_ in output.items():
-        table(dest/(name+".tsv"),records_)
+        export(dest,name,records_)
     write(dest/"verified.json",dict(job=os.environ["SLURM_JOB_ID"],dataset=ds,script=digest(__file__),
          design=stamp,primary=row["sha256"],comparison=digest(HERE/"R493_deltas.tsv"),
          files={p.name:digest(p) for p in dest.iterdir()}))

@@ -479,6 +479,49 @@ recall denominators on tree references. The constant smoothing term
 cancels in contrasts. Paired intervals use the same 20,000 draws as
 R669. No family interval is implied for VGNC or pooled TreeFam-A.
 
+### Which partners could the second search score?
+
+The second search nominates at most one target per representative
+and missing species. A different choice of target could supply a
+new direct hit for at most 13 of 1,817 missed VGNC positives but
+203 of 991 missed Three Kingdoms positives, with the requests and
+scoring fixed. These are raw counts, not attainable increments in
+weighted recall.
+
+<!-- secondary -->
+| Endpoint | Phy misses | Within species | Primary hit | Second only | Neither | Passing direction available | Passing only outside requests | Neither direction passes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| OrthoBench | 16,842 | 0 | 1,860 | 150 | 14,832 | 1,217 | 6,465 | 7,150 |
+| VGNC | 1,817 | 2 | 1,351 | 100 | 364 | 13 | 271 | 80 |
+| SwissTrees | 987 | 3 | 132 | 6 | 846 | 108 | 308 | 430 |
+| TreeFam-A | 22,186 | 592 | 7,488 | 353 | 13,753 | 1,282 | 7,970 | 4,501 |
+| Three Kingdoms | 991 | 0 | 121 | 53 | 817 | 203 | 363 | 251 |
+<!-- /secondary -->
+
+The first four categories sum to all Phy misses after recovery.
+The last three partition only the **Neither** column using forced
+direction-specific HMM scores. Within-species exclusions apply to
+QfO, not to the orthogroup benchmarks. Of the 817 unsupported
+Three Kingdoms misses, 359 had a nonsingleton source with a missing
+taxon but no selected representative in the pair. Another 308
+had a representative that nominated another target. The remaining
+150 included 121 singleton, 15 already represented, one empty
+proposal and 13 below-cutoff cases. A proposal alone cannot establish
+orthology. A different selection could displace a correct choice
+or change other assignments, and an indirect bridge can recover
+positives without proposing either endpoint.
+
+[R832](R832_design.tsv) matched the per-taxon proposal counts and
+all 609,972 new directed significant scores across the three inputs.
+[R833](R833_positives.tsv) tracks both modes and both directions
+against the original evidence. [R834b](R834b_room.tsv) separates
+the search restrictions, and [the channel counts](R834b_channels.tsv)
+include false positives. On QfO the two R809 replays agreed exactly
+before thresholding on 17,173,639 proposals and scores, including
+16,603,695 rejections. Both used the same input and indexing
+implementation. This agreement cannot explain the separate failed
+end-to-end or stock-package runs.
+
 ## Independent tests and stress tests
 
 The first seven conditions used ten post-lock Zombi seeds and the

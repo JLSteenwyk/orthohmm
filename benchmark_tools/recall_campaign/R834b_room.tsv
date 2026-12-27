@@ -1,0 +1,11 @@
+dataset	mode	endpoint	fn	within_species	primary	supplement_only	neither	represented	singleton	not_chosen	no_proposal	other_target	below_cutoff	weak	unavailable	available
+ob	seq	OrthoBench	19281	0	2269	223	16789	8234	1740	2959	8	3761	87	7339	7849	1601
+ob	phy	OrthoBench	16842	0	1860	150	14832	7309	1425	2672	8	3335	83	7150	6465	1217
+three	seq	Three Kingdoms	1141	0	117	89	935	2	105	436	1	378	13	249	415	271
+three	phy	Three Kingdoms	991	0	121	53	817	15	121	359	1	308	13	251	363	203
+qfo	seq	VGNC	1028	2	614	98	314	31	172	52	0	40	19	79	222	13
+qfo	seq	SwissTrees	1093	3	145	16	929	20	129	472	0	305	3	434	354	141
+qfo	seq	TreeFam-A	18636	592	5338	375	12331	1449	4947	3329	1	2517	88	4480	6440	1411
+qfo	phy	VGNC	1817	2	1351	100	364	65	186	56	0	40	17	80	271	13
+qfo	phy	SwissTrees	987	3	132	6	846	56	109	410	0	268	3	430	308	108
+qfo	phy	TreeFam-A	22186	592	7488	353	13753	2732	5253	3301	1	2374	92	4501	7970	1282

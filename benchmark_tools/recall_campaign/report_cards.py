@@ -45,6 +45,19 @@ def funnel():
                "Seq","Candidate","Phy","Phy + recovery"],result)
 
 
+def secondary():
+    fields = ("fn","within_species","primary","supplement_only","neither","available","unavailable","weak")
+    data = []
+    for ep in ENDPOINTS:
+        row, = records("R834b_room",mode="phy",endpoint=ep)
+        n = [int(row[k]) for k in fields]
+        if sum(n[1:5])!=n[0] or sum(n[5:])!=n[4] or min(n)<0:
+            raise ValueError("Overlapping secondary evidence")
+        data.append([ep,*[f"{x:,}" for x in n]])
+    return md(["Endpoint","Phy misses","Within species","Primary hit","Second only","Neither",
+               "Passing direction available","Passing only outside requests","Neither direction passes"],data)
+
+
 def principal():
     scores = records("R719_contrasts", study="principal")
     out = []
@@ -223,7 +236,7 @@ def family_limits():
     return md(["Endpoint","Units","Expansion","Seq recovery","Phy recovery","Phy vs OrthoFinder-Phy"],data)
 
 
-CARDS = dict(funnel=funnel, principal=principal, methods=methods, limitations=limitations,
+CARDS = dict(funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,
              ablation=ablation,guide_counts=guide_counts,family_limits=family_limits,
              transfer=transfer, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)
 

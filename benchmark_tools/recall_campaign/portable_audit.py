@@ -46,6 +46,7 @@ import expansion_intervals
 import expansion_marker_support
 import guide_balance
 import raw_compare
+import second_balance
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -380,6 +381,7 @@ def run():
         (guide_balance,("R763_balance",)),
         (expansion_intervals,("R759_intervals",)),
         (raw_compare,("R829_check",)),
+        (second_balance,("R834b_channels","R834b_room",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

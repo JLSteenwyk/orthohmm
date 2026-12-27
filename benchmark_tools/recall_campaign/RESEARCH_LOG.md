@@ -12760,3 +12760,32 @@ Three 110812 failed export (no FP rows in either mode). Store
 header without adding observations. R743b failed 110740; do
 NOT pool it as a complete installed replay. R835 will validate
 its matched and mismatched fields. 23 focused readback tests passed.
+
+R833 Three 110814 passed after accepting a zero-row errors
+file with column labels; six focused checks passed. No other
+changes, OB and QfO use abaabc76. R835 stock_difference on the
+incomplete 110740 Seq worker. Nine stock tests passed.
+R836 diagnostic plan: observe the unchanged stock worker with
+a read-only wrapper at the boundary of each missing_taxa block,
+not a new application. Preserve all proposals, input order, scores
+and decisions even on an unsuccessful later stage. Compare against
+R809 and R832 before trusting the new result. Keep the original
+R743 criteria, donor checkpoint and 4p 32 GiB. 288 GiB free, plan
+under 10 GiB total incremental. Use Slurm. Not a timing run,
+not selecting thresholds. R837 secondary readback required.
+
+14:33 UTC. R834b scope from R005, then accounting in run().
+R493 raw pair transitions verified for all 10 arms; all 3 observed
+provenance classes in R777 verified by support category and
+endpoint for both added positives and errors. R834b_room contains
+the raw FN denominators after recovery, not imputed accuracies.
+A passing available direction means a representative's query
+scheduled the partner species and R003 forced that directed HMM
+score below threshold; do not infer the effect of changing top-k.
+See REPORT.md. R835 110816 via frozen01 parent, R836 110817 with
+the same parent and the installed R724 child. 38 tests passed.
+
+    python second_flows.py R833-STUDY
+    python second_balance.py
+    python stock_difference.py R835-qfo
+    python stock_observed.py R836-qfo

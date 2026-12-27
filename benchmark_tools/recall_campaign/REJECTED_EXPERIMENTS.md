@@ -554,3 +554,10 @@ and one fewer family link. No Phy execution. No relaxation. Folder
 results/failed_110740_R743-qfo retained for R835. R833a Three
 110812 in failed_110812_R833-three failed writing zero FP rows;
 no result used. Re-run only the export/analysis from R832.
+
+R834 first accounting check rejected, not used. The R833 support
+column includes unfiltered within-species HMM evidence. The
+R649 search stage conditions on eligibility. For VGNC and TreeFam-A
+this explains the differences of 2 and 202 directly supported
+labels. R834b keeps the same full score denominators while separating
+all within-species exclusions before reconciling.

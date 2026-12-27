@@ -153,3 +153,13 @@ continue; verify receipts. Next packet R754 after R752 and R794.
 R831 interim audit passed. After final jobs incl R542 and R615
 use close_attempts.run(fresh_ID,last_Slurm_ID) and include the
 extension with R647/R655. Ensure no unclassified new allocations.
+
+R831..835 passed except explicitly recorded R833a, R834.
+Stock retry 110740 R743b failed one hit and one link low with
+eight identical Seq products; no paired result. R836 110817
+trace-enabled stock rerun via stock_observed.py, 4p 32 GiB,
+under identical acceptance checks. Inspect worker logs and trace
+in results/R836-qfo. Require R837 evidence check and list
+instrumentation explicitly before assembling R744. R809 and
+R810 exact. R812 110774 active. R541C finished primary search.
+Include second_balance and R834b aggregate checks in R754.

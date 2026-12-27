@@ -1,0 +1,31 @@
+dataset	mode	endpoint	support	retained_tp	added_tp	lost_tp	missed_both	retained_fp	removed_fp	added_fp	fn
+ob	seq	OrthoBench	primary	13647	20	0	2269	2539	19	29	2269
+ob	seq	OrthoBench	supplement_only	0	72	0	223	0	0	3	223
+ob	seq	OrthoBench	neither	6004	218	0	16789	1687	75	85	16789
+ob	phy	OrthoBench	primary	14067	9	0	1860	2387	0	1	1860
+ob	phy	OrthoBench	supplement_only	91	54	0	150	24	0	0	150
+ob	phy	OrthoBench	neither	8002	177	0	14832	3478	0	19	14832
+three	seq	Three Kingdoms	primary	3329	214	0	117	0	0	0	117
+three	seq	Three Kingdoms	supplement_only	0	146	0	89	0	0	0	89
+three	seq	Three Kingdoms	neither	1847	675	0	935	0	0	0	935
+three	phy	Three Kingdoms	primary	3443	96	0	121	0	0	0	121
+three	phy	Three Kingdoms	supplement_only	86	96	0	53	0	0	0	53
+three	phy	Three Kingdoms	neither	2156	484	0	817	0	0	0	817
+qfo	seq	VGNC	primary	19501	2815	14	600	8476	1155	13	614
+qfo	seq	VGNC	supplement_only	0	64	0	98	0	0	0	98
+qfo	seq	VGNC	neither	472	54	3	311	5712	696	0	314
+qfo	seq	SwissTrees	primary	2218	14	18	127	997	224	0	145
+qfo	seq	SwissTrees	supplement_only	0	0	0	16	0	0	1	16
+qfo	seq	SwissTrees	neither	876	115	10	919	338	149	1	929
+qfo	seq	TreeFam-A	primary	14308	2159	27	5311	2984	313	286	5338
+qfo	seq	TreeFam-A	supplement_only	0	172	0	375	0	0	10	375
+qfo	seq	TreeFam-A	neither	6957	1310	25	12306	2124	143	237	12331
+qfo	phy	VGNC	primary	19182	2397	6	1345	11	0	0	1351
+qfo	phy	VGNC	supplement_only	27	35	0	100	0	0	0	100
+qfo	phy	VGNC	neither	459	17	1	363	2	0	0	364
+qfo	phy	SwissTrees	primary	2234	11	9	123	1	1	0	132
+qfo	phy	SwissTrees	supplement_only	10	0	0	6	0	0	0	6
+qfo	phy	SwissTrees	neither	1009	65	0	846	0	2	0	846
+qfo	phy	TreeFam-A	primary	13027	1290	43	7445	543	6	72	7488
+qfo	phy	TreeFam-A	supplement_only	146	48	0	353	3	0	0	353
+qfo	phy	TreeFam-A	neither	6487	358	39	13714	261	22	19	13753

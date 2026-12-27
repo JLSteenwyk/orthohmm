@@ -1,0 +1,199 @@
+dataset	mode	endpoint	primary	stage	forced	missed_both	lost_tp	added_tp	retained_tp
+ob	seq	OrthoBench	0	represented	weak	3631	0	0	114
+ob	seq	OrthoBench	0	represented	unavailable	4603	0	0	5890
+ob	seq	OrthoBench	0	singleton	weak	546	0	1	0
+ob	seq	OrthoBench	0	singleton	unavailable	1194	0	1	0
+ob	seq	OrthoBench	0	not_chosen	weak	1255	0	20	0
+ob	seq	OrthoBench	0	not_chosen	unavailable	1704	0	124	0
+ob	seq	OrthoBench	0	no_proposal	available	8	0	0	0
+ob	seq	OrthoBench	0	other_target	weak	1854	0	19	0
+ob	seq	OrthoBench	0	other_target	unavailable	315	0	3	0
+ob	seq	OrthoBench	0	other_target	available	1592	0	50	0
+ob	seq	OrthoBench	0	below_cutoff	weak	53	0	0	0
+ob	seq	OrthoBench	0	below_cutoff	unavailable	33	0	0	0
+ob	seq	OrthoBench	0	below_cutoff	available	1	0	0	0
+ob	seq	OrthoBench	0	hit	available	223	0	72	0
+ob	seq	OrthoBench	1	represented	unavailable	1263	0	0	13647
+ob	seq	OrthoBench	1	singleton	unavailable	111	0	1	0
+ob	seq	OrthoBench	1	not_chosen	unavailable	445	0	10	0
+ob	seq	OrthoBench	1	no_proposal	available	2	0	0	0
+ob	seq	OrthoBench	1	other_target	unavailable	24	0	0	0
+ob	seq	OrthoBench	1	other_target	available	345	0	9	0
+ob	seq	OrthoBench	1	below_cutoff	unavailable	9	0	0	0
+ob	seq	OrthoBench	1	hit	available	70	0	0	0
+ob	phy	OrthoBench	0	represented	weak	3545	0	0	200
+ob	phy	OrthoBench	0	represented	unavailable	3764	0	0	6729
+ob	phy	OrthoBench	0	singleton	weak	510	0	2	35
+ob	phy	OrthoBench	0	singleton	unavailable	915	0	1	279
+ob	phy	OrthoBench	0	not_chosen	weak	1222	0	21	32
+ob	phy	OrthoBench	0	not_chosen	unavailable	1450	0	78	300
+ob	phy	OrthoBench	0	no_proposal	available	8	0	0	0
+ob	phy	OrthoBench	0	other_target	weak	1824	0	6	43
+ob	phy	OrthoBench	0	other_target	unavailable	303	0	0	15
+ob	phy	OrthoBench	0	other_target	available	1208	0	69	365
+ob	phy	OrthoBench	0	below_cutoff	weak	49	0	0	4
+ob	phy	OrthoBench	0	below_cutoff	unavailable	33	0	0	0
+ob	phy	OrthoBench	0	below_cutoff	available	1	0	0	0
+ob	phy	OrthoBench	0	hit	available	150	0	54	91
+ob	phy	OrthoBench	1	represented	unavailable	1038	0	0	13872
+ob	phy	OrthoBench	1	singleton	unavailable	57	0	1	54
+ob	phy	OrthoBench	1	not_chosen	unavailable	381	0	4	70
+ob	phy	OrthoBench	1	no_proposal	available	2	0	0	0
+ob	phy	OrthoBench	1	other_target	unavailable	24	0	0	0
+ob	phy	OrthoBench	1	other_target	available	295	0	4	55
+ob	phy	OrthoBench	1	below_cutoff	unavailable	9	0	0	0
+ob	phy	OrthoBench	1	hit	available	54	0	0	16
+three	seq	Three Kingdoms	0	represented	weak	2	0	0	16
+three	seq	Three Kingdoms	0	represented	unavailable	0	0	0	1831
+three	seq	Three Kingdoms	0	singleton	weak	31	0	0	0
+three	seq	Three Kingdoms	0	singleton	unavailable	74	0	23	0
+three	seq	Three Kingdoms	0	not_chosen	weak	110	0	25	0
+three	seq	Three Kingdoms	0	not_chosen	unavailable	326	0	227	0
+three	seq	Three Kingdoms	0	no_proposal	available	1	0	2	0
+three	seq	Three Kingdoms	0	other_target	weak	100	0	69	0
+three	seq	Three Kingdoms	0	other_target	unavailable	8	0	4	0
+three	seq	Three Kingdoms	0	other_target	available	270	0	323	0
+three	seq	Three Kingdoms	0	below_cutoff	weak	6	0	2	0
+three	seq	Three Kingdoms	0	below_cutoff	unavailable	7	0	0	0
+three	seq	Three Kingdoms	0	hit	available	89	0	146	0
+three	seq	Three Kingdoms	1	represented	unavailable	0	0	0	3329
+three	seq	Three Kingdoms	1	singleton	unavailable	12	0	32	0
+three	seq	Three Kingdoms	1	not_chosen	unavailable	31	0	61	0
+three	seq	Three Kingdoms	1	no_proposal	available	0	0	1	0
+three	seq	Three Kingdoms	1	other_target	unavailable	0	0	4	0
+three	seq	Three Kingdoms	1	other_target	available	33	0	96	0
+three	seq	Three Kingdoms	1	below_cutoff	available	0	0	1	0
+three	seq	Three Kingdoms	1	hit	available	41	0	19	0
+three	phy	Three Kingdoms	0	represented	weak	2	0	0	16
+three	phy	Three Kingdoms	0	represented	unavailable	13	0	0	1818
+three	phy	Three Kingdoms	0	singleton	weak	31	0	0	0
+three	phy	Three Kingdoms	0	singleton	unavailable	90	0	4	3
+three	phy	Three Kingdoms	0	not_chosen	weak	113	0	17	5
+three	phy	Three Kingdoms	0	not_chosen	unavailable	246	0	184	123
+three	phy	Three Kingdoms	0	no_proposal	available	1	0	2	0
+three	phy	Three Kingdoms	0	other_target	weak	99	0	57	13
+three	phy	Three Kingdoms	0	other_target	unavailable	7	0	4	1
+three	phy	Three Kingdoms	0	other_target	available	202	0	215	176
+three	phy	Three Kingdoms	0	below_cutoff	weak	6	0	1	1
+three	phy	Three Kingdoms	0	below_cutoff	unavailable	7	0	0	0
+three	phy	Three Kingdoms	0	hit	available	53	0	96	86
+three	phy	Three Kingdoms	1	represented	unavailable	19	0	0	3310
+three	phy	Three Kingdoms	1	singleton	unavailable	23	0	21	0
+three	phy	Three Kingdoms	1	not_chosen	unavailable	25	0	24	43
+three	phy	Three Kingdoms	1	no_proposal	available	0	0	1	0
+three	phy	Three Kingdoms	1	other_target	unavailable	1	0	1	2
+three	phy	Three Kingdoms	1	other_target	available	27	0	38	64
+three	phy	Three Kingdoms	1	below_cutoff	available	0	0	0	1
+three	phy	Three Kingdoms	1	hit	available	26	0	11	23
+qfo	seq	VGNC	0	represented	weak	9	0	0	16
+qfo	seq	VGNC	0	represented	unavailable	19	3	0	456
+qfo	seq	VGNC	0	singleton	weak	15	0	0	0
+qfo	seq	VGNC	0	singleton	unavailable	157	0	28	0
+qfo	seq	VGNC	0	not_chosen	weak	18	0	2	0
+qfo	seq	VGNC	0	not_chosen	unavailable	34	0	20	0
+qfo	seq	VGNC	0	other_target	weak	26	0	0	0
+qfo	seq	VGNC	0	other_target	unavailable	1	0	0	0
+qfo	seq	VGNC	0	other_target	available	13	0	1	0
+qfo	seq	VGNC	0	below_cutoff	weak	11	0	3	0
+qfo	seq	VGNC	0	below_cutoff	unavailable	8	0	0	0
+qfo	seq	VGNC	0	hit	available	98	0	64	0
+qfo	seq	VGNC	1	represented	unavailable	9	14	0	19501
+qfo	seq	VGNC	1	singleton	unavailable	411	0	2808	0
+qfo	seq	VGNC	1	not_chosen	unavailable	57	0	2	0
+qfo	seq	VGNC	1	other_target	available	18	0	2	0
+qfo	seq	VGNC	1	below_cutoff	unavailable	4	0	0	0
+qfo	seq	VGNC	1	hit	available	103	0	3	0
+qfo	seq	SwissTrees	0	represented	weak	12	0	0	23
+qfo	seq	SwissTrees	0	represented	unavailable	1	10	0	853
+qfo	seq	SwissTrees	0	singleton	weak	57	0	0	0
+qfo	seq	SwissTrees	0	singleton	unavailable	72	0	0	0
+qfo	seq	SwissTrees	0	not_chosen	weak	208	0	26	0
+qfo	seq	SwissTrees	0	not_chosen	unavailable	264	0	63	0
+qfo	seq	SwissTrees	0	other_target	weak	160	0	11	0
+qfo	seq	SwissTrees	0	other_target	unavailable	4	0	0	0
+qfo	seq	SwissTrees	0	other_target	available	141	0	14	0
+qfo	seq	SwissTrees	0	below_cutoff	weak	0	0	1	0
+qfo	seq	SwissTrees	0	below_cutoff	unavailable	3	0	0	0
+qfo	seq	SwissTrees	0	hit	available	16	0	0	0
+qfo	seq	SwissTrees	1	represented	unavailable	0	18	0	2218
+qfo	seq	SwissTrees	1	singleton	unavailable	40	0	0	0
+qfo	seq	SwissTrees	1	not_chosen	unavailable	44	0	6	0
+qfo	seq	SwissTrees	1	other_target	available	34	0	6	0
+qfo	seq	SwissTrees	1	hit	available	9	0	2	0
+qfo	seq	TreeFam-A	0	represented	weak	1103	0	0	55
+qfo	seq	TreeFam-A	0	represented	unavailable	711	25	0	6902
+qfo	seq	TreeFam-A	0	singleton	weak	1092	0	2	0
+qfo	seq	TreeFam-A	0	singleton	unavailable	3855	0	406	0
+qfo	seq	TreeFam-A	0	not_chosen	weak	1266	0	49	0
+qfo	seq	TreeFam-A	0	not_chosen	unavailable	2063	0	390	0
+qfo	seq	TreeFam-A	0	no_proposal	unavailable	1	0	0	0
+qfo	seq	TreeFam-A	0	no_proposal	available	0	0	1	0
+qfo	seq	TreeFam-A	0	other_target	weak	1034	0	44	0
+qfo	seq	TreeFam-A	0	other_target	unavailable	72	0	10	0
+qfo	seq	TreeFam-A	0	other_target	available	1411	0	398	0
+qfo	seq	TreeFam-A	0	below_cutoff	weak	76	0	7	0
+qfo	seq	TreeFam-A	0	below_cutoff	unavailable	12	0	3	0
+qfo	seq	TreeFam-A	0	hit	available	375	0	172	0
+qfo	seq	TreeFam-A	1	represented	unavailable	276	27	0	14308
+qfo	seq	TreeFam-A	1	singleton	unavailable	4379	0	2022	0
+qfo	seq	TreeFam-A	1	not_chosen	unavailable	537	0	52	0
+qfo	seq	TreeFam-A	1	other_target	unavailable	5	0	0	0
+qfo	seq	TreeFam-A	1	other_target	available	221	0	49	0
+qfo	seq	TreeFam-A	1	below_cutoff	unavailable	7	0	0	0
+qfo	seq	TreeFam-A	1	hit	available	88	0	36	0
+qfo	phy	VGNC	0	represented	weak	13	0	0	12
+qfo	phy	VGNC	0	represented	unavailable	51	1	0	426
+qfo	phy	VGNC	0	singleton	weak	15	0	0	0
+qfo	phy	VGNC	0	singleton	unavailable	171	0	8	6
+qfo	phy	VGNC	0	not_chosen	weak	15	0	0	5
+qfo	phy	VGNC	0	not_chosen	unavailable	41	0	8	5
+qfo	phy	VGNC	0	other_target	weak	26	0	0	0
+qfo	phy	VGNC	0	other_target	unavailable	1	0	0	0
+qfo	phy	VGNC	0	other_target	available	13	0	0	1
+qfo	phy	VGNC	0	below_cutoff	weak	11	0	1	2
+qfo	phy	VGNC	0	below_cutoff	unavailable	6	0	0	2
+qfo	phy	VGNC	0	hit	available	100	0	35	27
+qfo	phy	VGNC	1	represented	unavailable	439	4	10	19071
+qfo	phy	VGNC	1	singleton	unavailable	773	2	2387	57
+qfo	phy	VGNC	1	not_chosen	unavailable	33	0	0	26
+qfo	phy	VGNC	1	other_target	available	18	0	0	2
+qfo	phy	VGNC	1	below_cutoff	unavailable	4	0	0	0
+qfo	phy	VGNC	1	hit	available	80	0	0	26
+qfo	phy	SwissTrees	0	represented	weak	12	0	0	23
+qfo	phy	SwissTrees	0	represented	unavailable	47	0	0	817
+qfo	phy	SwissTrees	0	singleton	weak	57	0	0	0
+qfo	phy	SwissTrees	0	singleton	unavailable	52	0	0	20
+qfo	phy	SwissTrees	0	not_chosen	weak	208	0	22	4
+qfo	phy	SwissTrees	0	not_chosen	unavailable	202	0	19	106
+qfo	phy	SwissTrees	0	other_target	weak	156	0	11	4
+qfo	phy	SwissTrees	0	other_target	unavailable	4	0	0	0
+qfo	phy	SwissTrees	0	other_target	available	108	0	12	35
+qfo	phy	SwissTrees	0	below_cutoff	weak	0	0	1	0
+qfo	phy	SwissTrees	0	below_cutoff	unavailable	3	0	0	0
+qfo	phy	SwissTrees	0	hit	available	6	0	0	10
+qfo	phy	SwissTrees	1	represented	unavailable	52	9	0	2175
+qfo	phy	SwissTrees	1	singleton	unavailable	38	0	0	2
+qfo	phy	SwissTrees	1	not_chosen	unavailable	17	0	5	28
+qfo	phy	SwissTrees	1	other_target	available	16	0	4	20
+qfo	phy	SwissTrees	1	hit	available	0	0	2	9
+qfo	phy	TreeFam-A	0	represented	weak	1122	0	2	34
+qfo	phy	TreeFam-A	0	represented	unavailable	1978	22	32	5606
+qfo	phy	TreeFam-A	0	singleton	weak	1088	0	0	6
+qfo	phy	TreeFam-A	0	singleton	unavailable	4165	0	45	51
+qfo	phy	TreeFam-A	0	not_chosen	weak	1280	1	16	18
+qfo	phy	TreeFam-A	0	not_chosen	unavailable	2013	7	100	333
+qfo	phy	TreeFam-A	0	no_proposal	unavailable	1	0	0	0
+qfo	phy	TreeFam-A	0	no_proposal	available	0	0	1	0
+qfo	phy	TreeFam-A	0	other_target	weak	1021	0	15	42
+qfo	phy	TreeFam-A	0	other_target	unavailable	71	0	3	8
+qfo	phy	TreeFam-A	0	other_target	available	1273	9	140	387
+qfo	phy	TreeFam-A	0	below_cutoff	weak	80	0	3	0
+qfo	phy	TreeFam-A	0	below_cutoff	unavailable	12	0	1	2
+qfo	phy	TreeFam-A	0	hit	available	353	0	48	146
+qfo	phy	TreeFam-A	1	represented	unavailable	1661	41	77	12832
+qfo	phy	TreeFam-A	1	singleton	unavailable	5205	0	1179	17
+qfo	phy	TreeFam-A	1	not_chosen	unavailable	496	1	12	80
+qfo	phy	TreeFam-A	1	other_target	unavailable	5	0	0	0
+qfo	phy	TreeFam-A	1	other_target	available	202	1	16	51
+qfo	phy	TreeFam-A	1	below_cutoff	unavailable	6	0	0	1
+qfo	phy	TreeFam-A	1	hit	available	72	0	6	46

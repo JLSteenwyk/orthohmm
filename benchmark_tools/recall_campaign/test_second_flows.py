@@ -2,7 +2,15 @@ import numpy as np
 import pytest
 
 from second_flows import (NEGATIVE, POSITIVE, Opportunities, aggregate, availability,
-                          directed)
+                          directed, export)
+
+
+def test_no_error_rows_is_not_missing_evidence(tmp_path):
+    export(tmp_path,"errors",[])
+    assert (tmp_path/"errors.tsv").read_text().splitlines() == [
+        "mode\tendpoint\tprimary\tstage\tremoved_fp\tadded_fp\tretained_fp"]
+    with pytest.raises(ValueError,match="Empty"):
+        export(tmp_path,"positives",[])
 
 
 def test_seven_direct_steps_before_pair_union():

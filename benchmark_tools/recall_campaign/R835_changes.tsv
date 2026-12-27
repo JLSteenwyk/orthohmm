@@ -1,0 +1,9 @@
+dataset	field	expected	observed	delta
+qfo	recovery_candidates	17173639	17173639	0
+qfo	recovery_copy_links	387619	387619	0
+qfo	recovery_core_splits	383	383	0
+qfo	recovery_family_links	399112	399111	-1
+qfo	recovery_joins	81912	81912	0
+qfo	recovery_representatives	234971	234971	0
+qfo	recovery_reunited_copies	61975	61975	0
+qfo	recovery_significant_hits	569944	569943	-1
