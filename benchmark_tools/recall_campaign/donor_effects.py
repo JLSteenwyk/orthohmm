@@ -19,13 +19,17 @@ SEED = 61937
 
 
 def trace(label,r,history):
-    steps = sorted((row for row in history if row["rule"]==label),key=lambda row:int(row["step"]))
     n = int(r["proposals"])
     if label not in ("open","raw"):
         n -= int(r["occupied"])
     if label=="unique":
         n -= int(r["multi"])
-    if (label in ("raw","slots"))!=(not steps):
+    return transitions(label,r,history,n,label not in ("raw","slots"))
+
+
+def transitions(label,r,history,n,pruned):
+    steps = sorted((row for row in history if row["rule"]==label),key=lambda row:int(row["step"]))
+    if pruned!=bool(steps):
         raise ValueError("Unexpected pruning history")
     for j,step in enumerate(steps,1):
         losses = [int(step[k]) for k in ("path","triple","both")]
@@ -40,8 +44,8 @@ def trace(label,r,history):
     return len(steps)
 
 
-def validate(label,r,reader,steps):
-    if any(r[k]!=reader[k] for k in ("proposals","occupied","multi","added","additions","membership","pair_hash")):
+def validate(label,r,reader,steps,keys=("proposals","occupied","multi")):
+    if any(r[k]!=reader[k] for k in (*keys,"added","additions","membership","pair_hash")):
         raise ValueError("Different products")
     if not steps:
         if reader["checked"]!="NA":
@@ -57,18 +61,25 @@ def results():
     scores = keyed(records("R938_scores"),"rule","endpoint")
     units = keyed(records("R938_units"),"rule","endpoint","unit")
     raw = records("R938_rounds")
+    if {r["rule"] for r in raw}!=set(ORDER[2:]):
+        raise ValueError("Incomplete history")
+    steps = {label:trace(label,audit[label,],raw) for label in ORDER}
+    return evaluate(ORDER,SEED,"vacant",audit,checks,scores,units,steps)
+
+
+def evaluate(order,seed,primary,audit,checks,scores,units,lengths,keys=("proposals","occupied","multi")):
     prior = keyed(records("R668_scores",configuration=PHY,arm="recovery"),"endpoint")
-    if (len(audit)!=6 or len(scores)!=18 or len(units)!=120 or set(checks)!=set(scores)
-            or {r["rule"] for r in raw}!=set(ORDER[2:])):
+    if (len(audit)!=len(order) or len(scores)!=3*len(order) or len(units)!=20*len(order)
+            or set(checks)!=set(scores) or set(lengths)!=set(order)):
         raise ValueError("Incomplete proposal grid")
-    samples = np.random.default_rng(SEED).multinomial(18,np.full(18,1/18),N)
+    samples = np.random.default_rng(seed).multinomial(18,np.full(18,1/18),N)
     original,unlabelled,detail,windows = {},{},[],[]
-    for label in ORDER:
+    for label in order:
         r = audit[label,]
-        steps = trace(label,r,raw)
+        steps = lengths[label]
         for ep in QFO:
             reader = checks[label,ep]
-            validate(label,r,reader,steps)
+            validate(label,r,reader,steps,keys)
             row = scores[label,ep]
             old = prior[ep,]
             last = int(row["unscored"])-int(row["added_unscored"])
@@ -91,8 +102,8 @@ def results():
                 detail.append(dict(**fields,steps=steps,**{k:v for k,v in gap.items() if k!="delta_f1"}))
                 if n>1:
                     draws = score(ep,np.stack([x,z],axis=1),None,samples)
-                    windows.extend(interval(draws[:,1]-draws[:,0],delta,n,SEED,rule=label,kind=kind,endpoint=ep))
-    summary = list(panel(detail,order=ORDER,primary="vacant"))
+                    windows.extend(interval(draws[:,1]-draws[:,0],delta,n,seed,rule=label,kind=kind,endpoint=ep))
+    summary = list(panel(detail,order=order,primary=primary))
     return summary,detail,windows
 
 

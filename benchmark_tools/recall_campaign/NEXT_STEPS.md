@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-27 23:35 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-27 23:52 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -110,7 +110,10 @@ checks repeat agreement, not a remedy for numerical instability.
 R945 111439 pending. Gather census; then R946-all (release01 +
 separate modules; new hashes). Do not change application files
 until R946 completes. Retain both original application freezes.
-Next R948.
 R948..951 DUAL_WITNESSES.md. Registered before R938 scores.
-R949 planned after implementation; no dependency on R938
-until independent readback R950 after R939. Next R952.
+111452 R949, frozen01. Collect audit rounds scores units qfo.
+Only after R939 and R949 collected, 1 CPU 24 GiB 2h 200 GiB free
+frozen01 witness_check.py R950-qfo; collect checks and overlap;
+witness_effects.run R951. Preserve producer scripts through R950,
+including donor_trial, donor_pruning, donor_check, path_quartets,
+phase_graph and path_trial. R938 now active. Next R952.

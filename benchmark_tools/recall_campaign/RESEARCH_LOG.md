@@ -13776,3 +13776,24 @@ intersecting previous outputs. Agreement and conflict counts are
 local to a pair. Check path positions independently and account
 for differences from R938. No post hoc switch if the effect is
 small. R815 and R541D active. 225 GiB free locally.
+
+## R949..951 | 2026-12-27 23:52 UTC
+
+Inputs to the two readers are identical but the calculations are
+different: restore R934 reciprocal graph vs query blocks ranked
+from R003 primary and R053 novel scores, distance differences vs
+triplet medians from postordered LCA indices, bit maps vs
+enumerating chains in adjacency matrices. Require the matching
+digest and all decisions, not just a final count. After R939 read
+R938 slot-only set as a check (not input to the initial treatment).
+Measure how withdrawing weak offers can *restore* strong ones, as
+demonstrated on a two-offer wedge; after pruning do not subtract
+totals to infer sets. No missing blocks or per-guide computation.
+
+First tests of R950 rejected mixed-layout arrays in a compiled loop;
+make their order contiguous at its boundary. 43 tests passed including
+all five-tip graphs and order permutations. R949 submitted 111452,
+225 GiB free, 1 CPU and 24 GiB in frozen01. 93 tests including
+R950, the R951 ledger and shared R940 scoring checks passed.
+Preflight confirmed frozen01, panel and transfer digests. R938
+active. No change to the selection or broad-history rules.
