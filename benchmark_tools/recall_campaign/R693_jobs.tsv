@@ -1,0 +1,2 @@
+run	dataset	job	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R693	all	109867	0.75	0.68	36864	21630e834eb2fd5f498479ace1f13600636e979c7ae4945d3089155c651686f2

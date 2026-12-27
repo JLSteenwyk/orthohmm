@@ -494,3 +494,16 @@ floor. Nearly meeting the headline (.846904 mean, TF .753241)
 costs TF precision .042393 and lowers P on two other endpoints.
 No guard relaxation. R644 and R644b were failed diagnostic audits
 (eligibility and an empty stratum); only R644c used.
+
+### R674b/R675b/R676 (R677; post-selection diagnostic only)
+
+Broadening primary search on 35 exposed histories improves Phy
+recall (+0.0277 one, +0.0322 exhaustive, 31 joint successes) but
+does not establish precision preservation or production throughput.
+Seq loses 0.0152/0.0158 precision; one loses Phy precision in
+2/31 and F1 in 4/31 paired cases. Both recover two guide failures.
+High divergent search CPU and 9-16x median nominations, not a
+speed claim or a production change. R677_performance and
+R677_paired separate attempt, success and resource denominators.
+R674/R675 draft failures predated inference; R681 failed inventory
+is replaced by R681b.

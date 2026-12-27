@@ -47,3 +47,4 @@ Updated 2026-12-27 05:13 UTC
   guide and Iris, preserve live edits and comments). Rebuild final
   audit ZIP. Test, commit, push, verify remote + CI throughout.
   No experimental, benchmark or publication material in the app.
+- R674b..677 complete (diagnostic, not selection); R681..693 through job 109775 driver audit and reruns verified. R693_summary categories are disjoint; R100 same-folder only.

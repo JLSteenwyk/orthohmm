@@ -10813,3 +10813,103 @@ versions and any changes. Keep provenance and absent conditional
 experiments explicit. Do not infer what exact source bytes ran
 from a later tree. Prefer raw job receipt hashes wherever available.
 Check both source and application histories. No new inference.
+
+### 05:19 UTC. R681b verification and R682..685 provenance
+
+R681 109818 failed: Git scoped the specified root tree to the
+working subdirectory; the corrected --full-tree version passes
+109819. Through 9d045900 there are 118 research commits plus base
+and 17 application commits plus base; 778 experiments, 1,825
+tracked result assets and 1,133 script versions. This distinguishes
+the script in a committed snapshot from a receipt. Two placeholder
+names without files refer only to 4 explicitly rejected conditional
+runs (R362..364 and R451). Do not create code for skipped runs.
+
+R682 link results/R*/verified.json through job 109775 to the
+timed wrapper (where logged) and committed source SHA256s. Only
+count an exact execution-script match when the receipt has the
+hash of a version of that script, not just some other import.
+For preliminary unknown code fields check application code too
+(e.g. R322), unlike the initial R681b research-only index.
+
+R683 replay screen_sparse.py OB/Three --source R042 (original
+R043 archival script hashes absent for those two shards). R684
+replay screen_risk.py OB/Three/QfO R113 under trial10 (R112b
+dev-reader update documented). Use code at 9d045900. R685
+require exact scientific cells including scores and event counts,
+plus per-array identity of R043 data. No timing comparison.
+R478 retained as a draft and rerun R478b, R560 likewise R560b;
+R644/b are failed draft audits and R644c is the only reported
+version. Never claim script identity for uncommitted drafts.
+R683/684 <100 MiB vs 349 GiB free. Not for model development.
+
+### 05:25 UTC. R682..686 evidence review and last gaps
+
+109827 R682 top-level 1,360 exact out of 1,657 finished
+results/R*/verified.json through 109775. R686 109836 checked
+selected hash-bound children (including final simulations and
+external synteny). +253 exact. For R507..509 the wrapper name is
+from the registry, its digest from the recorded manifest. This
+is not a completeness statistic for every execution, every script
+import, all data, or the scientific record. 44 left: seven
+versions with committed replays, four failed R644/R644b leftovers,
+eight with no attested code, 25 with an import recorded.
+R683 109822 109824 and R684 109823/825/826 complete. R685
+109829: seven study comparisons (these five and R478b/R560b),
+557 rows, 12,579 non-cost cells identical plus nine byte-identical
+binary archives; 12/17 products byte-identical including all fields.
+
+R687 check supplementary bindings for R033c guard, R100 pilot,
+R233 verification_build, R349 binding and R538 GNU logs. Do not
+repeat speed measurements; require the stated SHA or explicitly
+report a gap. R184-three matches R184b; R195 is superseded by
+R195b, NOT an equality claim. R688..692 separate fresh replays of
+R002 native baseline, R022 parallel copy, R203 residual,
+R366 context identity and R420 dual assignments where earlier
+metadata alone is insufficient. Compare all scientific fields and
+arrays to prior, including original raw counts, excluding times,
+memory and job ID (R693). Two or three serial streams only, 1p,
+no timing comparison, estimated <500 MiB, 348 GiB free.
+
+### 05:35 UTC. R677 search intervention and R693 receipt adjudication
+
+109801 verified 210 attempts in 35 previously exposed histories,
+including identical primary controls and checks on broadened
+prefixes. R674b/R675b/R676: 1,275,655 / 11,438,594 / 19,412,159
+directed candidates per mode; 159,613 / 185,257 / 194,043 hits.
+Seq complete 35/35: one versus base dP -0.015171, dR +0.035635,
+dF +0.017562; all versus base -0.015796/+0.041409/+0.021133.
+One adds 3,731 TP, 2,532 FP; turnover alone adds 97 TP and
+1,396 FP. Phy 31/33/33 completions; 31 jointly completed one
+versus base dP +0.000166, dR +0.027717, dF +0.018499 (two P
+losses, four F losses); all +0.000002/+0.032197/+0.021238.
+One adds 2,720 TP (1,171 newly significant directly, 1,518
+without direct hit, 31 previously direct), 43 FP, removes 98 TP
+and 54 FP. Across all attempts, Phy F1 with abstentions zero
+0.846144/0.904276/0.906860; precision undefined on abstention.
+The change is upstream, not solely a direct edge effect.
+Among three paired divergent Phy outcomes one adds 1,139 TP
+without adding FP, +0.130430 recall; median ratios candidates
+9.728, hits 1.540, search CPU 2.050, total CPU 1.067, elapsed
+1.103. For three paired divergent-turnover Phy outcomes, median
+total CPU 1.125, dP +0.000462 averaged but one P decrease.
+Overall paired Phy one/base median CPU 1.018 and elapsed 0.983;
+Seq 1.169 and 1.043. These small, concurrent diagnostic runs
+with instrumentation and two prefilters are NOT scaling timings.
+The improvement in Phy on divergent histories is worth further
+prospective validation outside the selected method. Not an
+excuse to tune on confirmation cases or replace the release.
+
+R687 109852: nine explicit bindings, four job logs, three R100
+hashes present alongside results only. R688..692 109837..851,
+R693 109867. Fifteen additional replays match all 27 products
+including 28,521 noncost cells from 1,011 tabular rows, 12
+binary files (including baseline pair keys) and three sets of
+endpoint summaries.
+R693_summary: of 1,657 results through job 109775, 1,360 top
+level + 253 nested + 9 explicit + 4 job log links, 23 scientific
+reproductions, 3 R100 co-located but not bound, 5 failed or
+superseded (not evidence). A reproduction does not retrospectively
+authenticate the original source. Includes no private credentials
+or external job history. Seven focused tests and all 1,054
+research tests passed against frozen01.
