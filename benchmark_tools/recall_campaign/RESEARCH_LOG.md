@@ -13760,3 +13760,19 @@ identical hashes to all three R541C hits and the network above.
 R768c's different graph remains in place. 225.7 GiB free. Full
 R772 source reads and eight-product check passed in release01
 afterwards. No changes to any original run, selection or timing.
+
+## R946 paired design and R948 donor evidence | 2026-12-27 23:44 UTC
+
+R945 (111439), R935 and R938 not started. Freeze R946
+comparison before R945 runs: release01 and two proposed modules
+loaded separately, exact hash checks in repeat_cost.py; compare
+four warmed blocks in alternating order, one unscored warm-up.
+No change to inference. Retain original and proposed identifiers.
+
+R948 is separate development work. Predefine the intersection of
+donor calls and the reciprocal quartet signal without complete
+group joins. Offers screened *before* compatibility checks, not
+intersecting previous outputs. Agreement and conflict counts are
+local to a pair. Check path positions independently and account
+for differences from R938. No post hoc switch if the effect is
+small. R815 and R541D active. 225 GiB free locally.

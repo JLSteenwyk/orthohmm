@@ -111,3 +111,6 @@ R945 111439 pending. Gather census; then R946-all (release01 +
 separate modules; new hashes). Do not change application files
 until R946 completes. Retain both original application freezes.
 Next R948.
+R948..951 DUAL_WITNESSES.md. Registered before R938 scores.
+R949 planned after implementation; no dependency on R938
+until independent readback R950 after R939. Next R952.
