@@ -14,6 +14,7 @@ from endpoint_tables import keyed
 import factorial_summary
 import final_scores
 import matched_frontiers
+import tier_report
 import matched_overlap
 from panel import rows
 import aggregate_stability
@@ -189,6 +190,7 @@ def run():
         (matched_overlap,("R670_spectrum","R670_overlaps")),
         (aggregate_stability,("R695_estimates","R695_changes","R695_deletions")),
         (specimen_links,("R697_links",)),
+        (tier_report,("R701_evidence","R701_conditions")),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

@@ -10,7 +10,7 @@ SUBDIR = Path("benchmark_tools/recall_campaign")
 MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tables factorial_summary
     final_scores matched_frontiers matched_overlap panel aggregate_stability portable_audit precision_headroom report
     screen_report sim_compare_report sim_loss_report specimen_links standalone_check
-    stage_ledger wheel_check""".split()
+    stage_ledger tier_report wheel_check""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -23,7 +23,8 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R653_scores R654_contrasts R654_shared R657b_builds R658_replay R667_inventory R668_agreement
     R668_scores R668_units R669_deltas R669_frequency R670_spectrum R670_overlaps R671_inputs
     R671_margins R672_losses R678_units R679_envelope R694b_units R694b_sources
-    R695_estimates R695_changes R695_deletions R696_inputs R696_products R697_links""".split()
+    R695_estimates R695_changes R695_deletions R696_inputs R696_products R697_links
+    R699_bins R699_proof R700_bins R700_proof R701_evidence R701_conditions""".split()
 DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json"]
 
 

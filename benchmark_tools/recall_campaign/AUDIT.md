@@ -23,6 +23,9 @@ Look in `benchmark_tools/recall_campaign/`:
 - **What changed?** R649 links overlapping evidence to prediction
   stages; R531 examines all 16 module combinations per mode. R678
   and R679 check conditional upper bounds, not new predictions.
+  R701 reconstructs the support for reported Phy pairs. Reference
+  labels cover only a subset of additional QfO calls. Unlabelled
+  calls are neither confirmed positives nor false positives.
 - **How robust?** R166 and R654 use simulation seeds as units.
   R672 traces raw misses. R669 resamples reference families on
   three endpoints; R670 describes overlaps among 10 configurations.

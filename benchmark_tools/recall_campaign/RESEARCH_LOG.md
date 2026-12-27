@@ -11003,3 +11003,61 @@ or 529 and changing guide adds 15 or 16. Four differing clades.
 Do not conflate weighted contributions with physical pair counts.
 OB 109615, QfO 109613 in progress. R541C search step reached
 100% but not end-to-end completion. Free 326 GiB. No deletions.
+
+### R699..701. What does medium confidence mean?
+
+Post-selection, descriptive only. Report evidence composition
+and raw TP/FP counts among high and medium native calls and,
+separately, medium cross-source joins (hmm_complement and
+hmm_island). A high native call can include a bypass and need not
+denote a particular tree event. The recovery table lists support
+for a FAMILY assignment, not an independent score on each pair.
+Test whether direct primary HMM coverage distinguishes the
+mechanisms. Count significant primary directions (0, 1, 2), not
+reciprocal best hits, excluding the secondary stage. Do not change
+the calls or choose a new operating point. Account for retained,
+added and lost native pairs from the matched control and recovery
+arms. Validate row-by-row confidence alignment and gene ownership,
+and reconcile scores and the recorded cross-family count before
+reporting. In particular, no inference of negatives from absent
+QfO annotations. Do not count within-source calls in joined
+families as cross-source evidence.
+
+R699 use all 80 previously scored simulation histories (70 final,
+10 16-taxon) checking every call against R653. R700 use all three
+QfO references and native tables, against R492 and R696. No new
+score for YGOB or Three; those are group endpoints. R701 report
+descriptive raw counts and proportions, with family labels and
+simulated seeds not interpreted as independent pair observations.
+For pooled simulation proportions resample 20,000 seeds synchronously
+across conditions within phase (seed 61127); report defined draws.
+QfO raw counts are not official macro P or estimated population
+error. No optimization on this comparison or on confirmation seeds.
+Allow <100 MiB, 325 GiB available; 1p/shard. No CLI rerun.
+
+### 06:07 UTC. R699..701 readback, R702 broad stress design
+
+R699 109986/987 and R700 109988. R701 all 80 cases agree with
+R653 transitions and QfO with R493. Of 4,821 new final calls
+4,779 are TP and 42 FP (pooled PPV .99129 [.97823,.99929]).
+4,744 from HMM complements, of which 4,618 have no primary hit in
+either direction. All 42 added errors are complements, 33 divergent
+and nine divergent-turnover. 99 additional-large calls, all TP.
+Neither simulation phase uses hmm_island. QfO 6,852,974 reported
+Phy pairs (5,953,050 before), 1,073,749 additions. Of those,
+842,743 complement (788,666 no direct), 142,657 isolated copies
+(134,115 with two directions), all medium confidence. VGNC evaluates
+only 2,449 additions (2,393 isolated), SwissTrees 76, TreeFam-A
+1,787 (1,696 positives; 17/91 false additions complement, 72
+island, 2 native). Do not interpret these small subsets as genome-
+wide rates. R484 and R180 address isolated-copy transfer separately.
+No cutoffs changed; no unlabelled calls counted as errors.
+
+See BROAD_PROTOCOL.md before data generation. Estimate <16 GiB,
+320 GiB free, 180+ GiB reserve. R702 register 8 new histories, R703
+generation, R704 frozen production arms, R705 OF v3.1.5, R706
+audit and R707 paired reporting. No retuning. No data generated yet.
+
+R702 110008 locked 192 attempts and driver hashes, receipt
+fcf474ed7b3a2e8478386910e1d18e85c318e10be9270734da789f9b342d4df7.
+Roster, order and hash tests passed. Commit and push before data.

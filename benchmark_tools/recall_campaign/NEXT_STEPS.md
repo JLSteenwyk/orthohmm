@@ -47,3 +47,8 @@ Updated 2026-12-27 05:56 UTC
   guide and Iris, preserve live edits and comments). Rebuild final
   audit ZIP. Test, commit, push, verify remote + CI throughout.
   No experimental, benchmark or publication material in the app.
+- R699..701 complete. R702 preregistration fcf474ed7b3a2e8478386910e1d18e85c318e10be9270734da789f9b342d4df7 BEFORE data generation. Do not edit
+  locked drivers. R703 generate eight histories, R704 and R705
+  execute 192 attempts per BROAD_PROTOCOL.md; R706 audit and
+  R707 paired analysis. Post-selection evaluation only. R541 stays
+  the priority; keep at least 200 GiB free for stress work.
