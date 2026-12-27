@@ -104,3 +104,4 @@ Leave both donor scripts unchanged before R939 readback. Two
 duplicate failed-Seq graph files now linked to their archived
 copies on second volume. Include contents in exports (REPRODUCE).
 R941 next available.
+R941..943 simultaneous family omissions, see FAMILY_PERTURBATIONS.md. Arithmetic only, never tune on sensitivity. Next R944.
