@@ -12239,3 +12239,41 @@ BEST_CONFIG.json, R781_inputs.tsv and driver dependencies until all
 trials and R783 readbacks finish. Seven input transformation tests,
 nine runner tests passed locally. A control omits the family_recovery
 field and both associated stages.
+
+### 2026-12-27 11:58 UTC. Restored-name checks R783
+
+R783 p0..9 110662..671, one CPU, 5 GiB each after R782 in the
+same two chains (p0 after p8, p1 after p9). R782 driver verified on
+remote 3b365cb8. No changes to signatures until readback finishes.
+
+    python representation_scores.py R783-p0 R782-p0 f23eda55d3d6725f63a0846b15f6f700cea0b0a3f47187a6cf4779482e45c3b3
+
+For intact outputs, R783 maps all identifiers back, checks species
+ownership and compares a separate directed, score-preserving primary
+digest and undirected edge digest before assessing final membership
+and native calls. Additional comparisons for Phy: candidate membership,
+rooted species tree topology, alignment contents, unrooted splits,
+rooted gene tree topology, event, pair event and event confidence by
+descendant set. These structural comparisons ignore branch lengths;
+the byte comparison includes trees, primary arrays, memberships, native
+calls, confidence, marker products and recovery evidence (if present).
+R783 requires reference comparisons to check the working partition
+against group_sha256, not the printed orthogroup file; output_sha256
+refers to the public orthogroup file (Seq) or native pair file (Phy).
+The 20 focused tests and two full 20-run missing20 case readbacks
+passed before scheduling. Preserve all remaining results regardless
+of the initial observations.
+
+### 2026-12-27 12:05 UTC: R785 fixed-graph protocol
+
+The R702 production analysis has a design limitation at 49 to 50
+taxa: sampling and refinement mode change at the same step. R704
+and R706 p0..4 were seen. Decompose variation of the two partitions
+on the exact same graphs (REFINEMENT_DIAGNOSTIC.md). Not a new
+validation study, not a fitted rule, no new Phy claims and no use
+of the reserve seeds. First verify the default branch and satellite
+candidate sets against both CLI modes. Budget below 1 GiB, one CPU.
+
+R783 focused readbacks now include an uneven-sampling case. 1,257
+tests and 4 warnings in 153.50s with frozen01 before R784, then 23
+targeted representation tests including three new summary tests.

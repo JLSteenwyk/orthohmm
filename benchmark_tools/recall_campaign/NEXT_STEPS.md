@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-27 11:51 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-27 11:58 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -73,4 +73,7 @@ R779 tests restored collector and process-pool order on R767 + R768d data.
 R779 handoff exact, 3 orderings. R780 protocol e3e1df05. R781
 complete; R782 110623..632 p0..9 active afterok p(i-2). Do NOT
 change BEST_CONFIG.json, R781 driver or representation_runs.py
-before these and the R783 checks finish. See RESEARCH_LOG.md.
+before these and R783 110662..671 finish. 2 chains after p8, p9.
+R782 collect attempts; R783 scores + contrasts (full artifact
+ledger stays in results). R784 then summarizes. See RESEARCH_LOG.md.
+R785 post hoc within-graph diagnostic before R786..787.
