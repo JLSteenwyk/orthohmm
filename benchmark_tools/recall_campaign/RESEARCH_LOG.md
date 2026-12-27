@@ -12986,3 +12986,12 @@ Second check verified 2195 (2020 completed, 150 failed, 24
 cancelled, one timeout); 7 in flight, 14 awaiting collection.
 Includes separate signal records 110596 and 110878. Not final
 closure. 37 targeted tests passed after the adjustment.
+
+R860 preregistration. Paired order and all tests fixed before
+R861. R856a was already known; R856b subsequently completed,
+all 156 slices exact; those observations, R852-855 and R859
+are outside this paired experiment. No new scoring labels or
+changes to selection. See PROFILE_STABILITY.md. Require 220 GiB
+free before each run. 274 GiB free at 16:00 UTC. Use one
+consecutive 4-CPU, 12 GiB, 60 min series (afterany, no dropping
+failed runs). No replacement of genuine disagreements.

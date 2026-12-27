@@ -88,3 +88,4 @@ queue notes are in git history and the dated research log.
     edit the old Table_S4.tsv used by frozen calculations.
 
 Current experimental IDs through R859. Continue at R860.
+R860 fixed protocol before R861. R856b matched, c through e progress.
