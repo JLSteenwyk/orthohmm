@@ -56,6 +56,11 @@ Look in `benchmark_tools/recall_campaign/`:
   R158 and R510 test transfer to yeast and partial synteny data.
   The check verifies point estimates for these external studies,
   not their raw inputs or all confidence limits.
+- **Could larger families or stronger reciprocal evidence help?**
+  R928 checks the one-guide alternative, the screen's workload
+  and paired comparisons on exposed nested histories. R932
+  distinguishes errors in direct matches from those induced by
+  joining two families, with and without additional witnesses.
 - **Why does recall differ from full OrthoFinder?** R729 locates
   the two Phy methods' shared and exclusive calls on positives
   with respect to the original OrthoHMM2 pipeline. R730 separates

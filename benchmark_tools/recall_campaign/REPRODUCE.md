@@ -429,6 +429,13 @@ hit_scores.npy 725498744 546c58e9fa13e21caf8ba84d4a043f4091253403b5f4e528ca11ab2
 hit_targets.npy 362749436 048e1fd3512554bc9abc0241edd0bff01739762b6526df66c873a530f46eecbf
 ```
 
+The two completed diagnostic attempts R768c (unsuccessful) and
+R768d also have these three arrays stored separately on the same
+private volume. Include their contents as well, plus the R768d
+network (same size and hash as above). The different R768c network
+remains in its original location. R772 passed again with all the
+links in place. No original experiments used these external copies.
+
 ## 9. Distinguish fixed-output sensitivity from new methods
 
 - `FAMILY_PERTURBATIONS.md`: on the R695 inputs run

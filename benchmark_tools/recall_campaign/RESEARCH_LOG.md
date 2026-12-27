@@ -13737,3 +13737,26 @@ paths atomically and rechecked all six hashes via their original
 locations. 224.33 GiB free on the primary immediately afterward.
 No live, unique or successful products moved. SHA-256 and byte
 sizes for by-value export are in REPRODUCE.
+
+2026-12-27 23:35 UTC. R926 QfO 111396 and R931 111398..400
+checked. R928 single-guide screening has small scored reach;
+R932 guide-separated quartets lose precision by both mechanisms,
+which differ by endpoint. See REJECTED_EXPERIMENTS. Both portable
+replays passed. R934 three graph checks collected, R935 scheduled
+111440..2. R815 began 23:27 UTC. R945 queued 111439. On a synthetic
+[2,1] first pass and repeated second target with 1.125, both
+f9409c9d implementations changed the margin without reporting the
+unequal scores. At 3, the sparse path changed winners. 12 of 14
+new regression tests failed before, 25/25 passed with and without
+JIT in the new proposal. This does not establish the incidence or
+cause of observed QfO failures. 88 focused research tests passed.
+
+Storage: free project space down to 221.5 GiB. Applied the same
+verified second-volume preservation procedure (copy attributes,
+sync, independent digest checks, cmp, atomic links, read hashes)
+to the three hit arrays from R768c,d and the R768d graph only.
+These are copies in completed postsearch probes, distinct paths,
+identical hashes to all three R541C hits and the network above.
+R768c's different graph remains in place. 225.7 GiB free. Full
+R772 source reads and eight-product check passed in release01
+afterwards. No changes to any original run, selection or timing.

@@ -79,6 +79,8 @@ import bridge_panel
 import bridge_check
 import joint_omissions
 import omission_check
+import guide_summary
+import path_effects
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -501,6 +503,8 @@ def run():
         (bridge_check,("R924_checks",)),
         (joint_omissions,("R942_contrasts","R942_protection",)),
         (omission_check,("R943_checks",)),
+        (guide_summary,("R928_panel","R928_stress","R928_effects","R928_work",)),
+        (path_effects,("R932_panel","R932_effects","R932_paired",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

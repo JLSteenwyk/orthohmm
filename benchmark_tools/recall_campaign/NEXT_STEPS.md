@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-27 23:20 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-27 23:35 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -46,9 +46,9 @@ queue notes are in git history and the dated research log.
    tables. Direct score controls R838..844 completed. REPORT.md
    has the latest scientific readout.
 5. R795-805 complete. R805 official QfO matched all 27 values.
-   R812..814 complete. R815 neither 111391 on second volume
+   R812..814 complete. R815 neither 111391 active on second volume
    (see storage note). R816 observed and no_medium done, no_large
-   111392; submit R816-neither in e5c after verifying R815. For
+   111392 also completed; submit R816-neither in e5c after verifying R815. For
    all four R816 cells in order observed no_medium no_large
    neither collect audit scores units changes overlap. R817
    copy_joint.run (only after complete R816). Preserve driver pins.
@@ -81,14 +81,10 @@ queue notes are in git history and the dated research log.
     tables. Verify images, references and exported text. No live
     document edits yet.
 
-12. R925 locked before R922/R914: SINGLE_GUIDE_COST.md.
-    R927 111364 collected. R926 111396, frozen01. Collect audit,
-    scores, units, work on qfo. R928 guide_summary.run. Work proxies
-    only, not end-to-end costs. R929..932 PATH_QUARTETS.md:
-    R930 collected. R931 111398..400, collect checks and parts on
-    ob, three, qfo, then R932 path_effects.run.
-13. R933..936 COPY_PHASE.md. R934 111393..5, collect counts and
-    audit on ob, three, qfo. Then phase_score.py R935-DATASET in
+12. R925..932 completed and in the reader. Negative results in
+    REJECTED_EXPERIMENTS and REPORT. No retuning.
+13. R933..936 COPY_PHASE.md. R934 111393..5 completed. R935
+    111440..2 (ob, three, qfo) in
     frozen01 (1p, 16 GiB, 2 h). Collect coverage, scores and units,
     then R936 phase_effects.run. Do not change path_quartets,
     path_trial or phase_graph or phase_tracks before checks.
@@ -103,11 +99,15 @@ audit rounds scores units. Then donor_check.py R939-qfo frozen01 1p
 Leave both donor scripts unchanged before R939 readback. For both
 failed Seq attempts the graph and three hit arrays are linked
 to separate verified copies on a second volume. Export by value
-(REPRODUCE). 224 GiB free locally at 23:20.
+(REPRODUCE). Same for R768c arrays, R768d arrays and graph.
+225.7 GiB free locally at 23:35.
 R941..943 complete; R942/R943 in audit packet. Simultaneous
 omissions bound F1 but not precision losses; preserve the
-distinction. Next R944.
+distinction.
 R944..947 HIT_AGREEMENT.md nonleader numerical check. Use release01
 on R769b, never modify that copy or the benchmark prompts. This
 checks repeat agreement, not a remedy for numerical instability.
+R945 111439 pending. Gather census; then R946-all (release01 +
+separate modules; new hashes). Do not change application files
+until R946 completes. Retain both original application freezes.
 Next R948.

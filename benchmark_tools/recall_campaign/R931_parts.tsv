@@ -1,0 +1,2071 @@
+dataset	rule	endpoint	index	direct_tp	direct_fp	induced_tp	induced_fp
+ob	plain	OrthoBench	0	10.0	0.0	4.0	0.0
+ob	plain	OrthoBench	1	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	2	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	3	3.0	0.0	8.0	11.0
+ob	plain	OrthoBench	4	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	5	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	6	0.0	2.0	0.0	33.0
+ob	plain	OrthoBench	7	4.0	0.0	8.0	0.0
+ob	plain	OrthoBench	8	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	9	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	10	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	11	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	12	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	13	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	14	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	15	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	16	0.0	8.0	0.0	48.0
+ob	plain	OrthoBench	17	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	18	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	19	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	20	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	21	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	22	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	23	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	24	0.0	6.0	0.0	7.0
+ob	plain	OrthoBench	25	0.0	5.0	0.0	35.0
+ob	plain	OrthoBench	26	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	27	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	28	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	29	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	30	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	31	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	32	0.0	2.0	0.0	26.0
+ob	plain	OrthoBench	33	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	34	0.0	3.0	0.0	32.0
+ob	plain	OrthoBench	35	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	36	0.0	0.0	0.0	1.0
+ob	plain	OrthoBench	37	0.0	2.0	0.0	7.0
+ob	plain	OrthoBench	38	0.0	1.0	0.0	3.0
+ob	plain	OrthoBench	39	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	40	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	41	5.0	0.0	11.0	0.0
+ob	plain	OrthoBench	42	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	43	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	44	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	45	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	46	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	47	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	48	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	49	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	50	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	51	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	52	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	53	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	54	0.0	1.0	0.0	0.0
+ob	plain	OrthoBench	55	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	56	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	57	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	58	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	59	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	60	1.0	0.0	20.0	0.0
+ob	plain	OrthoBench	61	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	62	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	63	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	64	0.0	1.0	0.0	11.0
+ob	plain	OrthoBench	65	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	66	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	67	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	68	0.0	0.0	0.0	0.0
+ob	plain	OrthoBench	69	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	0	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	1	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	2	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	3	3.0	0.0	8.0	11.0
+ob	clean	OrthoBench	4	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	5	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	6	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	7	4.0	0.0	8.0	0.0
+ob	clean	OrthoBench	8	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	9	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	10	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	11	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	12	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	13	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	14	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	15	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	16	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	17	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	18	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	19	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	20	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	21	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	22	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	23	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	24	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	25	0.0	3.0	0.0	37.0
+ob	clean	OrthoBench	26	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	27	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	28	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	29	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	30	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	31	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	32	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	33	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	34	0.0	1.0	0.0	8.0
+ob	clean	OrthoBench	35	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	36	0.0	0.0	0.0	1.0
+ob	clean	OrthoBench	37	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	38	0.0	1.0	0.0	2.0
+ob	clean	OrthoBench	39	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	40	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	41	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	42	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	43	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	44	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	45	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	46	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	47	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	48	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	49	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	50	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	51	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	52	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	53	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	54	0.0	1.0	0.0	0.0
+ob	clean	OrthoBench	55	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	56	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	57	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	58	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	59	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	60	1.0	0.0	20.0	0.0
+ob	clean	OrthoBench	61	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	62	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	63	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	64	0.0	1.0	0.0	11.0
+ob	clean	OrthoBench	65	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	66	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	67	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	68	0.0	0.0	0.0	0.0
+ob	clean	OrthoBench	69	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	0	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	1	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	2	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	3	3.0	0.0	8.0	11.0
+ob	two	OrthoBench	4	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	5	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	6	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	7	4.0	0.0	8.0	0.0
+ob	two	OrthoBench	8	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	9	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	10	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	11	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	12	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	13	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	14	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	15	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	16	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	17	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	18	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	19	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	20	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	21	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	22	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	23	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	24	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	25	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	26	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	27	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	28	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	29	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	30	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	31	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	32	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	33	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	34	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	35	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	36	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	37	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	38	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	39	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	40	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	41	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	42	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	43	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	44	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	45	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	46	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	47	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	48	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	49	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	50	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	51	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	52	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	53	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	54	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	55	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	56	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	57	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	58	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	59	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	60	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	61	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	62	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	63	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	64	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	65	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	66	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	67	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	68	0.0	0.0	0.0	0.0
+ob	two	OrthoBench	69	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	0	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	1	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	2	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	3	3.0	0.0	8.0	11.0
+ob	clique	OrthoBench	4	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	5	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	6	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	7	4.0	0.0	8.0	0.0
+ob	clique	OrthoBench	8	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	9	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	10	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	11	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	12	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	13	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	14	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	15	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	16	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	17	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	18	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	19	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	20	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	21	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	22	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	23	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	24	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	25	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	26	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	27	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	28	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	29	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	30	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	31	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	32	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	33	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	34	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	35	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	36	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	37	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	38	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	39	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	40	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	41	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	42	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	43	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	44	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	45	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	46	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	47	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	48	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	49	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	50	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	51	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	52	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	53	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	54	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	55	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	56	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	57	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	58	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	59	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	60	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	61	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	62	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	63	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	64	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	65	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	66	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	67	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	68	0.0	0.0	0.0	0.0
+ob	clique	OrthoBench	69	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	0	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	1	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	2	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	3	2.0	0.0	9.0	11.0
+ob	path	OrthoBench	4	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	5	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	6	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	7	3.0	0.0	9.0	0.0
+ob	path	OrthoBench	8	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	9	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	10	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	11	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	12	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	13	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	14	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	15	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	16	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	17	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	18	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	19	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	20	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	21	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	22	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	23	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	24	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	25	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	26	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	27	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	28	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	29	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	30	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	31	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	32	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	33	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	34	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	35	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	36	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	37	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	38	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	39	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	40	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	41	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	42	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	43	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	44	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	45	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	46	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	47	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	48	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	49	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	50	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	51	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	52	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	53	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	54	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	55	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	56	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	57	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	58	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	59	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	60	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	61	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	62	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	63	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	64	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	65	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	66	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	67	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	68	0.0	0.0	0.0	0.0
+ob	path	OrthoBench	69	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	0	9.0	0.0	5.0	0.0
+ob	unvetoed	OrthoBench	1	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	2	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	3	2.0	0.0	9.0	11.0
+ob	unvetoed	OrthoBench	4	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	5	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	6	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	7	3.0	0.0	9.0	0.0
+ob	unvetoed	OrthoBench	8	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	9	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	10	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	11	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	12	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	13	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	14	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	15	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	16	0.0	6.0	0.0	50.0
+ob	unvetoed	OrthoBench	17	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	18	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	19	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	20	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	21	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	22	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	23	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	24	0.0	5.0	0.0	8.0
+ob	unvetoed	OrthoBench	25	0.0	2.0	0.0	38.0
+ob	unvetoed	OrthoBench	26	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	27	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	28	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	29	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	30	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	31	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	32	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	33	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	34	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	35	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	36	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	37	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	38	0.0	0.0	0.0	1.0
+ob	unvetoed	OrthoBench	39	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	40	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	41	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	42	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	43	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	44	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	45	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	46	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	47	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	48	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	49	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	50	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	51	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	52	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	53	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	54	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	55	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	56	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	57	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	58	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	59	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	60	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	61	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	62	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	63	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	64	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	65	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	66	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	67	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	68	0.0	0.0	0.0	0.0
+ob	unvetoed	OrthoBench	69	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	0	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	1	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	2	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	3	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	4	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	5	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	6	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	7	3.0	0.0	1.0	0.0
+three	plain	Three Kingdoms	8	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	9	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	10	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	11	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	12	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	13	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	14	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	15	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	16	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	17	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	18	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	19	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	20	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	21	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	22	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	23	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	24	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	25	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	26	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	27	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	28	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	29	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	30	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	31	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	32	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	33	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	34	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	35	0.0	0.0	2.0	0.0
+three	plain	Three Kingdoms	36	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	37	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	38	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	39	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	40	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	41	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	42	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	43	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	44	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	45	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	46	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	47	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	48	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	49	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	50	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	51	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	52	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	53	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	54	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	55	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	56	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	57	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	58	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	59	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	60	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	61	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	62	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	63	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	64	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	65	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	66	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	67	1.0	0.0	11.0	0.0
+three	plain	Three Kingdoms	68	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	69	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	70	1.0	0.0	5.0	0.0
+three	plain	Three Kingdoms	71	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	72	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	73	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	74	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	75	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	76	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	77	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	78	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	79	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	80	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	81	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	82	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	83	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	84	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	85	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	86	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	87	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	88	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	89	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	90	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	91	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	92	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	93	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	94	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	95	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	96	1.0	0.0	11.0	0.0
+three	plain	Three Kingdoms	97	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	98	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	99	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	100	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	101	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	102	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	103	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	104	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	105	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	106	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	107	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	108	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	109	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	110	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	111	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	112	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	113	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	114	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	115	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	116	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	117	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	118	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	119	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	120	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	121	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	122	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	123	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	124	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	125	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	126	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	127	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	128	8.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	129	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	130	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	131	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	132	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	133	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	134	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	135	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	136	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	137	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	138	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	139	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	140	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	141	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	142	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	143	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	144	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	145	4.0	0.0	2.0	0.0
+three	plain	Three Kingdoms	146	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	147	1.0	0.0	5.0	0.0
+three	plain	Three Kingdoms	148	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	149	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	150	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	151	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	152	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	153	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	154	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	155	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	156	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	157	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	158	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	159	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	160	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	161	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	162	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	163	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	164	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	165	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	166	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	167	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	168	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	169	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	170	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	171	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	172	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	173	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	174	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	175	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	176	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	177	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	178	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	179	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	180	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	181	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	182	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	183	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	184	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	185	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	186	0.0	0.0	8.0	0.0
+three	plain	Three Kingdoms	187	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	188	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	189	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	190	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	191	4.0	0.0	4.0	0.0
+three	plain	Three Kingdoms	192	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	193	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	194	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	195	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	196	1.0	0.0	7.0	0.0
+three	plain	Three Kingdoms	197	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	198	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	199	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	200	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	201	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	202	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	203	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	204	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	205	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	206	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	207	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	208	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	209	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	210	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	211	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	212	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	213	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	214	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	215	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	216	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	217	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	218	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	219	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	220	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	221	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	222	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	223	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	224	3.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	225	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	226	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	227	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	228	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	229	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	230	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	231	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	232	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	233	1.0	0.0	3.0	0.0
+three	plain	Three Kingdoms	234	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	235	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	236	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	237	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	238	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	239	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	240	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	241	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	242	2.0	0.0	3.0	0.0
+three	plain	Three Kingdoms	243	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	244	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	245	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	246	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	247	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	248	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	249	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	250	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	251	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	252	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	253	0.0	0.0	0.0	0.0
+three	plain	Three Kingdoms	254	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	0	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	1	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	2	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	3	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	4	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	5	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	6	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	7	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	8	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	9	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	10	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	11	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	12	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	13	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	14	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	15	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	16	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	17	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	18	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	19	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	20	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	21	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	22	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	23	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	24	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	25	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	26	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	27	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	28	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	29	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	30	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	31	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	32	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	33	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	34	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	35	0.0	0.0	2.0	0.0
+three	clean	Three Kingdoms	36	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	37	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	38	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	39	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	40	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	41	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	42	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	43	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	44	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	45	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	46	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	47	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	48	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	49	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	50	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	51	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	52	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	53	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	54	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	55	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	56	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	57	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	58	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	59	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	60	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	61	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	62	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	63	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	64	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	65	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	66	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	67	1.0	0.0	11.0	0.0
+three	clean	Three Kingdoms	68	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	69	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	70	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	71	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	72	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	73	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	74	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	75	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	76	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	77	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	78	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	79	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	80	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	81	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	82	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	83	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	84	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	85	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	86	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	87	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	88	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	89	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	90	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	91	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	92	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	93	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	94	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	95	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	96	1.0	0.0	11.0	0.0
+three	clean	Three Kingdoms	97	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	98	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	99	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	100	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	101	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	102	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	103	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	104	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	105	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	106	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	107	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	108	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	109	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	110	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	111	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	112	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	113	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	114	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	115	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	116	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	117	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	118	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	119	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	120	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	121	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	122	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	123	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	124	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	125	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	126	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	127	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	128	4.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	129	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	130	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	131	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	132	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	133	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	134	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	135	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	136	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	137	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	138	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	139	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	140	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	141	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	142	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	143	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	144	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	145	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	146	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	147	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	148	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	149	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	150	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	151	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	152	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	153	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	154	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	155	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	156	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	157	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	158	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	159	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	160	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	161	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	162	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	163	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	164	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	165	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	166	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	167	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	168	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	169	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	170	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	171	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	172	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	173	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	174	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	175	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	176	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	177	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	178	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	179	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	180	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	181	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	182	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	183	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	184	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	185	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	186	0.0	0.0	8.0	0.0
+three	clean	Three Kingdoms	187	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	188	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	189	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	190	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	191	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	192	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	193	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	194	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	195	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	196	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	197	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	198	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	199	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	200	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	201	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	202	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	203	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	204	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	205	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	206	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	207	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	208	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	209	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	210	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	211	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	212	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	213	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	214	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	215	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	216	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	217	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	218	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	219	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	220	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	221	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	222	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	223	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	224	3.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	225	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	226	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	227	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	228	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	229	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	230	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	231	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	232	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	233	1.0	0.0	3.0	0.0
+three	clean	Three Kingdoms	234	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	235	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	236	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	237	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	238	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	239	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	240	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	241	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	242	2.0	0.0	3.0	0.0
+three	clean	Three Kingdoms	243	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	244	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	245	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	246	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	247	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	248	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	249	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	250	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	251	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	252	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	253	0.0	0.0	0.0	0.0
+three	clean	Three Kingdoms	254	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	0	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	1	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	2	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	3	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	4	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	5	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	6	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	7	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	8	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	9	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	10	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	11	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	12	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	13	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	14	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	15	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	16	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	17	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	18	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	19	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	20	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	21	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	22	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	23	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	24	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	25	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	26	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	27	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	28	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	29	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	30	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	31	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	32	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	33	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	34	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	35	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	36	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	37	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	38	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	39	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	40	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	41	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	42	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	43	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	44	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	45	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	46	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	47	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	48	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	49	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	50	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	51	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	52	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	53	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	54	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	55	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	56	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	57	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	58	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	59	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	60	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	61	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	62	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	63	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	64	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	65	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	66	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	67	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	68	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	69	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	70	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	71	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	72	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	73	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	74	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	75	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	76	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	77	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	78	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	79	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	80	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	81	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	82	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	83	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	84	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	85	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	86	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	87	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	88	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	89	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	90	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	91	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	92	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	93	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	94	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	95	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	96	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	97	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	98	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	99	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	100	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	101	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	102	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	103	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	104	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	105	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	106	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	107	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	108	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	109	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	110	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	111	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	112	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	113	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	114	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	115	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	116	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	117	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	118	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	119	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	120	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	121	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	122	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	123	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	124	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	125	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	126	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	127	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	128	4.0	0.0	0.0	0.0
+three	two	Three Kingdoms	129	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	130	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	131	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	132	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	133	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	134	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	135	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	136	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	137	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	138	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	139	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	140	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	141	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	142	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	143	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	144	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	145	1.0	0.0	1.0	0.0
+three	two	Three Kingdoms	146	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	147	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	148	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	149	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	150	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	151	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	152	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	153	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	154	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	155	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	156	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	157	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	158	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	159	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	160	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	161	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	162	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	163	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	164	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	165	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	166	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	167	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	168	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	169	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	170	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	171	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	172	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	173	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	174	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	175	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	176	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	177	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	178	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	179	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	180	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	181	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	182	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	183	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	184	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	185	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	186	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	187	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	188	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	189	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	190	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	191	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	192	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	193	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	194	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	195	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	196	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	197	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	198	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	199	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	200	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	201	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	202	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	203	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	204	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	205	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	206	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	207	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	208	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	209	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	210	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	211	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	212	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	213	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	214	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	215	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	216	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	217	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	218	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	219	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	220	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	221	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	222	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	223	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	224	1.0	0.0	2.0	0.0
+three	two	Three Kingdoms	225	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	226	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	227	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	228	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	229	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	230	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	231	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	232	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	233	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	234	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	235	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	236	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	237	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	238	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	239	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	240	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	241	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	242	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	243	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	244	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	245	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	246	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	247	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	248	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	249	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	250	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	251	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	252	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	253	0.0	0.0	0.0	0.0
+three	two	Three Kingdoms	254	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	0	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	1	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	2	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	3	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	4	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	5	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	6	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	7	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	8	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	9	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	10	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	11	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	12	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	13	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	14	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	15	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	16	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	17	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	18	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	19	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	20	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	21	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	22	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	23	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	24	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	25	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	26	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	27	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	28	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	29	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	30	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	31	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	32	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	33	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	34	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	35	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	36	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	37	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	38	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	39	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	40	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	41	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	42	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	43	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	44	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	45	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	46	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	47	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	48	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	49	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	50	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	51	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	52	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	53	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	54	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	55	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	56	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	57	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	58	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	59	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	60	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	61	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	62	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	63	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	64	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	65	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	66	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	67	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	68	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	69	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	70	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	71	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	72	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	73	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	74	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	75	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	76	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	77	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	78	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	79	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	80	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	81	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	82	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	83	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	84	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	85	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	86	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	87	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	88	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	89	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	90	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	91	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	92	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	93	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	94	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	95	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	96	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	97	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	98	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	99	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	100	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	101	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	102	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	103	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	104	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	105	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	106	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	107	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	108	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	109	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	110	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	111	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	112	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	113	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	114	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	115	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	116	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	117	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	118	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	119	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	120	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	121	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	122	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	123	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	124	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	125	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	126	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	127	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	128	4.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	129	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	130	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	131	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	132	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	133	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	134	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	135	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	136	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	137	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	138	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	139	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	140	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	141	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	142	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	143	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	144	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	145	1.0	0.0	1.0	0.0
+three	clique	Three Kingdoms	146	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	147	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	148	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	149	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	150	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	151	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	152	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	153	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	154	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	155	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	156	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	157	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	158	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	159	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	160	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	161	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	162	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	163	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	164	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	165	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	166	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	167	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	168	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	169	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	170	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	171	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	172	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	173	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	174	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	175	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	176	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	177	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	178	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	179	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	180	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	181	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	182	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	183	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	184	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	185	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	186	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	187	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	188	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	189	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	190	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	191	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	192	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	193	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	194	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	195	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	196	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	197	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	198	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	199	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	200	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	201	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	202	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	203	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	204	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	205	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	206	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	207	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	208	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	209	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	210	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	211	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	212	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	213	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	214	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	215	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	216	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	217	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	218	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	219	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	220	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	221	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	222	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	223	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	224	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	225	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	226	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	227	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	228	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	229	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	230	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	231	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	232	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	233	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	234	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	235	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	236	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	237	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	238	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	239	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	240	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	241	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	242	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	243	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	244	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	245	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	246	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	247	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	248	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	249	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	250	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	251	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	252	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	253	0.0	0.0	0.0	0.0
+three	clique	Three Kingdoms	254	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	0	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	1	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	2	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	3	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	4	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	5	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	6	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	7	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	8	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	9	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	10	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	11	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	12	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	13	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	14	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	15	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	16	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	17	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	18	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	19	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	20	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	21	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	22	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	23	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	24	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	25	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	26	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	27	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	28	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	29	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	30	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	31	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	32	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	33	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	34	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	35	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	36	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	37	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	38	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	39	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	40	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	41	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	42	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	43	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	44	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	45	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	46	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	47	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	48	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	49	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	50	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	51	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	52	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	53	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	54	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	55	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	56	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	57	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	58	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	59	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	60	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	61	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	62	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	63	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	64	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	65	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	66	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	67	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	68	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	69	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	70	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	71	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	72	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	73	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	74	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	75	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	76	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	77	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	78	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	79	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	80	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	81	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	82	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	83	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	84	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	85	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	86	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	87	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	88	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	89	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	90	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	91	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	92	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	93	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	94	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	95	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	96	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	97	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	98	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	99	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	100	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	101	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	102	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	103	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	104	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	105	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	106	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	107	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	108	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	109	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	110	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	111	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	112	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	113	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	114	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	115	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	116	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	117	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	118	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	119	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	120	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	121	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	122	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	123	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	124	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	125	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	126	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	127	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	128	4.0	0.0	0.0	0.0
+three	path	Three Kingdoms	129	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	130	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	131	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	132	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	133	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	134	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	135	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	136	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	137	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	138	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	139	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	140	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	141	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	142	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	143	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	144	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	145	1.0	0.0	1.0	0.0
+three	path	Three Kingdoms	146	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	147	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	148	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	149	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	150	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	151	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	152	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	153	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	154	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	155	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	156	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	157	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	158	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	159	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	160	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	161	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	162	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	163	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	164	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	165	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	166	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	167	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	168	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	169	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	170	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	171	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	172	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	173	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	174	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	175	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	176	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	177	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	178	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	179	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	180	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	181	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	182	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	183	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	184	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	185	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	186	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	187	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	188	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	189	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	190	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	191	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	192	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	193	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	194	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	195	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	196	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	197	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	198	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	199	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	200	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	201	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	202	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	203	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	204	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	205	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	206	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	207	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	208	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	209	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	210	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	211	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	212	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	213	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	214	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	215	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	216	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	217	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	218	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	219	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	220	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	221	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	222	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	223	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	224	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	225	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	226	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	227	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	228	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	229	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	230	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	231	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	232	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	233	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	234	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	235	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	236	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	237	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	238	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	239	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	240	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	241	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	242	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	243	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	244	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	245	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	246	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	247	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	248	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	249	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	250	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	251	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	252	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	253	0.0	0.0	0.0	0.0
+three	path	Three Kingdoms	254	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	0	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	1	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	2	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	3	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	4	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	5	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	6	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	7	1.0	0.0	3.0	0.0
+three	unvetoed	Three Kingdoms	8	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	9	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	10	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	11	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	12	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	13	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	14	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	15	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	16	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	17	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	18	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	19	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	20	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	21	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	22	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	23	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	24	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	25	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	26	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	27	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	28	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	29	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	30	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	31	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	32	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	33	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	34	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	35	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	36	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	37	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	38	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	39	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	40	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	41	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	42	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	43	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	44	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	45	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	46	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	47	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	48	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	49	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	50	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	51	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	52	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	53	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	54	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	55	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	56	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	57	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	58	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	59	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	60	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	61	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	62	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	63	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	64	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	65	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	66	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	67	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	68	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	69	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	70	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	71	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	72	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	73	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	74	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	75	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	76	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	77	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	78	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	79	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	80	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	81	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	82	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	83	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	84	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	85	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	86	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	87	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	88	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	89	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	90	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	91	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	92	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	93	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	94	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	95	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	96	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	97	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	98	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	99	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	100	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	101	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	102	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	103	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	104	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	105	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	106	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	107	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	108	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	109	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	110	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	111	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	112	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	113	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	114	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	115	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	116	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	117	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	118	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	119	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	120	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	121	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	122	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	123	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	124	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	125	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	126	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	127	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	128	8.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	129	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	130	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	131	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	132	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	133	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	134	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	135	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	136	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	137	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	138	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	139	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	140	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	141	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	142	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	143	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	144	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	145	4.0	0.0	2.0	0.0
+three	unvetoed	Three Kingdoms	146	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	147	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	148	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	149	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	150	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	151	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	152	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	153	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	154	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	155	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	156	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	157	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	158	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	159	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	160	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	161	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	162	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	163	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	164	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	165	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	166	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	167	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	168	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	169	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	170	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	171	2.0	0.0	8.0	0.0
+three	unvetoed	Three Kingdoms	172	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	173	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	174	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	175	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	176	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	177	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	178	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	179	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	180	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	181	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	182	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	183	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	184	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	185	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	186	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	187	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	188	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	189	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	190	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	191	4.0	0.0	4.0	0.0
+three	unvetoed	Three Kingdoms	192	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	193	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	194	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	195	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	196	0.0	0.0	8.0	0.0
+three	unvetoed	Three Kingdoms	197	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	198	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	199	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	200	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	201	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	202	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	203	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	204	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	205	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	206	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	207	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	208	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	209	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	210	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	211	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	212	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	213	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	214	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	215	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	216	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	217	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	218	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	219	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	220	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	221	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	222	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	223	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	224	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	225	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	226	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	227	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	228	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	229	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	230	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	231	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	232	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	233	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	234	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	235	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	236	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	237	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	238	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	239	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	240	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	241	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	242	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	243	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	244	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	245	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	246	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	247	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	248	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	249	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	250	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	251	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	252	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	253	0.0	0.0	0.0	0.0
+three	unvetoed	Three Kingdoms	254	0.0	0.0	0.0	0.0
+qfo	plain	VGNC	0	128.0	0.0	17.0	1.0
+qfo	plain	SwissTrees	0	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	1	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	2	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	3	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	4	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	5	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	6	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	7	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	8	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	9	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	10	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	11	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	12	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	13	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	14	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	15	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	16	0.0	0.0	0.0	0.0
+qfo	plain	SwissTrees	17	0.0	0.0	0.0	0.0
+qfo	plain	TreeFam-A	0	173.0	23.0	283.0	23.0
+qfo	clean	VGNC	0	119.0	0.0	33.0	0.0
+qfo	clean	SwissTrees	0	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	1	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	2	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	3	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	4	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	5	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	6	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	7	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	8	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	9	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	10	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	11	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	12	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	13	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	14	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	15	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	16	0.0	0.0	0.0	0.0
+qfo	clean	SwissTrees	17	0.0	0.0	0.0	0.0
+qfo	clean	TreeFam-A	0	34.0	4.0	85.0	3.0
+qfo	two	VGNC	0	96.0	0.0	18.0	0.0
+qfo	two	SwissTrees	0	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	1	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	2	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	3	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	4	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	5	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	6	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	7	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	8	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	9	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	10	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	11	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	12	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	13	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	14	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	15	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	16	0.0	0.0	0.0	0.0
+qfo	two	SwissTrees	17	0.0	0.0	0.0	0.0
+qfo	two	TreeFam-A	0	29.0	5.0	32.0	0.0
+qfo	clique	VGNC	0	95.0	0.0	16.0	0.0
+qfo	clique	SwissTrees	0	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	1	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	2	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	3	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	4	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	5	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	6	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	7	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	8	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	9	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	10	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	11	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	12	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	13	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	14	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	15	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	16	0.0	0.0	0.0	0.0
+qfo	clique	SwissTrees	17	0.0	0.0	0.0	0.0
+qfo	clique	TreeFam-A	0	27.0	4.0	29.0	0.0
+qfo	path	VGNC	0	79.0	0.0	30.0	0.0
+qfo	path	SwissTrees	0	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	1	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	2	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	3	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	4	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	5	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	6	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	7	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	8	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	9	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	10	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	11	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	12	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	13	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	14	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	15	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	16	0.0	0.0	0.0	0.0
+qfo	path	SwissTrees	17	0.0	0.0	0.0	0.0
+qfo	path	TreeFam-A	0	26.0	3.0	27.0	0.0
+qfo	unvetoed	VGNC	0	96.0	0.0	25.0	1.0
+qfo	unvetoed	SwissTrees	0	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	1	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	2	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	3	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	4	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	5	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	6	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	7	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	8	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	9	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	10	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	11	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	12	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	13	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	14	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	15	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	16	0.0	0.0	0.0	0.0
+qfo	unvetoed	SwissTrees	17	0.0	0.0	0.0	0.0
+qfo	unvetoed	TreeFam-A	0	162.0	22.0	206.0	23.0

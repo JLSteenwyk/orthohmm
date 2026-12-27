@@ -610,3 +610,38 @@ new errors would be needed on TreeFam-A. Mean F1 rose by 0.0612 pp;
 omitting only its errors would yield 0.0679 pp, still below the
 0.2 pp minimum. Reject the rule. No selection among the controls.
 See R922_scores, R923_panel and R924_checks.
+
+### R925..928: use one species tree for two partitions
+
+With the medium split active, reconcile the larger candidates
+against the original guide without a second recovery search.
+Change only whole components touched by the alternate partition,
+keeping every original group together, retaining all original native
+pairs and adding only pairs for which neither endpoint had a call in
+the other's species. Screening components before tree inference
+would reduce the additional trees from 2,930 to 705 in QfO and
+their amino acids from 83,914,920 to 11,832,432. The full and
+screened decisions agreed. These are work counts, not timings.
+Across eight exposed histories, full-input mean Phy F1 increased
+4.552 pp (50 species) and 4.217 pp (51). The two sizes are nested.
+On QfO, 297 accepted components added 4,190 pairs. None was
+scored on VGNC or SwissTrees. TreeFam-A scored just six, all
+positives. Five-benchmark F1 rose 0.00246 pp, short of 0.2 pp.
+Reject. Do not count the unlabelled pairs as correct. See
+R926_audit, R926_scores, R928_work, R928_effects and R928_panel.
+
+### R929..932: require agreement on two guide branches
+
+All six reciprocal HMM matches and two distinct guide attachments
+were required to support a join. On OrthoBench all five scored
+direct edges were correct, but the 29 additional scored pairs
+implied by the selected joins had 60.17% weighted precision.
+Overall OrthoBench precision fell by 0.0588 pp (paired 95%
+interval -0.274 to +0.057). On VGNC, 79 direct and 30 induced
+pairs were correct without scored errors. On TreeFam-A the
+three new errors were direct, not induced; precision fell by
+0.0033 pp. No new pairs were labelled on SwissTrees. The six
+scored Three Kingdoms pairs were correct. Mean F1 rose 0.099 pp.
+Reject on precision and effect size. None of the five prespecified
+controls passed all point requirements. See R931_checks,
+R932_effects, R932_paired and R932_panel.

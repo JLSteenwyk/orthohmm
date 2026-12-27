@@ -955,6 +955,30 @@ they do not compare inferred trees against a known species history.
 See [protocol](COPY_GUIDES.md), [movements](R824_moves.tsv) and
 [the full contrasts](R825_effects.tsv).
 
+### Would a second set of families help?
+
+Keeping the same inferred species tree, a second partition could
+supply calls for species lacking any partner. Require the new
+partition to retain every old group and pair before accepting a
+component. This [one-guide comparison](SINGLE_GUIDE_COST.md) gave
+a misleading impression in isolation: Phy F1 improved 4.55 and
+4.22 pp in the 50- and 51-species simulations on the full inputs,
+respectively. On QfO only six of the 4,190 additions had labels.
+All six were TreeFam-A positives. The change in five-score mean F1
+was +0.0025 pp. Filtering before tree reconstruction gave the same
+decisions and reduced the estimated additional workload from
+2,930 to 705 gene trees. This is not an observed speedup.
+See [R926](R926_scores.tsv) and [R928](R928_work.tsv).
+
+Requiring [reciprocal matches along two branches](PATH_QUARTETS.md)
+improved mean F1 by 0.099 pp but lost precision on two benchmarks.
+On OrthoBench the five scored direct matches were correct; the
+errors came from pairs added indirectly by the family join.
+On TreeFam-A the reverse occurred: all three new errors were
+direct matches. Thus dropping the indirect calls alone would not
+protect precision. Neither intervention met the acceptance rules.
+See [R931](R931_checks.tsv) and [R932](R932_effects.tsv).
+
 ## Functional annotations
 
 GO, EC and FAS are not orthology F1 scores. These means apply to
