@@ -12277,3 +12277,64 @@ candidate sets against both CLI modes. Budget below 1 GiB, one CPU.
 R783 focused readbacks now include an uneven-sampling case. 1,257
 tests and 4 warnings in 153.50s with frozen01 before R784, then 23
 targeted representation tests including three new summary tests.
+
+### 2026-12-27 12:11 UTC. R786 and next diagnostic questions
+
+Protocol at 187734f8. R786 job 110674, branch_replay.py R786-all,
+one core 6 GiB. All 32 inputs: default path exact Seq partition,
+Phy candidate, seed and merge trace bytes. No differences in primary
+hits, edges or provisional candidate files across original arms.
+Matching forced path also exact in all 32. First 20 R706 shared
+comparisons exact; defer R787_summary until R706 complete. Preliminary
+R787 decomposition: retention of positive pairs falls 5.40 pp in
+the candidate sets, including -5.39 pp at fixed graphs and -0.01 pp
+sampling. Large-copy split comparison -10.95 pp, other changes +5.57.
+These are candidate partitions, not changes to Phy accuracy.
+
+R788..790 follow-up (post hoc; no candidate promotion or new model).
+R788: restrict to 50 and 51, compare actual Phy and Seq calls with
+positive/other co-memberships under default, and under deletion of
+the large-copy guard, projected to shared 48; count what is actually
+recovered. R789: in QfO, where the broad branch is used, replay
+the observed refinement and satellite_v2 expansion and independently
+remove the large split, medium split, or both, keeping everything
+else intact. Require the production path to reproduce R001 and
+the e5c stored candidate, seed and merge trace. Classify native
+R002/R138 and OrthoFinder-Phy label intersections by the four
+partitions. Negatives strictly as defined by each reference: do
+not impute negatives among unlabelled pairs. Conditional eligibility
+does not establish a gain after tree inference. No tuning on held
+out data; these QfO development probes are not independent tests.
+Free 311 GiB, projected total new files <2 GiB. One CPU per probe,
+20 GiB or less RAM requested for QfO.
+
+### 2026-12-27 12:25 UTC. Conditional eligibility, R788b and R791
+
+    branch_rescue.py R788b-all
+    copy_observations.py R789-qfo  # e5c
+    copy_observations.py R789b-qfo R789-qfo  # R138 scorer
+
+R788 110680 stopped at argv parsing, recorded in the rejection log.
+R788b 110681 re-read all 16 paired datasets. At 50 tips, 113,424
+positive and 163,153 other pairs on the 48 shared taxa would become
+eligible in Phy without the large-copy split. Actual opt-in native
+calls cover 11,479 and 0 of these respectively. At 51: 11,473
+and 0. No losses of eligibility on these simulated samples.
+These are pooled counts, not seed-weighted or final rates after
+changing candidate input. R790 checked the first five histories'
+counts against R706. The QfO graph replay passed the original
+partition plus candidate, seed and merge byte checks. Its readback
+is separate because the R668 helper imports recovery_evidence,
+which does not exist in the e5c control (local import preflight).
+R791 records a downstream check of one component before execution.
+No post-validation retuning. Storage 309 GiB available. Test suite:
+1,270 passed (frozen01), including CLI argument and overlap tests.
+
+R789 110679 complete. In R789_layers the untouched observed
+branch has no instrumentation, so its first four trace counts are
+placeholders, not zeros observed in the algorithm. The no_medium
+trace shows 252 large-copy eligibilities with 82,415 genes; no_large
+shows 218 medium with 23,254 genes. Check eligibility support
+against R649 only after R789b (110687). Removing the large split
+raises the QfO maximum candidate family size from 234 to 3,399;
+cross-species co-memberships 11,721,661 to 36,108,281.

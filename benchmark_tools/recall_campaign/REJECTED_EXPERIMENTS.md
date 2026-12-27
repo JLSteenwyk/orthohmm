@@ -537,3 +537,5 @@ the printed GNU status 0; use R768c_failure.tsv, not a jobs table.
 No prediction. R768d 110607 restores release01 first after research
 imports and verifies the exact paths in a spawn child before use.
 This issue was confined to the research launcher.
+
+R788 job 110680 failed before input read: run(sys.argv[1:]) supplied list, not string. R788b corrected CLI parsing and added test.

@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-27 11:58 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-27 12:26 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -44,8 +44,8 @@ queue notes are in git history and the dated research log.
    ob three ygob qfo, then stock_summary.run() as R744.
    Primary hits and unrooted trees reused. Not fresh timings.
 4. BROAD_PROTOCOL.md R702 preregistered before generation. R703,
-   R704, R750/751 and R765 done. R705 p0..3 complete; p4..7
-   110045..48. R706 and independent R752 afterok by history.
+   R704, R750/751 and R765 done. R705 p0..4 complete; p5..7
+   110046..48. R706 and independent R752 afterok by history.
    Do not edit pinned drivers, BEST_CONFIG.json or regeneration
    inputs while active. Collect R705 attempts; R706 scores
    changes support origins; R752 counts, p0 through p7. Run
@@ -55,7 +55,8 @@ queue notes are in git history and the dated research log.
    isolated ZIP verified, 272 files and 13 report tables. R748
    combined policy vs R757 matched-policy effects are different.
    R773..777 linked functional readbacks and direct support in
-   either search. No retuning and no FAS resampling.
+   either search. R778 supersedes R749 with 289 files and
+   13 report tables. No retuning and no FAS resampling.
 6. Extend portable checks, REPORT.md and REPRODUCE.md. Re-run
    allocation_audit (R655) and status_audit (R647) through the
    last allocation with new identifiers, review remaining gaps,
@@ -69,11 +70,15 @@ queue notes are in git history and the dated research log.
    opt-in explicit; preserve all four historical OrthoHMM2 and
    OrthoFinder study arms in reproducibility files. Do not replace
    the archival Table_S4.tsv used in frozen checks.
-R779 tests restored collector and process-pool order on R767 + R768d data.
-R779 handoff exact, 3 orderings. R780 protocol e3e1df05. R781
-complete; R782 110623..632 p0..9 active afterok p(i-2). Do NOT
-change BEST_CONFIG.json, R781 driver or representation_runs.py
-before these and R783 110662..671 finish. 2 chains after p8, p9.
-R782 collect attempts; R783 scores + contrasts (full artifact
-ledger stays in results). R784 then summarizes. See RESEARCH_LOG.md.
-R785 post hoc within-graph diagnostic before R786..787.
+8. R779 tests restored collector and process-pool order on R767 + R768d data.
+   R779 handoff exact, 3 orderings. R780 protocol e3e1df05. R781
+   complete; R782 110623..632 p0..9 active afterok p(i-2). Do NOT
+   change BEST_CONFIG.json, R781 driver or representation_runs.py
+   before these and R783 110662..671 finish. 2 chains after p8, p9.
+   R782 collect attempts; R783 scores + contrasts (full artifact
+   ledger stays in results). R784 then summarizes. See RESEARCH_LOG.md.
+9. R785 fixed-branch diagnostic; R786 complete. R788 failed CLI
+   parser, R788b complete. R787 branch_summary and R790 copy_account
+   after R706 + R789b. R791 post hoc ablation protocol locked;
+   R792..794 next. Do not change the R702 design or infer accuracy
+   from raw co-membership.
