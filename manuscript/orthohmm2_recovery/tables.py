@@ -16,6 +16,8 @@ import xlsxwriter
 ROOT = Path(__file__).resolve().parents[2]
 CAMP = ROOT / "benchmark_tools/recall_campaign"
 EARLY = ROOT / "manuscript/orthohmm2_nar_20261220"
+LEGACY = (ROOT / "manuscript/hmm_frontier_20261201_supplemental_timing"
+          / "figure_style_review_20261201")
 PRF = {"precision", "recall", "f1"}
 TITLE = "OrthoHMM2: HMM-centered orthology inference"
 BOOK = "Supplementary_Tables"
@@ -39,7 +41,8 @@ def require(condition, context):
 
 
 def read(name):
-    path = (EARLY if name.startswith("Table_") else CAMP) / (name + ".tsv")
+    folder = LEGACY if name == "generation_repeats" else EARLY if name.startswith("Table_") else CAMP
+    path = folder / (name + ".tsv")
     with path.open(encoding="utf-8", newline="") as f:
         reader = DictReader(f, delimiter="\t")
         data = list(reader)
@@ -168,6 +171,10 @@ def tables():
     add("S2b", "Study products and revision IDs",
         "Canonical controls and recovery, including 4 and 8 proteome subsets. Each row represents one run. "
         "Hashes identify files or manifests, not equivalence between settings.", "R696_products", 24)
+    add("S2c", "Original OrthoHMM and OrthoHMM2",
+        "Three bacterial proteomes. Original: OrthoHMM1; sensitive and phylogeny: the two OrthoHMM2 modes "
+        "without recovery. Times in seconds, 16 physical cores. Not part of the scaling comparisons.",
+        "generation_repeats", 9)
     add("S3", "OrthoFinder-Phy repeatability",
         "Pairwise comparisons of replicate files. Row order or gene order can differ without changing "
         "the set of pairs. The pair and topology hashes are specific to each size.", "Table_S3", 3)
@@ -194,6 +201,10 @@ def tables():
                "pair_covered_genes pair_gene_fraction pairs_outside_final_groups reference_type reference_labels "
                "split_labels pieces max_pieces touching_groups mixed_label_groups labels_mixed max_labels_per_group "
                "eligible_positives eligible_negatives fnr_raw fpr_raw fpr_eligible")
+    add("S5c", "Yeast Gene Order Browser comparison",
+        "Archived OrthoFinder v3.1.5 group scores. Full denotes phylogenetic inference. Compare to the four "
+        "OrthoHMM2 YGOB rows in S5a. Group memberships rather than native calls were evaluated in both Phy modes.",
+        "R158_context", 2, [r for r in read("R158_context") if r["arm"].startswith("orthofinder_")])
     add("S6a", "What changed with family recovery",
         "Recovery minus control, both modes. Paired 95% limits use the stated units. Added PPV uses OrthoBench "
         "weights there and raw counts elsewhere. Keep development, transfer, post-lock and stress series separate.",
@@ -205,6 +216,14 @@ def tables():
     add("S6c", "Influence of individual OrthoBench families",
         "Delete one family and recompute the two Phy scores and ranks. Full and omitted differences are OrthoHMM2 "
         "minus OrthoFinder. Uncertainty in family definition is not included.", "R733_omissions", 140)
+    add("S6d", "Recovery versus each competing configuration",
+        "Recovery minus the other configuration. Paired marginal 95% intervals, 20,000 family resamples. "
+        "These are not the 100,000 draws or the simultaneous intervals in the expansion analysis in S6b.",
+        "R669_deltas", 144)
+    add("S6e", "TRAF4 and FTCD family examples",
+        "Peer denotes OrthoFinder-Phy. Parts gives the number of reference proteins in each intersecting group. "
+        "Extra genes count off-reference members, not necessarily paralogs. Scores use group membership.",
+        "R732_examples", 6, keys=3)
     add("S7a", "Conditional functional scores and common pairs",
         "For each tool and metric, compare with recovery OrthoHMM2-Phy. Fraction refers to the named tool; "
         "phy_fraction to this reference. FAS draws are separate. Unscored pairs are not negative pairs.",
@@ -212,6 +231,10 @@ def tables():
     add("S7b", "Change of scored population",
         "Recovery minus control. The GO and EC differences arise from which pairs were scored. FAS subsets are "
         "unmatched. The scored fractions are not estimates of overall sensitivity.", "R721_functional", 6)
+    add("S7c", "QfO proteins with predicted orthologs",
+        "Covered proteins have at least one cross-species partner. Sum over proteomes and divide by the summed "
+        "number of proteins once per method. This denominator does not depend on functional annotation.",
+        "R734_species", 780)
     add("S8a", "Evidence through the pipeline",
         "Each transition uses its named predecessor. Counts are unweighted. Direct evidence and shared "
         "membership need not persist. Precision does not apply to a search or graph support count.",
@@ -219,6 +242,16 @@ def tables():
     add("S8b", "Origins of missed relationships",
         "Classify each control Phy miss once by the latest available support. Counts of recovered pairs exclude "
         "new losses of previously correct predictions. These categories do not identify causes.", "R644c_origins", 55)
+    add("S8c", "Search evidence for added QfO pairs",
+        "Complement: joins of families with disjoint species. Island: isolated copies. Native medium: tree calls. "
+        "Support denotes a direct significant hit in either direction. Do not add across overlapping benchmarks.",
+        "R777_pairs", 27)
+    add("S8d", "Pair retention by ratio of protein lengths",
+        "A: shorter to longer length ratio below 0.5. B: at least 0.8. Raw: all cross-species reference pairs. "
+        "Species or label: units represented in both strata. Peer is OrthoFinder-Phy. Gaps are A minus B.",
+        "R738_contrasts", 14, [r for r in read("R738_contrasts") if r["stratum"] == "length_ratio_lt0.5"],
+        fields="endpoint stratum reference unit matched a_n b_n a_control b_control control_gap "
+               "a_recovery b_recovery recovery_gap a_peer b_peer peer_gap")
     add("S9a", "Family expansion and recovery",
         "Seq, provisional candidate closure, original and expanded Phy, and the two recovery modes. "
         "Expanded closure is not a reconciled result. Only the designated Phy arms use gene trees.",
@@ -237,6 +270,18 @@ def tables():
         "Mean contribution over the 24 module orders within each mode. First and last give the two extreme "
         "backgrounds. Module labels follow S9c. The five-way row averages the five development endpoints.",
         "R531_attribution", 144, metrics("R531_attribution"))
+    add("S9e", "Markers used to infer the species tree",
+        "Original and expanded candidate families. Markers are single-copy families. Counts per taxon include "
+        "placement markers. A shared exact marker contains the same genes before and after expansion.",
+        "R761_support", 8)
+    add("S9f", "Species tree agreement by marker coverage",
+        "Minimum: markers per species required in both trees. Prune once per comparison, without re-estimating "
+        "the trees. Split: unrooted bipartition. Clade: rooted cluster. Shared and per tree use the retained "
+        "taxa only.", "R761_splits", 24)
+    add("S9g", "Species tree comparisons by marker coverage",
+        "Minimum coverage of the taxa in each pair across both guides. Turnover counts changed predictions and "
+        "gain is signed. Positive counts include pairs ineligible for cross-species calls. Raw recall differences "
+        "are not official weighted or smoothed rates.", "R763_balance", 80, keys=3)
     add("S10a", "Locked simulated histories",
         "Each input has two modes and three arms: original (canonical control), recovery and OrthoFinder. "
         "Final has ten seeds in seven conditions. Additional large has five other seeds in two conditions.",
@@ -246,6 +291,28 @@ def tables():
         "Matched mode, OrthoHMM2 minus OrthoFinder. For all conditions, average within seed first. The deletion "
         "limits give the range on omitting one seed. Positive and negative cases count individual inputs.",
         "R654_contrasts", 132, metrics("R654_contrasts", "metric"))
+    add("S10c", "Matching the initial homology searches",
+        "Earlier study, not a recovery test. HMM E < 0.0001. Cutoff applies to DIAMOND only. "
+        "Difference here is DIAMOND minus HMM mean family recall. Chosen: 1 at the selected cutoff. "
+        "Hits include cross-species paralogs.",
+        "R904_grid", 16, fields="split cutoff chosen datasets homology_denominator hmm_recall "
+                               "diamond_recall difference hmm_homolog_hits diamond_homolog_hits "
+                               "hmm_nonhomolog_hits diamond_nonhomolog_hits")
+    add("S10d", "Ortholog pairs after the matched graph procedure",
+        "Reporting cases only. Hits are directed homology matches. Positives and TP, FP and FN are "
+        "unordered ortholog pairs after clustering. Common: called by both arms. No family recovery.",
+        "R904_counts", 70, keys=3, fields="condition seed arm genes homology_recall homolog_hits "
+                                        "nonhomolog_hits positives tp fp fn common_tp common_fp")
+    add("S10e", "HMM versus DIAMOND in earlier simulations",
+        "HMM minus DIAMOND. Five seed differences, 95% paired seed limits and, for F1, limits adjusted "
+        "across eight contrasts. Homology recall is the search diagnostic. Precision, recall and F1 "
+        "describe ortholog pairs.",
+        "R905_effects", 32)
+    add("S10f", "Discordant ortholog pairs after clustering",
+        "Pairs unique to each arm. Sum deltas separately within each axis to recover S10e. Counts pooled; "
+        "effects averaged. Direct: hit support. Path: shared edges, shared hits, arm-specific hits, other or "
+        "none. Other_path: connected in the other graph.",
+        "R905_contributions", 88, keys=3)
     add("S11a", "Nested taxon sampling",
         "Eight histories. Each taxon count is a nested input. Shared48 restricts assessment to the unchanged species. "
         "OF: OrthoFinder. Step contrasts compare adjacent samples. Boundary: central step minus mean of adjacent steps.",
@@ -254,6 +321,10 @@ def tables():
         "No_large disables only the large-copy split. Compare with observed in the same mode, arm, size and scope. "
         "This is a diagnostic test on exposed cases, not the published method.", "R794_effects", 168,
         metrics("R794_effects"))
+    add("S11c", "Sources of changes in nested simulations",
+        "Phy calls added or removed by recovery. Shared48 scores the original 48 species. Primary columns "
+        "count the directions with a significant direct hit in the first search. Do not sum totals and parts.",
+        "R707_support", 80, keys=3)
     add("S12a", "Repeatability and input representation",
         "Off and on, original four CPUs (matched), one CPU, reversed records, renamed genes and renamed files "
         "(taxa). The calls column counts changed pair sets after restoring labels. These are not new histories.",
@@ -262,6 +333,27 @@ def tables():
         "Recovery minus control at identical representation. dP, dR and dF are precision, recall and F1 changes "
         "in fractional units. The paired seed intervals do not treat repeated labels as independent.",
         "R784_effects", 110)
+    add("S12c", "Sensitivity to a unit change in secondary scores",
+        "Gate: integer shift at admission. Shift: score change before ranking for novel hits. No other change. "
+        "Cross counts use Seq cross-species closure or Phy native pairs. Compare to gate = shift = 0.",
+        "R901_counts", 54, keys=3)
+    add("S12d", "Separating admission from ranking",
+        "Differences from the unchanged score. Joint: both changes. Interaction: joint minus gate-only and "
+        "rank-only effects. Unchanged rates need not imply unchanged predictions. Not a precision tolerance.",
+        "R901_effects", 120, keys=3)
+    add("S13a", "Precision requirements in development screens",
+        "Initial: higher of historical and canonical controls per endpoint. All also includes recovery. "
+        "Keep F1: 1 if every endpoint must meet that F1 threshold. Cost: worst precision shortfall. "
+        "Zero: none. Open: unrestricted. Omit limits remove one screen at a time.",
+        "R907_summary", 32)
+    add("S13b", "Empirical frontiers of recall and F1",
+        "For each outcome, minimum precision cost and attained mean at every nondominated point. "
+        "Mean R: recall. Tied entries may have identical scores. Definitions as in S13a.",
+        "R907_frontiers", 168)
+    add("S13c", "Profiles at each nondominated point",
+        "Settings on the development frontiers in S13b. These are not independent validation results. "
+        "Screen and rule identify the original research record. Rank replaces one mode in the ten-method panel.",
+        "R907_leaders", 186)
     require(len(set(p.number for p in panels)) == len(panels), "duplicate worksheet")
     return panels
 
@@ -367,7 +459,8 @@ def archive(panels):
     entries["Guide.tsv"] = tsv([dict(table=p.number, title=p.title, rows=len(p.data),
                                      interpretation=p.note, sources=p.sources) for p in panels])
     entries["README.txt"] = ("\n\n".join((TITLE, *NOTES, "Table_S1 through Table_S4 in the sources "
-        "column refer to the earlier manuscript/orthohmm2_nar_20261220 directory. Other sources "
+        "column refer to the earlier manuscript/orthohmm2_nar_20261220 directory. generation_repeats "
+        "is in manuscript/hmm_frontier_20261201_supplemental_timing/figure_style_review_20261201. Other sources "
         "refer to benchmark_tools/recall_campaign. All inputs are tab-delimited UTF-8 files.")) + "\n").encode()
     entries["SHA256SUMS"] = "".join(sha256(data).hexdigest() + "  " + name + "\n"
                                      for name, data in entries.items()).encode()

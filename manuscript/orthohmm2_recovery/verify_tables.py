@@ -136,7 +136,82 @@ def invariants(p):
         tp, fp, fn = (int(r[k]) for k in ("tp", "fp", "fn"))
         near(r["predicted_pairs"], tp + fp)
         near(r["f1"], 2 * tp / (2 * tp + fp + fn))
+    for row in p["S9e"]:
+        n = int(row["taxa"])
+        check(int(row["total_taxon_pairs"]) == n*(n-1)//2, "coverage denominator")
+        check(int(row["shared_exact_markers"]) <= int(row["markers"]), "markers")
+    for row in p["S9f"]:
+        check(int(row["symmetric_difference"]) ==
+              2*(int(row["per_tree"])-int(row["shared"])), "disagreement")
+    for row in p["S9g"]:
+        if int(row["positives"]):
+            near(float(row["delta_tp"])/int(row["positives"]), row["raw_d_recall"])
+        check(abs(int(row["gain"])) <= int(row["turnover"]), "signed gain")
+    matched_graph(p)
+    development(p)
     check(sum(int(r["complete"]) for r in p["S12a"]) == 1600, "representation cases")
+
+
+def development(p):
+    def active(r, tag):
+        return (r["mode"], r["reference"], r["keep_f1"], r["outcome"]) == tag
+
+    for r in p["S13a"]:
+        tag = (r["mode"], r["reference"], r["keep_f1"], r["outcome"])
+        values = [v for v in p["S13b"] if active(v, tag)]
+        steps = [(float(v["cost"]),float(v["score"])) for v in values]
+        check(steps[0][0]==0 and all(a<c and b<d for (a,b),(c,d) in zip(steps,steps[1:])), tag)
+        x,y = steps[0 if r["cost_limit"]=="zero" else -1]
+        near(r["best"],y)
+        near(r["lowest_cost_at_best"],x)
+        for t in values:
+            ties = [v for v in p["S13c"] if active(v, tag) and v["cost"] == t["cost"]]
+            check(len(ties)==int(t["tied"]),tag)
+            for v in ties:
+                for col,m in zip(("mean_P","mean_R","mean_F1"),METRICS):
+                    near(v[col],mean(float(v[e+"_"+m]) for e in ENDPOINTS))
+                near(v[t["outcome"]], t["score"])
+
+
+def matched_graph(p):
+    calibration = [r for r in p["S10c"] if r["split"] == "calibration"]
+    selected = min(calibration, key=lambda r: (abs(float(r["difference"])), float(r["cutoff"])))
+    (report,) = [r for r in p["S10c"] if r["split"] == "reporting"]
+    check(len(calibration) == 15 and selected["chosen"] == report["chosen"] == "1"
+          and float(selected["cutoff"]) == float(report["cutoff"]) == 1e-40, "cutoff")
+    for r in p["S10c"]:
+        near(r["difference"], float(r["diamond_recall"]) - float(r["hmm_recall"]))
+    cases = p["S10d"]
+    groups = Counter((r["condition"], r["arm"]) for r in cases)
+    check(len(groups) == 14 and set(groups.values()) == {5}, "reporting groups")
+    for arm in ("hmm", "diamond"):
+        near(mean(float(r["homology_recall"]) for r in cases if r["arm"] == arm), report[arm + "_recall"])
+
+    def rate(r, metric):
+        if metric == "homology_recall":
+            return float(r[metric])
+        t, f, n = (int(r[k]) for k in ("tp", "fp", "fn"))
+        check(t + n == int(r["positives"]), "orthology denominator")
+        return dict(precision=t/(t+f), recall=t/(t+n), f1=2*t/(2*t+f+n))[metric]
+
+    for r in p["S10e"]:
+        c, metric = r["condition"], r["metric"]
+        active = [v for v in cases if c in ("overall", v["condition"])]
+        for arm in ("hmm", "diamond"):
+            near(mean(rate(v, metric) for v in active if v["arm"] == arm), r[arm])
+        near(float(r["hmm"]) - float(r["diamond"]), r["delta"])
+        near(mean(float(v) for k, v in r.items() if k.startswith("delta_")), r["delta"])
+        if metric == "homology_recall":
+            continue
+        for axis, n in (("direct", 4), ("path", 5), ("other_path", 2)):
+            rows = [v for v in p["S10f"] if v["condition"] == c and v["axis"] == axis]
+            check(len(rows) == n, (c, axis))
+            near(sum(float(v[metric + "_delta"]) for v in rows), r["delta"])
+            for arm in ("hmm", "diamond"):
+                for k in ("tp", "fp"):
+                    check(sum(int(v[arm+"_"+k]) for v in rows) ==
+                          sum(int(v[k]) - int(v["common_"+k]) for v in active if v["arm"] == arm),
+                          (axis, arm, k))
 
 
 def main(out):

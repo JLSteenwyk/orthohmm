@@ -33,9 +33,10 @@ SUMMARIES = [
     "Conditional functional similarity and coverage",
     "Evidence through the pipeline and origins of misses",
     "Expansion, species trees and recovery components",
-    "Simulated histories and comparisons with OrthoFinder",
+    "Simulated histories and matched search comparison",
     "Taxon sampling and refinement",
     "Repeatability and input representation",
+    "Precision constraints across development screens",
 ]
 
 
@@ -121,7 +122,7 @@ def contents(page,out,keys):
     line(page,X,151,"Supplementary figures",13,True,TEAL)
     line(page,W-X,151,"Page",10,True,MID,True)
     for i,key in enumerate(keys,1):
-        y = 162+22*i
+        y = 162+18.5*i
         line(page,X,y,key,10,True,BLUE)
         line(page,X+38,y,FIGURES[key][0],10.5)
         line(page,W-X,y,"S"+str(i+1),10,True,TEAL,True)
@@ -138,7 +139,7 @@ def contents(page,out,keys):
             counts[int(label[1])] += int(r["rows"])
     check(set(counts)==set(range(1,len(SUMMARIES)+1)), "Table coverage")
     for i,label in enumerate(SUMMARIES,1):
-        y = 451+21*i
+        y = 451+20*i
         line(page,X,y,"S"+str(i),10,True,BLUE)
         line(page,X+38,y,label,10.5)
         line(page,W-X,y,f"{counts[i]:,}",10,True,MID,True)
@@ -148,7 +149,7 @@ def contents(page,out,keys):
 
 
 def run(out):
-    keys = ["S"+str(i) for i in range(1,11)]
+    keys = ["S"+str(i) for i in range(1,13)]
     document = pdf.open()
     for _ in range(len(keys)+1):
         document.new_page(width=W,height=H)

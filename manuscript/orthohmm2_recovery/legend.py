@@ -199,6 +199,36 @@ FIGURES = {
         "in OrthoHMM2-Phy. Omitting the large-copy split increased Phy F1 by 5.55 points but decreased "
         "Seq precision by 5.91 points."
     ),
+    "S11": (
+        "HMM and DIAMOND searches at similar homology recall",
+        "A, Mean scores on five reporting seeds in each of seven conditions. Each search supplied "
+        "hits to the same clustering procedure. Homology recall includes paralogs. Ortholog scores "
+        "use the resulting groups. B, HMM minus DIAMOND. Lines show paired 95% intervals from 20,000 "
+        "resamples of the five seeds with adjustment for eight F1 comparisons. Both high denotes high "
+        "divergence and high turnover. C, Pooled counts of pairs predicted with only one search. Rows "
+        "classify the first path available before refinement, starting with edges and hits shared by "
+        "both searches. A shared hit need not give a shared edge. Other edges lack a direct hit in the "
+        "corresponding search. The last column partitions the mean F1 difference by pair class within "
+        "datasets before averaging. Paths describe the observed graphs, not the effect of removing a hit.",
+        "Homology recall was 76.80% with HMMs and 77.09% with DIAMOND. Ortholog F1 was 3.09 points "
+        "higher with HMM hits. Pairs connected only through paths requiring search-specific hits "
+        "accounted for 3.06 points of this difference."
+    ),
+    "S12": (
+        "Precision and recall during method development",
+        "A and B, Highest mean recall and F1 observed at each limit on precision loss. In 136 screens, "
+        "1,969 Seq and 8,554 Phy settings had all five scores. The plots retain settings that matched "
+        "or exceeded the F1 of both initial controls on every benchmark. Loss is the largest shortfall "
+        "from the higher control precision on any benchmark. Steps preserve observed scores without "
+        "interpolation. Circles mark zero loss and the smallest loss giving the highest mean. Dashed "
+        "lines give the frozen recovery result. Vertical scales differ in B. C, Unrestricted removes "
+        "only the precision constraint. Omission min. is its lowest maximum after removing one screen "
+        "at a time. The final column gives the smallest loss at the unrestricted maximum. Screens "
+        "overlap. Maxima need not represent the same settings or meet other acceptance criteria.",
+        "For Phy, allowing a 4.22-point loss of TreeFam-A precision increased the best observed mean "
+        "F1 from 82.98% to 84.69%. For Seq, removing the precision constraint did not raise the best "
+        "observed mean F1 of 77.14%."
+    ),
     "GA": (
         "Graphical abstract",
         "A schematic example of recovery and paired changes in mean F1 on the five benchmarks.",

@@ -29,6 +29,8 @@ python scaling.py "$OUT" --proofs
 python losses.py "$OUT" --proofs
 python simulation_panel.py "$OUT"
 python taxon_panel.py "$OUT" --proofs
+python search_panel.py "$OUT" --proofs
+python price_panel.py "$OUT" --proofs
 python overview.py "$OUT"
 python legend.py "$OUT"
 uv run --isolated --no-project --python 3.12 --with pymupdf==1.27.2.3 python -B evidence.py "$OUT"
@@ -94,8 +96,17 @@ shaded region identifies where the large-copy split operates. An unmarked
 trajectory and a dashed separator were also reviewed. The paired effects
 in panels B and C are different contrasts. No reserve seed is consumed.
 
-For the supplemental plates set n to S1..S10 and panels to AB, AB, ABC,
-ABC, ABC, ABC, AB, ABC, AB and ABC respectively. Use the original diagram
+S11 uses the earlier search experiment, not the 70 independent
+simulations. Its F1 contribution column sums within cases before
+averaging. Shared search hits need not have shared edges. For S12
+each vertical step uses a recorded method. No interpolation, no
+inference about untested methods, and no second selection step.
+S11 uses the row shading variant after reviewing plain and capped
+intervals. S12 marks only the first and last observed levels so ties
+and dense intermediate points do not obscure the steps.
+
+For the supplemental plates set n to S1..S12 and panels to AB, AB, ABC,
+ABC, ABC, ABC, AB, ABC, AB, ABC, ABC and ABC respectively. Use the original diagram
 `graphical_abstract.pdf` with n=GA, placed width 190.5 and no panels
 argument. Its legend file is for review only, not a submission caption.
 The two score rows are paired changes across the five comparison
@@ -111,7 +122,10 @@ graphical abstract, the three timing measures for all 72 jobs, 18 small
 runtime measurements, the five-score matrix and 30 functional score
 populations, protein counts for 78 proteomes per configuration and 66
 simulation F1 means. S10 adds 24 means, 36 contrasts and 36 intervals
-for the same 48 species. A green proof is not a substitute for a source
+for the same 48 species. The S11 readback checks all 12 means or
+differences, eight intervals and 30 path-table values. The S12 check
+reconstructs the four step functions from the original input profiles.
+A green proof is not a substitute for a source
 audit or reading the page at final size.
 
 ## Supplementary tables
@@ -143,7 +157,7 @@ rather than native pairs. No plotted score or uncertainty limit changed.
 
 ## Supplementary data for review
 
-After verifying the 15 plates and the table exports, run the following
+After verifying the 17 plates and the table exports, run the following
 with Arial Regular and Bold installed and on the fontconfig path. These
 checks used Python 3.10, PyMuPDF 1.27.2.3 and NumPy 2.2.6.
 
@@ -153,7 +167,7 @@ python -B verify_book.py "$OUT"
 ```
 
 The separate file `Supplementary_Data.pdf` contains an index of
-figures and tables, a bookmark and a page per figure (S1 to S10),
+figures and tables, a bookmark and a page per figure (S1 to S12),
 captions and plain-language alternative text. The figure numbers
 are not page numbers. Tables are supplied as the workbook and ZIP.
 The program runs only on prints that passed the figure readback.
@@ -164,3 +178,32 @@ text from the printed document, follows internal links, and counts
 rows in every accompanying table. Nominal frame dimensions are
 596 by 842 points; trimming the PDF to a data panel alone would drop
 the alternative text. No generated PDF goes into the application.
+
+## Private review builds
+
+The text and the author's review notes are not required for figure or
+table reproduction. For a local manuscript proof use an external
+`$OUT/layout/review.json`: UTF-8 array of blocks with original logical
+paragraph number (part), style (tag), and plain text (value). Keep
+the title, original byline, section ordering and reference numbering.
+Keep this private source and the working documents out of git. These
+checks used python-docx 1.2.0, LibreOffice and PyMuPDF as above.
+
+```sh
+python -B -m pytest -p no:cacheprovider -q test_narrative.py
+python -B narrative.py "$OUT"
+python -B review_plates.py "$OUT"
+python -B review_document.py "$OUT"
+```
+
+`narrative.py` reads the *delivered TSV archive*, checks numeric
+multiplicity and the order of decimal findings in the designated
+paragraphs, and writes the numeric sources to
+`evidence/Narrative_numbers.tsv`. It is not a checker of meaning or
+of citations. The fixed MCL setting in the discussion is a software
+parameter (OrthoFinder 3.1.5), not a measured quantity.
+`review_plates.py` prepares reduced 300 dpi copies for online review;
+retain the original vector PDFs for publication. `review_document.py`
+does not update the online document. It prepares a local Word proof,
+verifies the source text and image order, and substitutes the
+original vector figures into the PDF proof.

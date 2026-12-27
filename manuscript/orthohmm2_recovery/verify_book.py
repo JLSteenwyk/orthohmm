@@ -41,20 +41,20 @@ def comparison(p,source):
 def run(out):
     path = out/"Supplementary_Data.pdf"
     f = pdf.open(path)
-    keys = ["S"+str(n) for n in range(1,11)]
-    need(f.page_count==11 and f.metadata["author"]=="Jacob L. Steenwyk", "Front matter")
-    need([r[2] for r in f.get_toc()]==list(range(1,12)),"Bookmarks")
+    keys = ["S"+str(n) for n in range(1,13)]
+    need(f.page_count==13 and f.metadata["author"]=="Jacob L. Steenwyk", "Front matter")
+    need([r[2] for r in f.get_toc()]==list(range(1,14)),"Bookmarks")
     cover = f[0]
-    need(sorted(k["page"] for k in cover.get_links())==list(range(1,11)),"Internal links")
+    need(sorted(k["page"] for k in cover.get_links())==list(range(1,13)),"Internal links")
     counts = Counter()
     with ZipFile(out/"Supplementary_Tables.zip") as z:
         for name in z.namelist():
             if name.startswith("Table_"):
-                label = name[6:-4].rstrip("abcd")
+                label = name[6:-4].rstrip("abcdefghijklmnopqrstuvwxyz")
                 counts[label] += len(list(csv.DictReader(StringIO(z.read(name).decode()),delimiter="\t")))
     words = cover.get_text("words")
     for label,count in counts.items():
-        word, = [w for w in words if w[4]==label and w[0]<60 and 440<w[1]<710]
+        word, = [w for w in words if w[4]==label and w[0]<60 and 440<w[1]<735]
         need(any(w[4]==str(count) and w[0]>500 and abs(w[1]-word[1])<2 for w in words),label)
     diff = []
     for no,key in enumerate(keys,1):

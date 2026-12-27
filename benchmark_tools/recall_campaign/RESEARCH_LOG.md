@@ -13409,3 +13409,24 @@ No support for relaxing exact inference tests or repeating the R138
 selection. See REPORT and SCORE_STRESS. 18 tests passed (score_balance,
 score_stress, portable_audit, audit_bundle, second_balance). Write-free
 replay of R901 passed. Free space 248 GiB.
+
+## Manuscript evidence after R905 and R901
+
+2026-12-27 20:34 UTC. Four main figures, supplementary figures
+S1-S12 and graphical abstract. S11 HMM vs DIAMOND separates
+homology, orthology, and qualifying paths. S12 displays empirical
+precision constraints without interpolation. All 17 plates passed
+Iris. verify_supplement checked, among other marks, 12 search
+results, 8 paired intervals, 30 path cells, 42 frontier positions
+and 20 printed amounts. Workbook readback (45 parts, 4,539 rows,
+67,833 cells) includes R669 marginal intervals separately from R759
+expansion intervals, bacterial timings and R901 score stress.
+verify_book checked all 12 vector pages, bookmarks, placements,
+captions, alternative text and table census. Regenerate these
+checks after any changes. narrative.py matched 206 quantities from
+the exported TSV file to 21 manuscript blocks; eight unit tests
+including deliberate faults passed. The MCL parameter is an
+OrthoFinder 3.1.5 constant, verified in orthofinder/__init__.py
+and run/process_args.py. All 45 DOI titles matched, with consortium
+and issue years checked separately. The private proof has 17 pages.
+Google edits not yet applied. No archived product or setting changed.

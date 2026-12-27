@@ -8,6 +8,7 @@ from pathlib import Path
 from statistics import mean, median
 import sys
 import pymupdf
+import numpy as np
 
 from evidence import TESTS,at,ball,inputs,legend,near,reader,text_region
 from legend import FIGURES,title
@@ -185,6 +186,136 @@ def taxon_panel(page, colors):
     return dict(levels=24, paired_estimates=36, paired_intervals=36)
 
 
+def searches(page):
+    groups = "baseline turnover divergent divergent_turnover missing20 uneven_taxa taxon_count_control".split()
+    arms = ("hmm", "diamond")
+    seeds = range(20261106, 20261111)
+    scores = {}
+    for row in reader("R904_counts"):
+        t, p, n = (int(row[k]) for k in ("tp", "fp", "fn"))
+        scores[row["condition"], int(row["seed"]), row["arm"]] = (
+            float(row["homology_recall"]), t/(t+p), t/(t+n), 2*t/(2*t+p+n))
+    if len(scores) != 70:
+        raise ValueError("Search inputs")
+    arr = 100*np.array([[[scores[c, i, a] for a in arms] for i in seeds] for c in groups])
+    points = arr.mean(axis=(0,1)).T
+    shapes = page.get_drawings()
+    intervals = [p["rect"] for p in shapes if p["type"] == "s" and near(p["width"], .95)]
+    one, two = (list(ball(shapes, w)) for w in (5, 5.5))
+
+    def signed(x):
+        return (f"{x:+.2f}" if round(x, 2) else "0.00").replace("-", "\N{MINUS SIGN}")
+
+    def field(x, y, value):
+        text_region(page, (x-49, y-8, x+1, y+8), value)
+
+    def observation(y, pair, marks, location):
+        a, b = pair
+        for x, item in zip((171, 236, 493), (f"{a:.2f}", f"{b:.2f}", signed(a-b))):
+            field(x, y, item)
+        p, = [(x, y0, col) for x, y0, col in marks if near(y, y0) and near(x, location(a-b))]
+        marks.remove(p)
+
+    for i, pair in enumerate(points):
+        observation(49+17*i, pair, one, lambda x: 305+33*x)
+    weights = np.random.default_rng(20260927).multinomial(5, [.2]*5, 20000)
+    for i, f in enumerate([*arr[:, :, :, 3], arr.mean(axis=0)[:, :, 3]]):
+        y = 184+17*i
+        loc = lambda x: 276+9.25*x
+        observation(y, f.mean(axis=0), two, loc)
+        d = (weights @ (f[:, 0]-f[:, 1]))/5.
+        lo, hi = np.quantile(d, [.025/8, 1-.025/8])
+        item, = [z for z in intervals if near(y, z.y0) and near(y, z.y1)
+                 and near(z.x0, loc(lo)) and near(z.x1, loc(hi))]
+        intervals.remove(item)
+    if one or two or intervals:
+        raise ValueError("Unmatched marks in S11")
+    pairs = reader("R904_paths")
+    totals = reader("R904_counts")
+    for i, name in enumerate(("same_edges", "shared_hits", "arm_hits", "other_edge", "unconnected", "all")):
+        active = [r for r in pairs if name == "all" or r["path"] == name]
+        for x, (a, key) in zip((206, 259, 326, 379), [(a, k) for a in arms for k in ("tp", "fp")]):
+            field(x, 403+17*i, f"{sum(int(r[key]) for r in active if r['arm']==a):,}")
+        effects = []
+        for c in groups:
+            for seed in seeds:
+                part = [r for r in active if r["condition"] == c and int(r["seed"]) == seed]
+                total = [r for r in totals if r["condition"] == c and int(r["seed"]) == seed]
+                sign = {"hmm":1, "diamond":-1}
+                delta = lambda key: sum(sign[r["arm"]]*int(r[key]) for r in part)
+                t = delta("tp")
+                size = mean(2*int(r["tp"])+int(r["fp"])+int(r["fn"]) for r in total)
+                f = mean(scores[c, seed, a][3] for a in arms)
+                effects.append(100*(2*t-(t+delta("fp"))*f)/size)
+        field(493, 403+17*i, signed(mean(effects)))
+        if name == "all" and not near(mean(effects), points[3][0]-points[3][1], 1e-10):
+            raise ValueError("Wrong total")
+    return dict(cases=35, paired_estimates=12, intervals=8, path_cells=30)
+
+
+def development(page):
+    # Recover every step including small ones that do not have their own printed marker.
+    shapes = page.get_drawings()
+    segments = [s["items"][0] for s in shapes if near(s["width"] or 0.,1.5)
+                and s["rect"].y0 > 15 and s["type"]=="s"]
+    references = [s["items"][0] for s in shapes if s["type"]=="s" and near(s["width"],.90)
+                  and s["rect"].y0 > 15]
+    markers = list(ball(shapes,5.5))
+
+    def take(items, x, y, z, w):
+        def found(seg):
+            mark, a, b = seg
+            return (mark == "l" and near(a.x,x) and near(a.y,y) and near(b.x,z) and near(b.y,w))
+        i = next((i for i,v in enumerate(items) if found(v)), None)
+        if i is None:
+            raise ValueError(("S12 step",x,y,z,w))
+        items.pop(i)
+
+    total = 0
+    for j, m in enumerate(("recall","f1")):
+        for i, mode in enumerate(("seq","phy")):
+            metric = "mean_R" if not j else "mean_F1"
+
+            def selected(r):
+                return r["mode"]==mode and r["outcome"]==metric and r["keep_f1"]=="1" and r["reference"]=="initial"
+
+            def X(v):
+                return 28+250*i+4120*v
+
+            def Y(v):
+                return 27+164*j+20+19*((86 if i and j else 79)-100*v)
+
+            entries = [r for r in reader("R907_leaders") if selected(r)]
+            trace = sorted({(float(r["cost"]),float(r[metric])) for r in entries})
+            total += len(trace)
+            last = trace[0][1]
+            for k,(a,b) in enumerate(trace):
+                if k:
+                    take(segments,X(a),Y(last),X(a),Y(b))
+                end = trace[k+1][0] if k+1<len(trace) else .05
+                take(segments,X(a),Y(b),X(end),Y(b))
+                last = b
+            for cost,score in {trace[0], trace[-1]}:
+                point, = [z for z in markers if near(z[0],X(cost)) and near(z[1],Y(score))]
+                markers.remove(point)
+            rates = [float(r[m]) for r in reader("R827_scores")
+                     if r["configuration"]=="OrthoHMM2-"+mode.title() and r["endpoint"] in TESTS
+                     and r["arm"]!="control"]
+            if len(rates)!=5:
+                raise ValueError("Development comparator")
+            recovery = mean(rates)
+            take(references,X(0),Y(recovery),X(.05),Y(recovery))
+            lowest = min(float(r["best_without"]) for r in reader("R907_omissions")
+                         if selected(r) and r["cost_limit"]=="open")
+            numbers = (recovery,trace[0][1],trace[-1][1],lowest,trace[-1][0])
+            y = 411+j*38+i*16
+            for x,v in zip([195,255,332,411,492],numbers,strict=True):
+                text_region(page,(x-39,y-8,x+1,y+8),f"{100*v:.2f}")
+    if markers or segments or references:
+        raise ValueError("Unused S12 evidence")
+    return dict(positions=total, circles=7, frozen=4, numbers=20)
+
+
 def run(out):
     pages,checks = {},[]
     for key in sorted(FIGURES):
@@ -200,7 +331,8 @@ def run(out):
             text_region(pages["GA"],(x-38,y-10,x+38,y+10),f"{mean_f(values[k]):.2f}%")
     summary = {"graphics":len(pages),"timing":scaling(pages["S7"],colors),
                "coverage":coverage(pages,data,names),"small":historical(pages["S2"]),
-               "simulation_levels":simulate(pages["S9"]),"sampling":taxon_panel(pages["S10"],colors)}
+               "simulation_levels":simulate(pages["S9"]), "sampling":taxon_panel(pages["S10"],colors),
+               "searches":searches(pages["S11"]), "development":development(pages["S12"])}
     print(summary)
     (out/"evidence"/"verification.json").write_text(json.dumps(dict(summary=summary,files=checks),indent=2)+"\n")
 
