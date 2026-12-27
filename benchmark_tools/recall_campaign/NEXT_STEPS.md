@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-27 12:43 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-27 12:55 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -81,11 +81,19 @@ queue notes are in git history and the dated research log.
    parser, R788b complete. R787 branch_summary and R790 copy_account
    after R706. R789 and R789b passed. R791 94a3f9fe locked.
    R792-p0 110688, p1..p7 110697..703 afterok, R793-p0 110706;
-   submit p1..7 after R793-p0 audit. Do not edit driver, lock,
+   p0 passed, p1..7 110718..724. Do not edit driver, lock,
    BEST_CONFIG or supporting hashes. Collect R792 attempts and
    R793 scores changes channels trees then copy_effects.run R794.
    Do not change the R702 design or infer accuracy
    from raw co-membership.
-10. R795 preflight passed. R796 COPY_QFO.md locked; R797..799
-    sequential e5c QfO diagnostic due next. Do not change R795
-    or R789 drivers. Keep the R138 method and scores frozen.
+10. R796 423f9b62. R797 110717 active, R798 110729 afterok.
+    Collect trees for each (qfo) before R799 12p48GiB 3h with
+    parents R797 R798. Require 220 GiB free. Read log for commands.
+    R800 observed passed; no_medium and no_large 110730..731
+    afterok R797/798. R802/803 110732..733 official (after R800
+    per cell). Run R800-neither after R799; R804 after that and
+    R803. Collect R800 scores units flows audit on observed no_medium
+    no_large neither; R801 copy_factorial.run(). Never collect
+    R802-804 with other_reports: use R805 copy_official.collect().
+    Do not edit copy_demand, copy_phy, copy_calls or their source
+    checks. No scoring of incomplete arms. 1,282 tests. See log.

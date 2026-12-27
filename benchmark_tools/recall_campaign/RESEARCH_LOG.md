@@ -12382,3 +12382,46 @@ marker slots remain occupied; membership changes in the large and
 combined interventions only. R796 fixes a research-only e5c
 factorial before any of the three new QfO tree jobs. 307 GiB free.
 1,277 campaign tests passed; the separate new R795 test also passed.
+
+### 2026-12-27 12:55 UTC. R797-R805 implementation and launch
+
+R796 protocol 423f9b62. Four-core R792 intact and altered p0
+finished; R793 110706 exact first 32 scores (both sizes, arms,
+modes, scopes and policies), with no exposed large families here.
+Six of eight histories show an active large-copy trace at 50 tips.
+R792 p1..7 chained, R793 p1..7 110718..724 after each history.
+
+R797 110717 12p48GiB: R795 expected 23,478 reuse and 499 new;
+all model and family pins verified before rebuilding the guide.
+R798 110729 after R797. R799 requires the other two to have
+been collected into jobs tables first. No retuning. The baseline
+R800 110728 reproduced 5,953,050 pairs, R756 event traces, R789b
+intersections, R668 scores and per-family SwissTrees balance. R800
+110730 and 110731 after the two component runs, one physical core,
+22 GiB. R801 effects are ablation minus intact. For 18 SwissTrees
+families use 100,000 matched multinomial draws, default_rng 61801,
+central descriptive 95% limits, scores on unrounded draws and point
+contrasts at official scoring precision. Retain pooled TreeFam-A and
+VGNC point comparisons without family intervals.
+
+    copy_phy.py R797-qfo R797
+    copy_phy.py R798-qfo R798
+    copy_phy.py R799-qfo R799 R797 R798
+    copy_calls.py R800-observed R661 R661
+    copy_calls.py R800-no_medium R797 R797
+    copy_calls.py R800-no_large R798 R798
+    copy_calls.py R800-neither R799 R799
+    copy_official.py R802 R802 R800
+    copy_official.py R803 R803 R800
+    copy_official.py R804 R804 R800
+
+R802 110732 and R803 110733 queued after local count checks.
+Separate offline scoring chain, R666b resources (8p80GiB, at most
+one at a time), not an inference run. Require native QfO submissions
+without pair drops and unchanged reference, accession, checkpoint
+and environment identities. R804 after R799 readback and R803.
+Additional scoring storage estimate <10 GiB total. 306 GiB free,
+220 GiB staging floor. Do not start an incomplete tree submission.
+Final local R805 uses copy_official.collect() after R800 tables.
+R780 representation pass p0 completed all 180, not yet read back.
+1,282 campaign tests passed (4 warnings).
