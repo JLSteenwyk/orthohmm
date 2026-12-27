@@ -595,3 +595,18 @@ failed before any data could be opened. Preserve original logs and
 retry unchanged with frozen01 first. 111337 withdrawn before launch
 after the reader's control-package preflight rejected R138. Correct
 the environment identity check, not the prediction or scoring rule.
+
+### R921..924: local donor speciation bridges
+
+The prespecified block rule used the same guide and required
+reciprocal primary-HMM support across the two participating sides.
+Among 46,825 additional Phy pairs, VGNC labelled 89 (+87 TP, +2 FP),
+SwissTrees none, and TreeFam-A 100 (+70 TP, +30 FP). Do not count
+unassessed pairs as errors or successes. Precision fell by 0.00877
+and 0.11609 pp on VGNC and TreeFam-A. With 15 rather than 13 VGNC
+errors, even calling all remaining positives cannot restore precision
+to 22,117/(22,117+13). At least 642 additional true calls with no
+new errors would be needed on TreeFam-A. Mean F1 rose by 0.0612 pp;
+omitting only its errors would yield 0.0679 pp, still below the
+0.2 pp minimum. Reject the rule. No selection among the controls.
+See R922_scores, R923_panel and R924_checks.

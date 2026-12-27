@@ -74,6 +74,9 @@ import path_balance
 import score_balance
 import copy_factorial
 import copy_guide_effects
+import taxon_sensitivity
+import bridge_panel
+import bridge_check
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -491,6 +494,9 @@ def run():
         (score_balance,("R901_counts","R901_effects",)),
         (copy_factorial,("R801_effects",)),
         (copy_guide_effects,("R825_effects",)),
+        (taxon_sensitivity,("R920_contrasts",)),
+        (bridge_panel,("R923_effects","R923_paired","R923_panel",)),
+        (bridge_check,("R924_checks",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

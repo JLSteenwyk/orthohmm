@@ -13669,3 +13669,17 @@ existing Seq assignments under a complete and redundant HMM match.
 No duplicate-free sequence joins or inferred guide. Control tests
 of weaker evidence never eligible for promotion. R930 outcomes
 still unknown. COPY_PHASE.md locked before generating assignments.
+
+2026-12-27 22:51 UTC. R814 111322 verified; R815 111391 queued
+at 222 GiB free (second NVMe 628 GiB). R816-no_large 111392.
+The copy-split interventions keep recovery on here, paired against
+the earlier recovery-off grid. R919..924 verified incl 90 signs
+and ranges, 36 counts/precision checks and compact replay. 1,511
+taxon scoring perturbations per arm (1,225 in SwissTrees); two
+Phy F1 reversals, none in Seq. Record the 135/1 precision losses.
+R921 failed precision and effect, see rejected log. R927 collected,
+R926 111396 queued, R930 collected, R931 111398..400 queued.
+R934 111393..5 queued; 82 path and copy-track tests passed after
+fixing sparse species indexing in the independent reader. The
+reader had not been used in scoring. R138 stays locked. No change
+to other analyses or scientific defaults.

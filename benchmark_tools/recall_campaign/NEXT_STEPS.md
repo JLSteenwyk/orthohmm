@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-27 21:56 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-27 22:51 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -46,14 +46,13 @@ queue notes are in git history and the dated research log.
    tables. Direct score controls R838..844 completed. REPORT.md
    has the latest scientific readout.
 5. R795-805 complete. R805 official QfO matched all 27 values.
-   COPY_RECOVERY.md: R812, R813 and R816 observed + no_medium
-   completed. R814 111322 started 21:53. Collect R814 response
-   qfo, submit R816-no_large after success; R815 neither at >=220
-   GiB free, 4 physical cores 32 GiB 3 h frozen01. Then R816-neither.
-   For all four R816 cells in order observed no_medium no_large
+   R812..814 complete. R815 neither 111391 on second volume
+   (see storage note). R816 observed and no_medium done, no_large
+   111392; submit R816-neither in e5c after verifying R815. For
+   all four R816 cells in order observed no_medium no_large
    neither collect audit scores units changes overlap. R817
    copy_joint.run (only after complete R816). Preserve driver pins.
-6. R818..825 completed. Integrate in portable audit with R817.
+6. R818..825 already integrated in packet. Add R817 separately.
 7. R895 fixed. Keep BEST_CONFIG.json and all original code and
    signature inputs in TIE_EXPOSURE.md through R897. R896 p0-p9
    111086..95; R897 111096..105. Collect attempts and then scores
@@ -65,12 +64,8 @@ queue notes are in git history and the dated research log.
    2h **e5c, not frozen01**, verified common.verify; 200 GiB free)
    collect audit scores units. R915 111310 collected and tested;
    R916 exchange_summary after R914. Do not select on simulations.
-9. R919a imports failed. R919 111354..6 taxon labels, frozen01,
-   collect counts ob three qfo then R920 taxon_sensitivity.run.
-   R921 local bridges: withdrawn 111337 pending, corrected package
-   validation 111358 frozen01, collect R922 audit scores units qfo.
-   R923 bridge_panel.run R924 bridge_check.run. Negative decisions
-   go in REJECTED_EXPERIMENTS; no tuning on confirmations.
+9. R919..924 collected, checked and added to portable audit.
+   R921 rejected. Keep R919a and R922a in attempt ledger.
 10. After all new Slurm attempts and deployment evidence are
     collected, close_attempts.run("R917", LAST_JOB_ID), R918
     allocation_summary.run. Join extension to R647 and R655 by
@@ -86,23 +81,19 @@ queue notes are in git history and the dated research log.
     tables. Verify images, references and exported text. No live
     document edits yet.
 
-Next available experiment ID R925. Earlier queue history in the
-research log and git commits. No automatic promotion from checks.
+12. R925 locked before R922/R914: SINGLE_GUIDE_COST.md.
+    R927 111364 collected. R926 111396, frozen01. Collect audit,
+    scores, units, work on qfo. R928 guide_summary.run. Work proxies
+    only, not end-to-end costs. R929..932 PATH_QUARTETS.md:
+    R930 collected. R931 111398..400, collect checks and parts on
+    ob, three, qfo, then R932 path_effects.run.
+13. R933..936 COPY_PHASE.md. R934 111393..5, collect counts and
+    audit on ob, three, qfo. Then phase_score.py R935-DATASET in
+    frozen01 (1p, 16 GiB, 2 h). Collect coverage, scores and units,
+    then R936 phase_effects.run. Do not change path_quartets,
+    path_trial or phase_graph or phase_tracks before checks.
 
-R925 locked before R922 and R914: SINGLE_GUIDE_COST.md. R926 after R922; R927 all addressed 50/51 histories. R928 summaries. Next R929.
-
-R927 111364 submitted. Collect audit scores work all. R926
-guide_qfo.py R926-qfo 1p 24 GiB 2h frozen01 after collecting R922.
-Collect audit scores units work qfo then R928 guide_summary.run.
-No change to R138 while any secondary analysis is in progress.
-R929..932 path quartets (PATH_QUARTETS.md) fixed before running. Next available R933.
-R930 111372..4, frozen01 (ob,three,qfo order). Collect graph audit
-scores units. R931 path_confirm.py R931-DATASET frozen01, 1p16GiB
-2h, collect checks and parts. R932 path_effects.run. See protocol.
-R933..936 registered in COPY_PHASE.md before results. Next unused R937.
-
-R815-qfo destination prepared exclusively for this launch on
-a second NVMe (local link in REC/results; see log, preserve its
-target with the rest of the campaign). R815 still unsubmitted at
-22:35. R917 handles the cancelled 111337. R825 packaged already,
-include only R817 at collection.
+R815-qfo fresh destination on second NVMe (local link in REC/results).
+Preserve both directories, archive actual contents, not just link.
+R917 handles the withdrawn 111337. Shared CPUs busy, monitor the
+queue as jobs finish, do not change competing work. Next R937.

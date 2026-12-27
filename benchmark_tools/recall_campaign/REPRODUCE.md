@@ -409,6 +409,12 @@ order, identity checks, controls and scope. The summary functions
 are `copy_factorial.run()`, `copy_joint.run()` and
 `copy_guide_effects.run()`, respectively.
 
+Storage: R815-qfo is an untimed component intervention. Its new
+output directory was linked into REC/results from a second private
+local filesystem. For archival export preserve its contents, not
+just the symlink. A new run can use a normal fresh output directory.
+Neither the frozen inputs nor any production timing moved.
+
 ## 9. Distinguish fixed-output sensitivity from new methods
 
 - `TAXON_INFLUENCE.md`: run `taxon_labels.py R919-DATASET`
@@ -448,6 +454,14 @@ are `copy_factorial.run()`, `copy_joint.run()` and
   Three Kingdoms assigns each between-family error half to
   each family, as in R668. No interval is based on resampling
   individual pairs.
+
+- `COPY_PHASE.md`: `phase_graph.py R934-DATASET` on ob, three
+  and qfo in R138, no guide. Collect counts and audit. With R930
+  graph fingerprints for verification run `phase_score.py
+  R935-DATASET` and collect coverage, scores and units. Use
+  `phase_effects.run()` to reproduce the point criteria, 20,000
+  paired family draws (61933..5, same order as R932) and optimistic
+  bounds. The bounds can be infeasible as actual assignments.
 
 All scheduled steps in this section are single-core. These are
 development comparisons. Never pool their costs with fresh runs

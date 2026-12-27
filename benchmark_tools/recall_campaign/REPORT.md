@@ -469,6 +469,28 @@ intervals: VGNC labels are dependent and TreeFam-A is pooled,
 so both were held fixed. These intervals do not account for
 method selection or population sampling. See [R695](R695_changes.tsv).
 
+### Would omitting taxa change the comparison?
+
+Holding inference fixed, delete scoring rows incident to one or two
+taxa and re-evaluate both methods on the same remaining labels.
+[R919](R919_counts.tsv) retains the counts. [R920](R920_contrasts.tsv)
+reproduces the one-taxon controls and extends to all pairs. Recovery
+improved Seq F1 for every deletion. Phy F1 improved for every single
+deletion and all but two paired deletions, both in SwissTrees
+(maximum loss 0.0712 pp). Precision fell in one Seq and 135 Phy
+contrasts. Phy recall fell in 45, all in SwissTrees. None lost both
+precision and F1. These are overlapping perturbations of five
+different endpoints, not trials: 1,225 of 1,511 are in SwissTrees
+alone. No taxa were removed from inference.
+
+Relative to OrthoFinder-Phy, recovery Phy matched or exceeded
+precision but had lower recall in every deletion. The OrthoBench
+F1 advantage held for all 12 single and 65 of 66 double omissions.
+The SwissTrees deficit reversed for one of 49 single and 48 of
+1,176 double omissions. The deficits on the remaining three
+endpoints did not reverse. This qualifies the fixed-panel comparison;
+it is not a test on new organisms.
+
 ### Where the recall gap remains
 
 The first three columns give OrthoHMM2-Phy with recovery minus
