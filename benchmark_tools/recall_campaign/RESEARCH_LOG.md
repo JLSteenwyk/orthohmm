@@ -13256,3 +13256,26 @@ fixes. The PDF readback verifies 216 resource points in addition
 to the analytical and historical numbers. Running with --proofs now
 always emits a master. All numbers reflect the locked method, not
 the exposed ablations or engineering experiments.
+
+### 2026-12-27 18:50 UTC | Report and supplemental evidence
+
+Documented input representation (R780..4, R888), raw CPU checks
+and the incomplete QfO deployments, including discordance between
+unchanged accepted hit identities and the scores. The matched
+controls are named explicitly. R708 and R767 receipts now ship
+with the small evidence bundle. No inference or new selection.
+70 focused tests passed; all 18 report tables verified. Checked all
+452 portable text files and local evidence links.
+
+Compiled 12 supplementary tables (25 parts, 2,599 data rows).
+Every one of 47,142 worksheet data cells matched the corresponding
+TSV on readback. Cross-table accounting passed, as did a second
+build with identical workbook and ZIP bytes. As of this build:
+xlsx f28db39f733baccb1aa669385038a7cb0863e7b2d228abfaa579449495903dff
+zip 32414e56eb07b7560035674fb0372ce07aa5b9bd1e19e6e723f722778f9f3e3f.
+See manuscript/orthohmm2_recovery README. Proof only, no Google
+Doc write or replacement of the historical tables.
+
+R799 started ~18:39 UTC: 23,602 reusable raw trees, 258 new trees
+and 25 markers. Both scoring chains active. Current storage
+headroom ~262 GiB; no deletion or change to frozen inputs.

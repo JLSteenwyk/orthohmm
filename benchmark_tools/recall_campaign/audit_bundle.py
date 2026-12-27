@@ -87,7 +87,8 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R742c_replay R742c_layers R742c_jobs R743_replay R743_layers R743_jobs R743a_jobs R743b_jobs
     R836_jobs R808_boundary R835_boundary R835_changes R890b_boundary R890b_layers R837a_parity
     R837a_blocks R837b_parity R837b_blocks R889b_counts R889b_details R744_exclusions R744_inventory
-    R744_observations R862_attempts R862_pairs R873_attempts R873_events R880_outcomes""".split()
+    R744_observations R862_attempts R862_pairs R873_attempts R873_events R880_outcomes
+    R708_jobs R708_checks R767_checks""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
@@ -99,7 +100,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "REFINEMENT_DIAGNOSTIC.md","COPY_DOWNSTREAM.md",
         "GROUP_CONSTRAINTS.md","GROUP_FEASIBILITY.md",
         "PRODUCT_PATHS.md",
-        "REPRESENTATION_PROTOCOL.md"]
+        "REPRESENTATION_PROTOCOL.md",
+        "LOOKUP_CHALLENGE.md"]
 
 
 def paths():

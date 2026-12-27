@@ -172,6 +172,21 @@ products (R698, including 400,184 scientific files and the separate
 recovery evidence where applicable). Only the nested timing panel
 has matched, randomized or balanced comparisons at 32 cores.
 
+### Interpreting failures
+
+A fresh deployment, a replay starting at a saved search, and an
+isolated scoring test are different procedures. Record each start
+separately, including command, build, allocation, process exit
+signal, stderr and last completed stage. Use a new output and cache
+for any independent attempt. Do not suppress contradictory repeated
+hits or substitute stored secondary scores. QfO requires particular
+care: see [the observed discrepancies](REPORT.md#limits-of-reproducibility-on-the-largest-input).
+Where the same intermediates are available, compare upstream hit,
+edge and membership hashes before inferring a downstream problem.
+R744 and R890b document post-search replays, not additional CLI
+replicates. The separate [R891 protocol](LOOKUP_CHALLENGE.md)
+is an experiment, not the method to use for the published results.
+
 ## 3. Regenerate and score synthetic tests
 
 Follow the **Optional: regenerate 80 synthetic test cases** instructions
@@ -280,3 +295,53 @@ the two symbols in the two species to penalize a cross-label call.
 The reader is independent of the official QfO software; it does not
 replace that software or constitute a new submission. It does not
 calculate GO, EC or FAS scores. These are not F1 benchmarks.
+
+## 6. Distinguish reruns from changes to input representation
+
+Use the same 80 **already evaluated** simulated cases as in section
+3. Do not alter the input archive or consume reserve seeds. The
+[R780 protocol](REPRESENTATION_PROTOCOL.md) was fixed at e3e1df05.
+The [input records](R781_inputs.tsv), [attempts](R782_attempts.tsv),
+[product fingerprints](R783_artifacts.tsv) and [numeric readback](R783_scores.tsv)
+are distinct records. R784 and R888 can be audited from the portable
+packet without the original execution host.
+
+For a new run use the R724 clean installation (application f9409c9d,
+stock Leiden) and a separate, empty destination per case and arm.
+The files in R725 are two-line FASTA records in ASCII, with one
+unique identifier per record and one species per file. Reproduce
+the exact one-factor transformations in representations.py before
+running the same control and recovery commands in each mode:
+
+1. Use the unmodified input with four CPUs, then with one. Set the
+   numerical libraries' thread limits to the allocated CPU budget.
+2. Use four CPUs for each of three more trials. Reverse the records
+   within each file; alternatively change only gene identifiers;
+   alternatively change only species filename stems. Do not combine
+   changes. For each gene use G followed by the first 16 lowercase
+   hexadecimal digits of SHA-256 on the UTF-8 string
+   `R780:gene:<original>`. For a species use S, the prefix
+   `R780:taxon:` and the original stem; retain the .fasta suffix.
+3. Store the mapping outside the program inputs. Invert it and check
+   exact species, sequence and record-order agreement after undoing
+   each transformation. Score the restored gene names on the original
+   truth. Compare raw scientific files for the CPU test. For the
+   remaining tests compare pair sets, not bytes or rounded F1.
+4. The in-place Slurm drivers were representations.py (R781),
+   representation_runs.py (R782) and representation_scores.py (R783).
+   Their command signatures and job IDs are recorded in the
+   December 27 research log. They expect the sealed R724/R725 run
+   layout. Do not reuse a local input path as a fresh output.
+   representation_summary.py and representation_audit.py implement
+   the paired comparisons; use portable_audit.py for a read-only
+   verification. The first differing fingerprint in the fixed
+   reporting order need not identify an independent cause.
+
+## 7. Regenerate the figures
+
+See [the publication build](../../manuscript/orthohmm2_recovery/README.md)
+in the full research checkout. Figure production also needs the
+historical layouts and timings, the plotting environment and Arial.
+The smaller arithmetic audit does not redistribute fonts or the
+manuscript. The main figures use the frozen R138 outputs, not a
+post-selection ablation, prototype or re-labelled trial.

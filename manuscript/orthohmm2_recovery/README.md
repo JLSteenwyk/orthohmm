@@ -108,3 +108,26 @@ runtime measurements, the five-score matrix and 30 functional score
 populations, protein counts for 78 proteomes per configuration and 66
 simulation F1 means. A green proof is not a substitute for a source
 audit or reading the page at final size.
+
+## Supplementary tables
+
+Run the following here with Python 3.10, XlsxWriter 3.2.9 and
+openpyxl 3.1.5. These packages are not runtime dependencies of OrthoHMM2.
+
+```sh
+python -B tables.py "$OUT"
+python -B verify_tables.py "$OUT"
+```
+
+The xlsx file and machine-readable ZIP share one index. The guide gives
+the source names, scope, and interpretation of each table or subtable.
+In the source column, Table_S1 through Table_S4 refer only to the
+original `../orthohmm2_nar_20261220/` files. All R-numbered sources are
+in `../../benchmark_tools/recall_campaign/`. The workbook is for reading;
+use the tab-delimited files to preserve the exact original decimal strings.
+A separate reader checks every cell, workbook link, archive hash,
+paired count identity, panel rank, aggregate mean, transition balance,
+family and guide decomposition, module attribution and simulated F1.
+The TSV file inventory includes a SHA256SUMS manifest. These are
+compilations of existing (partly overlapping) evidence. Do not treat
+the number of rows as the number of independent samples.

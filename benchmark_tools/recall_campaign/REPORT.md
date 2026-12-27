@@ -996,6 +996,111 @@ combining paralogous copies. Testing a new answer requires a new
 protocol and untouched independent data, not selecting another
 rule on these transfer results.
 
+## CPU count, file order and identifiers
+
+All 1,600 installed CLI runs completed. The experiment crossed 80
+already evaluated cases, two modes, recovery off or on and five
+conditions. It used the isolated R724 installation, not a new sample
+of histories. The 320 unchanged four-CPU runs reproduced the
+archived groups, pair sets and counts. Changing to one CPU produced
+identical scientific files in all 320 comparisons. Neither statement
+establishes invariance to different input representations.
+
+The [R780 protocol](REPRESENTATION_PROTOCOL.md) changed one thing
+at a time. Order was reversed within each FASTA, or gene identifiers
+or file stems were replaced. Each comparison below counts how many
+**pair sets** differed from the original four-CPU run of the same
+mode and recovery setting after identifiers were restored. Same F1
+counts the changed recovery sets that nevertheless preserved the F1
+score. The last three columns are **recovery minus control** in
+percentage points within each representation, not changes caused by
+renaming. They average conditions within each seed, then seeds.
+The 70- and ten-case studies remain separate.
+
+<!-- representation -->
+| Cases | Mode | Change | Control sets | Recovery sets | Same F1 | dP | dR | dF1 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 70 | Seq | One CPU | 0 | 0 | 0 | +0.213 | +3.128 | +2.510 |
+| 70 | Seq | Reverse | 0 | 2 | 0 | +0.213 | +3.128 | +2.511 |
+| 70 | Seq | Rename genes | 1 | 19 | 2 | +0.211 | +3.171 | +2.533 |
+| 70 | Seq | Rename files | 0 | 0 | 0 | +0.213 | +3.128 | +2.510 |
+| 70 | Phy | One CPU | 0 | 0 | 0 | +0.011 | +2.481 | +1.888 |
+| 70 | Phy | Reverse | 0 | 2 | 0 | +0.011 | +2.482 | +1.889 |
+| 70 | Phy | Rename genes | 16 | 27 | 3 | -0.010 | +2.563 | +1.937 |
+| 70 | Phy | Rename files | 2 | 2 | 0 | +0.010 | +2.481 | +1.888 |
+| 10 | Seq | One CPU | 0 | 0 | 0 | +3.659 | -0.354 | +2.055 |
+| 10 | Seq | Reverse | 0 | 0 | 0 | +3.659 | -0.354 | +2.055 |
+| 10 | Seq | Rename genes | 0 | 1 | 0 | +3.658 | -0.356 | +2.054 |
+| 10 | Seq | Rename files | 0 | 0 | 0 | +3.659 | -0.354 | +2.055 |
+| 10 | Phy | One CPU | 0 | 0 | 0 | +0.012 | +0.076 | +0.044 |
+| 10 | Phy | Reverse | 0 | 0 | 0 | +0.012 | +0.076 | +0.044 |
+| 10 | Phy | Rename genes | 5 | 3 | 0 | +0.012 | +0.100 | +0.056 |
+| 10 | Phy | Rename files | 1 | 1 | 0 | +0.012 | +0.076 | +0.044 |
+<!-- /representation -->
+
+The primary directed hit identities and scores did not change.
+Of the 27 changed Phy recovery pair sets in the main gene-renaming
+test, three first differed at unrooted topology, nine at rooted
+topology and 15 at final partition, using the fixed inspection order
+of [R888](R888_first.tsv). This is not a causal decomposition. In
+that test mean Phy precision changed by -0.010 pp [-0.084, +0.038]
+with recovery, versus +0.011 pp [-0.027, +0.040] on the original
+names. The mean F1 gains were +1.937 pp and +1.888 pp respectively.
+No conclusion about general precision preservation follows from
+the sign on one naming convention.
+
+[R782](R782_attempts.tsv) records attempts. [R783](R783_contrasts.tsv)
+contains 1,280 representation and 800 between-arm comparisons.
+[R784](R784_effects.tsv) uses 20,000 paired seed resamples per
+panel, and [paired interactions](R784_contrasts.tsv) compare changes
+in the recovery effect under identical resampled histories.
+These are sensitivity tests, not extra biological replicates.
+
+## Limits of reproducibility on the largest input
+
+Keep three experiments separate. None changes the selected predictions
+or the number of timing replicates.
+
+1. **Fresh deployment runs.** On QfO, the first Seq attempt with
+   `f9409c9d` stopped on signal 11 (job 109282). The second
+   (110010) rejected contradictory scores for a repeated directed
+   hit. The search, weighted graph and pre-recovery memberships
+   survived both attempts ([R708](R708_checks.tsv), [R767](R767_checks.tsv)).
+   These checkpoints are not completed predictions. A third run
+   (110603) matched all eight scientific files from R144.
+2. **Replaying downstream work with the stock installation.**
+   Both modes matched on four inputs ([R744](R744_inventory.tsv)):
+   OrthoBench with four or 12 proteomes, Three Kingdoms and YGOB.
+   The primary searches and identical raw gene trees were reused.
+   No paired QfO replay qualified. Of the first two attempts,
+   one stopped during Phy, the other had one fewer significant
+   hit and one fewer link in Seq despite matching final Seq files
+   ([exclusions](R744_exclusions.tsv)). In the observed attempt
+   (110817), four of 17,173,639 Seq nominations differed from
+   R809, all below significance. All 17,173,639 Phy nominations
+   agreed but 99 integer scores differed, including six significant
+   hits. Hit identities were unchanged. One of 99,044 overlaps
+   with the primary search contradicted its score and the program
+   stopped. The [replay](R889b_counts.tsv) of the 99 discrepancies
+   matched R809 in every case. The [checkpoint](R890b_boundary.tsv)
+   and [partition records](R890b_layers.tsv) locate the failed
+   comparison but do not identify the cause.
+3. **Isolated computation.** The [paired probes](R862_pairs.tsv)
+   compared the usual profile lookup with one using a dedicated
+   neutral row. Both versions passed on both release-build pairs.
+   In two of six other build pairs the stock tests stopped, with
+   differences in six or eight comparison values ([R873](R873_events.tsv)).
+   The alternative passed all eight tests. [R864](R864_inventory.tsv)
+   and [R865](R865_timing.tsv) also checked the profile arrays for
+   118 proteomes and 11 substitution matrices. Agreement on these
+   arrays alone does not establish end-to-end repeatability. This
+   alternative is not part of R138.
+
+The agreement on fixed simulations and successful benchmark replays
+does not establish general stability. Preserve failed runs, check
+the repeated hits and verify scientific products even when the
+program exits successfully.
+
 ## Reproduction
 
 Run the [portable audit](AUDIT.md), then consult

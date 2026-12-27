@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-27 17:32 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-27 18:50 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -42,16 +42,14 @@ queue notes are in git history and the dated research log.
 3. R780..784/R888 finished all 1600 and 2080 contrasts. Preserve
    original installation, inputs, hashes. No new method selection.
 4. Sampling stress R702..707, R750..755, R766, R787, R790 and
-   R794 passed; isolated R754 package now 366 files and 15 report
+   R794 passed; isolated R894 package tested 448 files and 17 report
    tables. Direct score controls R838..844 completed. REPORT.md
    has the latest scientific readout.
-5. COPY_QFO.md R796: wait for R798 110729 (10h cap, 220 GiB).
-   R797 collected. After R798 receipt collect trees, launch R799
-   using R797 and R798. R800-observed/no_medium passed, no_large
-   110731 dependent; add neither after R799. R801 copy_factorial.
-   Official R802 passed, R803 110733 after R800-no_large, launch
-   R804 after both R803 and final R800. copy_official.collect for
-   R805. Always retain failed outcomes and exact job IDs.
+5. COPY_QFO.md R796: R797/R798 collected. R799 111161 active,
+   then R800-neither 111162 and official R804 111163 after both
+   that and R803 110733. R800 other three arms complete. R801
+   copy_factorial after all four; copy_official.collect for R805
+   after R802..4. Always retain failed outcomes and exact job IDs.
 6. R811,c R812, R816-observed and R819 verified. Follow the
    recovery and guide control protocols after R799_jobs.tsv,
    R813-815 with R816 by arm; R820..823 then R824 both conditions.
@@ -59,7 +57,7 @@ queue notes are in git history and the dated research log.
    to the pinned copy drivers until complete. Post hoc only.
 7. R845..865 R873 R878..880 numerical controls complete. Stock
    attempts R861e,i stopped, sentinel is research only. No causal
-   claim. Next R891 research-only two-mode workflow challenge;
+   claim. R891 research-only two-mode workflow challenge active;
    no substitution in R744 or final outcomes.
 8. Production-equivalent tests, coverage, docs and CI have passed
    on f9409c9d. Check every research push. Interim ledger audit
@@ -99,3 +97,10 @@ R804 111163. Check R800 no_large 110731, R803 110733. Follow points
 5-6 after receipts. Preserve all dependencies. R892 running.
 Artifacts in manuscript/orthohmm2_recovery (see README). No Google
 write yet. Next experiment ID R899.
+
+18:50 UTC: research report covers R784, R888 and QfO deployment
+exceptions. Check tables via tables.py and verify_tables.py in
+manuscript/orthohmm2_recovery. Preserve Table_S4.tsv input. Next:
+integrate finished component tests, complete the remaining R541/
+R542/R614/R615 deployment checks, supplemental methods and figures.
+Next available ID R899.

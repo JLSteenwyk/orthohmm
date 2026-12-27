@@ -39,3 +39,18 @@ def test_reject_changed_replay(monkeypatch, field):
 def test_escape_tables(cells):
     with pytest.raises(ValueError, match="Unsafe"):
         report_cards.md(["column"], [cells])
+
+@pytest.mark.parametrize("damage", ["paired", "complete", "attempts", "hits", "changed_bytes", "calls"])
+def test_representation_control(monkeypatch, damage):
+    raw = report_cards.records
+
+    def changed(k, **opts):
+        values = list(raw(k, **opts))
+        if k=="R784_overview":
+            row = next(r for r in values if r["kind"]=="one")
+            row[damage] = "1"
+        return values
+
+    monkeypatch.setattr(report_cards, "records", changed)
+    with pytest.raises(ValueError, match="Incomplete|Repeat"):
+        report_cards.representation()

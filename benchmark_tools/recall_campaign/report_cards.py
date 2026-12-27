@@ -280,8 +280,34 @@ def products():
                "Unique TP outside","Unique TP inside"],data)
 
 
+def representation():
+    obs = keyed(records("R784_overview"),"panel","mode","arm","kind")
+    effects = keyed(records("R784_effects",condition="all",contrast="recovery"),"panel","mode","kind")
+    data = []
+    for phase,n in (("final",70),("additional_large",10)):
+        for mode in ("seq","phy"):
+            for kind,title in (("one","One CPU"),("reverse","Reverse"),("genes","Rename genes"),
+                               ("taxa","Rename files")):
+                initial = obs[phase,mode,"control",kind]
+                selected = obs[phase,mode,"recovery",kind]
+                effect = effects[phase,mode,kind]
+                ref = effects[phase,mode,"matched"]
+                for r in (initial,selected):
+                    if any(int(r[k])!=n for k in ("complete","attempts","paired")) or int(r["hits"]):
+                        raise ValueError("Incomplete comparison or changed directed hits")
+                    if kind=="one" and (int(r["changed_bytes"]) or int(r["calls"])):
+                        raise ValueError("Repeat changed with CPU count")
+                if kind=="one":
+                    for metric in ("dP","dR","dF"):
+                        check(float(effect[metric]),float(ref[metric]),metric)
+                data.append([n,mode.capitalize(),title,initial["calls"],selected["calls"],
+                             selected["F_constant_calls_changed"],
+                             *(pp(effect[k],3) for k in ("dP","dR","dF"))])
+    return md(["Cases","Mode","Change","Control sets","Recovery sets","Same F1","dP","dR","dF1"],data)
+
+
 CARDS = dict(funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,
-             disjoint=disjoint,products=products,
+             disjoint=disjoint,products=products,representation=representation,
              ablation=ablation,guide_counts=guide_counts,family_limits=family_limits,
              transfer=transfer, broad=broad, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)
 

@@ -1,0 +1,386 @@
+"""Assemble publication data from the frozen comparison and the independent readbacks."""
+from collections import Counter
+from csv import DictReader, DictWriter
+from dataclasses import dataclass
+from datetime import datetime
+from hashlib import sha256
+import io
+import math
+from pathlib import Path
+import re
+import sys
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+import xlsxwriter
+
+ROOT = Path(__file__).resolve().parents[2]
+CAMP = ROOT / "benchmark_tools/recall_campaign"
+EARLY = ROOT / "manuscript/orthohmm2_nar_20261220"
+PRF = {"precision", "recall", "f1"}
+TITLE = "OrthoHMM2: HMM-centered orthology inference"
+BOOK = "Supplementary_Tables"
+NOTES = (
+    "One worksheet per table or lettered part. Table numbers link to data. "
+    "The TSV archive preserves source precision; NA means unavailable or not applicable.",
+    "Rates and differences of rates are fractions. Multiply differences by 100 for percentage points. "
+    "Limits are descriptive, not tests of equivalence. Raw pair counts need not reproduce weighted rates.",
+    "Control: canonical high-sensitivity OrthoHMM2 (e5c44d89). Recovery: same settings with "
+    "--family_recovery (967f2b39). Neither label means the unmodified command-line defaults.",
+    "Seq uses groups; Phy includes gene and species trees. The Phy comparison uses native pairs on QfO, "
+    "not all pairs in the root groups. Group benchmarks use membership. Do not pool these endpoints.",
+    "ob: OrthoBench; qfo: Quest for Orthologs; three: Three Kingdoms; ygob: Yeast Gene Order Browser. "
+    "TP, FP and FN refer to true positives, false positives and false negatives, respectively.",
+)
+
+
+def require(condition, context):
+    if not condition:
+        raise ValueError(context)
+
+
+def read(name):
+    path = (EARLY if name.startswith("Table_") else CAMP) / (name + ".tsv")
+    with path.open(encoding="utf-8", newline="") as f:
+        reader = DictReader(f, delimiter="\t")
+        data = list(reader)
+    require(data and all(None not in r and None not in r.values() for r in data), path)
+    require(len(reader.fieldnames) == len(data[0]), ("duplicate column", path))
+    return data
+
+
+def indexed(data, keys):
+    result = {tuple(r[k] for k in keys.split()): r for r in data}
+    require(len(result) == len(data), ("duplicate key", keys))
+    return result
+
+
+def select(row, columns):
+    return {k: row[k] for k in columns.split()}
+
+
+def tsv(data):
+    buf = io.StringIO(newline="")
+    w = DictWriter(buf, list(data[0]), delimiter="\t", lineterminator="\n")
+    w.writeheader()
+    w.writerows(data)
+    return buf.getvalue().encode("utf-8")
+
+
+@dataclass(frozen=True)
+class Panel:
+    number: str
+    title: str
+    note: str
+    sources: str
+    data: list
+    keys: int = 2
+
+
+def timings():
+    old = indexed(read("Table_S1"), "proteomes method block")
+    rows = []
+    costs = "wall_s cpu_s task_memory_peak_bytes peak_anon_bytes peak_rss_bytes"
+    load = "utilization other_busy_cores busy_siblings"
+    stages = "search_s profile_expansion_s clustering_s phylogeny_s missing_taxon_search_s family_recovery_s"
+    names = {"new": "OrthoHMM2", "of": "OrthoFinder"}
+    for study, source in [("earlier", "R178b_controls"), ("later", "R179_records")]:
+        for r in read(source):
+            size, block = r["size"], r["block"]
+            if study == "earlier":
+                method, mode = r["method"].split("-")
+                label = names[method] + "-" + mode.title()
+                state = "off" if method == "new" else "NA"
+                archived = old.pop((size, label, block))
+                for k in ("wall_s", "cpu_s", "peak_anon_bytes", "other_busy_cores", "busy_siblings"):
+                    require(float(r[k]) == float(archived[k]), ("timing", k, r["job"]))
+                times = {k: archived.get(k) or "NA" for k in stages.split()}
+            else:
+                label = "OrthoHMM2-" + r["mode"].title()
+                state = {"control": "off", "candidate": "on"}[r["arm"]]
+                require(r["recovery"] == str(state == "on"), ("recovery", r["job"]))
+                times = select(r, stages)
+            rows.append(dict(window=study, proteomes=size, configuration=label, recovery=state,
+                             block=block, **select(r, costs), **select(r, load), **times,
+                             **select(r, "genes job samples_sha256")))
+    require(not old and len(indexed(rows, "job")) == 72, "timing job inventory")
+    indexed(rows, "window proteomes configuration recovery block")
+    require(Counter(r["block"] for r in rows) == {k: 12 for k in "123ABC"}, "timing blocks")
+    require(Counter(r["proteomes"] for r in rows) == {k: 24 for k in ("4", "8", "12")}, "sizes")
+    return rows
+
+
+def aggregates():
+    rows = read("R493_methods")
+    by_key = indexed(rows, "panel configuration")
+    for r in read("Table_S4"):
+        old = by_key["historical", r["configuration"]]
+        for k, v in r.items():
+            if v != old[k]:
+                require(abs(float(v) - float(old[k])) < 5e-11, ("historical", k))
+    result = []
+    for panel in ("recovery", "control", "historical"):
+        group = sorted((r for r in rows if r["panel"] == panel), key=lambda r: -float(r["mean_F1"]))
+        require(len(group) == 10, panel)
+        for r in group:
+            lead = select(r, "panel configuration mean_F1 mean_rank primary_mean_F1 dataset_balanced_F1 "
+                             "primary_joint_frontier frontier_count higher_than_OF_Phy")
+            result.append({**lead, **r})
+    return result
+
+
+def functional():
+    raw = indexed(read("R734_scores"), "configuration metric")
+    overlap = indexed(read("R735_overlap"), "configuration metric")
+    require(raw.keys() == overlap.keys(), "scored populations")
+    rows = []
+    for k, r in raw.items():
+        ref = overlap[k]
+        require(r["shared"] == ref["shared"] and r["changed"] == ref["changed"] == "0", k)
+        require(int(r["scored"]) == int(ref["other_n"]) + int(ref["shared"]), k)
+        rows.append({**select(r, "configuration metric pairs scored score raw_mean shared changed"),
+                     **select(ref, "fraction phy_fraction common_mean other_n phy_other_n other_mean "
+                                   "phy_other_mean raw_minus_phy"), **select(r, "raw binding")})
+    return rows
+
+
+def tables():
+    panels = []
+
+    def add(code, title, note, sources, expected, data=None, keys=2, fields=None):
+        if data is None:
+            data = read(sources)
+        if fields:
+            data = [select(r, fields) for r in data]
+        require(len(data) == expected, (code, len(data)))
+        require(all(list(r) == list(data[0]) for r in data), code)
+        panels.append(Panel(code, title, note, sources, data, keys))
+
+    def metrics(source, k="measure"):
+        return [r for r in read(source) if r[k] in PRF]
+
+    add("S1", "Matched resource measurements",
+        "Earlier: four configurations. Later: two modes with recovery off or on. Compare only within block "
+        "and window. Times in seconds; task peak is the memory measure in Figure S7. Load is measured in cores.",
+        "R178b_controls Table_S1 R179_records", 72, timings())
+    add("S2a", "Earlier computational optimization",
+        "Original versus accelerated OrthoHMM2 before family recovery. Differences count unequal scientific files. "
+        "These are not trials of the optional method.", "Table_S2", 6)
+    add("S2b", "Study products and revision IDs",
+        "Canonical controls and recovery, including 4 and 8 proteome subsets. Each row represents one run. "
+        "Hashes identify files or manifests, not equivalence between settings.", "R696_products", 24)
+    add("S3", "OrthoFinder-Phy repeatability",
+        "Pairwise comparisons of replicate files. Row order or gene order can differ without changing "
+        "the set of pairs. The pair and topology hashes are specific to each size.", "Table_S3", 3)
+    add("S4a", "Score, rank and frontier by panel",
+        "Read each ten-row panel separately. Competitors are fixed. Historical denotes the earlier order. "
+        "Each rank is relative to that panel. Lower ranks are better. Three QfO metrics vote once in the dataset-balanced mean.",
+        "R493_methods Table_S4", 30, aggregates())
+    add("S4b", "Conditional uncertainty in aggregate differences",
+        "Recovery minus comparator. The same OrthoBench, SwissTrees and Three Kingdoms units were resampled "
+        "across methods. VGNC and TreeFam-A were fixed. A negative rank change is an improvement.",
+        "R695_changes", 72)
+    add("S5a", "Pair counts and scores across tools",
+        "Independent read of frozen predictions. Endpoint-specific weighting and smoothing were retained. "
+        "The YGOB readback here concerns OrthoHMM2 only. The pairs column counts submitted pairs where applicable.",
+        "R827_scores", 64,
+        fields="endpoint configuration arm tp fp fn precision recall f1 units pairs groups assigned overlap "
+               "parser prediction inputs references counts_sha")
+    add("S5b", "Coverage, fragmentation and merging",
+        "Control and recovery. Co-membership, cross-species closure and reported pair counts need not agree. "
+        "Eligible FPR is only defined for enumerated negatives. Split and mixed labels measure fragmentation and merging.",
+        "R492_audit", 20,
+        fields="endpoint mode arm unit groups singletons largest size_p95 proteins species all_pairs cross_pairs "
+               "cross_coverage singleton_gene_fraction singleton_group_fraction predicted_cross_species_pairs "
+               "pair_covered_genes pair_gene_fraction pairs_outside_final_groups reference_type reference_labels "
+               "split_labels pieces max_pieces touching_groups mixed_label_groups labels_mixed max_labels_per_group "
+               "eligible_positives eligible_negatives fnr_raw fpr_raw fpr_eligible")
+    add("S6a", "What changed with family recovery",
+        "Recovery minus control, both modes. Paired 95% limits use the stated units. Added PPV uses OrthoBench "
+        "weights there and raw counts elsewhere. Keep development, transfer, post-lock and stress series separate.",
+        "R719_contrasts", 54, keys=3)
+    add("S6b", "Family-level contrasts and simultaneous intervals",
+        "100,000 paired draws per endpoint. Both marginal and adjusted limits are given; the latter cover 48 contrasts "
+        "within each endpoint. No comparable family resampling for VGNC or pooled TreeFam-A.",
+        "R759_intervals", 192)
+    add("S6c", "Influence of individual OrthoBench families",
+        "Delete one family and recompute the two Phy scores and ranks. Full and omitted differences are OrthoHMM2 "
+        "minus OrthoFinder. Uncertainty in family definition is not included.", "R733_omissions", 140)
+    add("S7a", "Conditional functional scores and common pairs",
+        "For each tool and metric, compare with recovery OrthoHMM2-Phy. Fraction refers to the named tool; "
+        "phy_fraction to this reference. FAS draws are separate. Unscored pairs are not negative pairs.",
+        "R734_scores R735_overlap", 30, functional())
+    add("S7b", "Change of scored population",
+        "Recovery minus control. The GO and EC differences arise from which pairs were scored. FAS subsets are "
+        "unmatched. The scored fractions are not estimates of overall sensitivity.", "R721_functional", 6)
+    add("S8a", "Evidence through the pipeline",
+        "Each transition uses its named predecessor. Counts are unweighted. Direct evidence and shared "
+        "membership need not persist. Precision does not apply to a search or graph support count.",
+        "R649_stages", 165)
+    add("S8b", "Origins of missed relationships",
+        "Classify each control Phy miss once by the latest available support. Counts of recovered pairs exclude "
+        "new losses of previously correct predictions. These categories do not identify causes.", "R644c_origins", 55)
+    add("S9a", "Family expansion and recovery",
+        "Seq, provisional candidate closure, original and expanded Phy, and the two recovery modes. "
+        "Expanded closure is not a reconciled result. Only the designated Phy arms use gene trees.",
+        "R662_cells", 36, fields="endpoint cell unit precision recall f1 tp fp fn groups singletons "
+                                "predicted_cross_species_pairs pair_gene_fraction")
+    add("S9b", "Expansion and inferred species tree",
+        "Expanded minus original. The root filter, mean family and guide effects over both orders, and satellite "
+        "detachment sum to the total. No individual effect is an estimate of species tree correctness.",
+        "R757_effects", 36)
+    add("S9c", "Factorial evaluation of the recovery modules",
+        "H: supplementary HMM search. C: complementary groups. I: isolated copies. S: reciprocal core split "
+        "(Seq). M: alternative root (Phy). The primary HMM search is present in every cell.",
+        "R530_scores", 160, fields="endpoint mode mask modules precision recall f1 tp fp fn groups singletons "
+                                 "native added_tp added_fp lost_tp removed_fp marginal_precision")
+    add("S9d", "Incremental module contributions",
+        "Mean contribution over the 24 module orders within each mode. First and last give the two extreme "
+        "backgrounds. Module labels follow S9c. The five-way row averages the five development endpoints.",
+        "R531_attribution", 144, metrics("R531_attribution"))
+    add("S10a", "Locked simulated histories",
+        "Each input has two modes and three arms: original (canonical control), recovery and OrthoFinder. "
+        "Final has ten seeds in seven conditions. Additional large has five other seeds in two conditions.",
+        "R716b_counts", 480, fields="phase seed condition mode arm tp fp fn predicted_pairs precision recall "
+                                   "f1 coverage groups singletons fragmented merged calls")
+    add("S10b", "Simulations against OrthoFinder v3.1.5",
+        "Matched mode, OrthoHMM2 minus OrthoFinder. For all conditions, average within seed first. The deletion "
+        "limits give the range on omitting one seed. Positive and negative cases count individual inputs.",
+        "R654_contrasts", 132, metrics("R654_contrasts", "metric"))
+    add("S11a", "Nested taxon sampling",
+        "Eight histories. Each taxon count is a nested input. Shared48 restricts assessment to the unchanged species. "
+        "OF: OrthoFinder. Step contrasts compare adjacent samples. Boundary: central step minus mean of adjacent steps.",
+        "R707_effects", 360, metrics("R707_effects"))
+    add("S11b", "Large-copy refinement ablation",
+        "No_large disables only the large-copy split. Compare with observed in the same mode, arm, size and scope. "
+        "This is a diagnostic test on exposed cases, not the published method.", "R794_effects", 168,
+        metrics("R794_effects"))
+    add("S12a", "Repeatability and input representation",
+        "Off and on, original four CPUs (matched), one CPU, reversed records, renamed genes and renamed files "
+        "(taxa). The calls column counts changed pair sets after restoring labels. These are not new histories.",
+        "R784_overview", 40)
+    add("S12b", "Effects under each representation",
+        "Recovery minus control at identical representation. dP, dR and dF are precision, recall and F1 changes "
+        "in fractional units. The paired seed intervals do not treat repeated labels as independent.",
+        "R784_effects", 110)
+    require(len(set(p.number for p in panels)) == len(panels), "duplicate worksheet")
+    return panels
+
+
+def cell(value):
+    # Preserve identifiers and checksums, even if a digest happens to be all digits.
+    if len(value) < 32 and re.fullmatch(r"-?(?:0|[1-9]\d*)(?:\.\d+)?(?:e[+-]?\d+)?", value, re.I):
+        return float(value) if "." in value or "e" in value.lower() else int(value)
+    return value
+
+
+def workbook(panels):
+    dest = io.BytesIO()
+    with xlsxwriter.Workbook(dest, {"in_memory": True, "strings_to_urls": False,
+                                   "strings_to_formulas": False}) as book:
+        book.set_properties(dict(title=TITLE, author="Jacob L. Steenwyk",
+                                 created=datetime(2026, 12, 27)))
+        navy, teal, ink = "#1D3641", "#007064", "#172F39"
+
+        def style(**values):
+            return book.add_format(dict(font_name="Arial", font_size=10, font_color=ink,
+                                        valign="vcenter") | values)
+        top = style(bold=True, font_size=14, font_color="#FFFFFF", bg_color=navy, indent=1)
+        header = style(bold=True, font_color="#FFFFFF", bg_color=teal, indent=1, text_wrap=True)
+        link = style(bold=True, font_color=teal, underline=True, align="center", bg_color="#DEF0E9")
+        info = style(text_wrap=True, indent=1, bg_color="#EDF4F4")
+        formats = []
+        for bg in ("#FFFFFF", "#F0F5F7"):
+            formats.append(dict(
+                label=style(text_wrap=True, indent=1, bg_color=bg),
+                integer=style(num_format="0", bg_color=bg, indent=1),
+                real=style(num_format="0.0000000", bg_color=bg, indent=1),
+                small=style(num_format="0.0000E+00", bg_color=bg, indent=1),
+                na=style(font_color="#5E6A6E", align="center", bg_color=bg),
+            ))
+        index = book.add_worksheet("Guide")
+        index.hide_gridlines(2)
+        index.set_zoom(85)
+        for j, width in enumerate([13, 38, 10, 84, 34]):
+            index.set_column(j, j, width)
+        index.set_row(0, 35)
+        index.merge_range(0, 0, 0, 4, TITLE + "   |   Supplementary tables", top)
+        for i, note in enumerate(NOTES, 1):
+            index.set_row(i, 33)
+            index.merge_range(i, 0, i, 4, note, info)
+        key = len(NOTES) + 1
+        index.set_row(key, 26)
+        index.write_row(key, 0, ["Table", "Title", "Rows", "Interpretation", "Sources (TSV)"], header)
+        index.freeze_panes(key + 1, 1)
+        index.set_landscape()
+        index.fit_to_pages(1, 0)
+        index.repeat_rows(0, key)
+        for i, p in enumerate(panels, key + 1):
+            index.set_row(i, 64)
+            index.write_url(i, 0, "internal:" + p.number + "!A1", link, p.number)
+            index.write_row(i, 1, [p.title, len(p.data), p.note, p.sources], formats[i % 2]["label"])
+            ws = book.add_worksheet(p.number)
+            ws.hide_gridlines(2)
+            ws.set_zoom(85)
+            ws.set_tab_color(teal if int(re.search(r"\d+", p.number).group()) % 2 else navy)
+            ws.set_landscape()
+            ws.repeat_rows(0, 2)
+            ws.repeat_columns(0, p.keys - 1)
+            ws.freeze_panes(3, p.keys)
+            ws.write_url(0, 0, "internal:Guide!A1", link, "Guide")
+            ws.set_row(0, 34)
+            ws.set_row(1, 60)
+            ws.set_row(2, 50)
+            columns = list(p.data[0])
+            span = min(len(columns) - 1, 6)
+            ws.merge_range(0, 1, 0, span, p.number + "   |   " + p.title, top)
+            ws.merge_range(1, 0, 1, span, p.note, info)
+            ws.autofilter(2, 0, len(p.data) + 2, len(columns) - 1)
+            widths = {}
+            for j, column in enumerate(columns):
+                size = max(len(r[column]) for r in p.data)
+                label = column.replace("_", " ")
+                width = max(18, len(max(label.split(), key=len)) + 6, min(33, size + 4))
+                widths[column] = width
+                ws.set_column(j, j, width)
+                ws.write_string(2, j, label, header)
+            for y, row in enumerate(p.data, 3):
+                height = 1
+                for x, col in enumerate(columns):
+                    v = cell(row[col])
+                    if isinstance(v, float):
+                        kind = "small" if 0 < abs(v) < .00001 else "real"
+                    elif isinstance(v, int):
+                        kind = "integer"
+                    elif v == "NA":
+                        kind = "na"
+                    else:
+                        height = max(height, math.ceil(len(v) / ((widths[col] - 3) * .76)))
+                        kind = "label"
+                    require(ws.write(y, x, v, formats[(y - 3) % 2][kind]) == 0, (p.number, x, y))
+                ws.set_row(y, 16 * height + 5)
+    return dest.getvalue()
+
+
+def archive(panels):
+    result = io.BytesIO()
+    entries = {"Table_" + p.number + ".tsv": tsv(p.data) for p in panels}
+    entries["Guide.tsv"] = tsv([dict(table=p.number, title=p.title, rows=len(p.data),
+                                     interpretation=p.note, sources=p.sources) for p in panels])
+    entries["README.txt"] = ("\n\n".join((TITLE, *NOTES, "Table_S1 through Table_S4 in the sources "
+        "column refer to the earlier manuscript/orthohmm2_nar_20261220 directory. Other sources "
+        "refer to benchmark_tools/recall_campaign. All inputs are tab-delimited UTF-8 files.")) + "\n").encode()
+    entries["SHA256SUMS"] = "".join(sha256(data).hexdigest() + "  " + name + "\n"
+                                     for name, data in entries.items()).encode()
+    with ZipFile(result, "w") as z:
+        for name, data in entries.items():
+            z.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED, compresslevel=9)
+    return result.getvalue()
+
+
+if __name__ == "__main__":
+    out = Path(sys.argv[1])
+    out.mkdir(parents=True, exist_ok=True)
+    panels = tables()
+    for ext, data in [(".xlsx", workbook(panels)), (".zip", archive(panels))]:
+        (out / (BOOK + ext)).write_bytes(data)
+        print(BOOK + ext, len(data), sha256(data).hexdigest())
