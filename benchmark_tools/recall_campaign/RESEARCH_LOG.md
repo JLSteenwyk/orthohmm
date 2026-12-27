@@ -13331,3 +13331,16 @@ e41ae1426c0d8bc411e3f77dcc49a68a42632618bb7ab05f1f16ebdd3da6dbc4.
 See manuscript/orthohmm2_recovery/README.md. No publication edit
 or change to frozen benchmarks. R799 active, R803 active, R900-ob
 111204 pending; R541D search at 89.6%, R892 Phy active.
+
+### R903, 19:31 UTC. Earlier search control
+
+An HMM-centered paper needs the underlying numbers for the earlier
+DIAMOND comparison. The two arms already have verified scores and
+stage totals. Test whether their discordant predictions require a
+search-specific raw hit in the observed multipass graph, with direct
+support counted separately. The same directional search recall or
+direct pair count need not imply the same connectivity. See
+SEARCH_PATHS.md for prospective reporting constraints on this
+retrospective analysis. Historical scientific code 7f3a9e40,
+build overlay 6fd6df19. These were development simulations. Four
+fixed test cases passed. Less than 0.5 GiB expected; 256 GiB free.

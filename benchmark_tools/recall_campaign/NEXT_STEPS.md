@@ -106,3 +106,4 @@ R542/R614/R615 deployment checks, supplemental methods and figures.
 Next available ID R899.
 R899 locked secondary-score stress, no selection. R900 runs in frozen01, one CPU, collect scores and checks by dataset, then R901. Next available ID R902.
 R902 corrects the R719 YGOB Phy label; use for publication. Next ID R903.
+R903 registered fixed-graph readback of the original DIAMOND comparison. R904 search_paths.py R904-history; collect paths, counts, stages and grid. R905 follows. Next R906.
