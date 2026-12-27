@@ -448,3 +448,10 @@ no incremental protection at 40 taxa ordinary turnover. No R589.
 R593: structurally valid cotree insertion, 16/80 retain P,F1
 but best dMean +.000089535, <.002. Structural consistency and
 partial profiles do not suffice. R594..596 diagnostics only.
+
+R599a/b pre-clustering relay cannot pass OB P, both complete
+replays retained when available. R602 post-clustering Phy 0/48.
+R601 Seq led by mutual.boost.only.reciprocal.new through two
+stress panels R607 and R608, but fails YGOB R610 dP -.00067082
+(P CI below zero), dF1 -.00010648. R611 and R612 diagnostics
+only. R609 global species traversal 0/72 despite higher coverage.

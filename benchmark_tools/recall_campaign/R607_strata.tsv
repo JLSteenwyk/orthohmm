@@ -1,0 +1,15 @@
+dataset	mode	stage	condition	policy	cases	active	added_tp	added_fp	marginal	declines	passed	worst_f1	d_precision	d_recall	d_f1
+dev	seq	dev	baseline	mutual.boost.only.reciprocal.new	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	dev	divergent	mutual.boost.only.reciprocal.new	10	4	140	0	1.0	0	True	0.0	0.00010856093166349279	0.004885509682479666	0.003980123830590226
+dev	seq	dev	divergent_turnover	mutual.boost.only.reciprocal.new	10	9	754	2	0.9973544973544973	0	True	0.0	0.0030791055302268775	0.02416765869686909	0.02043095819138214
+dev	seq	dev	missing20	mutual.boost.only.reciprocal.new	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	dev	taxon_count_control	mutual.boost.only.reciprocal.new	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	dev	turnover	mutual.boost.only.reciprocal.new	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	dev	uneven_taxa	mutual.boost.only.reciprocal.new	10	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	baseline	mutual.boost.only.reciprocal.new	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	divergent	mutual.boost.only.reciprocal.new	5	1	49	0	1.0	0	True	0.0	3.103831886328567e-05	0.0033401499659168276	0.0028181382240126452
+dev	seq	validation	divergent_turnover	mutual.boost.only.reciprocal.new	5	5	426	0	1.0	0	True	0.002526880978819368	0.0031098154514206167	0.025317478055178644	0.019714500536158686
+dev	seq	validation	missing20	mutual.boost.only.reciprocal.new	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	taxon_count_control	mutual.boost.only.reciprocal.new	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	turnover	mutual.boost.only.reciprocal.new	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0
+dev	seq	validation	uneven_taxa	mutual.boost.only.reciprocal.new	5	0	0	0	NA	0	True	0.0	0.0	0.0	0.0

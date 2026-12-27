@@ -1,0 +1,41 @@
+dataset	endpoint	mode	scope	total	nominated	significant	after_targeted	first	reciprocal_proposal	both_pass	outside_candidate	outside_parent	after_all	after_all_outside
+ob	OrthoBench	seq	both	18619	3271	3234	3222	863	1542	3188	32	169	409	7
+ob	OrthoBench	seq	orthohmm_only	1342	142	135	135	24	25	125	4	6	45	1
+ob	OrthoBench	seq	orthofinder_only	11675	1114	1064	1015	137	243	892	609	1015	509	287
+ob	OrthoBench	seq	neither	7606	337	270	268	45	55	225	86	268	198	66
+ob	OrthoBench	phy	both	20378	3523	3482	3454	888	1550	3410	45	495	553	2
+ob	OrthoBench	phy	orthohmm_only	2022	327	299	299	54	97	283	0	83	104	0
+ob	OrthoBench	phy	orthofinder_only	9615	766	723	690	96	193	578	590	683	361	292
+ob	OrthoBench	phy	neither	7227	248	199	197	31	25	159	96	197	143	67
+three	Three Kingdoms	seq	both	6204	2119	2069	2010	661	1907	1984	176	325	401	59
+three	Three Kingdoms	seq	orthohmm_only	7	0	0	0	0	0	0	0	0	0	0
+three	Three Kingdoms	seq	orthofinder_only	1065	234	219	174	50	136	165	132	160	43	31
+three	Three Kingdoms	seq	neither	76	5	5	5	0	1	5	5	5	3	3
+three	Three Kingdoms	phy	both	6302	2150	2099	2022	660	1908	1999	176	384	416	67
+three	Three Kingdoms	phy	orthohmm_only	59	20	20	18	6	13	15	3	3	3	0
+three	Three Kingdoms	phy	orthofinder_only	884	182	168	143	45	122	134	128	97	24	22
+three	Three Kingdoms	phy	neither	107	6	6	6	0	1	6	6	6	4	4
+qfo	VGNC	seq	both	22876	411	401	395	229	335	389	24	6	0	0
+qfo	VGNC	seq	orthohmm_only	30	1	1	1	1	1	1	0	0	0	0
+qfo	VGNC	seq	orthofinder_only	947	120	117	84	14	29	76	72	53	0	0
+qfo	VGNC	seq	neither	81	6	3	1	0	0	1	1	1	0	0
+qfo	VGNC	phy	both	22032	389	380	369	221	316	362	9	12	0	0
+qfo	VGNC	phy	orthohmm_only	85	4	3	3	3	2	2	0	0	0	0
+qfo	VGNC	phy	orthofinder_only	1487	119	117	89	18	38	83	77	38	0	0
+qfo	VGNC	phy	neither	330	26	22	20	2	9	20	11	10	0	0
+qfo	SwissTrees	seq	both	3192	436	410	410	90	187	391	9	41	127	0
+qfo	SwissTrees	seq	orthohmm_only	31	1	1	1	1	1	1	0	0	0	0
+qfo	SwissTrees	seq	orthofinder_only	719	82	80	75	15	22	40	59	58	6	3
+qfo	SwissTrees	seq	neither	374	1	1	1	1	1	1	0	1	1	0
+qfo	SwissTrees	phy	both	3173	415	405	401	86	184	387	0	42	126	0
+qfo	SwissTrees	phy	orthohmm_only	156	32	16	16	3	2	11	9	9	4	0
+qfo	SwissTrees	phy	orthofinder_only	469	53	52	52	7	16	25	48	37	3	3
+qfo	SwissTrees	phy	neither	518	20	19	18	11	9	10	11	12	1	0
+qfo	TreeFam-A	seq	both	24823	4305	4286	4237	876	2235	4206	290	281	671	45
+qfo	TreeFam-A	seq	orthohmm_only	83	12	11	9	0	1	9	1	0	4	0
+qfo	TreeFam-A	seq	orthofinder_only	14349	1106	1091	1008	141	202	971	831	454	221	165
+qfo	TreeFam-A	seq	neither	4287	15	7	7	2	1	6	5	7	6	4
+qfo	TreeFam-A	phy	both	20600	3661	3648	3592	767	2025	3556	103	330	513	26
+qfo	TreeFam-A	phy	orthohmm_only	756	171	164	158	22	63	156	12	23	40	5
+qfo	TreeFam-A	phy	orthofinder_only	9557	1090	1076	1018	156	286	991	753	252	166	96
+qfo	TreeFam-A	phy	neither	12629	516	507	493	74	65	489	259	137	183	87

@@ -6,13 +6,13 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 01:03 UTC
+Updated 2026-12-27 01:32 UTC
 
 - R138 967f2b39 opt-in only, not default. R222 8/8 identities
   confirmed. R149-152, YGOB and functional endpoints are NOT
   tuning sets. R273b matched comparison, R330 paired OrthoFinder.
   Hold publication updates for final independent validation.
-- R179 AB audited 24/36; C 9/12 finished; C10 active; active 108103..114; audit 108115.
+- R179 AB audited 24/36; C 11/12 finished; C12 active; 108103..114; audit 108115.
   Do not duplicate. Use timing_statistics.py ABC once verified.
 - R338 failed R355. R379 passed R384 on 92/120, but
   R385 YGOB dP -.000185485. Reject. R399b 167/168 direct.
@@ -64,7 +64,8 @@ Updated 2026-12-27 01:03 UTC
   verified; R520a pushed b541d049. R521b isolated timings only,
   R522b passed. R537..9 verified; pushed app 023f9fd4 docs f9409c9d.
   Locked release01; after 108115, R541/2 109030..041 per R540_plan.
-  R542 after each dataset. No duplicate launches.
+  Two R541 correctness lanes afterok 108115 now: C->D and
+  A->B->E->F->G->H. R542 after each dataset. Do not duplicate.
   Compare scientific products only, NOT additional timing replicates.
   Do not modify R138. R523 verified, R524a/b complete 108975..980, R525 complete.
   R543..R544p verified. R544c OB 109051 QfO 109055 Three 109058.
@@ -79,9 +80,11 @@ Updated 2026-12-27 01:03 UTC
 
 - Through R588 verified. R574/578/586 Phy no point pass; R581/588
   Seq failed. R583 878 FP identical pairs, not different loci.
-  No R589. R590..6 done. R593 rejected. Next R597 common neighbor
-  nomination, R598 attribution, R599 per log.
-- 820 tests passed frozen01. Finalize tradeoffs/observed_limits
+  No R589. R590..6 done. R593 rejected. R597..612 verified except
+  R599a/b QfO replays pending 109213/216. Need collect diagnostic
+  tables AND followup.report for Seq. R601 Seq passed R607/608
+  but rejected R610 yeast P. R609 Phy 0/72. No tuning on yeast.
+- 846 tests passed frozen01. Finalize tradeoffs/observed_limits
   and status_audit after remaining experiments, itemize frozen vs
   release replay. Report and reproduction guide, then publication
   only after final independent validation. Check remote CI.

@@ -9267,3 +9267,218 @@ are diagnostic opportunities, not a prediction or expected gain.
     python other_reports.py R596 support
 
 820 research tests passed before R597 implementation.
+
+### 01:08 UTC. R599a/b replay at first graph
+
+Ablate all significant proposed directions (a) and a more
+conservative subset where both proteins independently nominate
+each other AND both directions pass (b). Append at the end of
+the immutable primary hits in increasing (source, target) order.
+Restore the exact R001/e5c44d89 production pipeline from RBNH
+through four Leiden passes, singleton placement, profiles,
+refinement and candidate expansion (R017 control); no R053
+in that pipeline yet. Compare with unmodified Seq on five
+datasets, plus pre-refine and candidate grouping only (neither
+is a prediction or scored as native Phy). Record TP/FP turnover.
+Subject to R597/8 checks. Advance to full recovery on changed
+partitions if point P/F nondecreasing versus e5c on each endpoint,
+or if mean Seq F improves >=.002 with <.005 worst P loss (research
+only; NO relaxation of R169 acceptance). Otherwise test ablated
+scores as an incremental channel in the approved R138 partition.
+426 GiB free. Two additional replays <2 GiB.
+
+### 01:11 UTC R597 outcomes; plan R600..602
+
+R597 OB/Three/QfO 109206..8. 2.33/3.44/9.46M directions scored,
+1.76/2.13/6.61M significant; R053 overlap all exactly matched
+(10,619/22,015/73,324). QfO 597.85 CPU s, 282.53 s wall with 10
+physical cores; diagnostic costs only. 109220..2 R598 audit.
+R599a 109211..3 and R599b 109214..6 replay started concurrently
+with R598; condition all downstream interpretation on R598 success.
+
+R600..602 test full vs mutual relay after the existing R138 result
+even if first graph disturbed. Append only extra significant
+directions to primary + R053 as in R576. Restore two modes, intact
+groups only, fixed R576 nominations and whole replays under
+drop/boost/paired/none. Three existing vetoes all, reciprocal,
+reciprocal margin .15; compare all permitted vs only components
+with at least one direct new winning nomination inside each join.
+No retuning of parameters. 48 global cells per mode. R169 plus
+no promotion via repeating the failed R577/8 policies: require
+>=.002 benefit from inclusion of R597 over matching targeted
+control for all-source cells; novel-only has no joins without
+R597 so compare with R135. Require all previously exposed turnover
+challenges before any new independent validation. 425 GiB free,
+estimate <2 GiB.
+
+### 01:15 UTC R598 and R603..6 design
+
+R598 verifies scores of every overlapping R003 direction and
+R011, R053 and R185 significant hit, including 3,363,104 QfO
+directions in their union. Of the Phy misses (OF3-only plus
+neither) with new significant direct support after R053:
+OB 887, VGNC 109, Swiss 70, TreeFam-A 1511, Three 149. Outside
+original candidate families 686/88/59/1012/134. R599 OB
+early insertion degrades Seq precision by .1330 or .0691,
+so neither replay can meet the advance criteria. Finish both.
+
+R603..606. Does a global sparse species-guide traversal of
+unrestricted HMM evidence produce better alternatives than
+nominations inside existing families? R401 used a dense local
+matrix only on isolated genes in pre-refinement parents <=1000
+genes. That excludes all inter-parent contacts along with
+competition from older copies. Implement a sparse global version
+of BOTH affinities (peak and minimum of per-side mean best, zero
+for uncovered members), ignore unresolved multifurcations and
+same-taxon pairs. Rank reciprocal best clades with strict 1e-12
+relative gap, one gene per species; never nominate by reference.
+R603 reproduce dense inference on random inputs; R604 require
+agreement on the full R401 domain, lineage, gap/floor, affinity
+and keys (double tolerance 1e-12). R605a/b unrestricted full
+proteomes: primary + R053 and same with R597 full extra; inferred
+R138 species guide (not available for Seq). No edge from the
+control DIAMOND search. R606 quantify F1/precision/gross recall
+change for unrestricted lineage as an auxiliary model versus
+the current native calls, residual potential, intersections
+with candidate and root partitions, direct vs indirect winners.
+Preserve prior work and use R169 gates. 423 GiB free; estimate
+<4 GiB for sparse assignments. R179 C11 active.
+
+### 01:18 UTC. Policy lock and sparse check
+
+R600 109224..6 full/mutual verified; R601 109229..31 16/48
+Seq point passes; R602 109232..4 0/48 Phy. R607 fix the highest
+eligible mean against R135 and >=.002 ablation gain before ANY new
+stress tests: mutual.boost.only.reciprocal.new, dMean +.005486234,
+.756708918 rank 6.8. Full direction pack used to propose; both
+directions significant AND mutually nominated before R053 overlap
+removed; require a new winning direct contact inside each retained
+component, consensus with all double-taxon perturbations and
+reciprocal incident partners of each source. No secondary selection.
+Reproduce across 105 exposed Seq controls from R133. R608 test
+24/40 paired histories if exposed guard holds, require activity
+and no decline of mean P/R/F per stratum plus -.005 F1 individual
+floor, no unexamined data yet. R604 (109236..8) exact keys and
+lineages across all six local controls (462276 call instances);
+max balanced absolute difference 3.11e-15. Proceed R605a/b.
+
+### 01:24 UTC. R605/606 evidence; R607 results
+
+R605a 109243..5 and b 109246..8. Sparse global hierarchy over
+53,450,750 primary+targeted interspecific contacts, 56,905,828
+including R597 (QfO). Peak ancestor calls rise 3167250 to
+3549706, balanced 2524699 to 2924313; direct fraction increases.
+R606 109251..3: maximum new TP if cherry-picked peak relay calls
+182 OB /984 VGNC /41 Swiss /1834 TF /244 Three, of which
+153/695/25/1301/214 outside previous candidate families. The
+raw replacement model (auxiliary, not a new Phy variant)
+loses many members on most tasks despite high precision.
+Full retention and perfectly identified extra TP without
+any FP would yield only .75347/.98202/.84583/.68577/.94648.
+R607 109250 passed 14/14, active 19/105, 1369 TP 2 FP both in
+divergent_turnover 20261108 (+108 TP and positive dP).
+R608 paired challenge running, 109254.
+
+R609. Use unrestricted inference to protect source joins rather
+than replace established relations. Evaluate peak and balanced
+relations from both R605 channels, plus their within-channel
+agreement. Require nonoverlapping taxa of intact sources for
+every join; only assign explicit supported pairs across them.
+Global sensitivity: source intact within a lineage, strict
+majority on each side, any member, or any single-copy source;
+gap .10 at this node, path minimum .10, or unfiltered. For
+agreement require both measures. Sort by floor, local gap, then
+score, numeric pair. Do not change any native pairs inside prior
+groups. 72 cells. R169 and previous transfer rules. <1 GiB new,
+411 GiB free; R597..608 together <2 GiB so far.
+
+### 01:27 UTC. R608 and R609
+
+R608 109254 four strata pass 20k paired bootstrap point checks,
+active 28/40. Ordinary 40-taxon dP +.000039 [-.000252,+.000349],
+not established as positive: 73262509 loses .000895 P and
+.000101 F1. All 416 FP and 219 TP of this seed already seen in
+R580, verified by direct intersection. R583_joins shows 416 =
+8 by 52 genes of a single earlier cross-copy component and 219
+from 3 by 73 elsewhere. Preserve results. R609 109261..3 none
+of 72 reaches gates, maximum .832679 loses P on OB, VGNC and
+TreeFam-A plus worse F on at least one endpoint.
+
+R610. Single YGOB assessment of locked R607 policy only. Use
+R141 native prior restored and verified against R275, R158,
+current R423 scorer including 20,000 paired resamples.
+Do not retune. Require P preserved, R/F positive. R611
+partition all R608 changes into locus-level origins and losses,
+including 73262509. Check runtime vs R138 by component if
+advancing or a material cost. 401 GiB free, <1 GiB additional.
+
+### 01:29 UTC. Execution scheduling note, before release launch
+
+The R179 timing panel is strictly sequential through 108115. C11
+took 624 s (4736.5 CPU s) with 32 cores, vs 280..347 s earlier
+at 3894..4706 CPU s: effective 7.59 occupied cores, so sequential
+verification of all datasets at this load may exceed 24 h. Full
+release recheck cost estimated ~756k CPU s; 401 GiB free. For
+R541 **correctness only**, split the pending chain into
+C->D (QfO) and A->B->E->F->G->H (OB, Three, YGOB), both
+afterok:108115, separate pinned 32 physical cores and 128 GiB
+per Slurm task as available. Same files, builds, commands,
+and validation receipts; no change to the frozen plan, settings
+or within-dataset order. Only adjust dependencies of 109033 and
+109036. No pooling, speed comparison or runtime claims from these
+checks regardless of elapsed times. R542 remains after both of its
+corresponding jobs. No other workloads affected.
+
+### 01:30 UTC. R610 transfer decision and R612
+
+R610 109267. Lock survived; reject. R423 scorer identical to
+R158 control. 427 TP, 708 FP, 43 joins. P -.0006708202
+[-.00084776,-.00050497], R +.00071514 [.00044779,.00101294],
+F1 -.00010648 [-.00027269,.00006695] vs R141; unfavorable
+at protected P. No reselection. R612 diagnose YGOB concentration
+and recurrent errors in failed R423 and R610 assignments without
+using gene labels for inference or tuning. No holdout use.
+844 tests before R610; release dependencies confirmed as above.
+
+R611 109268 independent enumeration of 518 altered components,
+30 with errors. 34,863TP, 1,252/1,350 FP within original simulated
+loci and 98 between. R612 109272 YGOB. Of 39 altered components
+(43 joins), 22 correct-only, six mixed and 11 wrong-only, worst 325,
+worst five 602 FP. 138 erroneous pairs also made by earlier R423.
+Retain the archived predictions and full paired contrasts. No use of
+YGOB to modify the method or choose alternatives.
+
+Reproduction in the R138 frozen01 environment (D = ob three qfo;
+Slurm, D-specific serial steps, dependencies in EXPERIMENTS):
+    python relay_search.py D R597-D             # 10 cores
+    python other_reports.py R597 census
+    python relay_audit.py D R598-D
+    python other_reports.py R598 overlap reach
+    python relay_replay.py D R599a-D full       # e5c R017, 4 cores
+    python relay_replay.py D R599b-D mutual     # e5c R017, 4 cores
+    python relay_groups.py D R600-D
+    python other_reports.py R600 census
+    python relay_screen.py D R601-D seq
+    python relay_screen.py D R602-D phy
+    python -c 'from followup import report; report("R601",["ob","three","qfo"],"seq")'
+    python followup.py R602
+    python hierarchy_verify.py D R604-D
+    python other_reports.py R604 identity
+    python global_hierarchy.py D R605a-D standard
+    python global_hierarchy.py D R605b-D relay
+    python other_reports.py R605a inference
+    python other_reports.py R605b inference
+    python hierarchy_reach.py D R606-D
+    python other_reports.py R606 capacity
+    python relay_exposure.py R607-dev
+    python other_reports.py R607 cases strata --datasets dev
+    python relay_challenge.py R608-dev           # 2 cores
+    python other_reports.py R608 decision cases intervals --datasets dev
+    python hierarchy_join.py D R609-D
+    python followup.py R609
+    python relay_yeast.py R610-ygob              # 4 cores
+    python other_reports.py R610 scores contrast --datasets ygob
+    python relay_errors.py R611-audit
+    python other_reports.py R611 joins summary --datasets audit
+    python relay_pillars.py R612-ygob
+    python other_reports.py R612 components summary --datasets ygob
