@@ -306,7 +306,19 @@ def representation():
     return md(["Cases","Mode","Change","Control sets","Recovery sets","Same F1","dP","dR","dF1"],data)
 
 
+def guide_swap():
+    by = keyed(records("R825_effects",metric="f1"),"medium","endpoint","contrast")
+    result = []
+    for level,name in (("active","On"),("inactive","Off")):
+        for ep in ("VGNC","SwissTrees","TreeFam-A"):
+            parts = [float(by[level,ep,k]["delta"]) for k in ("family","guide","total")]
+            check(parts[0]+parts[1],parts[2],"guide contrast")
+            result.append([name,ep,*(pp(v,3) if v else "0" for v in parts)])
+    return md(["Medium split","Endpoint","Families","Guide","Combined"],result)
+
+
 CARDS = dict(funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,
+             guide_swap=guide_swap,
              disjoint=disjoint,products=products,representation=representation,
              ablation=ablation,guide_counts=guide_counts,family_limits=family_limits,
              transfer=transfer, broad=broad, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)

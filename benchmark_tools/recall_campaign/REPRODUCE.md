@@ -430,6 +430,24 @@ are `copy_factorial.run()`, `copy_joint.run()` and
   Collect audit, scores and units. `bridge_panel.run()` and
   `bridge_check.run()` evaluate nested evidence criteria and
   independently verify effects and limits.
+- `SINGLE_GUIDE_COST.md`: R138 environment for `guide_qfo.py
+  R926-qfo` after R922; collect audit, scores, units and work.
+  Use `guide_broad.py R927-all` on R704/R792 and collect audit,
+  scores and work. `guide_summary.run()` checks the original
+  archive-only reuses separately from raw trees available to
+  a new run. Counts of trees and residues are not elapsed times.
+- `PATH_QUARTETS.md`: R138 environment, one CPU with 16 GiB each.
+  Execute `path_trial.py R930-DATASET` once each on ob, three
+  and qfo; collect graph, audit, scores and units in that order.
+  Keep each local graph.npz with the verified receipt. Run
+  `path_confirm.py R931-DATASET` with the same environment;
+  collect checks and parts. Then `path_effects.run()` computes
+  the aggregate, point guards and paired differences. The paired
+  draws use seeds 61929, 61930 and 61931 respectively for the
+  70 OrthoBench, 18 SwissTrees and 255 Three Kingdoms families.
+  Three Kingdoms assigns each between-family error half to
+  each family, as in R668. No interval is based on resampling
+  individual pairs.
 
 All scheduled steps in this section are single-core. These are
 development comparisons. Never pool their costs with fresh runs

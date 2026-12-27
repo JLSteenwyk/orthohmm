@@ -53,9 +53,7 @@ queue notes are in git history and the dated research log.
    For all four R816 cells in order observed no_medium no_large
    neither collect audit scores units changes overlap. R817
    copy_joint.run (only after complete R816). Preserve driver pins.
-6. R818 through R823 collected. R824-active 111317 passed, inactive
-   111331 pending. Collect R824 audit scores units moves in order
-   active inactive, R825 copy_guide_effects.run.
+6. R818..825 completed. Integrate in portable audit with R817.
 7. R895 fixed. Keep BEST_CONFIG.json and all original code and
    signature inputs in TIE_EXPOSURE.md through R897. R896 p0-p9
    111086..95; R897 111096..105. Collect attempts and then scores
@@ -98,3 +96,6 @@ guide_qfo.py R926-qfo 1p 24 GiB 2h frozen01 after collecting R922.
 Collect audit scores units work qfo then R928 guide_summary.run.
 No change to R138 while any secondary analysis is in progress.
 R929..932 path quartets (PATH_QUARTETS.md) fixed before running. Next available R933.
+R930 111372..4, frozen01 (ob,three,qfo order). Collect graph audit
+scores units. R931 path_confirm.py R931-DATASET frozen01, 1p16GiB
+2h, collect checks and parts. R932 path_effects.run. See protocol.

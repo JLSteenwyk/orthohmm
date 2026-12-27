@@ -874,6 +874,43 @@ for counts at all stages, [R801](R801_effects.tsv) for paired
 effects, [R805](R805_native.tsv) for independent readback and
 [the protocol](COPY_QFO.md). No change to the primary results.
 
+### Was that gain due to the species tree?
+
+The two QfO guides shared 42 of 76 nontrivial rooted clades.
+Supplying the original guide to its own families reproduced the
+original predictions. Swapping guides while holding the families,
+unrooted gene trees and membership constraints fixed **did** change
+predictions. With the medium split active and the original families,
+the swap added 73,819 pairs and removed 89,781. None of the affected
+pairs changed a VGNC or SwissTrees decision. TreeFam-A gained 54
+true and two false calls but lost 91 true and eight false calls.
+
+Average the two orders of changing the families and the guide. The
+contributions below sum to the F1 change (pp) from disabling the
+large split before family recovery was introduced. The family term
+includes the resulting alignments, gene trees, bypass decisions
+and constraints. It does not isolate an alignment effect.
+
+<!-- guide_swap -->
+| Medium split | Endpoint | Families | Guide | Combined |
+| --- | --- | --- | --- | --- |
+| On | VGNC | +6.824 | 0 | +6.824 |
+| On | SwissTrees | +0.072 | 0 | +0.072 |
+| On | TreeFam-A | +7.498 | -0.095 | +7.404 |
+| Off | VGNC | +6.830 | 0 | +6.830 |
+| Off | SwissTrees | +0.072 | 0 | +0.072 |
+| Off | TreeFam-A | +7.314 | -0.092 | +7.222 |
+<!-- /guide_swap -->
+
+Rounding affects sums. The TreeFam-A precision cost also came
+mainly from changing the families (-2.079 pp with the medium split
+active), not the guide (+0.032 pp). The SwissTrees F1 interval was
+0 to +0.239 pp with the medium split active, from 20,000 paired
+draws of 18 families. These swaps explain this intervention only;
+they do not compare inferred trees against a known species history.
+See [protocol](COPY_GUIDES.md), [movements](R824_moves.tsv) and
+[the full contrasts](R825_effects.tsv).
+
 ## Functional annotations
 
 GO, EC and FAS are not orthology F1 scores. These means apply to

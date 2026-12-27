@@ -31,7 +31,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     screen_collisions price_check
     path_balance
     score_balance
-    copy_factorial""".split()
+    copy_factorial
+    copy_joint copy_guide_effects""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -118,7 +119,10 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R892_replay R892_layers R892_jobs R893_blocks R893_stages R893_parity R893_jobs
     R795_plans R795_sizes R797_trees R798_trees R799_trees R800_audit R800_flows R800_scores
     R800_units R801_effects R797_jobs R798_jobs R799_jobs R800_jobs R801_jobs
-    R802_jobs R803_jobs R804_jobs R805_jobs R805_native""".split()
+    R802_jobs R803_jobs R804_jobs R805_jobs R805_native
+    R818_plan R819_guides R820_guides R821_guides R822_guides R823_guides R824_audit R824_scores
+    R824_units R824_moves R825_effects R818_jobs R819_jobs R820_jobs R821_jobs R822_jobs R823_jobs
+    R824_jobs R825_jobs""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
@@ -135,7 +139,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "PRECISION_PRICE.md",
         "SEARCH_PATHS.md",
         "SCORE_STRESS.md",
-        "COPY_QFO.md"]
+        "COPY_QFO.md",
+        "COPY_GUIDES.md"]
 
 
 def paths():

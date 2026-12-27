@@ -13628,3 +13628,20 @@ proteins form a complete clique at *different* attachments of the
 guide path. Prior R235 and R236 treated third-species votes for a
 different set of choices. Keep this independent of the large-copy
 split and the R914/922/926 outcomes. No changes to the frozen option.
+
+R824 and R825: both guide settings complete 111317/111331.
+Exchanging guides with intact medium split changed 163,600 calls
+on the original families without affecting VGNC or SwissTrees
+labels. Average TreeFam-A F1 points +7.49830 due to families and
+-0.09466 due to the guide (+7.40364 combined). No change to the
+native benchmark or any inference setting.
+R930 submitted 111372..4 after 26 tests and preflight on all
+three species trees. 225 GiB free, projected under 2 GiB. R931
+requires completed R930 jobs and collection first.
+
+R825 matched through the portable reader; 19 report table checks,
+83 tests of quartet construction, effect readback, copy-guide and
+report checks, then 43 focused tests including report and guard
+checks passed. R930..932 methodology recorded before the graph jobs
+left the queue. R932 Three Kingdoms uses existing half incidence per
+affected family and seed 61931.
