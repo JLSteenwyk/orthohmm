@@ -13565,3 +13565,13 @@ study R919/R920 motivated by R162, specified in TAXON_INFLUENCE.md
 before two-taxon tests. Fifteen new unit tests passed including
 literal label-deletion checks on all five formulas. R668 native
 predictions only. No inference reruns or tuning on these deletions.
+
+## R823, R919 and R921, 2026-12-27 21:36 UTC
+
+R823 111274 passed. With neither split, changing only the guide added
+50,039 net pairs. R824 inactive 111331 queued after R823 with 227 GiB
+available. R919 111323/4/5 queued, code 7befb877. R921 is a separate
+post-selection experiment (ANCESTRAL_BRIDGES.md, 3e57eb5bc2a621a7f4b59eb49c45f7156e1f974e4fc1bf00d23bb3e0acdb6394).
+Test one primary local-graft criterion on the unchanged species tree;
+no evidence from R814, R824, R910 or R914. Rejection leaves R138
+unchanged. No new inference or deployment branch.
