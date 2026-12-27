@@ -10,7 +10,8 @@ SUBDIR = Path("benchmark_tools/recall_campaign")
 MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tables factorial_summary
     final_scores matched_frontiers matched_overlap panel aggregate_stability portable_audit precision_headroom report
     screen_report sim_compare_report sim_loss_report specimen_links standalone_check
-    stage_ledger tier_report wheel_check stage_costs campaign_drift""".split()
+    stage_ledger tier_report wheel_check stage_costs campaign_drift reserve_panel simulate_check
+    synthetic_pairs""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -26,13 +27,20 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R695_estimates R695_changes R695_deletions R696_inputs R696_products R697_links
     R699_bins R699_proof R700_bins R700_proof R701_evidence R701_conditions
     R710b_bins R710b_proof R178b_stages R222_stages R711_cli R711_timers R711_kernels
-    R711_passes R712_inclusive R712_recovery R712_diagnostics R713_drift""".split()
+    R711_passes R712_inclusive R712_recovery R712_diagnostics R713_drift
+    confirmation_generation confirmation_design R714_cases R715_cases R716b_counts R717_replay""".split()
+SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
+    run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
+    speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
+    results/PUBLICATION_VARIABLE_LENGTH_PROTOCOL_20260916.md""".split()
 DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json"]
 
 
 def paths():
     yield Path("benchmark_tools/results/matched_comparator_panel_final_20261219/benchmark_precision_recall_f1.tsv")
     yield Path("manuscript/orthohmm2_nar_20261220/Table_S4.tsv")
+    for name in SIMULATION:
+        yield Path("benchmark_tools")/name
     for k in DOCS:
         yield SUBDIR/k
     for name in MODULES:
@@ -47,7 +55,7 @@ def files():
         raise ValueError("Duplicate payload")
     for p in sorted(names):
         file = ROOT/p
-        if not file.is_file() or file.resolve()!=file or file.suffix not in (".py",".tsv",".json"):
+        if not file.is_file() or file.resolve()!=file or file.suffix not in (".py",".tsv",".json",".md"):
             raise ValueError(("Need regular text file",p))
         data = file.read_bytes()
         if any(mark in data for mark in (b"\0",b"/mnt/",b"/home/",b"/tmp/")):

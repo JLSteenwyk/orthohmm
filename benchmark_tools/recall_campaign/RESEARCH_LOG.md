@@ -11206,3 +11206,47 @@ name only after checking its digest and size. Never mask any
 biological field, list order, sequence, label or digest. Fresh raw
 artifact budget <1 GiB on 324 GiB free. Separate readback requires
 no original input labels beyond generated truth. No new timing claims.
+
+### 07:12 UTC. R714..718b tests of independent reproduction
+
+R714 simulation_targets.run() verified R147/148 checkouts, original
+digests, case roster and raw file inventories before replacing only
+the verified family-length file location in the 50 direct documents
+(no such field in the 30 derivatives). R715a export SHA-256
+29c7fc3728a0c2feccc8cb4d4da351c8c2e3c8ec71947e909bd8014406e845fa
+passed in isolation. From that extraction ran simulate_check.py
+per AUDIT.md on Slurm (2 cores, 4 GiB per phase, pinned Zombi
+checkout and zombi_env_v1 Python, no PYTHONPATH or access via
+OH_ARCHIVE). 110170 and 110171 used new paths under results/R715-
+{final,additional_large} and reproduced **all** 666 FASTA files
+and 80 canonical truth documents: 66,496 gene records, 284,492
+positives counted across conditions, NOT independent observations.
+
+R716 (110193) first joint-spectrum check stopped: a sparse Counter
+did not equal a dict including explicit zeros. Verified its three
+nonzero entries (1777, 8, 61) against R653. R716b (110197)
+regenerated_readback.py R716b-all now checks each of 15 keys and
+rejects unexpected keys. Separate parsers read the original 480
+inferences, using the new labels and FASTA only. Both OF native
+directions must agree; Phy is never replaced with a group projection.
+All 160 joint error spectra and all 480 scores and structural measures
+verified. R716b_counts records portable pair-set digests. The two
+orthology modes, three arms and repeated conditions are paired,
+not 480 independent datasets.
+
+R717 synthetic_smoke.py R717-all (110195) exercised the installed
+R657b native R540 wheel on the regenerated divergent_turnover_73261205
+case, chosen as a combined-stress case outside R658, neither new
+seeds nor a new sample for estimating accuracy. Four CPU cores,
+new directories per mode. Byte identity with R150 on hit fingerprints,
+edges, groups, and where applicable, candidate files, alignments,
+raw trees, rooted species tree, pair and reconciliation products.
+TP/FP/FN 1391/146/1591 Seq, 1527/0/1455 Phy. R718 first export
+failed a tuple vs string key comparison in the new evidence link,
+before the product check. R718b with corrected keys passes 155-file
+archive audit SHA-256
+804c3d8f595df085ba373dd22e246deaa81cd16919ee37f68cf2a2e3e5981e4b.
+Both independent output checks using the extracted synthetic_pairs.py
+and absent archive passed. No claim of speed from these checks.
+1090 full campaign tests passed (suite started before the last new
+link test); 9 focused including the extra link test passed.

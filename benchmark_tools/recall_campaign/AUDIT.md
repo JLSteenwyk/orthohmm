@@ -67,3 +67,66 @@ reproduce weighted, smoothed or macro-averaged benchmark scores.
 Precision did not decrease on the five development endpoints but
 declined in some transfer and stress tests. Neither a generalized
 noninferiority claim nor a change of defaults follows.
+
+## Optional: regenerate 80 synthetic test cases
+
+This is separate from the compact audit. Start in the extracted
+directory with a fresh, whitespace-free output location. Use a
+dedicated CPython 3.10.13 environment for generation. The source
+revision, simulator inputs and package versions are recorded by
+the generator. The six simulator dependencies below are the
+ones recorded in the original manifests.
+
+```sh
+git clone https://github.com/AADavin/Zombi.git Zombi_publication_candidate
+git -C Zombi_publication_candidate switch --detach 8db13ee4ba007f46c17f38586d31e5aa617c1647
+python -m pip install Pyvolve==1.1.0 biopython==1.86 ete3==3.1.3 networkx==2.8.8 numpy==2.2.6 scipy==1.15.3
+TOOLS=benchmark_tools/recall_campaign
+export PYTHONHASHSEED=0 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -B "$TOOLS/simulate_check.py" final replay70 --generate Zombi_publication_candidate --workers 2
+python -B "$TOOLS/simulate_check.py" additional_large replay10 --generate Zombi_publication_candidate --workers 2
+```
+
+The generator refuses to overwrite a panel. Omit `--generate` and its
+argument to check an existing one **at its generation location**.
+Compare every FASTA byte and the full canonical JSON labels against
+R714. For direct histories, verify the family-length file against
+its size and digest, then express only its absolute location as a
+relative filename before hashing. The original path-dependent hashes
+remain in confirmation_design. The recipe materializes a common
+template but launches only the listed 40 + 10 runs. The 30 derived
+conditions share parent histories; these are not 80 independent
+evolutionary replicates.
+
+Example: after generation, switch to the frozen application environment
+(R138, Python 3.10.13, MAFFT 7.525, FastTree 2.2.0 double precision; see
+the research branch's REPRODUCE.md for dependencies). From the same
+working directory, with four cores and unused output paths:
+
+```sh
+TOOLS=benchmark_tools/recall_campaign
+export OMP_NUM_THREADS=4 NUMBA_NUM_THREADS=4 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+mkdir replayPhy
+python -m orthohmm replay70/prepared/divergent_turnover_73261205/input -o replayPhy -c 4 \
+  --threads_per_worker 4 --accuracy_profile high_sensitivity --clustering leiden \
+  --cpm_resolution 0.1 --search_result_order canonical --stop infer --phylogeny reconcile \
+  --species_tree_mode infer --aligner mafft --tree_builder FastTree \
+  --phylogeny_candidates satellite_v2 --phylogeny_root_rule species_overlap \
+  --phylogeny_pair_rule positive_paralogy --species_tree_rooting min_variance \
+  --family_recovery --metrics_json replayPhy_metrics.json
+python -B "$TOOLS/synthetic_pairs.py" final replay70 73261205 divergent_turnover recovery phy replayPhy
+```
+
+The Phy target is 1,527 TP, 0 FP, 1,455 FN. For Seq omit the options
+from `--phylogeny` through `--species_tree_rooting min_variance`
+but retain `--family_recovery`, change output paths and use `seq`
+for the check. The Seq target is 1,391 TP, 146 FP, 1,591 FN.
+These checks use the regenerated labels and species assignments;
+they also compare the SHA-256 of the sorted set of unordered
+cross-species gene pairs with R716b. Seq projects all cross-species
+pairs in an orthogroup. Phy uses native pairs, not group closure.
+Use arm `original` for e5c44d89 without recovery or `orthofinder`
+for OrthoFinder 3.1.5 (supply the directory containing Results_*).
+A different predicted pair set is reported, not silently discarded.
+R717 separately replays both modes of this case using the R540
+wheel; R716b re-scores stored outputs, not 480 fresh runs.

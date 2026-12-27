@@ -157,3 +157,18 @@ of all 24 OrthoBench runs in blocks B and C matched the reference
 products (R698, including 400,184 scientific files and the separate
 recovery evidence where applicable). Only the nested timing panel
 has matched, randomized or balanced comparisons at 32 cores.
+
+## 3. Regenerate and score synthetic tests
+
+Follow the **Optional: regenerate 80 synthetic test cases** instructions
+in [AUDIT.md](AUDIT.md) from a clean export, or from the top of this
+research checkout. The six dependencies listed there refer only to
+the simulator. Use the distinct application environment in section 2
+for inference. The generation path must not contain whitespace.
+R714 checks raw R147/R148 receipts before making location-independent
+targets. R715 regenerates only the two evaluated post-lock panels
+from the exported recipe. R716b uses a separate text parser on 320
+OrthoHMM2 and 160 OrthoFinder3 predictions with the regenerated labels.
+R717 independently invokes the R540 CLI twice on one regenerated case.
+The portable checker validates the recorded links; running it alone
+neither regenerates data nor executes any methods.

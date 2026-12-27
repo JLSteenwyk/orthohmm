@@ -179,6 +179,41 @@ def timings():
     require(not (detail or aggregate or archived or historical),"Unexpected timings")
 
 
+def simulations():
+    keys = ("seed", "condition")
+    old = keyed(rows(HERE/"R714_cases.tsv"), *keys)
+    new = keyed(rows(HERE/"R715_cases.tsv"), *keys)
+    design = keyed(rows(HERE/"confirmation_design.tsv"), *keys)
+    require(len(old)==80 and old.keys()==new.keys()==design.keys(), "Incomplete histories")
+    for k, r in old.items():
+        require(dict(r, dataset=r["phase"])==new[k], "Changed simulation")
+        require(all(design[k][c]==r[c] for c in design[k] if c not in ("truth","run")),
+                "Changed source inventory")
+    runs = {label:keyed(rows(HERE/(label+"_scores.tsv")), *keys, "mode")
+            for label in ("R149","R150","R151","R152","R653")}
+    paired = keyed(rows(HERE/"R716b_counts.tsv"), *keys, "mode", "arm")
+    require(len(paired)==480, "Missing readbacks")
+    for (s,c,m,a), r in paired.items():
+        ref = old[s,c]
+        labels = ("R149","R150") if ref["phase"]=="final" else ("R151","R152")
+        label = dict(original=labels[0],recovery=labels[1],orthofinder="R653")[a]
+        prior = runs[label][s,c,m]
+        require(r["phase"]==ref["phase"] and int(r["tp"])+int(r["fn"])==int(ref["positive_pairs"]),
+                "Wrong simulation positives")
+        for metric in ("tp","fp","fn","precision","recall","f1","groups","singletons","fragmented",
+                       "merged","predicted_pairs","coverage"):
+            require(same(r[metric],float(prior[metric])), ("Different simulation score", metric))
+        if label=="R653":
+            require(prior["calls"]==r["calls"],"Different comparator calls")
+    replay = keyed(rows(HERE/"R717_replay.tsv"), "mode")
+    require(set(replay)=={("seq",),("phy",)},"Missing installed arm")
+    for (m,),r in replay.items():
+        key = ("73261205","divergent_turnover")
+        require(r["case"]=="divergent_turnover_73261205" and r["inputs"]==old[key]["input_digest"]
+                and r["calls"]==paired[key+(m,"recovery")]["calls"]
+                and r["output"]==runs["R150"][key+(m,)]["output_sha256"],"Different wheel run")
+
+
 def run():
     final_scores.run()
     for module,targets in (
@@ -200,6 +235,8 @@ def run():
         print("Verified",", ".join(targets))
     transfer()
     timings()
+    simulations()
+    print("Verified 80 regenerated case receipts and 480 readbacks against the recorded scores.")
     require(wheel_check.run()==24,"Missing wheel runs")
     print("Verified YGOB and synteny point estimates, 72 timings in two panels and 24 wheel receipts.")
 
