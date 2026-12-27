@@ -13477,3 +13477,22 @@ positives, VGNC exclusions, macro smoothing, ties, duplicate
 functions and tampered summary rejection. 23 tests passed:
 test_split_limit.py, test_split_support.py, test_copy_responses.py,
 test_copy_joint.py. Require complete R817 before the real read.
+
+## R913. Precommitment to family-level exchange
+
+2026-12-27 20:57 UTC. R813 active; R814 and R815 not submitted.
+R800 showed higher raw recovery potential across the large split in
+the unmodified control, but with extra errors. A new whole-component
+strategy tests whether the downstream products can be combined while
+protecting old calls and all existing groups. Require vacant species
+slots in the original pair calls for all additions. The two fixed
+alternative guards expose the cost of this assumption. This is not
+selecting one of the overlap policies in R909. Stress histories and
+QfO are exposed. Do not treat them as confirmation. R138 and R540
+remain locked. No changes to the agreement protocol.
+
+No change to the deployment profile lookup: R865 measured 0.21%
+of Phy CPU and 0.66% of Seq CPU in the QfO controls for the entire
+batch-profile setup. R893 does not establish a causal effect on
+repeatability. Retain the comparison scripts and scientific caveat
+instead of changing deployed numerics for an unverified benefit.
