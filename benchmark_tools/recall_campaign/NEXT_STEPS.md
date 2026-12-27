@@ -108,3 +108,7 @@ queue notes are in git history and the dated research log.
     scalar; R810 parity blocks on qfo. Keep scripts unchanged while
     active. These are checks, not evidence of R541C timings or
     resolution of prior failures. See log.
+
+13. R811 locked. Read COPY_RECOVERY.md. Implement R812 (observed)
+    with R138 and ensure full R139 match first. R813..815 require
+    matched R797..799 parents. See R811_plan. Not a new method.

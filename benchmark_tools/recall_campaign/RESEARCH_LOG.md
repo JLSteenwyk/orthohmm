@@ -12526,3 +12526,22 @@ backend equivalence until both complete and the readback passes.
     python other_reports.py R809 blocks checks choices --datasets native scalar
     python secondary_parity.py R810-qfo
     python other_reports.py R810 parity blocks --datasets qfo
+
+### 13:22 UTC. R811 recovery interaction plan
+
+Three post hoc R793 histories have complete readbacks. It is
+possible here for altered copy splitting to improve downstream
+recall with little cost to precision but earlier eligibility counts
+alone did not show this. R797 on QfO is still computing gene
+trees. Lock COPY_RECOVERY.md before outcome readback. R811
+validates four inputs against R795, R789 and R139/R144 before
+direct matched recovery; 5 checks passed. No tuning or extrapolation
+from the artificial sampling design. Estimate disk from R661;
+4 new runs cost up to ~20 GiB, each planned at 4p32GiB <=3h.
+Use R812 for positive control and only proceed on success. Defer
+the altered cases until there is a complete R796 response; no
+simultaneous intervention inference.
+
+    python copy_design.py
+
+Protocol 3a35c644dd0f16d2aade11ae1794ed3a302e16433736bc1781e8f58242e90e1e.
