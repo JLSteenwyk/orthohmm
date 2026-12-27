@@ -13223,3 +13223,18 @@ is diagnostic only. R895a/b are excluded deployment preflights.
 A four-leaf tree with three duplications, zero losses for every
 root, and reversed names verifies that the split can change with
 constant minimum duplication/loss score.
+
+## Main manuscript plates after independent validation
+
+Prepared source masters in manuscript/orthohmm2_recovery only after
+R492/R493, R716b, R732 and R827. R138 stays fixed. Independent PDF
+readback verified the ten rows, 57 points including the seven-point
+VGNC enlargement, and 54 paired changes, with 90 displayed example
+pairs (two views of 45). All four Iris screens had no flagged fixes.
+Numerical inputs, not raster snapshots, are the versioned evidence.
+No inference or manuscript result uses the R895 tie probes.
+
+R896 and R897 were queued as ten separate parts in order,
+111086..111095 and 111096..111105 respectively. Preserve all pinned
+dependencies through collection. R892 and both large QfO jobs
+remain in progress. No template or live document was overwritten.

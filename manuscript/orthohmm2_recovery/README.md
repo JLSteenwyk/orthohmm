@@ -1,0 +1,69 @@
+# OrthoHMM2: HMM-centered orthology inference
+
+This publication workspace accompanies the [recall study](../../benchmark_tools/recall_campaign/REPORT.md).
+It never updates the previous release's inputs, figures or manuscript in place.
+Only the frozen, independently checked R138 runs enter the primary recovery panel.
+The two HMM rows compare the same canonical settings with and without the
+optional pass. The other eight configurations are unchanged. The external
+tests check transfer; they do not add votes to the five-benchmark mean.
+
+## Figure build
+
+Use this directory as the working directory, a writable output directory
+outside the repository, and locally licensed Arial regular, italic and bold.
+The figure environment used Python 3.10.13, NumPy 2.2.6, SciPy 1.15.3,
+Matplotlib 3.10.8 and pypubfigs 1.1.3. The shared palette and reviewed
+challenge schematic come from the December figure scripts in this repository.
+
+```sh
+export OUT=/absolute/path/to/a/new/output
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg PYTHONDONTWRITEBYTECODE=1
+python workflow.py "$OUT"
+python aggregate.py "$OUT" --proofs
+python frontiers.py "$OUT" --proofs
+python transfer.py "$OUT" --proofs
+python legend.py "$OUT"
+uv run --isolated --no-project --python 3.12 --with pymupdf==1.27.2.3 python -B evidence.py "$OUT"
+```
+
+The named masters are vector PDFs at 500 pt (176.39 mm) width, path and
+editable SVGs, and 600 dpi PNGs. Lettered or suffixed layout trials made with
+`--proofs` are not additional results. The separate readback uses no plotting
+module. It opens the PDF paths and text and reconciles placements with the
+independent R827 archive read, paired interval tables and simulated counts.
+It writes machine-readable receipts with source and final PDF hashes.
+
+## Editorial checks
+
+Use [Iris](https://github.com/JLSteenwyk/iris) at
+`06a7b6da31a7da40974871f6b6a1f0f5c1f01048`. Run this from the output
+directory with IRIS pointing to its skills/iris directory (substitute 1 AB,
+2 ABCD, 3 ABCDEFG, 4 ABCD). The general profile is a screen, not a claim
+of acceptance by the journal.
+
+```sh
+n=3
+panels=ABCDEFG
+uv run --isolated --no-project --python 3.12 --with pymupdf==1.27.2.3 --with numpy==2.2.6 --with colorspacious==1.1.2 python -B "$IRIS/scripts/preflight.py" "Figure_$n.pdf" --journal general --at-width-mm 176.388889 --vision --panels "$panels" --caption "evidence/Figure_$n.caption.txt" --alt "evidence/Figure_$n.alt.txt" --out "iris/$n"
+```
+
+Panel design and validation:
+
+- Figure 1 retains the three reviewed challenges and the two inference
+  paths. The lower example in B is schematic, not an empirical gene tree.
+- Figure 2 aligns the mean and rank rows, then shows alternative weightings
+  and paired controls. Separating the two rankings obscured rank reversals.
+  Neither the number of benchmarks nor the number of genes is a sample size
+  for a population-level confidence interval.
+- Figure 3 puts the row key above six plots, with a separate high-precision
+  VGNC detail. Row numbers, rings and the extra BUSCO values identify
+  coincident points without relying on color. The frontier is recomputed
+  on the full benchmark, never the cropped window.
+- Figure 4 pairs the two modes on each row. Separate mode blocks obscured
+  small losses, while a shared horizontal scale compressed precision.
+  Numeric labels preserve small effects. The 45 pairs in each triangle are
+  unordered membership pairs, not 45 observations for uncertainty analysis.
+
+Inspect the color, grayscale and color-vision proofs at final size. Do not
+use a simplified schematic to claim that a family join inferred a new
+speciation or that an increase in F1 implies an increase in precision.

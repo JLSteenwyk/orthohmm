@@ -84,3 +84,12 @@ R891 preregistered; use lookup_challenge.py R892-qfo. Then R893. No stock or R13
 R892 111052 at 17:36 UTC; R893 after complete trace. R894 isolated passed.
 R895: no tuning or mixing feasibility and challenge cells. Keep BEST_CONFIG.json R781 and R782 dependencies unchanged through R897.
 R895a 111066; R895b 111071. R896..8 after pilot. Signature 9d915d9856154e91f0391662c9f8ab7ef6638032c46ef6b82fcad4edf7da7984. No edits to R781-3 code, tie_runs/tie_worker/TIE_EXPOSURE, BEST_CONFIG, profile_cli until collected.
+
+R895 pilot passed, excluded from R896. R896 111086..095 and
+R897 111096..105 in part order. Two interleaved p0,p2,... and p1,p3,...
+chains. Collect attempts R896; scores, artifacts, distances R897.
+R898 via tie_effects.run. Keep pins until complete. R893 reader
+available after R892_jobs; if failed use limited scopes only.
+R138 biology is independently verified. Prepare figures in
+manuscript/orthohmm2_recovery, no change to prior inputs or live
+text until final checks. Next available experiment ID R899.
