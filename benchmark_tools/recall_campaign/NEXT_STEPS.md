@@ -173,3 +173,8 @@ R840 direct-only limits; never compare these to a fitted model
 as predictions. Include R840 in next portable packet.
 R841 protocol: direct HMM score ordering, before R842..844.
 Keep this diagnostic separate from predictive trials.
+
+R841-844 passed; see DIRECT_LIMITS.md. R812 110774 and
+R816 observed 110846 verified; wait for R799 before R813..15
+and guide controls. R705 final comparator running. R541D active.
+Current science remains R138. Next ID R845.

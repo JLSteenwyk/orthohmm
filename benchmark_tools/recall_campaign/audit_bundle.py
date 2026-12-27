@@ -17,7 +17,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     expansion_intervals expansion_marker_support guide_balance functional_channels support_balance
     raw_score direct_groups direct_qfo raw_compare
     second_balance
-    second_limits""".split()
+    second_limits
+    direct_bound""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -59,14 +60,16 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R826_sources R827_scores R827_jobs R828_labels R829_check
     R327_identity R810_parity R832_design R832_targets R833_positives R833_errors R834b_scope
     R834b_channels R834b_room
-    R838_margins R839_units R840_limits R840_summary""".split()
+    R838_margins R839_units R840_limits R840_summary
+    R842_inventory R843_choice R843_units R844_summary""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
     results/PUBLICATION_VARIABLE_LENGTH_PROTOCOL_20260916.md""".split()
 DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","REPRODUCE.md","AUDIT.md",
         "BROAD_PROTOCOL.md",
-        "RAW_CHECK.md"]
+        "RAW_CHECK.md",
+        "DIRECT_LIMITS.md"]
 
 
 def paths():

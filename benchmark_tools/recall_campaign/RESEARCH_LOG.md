@@ -12826,3 +12826,39 @@ release_check.verify_run using R540 and R222 verified all eight
 files and nine stage records vs R144. This does not resolve the
 other two attempts or constitute a timing replicate. 109283
 is the separate 32-CPU fresh QfO phylogenetic CLI.
+
+### R841-844. Direct-contact discrimination (15:04 UTC Dec 27)
+
+Protocol 283bfdd0 after R840. Evidence from both significant-hit passes,
+no label-based tie breaking, Phy only. Keep the entire reference for
+denominators and prior calls. For membership methods count incidences
+without completing a partition; for VGNC count negatives only where
+both symbols occur in both species. SwissTrees includes all 18 units;
+TreeFam-A remains pooled. Inputs verified via R003, R053, R832, R222,
+R492, R668, R678, R834b and R839. release01, 1 CPU 12 GiB, then compact
+readback locally:
+
+    python direct_contacts.py R842-STUDY
+    python other_reports.py R842 inventory
+    python direct_prefix.py R843-all
+    python other_reports.py R843 choice units --datasets all
+    python direct_bound.py
+
+R842a-b (110834-35): wrong run identifier for group benchmarks, because
+R668 links each physical Phy run by its pair file, not partition. QfO
+R842c 110836 valid. Draft SHA256 bfad038ed83f63ecceb09c279734e347a3f892700fe6cbb5ee15f4aa5cfc1690.
+R842d-f 110837..39 shadowed bind, no usable results (draft SHA256
+eaaac138c2a9321b75a83d5ff54c939923208d93d689ef845868bfcb2027ba0b).
+Test reproduced, fixed. R842 110842..44 verify both products against
+R492 and recheck R668 identity with pairs; R842c archived separately,
+all four QfO data files identical after rerun. R843 110847: threshold
+vectors and every prefix retained locally, 250785 thresholds including
+the no-op for the shared, whole absolute_any test. Only two retain
+recovery precision on every endpoint. Rechecked 200 reported rows
+from compact counts. R844 44 summaries. See REPORT.md. 19 tests passed.
+No effect on promotion. Scripts read score labels only for diagnosis.
+
+R812 110774 passed strict R139 identity using R661 unrooted trees,
+including species guide, raw inputs, final native products and counts.
+R816 observed 110846 reproduced the original factorial (36 effect
+summaries checked against R530 and R800). Joint cases after R799.

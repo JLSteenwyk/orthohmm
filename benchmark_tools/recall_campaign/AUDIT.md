@@ -97,6 +97,15 @@ Look in `benchmark_tools/recall_campaign/`:
   R304 simulated truncation contrasts and R310 leader opportunity
   calculations. R310 unrecovered includes all remaining FN, not
   just eligible ones.
+- **Can another target or cutoff suffice?** R834b tallies misses by
+  available search direction. R839-R840 retain only certified
+  assignment counts, not individual search slots. R842-R844 check
+  the score limits under DIRECT_LIMITS.md. The portable reader
+  recomputes all selected score prefixes from the per-unit additions
+  and verifies the precision constraints; it does not rerun the
+  maximum matching or prove prefix optimality without the full
+  evidence. See second_slots.py, direct_contacts.py and direct_prefix.py
+  in the research branch for the original algorithms.
 - **Which alternatives?** R645 lists the source screens and
   objective envelopes; R646 distinguishes post-selection exploratory
   projections from a production choice. The source screens in the

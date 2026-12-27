@@ -544,6 +544,31 @@ displacing existing calls and ignore indirect effects and group
 consistency. They bound direct additions under those assumptions,
 not the effect of reclustering or phylogenetic inference.
 
+That 87.27% scenario assumes that true pairs can be distinguished
+perfectly. For VGNC, direct HMM hits support 1,451 uncalled
+positives but also **155,598 uncalled eligible negatives**. On
+TreeFam-A those counts are 7,841 and 8,791. A strong match need
+not indicate orthology.
+
+[R841](DIRECT_LIMITS.md) tested how far existing scores alone
+could go. Rank uncalled direct hits by the higher normalized
+directional score or by the lower score when both directions are
+present. Repeat both rankings relative to the query's best match in
+the target species. Include every tied score together. For each
+rule, keep prior calls fixed and evaluate every possible cutoff.
+These are pair additions, not necessarily valid group partitions.
+
+- With one rule and cutoff shared across all five endpoints and
+  no loss of recovery precision on any, the best result added one
+  VGNC true positive. The mean F1 gain was **0.00045 pp**.
+- Optimistically allowing each endpoint its own ranking and
+  cutoff, mean F1 reached 82.56% with precision protected or
+  84.75% without that constraint. This is an in-sample limit on
+  these four score orders, not on methods using more evidence.
+  [R842](R842_inventory.tsv) records the eligible uncalled counts,
+  [R843](R843_choice.tsv) the prefix counts and [R844](R844_summary.tsv)
+  the re-scored limits. No cutoff was adopted.
+
 ## Independent tests and stress tests
 
 The first seven conditions used ten post-lock Zombi seeds and the

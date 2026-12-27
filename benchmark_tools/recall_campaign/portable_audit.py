@@ -48,6 +48,7 @@ import guide_balance
 import raw_compare
 import second_balance
 import second_limits
+import direct_bound
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -384,6 +385,7 @@ def run():
         (raw_compare,("R829_check",)),
         (second_balance,("R834b_channels","R834b_room",)),
         (second_limits,("R840_limits","R840_summary",)),
+        (direct_bound,("R844_summary",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))
