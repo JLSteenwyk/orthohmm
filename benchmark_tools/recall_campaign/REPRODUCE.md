@@ -413,7 +413,13 @@ Storage: R815-qfo is an untimed component intervention. Its new
 output directory was linked into REC/results from a second private
 local filesystem. For archival export preserve its contents, not
 just the symlink. A new run can use a normal fresh output directory.
-Neither the frozen inputs nor any production timing moved.
+The two failed Seq attempts (109282/110010) each also have an
+archived copy of orthohmm_edges.txt on that private filesystem,
+linked at its original working-results location. Include those two
+files by value as well. Both must match the network SHA-256 in
+R708_checks and R767_checks (1,721,883,218 bytes each); both also
+matched the successful copy in R541C. Neither frozen inputs nor
+any successfully timed outputs moved.
 
 ## 9. Distinguish fixed-output sensitivity from new methods
 
@@ -462,6 +468,13 @@ Neither the frozen inputs nor any production timing moved.
   `phase_effects.run()` to reproduce the point criteria, 20,000
   paired family draws (61933..5, same order as R932) and optimistic
   bounds. The bounds can be infeasible as actual assignments.
+
+- `DONOR_PRUNING.md`: `donor_trial.py R938-qfo` on R812 and R822
+  under R138, collect audit, rounds, scores and units. Leave the
+  local sets.npz in place. Run `donor_check.py R939-qfo` in the same
+  environment and collect checks. Use `donor_effects.run()` for
+  effects, fixed guards and paired family intervals (seed 61937).
+  Only the primary rule is eligible for further study.
 
 All scheduled steps in this section are single-core. These are
 development comparisons. Never pool their costs with fresh runs

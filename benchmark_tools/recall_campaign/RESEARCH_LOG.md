@@ -13693,3 +13693,25 @@ DONOR_PRUNING.md SHA-256 6f000d65c9b9700aae19c07b532648580c94e2f70ede52f47a6f07b
 before computing eligibility. Do not conflate an event projection
 with a tree, a pair, an independent label or a positive. No change
 to timing runs or R138.
+
+2026-12-27 22:58 UTC. Storage preservation. Share of 28 TiB
+project disk still free fell to 221.3 GiB (220 GiB floor). Archived
+only the two duplicate orthohmm_edges.txt files under production/
+failed_{109282,110010}_R541C-qfo-seq/out/orthohmm_working_res,
+one independent full copy each, on the second private local NVMe
+alongside R815. Neither failed attempt's logs, predictions, primary
+checkpoint, nor the successful R541C were changed. Original graph
+paths work by symlink. Each 1,721,883,218 bytes: SHA-256
+47672fa592a844df91d4845f3e90a77a75bd7324b29a7e4ea5343acbcbb63e3f
+matched before and after, both R708 and R767, the active-volume
+successful R541C, and cmp before each relink. 224.45 GiB project
+and 620.46 GiB second volume free afterward. Carry the actual
+contents of those links in an archive.
+
+R938..940. Frozen guide verified before submitting 111417. Pruning
+checked on every graph of five different taxa and the corresponding
+two-doublet case, with explicit path enumeration and all 120 permutations
+of a five-protein product. The second reader uses the complementary
+graph test and direct traversal of three-tip neighborhoods. 77
+focused tests including guards, topology and existing report cards.
+Waiting on the same shared host, no use of exclusive resources.
