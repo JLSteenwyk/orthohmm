@@ -109,3 +109,5 @@ R902 corrects the R719 YGOB Phy label; use for publication. Next ID R903.
 R903 registered fixed-graph readback of the original DIAMOND comparison. R904 search_paths.py R904-history; collect paths, counts, stages and grid. R905 follows. Next R906.
 R906 explanatory price calculation, R907..8 after. Next R909.
 R907/R908 verified all registered empirical trade-offs. R803 official scores passed: no_large improves VGNC recall but costs precision there and on TreeFam-A. R799 active; no selection from diagnostics.
+
+R799-R801 and R904-R905 readbacks verified. R813 111270 then R814 and R815 after space checks, R816 on each. Guide swaps R820..R823 111271..74. R804 111163 then R805. Next available R909.

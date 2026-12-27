@@ -28,7 +28,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     representations representation_summary representation_audit
     stock_summary
     transfer_products
-    screen_collisions price_check""".split()
+    screen_collisions price_check
+    path_balance""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -109,7 +110,8 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R534_scores R546_scores R554_scores R559_scores R566_scores R569_scores R573_scores R574_scores
     R577_scores R578_scores R585_scores R586_scores R593_scores R599a_scores R599b_scores R601_scores
     R602_scores R609_scores R617_scores R619_scores R620_scores R629_scores R631_scores R637_scores
-    R642_scores R907_frontiers R907_summary R907_omissions R907_leaders R908_checks""".split()
+    R642_scores R907_frontiers R907_summary R907_omissions R907_leaders R908_checks
+    R904_counts R904_paths R904_stages R904_grid R905_effects R905_contributions""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
@@ -123,7 +125,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "PRODUCT_PATHS.md",
         "REPRESENTATION_PROTOCOL.md",
         "LOOKUP_CHALLENGE.md",
-        "PRECISION_PRICE.md"]
+        "PRECISION_PRICE.md",
+        "SEARCH_PATHS.md"]
 
 
 def paths():

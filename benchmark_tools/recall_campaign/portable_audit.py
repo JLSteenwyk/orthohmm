@@ -70,6 +70,7 @@ import representation_audit
 import stock_summary
 import transfer_products
 import price_check
+import path_balance
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -428,6 +429,7 @@ def run():
         (stock_summary,("R744_exclusions","R744_inventory","R744_observations",)),
         (transfer_products,("R902_contrasts",)),
         (price_check,("R908_checks",)),
+        (path_balance,("R905_effects","R905_contributions",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

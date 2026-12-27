@@ -13372,3 +13372,25 @@ SwissTrees P .954764 R .737323, TreeFam-A P .938862 R .545194).
 Retain the other policies for R805 and guide controls. R799 111161
 and R892 111052 active. R900 ob 111204 success, 111230/111231 and
 R904 111225 queued. R541D 96% primary search; floor held (255 GiB).
+
+## R904-R905. Earlier search comparison and QfO R799-R801
+
+2026-12-27 20:22 UTC. R904-history 111225 verified all 70 search
+cases in both arms and 560 downstream graph counts. Collected paths,
+counts, stages and grid with other_reports.collect. R905 path_prior.run
+checked paired contributions against both the new table and the original
+archive (20,000 PCG64 draws, all eight adjusted F1 contrasts). Replaying
+path_balance with the final table writer replaced exactly recovered
+R905. At the reporting threshold +3.06 of +3.09 pp in orthology F1 came
+from pairs for which paths of hit-supported edges in one graph required a
+search-specific hit. Of the 4,282 HMM-only true calls, 2,571 lacked direct
+support in either search. No selection, new labels or threshold changes.
+
+R799 111161 complete with 258 new trees and 23,602 reused. R800-neither
+111162 passed. Collected all four, copy_factorial.run R801 verified:
+neither vs observed TreeFam-A +9.53 pp R, -1.89 pp P, before recovery.
+No recommendation to change defaults. R803 passed; wait for R804 and
+then R805. R813 111270, R820-823 111271-274 queued after success and
+249 GiB free. 34 tests passed: path_balance, search_paths, audit_bundle,
+portable_audit, copy_factorial, report_cards. No end-to-end timing
+estimates from any of these runs.

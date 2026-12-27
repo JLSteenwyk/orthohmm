@@ -19,8 +19,11 @@ A later build is not substituted for the build that produced the results.
 - **Control (R002).** Application `e5c44d89`, built-in high-sensitivity
   search, canonical result order, Leiden CPM resolution 0.1. Phy adds
   provisional candidate expansion, MAFFT, FastTree, inferred species
-  tree, species-overlap rooting and the positive-paralogy rule. The
-  unmodified CLI defaults are not this experimental control.
+  tree with minimum-variance rooting and gene trees rooted by minimizing
+  duplications then losses. Species overlap determines which duplications
+  split groups at the species-tree root. Pair calls use the
+  positive-paralogy rule. The unmodified CLI defaults are not this
+  experimental control.
 - **Recovery (R138).** Same settings plus `--family_recovery`, application
   `967f2b39`, protocol `31c3aa12`. R134-supported was selected before
   R137; R108 is development data. R135 is the research projection.
@@ -97,6 +100,35 @@ the latest available evidence, not a proof of causation.
   associated with failures; the annotations do not establish
   particular evolutionary events. See [R162](R162_strata.tsv)
   and [R644c](R644c_traits.tsv).
+
+### Similar homology recall need not give the same orthologs
+
+This earlier experiment predates family recovery. It is not an
+independent test of that option. [R904](R904_grid.tsv) reproduced
+the 15-cutoff calibration (35 cases) and the comparison of the
+single-sequence HMM search with DIAMOND at E <= 1e-40 (35 other
+cases). Directed, family-mean homology recall was 76.80% versus
+77.09%. The same clustering procedure without profile refinement
+or phylogeny gave ortholog-pair precision 90.71% versus 91.10%,
+recall 83.41% versus 79.98% and F1 83.61% versus 80.52%.
+The paired F1 difference was +3.09 pp (95% interval +1.68 to
++4.53 adjusted for eight contrasts; only five seed blocks).
+The two high-divergence conditions gave +9.62 and +10.68 pp;
+uneven sampling gave -0.10 pp. [R905](R905_effects.tsv) includes
+all seeds, conditions, signs and marginal intervals.
+
+Of 4,282 true pairs predicted only after clustering HMM hits, 2,571
+had no direct match in either search. Of 799 true pairs specific
+to the DIAMOND result, 293 had no direct match. In the graphs of
+pre-refinement edges supported by hits, 4,102 and 753, respectively,
+could only be linked using at least one search-specific hit.
+These cases and their corresponding false positives (413 and 20)
+accounted for +3.06 pp of the +3.09 pp gap. This is a symmetric
+[partition of the differences](R905_contributions.tsv) within
+datasets, not an estimate obtained by removing hits, a test of
+score weights, or evidence for profiles built from multiple
+sequences. See the [definitions](SEARCH_PATHS.md), [call counts](R904_counts.tsv),
+[path table](R904_paths.tsv) and [graph stages](R904_stages.tsv).
 
 ### Why length matters
 
