@@ -10288,3 +10288,98 @@ R646 observed_limits on R645; R647 update status audit through
 109450. Assess exclusions, paired estimates and generalization
 risks; prepare reproducibility and reporting. R541C in progress;
 use deployment_report after R542 and R615 not other_reports.
+
+### 03:21 UTC. Cross-campaign records
+
+Research SHA 2283c0be. 147 screens / 11940 method-arm entries
+(R645); R646 covers 8554 Phy, 1969 Seq complete development
+comparisons, plus 1417 conditional projections (QfO calls only).
+Not independent tests. 6765, 1694 distinct complete performance
+vectors. Maximum development-only Phy meeting the three sets of
+point guards .82918751 (R338; failed R355). Max without guards
+.84690421 (R642). Neither reaches .85. R647 1596 distinct logs
+linked by numbered *_jobs.tsv through 109450; 23 nonzero exits
+all identified as failed. Not a census of every Slurm execution.
+R541..R615 are standalone CLI/audit plans, keep scope explicit.
+
+R648: scientific lock for reporting. Use only compact records and
+no access to final labels beyond reported summaries. Read back all
+150 triples (three panels), all ranks and memberships, group and
+pair coverage and production receipts, deltas, confidence limits,
+point requirements and goal gaps; regenerate historical checkpoints
+plus ten-method R138 rows. Do NOT overwrite historical Table_S4.
+R649: accessible stage-to-final diagnostics with separate evidence,
+membership, ancestry and report-product labels. Verify independent
+accounting of every positive, omitted pair, change and channel.
+Do not impute negative labels at unscored intermediate steps.
+
+### 03:28 UTC. R648..649 and prespecified matched external comparator
+
+final_scores.py checks three full ten-method panels, all published
+triples, ranks and frontiers and R492 raw CLI scores against R135
+and R222, plus R493 bootstrap fields and R134/135 identity; --write
+adds the actual R138 comparison to the eleven historical checkpoint
+tables (no mutation of older rows). R648_targets includes signed
+margins vs section 3 goals. stage_ledger.py R649: balances before,
+retained, gained and lost observations, raw negatives and scored
+FP in their appropriate domains, all 55 R005 components with
+R644c, persistent vs newly missed vs R135, R164 channel totals,
+and new vs old membership or native products. Initial cluster gains
+relative to edge-connected pairs; later counterfactuals compare
+adjacent predictions, recovery compares its own mode only. R648
+test for synthetic small dP first also erased the primary recall
+gain; fixture now isolates dP. All 987 research tests passed.
+
+R650..654. Additional post-selection comparison, NOT an optimization
+or another independent set for OrthoHMM. R147/148 80 held-out cases
+already have paired native CLI controls and recovery (R149..152).
+Only R509 has OrthoFinder SequenceIDs in the campaign and no earlier
+research records of the same OF seed panels. Add missing comparison
+to OrthoFinder 3.1.5 for mechanistic generalization. Never reopen
+selection on these data. No new simulation seeds. No result may
+change a release decision or the five-way metric definition.
+
+- R650 lock both manifest hashes from confirmation_design, all
+  proteome IDs, source/truth digests, scores and OF package versus
+  the archived comparator freeze. R651 Seq independent -og
+  --no-fix-files; R652 Phy full default. Both -S diamond -t 4 -a 4.
+  Fresh inputs identical incl names and record order. Same 4 CPUs
+  as R149..152, 12 GiB per Slurm task, one CLI at a time per task,
+  <=2 concurrent accuracy tasks separate from R541. Not eligible
+  timing; collect resources but do not compare times. No pooling
+  with the matched scaling panel. At 408 GiB free allocate 10 GiB
+  precautionary (small 5-16 proteomes); stop if below 200 GiB.
+- One run per case x mode (not an estimate of algorithm variance);
+  use preassigned ordering and all cases. Do not change settings,
+  omit failures, choose the best or substitute one product for
+  another. On failed, unexpected or partial products, preserve
+  evidence, investigate. Same-seed retry only for infrastructure
+  or validation errors. Credit no unsupported score.
+- R653 verify both orientations, gene and tree inventory, log
+  proof of version and executed stages, MCL vs native. Score
+  distinct true cross-species pairs with the original converter.
+  Independent explicit relation checks using native group or
+  reverse direction tables. Record repeated relations. Read
+  matched R149..152 prediction and reference sets back from disk.
+- R654 report each mode against same-mode comparator and Phy
+  against OF Seq for context if needed, original and recovery;
+  primary contrasts are same mode. Equal-condition means within
+  seed; paired bootstrap 20000 seed resamples, RNG 61125 with
+  R166 convention. Separate 7x10 and 2x5 panels and report each
+  condition, coverage, precision, recall, F1 and count shifts.
+  No simulation value enters principal rankings. A useful check
+  on the competing precision/recall mechanisms after development,
+  not a claim to beat another method in general.
+
+### 03:31 UTC
+
+R650 lock 109452 via sim_competitor.py lock in original e5c
+environment, verified receipt 3f217eba6c2330238c598ee34381c4f89b4bad4a938c98e7668ab16ce0f37b67
+and plan d81b19003347d1639f515d30632279421996453bb70fe2fbe738be7eea5fac88.
+Call sim_competitor.py R651p0 <receipt_digest> etc. One scheduled
+Slurm allocation per ten-case batch, -p all -w bizon --ntasks=1
+--cpus-per-task=4 --hint=nomultithread --mem=12G, exec via
+/usr/bin/time -v. R651 Seq 109453 / 109463..9 afterok,
+R652 Phy 109454 / 109470..6 afterok. First 641-protein case
+completed both modes; additional cases running. 990 tests passed.
+No inference changes. R541C 109282 active; no new timed jobs.

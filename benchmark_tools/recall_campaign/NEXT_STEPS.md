@@ -6,7 +6,7 @@ Inspect squeue -h -o '%i %j %T %M %C %R' filtered to oh-r and the
 corresponding $REC/logs files. Preserve all evidence. Do not alter
 the data-bearing archive's tracked work or use its old package.
 
-Updated 2026-12-27 03:18 UTC
+Updated 2026-12-27 03:31 UTC
 
 - Frozen R138 967f2b39, R134-supported. Opt-in only, not default.
   R222 confirmed 8/8 original CLI results. Simulations R149-152,
@@ -32,10 +32,17 @@ Updated 2026-12-27 03:18 UTC
   qualifies. Bounds R560b/562, R633b/634 and R639 are conditional.
   R644c audited descriptive gain origins after two preflights.
   Keep reserved seeds 732615xx/616xx sealed (no replacement).
-- R645..647: tradeoffs through 644, observed_limits, status_audit
-  through 109450 (later recheck when deployment complete). Research
-  CI queued; latest public application passed. Track both remotes.
-  Prepare final REPORT.md, REPRODUCE.md, compact evidence checks,
-  BEST_CONFIG.json and BENCHMARK_SUMMARY.tsv. Publish R138 results
-  following independent validation; preserve comments and edits.
-  No raw files or research items in application repo.
+- R645..649 completed through 109450. R648 controls, all three
+  panels and R649 chain checked. Use final_scores.py --write after
+  any historical checkpoint rebuild. Recheck status when deployment
+  complete. R645 trace 147 screens and 11940 entries.
+- R650 lock job 109452. R651 109453+109463..9 Seq, R652
+  109454+109470..6 Phy; two serial streams of independent
+  OrthoFinder3 simulation comparisons on R147 & R148 *only*.
+  Do not edit sim_competitor.py. Plan and R650_jobs.tsv contain
+  hashes. R653 audit outputs then R654 seed-paired contrasts.
+  NOT for selection or timing. R541C remains active.
+- Check both remotes and CI, campaign tests. Complete REPORT.md,
+  REPRODUCE.md, evidence checks and BEST_CONFIG.json. Publish
+  validated R138 results only after independent validation; preserve
+  comments and user edits. No research artifacts in application.

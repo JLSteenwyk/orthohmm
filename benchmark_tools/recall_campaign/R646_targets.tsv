@@ -1,0 +1,206 @@
+scope	mode	filter	rows	endpoint	threshold	highest	precision	recall	example	policy	at_goal	above_selected
+all_complete	phy	any	8554	OrthoBench	0.76	0.7529382008857991	0.8155309315514035	0.6992687007417031	R084	close_0.0_0.0	0	569
+all_complete	phy	any	8554	VGNC	0.95	0.9739823122550804	0.9989896771359543	0.9501963733600736	R637	peak-open	6410	4910
+all_complete	phy	any	8554	SwissTrees	0.85	0.8560477420855807	0.95571143	0.77520741	R063	independent_coherent_relaxed	105	2715
+all_complete	phy	any	8554	TreeFam-A	0.75	0.7532414811758881	0.91717205	0.6390254	R642	parsimony.edge.all.open	3	5179
+all_complete	phy	any	8554	Three Kingdoms	0.95	0.9594508527351213	1.0	0.9220620239390642	R574	full.only.all	16	5424
+all_complete	phy	initial_point	2537	OrthoBench	0.76	0.7522166229741335	0.8179919009846421	0.696232129912844	R084	loose_1.0_0.0	0	198
+all_complete	phy	initial_point	2537	VGNC	0.95	0.9655946955789292	0.9994187866052667	0.9339851257625136	R276	union_SCT+I	2537	1714
+all_complete	phy	initial_point	2537	SwissTrees	0.85	0.8450019597236418	0.95538855	0.75748173	R077	3:leaf_ordinary_matched:d100g05c15l75:min_variance_add	0	621
+all_complete	phy	initial_point	2537	TreeFam-A	0.75	0.661307798978293	0.95980075	0.50443209	R442	site	0	2002
+all_complete	phy	initial_point	2537	Three Kingdoms	0.95	0.9464029807967899	1.0	0.8982589771490751	R189	dominant_0.5_any:consistent	0	1917
+all_complete	phy	initial_plus_recall	2537	OrthoBench	0.76	0.7522166229741335	0.8179919009846421	0.696232129912844	R084	loose_1.0_0.0	0	198
+all_complete	phy	initial_plus_recall	2537	VGNC	0.95	0.9655946955789292	0.9994187866052667	0.9339851257625136	R276	union_SCT+I	2537	1714
+all_complete	phy	initial_plus_recall	2537	SwissTrees	0.85	0.8450019597236418	0.95538855	0.75748173	R077	3:leaf_ordinary_matched:d100g05c15l75:min_variance_add	0	621
+all_complete	phy	initial_plus_recall	2537	TreeFam-A	0.75	0.661307798978293	0.95980075	0.50443209	R442	site	0	2002
+all_complete	phy	initial_plus_recall	2537	Three Kingdoms	0.95	0.9464029807967899	1.0	0.8982589771490751	R189	dominant_0.5_any:consistent	0	1917
+all_complete	phy	all_point	934	OrthoBench	0.76	0.7516546961757952	0.8199765105340977	0.6938425725067681	R211	M1L0T0	0	76
+all_complete	phy	all_point	934	VGNC	0.95	0.9655946955789292	0.9994187866052667	0.9339851257625136	R276	union_SCT+I	934	565
+all_complete	phy	all_point	934	SwissTrees	0.85	0.8450010192420375	0.95865801	0.75543753	R186	dual_0.75_any	0	191
+all_complete	phy	all_point	934	TreeFam-A	0.75	0.661307798978293	0.95980075	0.50443209	R442	site	0	668
+all_complete	phy	all_point	934	Three Kingdoms	0.95	0.9439816144785981	1.0	0.8939064200217628	R338	contiguous:dominant_0.5_any:original:observed:local	0	632
+all_complete	phy	all_plus_recall	930	OrthoBench	0.76	0.7516546961757952	0.8199765105340977	0.6938425725067681	R211	M1L0T0	0	72
+all_complete	phy	all_plus_recall	930	VGNC	0.95	0.9655946955789292	0.9994187866052667	0.9339851257625136	R276	union_SCT+I	930	565
+all_complete	phy	all_plus_recall	930	SwissTrees	0.85	0.8450010192420375	0.95865801	0.75543753	R186	dual_0.75_any	0	191
+all_complete	phy	all_plus_recall	930	TreeFam-A	0.75	0.661307798978293	0.95980075	0.50443209	R442	site	0	668
+all_complete	phy	all_plus_recall	930	Three Kingdoms	0.95	0.9439816144785981	1.0	0.8939064200217628	R338	contiguous:dominant_0.5_any:original:observed:local	0	632
+all_complete	phy	advance_effect_only	148	OrthoBench	0.76	0.7516546961757952	0.8199765105340977	0.6938425725067681	R211	M1L1T1	0	10
+all_complete	phy	advance_effect_only	148	VGNC	0.95	0.9655946955789292	0.9994187866052667	0.9339851257625136	R276	union_SCT+I	148	87
+all_complete	phy	advance_effect_only	148	SwissTrees	0.85	0.8450010192420375	0.95865801	0.75543753	R186	dual_0.75_any	0	103
+all_complete	phy	advance_effect_only	148	TreeFam-A	0.75	0.661307798978293	0.95980075	0.50443209	R442	site	0	144
+all_complete	phy	advance_effect_only	148	Three Kingdoms	0.95	0.9439816144785981	1.0	0.8939064200217628	R338	contiguous:dominant_0.5_any:original:observed:local	0	148
+all_complete	seq	any	1969	OrthoBench	0.76	0.723865934470077	0.8181788843554165	0.6490489015503411	R263	bridge_strict_6_1.0	0	196
+all_complete	seq	any	1969	VGNC	0.95	0.9473158009128451	0.987180648668237	0.9105456672516086	R016	all3	0	809
+all_complete	seq	any	1969	SwissTrees	0.85	0.7514503007975945	0.77178994	0.73215519	R263	base_balanced_3_0.0	0	539
+all_complete	seq	any	1969	TreeFam-A	0.75	0.7012139242382075	0.69938776	0.70304965	R016	root4	0	676
+all_complete	seq	any	1969	Three Kingdoms	0.95	0.9635581870726722	1.0	0.9296789989118607	R0181	single	10	843
+all_complete	seq	initial_point	1078	OrthoBench	0.76	0.723865934470077	0.8181788843554165	0.6490489015503411	R263	bridge_strict_6_1.0	0	168
+all_complete	seq	initial_point	1078	VGNC	0.95	0.8409443582354246	0.7537254122789588	0.9509902231135623	R263	base_anchors_10_0.0	0	569
+all_complete	seq	initial_point	1078	SwissTrees	0.85	0.7413414378875062	0.74050666	0.7421781	R263	base_strict_3_0.0	0	343
+all_complete	seq	initial_point	1078	TreeFam-A	0.75	0.675756556943068	0.81297426	0.57817021	R601	full.full.only.all.new	0	545
+all_complete	seq	initial_point	1078	Three Kingdoms	0.95	0.9464029807967899	1.0	0.8982589771490751	R0211	either_similar	0	525
+all_complete	seq	initial_plus_recall	940	OrthoBench	0.76	0.723865934470077	0.8181788843554165	0.6490489015503411	R263	bridge_strict_6_1.0	0	165
+all_complete	seq	initial_plus_recall	940	VGNC	0.95	0.8409443582354246	0.7537254122789588	0.9509902231135623	R263	base_anchors_10_0.0	0	569
+all_complete	seq	initial_plus_recall	940	SwissTrees	0.85	0.7413414378875062	0.74050666	0.7421781	R263	base_strict_3_0.0	0	343
+all_complete	seq	initial_plus_recall	940	TreeFam-A	0.75	0.675756556943068	0.81297426	0.57817021	R601	full.full.only.all.new	0	545
+all_complete	seq	initial_plus_recall	940	Three Kingdoms	0.95	0.9464029807967899	1.0	0.8982589771490751	R0211	either_similar	0	511
+all_complete	seq	all_point	396	OrthoBench	0.76	0.723865934470077	0.8181788843554165	0.6490489015503411	R263	bridge_strict_6_1.0	0	114
+all_complete	seq	all_point	396	VGNC	0.95	0.7610404720352364	0.631889818111562	0.9565471713879836	R263	base_strict_6_0.0	0	343
+all_complete	seq	all_point	396	SwissTrees	0.85	0.7413414378875062	0.74050666	0.7421781	R263	base_strict_3_0.8	0	208
+all_complete	seq	all_point	396	TreeFam-A	0.75	0.674722493586597	0.81610506	0.57509301	R573	drop.primary.all	0	371
+all_complete	seq	all_point	396	Three Kingdoms	0.95	0.9375722543352601	1.0	0.8824809575625681	R601	mutual.boost.only.margin.new	0	197
+all_complete	seq	all_plus_recall	298	OrthoBench	0.76	0.7189728222163148	0.7955515707825921	0.6558423040391733	R601	mutual.boost.only.margin.new	0	98
+all_complete	seq	all_plus_recall	298	VGNC	0.95	0.7538215984071873	0.6217866934498765	0.9570485501796607	R203	parallel_5_all_0_5_0.6_0	0	245
+all_complete	seq	all_plus_recall	298	SwissTrees	0.85	0.7184856984150942	0.68203183	0.75905645	R263	bridge_balanced_10_1.0	0	138
+all_complete	seq	all_plus_recall	298	TreeFam-A	0.75	0.674722493586597	0.81610506	0.57509301	R573	drop.primary.all	0	275
+all_complete	seq	all_plus_recall	298	Three Kingdoms	0.95	0.9375722543352601	1.0	0.8824809575625681	R601	mutual.boost.only.margin.new	0	186
+all_complete	seq	advance_effect_only	162	OrthoBench	0.76	0.723865934470077	0.8181788843554165	0.6490489015503411	R263	bridge_strict_6_1.0	0	99
+all_complete	seq	advance_effect_only	162	VGNC	0.95	0.7610404720352364	0.631889818111562	0.9565471713879836	R263	base_strict_6_0.0	0	130
+all_complete	seq	advance_effect_only	162	SwissTrees	0.85	0.7413414378875062	0.74050666	0.7421781	R263	base_strict_3_0.8	0	90
+all_complete	seq	advance_effect_only	162	TreeFam-A	0.75	0.674722493586597	0.81610506	0.57509301	R573	drop.primary.all	0	162
+all_complete	seq	advance_effect_only	162	Three Kingdoms	0.95	0.9375722543352601	1.0	0.8824809575625681	R601	mutual.boost.only.margin.new	0	138
+full	phy	any	4440	OrthoBench	0.76	0.7516546961757952	0.8199765105340977	0.6938425725067681	R211	M1L0T0	0	421
+full	phy	any	4440	VGNC	0.95	0.9739823122550804	0.9989896771359543	0.9501963733600736	R637	peak-open	4440	3775
+full	phy	any	4440	SwissTrees	0.85	0.8450010192420375	0.95865801	0.75543753	R186	all_0.5_any	0	697
+full	phy	any	4440	TreeFam-A	0.75	0.7532414811758881	0.91717205	0.6390254	R642	parsimony.edge.all.open	3	3971
+full	phy	any	4440	Three Kingdoms	0.95	0.9594508527351213	1.0	0.9220620239390642	R574	full.only.all	15	3659
+full	phy	initial_point	1828	OrthoBench	0.76	0.7516546961757952	0.8199765105340977	0.6938425725067681	R211	M1L0T0	0	155
+full	phy	initial_point	1828	VGNC	0.95	0.9655946955789292	0.9994187866052667	0.9339851257625136	R276	union_SCT+I	1828	1274
+full	phy	initial_point	1828	SwissTrees	0.85	0.8450010192420375	0.95865801	0.75543753	R186	all_0.75_any	0	419
+full	phy	initial_point	1828	TreeFam-A	0.75	0.661307798978293	0.95980075	0.50443209	R442	site	0	1479
+full	phy	initial_point	1828	Three Kingdoms	0.95	0.9464029807967899	1.0	0.8982589771490751	R189	dominant_0.5_any:consistent	0	1352
+full	phy	initial_plus_recall	1828	OrthoBench	0.76	0.7516546961757952	0.8199765105340977	0.6938425725067681	R211	M1L0T0	0	155
+full	phy	initial_plus_recall	1828	VGNC	0.95	0.9655946955789292	0.9994187866052667	0.9339851257625136	R276	union_SCT+I	1828	1274
+full	phy	initial_plus_recall	1828	SwissTrees	0.85	0.8450010192420375	0.95865801	0.75543753	R186	all_0.75_any	0	419
+full	phy	initial_plus_recall	1828	TreeFam-A	0.75	0.661307798978293	0.95980075	0.50443209	R442	site	0	1479
+full	phy	initial_plus_recall	1828	Three Kingdoms	0.95	0.9464029807967899	1.0	0.8982589771490751	R189	dominant_0.5_any:consistent	0	1352
+full	phy	all_point	919	OrthoBench	0.76	0.7516546961757952	0.8199765105340977	0.6938425725067681	R211	M1L0T0	0	72
+full	phy	all_point	919	VGNC	0.95	0.9655946955789292	0.9994187866052667	0.9339851257625136	R276	union_SCT+I	919	558
+full	phy	all_point	919	SwissTrees	0.85	0.8450010192420375	0.95865801	0.75543753	R186	dual_0.75_any	0	187
+full	phy	all_point	919	TreeFam-A	0.75	0.661307798978293	0.95980075	0.50443209	R442	site	0	656
+full	phy	all_point	919	Three Kingdoms	0.95	0.9439816144785981	1.0	0.8939064200217628	R338	contiguous:dominant_0.5_any:original:observed:local	0	618
+full	phy	all_plus_recall	915	OrthoBench	0.76	0.7516546961757952	0.8199765105340977	0.6938425725067681	R211	M1L0T0	0	68
+full	phy	all_plus_recall	915	VGNC	0.95	0.9655946955789292	0.9994187866052667	0.9339851257625136	R276	union_SCT+I	915	558
+full	phy	all_plus_recall	915	SwissTrees	0.85	0.8450010192420375	0.95865801	0.75543753	R186	dual_0.75_any	0	187
+full	phy	all_plus_recall	915	TreeFam-A	0.75	0.661307798978293	0.95980075	0.50443209	R442	site	0	656
+full	phy	all_plus_recall	915	Three Kingdoms	0.95	0.9439816144785981	1.0	0.8939064200217628	R338	contiguous:dominant_0.5_any:original:observed:local	0	618
+full	phy	advance_effect_only	146	OrthoBench	0.76	0.7516546961757952	0.8199765105340977	0.6938425725067681	R211	M1L1T1	0	8
+full	phy	advance_effect_only	146	VGNC	0.95	0.9655946955789292	0.9994187866052667	0.9339851257625136	R276	union_SCT+I	146	85
+full	phy	advance_effect_only	146	SwissTrees	0.85	0.8450010192420375	0.95865801	0.75543753	R186	dual_0.75_any	0	101
+full	phy	advance_effect_only	146	TreeFam-A	0.75	0.661307798978293	0.95980075	0.50443209	R442	site	0	142
+full	phy	advance_effect_only	146	Three Kingdoms	0.95	0.9439816144785981	1.0	0.8939064200217628	R338	contiguous:dominant_0.5_any:original:observed:local	0	146
+full	seq	any	655	OrthoBench	0.76	0.723865934470077	0.8181788843554165	0.6490489015503411	R263	bridge_strict_6_1.0	0	170
+full	seq	any	655	VGNC	0.95	0.8677663808940599	0.8005437469105289	0.9473134453079302	R263	base_anchors_3_0.0	0	568
+full	seq	any	655	SwissTrees	0.85	0.7514503007975945	0.77178994	0.73215519	R263	base_balanced_3_0.0	0	377
+full	seq	any	655	TreeFam-A	0.75	0.6779146475922003	0.81668123	0.57945621	R617	unique0	0	601
+full	seq	any	655	Three Kingdoms	0.95	0.9602602177909773	1.0	0.9235582154515778	R573	full.only.all	2	426
+full	seq	initial_point	575	OrthoBench	0.76	0.723865934470077	0.8181788843554165	0.6490489015503411	R263	bridge_strict_6_1.0	0	148
+full	seq	initial_point	575	VGNC	0.95	0.8409443582354246	0.7537254122789588	0.9509902231135623	R263	base_anchors_10_0.0	0	490
+full	seq	initial_point	575	SwissTrees	0.85	0.7413414378875062	0.74050666	0.7421781	R263	base_strict_3_0.0	0	324
+full	seq	initial_point	575	TreeFam-A	0.75	0.675756556943068	0.81297426	0.57817021	R601	full.full.only.all.new	0	535
+full	seq	initial_point	575	Three Kingdoms	0.95	0.9463274811895378	1.0	0.8981229597388466	R573	full.only.margin	0	360
+full	seq	initial_plus_recall	575	OrthoBench	0.76	0.723865934470077	0.8181788843554165	0.6490489015503411	R263	bridge_strict_6_1.0	0	148
+full	seq	initial_plus_recall	575	VGNC	0.95	0.8409443582354246	0.7537254122789588	0.9509902231135623	R263	base_anchors_10_0.0	0	490
+full	seq	initial_plus_recall	575	SwissTrees	0.85	0.7413414378875062	0.74050666	0.7421781	R263	base_strict_3_0.0	0	324
+full	seq	initial_plus_recall	575	TreeFam-A	0.75	0.675756556943068	0.81297426	0.57817021	R601	full.full.only.all.new	0	535
+full	seq	initial_plus_recall	575	Three Kingdoms	0.95	0.9463274811895378	1.0	0.8981229597388466	R573	full.only.margin	0	360
+full	seq	all_point	387	OrthoBench	0.76	0.723865934470077	0.8181788843554165	0.6490489015503411	R263	bridge_strict_6_1.0	0	114
+full	seq	all_point	387	VGNC	0.95	0.7610404720352364	0.631889818111562	0.9565471713879836	R263	base_strict_6_0.0	0	343
+full	seq	all_point	387	SwissTrees	0.85	0.7413414378875062	0.74050666	0.7421781	R263	base_strict_3_0.8	0	208
+full	seq	all_point	387	TreeFam-A	0.75	0.674722493586597	0.81610506	0.57509301	R573	drop.primary.all	0	371
+full	seq	all_point	387	Three Kingdoms	0.95	0.9375722543352601	1.0	0.8824809575625681	R601	mutual.boost.only.margin.new	0	197
+full	seq	all_plus_recall	289	OrthoBench	0.76	0.7189728222163148	0.7955515707825921	0.6558423040391733	R601	mutual.boost.only.margin.new	0	98
+full	seq	all_plus_recall	289	VGNC	0.95	0.7538215984071873	0.6217866934498765	0.9570485501796607	R203	parallel_5_all_0_5_0.6_0	0	245
+full	seq	all_plus_recall	289	SwissTrees	0.85	0.7184856984150942	0.68203183	0.75905645	R263	bridge_balanced_10_1.0	0	138
+full	seq	all_plus_recall	289	TreeFam-A	0.75	0.674722493586597	0.81610506	0.57509301	R573	drop.primary.all	0	275
+full	seq	all_plus_recall	289	Three Kingdoms	0.95	0.9375722543352601	1.0	0.8824809575625681	R601	mutual.boost.only.margin.new	0	186
+full	seq	advance_effect_only	162	OrthoBench	0.76	0.723865934470077	0.8181788843554165	0.6490489015503411	R263	bridge_strict_6_1.0	0	99
+full	seq	advance_effect_only	162	VGNC	0.95	0.7610404720352364	0.631889818111562	0.9565471713879836	R263	base_strict_6_0.0	0	130
+full	seq	advance_effect_only	162	SwissTrees	0.85	0.7413414378875062	0.74050666	0.7421781	R263	base_strict_3_0.8	0	90
+full	seq	advance_effect_only	162	TreeFam-A	0.75	0.674722493586597	0.81610506	0.57509301	R573	drop.primary.all	0	162
+full	seq	advance_effect_only	162	Three Kingdoms	0.95	0.9375722543352601	1.0	0.8824809575625681	R601	mutual.boost.only.margin.new	0	138
+pre	phy	any	4114	OrthoBench	0.76	0.7529382008857991	0.8155309315514035	0.6992687007417031	R084	close_0.0_0.0	0	148
+pre	phy	any	4114	VGNC	0.95	0.9733030510798767	0.9989005189550532	0.9489847079468539	R0181	single_overlap	1970	1135
+pre	phy	any	4114	SwissTrees	0.85	0.8560477420855807	0.95571143	0.77520741	R063	independent_coherent_relaxed	105	2018
+pre	phy	any	4114	TreeFam-A	0.75	0.6813703881181011	0.94710595	0.53208102	R015	all	0	1208
+pre	phy	any	4114	Three Kingdoms	0.95	0.9583451402663644	1.0	0.9200217627856365	R0181	single_overlap	1	1765
+pre	phy	initial_point	709	OrthoBench	0.76	0.7522166229741335	0.8179919009846421	0.696232129912844	R084	loose_1.0_0.0	0	43
+pre	phy	initial_point	709	VGNC	0.95	0.9638283142956039	0.9993719156572454	0.9307261636166123	R060	3:single_ordinary_similar:clique:equal	709	440
+pre	phy	initial_point	709	SwissTrees	0.85	0.8450019597236418	0.95538855	0.75748173	R077	3:leaf_ordinary_matched:d100g05c15l75:min_variance_add	0	202
+pre	phy	initial_point	709	TreeFam-A	0.75	0.6516635836011059	0.95936774	0.49340927	R077	3:leaf_ordinary_matched:5gap-0-dense:equal	0	523
+pre	phy	initial_point	709	Three Kingdoms	0.95	0.9388756585119434	1.0	0.8847932535364527	R095	extended:either_matched	0	565
+pre	phy	initial_plus_recall	709	OrthoBench	0.76	0.7522166229741335	0.8179919009846421	0.696232129912844	R084	loose_1.0_0.0	0	43
+pre	phy	initial_plus_recall	709	VGNC	0.95	0.9638283142956039	0.9993719156572454	0.9307261636166123	R060	3:single_ordinary_similar:clique:equal	709	440
+pre	phy	initial_plus_recall	709	SwissTrees	0.85	0.8450019597236418	0.95538855	0.75748173	R077	3:leaf_ordinary_matched:d100g05c15l75:min_variance_add	0	202
+pre	phy	initial_plus_recall	709	TreeFam-A	0.75	0.6516635836011059	0.95936774	0.49340927	R077	3:leaf_ordinary_matched:5gap-0-dense:equal	0	523
+pre	phy	initial_plus_recall	709	Three Kingdoms	0.95	0.9388756585119434	1.0	0.8847932535364527	R095	extended:either_matched	0	565
+pre	phy	all_point	15	OrthoBench	0.76	0.7472617519365359	0.8186111030841584	0.6873527516156951	R104	extended:asym_double_confident	0	4
+pre	phy	all_point	15	VGNC	0.95	0.9602952349940302	0.999412588676517	0.9241246761928638	R104	extended:asym_double_confident	15	7
+pre	phy	all_point	15	SwissTrees	0.85	0.8425986082839344	0.95858896	0.75164831	R104	extended:asym_double_confident	0	4
+pre	phy	all_point	15	TreeFam-A	0.75	0.6502467533555061	0.95974719	0.49168695	R104	extended:asym_double_confident	0	12
+pre	phy	all_point	15	Three Kingdoms	0.95	0.9343383098999855	1.0	0.8767682263329706	R110	direct_0.0_10_0.5	0	14
+pre	phy	all_plus_recall	15	OrthoBench	0.76	0.7472617519365359	0.8186111030841584	0.6873527516156951	R104	extended:asym_double_confident	0	4
+pre	phy	all_plus_recall	15	VGNC	0.95	0.9602952349940302	0.999412588676517	0.9241246761928638	R104	extended:asym_double_confident	15	7
+pre	phy	all_plus_recall	15	SwissTrees	0.85	0.8425986082839344	0.95858896	0.75164831	R104	extended:asym_double_confident	0	4
+pre	phy	all_plus_recall	15	TreeFam-A	0.75	0.6502467533555061	0.95974719	0.49168695	R104	extended:asym_double_confident	0	12
+pre	phy	all_plus_recall	15	Three Kingdoms	0.95	0.9343383098999855	1.0	0.8767682263329706	R110	direct_0.0_10_0.5	0	14
+pre	phy	advance_effect_only	2	OrthoBench	0.76	0.7472617519365359	0.8186111030841584	0.6873527516156951	R104	extended:double_confident	0	2
+pre	phy	advance_effect_only	2	VGNC	0.95	0.9602952349940302	0.999412588676517	0.9241246761928638	R104	extended:double_confident	2	2
+pre	phy	advance_effect_only	2	SwissTrees	0.85	0.8425986082839344	0.95858896	0.75164831	R104	extended:double_confident	0	2
+pre	phy	advance_effect_only	2	TreeFam-A	0.75	0.6502368792907889	0.95970417	0.49168695	R104	extended:double_confident	0	2
+pre	phy	advance_effect_only	2	Three Kingdoms	0.95	0.9313953488372093	1.0	0.8715995647442872	R104	extended:double_high	0	2
+pre	seq	any	1314	OrthoBench	0.76	0.7194065047135868	0.7917644147186275	0.6591664789258573	R0211	mutual_burden3	0	26
+pre	seq	any	1314	VGNC	0.95	0.9473158009128451	0.987180648668237	0.9105456672516086	R016	all3	0	241
+pre	seq	any	1314	SwissTrees	0.85	0.7455749849835897	0.8255519	0.6797253	R019	supported_50_2	0	162
+pre	seq	any	1314	TreeFam-A	0.75	0.7012139242382075	0.69938776	0.70304965	R016	root4	0	75
+pre	seq	any	1314	Three Kingdoms	0.95	0.9635581870726722	1.0	0.9296789989118607	R0181	single	8	417
+pre	seq	initial_point	503	OrthoBench	0.76	0.7194065047135868	0.7917644147186275	0.6591664789258573	R0211	mutual_burden3	0	20
+pre	seq	initial_point	503	VGNC	0.95	0.7875690465128284	0.6695339243395068	0.9561293557282527	R040	3:margin_selected:mutual:45_unique_peel	0	79
+pre	seq	initial_point	503	SwissTrees	0.85	0.7053352898089374	0.64639285	0.77610583	R071b	margin_selected	0	19
+pre	seq	initial_point	503	TreeFam-A	0.75	0.6755032164778959	0.83658934	0.56643549	R040	3:margin_selected:mutual:45_certain_contained	0	10
+pre	seq	initial_point	503	Three Kingdoms	0.95	0.9464029807967899	1.0	0.8982589771490751	R0211	either_similar	0	165
+pre	seq	initial_plus_recall	365	OrthoBench	0.76	0.7194065047135868	0.7917644147186275	0.6591664789258573	R0211	mutual_burden3	0	17
+pre	seq	initial_plus_recall	365	VGNC	0.95	0.7875690465128284	0.6695339243395068	0.9561293557282527	R040	3:margin_selected:mutual:45_unique_peel	0	79
+pre	seq	initial_plus_recall	365	SwissTrees	0.85	0.7053352898089374	0.64639285	0.77610583	R071b	margin_selected	0	19
+pre	seq	initial_plus_recall	365	TreeFam-A	0.75	0.6755032164778959	0.83658934	0.56643549	R040	3:margin_selected:mutual:45_certain_contained	0	10
+pre	seq	initial_plus_recall	365	Three Kingdoms	0.95	0.9464029807967899	1.0	0.8982589771490751	R0211	either_similar	0	151
+pre	seq	all_point	9	OrthoBench	0.76	0.7157872793931866	0.7949333783189755	0.65097421341977	R090	0.15_10_2_0.5	0	0
+pre	seq	all_point	9	VGNC	0.95	0.750511950983765	0.617295927992023	0.9570485501796607	R090	0.15_10_2_0.5	0	0
+pre	seq	all_point	9	SwissTrees	0.85	0.7016321974969791	0.66023935	0.74856234	R090	0.15_10_2_0.5	0	0
+pre	seq	all_point	9	TreeFam-A	0.75	0.6723079234328893	0.81529246	0.57199284	R090	0.15_10_2_0.5	0	0
+pre	seq	all_point	9	Three Kingdoms	0.95	0.9158740691587407	1.0	0.844804134929271	R090	0.15_10_2_0.5	0	0
+pre	seq	all_plus_recall	9	OrthoBench	0.76	0.7157872793931866	0.7949333783189755	0.65097421341977	R090	0.15_10_2_0.5	0	0
+pre	seq	all_plus_recall	9	VGNC	0.95	0.750511950983765	0.617295927992023	0.9570485501796607	R090	0.15_10_2_0.5	0	0
+pre	seq	all_plus_recall	9	SwissTrees	0.85	0.7016321974969791	0.66023935	0.74856234	R090	0.15_10_2_0.5	0	0
+pre	seq	all_plus_recall	9	TreeFam-A	0.75	0.6723079234328893	0.81529246	0.57199284	R090	0.15_10_2_0.5	0	0
+pre	seq	all_plus_recall	9	Three Kingdoms	0.95	0.9158740691587407	1.0	0.844804134929271	R090	0.15_10_2_0.5	0	0
+qfo_conditional	phy	any	1417	OrthoBench	0.76	0.7472509301564171	0.8185851295549152	0.6873527516156951	R170	local_1.0_age	0	0
+qfo_conditional	phy	any	1417	VGNC	0.95	0.966780917890017	0.9986194611445113	0.9369098353806301	R270	unique_control_all	1417	1352
+qfo_conditional	phy	any	1417	SwissTrees	0.85	0.8487466686552898	0.95558013	0.76339898	R170	log_excess_1.5_age	0	973
+qfo_conditional	phy	any	1417	TreeFam-A	0.75	0.6723820660571798	0.92356765	0.52861342	R270	unique_control_all	0	1391
+qfo_conditional	phy	any	1417	Three Kingdoms	0.95	0.92773280828411	1.0	0.8652067464635473	R170	local_1.0_age	0	0
+qfo_conditional	phy	initial_point	843	OrthoBench	0.76	0.7472509301564171	0.8185851295549152	0.6873527516156951	R170	local_1.0_isolated	0	0
+qfo_conditional	phy	initial_point	843	VGNC	0.95	0.9649016641452345	0.9994179799426934	0.9326898972173477	R270	unique_0_plus_extended	843	781
+qfo_conditional	phy	initial_point	843	SwissTrees	0.85	0.8412524208623294	0.96022673	0.74851027	R552	join.taxa0.hmm2.greedy	0	524
+qfo_conditional	phy	initial_point	843	TreeFam-A	0.75	0.658134619734792	0.9599366	0.50071189	R476	ANB	0	821
+qfo_conditional	phy	initial_point	843	Three Kingdoms	0.95	0.92773280828411	1.0	0.8652067464635473	R170	local_1.0_isolated	0	0
+qfo_conditional	phy	initial_plus_recall	843	OrthoBench	0.76	0.7472509301564171	0.8185851295549152	0.6873527516156951	R170	local_1.0_isolated	0	0
+qfo_conditional	phy	initial_plus_recall	843	VGNC	0.95	0.9649016641452345	0.9994179799426934	0.9326898972173477	R270	unique_0_plus_extended	843	781
+qfo_conditional	phy	initial_plus_recall	843	SwissTrees	0.85	0.8412524208623294	0.96022673	0.74851027	R552	join.taxa0.hmm2.greedy	0	524
+qfo_conditional	phy	initial_plus_recall	843	TreeFam-A	0.75	0.658134619734792	0.9599366	0.50071189	R476	ANB	0	821
+qfo_conditional	phy	initial_plus_recall	843	Three Kingdoms	0.95	0.92773280828411	1.0	0.8652067464635473	R170	local_1.0_isolated	0	0
+qfo_conditional	phy	all_point	435	OrthoBench	0.76	0.7472509301564171	0.8185851295549152	0.6873527516156951	R170	local_1.0_strong	0	0
+qfo_conditional	phy	all_point	435	VGNC	0.95	0.9637146504532964	0.9994165956110039	0.9304754742207738	R476	ANB	435	377
+qfo_conditional	phy	all_point	435	SwissTrees	0.85	0.8398752722752607	0.96000625	0.74646581	R170	log_excess_1.0_one	0	213
+qfo_conditional	phy	all_point	435	TreeFam-A	0.75	0.658134619734792	0.9599366	0.50071189	R476	ANB	0	416
+qfo_conditional	phy	all_point	435	Three Kingdoms	0.95	0.92773280828411	1.0	0.8652067464635473	R170	local_1.0_strong	0	0
+qfo_conditional	phy	all_plus_recall	435	OrthoBench	0.76	0.7472509301564171	0.8185851295549152	0.6873527516156951	R170	local_1.0_strong	0	0
+qfo_conditional	phy	all_plus_recall	435	VGNC	0.95	0.9637146504532964	0.9994165956110039	0.9304754742207738	R476	ANB	435	377
+qfo_conditional	phy	all_plus_recall	435	SwissTrees	0.85	0.8398752722752607	0.96000625	0.74646581	R170	log_excess_1.0_one	0	213
+qfo_conditional	phy	all_plus_recall	435	TreeFam-A	0.75	0.658134619734792	0.9599366	0.50071189	R476	ANB	0	416
+qfo_conditional	phy	all_plus_recall	435	Three Kingdoms	0.95	0.92773280828411	1.0	0.8652067464635473	R170	local_1.0_strong	0	0
+qfo_conditional	phy	advance_effect_only	7	OrthoBench	0.76	0.7472509301564171	0.8185851295549152	0.6873527516156951	R170	log_excess_1.25_one	0	0
+qfo_conditional	phy	advance_effect_only	7	VGNC	0.95	0.9637146504532964	0.9994165956110039	0.9304754742207738	R476	ANB	7	7
+qfo_conditional	phy	advance_effect_only	7	SwissTrees	0.85	0.8398752722752607	0.96000625	0.74646581	R170	log_excess_1.25_one	0	6
+qfo_conditional	phy	advance_effect_only	7	TreeFam-A	0.75	0.658134619734792	0.9599366	0.50071189	R476	ANB	0	7
+qfo_conditional	phy	advance_effect_only	7	Three Kingdoms	0.95	0.92773280828411	1.0	0.8652067464635473	R170	log_excess_1.25_one	0	0

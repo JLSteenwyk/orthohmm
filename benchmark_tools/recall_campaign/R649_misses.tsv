@@ -1,0 +1,6 @@
+dataset	endpoint	original_misses	recovered	persistent	new_misses	final_misses
+ob	OrthoBench	17082	240	16842	0	16842
+qfo	VGNC	4259	2449	1810	7	1817
+qfo	SwissTrees	1054	76	978	9	987
+qfo	TreeFam-A	23800	1696	22104	82	22186
+three	Three Kingdoms	1667	676	991	0	991
