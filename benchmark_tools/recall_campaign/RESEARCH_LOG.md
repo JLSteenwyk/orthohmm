@@ -12587,3 +12587,36 @@ two cores. Control hashes must match, not just output counts.
     python -c 'import copy_guides as g; g.table(g.HERE/"R818_plan.tsv",g.design())'
     python copy_guides.py R819-qfo
     python other_reports.py R819 guides --datasets qfo
+
+2026-12-27 13:48 UTC. R797 110717 completed at 13:46:28 UTC;
+6,053,886 calls, +100,836 net versus R661 without recovery,
+499 fresh alignments and gene trees, all 23,977 trees verified.
+Identical species-tree bytes. This is not a score. R798 110729
+and R800-no_medium 110730 started. R819 control 110782 running.
+R811c 110777 independently counted 985,400 cross-family calls
+from 56,397 whole sources. R530 inventories matched exactly, all
+R668 scores and R800 observed delivered scores verified. 2,437
+VGNC, 76 SwissTrees and 1,583 TreeFam-A added positives from
+the joins alone, alongside 0, 0 and 89 scored negatives. Rooting
+is a separate contrast. The R817 reader accepted these 12 anchor
+rows with the previously recorded R811b pair totals, including
+all paired draws. This is a test of the scorer, not R812.
+All 103 focused tests passed. Protocol-only records R780, R785,
+R791 and R796 now show NA resource fields rather than references
+to nonexistent jobs. Their measured components have individual IDs.
+
+    python other_reports.py R797 trees --datasets qfo
+    python other_reports.py R811c scores changes overlap units --datasets qfo
+
+R824..825 research readers ready. Evaluate complete matched
+products only; R796 native outcomes retain their own independent
+readback. No adjustment for the as-yet unseen guide changes.
+
+R800 no_medium local readback 110730 completed 13:48. One-cell
+arithmetic vs original: VGNC +5/-8 TP, +0/-0 FP; 13 FP remain.
+Full precision decreases 0.00000010063 because of three net lost
+TP, despite equal P after rounding. Four TP were lost with
+candidate eligibility and four in the common eligibility set.
+SwissTrees +64/-0 TP, +0/-0 FP. TreeFam-A +257/-23 TP and +16/-16
+FP. These are not the completed factorial, official readback, or
+results under recovery. R800 tables to be collected jointly.

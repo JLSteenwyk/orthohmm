@@ -1,0 +1,8 @@
+dataset	policy	endpoint	label	original_joins	new_joins	original_in_base	original_in_root	original_in_extra	original_in_full
+qfo	observed	all	unrestricted	985400	985400	0	0	985400	985400
+qfo	observed	VGNC	positive	2437	2437	0	0	2437	2437
+qfo	observed	VGNC	negative	0	0	0	0	0	0
+qfo	observed	SwissTrees	positive	76	76	0	0	76	76
+qfo	observed	SwissTrees	negative	0	0	0	0	0	0
+qfo	observed	TreeFam-A	positive	1583	1583	0	0	1583	1583
+qfo	observed	TreeFam-A	negative	89	89	0	0	89	89

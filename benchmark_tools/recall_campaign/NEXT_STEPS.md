@@ -129,3 +129,8 @@ R811b binding addendum COPY_RECOVERY_ROOTS.md. Separate root
     R820..823 swaps only after R819 and R799, if the guide hashes
     differ as specified. Implement paired readback and decomposition
     R824..825 (local only). R796 owns the official comparison.
+16. R797 accepted. R798 and R800-no_medium started; R811c exact.
+    R824 readback copy_guide_scores.py R824-active then R824-inactive
+    only on complete paired cells, after respective guides and R800
+    tables. Collect audit scores units moves; copy_guide_effects.run()
+    R825 against R801 on full input. See R818 protocol for identities.
