@@ -39,3 +39,8 @@ Updated 2026-12-27 02:06 UTC
   No additional selection on transfer data. R541B active.
 - R630..632 complete 109402..410. 0/72 R631 pass R169 and all
   720 endpoint replays exact. R633 derive and verify price certificates.
+- R633 failed before solving, R633b verified R634 109417. .84310
+  upper bound for disjoint one-step extensions from seven pools.
+  R635+ now evaluate multi-step guide closures.
+- R635..639 verified, 946 tests, 0/195 eligible. Trial code is
+  research only. Next R640 edge-deletion robustness. R541B active.

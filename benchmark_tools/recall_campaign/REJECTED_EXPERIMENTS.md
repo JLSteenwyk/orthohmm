@@ -478,3 +478,9 @@ Highest mean +.002227 loses OB and TF P.
 R631 reverse tree-nominated proposals, HMM rivals. Six settings
 avoid five-way point losses but the best improves mean by .00037348
 vs R135. Zero eligible under R169; no additional transfer or tuning.
+
+R637 unrestricted paths with component vetoes: 195 rules,
+8 protect point outcomes but best only +.000465 in mean. Even
+oracle fractional whole-component selection under P guards cannot
+reach .85 among the tested alternatives (R639). No relaxation
+of gates; this does not preclude other graphs or partial joins.

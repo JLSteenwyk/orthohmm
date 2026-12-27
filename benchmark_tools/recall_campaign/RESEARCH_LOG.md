@@ -9970,3 +9970,171 @@ exactly via marginal charges. Raw sums are NOT simultaneous
 opportunities: e.g., 5628 base OB credits for at most 3142
 distinct true pairs. R632_events reports alternatives before
 constraints. No software change. Disk free 414 GiB.
+
+R633 109411..413 failed before LP at roster validation: rows()
+is a generator, now materialized once in source(). Regression
+test exercises nonempty and incomplete TSV via actual reader.
+Failure receipts R633_jobs and logs retained. Retry R633b on
+same R632 and objectives, no change to inputs or gates.
+
+### R633b and R634 (02:42 UTC)
+
+109414..6, 109417. Rechecked prices with integer least common
+multiples, consuming the saved certificates directly, with no
+optimizer. 120 certificates (three pools x 36 Swiss axis terms
+and 4 remaining F1 terms) all passed. Combined has 12852 tested
+inequalities. Maximum possible F1 no higher than OB .7685635258,
+VGNC .9761804965, SwissTrees .8401833907, TF .6875286156,
+Three .9430327428. Combined upper mean .84309775428, HMM alone
+.84062312182, trees alone .83400661238. This is NOT a proof for
+all approaches, even with these inputs. Here only *one* proposal
+can touch each R135 group. Conditions and formula above. Small
+roundoff slack goes in favor of the upper bounds. The publisher
+does not need group or gene identities to inspect this result.
+R634 verified.tsv contains a dataset field already, use summary
+alone with other_reports (initial collection tried both and
+raised duplicate dataset keyword; output not changed).
+
+    python offer_bound.py DS R633b-DS
+    python other_reports.py R633b bounds
+    python offer_audit.py R634-dev
+    python other_reports.py R634 summary --datasets dev
+
+### R635..637. Multiple paths, multiple sources
+
+Allow a component to join many others. For positive relations on a
+binary species tree let C be R625 completion. Distinct inference
+paths may imply the same relationship even if not anchored in the
+same species. In general C(A intersect B) is a subset of C(A)
+intersect C(B). The latter is itself closed: by monotonicity
+its completion belongs to both closed inputs. No change to the
+inferred guide or to prior within-group assertions. Restrict to
+clean R625 components to isolate old conflicts from new inference.
+Each graph includes old clean components. Eligible additions may
+include arbitrary component multiplicity and do not require a
+single contact witnessing the whole product. Context trees are
+correlated with HMM scores, not independent data replicates.
+
+R635 register compressed clade-restricted equivalence classes,
+rather than enumerate products on dense graphs. Compute for nine
+graphs: HMM base, iter, stable (R627); global, parents, parsimony
+and twice (R630); peak and balanced with supplemental relay
+(R605b). Plus clean control only. Test controls vs R625, no
+benchmark references. R636 determine coverage (opportunity only)
+via the intersection at each split, use actual induced components
+for membership. Compare HMM-only, trees-only and mixed; decide
+eligibility before label scoring from resource costs and favorable
+bounds. R637 if justified. No tuning on yeast, simulations, POInT
+or historical transfer tests; R169 remains mandatory. Disk estimate
+<4 GiB at 413 GiB free.
+
+### R635 controls and R636 before opportunity measurement (02:46 UTC)
+
+Compressed mapping reproduces all 64 graphs on four genes;
+randomized permuted-guide tests first caught a fixture relabelling
+error (undeclared change of tip IDs on the diagonal, corrected).
+R635 base on QfO: 511029 clean proposals put 278933 genes in the
+largest connected unit and would require 17663167911 additions.
+Do NOT enumerate such products. R636 derive exact membership and
+call cardinality from split equivalences alone. Original clean
+calls must hold in every layer, dirty atoms cannot be anchors,
+existing conflict edges retained without propagation.
+
+Examine 9 singles; each of five HMM x four tree; HMM pairs
+base+iter, stable+peak, stable+balanced, peak+balanced; and
+peak+balanced or base+iter with each of global, parents, twice.
+41 alternatives. Compare TP-only reach in all components vs
+a prospective resource guard: only admit **whole** new connected
+components of size <= 4 * total input taxa, uniform across data.
+This limits diffuse chaining; it is a computational assumption,
+not a biological principle. Report the full ceiling too. No
+test of single true assertions separately. R637 conditional on
+finite cost (<=12M extra implied pairs per dataset for the
+guarded rule; assess measured controls too) and >=.002 mean
+TP-only reach after this size limit. Nomination before scoring.
+Within this domain compare a full projection to vetoing any
+incompatible old root split, any taxon overlap across sources,
+or nonparticipating members. Never omit part of an accepted
+component. R169 gates, no selection on previously tested transfer.
+Bound storage before execution. R541B active.
+
+R635 109418..20, 386 MiB total raw artifacts. QfO all-anchor
+graph product census verified without materialization (17.66B
+new), parents 2.83M, relay balanced 10.13M. R636 preflight
+unit test: correction to cardinality, 9+20+4+6 = 39, not 41.
+The enumerated alternatives above are unchanged. Seven direct
+graph comparisons passed including mismatched opposing children.
+
+### R637 fixed veto definitions before R636 readback
+
+Take all and the three specified vetoes plus their conjunction:
+(1) roots, all old groups in the component must have intact
+candidate sources and no new pair internal to an old group;
+(2) disjoint, no taxon represented in two different old groups
+being joined; (3) covered, every member of the proposed block
+must occur in an added relationship. Score the five as-is.
+Existing dirty components may share a membership class but may
+never take part in new pair inference. Verify full limited
+projection by direct closure and equivalence of native unions
+to inferred groups before testing whole-component filters. R169
+screen and transfer sequence as in R629, with same exposure rules.
+
+### 02:52 UTC. R636 readback; R638..639 scope
+
+R636 109421..3 all 39 listed alternatives qualified. Largest
+limited QfO product 2146270 calls. Peak relay highest limited
+ceiling +.02038 (mean .84449). R637 109424..6 active, only
+cache costs. No tuning or method comparison using these ceilings.
+
+R638 ask whether even *removing* the 4x-taxa limit and allowing
+perfect decisions to include or exclude WHOLE components can
+attain the targets. No inference from reference data. Marginal
+weighted, smoothed and raw charges computed without enumerating
+dense hypotheses. Compare all 39 x 5 endpoints in limited and
+unlimited scope to R636 favorable counts, and compare per-rule
+limited controls using the ordinary R637 pipeline in R639.
+Use all 39 global sets; no mixing among endpoints to infer a
+strategy. Under fixed total added weight (TP+FP), descending
+marginal precision maximizes TP for fractional independent blocks.
+For one pooled endpoint this optimizes both F1 and precision
+at that weight. Search all prefix vertices plus any fractional
+crossing of Pmin: the objective is linear-fractional and monotone
+or constant within each prefix segment. This is an *upper bound*
+for the integer problem. For macro SwissTrees take separate
+family-wise maxima of P and R, a looser bound. Include even
+the bound without any P guard. Verify via small enumeration
+and independent rational inequalities (R639). No signal, family
+or reference labels from the bound can enter the algorithm.
+Upper checks only, ~1 GiB extra disk, free 412 GiB.
+
+### R637..639, 02:57 UTC
+
+R637 109424..6 eight of 195 pass point gates, highest of those
+base-all +.00046526 (17,37,8 TP on Three, VGNC, TF, 0 FP).
+twice-open +.01211474 loses P on OB, VGNC & TF; balanced-open
++334 TP/0 FP on Three but OB +683/1948, TF +1740/541. Reject.
+R638 109427..9 and R639 109430..2. All 195 limited open
+endpoint scores agree exactly. The no-op oracle test needed
+rational inputs on *both* sides, avoiding float 18/56 vs 9/28.
+For each scope/rule average the five bounds in R639_bounds.
+Highest unrestricted-size P-constrained upper mean .84492628180
+(peak); even with fractional choices and oracle knowledge never
+.85. Highest limited .84220285034 peak. Remove precision *and*
+size gates: best upper mean .85337076220 base (.88078180833
+when ignoring FP). Neither bound is a prediction. All-unlimited
+parsimony .8472731788 F1 mean, reaches TF .75381953 (+6519TP,
+1639FP, 1815 TP in just one decision) at P .9165242 vs .9595651;
+VGNC P .99554654, OB P .818506. This is a charge diagnostic
+on raw CC, not an inference setting. 946 research tests passed.
+R541B still active. Disk 412 GiB free.
+
+    python clade_maps.py DS R635-DS
+    python other_reports.py R635 census
+    python closure_meet.py DS R636-DS
+    python other_reports.py R636 capacity
+    python meet_projection.py DS R637-DS
+    python followup.py R637
+    python component_cost.py DS R638-DS
+    python other_reports.py R638 costs
+    python component_bound.py DS R639-DS
+    python other_reports.py R639 bounds
