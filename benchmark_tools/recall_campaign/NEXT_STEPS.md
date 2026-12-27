@@ -163,3 +163,11 @@ in results/R836-qfo. Require R837 evidence check and list
 instrumentation explicitly before assembling R744. R809 and
 R810 exact. R812 110774 active. R541C finished primary search.
 Include second_balance and R834b aggregate checks in R754.
+R541C 110603 completed, eight files match frozen digest;
+D 109283 active since 14:49 UTC. No cause established for
+prior errors. R812 tree replay in progress. R802 complete,
+R805 requires all controls. R837 after R836 110817; can
+preflight seq separately via stock_parity.py R837a-qfo R836 seq.
+R838-840 verified. R839 uses per-score-unit maximum matching,
+R840 direct-only limits; never compare these to a fitted model
+as predictions. Include R840 in next portable packet.

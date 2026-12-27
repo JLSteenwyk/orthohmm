@@ -522,6 +522,28 @@ before thresholding on 17,173,639 proposals and scores, including
 implementation. This agreement cannot explain the separate failed
 end-to-end or stock-package runs.
 
+How much can target selection alone change? [R839](R839_units.tsv)
+assigned each still missed pair without a primary or secondary hit
+to at most one passing direction. The original schedule allows one
+target per query and missing species. For each scoring unit, maximum
+matching and a vertex cover of equal size certify the limit. For
+Phy, only 450 of 1,217 such opportunities on OrthoBench and 794 of
+1,282 on TreeFam-A fit at once. All 13 VGNC, 108 SwissTrees and
+203 Three Kingdoms opportunities fit.
+
+If every assigned pair became a true positive and all other calls
+stayed fixed, Phy mean F1 would increase from 82.41% to 83.40%.
+Even unlimited targets in scheduled directions yield only 83.75%.
+Querying **all** family members against missing species with unlimited
+targets would raise this optimistic value to 85.76%. In contrast,
+using all existing direct hits to recover the missed positives
+they support, with no new hits, would give 87.27%. These
+[per-endpoint](R840_limits.tsv) and [mean](R840_summary.tsv)
+calculations use reference labels, allow free reassignment without
+displacing existing calls and ignore indirect effects and group
+consistency. They bound direct additions under those assumptions,
+not the effect of reclustering or phylogenetic inference.
+
 ## Independent tests and stress tests
 
 The first seven conditions used ten post-lock Zombi seeds and the

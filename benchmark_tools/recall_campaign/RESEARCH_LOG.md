@@ -12789,3 +12789,40 @@ the same parent and the installed R724 child. 38 tests passed.
     python second_balance.py
     python stock_difference.py R835-qfo
     python stock_observed.py R836-qfo
+
+### R837-R840. Direct search capacity and numerical margins (Dec 27, 14:51 UTC)
+
+No selection. Preserve R138. R837 checks installed replay by protein
+identity, including permutation of database and queries, against
+R809 in both modes. Pending R836; 110817 is instrumented. Independent
+log-domain classification in R838 agreed on all 17,173,639 R809
+decisions, including 1,692 numerical zeroes (accepted). The smallest
+absolute log(E/0.0001) was 0.000202128. One integer raw score point
+would change 4,037 passes or 4,120 rejections. This does not test
+a different raw input or explain failed runs.
+
+R839-R840 are conditional diagnostics, not prediction methods.
+Both directions compete for one recovery of the same reference pair.
+A scheduled query has one nomination per absent species. Check a
+maximum bipartite matching against an equal-size cover separately for
+each score unit, keeping noneligible positives in denominators. Compare
+unlimited capacity at that schedule, with all members, also singletons,
+then any cross-species passing direction; keep FP unchanged. The second
+set of rows adds perfect utilization of all existing direct evidence.
+This ignores cross-family competition, lost calls and transitive links.
+See REPORT.md. The Phy 83.40% limit for direct-only retargeting is
+below the 85% objective even under these favorable assumptions.
+
+One release01 CPU; from the campaign directory in the documented
+environment, where STUDY is ob/three/qfo. The last script runs
+on compact portable tables. 24 focused tests passed.
+
+    python second_margin.py R838-qfo
+    python second_slots.py R839-STUDY
+    python second_limits.py
+
+R541C 110603 finished (~11,766 s, shared host). Preflight via
+release_check.verify_run using R540 and R222 verified all eight
+files and nine stage records vs R144. This does not resolve the
+other two attempts or constitute a timing replicate. 109283
+is the separate 32-CPU fresh QfO phylogenetic CLI.

@@ -16,7 +16,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     burst_panel order_panel dense_cases expansion_summary expansion_policy
     expansion_intervals expansion_marker_support guide_balance functional_channels support_balance
     raw_score direct_groups direct_qfo raw_compare
-    second_balance""".split()
+    second_balance
+    second_limits""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -57,7 +58,8 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R760_sources R760_markers R760_topology R761_support R761_splits R762_counts R762_calls R763_balance
     R826_sources R827_scores R827_jobs R828_labels R829_check
     R327_identity R810_parity R832_design R832_targets R833_positives R833_errors R834b_scope
-    R834b_channels R834b_room""".split()
+    R834b_channels R834b_room
+    R838_margins R839_units R840_limits R840_summary""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
