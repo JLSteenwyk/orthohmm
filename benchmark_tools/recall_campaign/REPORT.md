@@ -569,6 +569,67 @@ These are pair additions, not necessarily valid group partitions.
   [R843](R843_choice.tsv) the prefix counts and [R844](R844_summary.tsv)
   the re-scored limits. No cutoff was adopted.
 
+### Can one set of disjoint groups represent these relationships?
+
+The **Seq F1** column is measured, with recovery enabled. The
+other columns are properties of labels, not new inference results.
+Eligible TP excludes within-species positives from the set of
+possible calls, not from reference denominators. Retaining all
+eligible positives forces the endpoints of each path into one group,
+including any labeled negative spanning the path. The error floor
+is a lower bound on incorrect calls plus missed eligible positives
+for *any* disjoint grouping. The three F1 columns are percentages.
+
+<!-- disjoint -->
+| Endpoint | Eligible TP | Forced FP at all TP | Error floor | Seq F1 | Label example F1 | Upper limit |
+| --- | --- | --- | --- | --- | --- | --- |
+| VGNC | 23,932 | 4 | 4 | 75.05 | 98.07 | 99.99 |
+| SwissTrees | 4,313 | 3,219 | 582 | 70.16 | 80.01 | 92.05 |
+| TreeFam-A | 42,950 | 13,164 | 5,115 | 67.23 | 73.80 | 93.47 |
+<!-- /disjoint -->
+
+The forced negatives and upper limits allow a separate solution
+per scoring unit. A path of two positive labels closed by a negative
+requires at least one mistake. Charging each edge at most once
+gives the error floor. Additional weightings bound F1, keeping
+the original order of averaging, smoothing and scorer rounding.
+An independent reader verified all 134,153 weighted path records,
+including repeated paths with different weights. These are not
+independent observations. See [protocol](GROUP_CONSTRAINTS.md),
+[certificates](R870_verified.tsv) and [limits](R869_limits.tsv).
+
+The [label example](R875_examples.tsv) uses **one** disjoint
+assignment across all three endpoints. It preserves only the known
+true Seq decisions, completes positive components free of scored
+negatives, and otherwise separates unsupported genes. It increases
+both axes on all three endpoints. This proves that disjointness
+alone cannot explain the low scores. It does not show how to
+identify the correct decisions without knowing the answers.
+Requiring every eligible positive simultaneously, regardless of
+errors, forces 3,684 VGNC negatives rather than four. No pair in
+this union was labeled in opposite directions. The coupling arises
+through other genes. See [joint design](GROUP_FEASIBILITY.md).
+
+Native Phy reports pairwise relationships, not the complete set
+of cross-species pairs in disjoint groups. Keeping every recovered
+Phy true call within its reference unit and replacing the pairs
+with a disjoint grouping would force at least 1,513 additional
+SwissTrees and 1,729 additional TreeFam-A errors. This is not
+an estimate of the effect of running Phy instead of Seq.
+[R871](R871_closure.tsv) tests all 12 sets of predictions. A
+conflict rules out exact reproduction with disjoint groups; no
+conflict in the scored pairs does not demonstrate a partition.
+
+Repeating this calculation for the *currently called* true
+relationships across all three references ties 873 of the 14,201
+VGNC false positives of recovery Seq to other correct calls. Only
+two are required by its VGNC positives alone. The corresponding
+fractions on SwissTrees and TreeFam-A are 934/1,337 and
+2,906/5,641. The remaining errors could be removed if the
+correct labels were known. These limits concern the scored
+subset, not unannotated calls or practical separation by a model.
+See [R877](R877_interaction.tsv).
+
 ## Independent tests and stress tests
 
 The first seven conditions used ten post-lock Zombi seeds and the

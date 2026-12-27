@@ -57,6 +57,11 @@ import broad_contributions
 import branch_summary
 import copy_account
 import copy_effects
+import group_limits
+import group_readback
+import group_examples
+import profile_scope
+import group_interaction
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -402,6 +407,11 @@ def run():
         (branch_summary,("R787_effects",)),
         (copy_account,("R790_cost","R790_rescue",)),
         (copy_effects,("R794_effects","R794_trees",)),
+        (group_limits,("R869_limits","R869_units","R869_guards",)),
+        (group_readback,("R871_closure",)),
+        (group_examples,("R875_examples",)),
+        (profile_scope,("R865_timing","R865_scope",)),
+        (group_interaction,("R877_interaction",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

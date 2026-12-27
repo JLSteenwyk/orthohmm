@@ -106,6 +106,27 @@ Look in `benchmark_tools/recall_campaign/`:
   maximum matching or prove prefix optimality without the full
   evidence. See second_slots.py, direct_contacts.py and direct_prefix.py
   in the research branch for the original algorithms.
+- **What can disjoint groups represent?** GROUP_CONSTRAINTS.md
+  specifies a post-selection calculation, not a prediction rule.
+  R867_units counts eligible labels and negatives inside a connected
+  component. R870_verified records capacity checks against original
+  labels for the certificates summarized in R867_profiles. Use the
+  research driver group_witnesses.py for that source-dependent step.
+  The ZIP checks the compact totals, reconstructs the R869 limits and
+  compares per-unit forced and observed decisions (R868/R871). It
+  does not redistribute gene IDs or independently regenerate witnesses.
+  Under GROUP_FEASIBILITY.md, R874 uses labels to construct examples,
+  R875 rechecks every unit count, protection rule and limit. These are
+  neither method scores nor extra arms used to rank tools.
+  R876 varies which other endpoints' true calls are preserved;
+  R877 reports the increment and interaction of requiring both.
+  The VGNC, SwissTrees and TreeFam-A obligation masks use bits
+  1, 2 and 4. Counts on mixed paths are not additive.
+- **Where did time go in profile setup?** R864_inventory checks 11
+  matrices per file. R865 rechecks the input, matrix and order grids,
+  then separately links historical kernel CPU to each R711 instrumented
+  parent. Do not add this subset to pipeline times or compare across
+  the two timing windows.
 - **Which alternatives?** R645 lists the source screens and
   objective envelopes; R646 distinguishes post-selection exploratory
   projections from a production choice. The source screens in the

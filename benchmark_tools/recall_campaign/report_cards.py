@@ -250,7 +250,21 @@ def broad():
     return md(["Mode","Input taxa","Control F1","Recovery F1","OrthoFinder F1","dP","dR"],data)
 
 
+def disjoint():
+    exposure = keyed(records("R869_limits"),"endpoint")
+    examples = keyed(records("R875_examples",protect="1",rule="clean"),"endpoint")
+    controls = keyed(records("R827_scores",configuration="OrthoHMM2-Seq",arm="recovery",study="qfo"),"endpoint")
+    data = []
+    for e in ("VGNC","SwissTrees","TreeFam-A"):
+        w,x,s = exposure[e,],examples[e,],controls[e,]
+        data.append([e,*(f"{int(w[k]):,}" for k in ("cross","forced_negative","min_cross_errors")),
+                     pct(s["f1"]),pct(x["f1"]),pct(w["f1_upper"])])
+    return md(["Endpoint","Eligible TP","Forced FP at all TP","Error floor","Seq F1",
+               "Label example F1","Upper limit"],data)
+
+
 CARDS = dict(funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,
+             disjoint=disjoint,
              ablation=ablation,guide_counts=guide_counts,family_limits=family_limits,
              transfer=transfer, broad=broad, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)
 

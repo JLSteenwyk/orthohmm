@@ -13087,3 +13087,33 @@ implied by disjoint closure of its true positives. The predictions
 differ, so the latter is not a causal decomposition of the Seq to
 Phy change. Eight of 12 arms gave at least one explicit witness on
 each tree reference. Absence of a witness is not proof of disjointness.
+
+### 2026-12-27 16:47 UTC | Joint witnesses and isolation plan
+
+R874 110954. A connected-component assignment on the union of
+71,195 eligible positive observations, 71,148 distinct pairs,
+necessarily induces 20,067 scored negatives if all are retained.
+No sign conflict on the same positive pair. VGNC alone implies
+4 negatives; all three references imply 3,684 VGNC negatives.
+R875 verified 120 unit records for the six examples and every
+upper bound. At fixed retention of all known true Seq calls,
+the clean protected example reaches 98.07/80.01/73.80 F1 (%).
+These calculations use true labels as inputs. No predictions
+were supplied to an external scorer and no method was selected.
+
+R876 110959 compared the 12 matched outputs at fixed TP and
+negative eligibility. R877 reconciled 960 unit x reference-set
+combinations and monotonically increasing constraints. Under
+disjoint reporting only 2 VGNC errors are implied by the VGNC
+true calls of recovery Seq, 46 including SwissTrees, 831 including
+TreeFam-A, 873 including both. Orthology pairs are not in general
+the set induced by a partition. 84 tests passed, one warning.
+The five new portable readers passed a direct check after adding
+R877. 16 report cards verified. A new ZIP replay is due.
+
+R861f/g/h exact on independent scalar reference. R861i 110917
+stopped before profile lookup with changed norm at part 20,
+first repetition. R861j 110918 completed. Preserve observed
+order and outcomes. R878 fixed before R879, four alternating
+triplets with archived integers replacing every live Viterbi
+call. R873 after R862 for paired changes. Do not infer causation.

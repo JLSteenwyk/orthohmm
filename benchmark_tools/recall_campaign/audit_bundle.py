@@ -20,7 +20,9 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     second_limits
     direct_bound
     dense_pairs dense_errors dense_inventory broad_report broad_precision broad_contributions
-    branch_summary copy_account copy_effects""".split()
+    branch_summary copy_account copy_effects
+    group_examples group_limits group_readback profile_scope
+    group_interaction""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -68,7 +70,11 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R707_changes R707_support R751_cases R752_counts R753_verified R755_origins R765_capacity
     R765_overview R766_channels R766_bounds R786_bindings R786_layers R786_moves R787_effects
     R788b_bins R789_layers R789b_incidence R790_cost R790_rescue R792_attempts R793_scores R793_trees
-    R793_changes R793_channels R794_effects R794_trees""".split()
+    R793_changes R793_channels R794_effects R794_trees
+    R864_inventory R865_scope R865_timing R867_units R867_profiles R868_outputs R869_limits
+    R869_guards R869_units R870_verified R871_closure R874_scope R874_profiles R874_units R874_arms
+    R875_examples
+    R876_links R877_interaction""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
@@ -77,7 +83,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "BROAD_PROTOCOL.md",
         "RAW_CHECK.md",
         "DIRECT_LIMITS.md",
-        "REFINEMENT_DIAGNOSTIC.md","COPY_DOWNSTREAM.md"]
+        "REFINEMENT_DIAGNOSTIC.md","COPY_DOWNSTREAM.md",
+        "GROUP_CONSTRAINTS.md","GROUP_FEASIBILITY.md"]
 
 
 def paths():

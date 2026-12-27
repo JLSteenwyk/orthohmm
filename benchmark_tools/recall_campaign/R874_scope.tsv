@@ -1,0 +1,2 @@
+dataset	proteins	cross_labels	unique_cross_positive	repeated	opposed	joint_forced	unique_forced	true_retained_min	components
+qfo	984137	71195	71148	47	0	20067	19999	50990	16249

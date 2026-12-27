@@ -106,3 +106,8 @@ and two prior failed attempts. Use R744 only after R836 R837.
 R864/5 complete. R867 and R870 checked. R868 110936. R869 after R870; R871 after R868. No retuning.
 R871 requires R868. R872 fixed for joint feasibility before R874.
 R861e failed, norm before take, R873 quantify all archived event records later. R861d passed. Continue at R873.
+R873 after R862 via one release01 CPU. R874,R875 passed. R876 110959
+then R877. R878 protocol, then R879 archived_scores. R861e+i changed norm.
+R876 and R877 complete. Next R879 after preregistration commit.
+R879 archived_profiles.run, signatures include stability_cohort.py
+as well as the R861 pins. Keep them unchanged.
