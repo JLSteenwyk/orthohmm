@@ -51,3 +51,16 @@ Updated 2026-12-27 03:47 UTC
   REPRODUCE.md, evidence checks and BEST_CONFIG.json. Publish
   validated R138 results only after independent validation; preserve
   comments and user edits. No research artifacts in application.
+- R657b 109558 clean CPU wheels release f9409c9d; R658
+  109562 avx4, 109563 scalar1nojit, 109564 avx1, 109565 scalar4.
+  Don't modify wheel_build.py or wheel_replay.py while active.
+  Collect replay (datasets avx4 scalar1nojit avx1 scalar4), then
+  wheel_check.py. Installation contrast only; not new validation data.
+- R659 verified. R660 YGOB 109609, QfO 109613, Three 109614, OB
+  109615 follows Three (afterany). R661 pilot YGOB 109608.
+  See RESEARCH_LOG for R661 other controls and R662..666 plans.
+  Never edit expansion_inputs.py / expansion_phy.py; pinned.
+  Check inputs, species trees, raw re-use and outputs before reporting.
+  No tuning or re-opening selection. R541 and R614 priority.
+- R651 complete, R652 last batch running, 109496 pending.
+  R658 109563 remaining last two 16-taxon checks.

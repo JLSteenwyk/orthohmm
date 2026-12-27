@@ -10456,3 +10456,137 @@ Retain R655 initial attempts table. For final roll-up call
 allocation_audit.run("R<new>", <max_job_id>) and status_audit
 on the expanded tables. Do not rewrite earlier R647 or R536.
 R650..2 must not be modified while active, nor R653 after queue.
+
+### 03:58 UTC. R657/R658, independent installations
+
+Scientific selection is closed. This is an engineering equivalence
+test on the first already-used divergent and turnover R147 seeds
+(8 taxa) and first turnover R148 seed (16). No new data and no
+selection; these repeated cases do not add to independent n.
+Prior R150/R152 outputs remain frozen. 376 GiB free at launch;
+allow 2 GiB for the duplicate installations and short runs.
+
+R657 109557 stopped *at probe* after the baseline wheel installed:
+the ctypes wrappers return (lib, available). The diagnostic treated
+this tuple as the library. No predictions. R657b 109558 explicitly
+checked both flags, locations of all three loaded libraries and
+the Leiden extension, and the compiled Viterbi AVX2 capability.
+Independent unpacked git archives from f9409c9d; installed CPU wheels
+without network, dependency resolution or cache; existing Python
+dependencies and pinned Leiden/MAFFT/FastTree, no source checkout
+on the CLI import path. 42 Python files identical; three baseline
+kernels differ from native, native hashes equal R540. This is a
+different ISA target on the same host, not a second architecture.
+No JIT means Numba JIT disabled, NOT absence of the C kernels.
+High sensitivity still requires a compiled pair alignment kernel.
+
+    python wheel_build.py R657b-all  # 1 core
+    python other_reports.py R657b builds --datasets all
+    python wheel_replay.py R658-avx4    # 4 physical cores
+    python wheel_replay.py R658-avx1    # 1
+    python wheel_replay.py R658-scalar4 # 4
+    python wheel_replay.py R658-scalar1nojit # 1
+    python other_reports.py R658 replay --datasets avx4 scalar1nojit avx1 scalar4
+    python wheel_check.py
+
+Use /usr/bin/time -v in the same verified e5c environment as R653
+to launch jobs; wheel_replay internally isolates the installed CLI.
+R658 jobs 109562..109565. Compare HMM IDs/scores, graph, partition,
+final groups, candidate records, alignment and raw tree inventory,
+species tree, reconciliation events, confidence, recovery evidence,
+HOGs, pair table and re-derived scored sets. Reference validation
+comes from simulation_report.audit, not merely the printed F1. No
+timing claim. 11 focused tests passed including digest substitutions,
+backend identity, duplicate or incomplete runs and misreported scores.
+
+### 04:03 UTC. R659-662, canonical expansion ablation
+
+The earlier 2 x 2 x 2 table predates canonical search order. Its
+SwissTrees expanded reconciled p1_c1_r1 F1 .833513 differs from
+the canonical .831348. Never compare recovery directly against a
+different run as an ablation of expansion. Retain that table intact.
+Question for reporting only: holding the canonical HMM evidence,
+profile refinement and tree pipeline fixed, where does conventional
+candidate expansion help, and how does its effect differ from
+optional recovery? Selection remains closed. This is neither a new
+option nor a timing experiment. No further parameter fitting.
+
+- R659: Reconstruct the original partition *exactly*, verify each
+  archived expanded family is the recorded union of intact seeds.
+  Verify canonical order, gene universes, species/input/edge hashes,
+  ambiguous families requiring a tree and reusable raw tree identities.
+- R660: For each input run native e5c Phy from the fixed Seq products
+  WITHOUT satellite expansion. Reuse only verified raw unrooted
+  trees from identical protein sets under the same sequence, aligner
+  and model hash. Recompute all changed trees; rerun species inference
+  and reconciliation. No constraints borrowed from expanded inference.
+  Record a failure if the original groups cannot support a tree.
+- R661: Positive controls with the expanded families and their original
+  constraints must recover the full R002 native groups and pairs.
+  No copied predictions, no supplied guide. R662: evaluate identical
+  cohorts; report sequence membership, unexpanded reconciliation,
+  provisional expanded closure (not orthology), expanded reconciliation
+  and optional recovery separately. Marginal effects are descriptive
+  and ordered, not independent gains. YGOB post-selection context only.
+  Storage ~16 GiB allowed; free ~374 GiB; respect R541 priority.
+
+### R659 result and conditional R663-666, 04:10 UTC
+
+The first local dry check supplied short tool names instead of the
+resolved native paths used in the raw-tree hashes; the actual
+phylogeny config validator resolves both, no match relaxation. R659
+jobs 109597..109600. All candidates are complete unions of the
+recorded seeds with unchanged search and graph, every expanded raw
+tree has a matching hash. Original vs expanded marker counts:
+OB 200/200, Three 42/28, QfO 18/25 and YGOB 200/200. Even equal
+counts represent different families. 4213,10411,14372,350 new
+trees required respectively. R660 YGOB/Three/QfO 109609/614/613
+and OB 109615 after Three. R661 YGOB 109608. Verify pilot before
+adding further R661. Both methods call unmodified e5c inference
+and replace only the read-only raw tree cache location; native
+input hash matching remains active. No timing claims.
+
+Prospective reporting extension before seeing *any* new scores:
+R662 six outcomes: original or expanded sets before and after
+reconciliation, recovery Seq and Phy. Pair changes, coverage and
+uncertainty per R000. For successful R660/R661 comparisons, check
+guide mediation with the two off-diagonal cells R663 (original
+family trees under expanded guide), R664 (expanded family trees
+under original guide). Use the identical raw trees and constraints
+for both guide choices. No guide estimated from reference labels,
+no speculative extension to a new production policy. Re-run
+native reconciliation with the alternate supplied tree, verify
+topology, branch provenance and output inventory, no realignment.
+R665 decompose change by both orders (fixed guide vs fixed family
+sets) and retain adverse interactions. R666 verify R660 QfO scores
+against the pinned offline evaluator where equivalent. Crossed
+products for mechanism only. New scratch budget <15 GiB in addition
+to earlier 16 GiB (362 GiB free; original QfO Phy directory 2.9 GiB).
+No influence on parameter selection, these are not new holdouts.
+
+### 04:17 UTC. Installed package and ablation protocol
+
+R658 three groups of six identical (109562,109564,109565).
+No-JIT large case running. R651 completed. R652p7 running.
+R659 reconstruction table and R660..R666 scripts recorded
+prior to assessing any ablation. 1013 tests plus 6 focused offline
+submission tests passed (first adversarial fixture corrected to
+supply a change rather than a merged table record). Positive
+control pilot and original YGOB under way. No presumption of
+successful runs; use recorded receipts, not a queued design.
+
+    python expansion_inputs.py R659-D
+    python expansion_phy.py R660-D original
+    python expansion_phy.py R661-D expanded
+    python expansion_outcomes.py R662-D
+    python expansion_guide.py R663-D original
+    python expansion_guide.py R664-D expanded
+    python expansion_cross.py R665-D
+    python expansion_official.py R666
+
+D = ob, three, qfo, ygob in original e5c environment. Collect
+with other_reports using --datasets ob three qfo ygob, and
+respectively sources, trees, trees, 'cells differences', guides,
+guides, 'cells differences effects'. R666 is a separate QfO
+official assessment under recall_20261225/official with one fresh
+offline work directory. Keep Nextflow record and logs.
