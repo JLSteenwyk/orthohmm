@@ -561,3 +561,17 @@ R649 search stage conditions on eligibility. For VGNC and TreeFam-A
 this explains the differences of 2 and 202 directly supported
 labels. R834b keeps the same full score denominators while separating
 all within-species exclusions before reconciling.
+
+### R836 and R861
+
+R836 (110817) is not a successful replication. Both partial traces
+remain inspectable. One contradictory significant Phy score sufficed
+to reject the branch. No averaging, silent preference, or selective
+merge. R889 and R890 (111038, 111044) failed on import before
+data collection: the control checkout predates recovery. R889b
+binds the recovery module first and R890b reads the pinned source
+digest without importing that module. The data are unchanged.
+R861e and R861i are failed stability probes, not blank entries.
+No pass-probability or root-cause claim follows. Gene/record
+relabeling invariance is not supported (R784), and exact fixed
+simulation reproductions do not imply invariance to renaming.

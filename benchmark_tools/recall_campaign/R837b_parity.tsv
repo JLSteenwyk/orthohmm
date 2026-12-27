@@ -1,0 +1,2 @@
+dataset	mode	blocks	tested	matching	choices	score_differences	evalue_differences	passed	shared	lost	gained	reordered_queries	reordered_targets	reordered_rows	hits
+qfo	phy	5	17173639	17173639	0	99	99	569944	569944	0	0	0	0	0	548be142c68934202fd50c4b5d0d52b75302ef9d7dd7f12a2d77e3d5e1cff3a0

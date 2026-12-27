@@ -13149,3 +13149,63 @@ Swiss intervals and recall mass. Final-group selection alone
 cannot recover all of the gap; final group edges are not
 equivalent to native ortholog predictions. R861m passed.
 A new portable extraction audit is due after adding the readers.
+
+R886 and R887. Post-selection definition check, no change to scores.
+Compare the root HOG file and reported group file as complete
+partitions, using the same OrthoHMM2 and OrthoFinder inputs as
+R882. For OrthoFinder, confirm reported counts against the archived
+group-stage audit, require exact matching of every restored
+identifier, add singleton rows only to complete the internal
+N0.ids.tsv, and compare with the reported native pair inventory.
+Check official count hashes on OB, Three, and membership controls
+from R883 for QfO. Report the five contrasts per arm with weights
+unchanged. No claims regarding the accuracy of native pairs are
+to use group cliques instead. Three one-CPU jobs, 12 GiB each,
+calculation read-only on prior products, expect <10 MiB written,
+272 GiB free before launch.
+
+R886 and R887 passed. OrthoHMM2 root memberships equal all six
+full-run products. OrthoFinder later root groups, including
+singleton padding, split 21, 32 and 252 groups for OB, Three and
+QfO; 16,109 of 14,215,382 native calls span such a later split,
+including five TreeFam-A positives. No OB or Three benchmark unit
+changed. The QfO group clique diagnostic changed by less than
+.016 pp (largest absolute F1 change). No substitution in ranks.
+R888 will verify each fingerprint contrast and assign a descriptive
+earliest difference by field order; no claim of causal dependence.
+
+R879 job 110977 completed all 12 with archived integer scores.
+R880 reconciled parent, each process receipt, log, stage order and
+scalar block summaries. 416/416 complete block comparisons for
+each of stock, direct and sentinel. Negative results do not
+distinguish causes. R861n verified (14/16 attempts available).
+
+### 27 December, 17:35 UTC. Inputs, implementation and repetition
+
+* R782 R783 R784 R888: all 1,600 clean CLI calls and 2,080
+  contrasts accounted for. All 320 matched four-CPU checks
+  reproduced archived biological products. The 320 one-CPU
+  comparisons agreed byte for byte. On the main 70 histories
+  by condition (ten independent histories), renaming genes
+  changed the pair sets of 1/70 Seq control, 19/70 Seq recovery,
+  16/70 Phy control and 27/70 Phy recovery despite unchanged
+  search sets. Mean paired Phy recovery F1 gain remained positive,
+  but its small mean precision contrast changed sign. No tuning.
+* R862 R873: 16/16 processes registered; 6/8 stock and 8/8
+  alternative passed. Two nonrelease stock builds changed 8 or
+  6 comparison norms, none significant in the archived reference.
+  Both release pairs passed. R879 R880 without live scoring
+  passed all 12. These observations do not identify a cause.
+* R836, R837b, R889b, R890b: Seq complete but Phy stopped
+  in _leaders. Among 17,173,639 comparisons 99 observed Phy
+  integers differ (63 lower), all involving ten query rows
+  in 170670..170727. No changed Phy hit identity. Six accepted
+  scores differ including a single contradiction with the
+  99,044 repeated primary hits. All 99 fresh scalar results match
+  R809, not this trace. Original files, starts, partitions, seed
+  products, score tables and failures retained. R744 excludes all
+  three stock QfO attempts, reports only four completed inputs,
+  and labels both R837a+b traces as partial evidence.
+* R891 recorded prospectively for the long postsearch contrast.
+  Stock R724 interpreter, modified research worker, no relaxation
+  of input or product gates and no extrapolation to accuracy.

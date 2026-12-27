@@ -1,0 +1,2 @@
+run	dataset	job	status	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R861b	release	110910	0	244.78	444.44	1977256	99585b9055cf21dac27b3f4b1dd60132e9b81136777e79e58033148b02245cc9

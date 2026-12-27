@@ -79,6 +79,11 @@ def check(label, studies):
 def incomplete():
     a, = records("R808_boundary")
     b, = records("R835_boundary")
+    c, = records("R890b_boundary")
+    expect(c,a,"dataset source_seq source_phy seq_files seq_product passes phy_search phy_edges "
+           "phy_merges phy_seeds phy_candidates stock worker")
+    layers("qfo",int(records("R696_products",dataset="qfo",mode="seq",arm="recovery")[0]["genes"]),
+           records("R890b_layers"))
     seq, = records("R696_products", dataset="qfo", mode="seq", arm="recovery")
     phy, = records("R696_products", dataset="qfo", mode="phy", arm="recovery")
     changes = keyed(records("R835_changes"), "field")
@@ -91,7 +96,8 @@ def incomplete():
         raise ValueError("Unconfirmed QfO attempt")
     for label, r, stage, status, product, search in (
             ("R743a",a,"phy_worker","incomplete",a["seq_product"],a["phy_search"]),
-            ("R743b",b,"seq_counters","excluded",b["product"],b["primary"])):
+            ("R743b",b,"seq_counters","excluded",b["product"],b["primary"]),
+            ("R836",c,"phy_repeat_score","incomplete",c["seq_product"],c["phy_search"])):
         job, = records(label+"_jobs")
         if (r["dataset"]!="qfo" or job["status"]=="0" or r["attempt"]!=job["job"]
                 or r["parent"]!=job["sha256"] or r["diagnosis"]!="unresolved"
@@ -100,8 +106,8 @@ def incomplete():
             raise ValueError("Failure evidence differs")
         yield dict(series=label, job=r["attempt"], stage=stage, diagnosis=r["diagnosis"],
                    seq_matching_files=r["seq_files"], eligible_pair=0,
-                   hit_change=None if r is a else changes["recovery_significant_hits",]["delta"],
-                   link_change=None if r is a else changes["recovery_family_links",]["delta"])
+                   hit_change=None if r is not b else changes["recovery_significant_hits",]["delta"],
+                   link_change=None if r is not b else changes["recovery_family_links",]["delta"])
 
 
 def observer(total, detail, base):
@@ -126,17 +132,27 @@ def observer(total, detail, base):
 
 def run():
     initial = check("R742c",("ob4",))+check("R743",STUDIES[:-1])
-    traced = check("R836",("qfo",))
     failures = list(incomplete())
-    if len({r["job"] for r in failures+traced})!=3:
-        raise ValueError("Shared job with excluded attempt")
-    prior, = records("R837a_parity")
+    if len({r["job"] for r in failures})!=3:
+        raise ValueError("Duplicate excluded job")
+    proof, = records("R890b_boundary")
     base, = records("R810_parity")
-    by_mode = keyed(records("R837_parity"), "mode")
-    if set(by_mode)!={(m,) for m in MODES} or prior!=by_mode["seq",]:
-        raise ValueError("Traced Seq changed after readback")
-    observed = [observer(by_mode[m,],records("R837_blocks",mode=m),base) for m in MODES]
-    table(HERE/"R744_inventory.tsv",initial+traced)
+    counts, = records("R889b_counts")
+    observed = []
+    for name, mode in (("R837a","seq"),("R837b","phy")):
+        total, = records(name+"_parity")
+        row = observer(total,records(name+"_blocks"),base)
+        if total["hits"] != proof[mode+"_hits"] or row["mode"] != mode:
+            raise ValueError("Partial observations not linked to incomplete attempt")
+        if mode == "phy":
+            expect(counts,total,"",compared="tested",accepted="passed",different="score_differences")
+            if (counts["scalar_reference"]!=counts["different"] or
+                    counts["duplicate_conflict"]!="1" or not int(counts["significant"])):
+                raise ValueError("Changed score audit")
+        observed.append(dict(series="R836",job=proof["attempt"],eligible_pair=0,
+                             significant_score_changes=int(counts["significant"]) if mode=="phy" else 0,
+                             **row))
+    table(HERE/"R744_inventory.tsv",initial)
     table(HERE/"R744_exclusions.tsv",failures)
     table(HERE/"R744_observations.tsv",observed)
 

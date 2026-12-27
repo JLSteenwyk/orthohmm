@@ -64,6 +64,10 @@ import profile_scope
 import group_interaction
 import product_effects
 import product_gaps
+import root_effects
+import representation_summary
+import representation_audit
+import stock_summary
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
 
@@ -416,6 +420,10 @@ def run():
         (group_interaction,("R877_interaction",)),
         (product_effects,("R883_scores","R883_contrasts",)),
         (product_gaps,("R885_losses",)),
+        (root_effects,("R887_effects",)),
+        (representation_summary,("R784_overview","R784_effects","R784_contrasts",)),
+        (representation_audit,("R888_first",)),
+        (stock_summary,("R744_exclusions","R744_inventory","R744_observations",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

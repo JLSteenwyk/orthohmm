@@ -1,0 +1,2 @@
+run	dataset	job	status	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R861l	shuffle	110920	0	384.15	1006.51	1976280	69cc170bdaa071e90b1c1a0f7e8159fae7ef7e1c43d70912ca6a67a7d7bbc044

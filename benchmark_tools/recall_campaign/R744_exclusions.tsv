@@ -1,0 +1,4 @@
+series	job	stage	diagnosis	seq_matching_files	eligible_pair	hit_change	link_change
+R743a	110455	phy_worker	unresolved	8	0	NA	NA
+R743b	110740	seq_counters	unresolved	8	0	-1	-1
+R836	110817	phy_repeat_score	unresolved	8	0	NA	NA

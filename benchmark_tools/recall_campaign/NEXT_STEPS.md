@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-27 15:57 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-27 17:32 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -35,20 +35,12 @@ queue notes are in git history and the dated research log.
    and one("R615") only on complete success; not other_reports.
    Check individual studies against original ledger and preserve
    separate timing cohorts. No replacement of R138 biology.
-2. Stock installed worker R742c and R743 OB/Three/YGOB done.
-   QfO 110455 and 110740 failed. R836 110817 observed repeat
-   uses same scientific gates plus trace. Seq stock completed,
-   Phy active. R837a (110900) Seq-only preflight: all passed hits
-   agree; four rejected nominations differ (R858). On success
-   collect R836 replay layers qfo, R743 replay layers ob three ygob,
-   R837 stock_parity.py R837-qfo then collect blocks parity qfo.
-   Adapt R744 stock_summary.run() to the split cohorts and disclose
-   observer and cached sources, including previously failed attempts.
-3. R780 packaging protocol frozen. R782-p0..9 110623..632,
-   R783-p0..9 110662..671. No edits to pinned sources,
-   BEST_CONFIG.json or R781. Collect R782 attempts, R783 scores
-   contrasts. R784 representation_summary.run(). Distinguish
-   matched CPU repeats and identifier/order perturbations.
+2. R742c/R743 OB4/OB/Three/YGOB recovered. Three QfO replay
+   exclusions R743a,b,R836. Preserve R836-qfo in place. R837a,b
+   limited observations, R889b conflicts, R890b input boundary,
+   R744 separate inventory. No stock QfO two-mode confirmation.
+3. R780..784/R888 finished all 1600 and 2080 contrasts. Preserve
+   original installation, inputs, hashes. No new method selection.
 4. Sampling stress R702..707, R750..755, R766, R787, R790 and
    R794 passed; isolated R754 package now 366 files and 15 report
    tables. Direct score controls R838..844 completed. REPORT.md
@@ -65,12 +57,10 @@ queue notes are in git history and the dated research log.
    R813-815 with R816 by arm; R820..823 then R824 both conditions.
    R817 copy_joint and R825 copy_guide_effects need R800. No changes
    to the pinned copy drivers until complete. Post hoc only.
-7. Numerical controls R845..858. R856a passed. Research zero-row
-   lookup R856b..e 110890..893 running sequentially. Collect
-   summary and steps on success. R859 stock 110903 and sentinel
-   110904 monitor full secondary recovery; collect checks, choices,
-   blocks, boundaries. If signalled use R*_failure.tsv and declare
-   wall, CPU and RAM there. Record all failures. No causality claims.
+7. R845..865 R873 R878..880 numerical controls complete. Stock
+   attempts R861e,i stopped, sentinel is research only. No causal
+   claim. Next R891 research-only two-mode workflow challenge;
+   no substitution in R744 or final outcomes.
 8. Production-equivalent tests, coverage, docs and CI have passed
    on f9409c9d. Check every research push. Interim ledger audit
    passed (through 110904, 2195 included plus 21 deferred). Strict
@@ -87,36 +77,7 @@ queue notes are in git history and the dated research log.
     control order and external precision losses explicit. Do not
     edit the old Table_S4.tsv used by frozen calculations.
 
-Current experimental IDs through R859. Continue at R860.
-R860 fixed protocol before R861. R856b matched, c through e progress.
-16 consecutive R861 jobs (110909..924 afterany) with order
-in stability.plan(), 5e2b3f75. None excluded. Individual jobs.tsv
-for each outcome, *_failure.tsv for signals. R862 after collection.
-Do not edit stability.signatures() files. Next ID R862.
-R861a first process confirmed. R862 stability_cohort.collect(save=True)
-after all. R863 scalar reversed exact. R864 profile inventory 110930.
-R856c verified. R859-stock passed 1206 checks. R743 receipt
-collection excludes QfO as planned. Next R865.
-R865 profile_scope.run() after R864. Two of 16 R861 observed.
-R856d complete. Continue at R866.
-R866 representation constraints plan before R867..870.
-R856e R859 both exact. R861a..c preflight passed. R744 summary
-adapted for separate observers; preview passed on R742c R743 R837a
-and two prior failed attempts. Use R744 only after R836 R837.
-R864/5 complete. R867 and R870 checked. R868 110936. R869 after R870; R871 after R868. No retuning.
-R871 requires R868. R872 fixed for joint feasibility before R874.
-R861e failed, norm before take, R873 quantify all archived event records later. R861d passed. Continue at R873.
-R873 after R862 via one release01 CPU. R874,R875 passed. R876 110959
-then R877. R878 protocol, then R879 archived_profiles.py. R861e+i changed norm.
-R876 and R877 complete. Next R879 after preregistration commit.
-R879 archived_profiles.run, signatures include stability_cohort.py
-as well as the R861 pins. Keep them unchanged.
-R879 110977 via archived_profiles.py. R861k/l verified. R882 110999; R883 and evidence packaging after collection. No effect on selection.
-R882 R883 passed 18 checks. R884 111009 paired path readback then R885. Keep R861/R879 signatures unchanged.
-
-R884 and R885 done. R861m passed. R886: matched sensitivity of
-reported memberships to later root HOG tables (secondary, no change to
-benchmarks), including checked input aliases and singleton padding.
-Keep PRODUCT_PATHS.md unchanged until evidence is packaged.
-Track R836 (R837b after trace), R861 then R862/R873, R879 then
-R880, R782 then R783/R784, R798 then R799 onwards.
+R866..877, R882..887 complete. Cite PRODUCT_PATHS.md, R885_losses,
+R887_effects in report. No change to selected methods. Next R891.
+R890b verified all upstream evidence. R744 records partial observations only for R836.
+R891 preregistered; use lookup_challenge.py R892-qfo. Then R893. No stock or R138 substitution.

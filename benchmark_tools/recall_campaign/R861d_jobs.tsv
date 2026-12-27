@@ -1,0 +1,2 @@
+run	dataset	job	status	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R861d	small	110912	0	483.88	1320.37	1973972	37bc8c97c92e5ca832f373c44db8bf1ea6cb91d7d346588d25f43be595cb00ab

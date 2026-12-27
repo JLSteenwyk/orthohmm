@@ -23,7 +23,10 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     branch_summary copy_account copy_effects
     group_examples group_limits group_readback profile_scope
     group_interaction
-    product_effects product_gaps""".split()
+    product_effects product_gaps
+    root_effects
+    representations representation_summary representation_audit
+    stock_summary""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -77,7 +80,14 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R875_examples
     R876_links R877_interaction
     R882_inventory R882_units R882_paths R883_scores R883_contrasts R884_positive R884_negative
-    R885_losses""".split()
+    R885_losses
+    R886_inventory R886_units R887_effects
+    R781_inputs R782_attempts R783_artifacts R783_scores R783_contrasts R784_overview R784_effects
+    R784_contrasts R888_first
+    R742c_replay R742c_layers R742c_jobs R743_replay R743_layers R743_jobs R743a_jobs R743b_jobs
+    R836_jobs R808_boundary R835_boundary R835_changes R890b_boundary R890b_layers R837a_parity
+    R837a_blocks R837b_parity R837b_blocks R889b_counts R889b_details R744_exclusions R744_inventory
+    R744_observations R862_attempts R862_pairs R873_attempts R873_events R880_outcomes""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
@@ -88,7 +98,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "DIRECT_LIMITS.md",
         "REFINEMENT_DIAGNOSTIC.md","COPY_DOWNSTREAM.md",
         "GROUP_CONSTRAINTS.md","GROUP_FEASIBILITY.md",
-        "PRODUCT_PATHS.md"]
+        "PRODUCT_PATHS.md",
+        "REPRESENTATION_PROTOCOL.md"]
 
 
 def paths():

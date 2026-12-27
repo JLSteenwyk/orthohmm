@@ -362,3 +362,16 @@ checked against R706, including a digest of remapped pairs.
 R753 checks the complete inventory. This comparison does not
 require a rerun of any other method or reassign an observed
 prediction difference to one source of variation.
+
+### Distinguishing labels, product and software effects
+
+The portable audit now recomputes R883, R885 and R887 across the
+three output definitions in PRODUCT_PATHS.md, without changing
+the scoring labels. R744 checks four completed installed-package
+postsearch replays and, separately, all three QfO exclusions.
+R837a+b are partial observations, not eligible pairs. R889b lists
+each numerical discrepancy. R784 recomputes the R780 representation
+contrasts and uncertainty by history. R888 verifies the first
+different field in fixed reporting order against archived product
+fingerprints. This ordering is descriptive, not a causal model.
+The original 70 and additional ten cases are not pooled.

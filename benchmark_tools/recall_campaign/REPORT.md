@@ -673,6 +673,19 @@ and [exclusive calls](R885_losses.tsv). The diagnostics use the same
 two complete OrthoHMM2 products and OrthoFinder records as R827,
 not a new inference, a union of outputs or a change in scoring.
 
+The root hierarchical orthogroup table represented exactly the
+reported OrthoHMM2 groups on all three datasets, with and without
+recovery. The corresponding internal OrthoFinder 3.1.5 table,
+completed with omitted singletons, further divided 21 groups on
+OrthoBench, 32 on Three Kingdoms and 252 on QfO. None of the 70
+OrthoBench or 255 Three Kingdoms unit counts changed. Among the
+14,215,382 native QfO pairs, 16,109 crossed those later root
+boundaries, including five true TreeFam-A pairs. They remain
+native predictions. Treating each root group instead of each
+reported group as a clique changed the **diagnostic** QfO F1 by
+at most 0.016 pp. See [inventory](R886_inventory.tsv) and
+[unit-based contrasts](R887_effects.tsv).
+
 ## Independent tests and stress tests
 
 The first seven conditions used ten post-lock Zombi seeds and the

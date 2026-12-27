@@ -1,0 +1,9 @@
+pair	build	first	stock	sentinel	stock_job	sentinel_job	both_pass	delta
+0	release	stock	verified	verified	110909	110910	1	0
+1	small	sentinel	verified	verified	110912	110911	1	0
+2	shuffle	stock	changed	verified	110913	110914	0	1
+3	moderate	sentinel	verified	verified	110916	110915	1	0
+4	moderate	stock	changed	verified	110917	110918	0	1
+5	shuffle	sentinel	verified	verified	110920	110919	1	0
+6	small	stock	verified	verified	110921	110922	1	0
+7	release	sentinel	verified	verified	110924	110923	1	0

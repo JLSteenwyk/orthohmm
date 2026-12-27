@@ -1,0 +1,3 @@
+dataset	run	build	builder	job	repeat	part	previous	observed	field	entries	queries	scored	significant	changed_to_zero	nonfinite	event	saved
+qfo	R861e	shuffle	stock	110913	0	3	profile_begin	take_begin	norm	8	1	8	0	6	0	a132c22aed46c16efaac520029437c70feabcdd6f8e9d5b0a9362f0a711d431a	d025cb0a2362921fe5cc0eb5b3596ab35731ee42dcd29e5667bba3a5952af22f
+qfo	R861i	moderate	stock	110917	0	20	profile_begin	take_begin	norm	6	1	6	0	4	0	f778bbe934ec3185c3bf14a7595df9c881181a69391493f6bfb9ef1d9de4f271	ac2f99df3257f7d4a5e003f82f495120cdf8ba167cd39942b73e29bb301c8e83
