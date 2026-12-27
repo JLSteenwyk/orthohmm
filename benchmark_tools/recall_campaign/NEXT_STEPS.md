@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-27 18:50 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-27 21:18 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -119,3 +119,48 @@ R892/R893 exact modified postsearch challenge; no substitution. R820 collected. 
 R913 preregistered before R814. R914 only after R817; R915 uses full 16 R793 stress cases. R916 follows. Next available ID R917.
 
 R915 111310 pending. R821 collected but commit with R822-823. R914 use frozen01 after R817, exchange_qfo.py R914-qfo. Collect R914 audit scores units, R915 audit scores, R916 exchange_summary.run. Leave BEST_CONFIG pinned. Next available R917.
+R917 after all attempts collected: close_attempts.run('R917',LAST_SLURM_ID); R918 independent allocation_summary.run. Do not add row counts across snapshots. Next R9195. R796..801 collected and R801 integrated into the portable
+   audit. R802, R803 successful. R804 111163 offline official
+   assessment in progress. After completion copy_official.collect()
+   under R805 checks all three against the fixed R800 comparators;
+   this also produces R802..804 job records, not other_reports.
+6. R811..812 complete. R813 111270, then R814 no_large, then R815
+   neither. Four CPUs, 32 GiB, 3 h, frozen01, one at a time;
+   check free space >=220 GiB each time. Separate R816 by arm
+   after successful collection; observed already passed 110846.
+   R817 copy_joint.run only on complete cases. Preserve source
+   and receipt pins. R909 design locked. Only after R817 run
+   R910 (1 CPU/24 GiB, 90 min), R911 and R912. The agreement
+   grid is a bound on a class of additions, not a method.
+7. R818 supplied guides. R819 verified, swaps R820..822 collected.
+   R823 111274; R824-active 111317 after R822; launch inactive
+   after R823, then R825. These estimate effects of changing
+   guides, not accuracy of the species trees themselves.
+8. R895..898 paired identification tests. After R896 111086..095
+   and R897 111096..105 collect all shards, then tie_effects.run.
+   Do not modify BEST_CONFIG.json or its dependent scripts until
+   tests and receipt collection are complete. R893 complete:
+   retain modified lookup as research evidence only.
+9. R913 protocol and methods committed before R814. R915 111310
+   (simulation stress); R914 after R817 only, one CPU/24 GiB,
+   2 h, frozen01, >=200 GiB free. Run exchange_summary.run for
+   R916 after receiving R914 audit/scores/units and R915
+   audit/scores. No selection by diagnostic variants or limits.
+10. R917 strict closure: close_attempts.run("R917", LAST_JOB_ID)
+    after all Slurm receipts. R918 allocation_summary.run checks
+    the extension with R647 + R655 by ID. Never add the snapshots.
+    Last preview through 111310: 2276 bound, 15 deferred. Recheck
+    all local tests and GitHub actions including research pushes.
+11. Finish REPORT, reproducibility, archive and packet. Update
+    BEST_CONFIG with its hash history only after all pins clear.
+    R138, the method in the paper, is independently verified.
+    Use manuscript/orthohmm2_recovery to build all publication
+    figures and tables (Iris, Arial, scientific writing guide).
+    Preserve the previous Table_S4.tsv and all earlier benchmark
+    records. Refresh the existing Google Doc and its comments
+    before applying the private draft; preserve anchors, author,
+    user edits and the five native tables. Check exported text
+    and all images. The live document has not yet been changed.
+
+Next available experiment ID R919. Earlier queue history is
+in the research log and git commits.

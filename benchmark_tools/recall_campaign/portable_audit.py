@@ -72,6 +72,7 @@ import transfer_products
 import price_check
 import path_balance
 import score_balance
+import copy_factorial
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -459,6 +460,7 @@ def run():
         (price_check,("R908_checks",)),
         (path_balance,("R905_effects","R905_contributions",)),
         (score_balance,("R901_counts","R901_effects",)),
+        (copy_factorial,("R801_effects",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

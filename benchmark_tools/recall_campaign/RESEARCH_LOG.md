@@ -13517,3 +13517,28 @@ inventory; renamed the latter before any QfO scoring. All 25
 tests of the router, summary checks, input and outcome readers
 passed (test_family_exchange.py, test_exchange_summary.py,
 test_copy_responses.py, test_copy_outcomes.py).
+
+## R917-R918. Verify one allocation census at close
+
+2026-12-27 21:16 UTC. Provisional cross-check through job 111310,
+without an extension export. The 2,276 reconciled allocations were
+2,096 complete, 155 failed, 24 cancelled and one timeout. Of 24
+cancellations 16 did not launch. Three later bindings overlap the
+historical 1,863; union by ID, never concatenate. This preview
+skips unfinished jobs, completed tasks awaiting receipt collection
+and queued jobs without a log. It is *not* the final census.
+The second implementation reproduced the same totals. Fifteen
+status tests passed (test_allocation*.py, test_close_attempts.py
+and test_status_audit.py). Final R917 requires all exportable
+receipts; R918 also checks distinct R542 and R615 launch records
+plus two separately documented failures of R541C. No accuracy,
+runtime or general failure-rate estimates from the census.
+
+R821 111272 verified no_medium native families and the guide from
+neither, 23,977 unchanged raw gene trees and 6,030,505 resulting
+pairs. The R801 factorial is now checked by portable_audit.py,
+including the 100,000 paired draws; direct replay passed. The 14
+bundle and copy-factorial tests passed. No change to the existing
+study or treatment of missing observations.
+
+21:18 UTC. R822 111273 completed. Same 24,178 raw gene trees, 7,564,288 calls versus 7,515,383 before supplying the other guide. R824-active 111317 submitted with 233 GiB free. R823 111274 awaiting a two-core allocation. Preserve earlier assessments and sources.

@@ -380,3 +380,30 @@ contrasts and uncertainty by history. R888 verifies the first
 different field in fixed reporting order against archived product
 fingerprints. This ordering is descriptive, not a causal model.
 The original 70 and additional ten cases are not pooled.
+
+### Which QfO pairs depend on copy-number refinement?
+
+The complete e5c44d89 Phy factorial does not use recovery. The
+"observed" arm leaves both split operations in place. "no_medium"
+and "no_large" disable the indicated split; "neither" disables
+both. See [COPY_QFO.md](COPY_QFO.md) for the registered limits
+on tree reuse and interpretation.
+
+- R795 counts all candidate trees and the fresh work required on
+  the original primary graph. R797, R798 and R799 describe the
+  intervened runs. The control is the verified R661 replay.
+- R800 counts TP, FP and FN at successive levels. "candidate" is
+  **not** a reported prediction: it relates every eligible pair in
+  the same candidate. "events" uses the gene tree. "root_only" also
+  requires the same root group. Only "delivered" includes the final
+  constraint on proposed mergers. Read the flows as transitions
+  among eligible candidate populations, not as a nested sequence
+  of subsets across interventions.
+- R801 checks all four layers, the original assignments, the
+  matched contrasts, the two order-averaged effects and their sum,
+  and the difference of effects between the two orders. SwissTrees
+  uses 100,000 shared resamples of its 18 units for this diagnostic.
+  No such intervals apply to a single pooled TreeFam-A unit or
+  the VGNC pair list. These are development interventions, not
+  additional competitors, independent confirmations or estimates
+  of the prevalence of such families in other datasets.
