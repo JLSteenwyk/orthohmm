@@ -12338,3 +12338,47 @@ shows 218 medium with 23,254 genes. Check eligibility support
 against R649 only after R789b (110687). Removing the large split
 raises the QfO maximum candidate family size from 234 to 3,399;
 cross-species co-memberships 11,721,661 to 36,108,281.
+
+### 2026-12-27 12:38 UTC. R789b and R791-794
+
+R789b (110687) passed. R790 preflight matched all original layer
+counts, native TP/FP/FN and three-way positive overlap (R649,
+R668, R729). Removing the large-copy operation alone exposes 3,197
+additional VGNC positives but 110,318 labelled negatives for
+joint processing. R138 Phy already calls 2,393 and 0 of these.
+Corresponding TreeFam-A numbers 10,073 and 8,754 vs 1,231 and 72;
+no SwissTrees changes in the new region of this ablation.
+Medium-only removal instead adds 48 SwissTrees positives (zero
+labelled negatives), none called by R138, all called by OF-Phy.
+These are not predictions after an altered tree analysis.
+
+R791 post hoc protocol 94a3f9fe locked before native alterations.
+Preflight loaded application's e5c and Leiden before legacy imports
+(prior helper probe inserted a conflicting research path). Reserve
+309 GiB free. R792 Slurm 4p 12 GiB, 110688 and 110697..703 in one
+chain, R793-p0 1p 6 GiB 110706 after the first. Commands for i=0..7:
+
+    copy_native.py R792-p$i dc5442dfa1c17ae9f04a5b14e27b6a1dd390996958d4dd56ca553a4b5c483802
+    copy_outcomes.py R793-p$i R792
+
+R792 50-tip seed 73265301 intact at both states in both modes
+reproduced every R704 scientific product in standalone_check.products,
+including both species guides, events, pairs, alignments and gene
+trees in Phy; only primary hits supplied. R704 control Phy guide
+contains 46/48 nontrivial reference clades in that case. Clade sets
+are restricted to sampled tips and deduplicated, excluding trivial
+and complete sets. This is not a no-reuse timing experiment.
+
+### 2026-12-27 12:43 UTC. R795-796 QfO tree resource audit
+
+    copy_demand.py R795-qfo
+
+R795 110714, 1p 18 GiB. Both sets of stored trees matched model,
+input sequence and raw Newick hashes. R660: 14,372 new alignments,
+166 million residues. Compared to that diagnostic, R797 needs
+499 (17.71M residues), R798 2,423 (79.66M), including 163 larger
+than the observed maximum candidate family size (234). All 25
+marker slots remain occupied; membership changes in the large and
+combined interventions only. R796 fixes a research-only e5c
+factorial before any of the three new QfO tree jobs. 307 GiB free.
+1,277 campaign tests passed; the separate new R795 test also passed.
