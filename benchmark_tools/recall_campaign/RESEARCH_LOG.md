@@ -13394,3 +13394,18 @@ then R805. R813 111270, R820-823 111271-274 queued after success and
 249 GiB free. 34 tests passed: path_balance, search_paths, audit_bundle,
 portable_audit, copy_factorial, report_cards. No end-to-end timing
 estimates from any of these runs.
+
+## R899-R901 stress readback
+
+2026-12-27 20:27 UTC. R900 ob 111204, three 111230, qfo 111231
+all passed the unchanged controls; other_reports.collect scores/checks.
+R901 score_balance.run reproduced all 54 products' bookkeeping and 120
+factorial effects, including the QfO R838 margins. Not end-to-end.
+Worst QfO symmetric pair differences were 8,378 Seq and 5,459 Phy.
+Only one official score set moved: TreeFam-A Seq lost 14 positives
+and no false positives for all three +1 ranking cells. Over all five
+scores the Phy summaries remained identical while calls changed.
+No support for relaxing exact inference tests or repeating the R138
+selection. See REPORT and SCORE_STRESS. 18 tests passed (score_balance,
+score_stress, portable_audit, audit_bundle, second_balance). Write-free
+replay of R901 passed. Free space 248 GiB.

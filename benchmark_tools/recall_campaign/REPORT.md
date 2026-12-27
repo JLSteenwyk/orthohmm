@@ -1122,6 +1122,29 @@ panel, and [paired interactions](R784_contrasts.tsv) compare changes
 in the recovery effect under identical resampled histories.
 These are sensitivity tests, not extra biological replicates.
 
+### Does one integer score point matter?
+
+In [R900](SCORE_STRESS.md), the two modes, three input sets and
+nine combinations of score changes gave 54 products. All six
+unmodified cells reproduced the locked outputs. Keeping proposals
+fixed, changing the admissions test by the equivalent of one raw
+score point in either direction removed 4,037 or admitted 4,120
+QfO hits. Neither change on its own altered the measured rates.
+With those decisions fixed, adding one point to the novel secondary
+scores *before ranking* lost 14 true Seq TreeFam-A pairs, no scored
+false positives, and 0.0251 pp of F1. The same loss occurred at
+all three admission levels. No other endpoint score changed in
+either mode.
+
+This does **not** mean that assignments were stable. In QfO, across
+the eight perturbations the largest symmetric differences from
+the original were 8,378 cross-species Seq pairs (+1 at both steps)
+and 5,459 native Phy pairs (-1 at both). Even changing ranking alone
+by -1 added 521 Phy pairs and removed 1,943. [Pair counts](R901_counts.tsv) and [score effects](R901_effects.tsv)
+refer to different populations. This stress test is neither a model
+of observed execution failures nor a worst-case bound or a proposed
+approximation.
+
 ## Limits of reproducibility on the largest input
 
 Keep three experiments separate. None changes the selected predictions

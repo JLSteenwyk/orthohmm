@@ -1,0 +1,121 @@
+dataset	mode	endpoint	metric	gate	shift	baseline	joint	gate_only	rank_only	interaction
+ob	seq	OrthoBench	precision	-1	-1	0.7949333783189755	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	precision	-1	1	0.7949333783189755	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	precision	1	-1	0.7949333783189755	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	precision	1	1	0.7949333783189755	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	recall	-1	-1	0.65097421341977	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	recall	-1	1	0.65097421341977	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	recall	1	-1	0.65097421341977	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	recall	1	1	0.65097421341977	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	f1	-1	-1	0.7157872793931866	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	f1	-1	1	0.7157872793931866	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	f1	1	-1	0.7157872793931866	0.0	0.0	0.0	0.0
+ob	seq	OrthoBench	f1	1	1	0.7157872793931866	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	precision	-1	-1	0.8185851295549152	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	precision	-1	1	0.8185851295549152	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	precision	1	-1	0.8185851295549152	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	precision	1	1	0.8185851295549152	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	recall	-1	-1	0.6873527516156951	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	recall	-1	1	0.6873527516156951	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	recall	1	-1	0.6873527516156951	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	recall	1	1	0.6873527516156951	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	f1	-1	-1	0.7472509301564171	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	f1	-1	1	0.7472509301564171	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	f1	1	-1	0.7472509301564171	0.0	0.0	0.0	0.0
+ob	phy	OrthoBench	f1	1	1	0.7472509301564171	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	precision	-1	-1	1.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	precision	-1	1	1.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	precision	1	-1	1.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	precision	1	1	1.0	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	recall	-1	-1	0.844804134929271	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	recall	-1	1	0.844804134929271	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	recall	1	-1	0.844804134929271	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	recall	1	1	0.844804134929271	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	f1	-1	-1	0.9158740691587407	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	f1	-1	1	0.9158740691587407	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	f1	1	-1	0.9158740691587407	0.0	0.0	0.0	0.0
+three	seq	Three Kingdoms	f1	1	1	0.9158740691587407	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	precision	-1	-1	1.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	precision	-1	1	1.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	precision	1	-1	1.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	precision	1	1	1.0	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	recall	-1	-1	0.8652067464635473	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	recall	-1	1	0.8652067464635473	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	recall	1	-1	0.8652067464635473	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	recall	1	1	0.8652067464635473	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	f1	-1	-1	0.92773280828411	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	f1	-1	1	0.92773280828411	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	f1	1	-1	0.92773280828411	0.0	0.0	0.0	0.0
+three	phy	Three Kingdoms	f1	1	1	0.92773280828411	0.0	0.0	0.0	0.0
+qfo	seq	VGNC	precision	-1	-1	0.617295927992023	0.0	0.0	0.0	0.0
+qfo	seq	VGNC	precision	-1	1	0.617295927992023	0.0	0.0	0.0	0.0
+qfo	seq	VGNC	precision	1	-1	0.617295927992023	0.0	0.0	0.0	0.0
+qfo	seq	VGNC	precision	1	1	0.617295927992023	0.0	0.0	0.0	0.0
+qfo	seq	VGNC	recall	-1	-1	0.9570485501796607	0.0	0.0	0.0	0.0
+qfo	seq	VGNC	recall	-1	1	0.9570485501796607	0.0	0.0	0.0	0.0
+qfo	seq	VGNC	recall	1	-1	0.9570485501796607	0.0	0.0	0.0	0.0
+qfo	seq	VGNC	recall	1	1	0.9570485501796607	0.0	0.0	0.0	0.0
+qfo	seq	VGNC	f1	-1	-1	0.750511950983765	0.0	0.0	0.0	0.0
+qfo	seq	VGNC	f1	-1	1	0.750511950983765	0.0	0.0	0.0	0.0
+qfo	seq	VGNC	f1	1	-1	0.750511950983765	0.0	0.0	0.0	0.0
+qfo	seq	VGNC	f1	1	1	0.750511950983765	0.0	0.0	0.0	0.0
+qfo	seq	SwissTrees	precision	-1	-1	0.66023935	0.0	0.0	0.0	0.0
+qfo	seq	SwissTrees	precision	-1	1	0.66023935	0.0	0.0	0.0	0.0
+qfo	seq	SwissTrees	precision	1	-1	0.66023935	0.0	0.0	0.0	0.0
+qfo	seq	SwissTrees	precision	1	1	0.66023935	0.0	0.0	0.0	0.0
+qfo	seq	SwissTrees	recall	-1	-1	0.74856234	0.0	0.0	0.0	0.0
+qfo	seq	SwissTrees	recall	-1	1	0.74856234	0.0	0.0	0.0	0.0
+qfo	seq	SwissTrees	recall	1	-1	0.74856234	0.0	0.0	0.0	0.0
+qfo	seq	SwissTrees	recall	1	1	0.74856234	0.0	0.0	0.0	0.0
+qfo	seq	SwissTrees	f1	-1	-1	0.7016321974969791	0.0	0.0	0.0	0.0
+qfo	seq	SwissTrees	f1	-1	1	0.7016321974969791	0.0	0.0	0.0	0.0
+qfo	seq	SwissTrees	f1	1	-1	0.7016321974969791	0.0	0.0	0.0	0.0
+qfo	seq	SwissTrees	f1	1	1	0.7016321974969791	0.0	0.0	0.0	0.0
+qfo	seq	TreeFam-A	precision	-1	-1	0.81529246	0.0	0.0	0.0	0.0
+qfo	seq	TreeFam-A	precision	-1	1	0.81529246	-8.467999999994813e-05	0.0	-8.467999999994813e-05	0.0
+qfo	seq	TreeFam-A	precision	1	-1	0.81529246	0.0	0.0	0.0	0.0
+qfo	seq	TreeFam-A	precision	1	1	0.81529246	-8.467999999994813e-05	0.0	-8.467999999994813e-05	0.0
+qfo	seq	TreeFam-A	recall	-1	-1	0.57199284	0.0	0.0	0.0	0.0
+qfo	seq	TreeFam-A	recall	-1	1	0.57199284	-0.0003214999999999746	0.0	-0.0003214999999999746	0.0
+qfo	seq	TreeFam-A	recall	1	-1	0.57199284	0.0	0.0	0.0	0.0
+qfo	seq	TreeFam-A	recall	1	1	0.57199284	-0.0003214999999999746	0.0	-0.0003214999999999746	0.0
+qfo	seq	TreeFam-A	f1	-1	-1	0.6723079234328893	0.0	0.0	0.0	0.0
+qfo	seq	TreeFam-A	f1	-1	1	0.6723079234328893	-0.0002509038261262475	0.0	-0.0002509038261262475	0.0
+qfo	seq	TreeFam-A	f1	1	-1	0.6723079234328893	0.0	0.0	0.0	0.0
+qfo	seq	TreeFam-A	f1	1	1	0.6723079234328893	-0.0002509038261262475	0.0	-0.0002509038261262475	0.0
+qfo	phy	VGNC	precision	-1	-1	0.9994125621328513	0.0	0.0	0.0	0.0
+qfo	phy	VGNC	precision	-1	1	0.9994125621328513	0.0	0.0	0.0	0.0
+qfo	phy	VGNC	precision	1	-1	0.9994125621328513	0.0	0.0	0.0	0.0
+qfo	phy	VGNC	precision	1	1	0.9994125621328513	0.0	0.0	0.0	0.0
+qfo	phy	VGNC	recall	-1	-1	0.9240828946268906	0.0	0.0	0.0	0.0
+qfo	phy	VGNC	recall	-1	1	0.9240828946268906	0.0	0.0	0.0	0.0
+qfo	phy	VGNC	recall	1	-1	0.9240828946268906	0.0	0.0	0.0	0.0
+qfo	phy	VGNC	recall	1	1	0.9240828946268906	0.0	0.0	0.0	0.0
+qfo	phy	VGNC	f1	-1	-1	0.960272664119486	0.0	0.0	0.0	0.0
+qfo	phy	VGNC	f1	-1	1	0.960272664119486	0.0	0.0	0.0	0.0
+qfo	phy	VGNC	f1	1	-1	0.960272664119486	0.0	0.0	0.0	0.0
+qfo	phy	VGNC	f1	1	1	0.960272664119486	0.0	0.0	0.0	0.0
+qfo	phy	SwissTrees	precision	-1	-1	0.95802156	0.0	0.0	0.0	0.0
+qfo	phy	SwissTrees	precision	-1	1	0.95802156	0.0	0.0	0.0	0.0
+qfo	phy	SwissTrees	precision	1	-1	0.95802156	0.0	0.0	0.0	0.0
+qfo	phy	SwissTrees	precision	1	1	0.95802156	0.0	0.0	0.0	0.0
+qfo	phy	SwissTrees	recall	-1	-1	0.74174389	0.0	0.0	0.0	0.0
+qfo	phy	SwissTrees	recall	-1	1	0.74174389	0.0	0.0	0.0	0.0
+qfo	phy	SwissTrees	recall	1	-1	0.74174389	0.0	0.0	0.0	0.0
+qfo	phy	SwissTrees	recall	1	1	0.74174389	0.0	0.0	0.0	0.0
+qfo	phy	SwissTrees	f1	-1	-1	0.8361231705448166	0.0	0.0	0.0	0.0
+qfo	phy	SwissTrees	f1	-1	1	0.8361231705448166	0.0	0.0	0.0	0.0
+qfo	phy	SwissTrees	f1	1	-1	0.8361231705448166	0.0	0.0	0.0	0.0
+qfo	phy	SwissTrees	f1	1	1	0.8361231705448166	0.0	0.0	0.0	0.0
+qfo	phy	TreeFam-A	precision	-1	-1	0.9595651	0.0	0.0	0.0	0.0
+qfo	phy	TreeFam-A	precision	-1	1	0.9595651	0.0	0.0	0.0	0.0
+qfo	phy	TreeFam-A	precision	1	-1	0.9595651	0.0	0.0	0.0	0.0
+qfo	phy	TreeFam-A	precision	1	1	0.9595651	0.0	0.0	0.0	0.0
+qfo	phy	TreeFam-A	recall	-1	-1	0.49046985	0.0	0.0	0.0	0.0
+qfo	phy	TreeFam-A	recall	-1	1	0.49046985	0.0	0.0	0.0	0.0
+qfo	phy	TreeFam-A	recall	1	-1	0.49046985	0.0	0.0	0.0	0.0
+qfo	phy	TreeFam-A	recall	1	1	0.49046985	0.0	0.0	0.0	0.0
+qfo	phy	TreeFam-A	f1	-1	-1	0.6491398716454868	0.0	0.0	0.0	0.0
+qfo	phy	TreeFam-A	f1	-1	1	0.6491398716454868	0.0	0.0	0.0	0.0
+qfo	phy	TreeFam-A	f1	1	-1	0.6491398716454868	0.0	0.0	0.0	0.0
+qfo	phy	TreeFam-A	f1	1	1	0.6491398716454868	0.0	0.0	0.0	0.0
