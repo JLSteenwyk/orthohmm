@@ -54,3 +54,11 @@ def test_representation_control(monkeypatch, damage):
     monkeypatch.setattr(report_cards, "records", changed)
     with pytest.raises(ValueError, match="Incomplete|Repeat"):
         report_cards.representation()
+
+@pytest.mark.parametrize("column,value", [("match","False"), ("cpus","8"), ("proteins","0")])
+def test_contradictory_deployment(monkeypatch, column, value):
+    data = list(report_cards.records("R977_products"))
+    data[0][column] = value
+    monkeypatch.setattr(report_cards, "records", lambda name: data)
+    with pytest.raises(ValueError, match="Inconsistent verification"):
+        report_cards.deployed()

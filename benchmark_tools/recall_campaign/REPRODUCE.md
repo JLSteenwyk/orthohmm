@@ -361,11 +361,25 @@ any gene outside the two specified decisions in a given input.
 ## 7. Regenerate the figures
 
 See [the publication build](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/manuscript/orthohmm2_recovery/README.md)
-in the full research checkout. Figure production also needs the
-historical layouts and timings, the plotting environment and Arial.
-The smaller arithmetic audit does not redistribute fonts or the
-manuscript. The main figures use the frozen R138 outputs, not a
-post-selection ablation, prototype or re-labelled trial.
+in the research checkout or `manuscript/orthohmm2_recovery/README.md`
+in the extracted evidence archive. Both include the historical layouts,
+reviewed example, timings and compact results. Provide the plotting
+environment and Arial locally. Neither the private manuscript nor font
+files are in the archive. The main figures use the frozen R138 outputs,
+not a post-selection ablation, prototype or re-labelled trial.
+
+From this directory in the research repository, the Slurm check
+`publication_replay.py RUN-all /absolute/path/to/masters` builds a
+fresh packet, verifies its manifest, renders the plots and checks the
+workbook from inside that export. Supply the same Python environment
+as for the figure build and a new RUN label. The child processes use
+neither the parent package search path nor the working plot directory.
+The first argument names a new results directory within REC/results.
+Run on one CPU with 8 GiB and a temporary budget of 0.2 GiB. Collect
+`products` for dataset `all`. Record the exact source revision, as the
+captions and tables change during preparation. Byte-identical rendering
+is not expected across environments or font versions. See the separate
+Iris and graphical checks in the publication build instructions.
 
 ## 8. Trace the post-selection copy experiments
 
@@ -951,3 +965,36 @@ layout (`input_trial.py R1023-all`, one CPU, 8 GiB) and
 proteins, data rights, and suitability of the biological references.
 Use `input_summary.run()` only in a **copy** if regenerating tables.
 The read-only portable audit checks existing values.
+
+## 17. Verify fresh deployment and the startup comparison
+
+For reconstruction use the original study layout from the research
+log, not the public table-only directory. The [comparison plan](FINAL_COHORTS.md)
+distinguishes verification from timing. Do not overwrite any launch
+on the original installation. The runs occupy separate Slurm
+allocations, 32 physical cores, 128 GiB each, scheduled in order.
+Preserve the production lock across **all** panels. The first CPU
+sample must see only one process: exec Python directly with the
+frozen environment and no outer GNU time. All stages, including
+recovery for the selected and later builds, run anew.
+
+- For each row of R540_plan.tsv use the R540 build and
+  `fresh_cli.py DATASET MODE RUN --receipt release01.json --freeze-sha FREEZE`.
+  Upper-case arguments are the columns of that row. After each
+  dataset, use the separate verifier
+  `release_check.py check DATASET R542-DATASET PLAN_SHA`.
+  Use the SHA-256 of the entire R540_plan.tsv for PLAN_SHA, not
+  the build or row hash.
+- For each row of R614_plan.tsv invoke
+  `fresh_cli.py ob4 seq RUN --freeze-sha FREEZE`. Add
+  `--receipt RECEIPT` only when receipt is not `none`. Select
+  the installation for the corresponding application commit.
+  Run `small_panel.py R615-ob4 PLAN_SHA` after all nine runs.
+  Here PLAN_SHA is the SHA-256 of the entire R614_plan.tsv.
+- After all runs in a cohort pass, call deployment_report.one
+  with `"R542"` or `"R615"` on the corresponding fresh receipts.
+  Directories for failed launches belong in the attempt record,
+  not in the accepted rows. The compact readers release_products
+  and startup_cost check these results using only the tables.
+  Raw and compact verification differ: the latter cannot detect
+  later changes to the underlying predictions.

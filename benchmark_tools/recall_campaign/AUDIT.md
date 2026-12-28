@@ -1,14 +1,20 @@
 # OrthoHMM2 recall: compact evidence check
 
 Run from the top of the extracted directory. The only third-party
-requirement is NumPy. The reference environment is CPython 3.10.13
-with NumPy 2.2.6. No access to the raw studies or software builds is
-needed. GNU sha256sum is optional. The audit does not write tables.
+requirement for the arithmetic check is NumPy. The reference environment is
+CPython 3.10.13 with NumPy 2.2.6. No access to the raw studies or
+software builds is needed. GNU sha256sum is optional. The audit does not write tables.
 
 ```sh
 sha256sum -c SHA256SUMS --quiet
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B benchmark_tools/recall_campaign/portable_audit.py
 ```
+
+To rebuild the figures and data tables, see
+`manuscript/orthohmm2_recovery/README.md` in this export. This separate
+step requires additional Python packages and licensed Arial fonts. The
+release includes the layout code, historical tables and reviewed family
+example. It excludes the private manuscript, raw datasets and fonts.
 
 Look in `benchmark_tools/recall_campaign/`:
 
@@ -35,6 +41,10 @@ Look in `benchmark_tools/recall_campaign/`:
   eight independent production runs. R492 contains direct score
   readbacks. R493 gives changes, means, ranks and Pareto membership.
   R648 tests the original point gates and lists unmet targets.
+- **Did the later build reproduce the scientific files?** R977 verifies
+  the eight completed comparisons and the study schedule against R222
+  and R696. It checks the compact receipts, not the raw scientific files.
+  Include the two QfO Seq failures (R708, R767) when interpreting success.
 - **What changed?** R649 links overlapping evidence to prediction
   stages; R531 examines all 16 module combinations per mode. R678
   and R679 check conditional upper bounds, not new predictions.

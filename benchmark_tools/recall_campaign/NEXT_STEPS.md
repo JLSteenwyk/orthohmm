@@ -145,3 +145,23 @@ Next unassigned R1029; no new modeling from the exposed tests.
 R541H 109289 active; G 109288 successful. Follow prior R542/R615
 instructions. Next report updates: R542/R977, R615/R978, R962/R998
 and R1009..11. Recheck late registry after the results commits.
+
+R1029/30: preflight evidence export for the current 17 plates. R1031
+reserved for final clean render with S13. Keep the author review
+files private. Allow 1 CPU, 8 GiB and less than 0.2 GiB temporary space.
+Use collect('R1030',['all'],['products']) only after verification.
+
+R1029 and R1030 verified. See section 7 of REPRODUCE.md. After adding
+the timing results and Figure S13, add direct_panel to the plot paths
+and RENDER list; update products and count test. Lock R1031 against
+the actual published plates, not the provisional hashes in R1030.
+Follow with R1017 final validation. Keep all these results separate
+from biological checks.
+
+R541/R542/R977 done for all four panels. Keep 109282/110010 and
+pre-inference launch failures 109030/109033. No substitution for
+R138. See REPORT.md. R614 started with 109302, R615 109311 follows
+the nine launches. Then R962, R1009, R1010 and final checks as above.
+REPRODUCE section 17 covers R542 and R615. For the next report use
+deployment_report.one("R615"), startup_cost.run(), then portable
+readback of R978. No changes to the original implementation outputs.

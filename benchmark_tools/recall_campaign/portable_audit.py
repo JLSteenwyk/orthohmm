@@ -110,6 +110,7 @@ import origin_summary
 import input_summary
 import yeast_summary
 import yeast_composition
+import release_products
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -563,6 +564,7 @@ def run():
         (input_summary,("R1025_designs","R1025_inventory",)),
         (yeast_summary,("R1016_effects",)),
         (yeast_composition,("R1028_burden","R1028_strata","R1028_precision",)),
+        (release_products,("R977_products",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

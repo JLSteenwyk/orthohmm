@@ -346,6 +346,22 @@ def composition():
                "Neg. share before (%)","After (%)","Within (pp)","Shares (pp)","dP (pp)"],data)
 
 
+def deployed():
+    runs = keyed(records("R977_products"), "dataset", "mode")
+    rows = []
+    for name, label in (("ob","OrthoBench"), ("qfo","QfO"), ("three","Three Kingdoms"), ("ygob","YGOB")):
+        seq, phy = (runs.pop((name, mode)) for mode in ("seq","phy"))
+        if seq["proteins"] != phy["proteins"] or any(
+                r["job"] == r["prior_job"] or r["cpus"] != "32" or r["match"] != "True"
+                for r in (seq, phy)):
+            raise ValueError("Inconsistent verification")
+        rows.append([label, f'{int(seq["proteins"]):,}', seq["prior_cpus"], phy["prior_cpus"],
+                     *[f'{int(r["files"]):,}' for r in (seq, phy)], f'{int(phy["trees"]):,}'])
+    if runs:
+        raise ValueError("Extra verification")
+    return md(["Input","Proteins","Prior Seq CPUs","Prior Phy CPUs","Seq files","Phy files","Gene trees"],rows)
+
+
 def tie_choices():
     by = keyed(records("R898_effects"), "phase", "kind", "mode", "arm", "switch")
     rows = []
@@ -418,7 +434,8 @@ def guide_swap():
     return md(["Medium split","Endpoint","Families","Guide","Combined"],result)
 
 
-CARDS = dict(composition=composition,
+CARDS = dict(deployed=deployed,
+             composition=composition,
              funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,
              guide_swap=guide_swap,tie_choices=tie_choices,error_margins=error_margins,
              copy_recovery=copy_recovery,pair_origins=pair_origins,

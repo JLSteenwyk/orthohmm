@@ -15,12 +15,12 @@ some of the new calls were false positives, especially after duplication.
 [Independent tests](#independent-tests-and-stress-tests) |
 [Runtime and memory](#efficiency) |
 [Alternatives](#limits-and-alternatives) |
-[Repeatability](#limits-of-reproducibility-on-the-largest-input) |
+[Repeatability](#repeating-inference-with-a-later-build) |
 [Reproduction](#reproduction)
 
 This is the research record, not the manuscript. The biological results
-refer to R138. Additional engineering verification and the broad-panel
-stress analysis are tracked separately in [NEXT_STEPS.md](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/NEXT_STEPS.md).
+refer to R138. The status of engineering, timing and stress
+checks is tracked separately in [NEXT_STEPS.md](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/NEXT_STEPS.md).
 A later build is not substituted for the build that produced the results.
 
 ## What was compared
@@ -1788,6 +1788,36 @@ by -1 added 521 Phy pairs and removed 1,943. [Pair counts](R901_counts.tsv) and 
 refer to different populations. This stress test is neither a model
 of observed execution failures nor a worst-case bound or a proposed
 approximation.
+
+## Repeating inference with a later build
+
+The selected recovery build (`967f2b39`) and a later build
+(`f9409c9d`) produced identical scientific files in all eight
+completed comparisons: 266,009 files, including 52,999 gene trees.
+The checks covered search results, graphs and groups. For Phy,
+they also covered alignments, gene trees, the species tree,
+reconciliation, pair calls and the evidence for recovery.
+Each later run used 32 physical cores and 128 GiB. The first
+runs used the CPU counts shown. This comparison changes build
+and sometimes CPU count together. It is neither a scaling
+experiment nor a test of each change in isolation.
+
+<!-- deployed -->
+| Input | Proteins | Prior Seq CPUs | Prior Phy CPUs | Seq files | Phy files | Gene trees |
+| --- | --- | --- | --- | --- | --- | --- |
+| OrthoBench | 251,378 | 8 | 8 | 8 | 43,824 | 8,681 |
+| QfO | 984,137 | 12 | 32 | 8 | 121,544 | 24,295 |
+| Three Kingdoms | 443,217 | 8 | 8 | 8 | 92,365 | 18,458 |
+| YGOB | 83,404 | 8 | 8 | 8 | 8,244 | 1,565 |
+<!-- /deployed -->
+
+See the [plan](R540_plan.tsv), [accepted runs](R542_records.tsv),
+[stage times](R542_stages.tsv) and [comparison](R977_products.tsv).
+Each fresh run used new input copies and empty output directories.
+The table excludes two QfO Seq runs that stopped before producing
+final groups. Two earlier jobs did not reach inference: the startup
+check detected an extra process (109030) and the exclusive run lock
+prevented concurrent execution (109033).
 
 ## Limits of reproducibility on the largest input
 

@@ -14605,3 +14605,57 @@ include the whole counts and both terms. The workbook and archive
 agreed on all 83,146 cells and 5,797 rows across 77 data sheets.
 All four deliberate alterations of S5j-m were detected. Private
 manuscript proof checks 235 reported quantities. No live edits.
+
+### 2026-12-28 07:11 UTC. R1029 and R1030, isolated graphics replay
+
+The table packet originally supported the audit but not the
+additional figure build. Added an explicit source list, including
+historical layout dependencies and input tables. No raw datasets,
+fonts, private manuscript or renderings. R1029: on the a50efa20
+plate sources, publication_replay.inventory() checked 44 files
+(424,240 bytes) and compiled the Python sources. One of the 44
+files was already present for the audit. Three focused tests passed
+including a missing file, empty file, link, altered image, refusal to
+overwrite an archive and repeated builds.
+
+R1030: with 210 GiB free, reserved <0.2 GiB transiently. Job 111729,
+one physical core, 8 GiB, used publication_replay.py R1030-all
+and the private review directory as the read-only comparison.
+It exported 1,064 files plus a SHA-256 manifest, extracted them
+into an empty directory, verified each, and ran the 17 production
+and checking scripts on the exported materials. Empty Matplotlib
+cache, no inherited archive settings or Python module paths. The
+script used installed packages and system Arial, not a new operating
+system. All 104 byte comparisons passed: PDF, 600 dpi PNG, both
+SVG versions, caption and alternative text per plate, plus the
+workbook and full-precision table ZIP. The workbook had 77 data
+sheets, 5,797 rows and 83,146 cells. Read back all 148 hashes
+against the sources and original exports separately. This is the
+17-plate snapshot before the timing updates; not the final deposit,
+an independent biological replication or a recheck of the private
+manuscript. See REPRODUCE.md section 7 for the procedure.
+
+### 2026-12-28 07:21 UTC. R541, R542 and R977 complete
+
+Finished the release comparison with YGOB Seq 109288 and Phy 109289
+(421.21 and 2379.02 seconds of inference respectively, about 185
+other busy logical cores on the host). Both matched, 8 and 8,244
+files, including 1,565 gene trees, verified in 109290. Run
+deployment_report.one("R542") after 109281, 109284, 109287 and
+109290; then release_products.run(). R977 checked 80 stage records
+and eight completed runs. Compared against R222/R696: all 266,009
+scientific files matched, including 52,999 gene trees. In seven
+of the eight comparisons the CPU count also changed. Two earlier
+QfO inference attempts stopped without final predictions; two
+launcher failures preceded inference. See R708 and R767 and the
+R655 allocation inventory. No timing comparison, no further
+inference of accuracy and no unqualified reproducibility claim.
+
+54 focused tests passed. Portable replay agreed with R977 and
+26 report tables verified. R614 independent Seq startup comparison
+started after 109290 with 210 GiB available on the primary disk.
+The input provenance check also considered the public EBI file
+https://ftp.ebi.ac.uk/pub/databases/reference_proteomes/previous_releases/qfo_release-2026_02/STATS
+for UP000186698. Its canonical protein count (36,352) and previous
+count (36,391) differ from 36,461. This does not identify the
+original release. No replacement made.
