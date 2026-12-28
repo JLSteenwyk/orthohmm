@@ -5,6 +5,8 @@ RESEARCH_LOG.md and REJECTED_EXPERIMENTS.md in this directory first.
 The sibling recall_campaign is closed. No re-selection on its evaluation.
 Start with J001/J002 on D only; keep V and H unopened until the gates apply.
 
-Check jobs 112967 and 112968 before dispatching anything else. Compare
-the J003 audit to the frozen controls. Keep frozen drivers unchanged
-in flight, and do not mix the old reserve and new simulations.
+Monitor 112967 (D0), 112968 (D1-D7), 112990 and 112991 (J003) and
+the downstream J004 extraction. Compare J003 and the maximum scope
+of any eligible interventions before attributing a bottleneck. Build
+J005/J006 per J004.md. Do not edit in-flight drivers, count the pilot
+twice, or mix the old reserve and new simulations.

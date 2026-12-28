@@ -27,3 +27,12 @@ allocations 112990 (D0) and 112991 (all). J004-J006 registered while
 112967 and 112968 still pending. Prior calibration R391..396 saw
 oracle scope; the new design deliberately operates on inferred groups
 and includes both retained and uncalled pairs. Preserve the ablations.
+
+22:10 UTC. 8346fc9f pushed. D0 started about 21:59 UTC. J004 passed
+18 tests including exact swap and tie checks. A technical read of
+completed intact Seq+Phy arms confirmed 23,304 and 7,680 candidate
+rows respectively, no non-finite values or swaps. No fitting yet.
+The number of eligible interactions is not the number of new pairs.
+J004 exports label-free evidence, scoped to observed proteomes and
+the indicated R138 arm. Run witness_extract.py J004-Dn J002-Dn. Keep
+the J004 code fixed while waiting for and running these jobs.
