@@ -13,6 +13,8 @@ is locked yet. Do not edit in-flight drivers, count the pilot
 twice, or mix the old reserve and new simulations.
 
 J004 bounds 113036/113037, J005 113042/113043, J006 113050/113051.
-Implement J007-J010 (see J007.md). Address within-tree ambiguity and
-allow overlapping species in HMM scopes. Hold V/H while deciding among
-all D proposals. Do not infer efficacy from D0 or D1 alone.
+J007 113080, J008 113070/113071 and 113081/113082. Run J009 and
+J010 (J007.md). Investigate disconnection in high-rate histories,
+quantify the accessible ceiling of additional search and avoid
+repeating R227-231. Hold V/H while deciding among D proposals.
+Do not count J003-interim or J003-D0 again.

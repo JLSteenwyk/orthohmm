@@ -94,3 +94,24 @@ No inference about transfer. Run ancestry_audit.py J007-main D0 ...
 D7 and ancestry_learn.py J008-<mode>-<fold> <fold> <mode> after
 the entire extraction series. Cumulative 41 tests on component
 suites. J002 D1-D3 running.
+
+22:54 UTC. c1bec3b6 pushed; J007 113080 and J008 fits
+113081/113082 pending upstream. Additional interim J003 readback
+113092 (D1-D3) succeeded. D0-D3 complete: high-rate Phy 7,286
+of 11,802 FN pair observations disconnected and no primary hit,
+low-rate 44 of 1,488. Four masks are repeated observations. See
+J003-interim in the raw study folder, not an additional replicate.
+D4-D6 running. Consider distinct remote search scope.
+
+J009/J010 passed 53 tests (full local suite). Found and fixed
+a truncated-guide validation hole before any use. One test also
+exposed a scientific point: even t=.95, b=.15, where no *individual*
+new link can be favorable, can require an indirect new pair in a
+joint tree change. Expanded the report to mark changed pairs with
+non-favorable or zero individual contribution (relative to prior)
+including TP and FP. Counterexample in test_readback.py. No
+parameter changes. New tree hypotheses require independent witness
+verification at every split; disjoint tied mergers are deterministic,
+unresolved ties abstain. Run ancestry_execute.py J009-{mode} {mode}
+after all corresponding J008 folds. Then ancestry_readback.py
+J010-{mode} {mode}. Estimates will be exploratory; no V or H yet.
