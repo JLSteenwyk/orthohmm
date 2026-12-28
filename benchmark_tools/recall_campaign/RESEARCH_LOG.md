@@ -14454,3 +14454,26 @@ with exclusions retained and three deferred (2 in flight, 1
 awaiting collection). R981 preflight saw 790 earlier and 410
 later records, no unresolved script names. Status only; final
 accounting still requires R541-R542, R614-R615 and later cohorts.
+
+## R1021. Verify offline builds from the source package
+
+A release number alone cannot distinguish the original control,
+the headline R138 result, the R540 deployment comparison and
+R961. Before publication, prepare a source-only ZIP containing
+the four application source trees restricted to distribution
+contents, runner and optional Leiden helper, with per-file
+SHA-256 and original license. No raw benchmarks, installed
+binaries, local documents or third-party tools. Check the exact
+applications, not a checkout's working files. Do not upload to
+a public archive or claim a DOI.
+
+Require that each source tree in this ZIP matches the reference
+and can build a wheel without network access on the study host.
+Require the same CPU Python sources and three native libraries
+as the corresponding archived build, the appropriate CLI help
+and confirmation that all three libraries load. Use the control
+checkout, panel freeze and R138, R540, R961 inventories. Reuse
+existing dependencies and a CPU-only compiler PATH. This is an
+installation check, not a fresh benchmark or a claim about
+another compiler. About 0.2 GiB budget (214 GiB free); one
+physical CPU. 18 focused package and wheel tests passed.
