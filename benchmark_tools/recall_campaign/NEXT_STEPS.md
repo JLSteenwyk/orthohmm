@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 09:17 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 10:52 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -113,3 +113,12 @@ Use the new audit store for R1031 (--with-book, 118 matches), R1017,
 R981 and R982. See REPRODUCE.md, section 7. Do not change the paths
 of any original results. Include the new audit receipts by value in
 local backups. The timings and their protocol do not change.
+R1044 is the read-only two-device ablation check. 111942 afterok:111835.
+Collect files/all after R1042. R1045 is available for the final
+standalone bundle. See log for separate storage, keep both copies.
+
+R1009 A and B ended with direct receipts. Storage work during A3,
+B2 and B4 (log) must be disclosed, no effect on eligibility.
+R1044 maintenance complete, keep both independent copies. After
+111942 collect R1044 files/all and document restore checks. No
+additional changes to storage paths are planned.

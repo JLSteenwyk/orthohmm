@@ -14880,3 +14880,51 @@ The method map clarifies the 64-residue half-band and the separate
 quantities in 22 manuscript blocks against the current tables and
 the six planned S16 parts; all 220 review table cells were also
 reconstructed from S5a. No publication or remote document edit yet.
+
+## R1044. Two recoverable copies of the derived QfO ablation tables
+
+28 December 2026, 10:25 UTC. Free space reached 191.1 GiB in B4,
+less than the 190 GiB per-launch reserve plus remaining output.
+Do not change the protocol or omit this measurement. Rechecked the
+QfO job receipts (all 12 verified.json files matched the recorded
+SHA-256). Identified 48 completed, non-timing diagnostic tables
+totaling 19,305,981,745 bytes. These are counterfactuals, not the
+selected calls, failed attempts or timed products. First save two
+independent representations: the full file on a second local
+volume and a lossless Zstandard 1.5.5 archive on the original
+volume. Use a single low-priority storage maintenance process.
+Compare both representations and the source against the original
+hash and size, sync the copies, then atomically link the same
+working path to the uncompressed copy and recheck. Keep both.
+There is no change to the bytes used by readers. The operation
+started during B4 and is a source of concurrent host activity.
+
+For the independent readback run ablation_archive.py --collect
+R1044-all (111942, after R1042). No client-specific host paths,
+user data or ablation binaries in git. 18 focused tests of this
+reader, storage_check.py and audit_space.py passed. R1042 retains
+the narrower original scope. The archive and original order of
+R1009 remain fixed.
+
+### R1044 maintenance completed, 10:52 UTC
+
+All 48 uncompressed files, all 48 restored streams and every
+resolved link passed the original receipt checks. Both maintenance
+logs agreed on the ordered 96 verify/link events including sizes
+and modification times. Secondary plain copies: 19,305,981,745
+bytes. Primary archives: 2,121,739,943 bytes. Reduction on primary:
+16.004 GiB, not a reduction in total storage. The two maintenance
+processes took 24.76 and 1,662.16 s wall, 2.78 and 326.32 s CPU,
+at most 18,048 KiB resident. This was local storage work on
+finished counterfactuals, not inference. 202.88 GiB available
+on the primary filesystem at the final copy. A separate Slurm
+readback is pending.
+
+File status checks occurred during B2. The archive operation
+(start 10:21 UTC, first verified receipt 10:22:20, last 10:50:16)
+overlapped B4 (began 10:11:24), not C1. R1009 now has two
+complete blocks, eight zero exit codes and all eight direct
+receipts. Both OrthoHMM2-Phy tasks A3 and B4 overlapped project
+storage work. Other concurrent work also varied. Preserve all
+measurements and flag the imbalance. Do not interpret observed
+differences as the effect of storage activity or adjust for them.
