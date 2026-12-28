@@ -164,3 +164,12 @@ J013-main; remote_predict.py J015-proposals-{mode} {mode}, then
 remote_readback.py J015-{mode} {mode}. Only expanded scope,
 with and without additional in-scope scoring, no parameter search
 on any non-D set.
+
+23:31 UTC. J014/15 42f8e002 pushed and verified; jobs 113180/181,
+113182/183 and 113184/185 await all D histories. No fitted results
+yet. J016.md registers shifted-development controls and additional
+checks for the single D selection. Stress test code passed four
+tests incl. both substitution models, caller RNG isolation, nested
+duplications and repeated truth hashes. Run stress_runs.py J016-Un
+Un (Slurm four physical cores, 8 GiB/task, U0 then U1..7 %2).
+Alternate in a counterbalanced order (Seq first U0,3,5,6).

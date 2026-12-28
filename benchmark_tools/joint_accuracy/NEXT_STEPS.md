@@ -35,3 +35,8 @@ J014 and J015 as in RESEARCH_LOG. All original J002 jobs are well
 within walltime. Plan additional domain-shift simulations including
 rate changes, family turnover and indels; keep V and H closed until
 candidate gates. Check the current Slurm/CI and git state.
+
+J016 controls (J016.md). J017 only the single qualifying D choice
+per mode after D-only refit. Check both pairwise and membership
+metrics separately. Seed NumPy at panel creation for future H
+gamma rates and verify regeneration before use.
