@@ -94,3 +94,4 @@ losses after donor offers. R138 still fixed. R994..997 verified;
 tiered failed VGNC and TreeFam-A precision. Keep R541, R614, R962
 and CI monitoring active.
 R999..1002 verified; rejected. Next free R1003. Keep raw logs and scripts with the registered IDs.
+R1003 registered: R1004 and R1005 paired sensitivity. Next R1006.
