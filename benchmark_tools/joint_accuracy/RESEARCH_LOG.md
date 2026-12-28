@@ -205,3 +205,13 @@ evaluator and compiled evaluator produce identical probabilities,
 including tests of branch equality, missing data and invalid trees.
 Run freeze_development.py J017-lock-{mode} J017-selection {mode}
 only on a mode with a D qualifier. No scores outside D requested.
+
+23:49 UTC. c7440da6 pushed. All corrected J008b/J012b/J013b
+extractions passed; J013-parity compared 160 complete source
+bundles (no changed value) and J013 verified all additional directed
+scores. Diagnostics and final tables independently regenerated
+and byte-identical after a stronger completeness check. Controls
+and paired results in D_BASELINES.md. Adjusted own queued J005
+remaining tasks to 20 min and J016 remaining tasks to 46 min
+to permit backfilling. Same resource settings otherwise. J010 Seq
+and J006 Phy read only, not used to modify the decision.

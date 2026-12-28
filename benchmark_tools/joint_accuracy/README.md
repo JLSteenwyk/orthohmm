@@ -38,3 +38,14 @@ The initial benchmark summary copies the full-precision original and
 recovery rates from R493. The unit test independently binds every row.
 Do not compare numbers pooled across native ortholog calls and simulated
 co-membership or count the four views as independent histories.
+
+Follow RESEARCH_LOG.md, EXPERIMENTS.tsv, J003.md through J017.md
+and the named script arguments. For fresh recomputation use suffixes
+J008b-Dn, J012b-Dn and J013b-Dn for the three numeric input stages
+(5ed451cd); J008-mode-fold for the learned tables. The optional
+stability_audit.py compares the 160 completed original bundles
+from c1ecd4de. It requires the historical evidence directories and
+is not a source of training data. The independent J013-main audit
+compares all 8 new histories with exhaustive HMM scores. The raw
+output folder of `development_diagnostics.py J017-tables` includes
+the compact [development records](D_BASELINES.md).

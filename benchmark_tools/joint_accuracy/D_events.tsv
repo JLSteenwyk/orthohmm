@@ -1,0 +1,12 @@
+mode	kind	tp	fp	fn
+phy	bypass	323054	6115	0
+phy	multiple_overlap	0	0	6981
+phy	new_link	0	0	6359
+phy	outside	0	0	20855
+phy	recovery	33040	6001	0
+phy	single_overlap	0	0	1820
+phy	speciation	224169	6380	442
+phy	uncertain	25647	6471	404
+seq	new_link	0	0	15943
+seq	outside	0	0	23932
+seq	reported	602896	166356	0
