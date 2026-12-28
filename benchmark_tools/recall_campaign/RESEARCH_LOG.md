@@ -14326,3 +14326,21 @@ hash and design checks. 222 GiB free, earlier Slurm series still
 active. No change to earlier protocols. Use
 `direct_window.py R1009-a1 PLAN_SHA` etc with one direct invocation
 and its own allocation per row.
+
+### R1009 submitted; R1010 preflight
+
+2026-12-28 04:31 UTC. Submitted 111610..111625 A1 through
+D4 in the fixed order. Verified all 16 dependencies starting
+after 111593, 32 physical cores and 128 GiB for each launch.
+The command invokes the production launcher directly, without
+an additional time process. Rechecked one earlier production
+run per program and mode from disk (R179 A02, A03; older block
+1, OrthoFinder-Seq and OrthoFinder-Phy). 73,266 inputs each.
+The R1010 reader reproduced all applicable earlier scientific
+fields; the stages had 9, 11, 4 and 9 rows respectively.
+Each method has the same path-normalized settings across its
+three earlier blocks. This preflight is not an additional run.
+
+The direct review suite and related checks passed (38 tests),
+including mismatched samples, changed files, missing measurements,
+invalid order, setting normalization and deterministic tree hashes.

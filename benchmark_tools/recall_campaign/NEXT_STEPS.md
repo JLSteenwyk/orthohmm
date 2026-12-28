@@ -102,3 +102,8 @@ Supplementary Methods and their links verified. Next free R1008.
 R1008 direct comparison locked. After 111593 use R1009, R1010,
 R1011 (DIRECT_WINDOW.md). New timing study, keep separate from
 all earlier numbers. Next available R1012.
+
+R1009 A1..D4 queued 111610..111625 dependent on 111593.
+R1010 direct_review.py after D4, export via direct_review.export().
+R1009_records has direct monitor receipts (no GNU time).
+Do not change the locked launch files while the series is active.
