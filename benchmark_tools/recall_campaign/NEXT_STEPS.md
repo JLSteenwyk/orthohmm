@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 03:17 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 03:34 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -44,8 +44,9 @@ queue notes are in git history and the dated research log.
    Retain R836 and failed attempts; no attribution of a cause.
 3. Validation build integrity01, stamp in private integrity01.json
    SHA256 39a59dead3269485a2d0a0521625dd70606b91797e1dc82009a5c35e638a10d6.
-   R959 passed JIT and fallback. Sphinx -W passed. R960 111545..7
-   unit (exit 0), int, py pending. Use guard_suites.collect on three jobs
+   R959 passed JIT and fallback. Sphinx -W passed. R960 unit 111545 + py 111547
+   exit 0. Int 111546 wrong PATH (R960a), archived; replacement
+   111557 with explicit MCL/FAMSA. Collect [111545,111557,111547]. Use guard_suites.collect on three jobs
    then check cumulative coverage and archived fixture. Review CI. Push and check clean source, rebuild in guard01
    and verify with guard_freeze.register using R986. R962 after R615 109311
    only. Keep R138, release01, guard01 and pilot runs separate.
@@ -92,8 +93,7 @@ See RESEARCH_LOG.md and REJECTED_EXPERIMENTS.md. R988..990 verified.
 R991..993 complete. R993 matched marginal counts and identified
 losses after donor offers. Next R994: distinguish unavoidable
 rejections from conflicts between alternatives. R138 still fixed.
-R994 locked in 456edfc3. R995 111552 queued: collect audit,
-rounds, scores, units. Submit R996 unavoidable_check.py (frozen01)
-after collection: collect checks, overlap, cells. R997 run
-unavoidable_effects.run(), then include reader and tables.
-Next free R998. Keep R541, R614, R960 and CI monitoring active.
+R994..997 verified; tiered failed VGNC and TF precision.
+R998 guard_receipts.run() after R962. Keep R541, R614, R960 and CI monitoring active.
+R999 preregistered. R996 passed. R1000 after focused tests.
+Next free R1003. Keep raw logs and scripts with the registered IDs.

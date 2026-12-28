@@ -102,6 +102,7 @@ import joint_certificate
 import order_summary
 import repeat_final_summary
 import partition_effects
+import unavoidable_effects
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -547,6 +548,7 @@ def run():
         (order_summary,("R985_effects",)),
         (repeat_final_summary,("R987_effects",)),
         (partition_effects,("R993_paths","R993_donors","R993_movements",)),
+        (unavoidable_effects,("R997_panel","R997_effects","R997_paired","R997_attrition",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

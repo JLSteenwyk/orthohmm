@@ -1,0 +1,13 @@
+endpoint	outcome	rule	slots	forced	possible	prior	prior_rejected	joint	lost	rescued	retained	rejected
+VGNC	tp	symmetric	634	142	492	337	155	337	0	33	370	122
+VGNC	tp	tiered	634	142	492	337	155	298	39	44	342	150
+VGNC	fp	symmetric	69	0	69	18	51	18	0	0	18	51
+VGNC	fp	tiered	69	0	69	18	51	14	4	0	14	55
+SwissTrees	tp	symmetric	6	0	6	6	0	6	0	0	6	0
+SwissTrees	tp	tiered	6	0	6	6	0	6	0	0	6	0
+SwissTrees	fp	symmetric	0	0	0	0	0	0	0	0	0	0
+SwissTrees	fp	tiered	0	0	0	0	0	0	0	0	0	0
+TreeFam-A	tp	symmetric	2915	664	2251	270	1981	261	9	276	537	1714
+TreeFam-A	tp	tiered	2915	664	2251	270	1981	188	82	130	318	1933
+TreeFam-A	fp	symmetric	680	102	578	41	537	41	0	81	122	456
+TreeFam-A	fp	tiered	680	102	578	41	537	28	13	6	34	544

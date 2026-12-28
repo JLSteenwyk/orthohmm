@@ -623,3 +623,31 @@ Collect cells on qfo; `partition_effects.run()` checks the original
 marginals, weights and independent changes across all positive
 observations before producing the three R993 tables. Keep the
 two species-tree treatments separate; see PARTITION_PATHS.md.
+
+### Release test environment
+
+Run `guard_suites.py execute R960 TAG integrity01 BUILD_SHA` once
+per suite, using TAG unit, int, py. Bind to the same Python
+environment and validation receipt, and collect in that order.
+Set `ORTHOHMM_TEST_MCL` explicitly to the MCL 14-137 executable
+(SHA-256 3a8790a79e3709393255c1c2337318b16db07efdfaf50f5b24cb4a2f9d2a6b03)
+and include the directory of FAMSA 2.5.2
+(b616edf24b8f69be6fbbd8b891ef6cfc2b4b3743b7bb59333cac2ce7f60f5539)
+on PATH along with MAFFT, FastTree and phmmer. This MCL tests
+legacy functionality, not the inference used for the paper.
+Keep the initial integration failure as R960a. Collect build
+receipts before changing the checkout. Do not merge coverage
+from the failed tests into R960.
+
+### R994..997. Obligatory and optional withdrawals
+
+After the R938, R939, R949 and R950 receipts are verified, use the
+frozen01 environment, one CPU and 24 GiB for each full command.
+
+1. `unavoidable_trial.py R995-qfo`; collect audit, rounds, scores,
+   units on qfo.
+2. `unavoidable_check.py R996-qfo`; collect checks, overlap, cells
+   on qfo.
+3. `unavoidable_effects.run()` gives R997 panel, effects, paired
+   and attrition. Only tiered was eligible. An envelope row is a
+   diagnostic, never a consistent inference product.

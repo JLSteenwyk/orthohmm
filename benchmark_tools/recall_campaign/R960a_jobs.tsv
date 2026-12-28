@@ -1,0 +1,2 @@
+run	dataset	job	status	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R960a	int	111546	1	358.02	786.0	404184	5c4b935343fa90e9c4f6fb94922b51af13c10556e52de8eaff3fe85c7b24ae45

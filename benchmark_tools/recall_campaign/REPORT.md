@@ -1190,6 +1190,30 @@ F1 would give at most 0.268 pp. Both calculations use the true
 labels. Neither is a prediction rule. See [error concentration](R954_exposure.tsv)
 and [conditional bounds](R954_limits.tsv).
 
+### Are the conflicts unavoidable?
+
+Removing all proposals involved in a conflict at once could discard
+several valid alternatives. Of 1,524,641 proposals for vacant slots,
+269,819 could not be retained even if all other proposals could be
+chosen freely. Each would introduce an incompatible triple or a
+four-vertex path with the fixed calls. This test ruled out 142 of
+634 new VGNC positives and 664 of 2,915 new TreeFam-A positives. It
+did not rule out any of the 69 VGNC errors or 578 of the 680
+TreeFam-A errors. The surviving set need not itself be compatible.
+Even allowing every surviving true addition and no new errors
+would give at most 83.55% mean F1 and a mean rank of 4.6.
+
+Instead of removing every remaining conflict at once, the next
+test removed the weakest conflicting HMM matches first, including
+ties. Among the 278,196 additional calls, VGNC scored 342 as true
+and 14 as false, SwissTrees six as true and none as false, and
+TreeFam-A 318 as true and 34 as false. Mean F1 increased by
+0.299 pp but precision fell by 0.061 pp on VGNC and 0.087 pp on
+TreeFam-A. Waiting to resolve conflicts between proposals therefore
+did not preserve precision. See [protocol](UNAVOIDABLE.md),
+[verification](R996_checks.tsv), [added and lost calls](R997_attrition.tsv)
+and [five-score results](R997_panel.tsv).
+
 ### Could the sequence method exchange misplaced copies?
 
 Swapping genes between groups can separate paralogs without joining

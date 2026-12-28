@@ -691,3 +691,15 @@ check added 12.7% CPU to the QfO ranking step in R987, but the
 absolute cost of checking all repeats there was 1.305 s. See
 R947/R958/R985/R987 for the separate comparisons. Do not claim
 a whole-command speedup or a fix for a source of inconsistent hits.
+
+### R994..997. Do not substitute the upper set
+
+R995 tiered outperformed R938 on both TP and FP on VGNC and
+TreeFam-A, but against the intended R138 comparator added 14 and
+34 false positives respectively, losing precision on both. Its
+mean gain 0.2994 pp is insufficient without precision protection.
+Symmetric mean +0.3815 pp lost still more precision. Even perfect
+selection on the remaining upper set cannot reach either overall
+target. These are limits for this set of proposals with old calls
+fixed. R999 tests which calls would actually be required by the
+stronger HMM matches.

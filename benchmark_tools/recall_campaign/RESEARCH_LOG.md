@@ -14196,3 +14196,31 @@ tests passed (unavoidable, donor_effects and witness_effects).
 Preflight R939/R949/R950 receipts matched. R995 111552 queued.
 R541E Three Seq exited zero in 01:07:39 Slurm elapsed; verification
 awaits F. F 109286 active. R960 unit 111545 exit zero; int/py queued.
+
+### R960a. PATH matters for legacy integration
+
+R960 unit 111545: 2,669 passed; CUDA not available, archived fixture
+skipped here but passed when run from the archive. 167 no-JIT tests
+passed (111547). The integration attempt 111546 selected the same
+wrong PATH as R522 (MCL 2.0 and no FAMSA). 4 legacy failures,
+4 FAMSA skips, 16 passed. This is not a qualifying suite. Moved the
+three failed-run products to REC/r960int-111546, verified unchanged
+SHA256 before and after: xml db48ff5afbb57fc050589377ca4c41073aa1e70329823deff7c185c9d3577f29,
+coverage af957f346bac9388491284707cf67b0c645adcbbb336753bd37c12f6b54139f8,
+coverage.json 80d2777c263ad63b1d24ca09a106c8a13f072edc86525dcb473a8895592a8309.
+Original GNU time log remains in place. Submit 111557 with explicit
+MCL 14-137 and FAMSA 2.5.2 as in R539 (see REPRODUCE.md).
+
+### R994..997. Necessary exclusions vs simultaneous conflicts
+
+Full R995 111552 267.17 s; independent R996 111555 490.10 s,
+all rounds and reasons, existing products, extra pairs, memberships,
+units and assessments verified. The envelope still contains all
+177,788 old vacant proposals. Tiered 278,196 vs 387,194 on
+symmetric, both verified. Of tiered, 140,521 were also in R938,
+137,675 were not, 37,267 R938 additions were lost. Scored counts
+per endpoint in R997_attrition. Paired SwissTrees dF1 +0.144 pp
+[0, 0.472]. Compact replay passed. Both rules lose precision.
+R999 locks a separate question about adding only necessary
+consequences of individual support. No new benchmark or transfer
+claim. R998 after R962: portable verification, 21 focused tests.

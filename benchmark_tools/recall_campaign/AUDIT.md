@@ -458,3 +458,14 @@ on tree reuse and interpretation.
   also cover 32 limits from existing studies, not 32 new methods.
   Both checks use the observed R493 panel, not a fitted predictor.
   Ranks are recalculated after replacing one entry at a time.
+
+### Early separations and later conflicts
+
+- R993 matches original histories, scored positive relationships,
+  family weights and the verified QfO totals for each of the four
+  copy policies. The donor estimates have a different guide protocol.
+- R997 recomputes the balances of all three proposal treatments
+  against R938 including the assessed intersections and per-unit
+  changes. The envelope is an exclusion bound, not an operating
+  point. The SwissTrees family intervals do not represent uncertainty
+  over alternative rules. See PARTITION_PATHS.md and UNAVOIDABLE.md.
