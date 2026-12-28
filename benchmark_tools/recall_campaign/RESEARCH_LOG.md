@@ -14268,3 +14268,9 @@ values. Strict comparison (including precision, F1 and ranking):
 all 600,000 signed changes, 95 patterns and all joint decisions.
 Nine tests and both portable readbacks passed. Conditional on fixed
 VGNC and TreeFam-A and these predictions. No inference change.
+
+### R1006. Worked examples for readers
+
+Before checking the examples, fix nominations and joins in
+METHOD_EXAMPLES.md. These tests explain a step in the calculation,
+not an opportunity to select new settings. No reference data used.
