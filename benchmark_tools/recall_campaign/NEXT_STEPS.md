@@ -101,4 +101,9 @@ updating any result.
    writing guides. Only study-specific sources belong in this
    branch. Do not publish or archive private review material.
 
-Next free identifier R1032. R1017 and R1031 are reserved.
+R1017 and R1031 are reserved.
+
+R1032 locked after reading the methods, scoring data and study
+metadata, before new measurements. R1033 to R1035 reserved for the
+two-source definition check (ORTHOBENCH_UNITS.md). No changes to
+the original score or selection. Next available identifier R1036.

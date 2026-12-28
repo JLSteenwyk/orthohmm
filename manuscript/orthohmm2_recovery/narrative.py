@@ -286,6 +286,11 @@ def transfer(c):
          -float(y["precision_delta"]), y["precision_low"], y["precision_high"], y["recall_delta"])
     for key in ["precision", "recall", "f1"]:
         cite(80, "S6a S5c", "yeast " + key, y[key + "_recovery"], f[key])
+    paired = one("S5h", scope="full", mode="phy", reference="orthofinder", metric="f1")
+    require(math.isclose(float(y["f1_recovery"])-float(f["f1"]),float(paired["delta"]),
+                         rel_tol=0,abs_tol=1e-12), "YGOB paired comparison")
+    cite(80, "S5h", "Phy yeast F1 difference from OrthoFinder with paired limits",
+         paired["delta"], paired["low"], paired["high"])
     exact = one("S5d", panel="union")
     cite(80, "S5d", "yeast genes identical to development sequences", exact["queries"], style="count")
     require(int(exact["pillars"]) == 10, "number of pillars with identical matches")

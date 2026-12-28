@@ -14702,3 +14702,40 @@ test_release_check.py, 62 passed on frozen01.
 The three figure and editorial modules passed 17 tests in the
 plotting environment. Publication rerender and full research
 test inventory still due. No changes to the application.
+
+## R1032. Pair definitions and the published comparator
+
+2026-12-28 08:00 UTC. The methods in Supplementary Information
+section 1 of Emms et al. doi:10.1038/s41592-026-03126-6 prompted
+a post-selection question about how the reported units differ.
+The publication corrected its Figure 2, not the local R827
+measurements. The earlier comparison register
+../NATURE_METHODS_COMPARATOR_PANEL_20261201.md already noted
+the distinct species and parameter sets. The archived workbook
+and PDF hashes match the new protocol. Verified species sets,
+source sizes, known local overlaps and reference disjointness
+before locking ORTHOBENCH_UNITS.md. No ranks imported, no changes
+to R138 or the ten-method comparison. Costs and validation for
+subsequent readers will be recorded separately.
+
+The EBI 2025_04 STATS for UP000186698 lists 36,391 canonical
+sequences, not 36,461. The DDBJ UniProt mirror also lists a file
+size different from the archive. The UniProt previous_releases
+README describes database files and docs rather than historical
+individual reference proteome FASTAs. Preserve the archived file.
+No dataset or source replaced.
+
+## R1033. Inventory reader before new results
+
+2026-12-28 08:03 UTC. test_journal_groups and test_raw_score
+(35 tests) passed. R1033 is restricted to archived outputs and
+the selected sheets in the fixed source, at most 1 CPU and 8 GiB
+of memory. Reuse no cells between the article and local runs.
+Run journal_groups.py R1033-ob; collect panels, cells, families,
+printed. The arithmetic reader and independent check follow R1032.
+
+Separately, the private review draft now reports the paired YGOB
+Phy F1 interval relative to OrthoFinder (R1016, Table S5h). The
+readback matched 242 quantities in 22 blocks. All 17 publication
+checks in test_review_document, test_narrative and
+test_publication_package passed. No change to the live text.
