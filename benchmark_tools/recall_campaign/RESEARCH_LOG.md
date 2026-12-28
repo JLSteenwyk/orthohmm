@@ -14311,3 +14311,18 @@ remain unchanged. Protocol DIRECT_WINDOW.md. Earliest launch after
 R962. The common lock, monitor (no external time parent), frozen
 inputs and code are mandatory. R962 receipt checks and allocation
 tests passed (36 checks).
+
+### R1009. Freeze before submission
+
+2026-12-28 04:25 UTC. SHA256 of R1009_plan.tsv:
+7267a6460858b19068a9e208a3c9d16889f4d5de13e29a536a92936f9575d1c4.
+Launcher c5e08315e068d5d7d6e5deda77b1c15b086ff126dadc2e70200be406f57a0d75.
+All 16 slots, 12 different ordered predecessors, four positions
+per treatment. Re-read the current frozen inputs and software.
+Rechecked the monitor evidence for one old run per mode and program.
+The first mocked-manifest test omitted the optional aligner field.
+Added it to the fixture. 45 tests passed including finite values,
+hash and design checks. 222 GiB free, earlier Slurm series still
+active. No change to earlier protocols. Use
+`direct_window.py R1009-a1 PLAN_SHA` etc with one direct invocation
+and its own allocation per row.
