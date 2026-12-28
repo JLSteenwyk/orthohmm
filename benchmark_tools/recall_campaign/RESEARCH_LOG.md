@@ -14766,3 +14766,32 @@ labels, physical row numbers, links and text. All cells must be
 recovered exactly after reversal. 44 tests passed in
 test_continued_groups, test_journal_groups and test_raw_score.
 Use continued_groups.py R1037-ob. Keep the original inventories.
+
+## R1037, R1034, R1035. Same predictions, different units
+
+2026-12-28 08:19 UTC. 111789. The two parsers reconstructed 4/2/1
+group continuations in Align_ST, DB and Linear with no remaining
+malformed or ambiguous entries. Matched all 21 rounded measures
+with 12 shared species in the precision denominator and no local
+masks; other readings differed for precision only. This is a
+separate check on published assignments, not a rerun of the paper.
+The main ranking uses the original local pair metric.
+
+R1034 and R1035 produced and checked 22 local readings, 19 changes
+and 84 article cells. No difference in the pair counts of any
+eligible local file with or without singletons. With records
+retained, plus 1.54 and 0.93 pp gene recall (Seq and Phy) but
+minus 0.37 and 0.06 pp gene precision. This contrasts with the
+original positive pair changes. R1038 fixes a transition check
+before reading new joint counts. Do not tune on these analyses.
+
+## R962, R998. Follow-up release
+
+111593 completed both fresh runs. Both modes on the four-species
+input reproduced R179A02 and R179A03 at all registered fingerprints.
+No evidence about other inputs from this experiment. Application
+508da156 CI 52218389283 passed. Guard and overlap compact readers
+replayed. 150 tests passed in the overlap, journal, raw score, guard,
+receipt, audit and report tests (including negative controls).
+R1009 started after the production lock was released. Keep its
+four treatment blocks separate from R614, R179, R178b and R962.

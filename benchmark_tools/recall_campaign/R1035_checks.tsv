@@ -1,0 +1,23 @@
+configuration	arm	singletons	units	genes	matches
+OrthoHMM2-Seq	control	retain	70	1895	12
+OrthoHMM2-Seq	control	omit	70	1895	12
+OrthoHMM2-Seq	recovery	retain	70	1895	12
+OrthoHMM2-Seq	recovery	omit	70	1895	12
+OrthoHMM2-Phy	control	retain	70	1895	12
+OrthoHMM2-Phy	control	omit	70	1895	12
+OrthoHMM2-Phy	recovery	retain	70	1895	12
+OrthoHMM2-Phy	recovery	omit	70	1895	12
+OrthoFinder-Phy	external	retain	70	1895	12
+OrthoFinder-Phy	external	omit	70	1895	12
+OrthoFinder-Seq	external	retain	70	1895	12
+OrthoFinder-Seq	external	omit	70	1895	12
+SonicParanoid	external	retain	70	1895	12
+SonicParanoid	external	omit	70	1895	12
+ProteinOrtho	external	retain	70	1895	12
+ProteinOrtho	external	omit	70	1895	12
+FastOMA	external	retain	70	1895	12
+FastOMA	external	omit	70	1895	12
+OrthoMCL	external	retain	70	1895	12
+OrthoMCL	external	omit	70	1895	12
+Hieranoid 2	external	retain	70	1895	12
+Hieranoid 2	external	omit	70	1895	12

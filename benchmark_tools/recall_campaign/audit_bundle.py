@@ -55,7 +55,9 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     yeast_summary
     yeast_composition
     release_products
-    startup_cost""".split()
+    startup_cost
+    overlap_units overlap_check
+    guard_receipts""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -193,7 +195,12 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R1027_jobs R1027_pairs R1028_jobs R1028_burden R1028_strata R1028_precision
     R540_plan R542_jobs R542_records R542_stages R977_jobs R977_products
     R614_plan R615_jobs R615_records R615_stages R615_pairs R615_summary R978_jobs R978_blocks
-    R978_ratios""".split()
+    R978_ratios
+    R1033_jobs R1033_panels R1033_families R1033_cells R1033_printed R1037_jobs R1037_joins
+    R1037_panels R1037_cells R1034_jobs R1034_scores R1034_deltas R1034_article R1035_jobs
+    R1035_checks R1035_references
+    R960a_jobs R959_contract R959_jobs R960_jobs R960_tests R960_coverage R961_jobs R961_tests
+    R961_sources R962_products R962_launch R998_jobs R998_products R998_suites""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     prepare_ygob_validation.py audit_ygob_overlap.py orthobench_stage_diagnostics.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
@@ -235,7 +242,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "INPUT_REPLAY.md",
         "YEAST_MIX.md",
         "FINAL_COHORTS.md",
-        "README.md"]
+        "README.md",
+        "ORTHOBENCH_UNITS.md","CONTINUED_GROUPS.md"]
 
 PLOTS = Path("manuscript/orthohmm2_recovery")
 PLOT_MODULES = """aggregate conditions evidence expansion families frontiers legend losses

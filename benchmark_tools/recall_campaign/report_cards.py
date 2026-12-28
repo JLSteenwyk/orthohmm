@@ -388,6 +388,26 @@ def startup():
                "Ratio MAD"],rows)
 
 
+def gene_units():
+    counts = records("R1034_scores")
+    index = keyed(counts,"configuration","arm","singletons")
+    rows = []
+    for r in counts:
+        if r["singletons"]!="retain":
+            continue
+        method,arm = r["configuration"],r["arm"]
+        q = index[method,arm,"omit"]
+        for k in ("pair_precision","pair_recall","pair_f1"):
+            check(q[k],r[k],k)
+        both = lambda k: pct(r[k])+" / "+pct(q[k])
+        rows.append((method,arm,pct(r["pair_precision"]),pct(r["pair_recall"]),
+                     both("precision"),both("recall"),both("missing_genes"),both("fission")))
+    if len(rows)!=11 or len(counts)!=22:
+        raise ValueError("Missing partition")
+    return md(("Method","Run","Pair P","Pair R","Gene P","Gene R","Missing genes",
+               "Split families"),rows)
+
+
 def tie_choices():
     by = keyed(records("R898_effects"), "phase", "kind", "mode", "arm", "switch")
     rows = []
@@ -460,7 +480,8 @@ def guide_swap():
     return md(["Medium split","Endpoint","Families","Guide","Combined"],result)
 
 
-CARDS = dict(startup=startup,
+CARDS = dict(gene_units=gene_units,
+             startup=startup,
              deployed=deployed,
              composition=composition,
              funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,

@@ -1,0 +1,4 @@
+freeze	app	suite	job	passed	skipped	cumulative_scope	files	covered	statements	fraction	added_lines	recovery_covered	recovery_statements	recovery_fraction	evidence_covered	evidence_statements	agree	conflict	matched_files
+R961	508da156359b215bc2b35bc63097ddb2dacd809b	r960unit	111545	2669	2	unit	42	6619	7577	0.8735647353833971	6619	426	596	0.714765100671141	67	222	468	432	45
+R961	508da156359b215bc2b35bc63097ddb2dacd809b	r960int	111557	24	0	unit_integration	42	6716	7577	0.886366635871717	97	426	596	0.714765100671141	67	222	468	432	45
+R961	508da156359b215bc2b35bc63097ddb2dacd809b	r960py	111547	167	0	unit_integration_plus_nojit	42	6993	7577	0.9229246403589811	277	580	596	0.9731543624161074	218	222	468	432	45

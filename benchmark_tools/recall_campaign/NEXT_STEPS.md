@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 07:45 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 08:19 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -43,7 +43,7 @@ updating any result.
 - R614/R615/R978 complete. Three fresh Seq blocks, separate from
   R179. R138/control median wall 1.119, later/control 1.090 and
   later/R138 0.974 (range 0.950 to 1.134). No general speedup claim.
-- R959 to R961, R983 to R987 complete. The broader score check
+- R959 to R962, R998, R983 to R987 complete. The broader score check
   (508da156) applies even when the repeated hit did not win. This
   changes failure detection, not the selected predictions. Keep
   the earlier integration test environment failure R960a. See
@@ -62,14 +62,18 @@ updating any result.
   R1029/R1030 were a rehearsal on 17 plates. Preserve the private
   manuscript and its proofs outside git. No live edit yet.
 
+- R962 (111593) verified the guard01 CLI, against R179A02/03
+  on 73,266 proteins only. CI 52218389283 green for 508da156.
+  R998 checked the compact receipts. R962a withdrawn before start.
+- R1032..R1037 confirmed all scores on the 11 disjoint partitions,
+  plus seven measures in three published OF3 sheets. Only the
+  additional gene-based score showed lower precision on OrthoBench.
+  No changes to the original score, ranking or selection.
+
 ## Open work
 
-1. Run R962 (111593 after R615; 111566 withdrawn pre-launch).
-   Check both product hashes against the reference using
-   direct_receipts.export_guard(), then guard_receipts.run()
-   for R998. The guard01 freeze (508da156, research c60e186e)
-   is not the build in the primary inference panel. Its compact
-   test cannot establish QfO repeatability.
+1. R1038 is fixed. Use GENE_PRECISION.md to follow up the sign
+   reversal, R1039 to R1041. No new inference or selection.
 2. Sequential R1009 direct comparison (111610..111625, after
    111593), R1010 verification 111628. The design in DIRECT_WINDOW.md
    is fixed. Keep all observations; no cross-study ratios. Export
@@ -101,13 +105,4 @@ updating any result.
    writing guides. Only study-specific sources belong in this
    branch. Do not publish or archive private review material.
 
-R1017 and R1031 are reserved.
-
-R1032 locked after reading the methods, scoring data and study
-metadata, before new measurements. R1033 to R1035 reserved for the
-two-source definition check (ORTHOBENCH_UNITS.md). No changes to
-the original score or selection. Next available identifier R1036.
-R1033 111788 verified all local inventories, withheld three article
-sheets. R1036 continuation rules fixed before re-reading those
-sheets. R1037 reserved for recovery of split text fields. R1034 and
-R1035 follow only after R1037. Next free R1038.
+R1017 and R1031 are reserved. Next free R1042.

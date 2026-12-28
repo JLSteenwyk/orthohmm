@@ -1,0 +1,4 @@
+dataset	source	configuration	arm	prediction	groups	assigned	singletons	overlap	reference_overlap	malformed	unknown	rows	species	outside	different_species	long_lines	joins	physical	reason
+ob	article	OF3_Align_ST	published	0493e077312cb333aa1de13646a9792128fbe40f7d0c70a448e058d1ea5e20c2	16476	275020	0	0	0	0	0	16476	15	41892	0	4	4	16480	eligible
+ob	article	OF3_DB	published	0493e077312cb333aa1de13646a9792128fbe40f7d0c70a448e058d1ea5e20c2	17134	274791	0	0	0	0	0	17134	15	41771	0	2	2	17136	eligible
+ob	article	OF3_Linear	published	0493e077312cb333aa1de13646a9792128fbe40f7d0c70a448e058d1ea5e20c2	17869	277899	1	0	0	0	0	17869	15	42680	0	1	1	17870	eligible

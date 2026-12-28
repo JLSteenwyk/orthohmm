@@ -1,0 +1,13 @@
+configuration	species_in_size	apply_mask	measures	agree	different
+OF3_Align_ST	15	1	7	6	precision
+OF3_Align_ST	15	0	7	6	precision
+OF3_Align_ST	12	1	7	6	precision
+OF3_Align_ST	12	0	7	7	none
+OF3_DB	15	1	7	6	precision
+OF3_DB	15	0	7	6	precision
+OF3_DB	12	1	7	6	precision
+OF3_DB	12	0	7	7	none
+OF3_Linear	15	1	7	6	precision
+OF3_Linear	15	0	7	6	precision
+OF3_Linear	12	1	7	6	precision
+OF3_Linear	12	0	7	7	none

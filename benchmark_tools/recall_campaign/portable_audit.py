@@ -112,6 +112,9 @@ import yeast_summary
 import yeast_composition
 import release_products
 import startup_cost
+import overlap_units
+import overlap_check
+import guard_receipts
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -567,6 +570,9 @@ def run():
         (yeast_composition,("R1028_burden","R1028_strata","R1028_precision",)),
         (release_products,("R977_products",)),
         (startup_cost,("R978_blocks","R978_ratios",)),
+        (overlap_units,("R1034_scores","R1034_deltas","R1034_article",)),
+        (overlap_check,("R1035_checks","R1035_references",)),
+        (guard_receipts,("R998_products","R998_suites",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

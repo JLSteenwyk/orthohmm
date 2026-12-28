@@ -998,3 +998,32 @@ recovery for the selected and later builds, run anew.
   and startup_cost check these results using only the tables.
   Raw and compact verification differ: the latter cannot detect
   later changes to the underlying predictions.
+- For R962 use the R961 guard01 receipt and execute
+  `guard_fresh.py R962-ob4 guard01 FREEZE` with the digest of
+  R961_frozen.json. One sequential check per mode on four proteomes.
+  Collect via direct_receipts.export_guard() and check with
+  guard_receipts.run() (R998). Keep these separate from timings.
+
+## 18. Check measurement units separately
+
+The follow-up is observational. Do **not** replace the original
+OrthoBench pair metric. Read ORTHOBENCH_UNITS.md and
+CONTINUED_GROUPS.md before collecting records.
+
+1. In the study layout, use R826-R827 inputs and predictions plus
+   Supplementary Data 1 and the Supplementary Information PDF from
+   Emms et al. (doi:10.1038/s41592-026-03126-6). Check both original
+   hashes against ORTHOBENCH_UNITS.md. See the two paths in
+   journal_groups.py. Use openpyxl and Poppler pdftotext.
+2. In separate one-core allocations (8 GiB, one hour each) run
+   `journal_groups.py R1033-ob` and `continued_groups.py R1037-ob`.
+   The first reading deliberately retains three exclusions. Collect
+   panels, families, cells and printed from R1033; panels, cells
+   and joins from R1037. Do not distribute the publisher files.
+3. Run overlap_units.run() (R1034) and overlap_check.run() (R1035)
+   on the compact tables. The independent implementation reconstructs
+   each gene's two contributions, pair counts, changes and rounding
+   checks. No workbook or prediction files are needed for this part.
+   The check cannot establish that the published and local inputs
+   or inference settings were identical. See also the publisher's
+   correction to Figure 2 (doi:10.1038/s41592-026-03238-z).

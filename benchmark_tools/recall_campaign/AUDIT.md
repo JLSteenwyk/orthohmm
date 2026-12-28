@@ -536,3 +536,14 @@ on tree reuse and interpretation.
   both terms in the precision change with rational arithmetic.
   Only their decimal representations are rounded for output.
   These are post hoc counts, not new intervals or classifiers.
+
+### Later build and measurement definitions
+
+- R998 ties the R959 checks, the cumulative R960 suite receipts,
+  the R961 source list and the two new R962 CLI products to the
+  earlier R179 scientific hashes. It cannot check new raw data.
+- R1034-R1035 reproduce the measurement sensitivity and per-gene
+  arithmetic from the anonymous R1033 and R1037 tables. The first
+  three article exclusions describe a failed initial parsing rule.
+  Seven split records were joined and verified before analysis.
+  See REPRODUCE.md section 18 to repeat the raw readbacks.

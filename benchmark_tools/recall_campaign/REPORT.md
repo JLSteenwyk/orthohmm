@@ -573,6 +573,74 @@ intervals: VGNC labels are dependent and TreeFam-A is pooled,
 so both were held fixed. These intervals do not account for
 method selection or population sampling. See [R695](R695_changes.tsv).
 
+### Would scoring genes give the same result?
+
+No. A predicted singleton contains no pair but can be a perfect
+match for gene precision. The [separate check](ORTHOBENCH_UNITS.md)
+uses 1,895 labelled genes in 70 OrthoBench families. P is precision
+and R is recall, in percent. For the last four columns the first
+value uses all reported groups and the second omits groups reported
+with just one member. A split family intersects at least two
+groups. Missing genes are not assigned to a group. Only disjoint
+outputs qualify: Broccoli assigned 385 proteins more than once
+(two labelled). Its original pair score remains in the comparison.
+
+<!-- gene_units -->
+| Method | Run | Pair P | Pair R | Gene P | Gene R | Missing genes | Split families |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| OrthoHMM2-Seq | control | 78.95 | 63.45 | 91.92 / 91.20 | 64.49 / 67.46 | 0.00 / 6.12 | 77.14 / 51.43 |
+| OrthoHMM2-Seq | recovery | 79.49 | 65.10 | 91.55 / 90.86 | 66.03 / 68.56 | 0.00 / 5.38 | 71.43 / 48.57 |
+| OrthoHMM2-Phy | control | 81.77 | 67.76 | 90.75 / 90.13 | 68.68 / 71.03 | 0.00 / 4.80 | 75.71 / 50.00 |
+| OrthoHMM2-Phy | recovery | 81.86 | 68.74 | 90.69 / 90.06 | 69.61 / 71.79 | 0.00 / 4.59 | 70.00 / 47.14 |
+| OrthoFinder-Phy | external | 66.07 | 80.91 | 86.85 / 86.39 | 81.46 / 83.65 | 0.00 / 3.01 | 55.71 / 31.43 |
+| OrthoFinder-Seq | external | 45.71 | 82.04 | 80.05 / 79.41 | 82.55 / 84.75 | 0.00 / 3.01 | 54.29 / 30.00 |
+| SonicParanoid | external | 36.54 | 64.92 | 90.91 / 90.51 | 65.82 / 69.10 | 0.00 / 8.07 | 67.14 / 35.71 |
+| ProteinOrtho | external | 97.06 | 29.34 | 97.76 / 97.20 | 31.39 / 35.73 | 0.00 / 17.10 | 91.43 / 61.43 |
+| FastOMA | external | 93.63 | 18.51 | 88.37 / 88.37 | 28.76 / 28.76 | 43.64 / 43.64 | 47.14 / 47.14 |
+| OrthoMCL | external | 59.08 | 51.56 | 90.10 / 90.10 | 56.26 / 56.26 | 8.39 / 8.39 | 42.86 / 42.86 |
+| Hieranoid 2 | external | 76.83 | 48.75 | 67.24 / 67.24 | 56.61 / 56.61 | 40.74 / 40.74 | 12.86 / 12.86 |
+<!-- /gene_units -->
+
+With all records retained, recovery increased gene recall by
+1.54 pp in Seq and 0.93 pp in Phy. Each mode split four fewer
+reference families, but gene precision decreased by 0.37 and
+0.06 pp, respectively. The pair precision gains were +0.54
+and +0.09 pp. The direction of these four changes persisted
+without singletons. Thus precision was preserved on the original
+point estimates, not under all definitions of a correct match.
+
+The local pair score counts true pairs once, penalizes outside
+partners for each labelled gene and divides family counts by
+reference size minus one. The gene measures instead ask what
+fraction of the predicted group belongs to the reference and
+what fraction of the reference belongs to that group for each
+assigned gene, including the gene itself. They average these
+fractions within each family and weight families by reference
+size. A family with no assigned genes scores zero. In both
+calculations the same uncertainty mask applies to each family.
+
+For Phy with recovery, counting self matches increased recall
+by 0.87 pp. Dropping singletons instead gave 0.67 pp for self
+matches and 2.38 pp for averaging over assigned genes, even
+though this change hid 87 reference genes. No native pair count
+or weighted pair score changed in any of the 11 partitions.
+See [R1034](R1034_scores.tsv), [changes](R1034_deltas.tsv)
+and the [per-gene check](R1035_checks.tsv).
+
+In a separate readback of Supplementary Data 1 from
+[Emms et al.](https://doi.org/10.1038/s41592-026-03126-6),
+the three OrthoFinder3 sheets covered 15 species, including
+three outside these 12. Two readers agreed on all seven
+[continued cells](R1037_joins.tsv). Scoring the 12 shared
+species without subtracting the local uncertainty masks matched
+all seven published measures for all three sheets to the printed
+precision. In each of the other three readings only gene precision
+differed ([R1035](R1035_references.tsv)). This establishes a
+numerical match, not unique identification of the authors' code.
+The article's DB run includes trees and the Align_ST run uses a
+supplied species tree. Neither represents the local Seq versus
+Phy comparison. The external numbers are not part of the ranking.
+
 ### Did higher mean F1 imply that precision was preserved?
 
 No. Keeping the predictions fixed and varying the weight of each
@@ -1962,6 +2030,19 @@ matched the earlier inputs and outputs, including the warmups,
 and the check caught all twelve deliberate contradictions.
 The decision to use the new checks in `508da156` favours detection
 over the lower absolute cost of checking only the winners.
+
+The new build passed [local tests](R998_suites.tsv) and
+[continuous integration](https://github.com/JLSteenwyk/orthohmm/actions/runs/52218389283).
+The first integration environment failed four legacy cases and
+skipped four more. With MCL 14-137 and FAMSA 2.5.2 all 24 passed.
+Cumulative statement coverage was 88.64% with unit and integration
+tests and 92.29% after targeted tests without JIT. The CPU checks
+do not establish GPU equivalence. The [two fresh runs](R962_products.tsv)
+on 73,266 proteins reproduced all registered fingerprints of the
+selected build, including 33,780 Seq and 34,503 Phy groups and
+the Phy gene trees. This checks a separate software revision on
+one small input. It is neither another timing replicate nor a
+demonstration that the original QfO problem is resolved.
 
 ## Reproduction
 
