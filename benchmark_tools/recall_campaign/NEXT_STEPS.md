@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 03:34 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 03:40 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -40,15 +40,14 @@ queue notes are in git history and the dated research log.
 2. R944..947, R956..958 and R983..987 complete. R986 111531
    matched all blocks. Use stable integer sort and sparse offset
    (application 508da156). No inference change. f5425f28,
-   45da20b4 and 508da156 local until R960 verified, then push.
+   45da20b4 and 508da156 pushed. CI 52218389283 queued.
    Retain R836 and failed attempts; no attribution of a cause.
 3. Validation build integrity01, stamp in private integrity01.json
    SHA256 39a59dead3269485a2d0a0521625dd70606b91797e1dc82009a5c35e638a10d6.
-   R959 passed JIT and fallback. Sphinx -W passed. R960 unit 111545 + py 111547
-   exit 0. Int 111546 wrong PATH (R960a), archived; replacement
-   111557 with explicit MCL/FAMSA. Collect [111545,111557,111547]. Use guard_suites.collect on three jobs
-   then check cumulative coverage and archived fixture. Review CI. Push and check clean source, rebuild in guard01
-   and verify with guard_freeze.register using R986. R962 after R615 109311
+   R959 JIT and fallback and Sphinx -W passed. R960 111545,
+   111557, 111547 verified. R960a 111546 wrong tools preserved.
+   Freeze guard01 from clean pushed source and verify R961
+   with guard_freeze.register and R986. R962 after R615 109311
    only. Keep R138, release01, guard01 and pilot runs separate.
 4. R979 1855 research tests on dbd2b19b, inventory confirmed.
    Rerun after research edits. Then R981..2 LATE_HISTORY.md.
@@ -95,5 +94,6 @@ losses after donor offers. Next R994: distinguish unavoidable
 rejections from conflicts between alternatives. R138 still fixed.
 R994..997 verified; tiered failed VGNC and TF precision.
 R998 guard_receipts.run() after R962. Keep R541, R614, R960 and CI monitoring active.
-R999 preregistered. R996 passed. R1000 after focused tests.
+R999 preregistered. R996 passed. R1000 111563, collect audit, rounds, scores, units.
+R1001 after collection: collect checks and origins, then R1002.
 Next free R1003. Keep raw logs and scripts with the registered IDs.

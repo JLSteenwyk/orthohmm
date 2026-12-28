@@ -14224,3 +14224,21 @@ per endpoint in R997_attrition. Paired SwissTrees dF1 +0.144 pp
 R999 locks a separate question about adding only necessary
 consequences of individual support. No new benchmark or transfer
 claim. R998 after R962: portable verification, 21 focused tests.
+
+### 03:40 UTC. R960 complete, R1000 started
+
+R960 111545, 111557 and 111547: 2,669, 24 and 167 passed. Two
+unit skips (archival case passed separately; CUDA unavailable).
+No integration skips. As in R539, coverage warned about 42 relative
+paths in integration; verified the 42 real build sources by hash,
+checked each statement set and combined only matching alias hits.
+Unit + integration 6,716 / 7,577 (88.64%; R539 88.75%); with the
+fallback suite 6,993 / 7,577 (92.29%; R539 92.25%). Native JIT
+execution alone does not give full Python line coverage. Archive
+test passed outside unit coverage. Pushed and verified application
+508da156359b215bc2b35bc63097ddb2dacd809b; CI 52218389283 queued.
+R961 only after clean checkouts. R999 locked 0d886b3f; four
+tests enumerated necessary additions on all admissible small
+four-vertex graphs, checked hand cases, abstention and versions
+of the replay in opposite order. R1000 111563 QfO. No assessment
+using a new benchmark.
