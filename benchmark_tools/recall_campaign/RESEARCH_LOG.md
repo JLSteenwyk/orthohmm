@@ -14013,3 +14013,5 @@ reader checked the two OB records; additional measured inputs pending.
 passed readback on 55 data sheets, 5,155 rows and 75,569 fields.
 217 numeric claims checked against local tables. The live manuscript
 has not changed.
+
+R979. Run the research suite with R138 and the recorded native library. Store source inventory, tests, warnings and JUnit digest apart from product coverage. A dry run on test_recovery_margin.py passed 19 tests; it is not a full suite result.

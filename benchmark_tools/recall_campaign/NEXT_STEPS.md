@@ -141,3 +141,4 @@ R976 isolated audit passed with 756 files and 21 report tables at
 R977,978 FINAL_COHORTS.md: read from compact tables only after
 R542 and R615 deployed readers, not additional timing runs.
 Next R979.
+R979 campaign_tests.py R979-all frozen01 1 CPU 16 GiB. Do not edit existing campaign *.py while running. Collect results. Next R980.
