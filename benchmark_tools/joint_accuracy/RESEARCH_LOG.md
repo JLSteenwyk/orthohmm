@@ -215,3 +215,20 @@ and paired results in D_BASELINES.md. Adjusted own queued J005
 remaining tasks to 20 min and J016 remaining tasks to 46 min
 to permit backfilling. Same resource settings otherwise. J010 Seq
 and J006 Phy read only, not used to modify the decision.
+
+23:54 UTC. 2894c66a verified. J017-selection 113243 complete:
+D_choice.json. J015 augmented for both modes. Across 254 non-control
+policies (40 ineligible ablations), 16 Seq / 15 Phy eligible. No
+selection on U, V, H or natural inputs. Independent numeric
+readback of all 32 views per policy reproduced every screening
+criterion. Both selected methods improved precision in 8/8
+histories and F1 in 8/8. Lower-rate histories on average lose
+0.26 pp Seq and 0.44 pp Phy recall; see D_strata.tsv and
+D_intervals.tsv. These are descriptive post-selection estimates.
+Slurm 113275/276 refit D only. Three new tests and 8/8 D0
+double-mask design replays (both modes, boundary, primary and both
+wider search methods) passed. Testing guide agreement required a
+coherent, rather than tied and incompatible, example. Run
+transfer_predict.py J017-replay-{mode}-Dn J017-selection
+J017-lock-{mode} Dn {mode} on two cores before replacing
+J017-replay-{mode}-Dn with J017-predict-{mode}-Un and Dn with Un.

@@ -15,3 +15,13 @@ jobs for that version of J007-J010 and J012-J015. Also resubmit
 J011 main summary (113122 cancelled by dependency). Old outputs
 remain separate. Repeat the entire affected extraction and compare
 all successful earlier arrays, not only the failing one.
+
+J006 (57 per mode): 0 Phy and 4 Seq eligible. The best Phy F1
+gain was +0.048 pp but the worst condition lost precision. A cut
+alone cannot add true calls. J010 (40 Seq, 60 Phy): 2 Seq and
+6 Phy eligible; 40 Phy ablations ineligible by design. The largest
+Seq F1 increase cost 0.81 pp of recall. J015 (20 per mode): 10 Seq,
+9 Phy eligible. All nonselected variants remain development only.
+Exact diagnostics and reasons in J017-selection/all.tsv outside
+git, regenerable from development_selection.py; D_selected.tsv
+records both selected policies. Never substitute the runner-up.

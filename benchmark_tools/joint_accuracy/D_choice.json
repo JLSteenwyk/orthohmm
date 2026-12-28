@@ -1,0 +1,20 @@
+{
+  "phy": {
+    "b": 0.0,
+    "method": "augmented",
+    "mode": "phy",
+    "policy": "augmented_linked_t80_b00",
+    "scope": "linked",
+    "stage": "J015",
+    "t": 0.8
+  },
+  "seq": {
+    "b": 0.15,
+    "method": "augmented",
+    "mode": "seq",
+    "policy": "augmented_linked_t50_b15",
+    "scope": "linked",
+    "stage": "J015",
+    "t": 0.5
+  }
+}

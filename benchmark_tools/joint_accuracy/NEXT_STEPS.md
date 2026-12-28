@@ -44,3 +44,8 @@ gamma rates and verify regeneration before use.
 Use corrected J008b-, J012b-, J013b-Dn extractions (RESEARCH_LOG).
 Ignore obsolete pending list above except J002-J006 and J011 per
 history. Verify paired selection as in J017.md and compare parity.
+
+D selection complete: D_choice.json and D_selected.tsv. Both J015
+augmented. D refits 113275/276; U baselines 113193/194. Compare
+replay across all D designs before applying the single treatment per
+mode in U. Do not inspect any V/H now. See J016.md and J017.md.
