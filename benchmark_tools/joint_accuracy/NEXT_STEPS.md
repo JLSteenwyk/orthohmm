@@ -29,3 +29,9 @@ J012.md adds one fixed bounded representative screen for J013-J015.
 Preserve scientific outputs and seek both increased precision and
 recall, including in the higher-divergence conditions. Expansion alone
 is not a result. Await independent receipt checks before readback.
+
+J012 113133/134, J013 113166/169/170, main check 113175. Test
+J014 and J015 as in RESEARCH_LOG. All original J002 jobs are well
+within walltime. Plan additional domain-shift simulations including
+rate changes, family turnover and indels; keep V and H closed until
+candidate gates. Check the current Slurm/CI and git state.

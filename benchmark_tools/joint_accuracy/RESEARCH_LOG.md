@@ -151,3 +151,16 @@ scores to the complete J011 score replay after predictions. Tests
 cover ordering, extra scope, diagonal exclusion and unchanged
 original edges. Four new passing tests. Run remote_rescore.py
 J013-Dn Dn, then remote_audit.py J013-main D0 ... D7.
+
+23:22 UTC. af0ba639 pushed. J013 pilot 113166, remaining 113169/170,
+pilot check 113174 passed, main 113175 pending. D1 intact Phy:
+1,671 of 1,845 outside J008 now inside the wider scope, **not**
+recovered. Nominations 1,954 directed HMM scores (2.26% primary)
+and selective completion 28,036 (32.44% primary) vs 86,426
+original candidates in the small input, no matched timing here.
+65 local tests passed together, including grid and exposure checks.
+Run remote_fit.py J014-{mode}-{index} {index} {mode} after
+J013-main; remote_predict.py J015-proposals-{mode} {mode}, then
+remote_readback.py J015-{mode} {mode}. Only expanded scope,
+with and without additional in-scope scoring, no parameter search
+on any non-D set.
