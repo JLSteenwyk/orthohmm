@@ -107,3 +107,4 @@ updating any result.
    branch. Do not publish or archive private review material.
 
 R1017 and R1031 are reserved. Next free R1042.
+R1042: run storage_check.py --collect R1042-all after R1010. Collect copies, tree; add R1042 jobs, compact tables and module to the read-only evidence bundle. Storage unit tests used synthetic duplicates only. Next free R1043.

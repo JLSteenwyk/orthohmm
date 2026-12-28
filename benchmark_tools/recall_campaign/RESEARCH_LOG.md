@@ -14817,3 +14817,30 @@ with or without those records. No new reference or method tuning.
 R1040 and R1041 replayed independently of the raw sources;
 136 focused tests passed. Incorporate as a sensitivity analysis,
 not a replacement for the locked acceptance rule.
+
+## R1042. Diagnostic storage accounting
+
+2026-12-28 08:51 UTC. After R1039 the primary volume fell to
+203.2 GiB, below 200 GiB plus projected pending outputs. The
+second local private volume had more than 580 GiB available.
+Confirmed 48 additional byte-identical diagnostic files against
+independent R139 to R146 originals. Copied, synced, compared
+SHA-256, size and modification time, replaced each redundant file
+by an atomic link and confirmed every path. 4,072,135,583 bytes,
+206.5 GiB free after the change. Retain all copies and export
+contents by value. No original, timed product, failed receipt,
+different result or conflicting score was removed. This generated
+additional disk activity during R1009 A3. Record that fact; do
+not exclude the block. No result conditioned on runtime.
+
+Check all 99 duplicate files and R815 with storage_check.py after
+the timing series (one physical CPU, 4 GiB, one hour, read only
+other than receipts and logs, under 1 MiB added; 190 GiB floor).
+Expected sizes and links confirmed, 16 focused tests passed.
+This record concerns the named diagnostic files only.
+
+The private manuscript PDF renderer now links main figure
+references to each figure page and the figure number back to
+its first mention. 21 publication tests passed. In the previous
+18-page proof, checking the 16 internal links changed no rendered
+page at the tested resolution. Keep all private text out of git.

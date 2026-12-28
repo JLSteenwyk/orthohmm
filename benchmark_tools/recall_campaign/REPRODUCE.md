@@ -511,6 +511,28 @@ R812 recovery orthohmm_recovery.tsv 7144325 06e637e373a09e6a80b0f38284f14ae20da2
 R812 recovery orthohmm_root_hogs.tsv 33323821 c010de01c0007492ed726a3c50d7a0fddd737ae3aca600f03a4d946b7bdba109
 ```
 
+Additional external copies as of 28 December: all six R892-qfo
+Phy tables corresponding to the R812 recovery entries above,
+the same table types for R743-ob, R743-three and R743-ygob,
+and the three hit arrays and graph in both modes of those
+three R743 runs. These 48 files (4,072,135,583 bytes) matched
+independent original outputs before copying to the second drive
+and after linking. No temporaries, logs or failures were pruned.
+Take file contents rather than links for every moved file and
+for the entire R815-qfo directory. The original R836 files and the
+differing R768c graph remain on the primary filesystem.
+
+The R1042 check covers those 48 and the earlier 51 external file
+copies and the separate R815 directory. It is not a manifest of
+the whole research installation. The collection step on the
+original layout uses one physical core, 4 GiB and one hour.
+Because it reads tens of GB, run the full checksum pass only
+after the timing panel. Check the 11 registered R815 products
+and its receipt; sort every non-directory file in that tree by
+relative path and hash the newline-delimited JSON triples
+of name, size and SHA-256 in that order. Empty directories and
+modification times do not contribute.
+
 ## 9. Distinguish fixed-output sensitivity from new methods
 
 - `PAIRED_REQUIREMENTS.md`: with one BLAS thread on the R695
