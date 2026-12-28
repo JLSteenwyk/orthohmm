@@ -196,6 +196,17 @@ def tables():
         "P: precision, R: recall. As in S4c, VGNC and TreeFam-A stay fixed. Three Kingdoms weights half of "
         "each between-family error per family.",
         "R942_protection", 24, keys=3)
+    add("S4e", "Joint changes across paired resamples",
+        "Same draws as S4b. Counts, not probabilities. Each rate must not fall on any benchmark. "
+        "Requirements: precision and F1 preserved, BUSCO precision one, recall up by at least 0.02 "
+        "on two benchmarks including a primary one, higher mean F1 and better mean rank. "
+        "Both: same draw for both modes.",
+        "R1004_joint", 3, fields="configuration draws precision recall f1 busco substantial higher_mean "
+                                "better_rank precision_f1 mean_and_rank requirements all_rates requirements_and_recall")
+    add("S4f", "Per-benchmark changes across paired resamples",
+        "Recovery minus control in S4e. Point: change on all families. Lower, equal and higher count draws. "
+        "Low, median, high: percentiles 2.5, 50 and 97.5. No intervals for the two fixed benchmarks.",
+        "R1004_rates", 30, keys=3)
     add("S5a", "Pair counts and scores across tools",
         "Independent read of frozen predictions. Endpoint-specific weighting and smoothing were retained. "
         "The YGOB readback here concerns OrthoHMM2 only. The pairs column counts submitted pairs where applicable.",

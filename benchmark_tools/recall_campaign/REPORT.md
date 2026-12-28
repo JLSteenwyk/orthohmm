@@ -515,6 +515,33 @@ intervals: VGNC labels are dependent and TreeFam-A is pooled,
 so both were held fixed. These intervals do not account for
 method selection or population sampling. See [R695](R695_changes.tsv).
 
+### Did higher mean F1 imply that precision was preserved?
+
+No. Keeping the predictions fixed and varying the weight of each
+family in the same 20,000 draws improved mean F1 in every draw.
+Precision fell on OrthoBench in 3,497 draws for Seq and 5,442 for
+Phy. SwissTrees precision fell in 42 and 4,643, respectively.
+Some draws lost precision on both. VGNC and TreeFam-A did not
+vary, and Three Kingdoms precision remained one.
+
+| Condition | Seq | Phy | Both in the same draw |
+|---|---:|---:|---:|
+| Higher mean F1 and better mean rank | 20,000 | 19,958 | 19,958 |
+| No precision loss on any benchmark | 16,467 | 11,206 | 9,187 |
+| Neither precision nor F1 lower on any benchmark | 16,467 | 9,507 | 7,797 |
+| All numerical conditions below | 16,467 | 9,506 | 7,796 |
+| All numerical conditions plus no recall loss | 14,705 | 8,317 | 6,504 |
+
+The numerical comparison against the canonical control also requires
+Three Kingdoms precision of one and a recall gain of at least two
+percentage points on two or more benchmarks, including one primary
+benchmark. Both conditions held in every draw. This does not repeat
+selection, the historical comparison, transfer or efficiency tests.
+The counts measure sensitivity to reference family composition,
+not probabilities for new organisms. See [rules](PAIRED_REQUIREMENTS.md),
+[joint counts](R1004_joint.tsv), [per-benchmark changes](R1004_rates.tsv)
+and [independent reconstruction](R1005_checks.tsv).
+
 ### Could a few families account for the gain?
 
 No, within the fixed panel. Allow zero, one or two family omissions

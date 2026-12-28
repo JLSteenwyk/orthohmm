@@ -112,6 +112,57 @@ def official(p):
                 near(row[axis], int(r["retained_" + axis]) + int(r[suffix]))
 
 
+def joint_changes(p):
+    def counts(*keys):
+        return (int(summary[k]) for k in keys)
+
+    def intersection(together, *parts):
+        check(max(0, sum(parts)-(len(parts)-1)*n) <= together <= min(parts) <= max(parts) <= n,
+              ("paired intersection", together, parts))
+
+    priors = {(r["configuration"],r["metric"]):r for r in p["S4b"] if r["other"]=="control"}
+    panels = {r["configuration"]:r for r in p["S4e"]}
+    modes = ["OrthoHMM2-Seq", "OrthoHMM2-Phy"]
+    check(set(panels) == {*modes,"both"}, "paired configurations")
+    changes = {(r["configuration"],r["endpoint"],r["metric"]):r for r in p["S4f"]}
+    controls = {(r["mode"],r["setting"]):r for r in p["S6a"] if r["study"]=="principal"}
+    check(len(changes)==30, "paired rates")
+    n = 20000
+    for name,summary in panels.items():
+        check(int(summary["draws"])==n, "paired sample size")
+        a,b,c = counts(*METRICS)
+        intersection(int(summary["precision_f1"]), a, c)
+        intersection(int(summary["all_rates"]), a, b, c)
+        intersection(int(summary["mean_and_rank"]), *counts("higher_mean","better_rank"))
+        intersection(int(summary["requirements"]),
+                     *counts("busco","substantial","precision_f1","mean_and_rank"))
+        intersection(int(summary["requirements_and_recall"]), b, int(summary["requirements"]))
+        if name=="both":
+            for key in summary.keys()-{"configuration","draws"}:
+                intersection(int(summary[key]), *(int(panels[mode][key]) for mode in modes))
+            continue
+        for k,v in (("higher_mean","mean_F1"), ("better_rank","mean_rank")):
+            near(int(summary[k])/n, priors[name,v]["better"])
+        for k in METRICS:
+            preserved = []
+            for e in ENDPOINTS:
+                row = changes[name,e,k]
+                near(row["point"], controls[name[-3:].lower(),e][k+"_delta"])
+                low,tied,high = (int(row[t]) for t in ("lower","equal","higher"))
+                check(min(low,tied,high)>=0 and low+tied+high==int(row["draws"])==n, "paired totals")
+                preserved.append(tied+high)
+                fixed = e in ("VGNC","TreeFam-A")
+                check(int(row["fixed"])==int(fixed), "pooled endpoint")
+                qs = [row[x] for x in ("low","median","high")]
+                if fixed:
+                    x = float(row["point"])
+                    check(set(qs)=={"NA"} and [low,tied,high]==[n*(x<0),n*(x==0),n*(x>0)], "fixed changes")
+                else:
+                    y,z,t = map(float,qs)
+                    check(-1<=y<=z<=t<=1, "paired interval")
+            intersection(int(summary[k]), *preserved)
+
+
 def family_omissions(p):
     prior = {(r["configuration"], r["other"], r["metric"]): r for r in p["S4b"]}
     guards = {(r["configuration"], int(r["at_most"]), r["endpoint"]): r for r in p["S4d"]}
@@ -372,6 +423,7 @@ def matched_graph(p):
 def main(out):
     tables, total = products(out)
     official(tables)
+    joint_changes(tables)
     invariants(tables)
     result = dict(worksheets=len(tables), rows=sum(map(len, tables.values())), cells=total,
                   sha256={suffix: sha256((out / (NAME + suffix)).read_bytes()).hexdigest()

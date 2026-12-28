@@ -47,7 +47,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     repeat_final_summary
     partition_effects
     unavoidable_effects
-    consequence_effects""".split()
+    consequence_effects
+    paired_requirements requirements_readback""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -173,7 +174,8 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R995_jobs R995_rounds R995_audit R995_scores R995_units R996_jobs R996_checks R996_overlap
     R996_cells R997_jobs R997_panel R997_effects R997_paired R997_attrition
     R1000_jobs R1000_scores R1000_audit R1000_units R1000_rounds R1001_jobs R1001_checks R1001_origins
-    R1002_jobs R1002_panel R1002_effects R1002_paired R1002_origins""".split()
+    R1002_jobs R1002_panel R1002_effects R1002_paired R1002_origins
+    R1004_jobs R1004_joint R1004_rates R1004_patterns R1005_jobs R1005_checks""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
@@ -204,7 +206,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "JOINT_TARGETS.md",
         "PARTITION_PATHS.md",
         "UNAVOIDABLE.md",
-        "SUPPORTED_COMPLETION.md"]
+        "SUPPORTED_COMPLETION.md",
+        "PAIRED_REQUIREMENTS.md"]
 
 
 def paths():

@@ -104,6 +104,8 @@ import repeat_final_summary
 import partition_effects
 import unavoidable_effects
 import consequence_effects
+import paired_requirements
+import requirements_readback
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -551,6 +553,8 @@ def run():
         (partition_effects,("R993_paths","R993_donors","R993_movements",)),
         (unavoidable_effects,("R997_panel","R997_effects","R997_paired","R997_attrition",)),
         (consequence_effects,("R1002_panel","R1002_effects","R1002_paired","R1002_origins",)),
+        (paired_requirements,("R1004_rates","R1004_joint","R1004_patterns",)),
+        (requirements_readback,("R1005_checks",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

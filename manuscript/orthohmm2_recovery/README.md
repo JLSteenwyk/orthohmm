@@ -146,7 +146,8 @@ in `../../benchmark_tools/recall_campaign/`. The workbook is for reading;
 use the tab-delimited files to preserve the exact original decimal strings.
 A separate reader checks every cell, workbook link, archive hash,
 paired count identity, panel rank, aggregate mean, nested omission ranges,
-per-benchmark and joint subset counts, transition balance,
+per-benchmark and joint subset counts, marginal and simultaneous
+paired resample frequencies (S4e and f), transition balance,
 family and guide decomposition, module attribution and simulated F1.
 The TSV file inventory includes a SHA256SUMS manifest. These are
 compilations of existing (partly overlapping) evidence. Do not treat

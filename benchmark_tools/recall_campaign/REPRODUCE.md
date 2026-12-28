@@ -467,6 +467,16 @@ for successful comparisons.
 
 ## 9. Distinguish fixed-output sensitivity from new methods
 
+- `PAIRED_REQUIREMENTS.md`: with one BLAS thread on the R695
+  family tables and contrasts, run `paired_requirements.run()`
+  and then `requirements_readback.run()`. R1004_patterns
+  stores bit masks for decreases (OrthoBench = 1, VGNC = 2,
+  SwissTrees = 4, TreeFam-A = 8, Three Kingdoms = 16).
+  R1005 regenerates all 20,000 samples using the seed and direct
+  spawn keys. It checks their fingerprint and those of the
+  600,000 signed contrasts and 480,000 mode-specific decisions.
+  The third row of R1004_joint is the intersection, not the
+  sum or product of separate frequencies.
 - `FAMILY_PERTURBATIONS.md`: on the R695 inputs run
   `joint_omissions.run()`, then `omission_check.run()`. Use
   a single BLAS thread. The first scenario is also checked by

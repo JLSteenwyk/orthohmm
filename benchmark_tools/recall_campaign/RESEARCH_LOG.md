@@ -14257,3 +14257,14 @@ R1002 supported: +.001004 mean F1, P fell on VGNC and TreeFam-A.
 The optimistic, unachievable-in-general ceiling on the clear-seed
 propagation is +.001614. This cannot pass even with no additional
 errors. Do not reopen the selection. No reserved cases spent.
+
+### R1004 and R1005. Conditional joint sensitivity
+
+R695 means, medians, rank changes and percentiles agree before the
+joint calculation. All 20,000 paired draws raised mean F1 in both
+modes, but 16,467 Seq and 11,206 Phy preserved all five precision
+values. Strict comparison (including precision, F1 and ranking):
+16,467 Seq, 9,506 Phy and 7,796 together. R1005 matched the samples,
+all 600,000 signed changes, 95 patterns and all joint decisions.
+Nine tests and both portable readbacks passed. Conditional on fixed
+VGNC and TreeFam-A and these predictions. No inference change.

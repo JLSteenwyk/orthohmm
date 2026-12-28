@@ -53,6 +53,10 @@ Look in `benchmark_tools/recall_campaign/`:
   R942 combines up to two such omissions per endpoint; R943
   verifies both scenarios from family counts, against the R695
   single omissions and an independent count of joint contrasts.
+  R1004 measures how often all endpoint safeguards hold in
+  the same draws. R1005 reconstructs every change of sign, rank
+  decision and joint condition from the family tables and seed.
+  These are conditional comparisons of fixed outputs.
   R158 and R510 test transfer to yeast and partial synteny data.
   The check verifies point estimates for these external studies,
   not their raw inputs or all confidence limits.

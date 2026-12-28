@@ -115,6 +115,11 @@ def comparisons(c):
     cite(68, "S4d", "SwissTrees Phy precision decreases, all subsets",
          int(r["total"]) - int(r["precision_ok"]), r["total"], style="count")
 
+    paired = [one("S4e", configuration=m) for m in (SEQ, OH)]
+    require(all(r["higher_mean"]==r["draws"] for r in paired), "joint resample mean F1")
+    cite(68, "S4e", "Draws and counts preserving all precision values",
+         paired[0]["draws"], *(r["precision"] for r in paired), style="count")
+
     def maximum(mode, cost, guard=1):
         return one("S13a", mode=mode, reference="initial", keep_f1=guard, outcome="mean_F1", cost_limit=cost)
 
