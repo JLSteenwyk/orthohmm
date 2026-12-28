@@ -1,0 +1,4 @@
+dataset	configuration	missing_groups	missing_genes	fusion	fission	recall	precision	entropy
+ob	OF3_Align_ST	0	2.533	2.857	32.857	84.112	82.94	0.097
+ob	OF3_DB	0	2.639	2.857	32.857	83.557	84.667	0.1
+ob	OF3_Linear	0	1.266	2.857	35.714	80.499	81.374	0.118

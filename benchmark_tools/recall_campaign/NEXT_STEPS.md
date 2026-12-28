@@ -107,3 +107,7 @@ R1032 locked after reading the methods, scoring data and study
 metadata, before new measurements. R1033 to R1035 reserved for the
 two-source definition check (ORTHOBENCH_UNITS.md). No changes to
 the original score or selection. Next available identifier R1036.
+R1033 111788 verified all local inventories, withheld three article
+sheets. R1036 continuation rules fixed before re-reading those
+sheets. R1037 reserved for recovery of split text fields. R1034 and
+R1035 follow only after R1037. Next free R1038.

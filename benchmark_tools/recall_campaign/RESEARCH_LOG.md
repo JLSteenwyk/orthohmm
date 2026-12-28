@@ -14739,3 +14739,30 @@ Phy F1 interval relative to OrthoFinder (R1016, Table S5h). The
 readback matched 242 quantities in 22 blocks. All 17 publication
 checks in test_review_document, test_narrative and
 test_publication_package passed. No change to the live text.
+
+## R1033 and R1036. Preserve the first readback
+
+2026-12-28 08:06 UTC. R1033 111788 passed. The reader exported
+anonymous counts for 11 partitions; Broccoli was excluded from
+this sensitivity check only. Verified R827 group and label digests
+including the overlapping prediction. Withheld all three article
+sheets as specified: malformed tokens, unknown IDs or missing labels.
+Collected R1033 panels, cells, families, printed. Inspecting the
+shared-string indices and adjacent rows in the OOXML showed seven
+unlabelled continuations and corresponding incomplete tokens after
+32,759 characters, not 32,767. Record this observation as the basis
+for R1036 before any scores. Require both parsers to reconstruct
+the exact original cells without fabricating any text or reassigning
+genes. Keep the 15-species source separate from the 12-species
+matched panel. Continue to withhold any unresolved sheet.
+
+## R1037. Two file readers
+
+2026-12-28 08:07 UTC. Fixed seven boundaries in CONTINUED_GROUPS.md.
+Require a 32,759-character physical cell to be followed by the
+shorter cell, not a missing row. A complete logical line can be
+longer than an Excel cell. The independent XML reader checks
+labels, physical row numbers, links and text. All cells must be
+recovered exactly after reversal. 44 tests passed in
+test_continued_groups, test_journal_groups and test_raw_score.
+Use continued_groups.py R1037-ob. Keep the original inventories.

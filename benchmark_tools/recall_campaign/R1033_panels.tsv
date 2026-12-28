@@ -1,0 +1,16 @@
+dataset	source	configuration	arm	prediction	groups	assigned	singletons	overlap	reference_overlap	species	outside	reason	capped	malformed	unknown	rows	different_species
+ob	local	OrthoHMM2-Seq	control	6e45166cde26bcf17585c208f385b4a8ab5b2460a642f1ce2e5e619cd465e5d5	62885	251378	43358	0	0	12	0	eligible	NA	NA	NA	NA	NA
+ob	local	OrthoHMM2-Seq	recovery	fd7272c6021f884899c32e54c3a1b6dfd2aa1f8d6e7b59c77a4cf8c8364916df	56640	251378	36213	0	0	12	0	eligible	NA	NA	NA	NA	NA
+ob	local	OrthoHMM2-Phy	control	b33e1539e5e62808ffdd8e74b8fc105b3a212e92936a9cb74a245539950a2cf0	59770	251378	40521	0	0	12	0	eligible	NA	NA	NA	NA	NA
+ob	local	OrthoHMM2-Phy	recovery	57d20f6b76f92c1da9434a5f8c791fcbb547b80649d01f1606281e9f91f61c7e	56916	251378	37257	0	0	12	0	eligible	NA	NA	NA	NA	NA
+ob	local	OrthoFinder-Phy	external	e0bf8d21b7ddc4494f0df1224dc2cd57d964cb92507eb40bd1f058cbc6f47af7	35454	251378	19678	0	0	12	0	eligible	NA	NA	NA	NA	NA
+ob	local	OrthoFinder-Seq	external	15fecab99b19751e5bba47ccc53fd7eed16480b16f087f8d8b133e4a7696c182	34230	251378	19525	0	0	12	0	eligible	NA	NA	NA	NA	NA
+ob	local	SonicParanoid	external	6928198465c6440e40ada9a94efd5df6113a6d83c544355b55118194427684a9	59761	251378	44912	0	0	12	0	eligible	NA	NA	NA	NA	NA
+ob	local	ProteinOrtho	external	9d781abec4923b9b324f4ee6325ff222e34f9c4954155295fa928e22deecde2a	90069	251378	66481	0	0	12	0	eligible	NA	NA	NA	NA	NA
+ob	local	FastOMA	external	7599b5aac0c871be6114e2f845b19c18f736839a655a1aa535a19539918f1dbd	18972	130010	0	0	0	12	0	eligible	NA	NA	NA	NA	NA
+ob	local	OrthoMCL	external	1add0db6640e0451184975b5cbdf085ff404bbf24dadb66402921cd4dfd8a227	23804	216949	0	0	0	12	0	eligible	NA	NA	NA	NA	NA
+ob	local	Broccoli	external	ec8fcc8b3f04822b34b6469fb7feaabe3144b7752b6053e4947a2418f19e07fc	13656	216927	0	385	2	12	0	overlap	NA	NA	NA	NA	NA
+ob	local	Hieranoid 2	external	dcdbad826ea41ad186e6c1782759c7a9173a6f1fa0ff1053ba9e98718280e79f	6343	111549	0	0	0	12	0	eligible	NA	NA	NA	NA	NA
+ob	article	OF3_Align_ST	published	0493e077312cb333aa1de13646a9792128fbe40f7d0c70a448e058d1ea5e20c2	NA	NA	NA	NA	NA	15	41847	malformed;unknown	0	6	1	16480	0
+ob	article	OF3_DB	published	0493e077312cb333aa1de13646a9792128fbe40f7d0c70a448e058d1ea5e20c2	NA	NA	NA	NA	NA	15	41768	malformed;unknown	0	3	1	17136	0
+ob	article	OF3_Linear	published	0493e077312cb333aa1de13646a9792128fbe40f7d0c70a448e058d1ea5e20c2	NA	NA	NA	NA	NA	15	42680	malformed;unknown	0	1	1	17870	0
