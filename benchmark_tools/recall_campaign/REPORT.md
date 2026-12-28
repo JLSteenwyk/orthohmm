@@ -1016,6 +1016,20 @@ direct matches. Thus dropping the indirect calls alone would not
 protect precision. Neither intervention met the acceptance rules.
 See [R931](R931_checks.tsv) and [R932](R932_effects.tsv).
 
+Rather than replacing an entire family, another test kept new pairs
+from a second set of trees only where neither gene had a partner in
+the other species. Removing new calls incompatible with local gene
+relationships or the species tree left 177,788 additional pairs.
+VGNC scored 337 as true and 18 as false; SwissTrees scored six as
+true and none as false; TreeFam-A scored 270 as true and 41 as
+false. The assessments overlap, and unassessed pairs count in
+neither category. Mean F1 rose 0.275 pp, but precision fell 0.079 pp
+on VGNC and 0.126 pp on TreeFam-A. Even recovering every remaining
+VGNC positive without a further error could not restore the R138
+precision if all these calls were retained. See [protocol](DONOR_PRUNING.md),
+[checks](R939_checks.tsv), [point estimates](R940_effects.tsv) and
+[paired intervals](R940_paired.tsv).
+
 ### Could the sequence method exchange misplaced copies?
 
 Swapping genes between groups can separate paralogs without joining

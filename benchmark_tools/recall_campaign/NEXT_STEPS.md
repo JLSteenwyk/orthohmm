@@ -90,9 +90,9 @@ R815-qfo fresh destination on second NVMe (local link in REC/results).
 Preserve both directories, archive actual contents, not just link.
 R917 handles the withdrawn 111337. Shared CPUs busy, monitor the
 queue as jobs finish, do not change competing work.
-R937..940 DONOR_PRUNING.md. 111417 complete and collected. 111453 donor_check.py R939-qfo frozen01 1p
-24 GiB 2h >200 GiB free, collect checks and run donor_effects.run.
-Leave both donor scripts unchanged before R939 readback. For both
+R937..940 DONOR_PRUNING.md. 111417 and 111453 verified. R940
+rejected, report and portable reader updated. Leave donor
+scripts pinned through R953. For both
 failed Seq attempts the graph and three hit arrays are linked
 to separate verified copies on a second volume. Export by value
 (REPRODUCE). Same for R768c arrays, R768d arrays and graph.
@@ -108,9 +108,8 @@ R945 111439 completed and collected. R946-all 111473 (release01 +
 separate modules; new hashes). Do not change application files
 until R946 completes. Retain both original application freezes.
 R948..951 DUAL_WITNESSES.md. Registered before R938 scores.
-111452 R949, frozen01. Collect audit rounds scores units qfo.
-Only after R939 and R949 collected, 1 CPU 24 GiB 2h 200 GiB free
-frozen01 witness_check.py R950-qfo; collect checks and overlap;
+111452 R949 collected. 111484 R950-qfo submitted 1 CPU 24 GiB
+2h 200 GiB free frozen01 witness_check.py; collect checks and overlap;
 witness_effects.run R951. Preserve producer scripts through R950,
 including donor_trial, donor_pruning, donor_check, path_quartets,
 phase_graph and path_trial. Next R952.
@@ -140,3 +139,5 @@ tree_order_scores.py (1 CPU 8 GiB 45 min frozen01), collect scores
 artifacts contrasts. R972 tree_order_summary.run. Next R973.
 R973..975 RECOVERY_MARGIN.md completed, exact arithmetic agrees;
 readers and 21 report cards verified. Next R976.
+R976 isolated audit passed with 756 files and 21 report tables at
+5b22acd3. Regenerate after new results. Next R977.

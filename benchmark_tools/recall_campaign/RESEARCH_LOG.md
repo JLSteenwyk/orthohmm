@@ -13951,3 +13951,27 @@ false replacements to lose P, 2,443 to lose R. TreeFam-A 6 and
 1,615. OrthoBench P 7..32; R cannot fall below the control. These
 are robustness checks for the reported point estimates, not noise
 estimates. The dual bounds make no structural feasibility claim.
+
+### 01:05 UTC. R976 isolated audit and R949 collection
+
+Export 5b22acd3, 756 payload entries plus SHA256SUMS. Independent
+reader from the extracted directory without the raw archive
+matched all 21 report cards, 150 method-endpoint cells, 10 primary
+contrasts, 72 earlier timing records and the incremental readers
+including R898, R936 and R974..975. Runtime 174.66 seconds wall,
+101.98 CPU, max process KiB 176028. Retain the manifest.
+This checks reported arithmetic, not new predictions. R949 111452
+was not part of this packet: collected all eight conditions and
+stored their receipts. Require independent R950 after R939. Never
+substitute the unpruned comparison for the primary pruned quartet.
+
+### 01:07 UTC. R939 verification, R940 decision
+
+Independent R939 job 111453 confirmed all recorded graph and
+scoring checks, including the vacant rule, seven pruning steps and
+cross-group calls. R940 failed both VGNC and TreeFam-A precision
+checks, despite a mean gain of 0.275 pp. Reject. In the diagnostic
+allowing only true additions, mean F1 would rise 0.290 pp. Do not
+select from this diagnostic. R940 reproduced in portable reader.
+30 focused donor and witness tests passed. R950 111484 submitted
+following both required readbacks.

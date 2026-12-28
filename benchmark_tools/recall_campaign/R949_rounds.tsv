@@ -1,0 +1,17 @@
+dataset	rule	step	path	triple	both	remaining
+qfo	pruned_direct	1	1875	1955	104944	4277
+qfo	pruned_direct	2	23	647	125	3482
+qfo	pruned_direct	3	2	1	11	3468
+qfo	pruned_direct	4	0	0	0	3468
+qfo	pruned_clear	1	740	3047	15269	5604
+qfo	pruned_clear	2	23	250	61	5270
+qfo	pruned_clear	3	4	1	3	5262
+qfo	pruned_clear	4	0	0	0	5262
+qfo	pruned_one	1	436	3126	12660	4178
+qfo	pruned_one	2	34	250	67	3827
+qfo	pruned_one	3	4	1	3	3819
+qfo	pruned_one	4	0	0	0	3819
+qfo	pruned_quartet	1	361	2869	9896	2829
+qfo	pruned_quartet	2	20	159	76	2574
+qfo	pruned_quartet	3	0	0	3	2571
+qfo	pruned_quartet	4	0	0	0	2571

@@ -654,3 +654,14 @@ All five measured changes <0.01 pp (need 0.2). The split and
 combined variants also lose 12 OrthoBench positives despite
 removing 22 errors. Neither optimistic bound is a method.
 Reject. No transfer testing, no selection among controls.
+
+### R937..940: local pair additions from a second set of trees
+
+The vacant rule gained enough mean F1 (+0.275 pp) for further
+study but failed the primary precision test in two references.
+In VGNC 18 extra errors exceed the margin even if all 1,480
+remaining positives were found with no further mistakes. TreeFam-A
+would need 703 more true calls without a mistake to offset its
+lost precision. SwissTrees F1 change +0.144 pp, paired interval
+0 to +0.476 pp. No observed rule passed. Retain donor_effects
+and all eight R949 arms for independent readback, not selection.

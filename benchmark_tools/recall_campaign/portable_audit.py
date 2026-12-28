@@ -85,6 +85,7 @@ import tie_effects
 import phase_effects
 import recovery_margin
 import margin_certificate
+import donor_effects
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -513,6 +514,7 @@ def run():
         (phase_effects,("R936_panel","R936_effects","R936_paired",)),
         (recovery_margin,("R974_margins",)),
         (margin_certificate,("R975_checks",)),
+        (donor_effects,("R940_panel","R940_effects","R940_paired",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))
