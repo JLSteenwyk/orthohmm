@@ -5,6 +5,7 @@ import re
 
 from allocation_audit import EXTRA, EXTRACTS, WITHDRAWN, bindings, record, scheduled
 from common import HERE, REC, digest, read
+import direct_receipts
 from panel import rows
 from report import table
 from status_audit import collect, outcome
@@ -36,6 +37,9 @@ def interrupted(path, proof, actual):
 
 
 def production():
+    if (REC/"results/R962-ob4/verified.json").is_file():
+        launch,_ = direct_receipts.guard()
+        yield dict(run=launch["run"],job=launch["job"],exit=0,source=launch["receipt"])
     for name in ("R540_plan", "R614_plan"):
         for r in rows(HERE/f"{name}.tsv"):
             folder = REC/"production"/r["run"]

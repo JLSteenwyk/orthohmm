@@ -14,6 +14,8 @@ from validation_register import records
 FIELDS = ("job", "task", "state", "exit_signal", "started", "requested_cpus",
           "requested_ram", "allocation_s", "R647_runs", "log_sha256")
 STATES = ("COMPLETED", "FAILED", "CANCELLED", "TIMEOUT")
+WITHDRAWALS = {"111337": ("r922qfo","R922a","1","24G"),
+               "111566": ("r962ob4","R962a","32","128G")}
 
 
 def unique(rows):
@@ -58,7 +60,7 @@ def reconcile(initial, commands, extension, launches, signals):
         elif row["R647_runs"] != "NA":
             raise ValueError("Missing original command")
     for j, r in late.items():
-        withdrawn = j=="111337"
+        withdrawn = j in WITHDRAWALS
         check(r,withdrawal=withdrawn)
         if (r["R647_runs"] != "NA" or (j in earlier and
                 any(earlier[j][k] != r[k] for k in FIELDS))):
@@ -66,8 +68,9 @@ def reconcile(initial, commands, extension, launches, signals):
         if withdrawn:
             observed = tuple(r[k] for k in ("task","runs","state","started","command","exit_signal",
                                            "allocation_s","requested_cpus","requested_ram","log_sha256","source"))
+            task,run,cores,ram = WITHDRAWALS[j]
             if (j in earlier or j in special or j in interrupted or observed!=(
-                    "r922qfo","R922a","CANCELLED","False","not_started","0:0","0","1","24G","NA","NA")):
+                    task,run,"CANCELLED","False","not_started","0:0","0",cores,ram,"NA","NA")):
                 raise ValueError("Incorrect withdrawal")
             continue
         zero = r["command"] == "0"
@@ -116,6 +119,10 @@ def reconcile(initial, commands, extension, launches, signals):
 
 def run():
     launches = []
+    guard, = records("R962_launch")
+    if guard["run"]!="R962-ob4" or guard["commands"]!="2" or guard["dataset"]!="ob4":
+        raise ValueError("One guard allocation, two CLIs")
+    launches.append(dict(job=guard["job"], run=guard["run"], exit="0", source=guard["receipt"]))
     for code, n in (("R542", 8), ("R615", 9)):
         group = records(code+"_records")
         if len(group) != n or len({r["run"] for r in group}) != n:
@@ -131,7 +138,7 @@ def run():
     if len(earlier) != 1863 or len(commands) != 1596 or len(signals) != 2:
         raise ValueError("Changed historical scope")
     late = records("R917_extension")
-    if "111337" not in unique(late):
+    if not WITHDRAWALS.keys() <= unique(late).keys():
         raise ValueError("Missing withdrawal")
     result = reconcile(earlier, commands, late, launches, signals)
     table(HERE/"R918_dispositions.tsv", result)

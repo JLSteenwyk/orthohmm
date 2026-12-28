@@ -16,7 +16,7 @@ REGISTRY = 109450
 # R541C was running at the initial audit. Keep that snapshot immutable.
 DEFERRED = {109282}
 # Post-snapshot withdrawals do not appear in the log directory.
-WITHDRAWN = {111337: ("r922qfo", "R922a")}
+WITHDRAWN = {111337: ("r922qfo", "R922a"), 111566: ("r962ob4", "R962a")}
 FIELDS = ("JobIDRaw","JobName","WorkDir","State","ExitCode","ElapsedRaw","ReqCPUS","ReqMem","Start")
 # Four regeneration jobs ran inside their extracted, isolated packets.
 EXTRACTS = {110170: "R715a", 110171: "R715a", 110240: "R722", 110241: "R722"}

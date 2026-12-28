@@ -46,8 +46,9 @@ queue notes are in git history and the dated research log.
    SHA256 39a59dead3269485a2d0a0521625dd70606b91797e1dc82009a5c35e638a10d6.
    R959 JIT and fallback and Sphinx -W passed. R960 111545,
    111557, 111547 verified. R960a 111546 wrong tools preserved.
-   R961 guard01 app 508da156 research c60e186e. R962 111566
-   after R615 109311. Collect products on ob4, run R998
+   R961 guard01 app 508da156 research c60e186e. R962 111593
+   after R615 109311. R962a 111566 cancelled pre-launch due to
+   extra GNU time process. Call direct_receipts.export_guard(), run R998
    guard_receipts.run(). Compact verification only.
 4. R979 1855 research tests on dbd2b19b, inventory confirmed.
    Rerun after research edits. Then R981..2 LATE_HISTORY.md.
@@ -98,3 +99,6 @@ R1003..1005 verified. Preserve the distinction between aggregate
 improvement and precision on each endpoint. Next R1006.
 R1006..1007 checked against all three frozen CPU installations.
 Supplementary Methods and their links verified. Next free R1008.
+R1008 direct comparison locked. After 111593 use R1009, R1010,
+R1011 (DIRECT_WINDOW.md). New timing study, keep separate from
+all earlier numbers. Next available R1012.

@@ -17,6 +17,15 @@ def test_exact_historic_fields():
         c.unique([dict(job=17),dict(job="17")])
 
 
+def test_guard_withdrawal_did_not_run():
+    row = dict(JobName="oh-r962ob4", State="CANCELLED", ExitCode="0:0", Start="None",
+               ReqCPUS="32", ReqMem="128G", ElapsedRaw="0")
+    actual = c.record(111566,row,None,None)
+    assert c.bound(actual,None,111566,{},{},{})==("R962a","not_started",None)
+    with pytest.raises(ValueError):
+        c.record(111566,dict(row,Start="time"),None,None)
+
+
 def test_withdrawn_reader_not_started():
     raw = dict(JobName="oh-r922qfo",State="CANCELLED by user",ExitCode="0:0",Start="None",
                ReqCPUS="1",ReqMem="24G",ElapsedRaw="0")

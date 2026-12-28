@@ -103,7 +103,7 @@ def run():
                 or not checksum(detail["receipt"]) or row["suite"]!="r960"+detail["dataset"]
                 or (row["suite"]=="r960int" and int(row["skipped"]))):
             raise ValueError("Suite mismatch or integration omission")
-    job, = records("R962_jobs")
+    job, = records("R962_launch")
     if job["dataset"]!="ob4":
         raise ValueError("Different input")
     results = products(records("R962_products"),keyed(records("R179_records"),"run"),

@@ -40,13 +40,15 @@ def test_exit_and_signal_are_not_exchangeable():
         a.reconcile([], [], [child, dict(harness, command="0")], [launch], [signal])
 
 
-def test_late_cancellation_is_not_a_command():
-    row = entry(111337,"CANCELLED",task="r922qfo",runs="R922a",command="not_started",started="False",
-                requested_cpus="1",requested_ram="24G",allocation_s="0",source="NA",log_sha256="NA")
+@pytest.mark.parametrize("job,task,run,cpu,ram",[(111337,"r922qfo","R922a","1","24G"),
+                                               (111566,"r962ob4","R962a","32","128G")])
+def test_late_cancellation_is_not_a_command(job,task,run,cpu,ram):
+    row = entry(job,"CANCELLED",task=task,runs=run,command="not_started",started="False",
+                requested_cpus=cpu,requested_ram=ram,allocation_s="0",source="NA",log_sha256="NA")
     out = a.reconcile([],[],[row],[],[])[-1]
     assert out["allocations"]==1 and not out["commands"] and not out["started"]
     for key,value in (("started","True"),("command","0"),("task","r922bqfo"),("job","111338"),
-                      ("state","COMPLETED"),("log_sha256","c"*64)):
+                      ("state","COMPLETED"),("log_sha256","c"*64),("requested_ram","1G")):
         with pytest.raises(ValueError):
             a.reconcile([],[],[{**row,key:value}],[],[])
 

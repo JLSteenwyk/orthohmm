@@ -14287,3 +14287,27 @@ Five tests passed including the neighboring integer lengths. No
 biological estimates from invented numbers. Checked both printed
 pages against the numerical record. All twelve figure streams
 remain identical to the independently verified PDFs.
+
+### R962a. Correct a pending launch, no execution
+
+The monitor checks exactly one launcher in the allocation before
+timing. The Slurm submission for 111566 would have kept a GNU time
+parent. Withdrew only this pending job while dependency 109311 was
+unfulfilled and verified zero CPUs allocated, zero seconds elapsed,
+no log and no output. Replacement 111593 is the same direct command,
+without the intervening timer. Verified its dependency and submit
+line. Use its native measurements and source receipt, not a GNU time
+reader. It is not an eligible timing observation. Preserve the first
+withdrawal separately from 111337 in the allocation inventory.
+
+### R1008. A direct small-input comparison
+
+R713 established nonoverlap of host activity and wall times in
+previous controls. The within-window ratio for the selected recovery
+against OrthoFinder was never observed. Add a separate limited
+comparison on four proteomes using all four treatment orders before
+interpreting results. Earlier timings and all biological estimates
+remain unchanged. Protocol DIRECT_WINDOW.md. Earliest launch after
+R962. The common lock, monitor (no external time parent), frozen
+inputs and code are mandatory. R962 receipt checks and allocation
+tests passed (36 checks).
