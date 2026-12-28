@@ -21,3 +21,9 @@ species presence is a proxy, not a label. Run joint_audit.py J003-D0
 J002-D0 after the pilot and joint_audit.py J003-main J002-D0 ...
 J002-D7 in a separate readback after all histories. Do not count
 the pilot readback as an independent observation.
+
+21:58 UTC. The commit 8d6f2e29 passed 11 tests locally. Separate audit
+allocations 112990 (D0) and 112991 (all). J004-J006 registered while
+112967 and 112968 still pending. Prior calibration R391..396 saw
+oracle scope; the new design deliberately operates on inferred groups
+and includes both retained and uncalled pairs. Preserve the ablations.

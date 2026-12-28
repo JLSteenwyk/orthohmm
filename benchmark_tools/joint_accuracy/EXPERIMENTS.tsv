@@ -3,3 +3,6 @@ J000	Check reproducible starting point	e5c44d89/967f2b39	3c8514fb	existing contr
 J001	Matched deletions isolate absence mechanisms	NA	GOAL.md	D only	new histories	pending	NA	planned	J002
 J002	Estimate accuracy on matched views	e5c44d89/967f2b39	GOAL.md	frozen Seq and Phy	J001	pending	pending	planned	J003
 J003	Distinguish early and late errors and occupancy signal	e5c44d89/967f2b39	GOAL.md	within history	J002	pending	pending	planned	new evidence
+J004	Taxon-conditioned witness evidence separates founder identities	967f2b39	J004.md	primary HMM graph only	D, J002	pending	pending	registered	J005
+J005	Transfer learned decisions across complete histories	967f2b39	J004.md	direct, context, observation	four D folds	pending	pending	registered	J006
+J006	Correct prior joins as well as recover new ones	967f2b39	J004.md	cuts and disjoint joins	J005 predictions	pending	pending	registered	check all gates
