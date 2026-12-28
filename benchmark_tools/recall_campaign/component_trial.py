@@ -8,7 +8,7 @@ import numpy as np
 
 import bridge_read
 from common import HERE, REC, digest, task_cpus, timed, write
-from donor_check import incidence, topology, rates
+from donor_check import incidence, topology, rates, union
 import donor_trial
 from exchange_qfo import design
 from family_exchange import fingerprint
@@ -131,22 +131,34 @@ def run(label):
         view = bridge_read.response.dataset(d.name)
         if view.ids!=d.ids or not np.array_equal(view.sp,d.sp):
             raise ValueError("Inputs do not match")
-        scores,units = [],[]
-        for (rule,_,keys),row in zip(offers,audit,strict=True):
+        scores,units,checks = [],[],[]
+        for (rule,take,keys),row in zip(offers,audit,strict=True):
             state = donor_trial.op.combine(a,keys,d.sp)
-            if row["pair_hash"]!=fingerprint(state.pairs):
+            computed = np.union1d(a.pairs,keys)
+            grouping = op.numbered(union(a.groups,keys[::-1]))
+            if (row["pair_hash"]!=fingerprint(state.pairs) or not np.array_equal(computed,state.pairs)
+                    or not np.array_equal(grouping,state.groups)):
                 raise ValueError("Wrong outcome")
             for ref in view.refs:
                 measured,detail = bridge_read.assess(ref,a,state,len(keys))
-                count,examined = incidence(ref,state.pairs)
+                count,examined = incidence(ref,computed)
+                _,older = incidence(ref,a.pairs)
                 counts = [tuple(k[w] for w in ("tp","fp","fn")) for k in detail]
                 if (count!=counts or len(state.pairs)-examined!=measured["unscored"]
                         or rates(ref.name,count)!=tuple(measured[w] for w in ("precision","recall","f1"))):
                     raise ValueError("Different scoring")
+                p,r,f = rates(ref.name,count)
+                checks.append(dict(rule=rule,endpoint=ref.name,precision=p,recall=r,f1=f,
+                                   scored=examined-older,added=len(computed)-len(a.pairs),
+                                   membership=fingerprint(grouping),pair_hash=fingerprint(computed),
+                                   additions=fingerprint(np.setdiff1d(computed,a.pairs,assume_unique=True)),
+                                   checked=row["checked"],incidences=row["incidences"],
+                                   incompatible=row["incompatible"],components=int(take.sum())))
                 scores.append(dict(rule=rule,endpoint=ref.name,**measured))
                 units.extend(dict(rule=rule,endpoint=ref.name,**k) for k in detail)
         cells,summary = outcome_tables(view.refs,added,idx,bits,owner)
-        for tag,rows in zip(("scores","units","labels","summary"),(scores,units,cells,summary),strict=True):
+        for tag,rows in zip(("scores","units","labels","summary","checks"),
+                            (scores,units,cells,summary,checks),strict=True):
             table(dest/(tag+".tsv"),rows)
     if sum(p.stat().st_size for p in dest.iterdir())>384*2**20:
         raise ValueError("Storage limit")

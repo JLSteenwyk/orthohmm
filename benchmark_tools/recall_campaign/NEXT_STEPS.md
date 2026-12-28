@@ -121,3 +121,7 @@ frozen01 1 CPU 24 GiB 2h 200 GiB free, component_trial.py R953-qfo.
 Collect audit summary labels scores units, R954 component_limit,
 R955 component_effects after. Never export a label-selected subset.
 Next R956.
+R956..962 GUARD_RELEASE.md fixed before R945. Consider compact
+packed integer order, sparse prior-offset equivalent if triggered.
+R959-R962 tests and application checks only. Never modify release01.
+R962 after R615 109311. R953 also collect checks! Next R963.

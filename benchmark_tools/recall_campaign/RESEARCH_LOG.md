@@ -13815,3 +13815,20 @@ three QfO endpoints. R953 preflight comparison of per-edge vs
 per-component indices fixed in tests; six passed, including orders,
 single and empty components, repeated reference keys and an old
 group spanning disconnected components. No real calls run yet.
+
+## R954-956 | 2026-12-28 00:07 UTC
+
+Component bound uses exact subset addition and an independent reverse
+bit-set enumeration, conditional on the checked VGNC and SwissTrees
+budgets. Counts from all components map to R938 and each of the
+eight witness rules before computing any limits. 26 tests passed
+including brute force on small random sets. R953 adds checks.tsv,
+separate scoring and direct reconstruction of every product.
+Still no R949 data. No changes to R938, R949 or their checks.
+
+R956 planned before R945. Preserve R944 triggers. If necessary use
+a single previous-observation slot to reduce writes, and a packed
+sort key to reduce the compact checking cost. Test both routes with
+a separate dictionary, software suites and fresh command checks on
+the four-proteome input in R962 only after the original deployment
+and timing chain finishes. Neither alternate scoring nor new inference.
