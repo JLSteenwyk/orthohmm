@@ -42,7 +42,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     donor_effects
     split_certificate witness_effects component_limit component_effects median_effects
     tree_order_summary repeat_summary repeat_alternate_summary
-    joint_targets joint_certificate""".split()
+    joint_targets joint_certificate
+    order_summary""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -161,7 +162,8 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R966_jobs R966_scores R966_units R967_effects R967_jobs R967_paired R967_panel R967_work
     R969_cases R969_grid R969_jobs R969_plans R970_attempts R970_jobs R971_artifacts R971_contrasts
     R971_jobs R971_scores R972_jobs R972_order R972_residuals R972_scope R979_jobs R979_results
-    R989_endpoints R989_profiles R989_goals R989_jobs R990_checks R990_jobs""".split()
+    R989_endpoints R989_profiles R989_goals R989_jobs R990_checks R990_jobs
+    R984_runs R984_jobs R985_effects R985_jobs""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md

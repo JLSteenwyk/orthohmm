@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 02:15 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 02:49 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -39,13 +39,13 @@ queue notes are in git history and the dated research log.
    FINAL_COHORTS.md. Preserve separate comparison windows.
 2. R944..947 and R956..958 numerical check pilot results complete,
    no biological changes. f5425f28 and 45da20b4 are application
-   commits held locally for joint release tests. R984 111524
-   order_cost.py release01, do not change the application while
-   pending or running. Collect runs, R985 order_summary.run().
-   R986/R987 only if triggered, same template and resources as
-   R957. See COMPACT_ORDER.md and GUARD_RELEASE.md. Preserve
+   commits held locally for joint release tests. R984 111524 and
+   R985 selected stable integer argsort (0.091 s median saving).
+   R986 111531 submitted, release01, do not change application
+   until finished. Collect runs and challenge, then use
+   repeat_final_summary.run() for R987. Compare to R958 per R983. See COMPACT_ORDER.md and GUARD_RELEASE.md. Preserve
    R836, R743a,b and other failed attempts. No claim of a cause.
-3. R959..962 pending after final code choice (even if no R986).
+3. R959..962 pending after compact code choice.
    Build separately from clean commit, keep integrity01 isolated
    from release01. Run two contracts and guard_suites.py
    execute in three stages, collect via same script. Review docs
@@ -91,4 +91,9 @@ claim of name invariance. R963..967 did not qualify. R909..916,
 R919..955 scientific diagnostics complete; committed readers,
 timings, counts and limitations, no promotion. The official QfO
 recheck agreed on 27 values (R805). No new reserved cases used.
-See RESEARCH_LOG.md and REJECTED_EXPERIMENTS.md. Next R988.
+See RESEARCH_LOG.md and REJECTED_EXPERIMENTS.md. R988..990 verified.
+R991..993: R992 111537 submitted, using the combined R789b
+reader (frozen01). Collect cells on qfo. Then run
+partition_effects.run() R993, attach to the portable audit,
+log the findings and add report lines. Still no changes to
+the selected method or to reference protocols. Next R994.

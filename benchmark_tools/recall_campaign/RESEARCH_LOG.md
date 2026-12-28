@@ -14109,3 +14109,22 @@ all contain earlier groups. Both portable replays matched. No
 changes to primary inference. PARTITION_PATHS.md specifies a
 conditional check on actual split policies before constructing
 this crossing. Read the R789 and R910 policy bits by name.
+
+R992 before launch. The control reader of R910 imports normally
+under e5c44d89, but combining its imports with the R789b control
+and recovery histories requires the recovery module. Local import
+probe failed with the e5c44d89 environment before reading the data.
+For the combined reader use R789b's frozen01 with validate_build(),
+preserving R910 inventory/emit, score labels and control pins. Pin,
+order, layer, proposal and receipt checks passed; six focused tests
+passed. No pre-screen or numerical change.
+
+111537 R992 scheduled, independent of R986. The R993 checker
+reconstructs positive histories, two partition tables with their
+original policy ordering, all eight native products and three
+donor series. Report net and gross movements, including lost
+positives and removed errors. 21 combined tests passed for the
+partition and joint-goal checks. An earlier local import-only
+probe under e5c failed before the test (see above). At 02:49 UTC
+Three Kingdoms Seq was 93% through the initial search only. No
+timing estimates from this percentage. Free space about 225 GiB.
