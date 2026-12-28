@@ -142,3 +142,12 @@ primary J012 recipe 1,954 directed vs 86,426 existing candidates,
 126 to 102 connected blocks. Not a speed or accuracy conclusion.
 Run remote_extract.py J012-Dn Dn after corresponding J008 extraction.
 No use of the J011 exhaustive table during prediction.
+
+23:18 UTC. 9c518d54 pushed, J012 113133 complete D0-D3,
+113134 D4 done, D5-D7 awaiting J008. J013 adds selective evidence
+only for missing cells inside accepted components. Independent
+remote_audit.py compares both the J012 shortlist and J013 directed
+scores to the complete J011 score replay after predictions. Tests
+cover ordering, extra scope, diagonal exclusion and unchanged
+original edges. Four new passing tests. Run remote_rescore.py
+J013-Dn Dn, then remote_audit.py J013-main D0 ... D7.
