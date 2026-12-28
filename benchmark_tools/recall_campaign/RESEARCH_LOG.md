@@ -14407,3 +14407,23 @@ and terminal residues, target identities and repeated links.
 Reserve R1017 for the final campaign test instead of R1012.
 The new diagnostic outputs are independent of the release and
 timing dependencies. No change to those launch files.
+
+05:08 UTC. Registered R1014 (111647) and R1015 (111648)
+as ordered afterok jobs behind 111640. Reader version a982b782.
+No labels used for tuning; the yeast diagnosis is a reanalysis
+of already inspected data, not a new test of generalization.
+
+05:18 UTC. Verified all 65 source links in METHOD_MAP.md
+and the source hashes of 22 files against R138_frozen.json
+and Git revision 967f2b39. Fixed terminology for gene rooting
+versus root-group splitting. Added method and protocol links
+to the arithmetic archive. All links in its 969-path inventory
+resolve. 51 focused tests passed. R1013 111640 started 05:16.
+The working public application and Google document are unchanged.
+
+R1018 locked after inspecting code and native schemas. R699/700
+combine two types of high-confidence calls. The readback will
+check the fraction not requiring a joint tree, distinguishing
+intact single-copy candidates from post-tree HMM joins. Earlier
+totals and predictions known. No change in predictive method,
+benchmarks, role of held-out data or acceptance criteria.

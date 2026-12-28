@@ -209,7 +209,9 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "UNAVOIDABLE.md",
         "SUPPORTED_COMPLETION.md",
         "PAIRED_REQUIREMENTS.md",
-        "METHOD_EXAMPLES.md"]
+        "METHOD_EXAMPLES.md",
+        "METHOD_MAP.md",
+        "DIRECT_WINDOW.md","YEAST_EXPOSURE.md"]
 
 
 def paths():

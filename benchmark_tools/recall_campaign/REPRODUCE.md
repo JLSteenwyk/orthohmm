@@ -148,7 +148,12 @@ The common settings are high sensitivity, canonical ordering, Leiden
 CPM 0.1, four threads per worker and `--stop infer`. Phy adds genuine
 reconciliation with inferred species tree, minimum-variance species
 root, MAFFT auto, FastTree, satellite_v2 candidate families,
-species-overlap gene root and the positive-paralogy pair rule.
+gene trees rooted by minimizing duplications then losses,
+species overlap for splitting groups at the species-tree root
+and the positive-paralogy pair rule. With recovery, an alternative
+midpoint root can retain group membership but change pairs. The
+[method map](METHOD_MAP.md) links the search, graph, trees and
+recovery decisions to the frozen application revision.
 The receipt check is not a timer or a test of process affinity.
 
 `R696_products.tsv` records a digest of the sorted input manifest, the

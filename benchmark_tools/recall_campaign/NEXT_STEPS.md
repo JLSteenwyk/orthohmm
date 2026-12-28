@@ -113,3 +113,11 @@ blocks and readback are done. For the ledger R917 has direct
 receipt support. Verify no outstanding jobs before final export.
 R1012 frozen, R1013..R1016 reserved for the yeast overlap check.
 Do not tune or rerun predictions. New ledger entry after R1016 is R1017.
+
+After 111640, 111647, 111648 finish collect R1013 exact/changes,
+R1014 checks/classes, R1015 profiles/units/scores/changes (ygob);
+only then run yeast_summary.py R1016-ygob (1 CPU 16 GiB, hour).
+Collect effects and replay the four comparisons per stratum.
+R1017 final test still reserved.
+R1018 frozen. R1019 readback and R1020 summary after registration.
+R1017 still reserved for final tests. Next unassigned R1021.

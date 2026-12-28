@@ -200,6 +200,10 @@ sensitivity, not the frequency of truncation in real proteomes.
 
 ## How recovery works
 
+The [method map](METHOD_MAP.md) links each decision to the
+frozen implementation, including the difference between a tree
+attachment and a subsequent HMM-supported join.
+
 The first HMM search and primary graph are unchanged. For each
 incomplete, non-singleton sequence group, up to three proteins
 nearest the upper median length query species missing from that
@@ -215,8 +219,10 @@ runner-up must be at least 15%. The shorter to longer sequence
 length ratio must reach 0.50 in Seq and 0.75 in Phy. Links are
 combined across families, weighting support by score, separation,
 reciprocity and family size. Each join rechecks taxon disjointness
-and caps the union at 200 genes. Phy requires an intact reconciled
-source and additional evidence for joins between duplicated sources.
+and caps the union at 200 genes. Seq excludes stronger same-species
+matches and initial proposals averaging more than three genes per
+species. Phy requires both sources to be intact after reconciliation
+and additional evidence for joins between duplicated sources.
 
 **Recovering isolated copies.** Reciprocal links between singletons
 split from the same former group are considered separately. Priority
