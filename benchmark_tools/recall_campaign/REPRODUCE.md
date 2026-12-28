@@ -115,7 +115,8 @@ the proteomes. Public-source reconstruction and staging evidence is in
 
 These records identify the historical source, not a guarantee that
 providers still serve byte-identical files. Check the manifest before
-investing in a new run.
+investing in a new run. See section 16 for the offline reconstruction,
+especially the single moving UniProt source in Three Kingdoms.
 
 ### Run and verify
 
@@ -833,3 +834,73 @@ libraries loaded. See [R1021](R1021_builds.tsv). The wheel and probe
 hashes identify that execution only: wheel metadata and absolute
 paths can differ between installations. The CPU files, not byte
 equality of whole wheels, were the test. No inference was rerun.
+
+## 16. Reconstructing inputs from retained downloads
+
+[R1022](R1022_downloads.tsv) lists 28 source files including
+compressed sizes and SHA-256 where applicable. Acquire those
+appropriate to the requested study and place them in one directory
+under the names in the table. The program reads local files only.
+Check that their use is permitted. Provider locations identify
+sources, not promises of availability or redistribution rights.
+The workbook includes both those records and [R1025](R1025_inventory.tsv),
+the staged file hashes and protein counts. Do not use a newer
+assembly, corrected filename alone or equivalence by species name
+in place of a matching SHA-256.
+
+Run from this directory. Each destination must be new and its
+parent must exist. Use Python 3.10.13, with Biopython 1.86 for yeast.
+
+```sh
+python -B input_replay.py ob4 "$DOWNLOADS" "$NEW/ob4"
+python -B input_replay.py ob8 "$DOWNLOADS" "$NEW/ob8"
+python -B input_replay.py ob "$DOWNLOADS" "$NEW/ob"
+python -B input_replay.py qfo "$DOWNLOADS" "$NEW/qfo"
+python -B input_replay.py three "$DOWNLOADS" "$NEW/three"
+python -B input_replay.py ygob "$DOWNLOADS" "$NEW/ygob"
+```
+
+Each command verifies source hashes, reconstructs only the
+requested FASTAs, checks every output against R696 and prints
+an input digest. Check it against [the six designs](R1025_designs.tsv).
+A nonzero exit disqualifies partial output. Use a separate fresh
+directory if retrying. These commands also work from the evidence
+packet, but the packet itself contains no proteomes.
+
+- For all three OrthoBench sizes the script expects the twelve
+  FASTAs at the pinned Open_Orthobench revision. It stages the
+  specified subset without inferring order from the directory.
+- QfO requires the corrected archive, not individual proteins from
+  a newer release. It reads only the 78 named protein members.
+  UP000008143_8364 is the corrected QfO proteome.
+- In Three Kingdoms, decompress all twelve FASTAs. Only Dani.fasta
+  needs a further change: remove the 29 stop symbols in seven
+  proteins without rewrapping sequence lines. The comparison
+  uses the later matched SonicParanoid run: both its source and
+  launch copies match the staged hashes, and the normalized
+  groups match R667 and R827. See [R1022](R1022_comparator.tsv).
+- **The exception to fresh retrieval is UP000186698_8355.fasta.gz**
+  (Three Kingdoms, Xenopus laevis). Use the retained Xeno.fa.gz
+  under the provider filename. The download must have 14,143,121
+  bytes and SHA-256
+  `152dca85b613a162a4266efd7e3f2d7cade6b71abdee56dc3ebd6a08eca9b561`.
+  The [moving URL](https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/reference_proteomes/Eukaryota/UP000186698/)
+  returned a different compressed file **and** FASTA in the
+  2026-12-28 check. [R1024](R1024_provider.tsv) identifies the
+  file at observation, not the historical release. The current
+  URL must not be used as a fallback. An external reader without
+  the original file cannot reproduce this input from that URL.
+- YGOB requires the three v7 source files. Use the original
+  preparation code to separate species and filter proteins. It
+  also recreates the 10,250-pillar scoring reference and requires
+  SHA-256 `37d5632e7c5329b0fcea3910f48f69f84c3a3723f246314388da17e060337557`.
+  Only the inference FASTAs go in the output folder.
+
+The full research checkout supplies the acquisition receipts
+(`input_catalog.py`), the transient isolated test on this study's
+layout (`input_trial.py R1023-all`, one CPU, 8 GiB) and
+`input_current.py` for a separate observation of today's provider
+(use a new label). These are distinct from verifying the sets of
+proteins, data rights, and suitability of the biological references.
+Use `input_summary.run()` only in a **copy** if regenerating tables.
+The read-only portable audit checks existing values.

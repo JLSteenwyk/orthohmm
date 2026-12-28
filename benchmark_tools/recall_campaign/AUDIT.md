@@ -488,3 +488,18 @@ on tree reuse and interpretation.
   opportunity, not a new validated prediction. The rule for further
   consideration was supported only. R1001 includes every scoring
   unit even when a particular category was empty.
+
+### Software and biological inputs
+
+- R1021 identifies the four source snapshots and their offline
+  installation checks. Run `source_package.py` with a separate
+  application Git checkout to build the ZIP or verify its members.
+- R1025 checks the 130 design memberships (118 files and twelve
+  nested occurrences) against R696 for all 24 products, binds the
+  prepared Three Kingdoms SonicParanoid prediction and distinguishes
+  the changed UniProt source from the archived FASTA. This does
+  not redownload anything. To reconstruct from copies of the source
+  files, see REPRODUCE.md section 16 and `input_replay.py`. The
+  historical Three Kingdoms Xenopus file is required. The yeast
+  preparation additionally needs Biopython; the arithmetic audit
+  does not. No inference or source downloads are bundled.

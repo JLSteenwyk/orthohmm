@@ -26,7 +26,7 @@ MID = (.28, .32, .36)
 RULE = (.72, .76, .78)
 SUMMARIES = [
     "Resource measurements in both timing studies",
-    "Computational optimization and frozen products",
+    "Optimization, input files and frozen products",
     "Repeatability of OrthoFinder-Phy",
     "Rank, frontier membership and weighting",
     "Pair counts, precision, recall and group composition",

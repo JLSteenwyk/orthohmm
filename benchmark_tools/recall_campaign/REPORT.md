@@ -1810,6 +1810,14 @@ The [source archive check](R1021_builds.tsv) reproduced every
 installed Python file and CPU kernel for the four listed application
 commits (37 files in the control and 45 in each later build).
 This used the same host and dependencies, not a cross-platform test.
+All [118 proteomes](R1025_inventory.tsv) could be recreated from
+archived source files, including exact nested inputs. This is not
+equivalent to downloading them today. The Three Kingdoms
+`Xeno.fasta` (UP000186698) requires the historical file. The
+[provider comparison](R1024_provider.tsv) found 36,429 proteins
+in UniProt 2026_04 rather than the 36,461 used in this study.
+This is a different accession and taxon from the QfO correction.
+No input or result was replaced.
 Run `python -B report_cards.py` here to verify these numeric tables.
 An isolated reader independently rescored the 12 arms (ten entries
 in the comparison plus the two controls) on the five endpoints

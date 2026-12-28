@@ -107,6 +107,7 @@ import consequence_effects
 import paired_requirements
 import requirements_readback
 import origin_summary
+import input_summary
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -557,6 +558,7 @@ def run():
         (paired_requirements,("R1004_rates","R1004_joint","R1004_patterns",)),
         (requirements_readback,("R1005_checks",)),
         (origin_summary,("R1020_shares","R1020_routes",)),
+        (input_summary,("R1025_designs","R1025_inventory",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

@@ -14489,3 +14489,45 @@ The local manuscript materials contain the second ZIP. The
 archive builder, inputs and receipts, not the ZIP, accompany
 the portable audit. 40 focused tests passed. No new results or
 official release. No submission or public archive upload.
+
+## R1022..25. Independent reconstruction of the study inputs
+
+The R696 hashes identify the inference files. R1022 goes back
+one step to 28 acquisition objects. The first preflight of the
+SonicParanoid check included native pair results also ending in
+.fasta; bind only the stage and run input directories, requiring
+all twelve files in *both*. These agree with the later matched
+run, not the older run using the unedited Danio input. R667,
+R827 and the matched assessment 21796 agree on the normalized
+prediction (7,272 true, 48 false, 80 missed).
+
+R1023 111684, one physical core, regenerated all 118 inputs and both
+nested panels from archived materials using isolated copies of the
+public scripts (104.56 s). Source files stayed in place. Of 215 GiB
+free, at most 2 GiB was budgeted transiently. The twelve OrthoBench
+inputs also match the earlier independent public acquisition.
+All 130 design memberships, all six digests and all 24 product
+manifests matched (R1025); so did the YGOB scoring reference.
+
+The Three Kingdoms file for Xenopus laevis is not the QfO
+correction. The official moving provider location and associated
+2026_04 descriptor (before and after) were read independently into
+R1024-local, not into any inference directory. A different file size
+was known from HTTP headers. The decompressed bytes differ too:
+36,429 proteins now vs 36,461 in the retained file. The legacy
+gzip timestamp and local dates are not evidence of a particular
+release. The UniProt 2026_01 archive index examined at
+https://ftp.uniprot.org/pub/databases/uniprot/previous_releases/release-2026_01/knowledgebase/
+did not list an individual reference proteome download. No whole
+database download, contact, raw-data upload or substitution.
+Preserve the original Xeno.fa.gz for a separate deposition review.
+See REPRODUCE.md section 16; no earlier score changed.
+
+A name/field clash in a new reader was found by the positive and
+disagreement tests and fixed before R1025. The isolated arithmetic
+reader reproduced both tables. 54 targeted research and 11
+manuscript tests passed. New S2d to S2f cover input reconstruction;
+the checked private draft now also separates the two types of
+cross-family join. 5,611 data rows and 81,148 cells across 67
+sheets matched; 230 quantities checked in the local text. No
+updates to the live manuscript.

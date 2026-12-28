@@ -224,7 +224,35 @@ def error_margins(p):
                           "first strict loss")
 
 
+def input_files(p):
+    downloads = {(r["study"],r["name"]):r for r in p["S2e"]}
+    files = p["S2d"]
+    check(len(downloads)==28 and len(files)==118, "source inventory")
+    check(Counter(r["study"] for r in files)=={"qfo":78,"ob":12,"three":12,"ygob":16},
+          "protein files per dataset")
+    for r in files:
+        download = downloads[r["study"],r["source"]]
+        check(download["status"]==r["status"] and all(len(t["sha256"])==64 for t in (r,download)),
+              "source receipt")
+        check(int(r["ob4"])<=int(r["ob8"])<=int(r["study"]=="ob"),"nested subsets")
+    for r in p["S2b"]:
+        key = r["dataset"]
+        selected = [t for t in files if t["study"]==key or t.get(key)=="1"]
+        members = {s["filename"]:s["sha256"] for s in selected}
+        check(len(members)==len(selected) and sha256(json.dumps(members,sort_keys=True).encode()).hexdigest()
+              ==r["input_sha"] and sum(int(s["proteins"]) for s in selected)==int(r["genes"]),
+              ("input manifest", key))
+    historical, = [r for r in files if r["status"]=="historical_copy_required"]
+    today, = p["S2f"]
+    dl = downloads["three",historical["source"]]
+    check(today["url"]==dl["url"] and today["compressed"]!=dl["sha256"]
+          and historical["filename"]==today["filename"]=="Xeno.fasta"
+          and today["fasta"]!=historical["sha256"] and today["proteins"]!=historical["proteins"],
+          "historical vs newer input")
+
+
 def invariants(p):
+    input_files(p)
     error_margins(p)
     family_omissions(p)
     check(len({r["job"] for r in p["S1"]}) == 72, "S1 job repetition")

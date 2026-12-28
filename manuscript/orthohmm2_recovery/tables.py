@@ -175,6 +175,18 @@ def tables():
         "Three bacterial proteomes. Original: OrthoHMM1; sensitive and phylogeny: the two OrthoHMM2 modes "
         "without recovery. Times in seconds, 16 physical cores. Not part of the scaling comparisons.",
         "generation_repeats", 9)
+    add("S2d", "Proteomes and subset membership",
+        "SHA-256 and protein counts refer to prepared FASTA files. ob4 and ob8 mark nested OrthoBench subsets. "
+        "For QfO, operation identifies the member of the corrected archive. YGOB needs all three v7 files in S2e.",
+        "R1025_inventory", 118, keys=2)
+    add("S2e", "Source files for the four biological datasets",
+        "Source sizes and hashes before preparation. Versioned match: fixed Ensembl download verified against "
+        "the retained file. Historical copy required: the moving UniProt location now gives different bytes (S2f).",
+        "R1022_downloads", 28)
+    add("S2f", "Check of the moving Three Kingdoms source",
+        "A separate download of Xenopus laevis, not the file used for inference. Compare S2d and S2e. "
+        "The observed release does not date the study copy. This is not the QfO correction.",
+        "R1024_provider", 1)
     add("S3", "OrthoFinder-Phy repeatability",
         "Pairwise comparisons of replicate files. Row order or gene order can differ without changing "
         "the set of pairs. The pair and topology hashes are specific to each size.", "Table_S3", 3)

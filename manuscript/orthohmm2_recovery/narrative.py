@@ -254,6 +254,11 @@ def attribution(c):
     cite(77, "S9h", "joint gene tree and total reported QfO pairs", r["tree"], r["predicted"], style="count")
     cite(77, "S9h", "fraction in a joint gene tree", int(r["tree"])/int(r["predicted"]))
     cite(77, "S9h", "single copy and joins", r["single_copy"], r["joined"], style="count")
+    sources = [one("S9i", dataset="qfo", endpoint=VG, arm="recovery", route=k)
+               for k in ("hmm_complement", "hmm_island")]
+    counts = [int(a["predicted"]) for a in sources]
+    require(sum(counts) == int(r["joined"]), "QfO join sources")
+    cite(77, "S9i", "complementary families and isolated copies", *counts, style="count")
 
 
 def transfer(c):
