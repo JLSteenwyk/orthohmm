@@ -1,0 +1,2 @@
+run	dataset	job	status	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R985	all	local	0	0.45	0.21	29184	1609c1fc6bab50ea9f83a99637515050e97f09a53e092295bea08bc36507563b

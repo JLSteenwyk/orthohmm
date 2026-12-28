@@ -41,7 +41,7 @@ def same(first,second):
 def register(name,stamp,release,final,performance):
     trial = guard.build(name,stamp)
     pushed = guard.build(release,final)
-    if performance not in ("R946","R957"):
+    if performance not in ("R946","R957","R986"):
         raise ValueError("Unrecognized cost comparison")
     _,log,_ = verified(performance,"all")
     candidate = {k.removesuffix(".py"):pushed["files"][k] for k in guard.GUARD}

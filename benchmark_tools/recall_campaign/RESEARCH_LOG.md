@@ -14078,3 +14078,20 @@ representative controls; verified 60 data sheets, 5,287 rows and
 private draft, before the last deployment receipts, not a final
 publication inventory. No edits to the live document. R541E running;
 R984 pending; no changes to the application, data or timing chain.
+
+## Compact implementation follow-up and joint goals | 2026-12-28 02:34 UTC
+
+111524 R984 complete. R985 retained stable integer argsort for a
+replication only. Six ordered paired savings of 0.0817..0.1012 s
+of ranking CPU, median 0.0910 s, vs packed 0.0493. R986 111531
+submitted after JIT and JIT-off application checks (31 tests each)
+and direct numerical challenge. Exact pinned modules. Do not change
+the application while it is running. 37 repeat/guard/order research
+tests passed. No change in projected biological outcomes.
+
+R988 JOINT_TARGETS.md before computing the joint diagnostic. Use
+fixed historical counts. R679 and R840 report optimistic F1 and
+R730 the recall gaps by history; none identifies whether any one
+of those sources of misses could also meet the mean rank goal.
+Use every combination, including the empty set, without fitting
+a predictor, changing either mode or choosing thresholds.
