@@ -15062,3 +15062,35 @@ had 18 pages, 16 internal links, 45 references and four main figures.
 Freeze this research snapshot for R981. Use application 508da156
 and end R982 at job 112193, before the two inventory jobs. Selection
 and production predictions have not changed.
+
+## 2026-12-28: disposition, source attribution and portable evidence
+
+R981 (112203) used research 7eedf0029d285232b116c5ab0c8a4af0094ef8f5
+and application 508da156359b215bc2b35bc63097ddb2dacd809b after remote
+verification. There were 1,216 ledger IDs, 1,285 associations, 1,850
+versions of 1,610 source files and 2,827 asset histories. R982
+(112204) ends with R1017 (112193). It does not claim to inventory
+its own execution or later documentation. All 410 receipt logs
+matched. 321 had direct and 19 had nested digests for a committed
+version of the named driver. 65 did not match a driver digest.
+Five were outside the command recognizer (four external simulation
+checks and the paired CLI monitor). These last 70 must not be
+presented as verified driver versions.
+
+R917 and R918 include the inventories: 565 new allocations and four
+updated associations, 2,428 unique jobs (2,242 completed, 159 failed,
+26 cancelled, one timeout). 2,410 started and 2,407 have archived
+logs. No research jobs remain in this queue. Local checks are not
+Slurm allocations. Keep the failures and the older control. Do not
+use the extension as extra performance observations.
+
+Lock the R138 opt-in decision only, with no new tuning. The older
+decision fingerprint remains in BEST_CONFIG.json. R1045 rebuilt the
+portable evidence from the locked tables and report. An extracted
+copy passed all file digests, portable_audit.py and the 30 report
+tables without the original archive or an inherited PYTHONPATH.
+1,162 text files plus SHA256SUMS; see R1045_payload.tsv and
+R1045_jobs.tsv. ZIP SHA-256:
+011633113652c4ec739ef30c1577270c4b354c1fdeadb3c03ef456a4befa6373
+This verifies reported arithmetic, not raw-data reproduction. The
+branch CI and private review document are checked separately.

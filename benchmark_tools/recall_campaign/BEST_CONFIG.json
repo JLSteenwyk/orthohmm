@@ -1,5 +1,5 @@
 {
-  "state": "scientific_identity_verified_R179_complete_release_replay_in_progress",
+  "state": "closed_R138_opt_in_only_controls_unchanged",
   "screen_leaders": {
     "cost_checkpoint": "R069-stable",
     "dual_search": "R077-dual",
@@ -18,14 +18,22 @@
     "freeze_protocol": "31c3aa128a56f9acc4f6bc96156f9b958326f494",
     "reserved_simulations": "R150 (70 case pairs per mode); R152 (10 per mode)",
     "independent_scientific_identity": "R222_ledger.tsv (all 8 CLI cases)",
-    "transfer_limits": "YGOB Phy P -0.000684; investigate small simulation losses. No default change.",
-    "timing": "R179_records.tsv and R179_ratios.tsv, 36 fresh runs; R613_attribution.tsv. R614 separate post hoc.",
+    "transfer_limits": "R158 YGOB Phy precision down 0.000684; down 0.000685 after excluding identical proteins (R1016); R1028 gives the prediction-mix contrast. R150/R466/R487/R510 also limit transfer. No change to defaults.",
+    "timing": "R179 versus control (4/8/12 proteomes); R1011 versus OrthoFinder 3.1.5 (4 proteomes only). R978 is a separate Seq startup check. Within-block ratios only.",
     "previous_settings_sha256": "b07cbac60b7b3a87600f868ccd07e4130bd5e8cef214deb9ad4bf88182cc0b64",
     "deployment": {
       "app": "f9409c9d112710883f15335dc6853a5f55160ca8",
       "freeze_sha256": "3b3f56cbefc1550a429d51b9dc00350baddb325aacd3cf9e0b070dd71e41f181",
-      "identity": "R541/542 in progress; use R138 for any scientific claim"
-    }
+      "identity": "R977_products.tsv: 8 matched successful runs; 2 additional QfO Seq failures in R708 and R767. Use R138 for scientific claims.",
+      "follow_up": {
+        "app": "508da156359b215bc2b35bc63097ddb2dacd809b",
+        "freeze_sha256": "2decb72cf90aa8e58925dfcad72c986d98527b9f792abaf62e13a408f057b97d",
+        "identity": "R998_products.tsv: 4-proteome guard checks only. Does not establish a fix for QfO repeatability."
+      }
+    },
+    "selected_panel": "R493_methods.tsv (panel=recovery), R493_deltas.tsv versus control, R648_targets.tsv for shortfalls",
+    "acceptance": "Passed the five development point checks. Not a default: transfer precision and small Seq overhead. Did not reach 85% mean F1 or mean rank <=3.",
+    "unused_reserve": "73261501..73261510 and 73261601..73261605; no replacement qualified."
   },
   "app": "e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb",
   "research_parent": "44d8e6f5b29ffd4018b5fb1b822b5ee12ddce004",
@@ -79,7 +87,12 @@
     "R158 YGOB transfer F1 up in both modes; Phy P fell .000684 (653 extra errors). R180 vs OF-Phy F1 difference inconclusive. Keep recovery opt-in.",
     "R466 duplicated-founder transfer stress: R138 vs original Phy accelerated native dP -0.004065 (24) / -0.007096 (44). F1 higher but no default. See R466_intervals.",
     "R487 128/128 original vs optional matched runs. Full24 Phy dP -0.01416 plain, -0.01165 permuted, all eight seeds in each. Artificial stress regimes, not representative prevalence. No promotion.",
-    "R510 transfer: small negative Phy dP on both partial synteny panels; intervals include zero. R179 ob4 Seq median paired wall +14.05%, one of six cells above 10%."
+    "R510 transfer: small negative Phy dP on both partial synteny panels; intervals include zero. R179 ob4 Seq median paired wall +14.05%, one of six cells above 10%.",
+    "R1041: pair precision rose on OrthoBench but precision per gene decreased in both modes. The alternate score does not replace the primary benchmark.",
+    "R679 add-only envelope under the existing component restriction 84.97% Phy. No general bound for other methods.",
+    "R1004 and R1005: 11206 of 20000 Phy paired resamples preserved precision on all five benchmarks while mean F1 rose in all. VGNC and TreeFam-A held fixed.",
+    "R888, R898 and R972: 1 and 4 CPU controls matched; changed identifiers can change results. Keep original inputs, not just the same peptides.",
+    "R836 and R889b: rare QfO secondary score discrepancies remain unresolved. Do not discard incomplete attempts or report all runs as identical."
   ],
   "additional_large_seeds": [
     73261301,
@@ -89,5 +102,6 @@
     73261401,
     73261405
   ],
-  "previous_update_sha256": "cf719fe645666e14f1ca750be9db5040dafa8814480dc2fbb6ffa8773527000a"
+  "previous_update_sha256": "70e22b770ce0519b0ed29df8f61d4c2011c27245ed85dfbcfa584517af0b6f13",
+  "previous_update_revision": "793da00fa5c3372c7d36f4ddbcf6d0ced855deec"
 }

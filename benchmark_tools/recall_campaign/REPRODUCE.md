@@ -1191,3 +1191,33 @@ CONTINUED_GROUPS.md before collecting records.
    10381228. It does not resample the 1,895 genes individually.
    Negative and positive classifications treat changes within
    1e-12 of zero as ties.
+
+## 19. Reconcile the study history
+
+Run these checks in the research checkout with the appropriate
+application objects present. They require both Git histories,
+the Slurm records and private receipts; a compact export alone
+is insufficient. See LATE_HISTORY.md in the checkout. The source
+inventory covers the snapshot **before** the inventory jobs.
+R981 used the two full revisions below. R982 ends with R1017
+(job 112193). Reproduction on another system requires its own
+identifiers and separate results, not overwriting these records.
+
+```sh
+python -B experiment_history.py R981-all 7eedf0029d285232b116c5ab0c8a4af0094ef8f5 508da156359b215bc2b35bc63097ddb2dacd809b
+# Collect registry, scripts and assets for R981 before proceeding.
+python -B late_receipts.py R982-all 112193
+```
+
+These are separate Slurm launches using one physical CPU, 8 GiB
+and a one-hour limit each, with the section 7 private audit store.
+Collect history and drivers for R982. Record both jobs and run
+`close_attempts.run("R917",112204)`, `allocation_summary.run()`
+and `late_receipts.reconcile()` on the combined ledger. Compare
+by unique job identifier, not experiment, and replace, rather
+than add, repeated entries from the earlier accounting. Keep
+unstarted, unsuccessful and interrupted jobs. The 410 receipts
+are a bounded attribution check, not a substitute for the full
+allocation accounting. See REPORT.md for the counts and limitations.
+Neither these commands nor the portable evidence export are part
+of any method's measured runtime.

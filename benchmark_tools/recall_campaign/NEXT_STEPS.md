@@ -32,15 +32,33 @@ and the dated RESEARCH_LOG.md. The superseded queue notes are in git.
   numbered tables in 96 parts and a graphical abstract. Keep private
   review text, comments and delivery material out of this repository.
 
-## Remaining checks
 
-R1017 (112193) passed 2,176 tests. Before R981, verify
-that the remote contains both full snapshot SHAs. Use
-LATE_HISTORY.md for R981 and R982 with 112193 as the last job
-before those inventories. No new accuracy or runtime experiment.
-Close R917 and R918 after the inventories, reconcile R982, keep
-the hash of the previous BEST_CONFIG and run the independent
-arithmetic check R1045 after locking the final decision. Check
-both branch heads and all CI. Re-read the author document before
-any edits. Preserve its single-author text, edits, tables and
-comments. Avoid general runtime and accuracy claims.
+## Verification and handoff
+
+R1017 passed 2,176 tests. R981 inventories source history up to
+research 7eedf002 and application 508da156. R982 includes receipts
+through 112193, excluding the two inventory jobs. R917 and R918
+cover allocations through 112204, including both. See REPORT.md for
+the 70 receipts without verified driver versions. No scheduled
+benchmark or inference work remains.
+
+Run audit_bundle.py with a new ZIP filename. Follow AUDIT.md in
+the extracted directory. R1045 checked 1,162 files and 30 report
+tables in isolation. The payload list excludes this note, the
+daily log and the administrative receipts. The verified ZIP hash is
+`011633113652c4ec739ef30c1577270c4b354c1fdeadb3c03ef456a4befa6373`.
+
+Check the live branch tips and CI separately. Review and submission
+materials are private. Reconcile any new edits and comments before
+updating the author document. No public deposit or submission is
+implied. Author review, data access and persistent identifiers
+remain separate from the scientific results.
+
+A new inference study needs a new prospective protocol, new
+development data and genuinely unseen confirmation data. Do not
+use the current evaluation or remaining reserve for tuning. Test
+evidence that distinguishes differential loss from incomplete
+sampling and can support a joint duplication history across
+families. R679 is a restricted bound, not an upper limit on every
+possible method. Preserve the original scores, resource windows,
+options and negative results for comparison.

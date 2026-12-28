@@ -2226,3 +2226,41 @@ failure reasons and resource scopes. The [configuration](BEST_CONFIG.json)
 and [branch-specific ledger](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/EXPERIMENTS.tsv) bind the results to
 the application and research revisions. Raw datasets, scientific
 products, logs and binaries are not committed to the application.
+
+### Scope of the historical checks
+
+The last snapshot **before** the two history checks was research
+[`7eedf002`](https://github.com/JLSteenwyk/orthohmm/tree/7eedf0029d285232b116c5ab0c8a4af0094ef8f5/benchmark_tools/recall_campaign)
+and application [`508da156`](https://github.com/JLSteenwyk/orthohmm/tree/508da156359b215bc2b35bc63097ddb2dacd809b).
+These are not the revisions compared for accuracy. The 1,216
+experiment identifiers include plans, checks, failures and
+infrastructure. The 1,285 ledger associations in R981 count
+some experiments more than once when they name several files.
+The history contains 1,850 versions of 1,610 scripts or compiled
+source files and 2,827 table or JSON asset histories at this
+snapshot.
+
+Of 410 later receipts through job 112193, 321 directly identified
+a committed version of the same driver named in the command.
+Another 19 contained that evidence in a nested record. All 410
+log fingerprints agreed with the execution history. For 65 the
+reader could not match a digest of the named driver, and five had
+no recognized invocation under this test. Four of the latter were
+the R715 and R725 simulation checks with a command outside the
+campaign directory. R962 used two monitored CLI runs instead of
+a GNU time wrapper. These are limits on attribution, not five
+missing runs. Neither ancestry nor a matching import proves
+which driver ran. The test does not establish complete dependency
+histories. [Source attribution](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/R982_drivers.tsv)
+does not use the two inventory jobs as evidence for themselves.
+
+The [allocation counts](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/R918_dispositions.tsv)
+include both inventory jobs, through 112204. R917 added 565
+allocations to the 1,863 in R655 and updated the attribution of
+four without recounting them. Of 2,428 distinct allocations,
+2,242 completed, 159 failed, 26 were cancelled and one timed out.
+2,410 started and 2,407 have archived logs. The jobs include
+simulations, engineering checks, retries and work that never
+started. These are not rates of failure in production or counts
+of eligible timing replicates. Local arithmetic and publication
+checks are recorded separately.

@@ -1,0 +1,6 @@
+state	allocations	prior	new	rebound	started	archived_log	monitored_cli	interrupted_harness	commands
+COMPLETED	2242	1728	514	3	2242	2242	34	0	2090
+FAILED	159	110	49	1	159	157	2	2	73
+CANCELLED	26	24	2	0	8	7	0	0	0
+TIMEOUT	1	1	0	0	1	1	0	0	0
+total	2428	1863	565	4	2410	2407	36	2	2163
