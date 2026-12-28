@@ -323,6 +323,17 @@ def tie_choices():
                "Pairs different", "Resolved", "Introduced", "Remaining"], rows)
 
 
+def error_margins():
+    by = keyed(records("R974_margins"),"mode","endpoint","axis","order")
+    rows = []
+    for mode in ("seq","phy"):
+        for ep in ENDPOINTS:
+            cells = [by[mode,ep,a,k] for a in ("precision","recall") for k in ("most","least")]
+            total, = {r["added_tp"] for r in cells}
+            rows.append([mode.title(),ep,total,*(r["first_loss_n"] for r in cells)])
+    return md(["Mode","Endpoint","New TP","P earliest","P latest","R earliest","R latest"],rows)
+
+
 def guide_swap():
     by = keyed(records("R825_effects",metric="f1"),"medium","endpoint","contrast")
     result = []
@@ -335,7 +346,7 @@ def guide_swap():
 
 
 CARDS = dict(funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,
-             guide_swap=guide_swap,tie_choices=tie_choices,
+             guide_swap=guide_swap,tie_choices=tie_choices,error_margins=error_margins,
              disjoint=disjoint,products=products,representation=representation,
              ablation=ablation,guide_counts=guide_counts,family_limits=family_limits,
              transfer=transfer, broad=broad, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)

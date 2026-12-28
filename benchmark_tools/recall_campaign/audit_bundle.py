@@ -37,7 +37,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     joint_omissions omission_check
     guide_summary path_effects
     tie_effects
-    phase_effects""".split()
+    phase_effects
+    recovery_margin margin_certificate""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -138,7 +139,8 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R896_jobs R896_attempts R897_jobs R897_artifacts R897_distances R897_scores R898_jobs R898_details
     R898_effects
     R934_counts R934_audit R934_jobs R935_coverage R935_jobs R935_scores R935_units R936_effects
-    R936_jobs R936_paired R936_panel""".split()
+    R936_jobs R936_paired R936_panel
+    R974_margins R974_jobs R975_checks R975_jobs""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
@@ -161,7 +163,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "FAMILY_PERTURBATIONS.md",
         "SINGLE_GUIDE_COST.md","PATH_QUARTETS.md",
         "TIE_EXPOSURE.md",
-        "COPY_PHASE.md"]
+        "COPY_PHASE.md",
+        "RECOVERY_MARGIN.md"]
 
 
 def paths():

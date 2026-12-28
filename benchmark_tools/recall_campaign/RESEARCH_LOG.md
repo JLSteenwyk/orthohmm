@@ -13938,3 +13938,16 @@ label edits. Replacing a true addition by an error leaves the
 number of calls fixed. Use original estimators and verify the
 limits independently. No inference, changes or tuning. See
 RECOVERY_MARGIN.md.
+
+### 01:01 UTC. R974..975, distinguish precision tolerance from recall
+
+Protocol 0129f6ce, code 17d6653d. Table-only runs recovery_margin
+and margin_certificate plus portable replays. 19 tests passed.
+All 40 rate-specific boundaries or exhaustion cases agree separately
+using the exact weighted contributions. R974 and R975 in portable
+audit; 21 tables verified by report_cards. No change to labels.
+Under a fixed number of scored predictions Phy VGNC would need two
+false replacements to lose P, 2,443 to lose R. TreeFam-A 6 and
+1,615. OrthoBench P 7..32; R cannot fall below the control. These
+are robustness checks for the reported point estimates, not noise
+estimates. The dual bounds make no structural feasibility claim.

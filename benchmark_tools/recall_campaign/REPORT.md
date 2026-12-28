@@ -396,6 +396,43 @@ labels, groups and calls. Unknown labels are not true negatives.
   error. Some taxon deletions and the earlier OrthoBench validation
   split also show precision losses (R162, R164).
 
+### How narrow were the precision margins?
+
+Consider replacing one newly predicted true pair with a scored false
+pair from the same reference unit. This holds the number of calls
+fixed. The table gives the number of replacements needed to fall
+**below** the control. Earliest and latest place errors in the most
+and least influential units first, separately for precision (P) and
+recall (R). NA means that even replacing all true additions could
+not make that score worse than the control. For example, neither
+mode lost a true pair on OrthoBench, so recall would return to the
+control at worst. No predictions or labels were changed.
+
+<!-- error_margins -->
+| Mode | Endpoint | New TP | P earliest | P latest | R earliest | R latest |
+| --- | --- | --- | --- | --- | --- | --- |
+| Seq | OrthoBench | 310 | 43 | 177 | NA | NA |
+| Seq | VGNC | 2933 | 2318 | 2318 | 2917 | 2917 |
+| Seq | SwissTrees | 129 | NA | NA | 79 | 113 |
+| Seq | TreeFam-A | 3641 | 682 | 682 | 3590 | 3590 |
+| Seq | Three Kingdoms | 1035 | 1 | 1 | NA | NA |
+| Phy | OrthoBench | 240 | 7 | 32 | NA | NA |
+| Phy | VGNC | 2449 | 2 | 2 | 2443 | 2443 |
+| Phy | SwissTrees | 76 | 10 | 28 | 19 | 57 |
+| Phy | TreeFam-A | 1696 | 6 | 6 | 1615 | 1615 |
+| Phy | Three Kingdoms | 676 | 1 | 1 | NA | NA |
+<!-- /error_margins -->
+
+For Phy on VGNC, replacing two of the 2,449 true additions could
+erase the precision advantage. It would take 2,443 replacements
+to push recall below the control. Both Three Kingdoms controls
+already had 100% measured precision, leaving no margin for error.
+These are [sensitivity calculations](RECOVERY_MARGIN.md), not
+detected errors, uncertainty intervals or a suggestion that a
+partition could realize each count. The [boundary scores](R974_margins.tsv)
+and [independent arithmetic](R975_checks.tsv) use the original
+family weights, smoothing and rounding.
+
 ## Comparison with other tools
 
 Each row is a configuration. Values are F1 percentages except for

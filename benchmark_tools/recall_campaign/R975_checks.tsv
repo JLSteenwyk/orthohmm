@@ -1,0 +1,41 @@
+mode	endpoint	axis	order	added_tp	last_safe_n	before_margin	first_loss_n	after_margin	tight
+seq	OrthoBench	precision	most	310	42	3.211139575870063e-05	43	-7.5289148624218e-05	True
+seq	OrthoBench	precision	least	310	176	3.568787866633897e-05	177	-5.023255683999594e-05	True
+seq	OrthoBench	recall	most	310	310	0.0	NA	NA	True
+seq	OrthoBench	recall	least	310	310	0.0	NA	NA	True
+seq	VGNC	precision	most	2933	2317	2.404841361914284e-05	2318	-2.900679543872226e-06	True
+seq	VGNC	precision	least	2933	2317	2.404841361914284e-05	2318	-2.900679543872226e-06	True
+seq	VGNC	recall	most	2933	2916	0.0	2917	-4.178156597309267e-05	True
+seq	VGNC	recall	least	2933	2916	0.0	2917	-4.178156597309267e-05	True
+seq	SwissTrees	precision	most	129	129	0.00229358	NA	NA	True
+seq	SwissTrees	precision	least	129	129	0.00229358	NA	NA	True
+seq	SwissTrees	recall	most	129	78	4.974e-05	79	-4.255e-05	True
+seq	SwissTrees	recall	least	129	112	0.00028794	113	-2.93e-06	True
+seq	TreeFam-A	precision	most	3641	681	3.181e-05	682	-9.3e-07	True
+seq	TreeFam-A	precision	least	3641	681	3.181e-05	682	-9.3e-07	True
+seq	TreeFam-A	recall	most	3641	3589	0.0	3590	-2.296e-05	True
+seq	TreeFam-A	recall	least	3641	3589	0.0	3590	-2.296e-05	True
+seq	Three Kingdoms	precision	most	1035	0	0.0	1	-0.00016100466913540493	True
+seq	Three Kingdoms	precision	least	1035	0	0.0	1	-0.00016100466913540493	True
+seq	Three Kingdoms	recall	most	1035	1035	0.0	NA	NA	True
+seq	Three Kingdoms	recall	least	1035	1035	0.0	NA	NA	True
+phy	OrthoBench	precision	most	240	6	4.265004093508884e-05	7	-9.700687503050511e-05	True
+phy	OrthoBench	precision	least	240	31	1.4718657741970051e-05	32	-1.3212725451148741e-05	True
+phy	OrthoBench	recall	most	240	240	0.0	NA	NA	True
+phy	OrthoBench	recall	least	240	240	0.0	NA	NA	True
+phy	VGNC	precision	most	2449	1	2.7675295385235154e-05	2	-1.7512232856969998e-05	True
+phy	VGNC	precision	least	2449	1	2.7675295385235154e-05	2	-1.7512232856969998e-05	True
+phy	VGNC	recall	most	2449	2442	0.0	2443	-4.178156597309267e-05	True
+phy	VGNC	recall	least	2449	2442	0.0	2443	-4.178156597309267e-05	True
+phy	SwissTrees	precision	most	76	9	1.375e-05	10	-0.00027712	True
+phy	SwissTrees	precision	least	76	27	3.12e-06	28	-0.00012172	True
+phy	SwissTrees	recall	most	76	18	0.00025345	19	-3.742e-05	True
+phy	SwissTrees	recall	least	76	56	9.55e-06	57	-0.00028131	True
+phy	TreeFam-A	precision	most	1696	5	9.04e-06	6	-3.589e-05	True
+phy	TreeFam-A	precision	least	1696	5	9.04e-06	6	-3.589e-05	True
+phy	TreeFam-A	recall	most	1696	1614	0.0	1615	-2.296e-05	True
+phy	TreeFam-A	recall	least	1696	1614	0.0	1615	-2.296e-05	True
+phy	Three Kingdoms	precision	most	676	0	0.0	1	-0.00015720798616569723	True
+phy	Three Kingdoms	precision	least	676	0	0.0	1	-0.00015720798616569723	True
+phy	Three Kingdoms	recall	most	676	676	0.0	NA	NA	True
+phy	Three Kingdoms	recall	least	676	676	0.0	NA	NA	True

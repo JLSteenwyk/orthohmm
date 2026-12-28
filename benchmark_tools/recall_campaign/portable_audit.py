@@ -83,6 +83,8 @@ import guide_summary
 import path_effects
 import tie_effects
 import phase_effects
+import recovery_margin
+import margin_certificate
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -509,6 +511,8 @@ def run():
         (path_effects,("R932_panel","R932_effects","R932_paired",)),
         (tie_effects,("R898_details","R898_effects",)),
         (phase_effects,("R936_panel","R936_effects","R936_paired",)),
+        (recovery_margin,("R974_margins",)),
+        (margin_certificate,("R975_checks",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

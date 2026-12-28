@@ -421,3 +421,15 @@ on tree reuse and interpretation.
   the VGNC pair list. These are development interventions, not
   additional competitors, independent confirmations or estimates
   of the prevalence of such families in other datasets.
+
+### Two-copy assignment and error margins
+
+- R933..936: COPY_PHASE checks two-copy exchanges against the
+  simultaneous constraints on both copies. R936 recomputes the
+  counts, weighted rates and intervals. The two label-informed
+  opportunities are not predictions.
+- R973..975: RECOVERY_MARGIN.md; R974 holds both denominators fixed.
+  The two placement orders refer to the named rate only. The F1
+  columns are scores at those placements, not F1 thresholds. R975
+  verifies every crossing or exhaustion with exact fractions and
+  capacity constraints. Neither additions nor labels are rewritten.

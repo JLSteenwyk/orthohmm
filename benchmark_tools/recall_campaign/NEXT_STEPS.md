@@ -138,6 +138,5 @@ tree_order_runs.signature() to tree_order_runs.py R970-all (4
 CPUs 8 GiB 90 min frozen01), collect attempts. R971-all
 tree_order_scores.py (1 CPU 8 GiB 45 min frozen01), collect scores
 artifacts contrasts. R972 tree_order_summary.run. Next R973.
-R973..975 RECOVERY_MARGIN.md. Post-selection count sensitivity only.
-No modification to labels or controls. Compact readers on R493,
-R668, R720a and R492. Next R976.
+R973..975 RECOVERY_MARGIN.md completed, exact arithmetic agrees;
+readers and 21 report cards verified. Next R976.
