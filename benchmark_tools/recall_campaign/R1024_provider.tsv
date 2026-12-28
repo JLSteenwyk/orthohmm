@@ -1,0 +1,2 @@
+observed_utc	study	filename	url	current_release	descriptor_sha	bytes	compressed	decompressed_bytes	fasta	proteins	same_archive	same_fasta
+2026-12-28T06:05:21.441910+00:00	three	Xeno.fasta	https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/reference_proteomes/Eukaryota/UP000186698/UP000186698_8355.fasta.gz	2026_04	764d77997cab2d053555fe859aabeb946bef4a93359c30681f560b84ed436e86	14116504	5c72d332e8096b54b6afb74604abafd309bae08c0331c62c8bb7ee1f3dcca933	25438908	4579a3677687c07a48be69aaee77fbef757de9e6390c833a93cde0feb3a4d90b	36429	False	False
