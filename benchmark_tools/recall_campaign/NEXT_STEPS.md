@@ -131,3 +131,10 @@ R1017 still reserved. Next unused R1022. See REPRODUCE.md section 15.
 R1022..25 done. R1023 111684 regenerated and verified all inputs.
 Keep historical Xeno.fa.gz. See INPUT_REPLAY.md. Next free R1026.
 R1017 still reserved for final research tests.
+
+R542 Three verified (109287). G 109288 done; H 109289 active.
+Yeast overlap R1013..16 and S5d-i complete. See YEAST_MIX.md for
+R1026 post hoc plan triggered by pooled precision loss exceeding
+either stratum loss. Next R1027 raw count, R1028 compact replay.
+R1017 still reserved. See REPRODUCE.md section 8 for R661/819/812
+copies and verified working links. Do not remove either copy.

@@ -296,6 +296,71 @@ def invariants(p):
     check(sum(int(r["complete"]) for r in p["S12a"]) == 1600, "representation cases")
 
 
+def yeast(p):
+    exact = {r["panel"]:r for r in p["S5d"]}
+    u = exact.pop("union")
+    for key in ("targets", "matching_targets"):
+        check(int(u[key]) == sum(int(r[key]) for r in exact.values()), "exact targets")
+    for r in [u, *exact.values()]:
+        check(int(r["queries"]) == int(r["labeled"]) + int(r["unlabeled"]), "exact labels")
+        check(int(r["pillars"]) <= int(r["labeled"]), "exact families")
+    for r in p["S5e"]:
+        old, new, common, plus, minus, neither = (int(r[k]) for k in "before after both gained lost neither".split())
+        check(old == common + minus and new == common + plus and
+              int(r["total"]) == old + plus + neither, "similarity partition")
+    n, = [int(r["after"]) for r in p["S5e"] if r["unit"] == "pillar"]
+    for key, name, count in (("gene","queries",("labeled","unlabeled")), ("pillar","pillars",("pillars",))):
+        rows = [r for r in p["S5i"] if r["unit"] == key]
+        check(len({(r["exact"],r["historical"],r["corrected"]) for r in rows})==len(rows)==8, key)
+        def amount(flag):
+            return sum(int(r[k]) for r in rows if r[flag]=="1" for k in count)
+        s, = [r for r in p["S5e"] if r["unit"] == key]
+        near(amount("exact"),u[name])
+        near(amount("historical"),s["before"])
+        near(amount("corrected"),s["after"])
+    rates = {(r["scope"], r["mode"], r["arm"]): r for r in p["S5f"]}
+    check(len(rates) == 30, "scores by mask")
+    for (s, mode, arm), r in rates.items():
+        t, f, m = [float(r[k]) for k in ("tp", "fp", "fn")]
+        near(t + m, r["positive_pairs"])
+        for k,v in zip(METRICS, (t/(t+f), t/(t+m), 2*t/(2*t+f+m))):
+            near(r[k], v)
+        if s != "full":
+            continue
+        if arm == "orthofinder":
+            key = {"seq":"sequence_only", "phy":"full"}[mode]
+            old, = [a for a in p["S5c"] if a["arm"] == "orthofinder_"+key]
+        else:
+            old, = [a for a in p["S5a"] if (a["endpoint"],a["arm"],a["configuration"])
+                    == ("YGOB",arm,"OrthoHMM2-"+mode.capitalize())]
+        for k in ("tp","fp","fn",*METRICS):
+            near(r[k], old[k])
+        parts = [rates["screen_"+z,mode,arm] for z in ("positive","negative")]
+        near(n, parts[0]["pillars"])
+        for k in ("tp","fp","fn","genes","pillars","positive_pairs","singletons"):
+            near(sum(float(a[k]) for a in parts),r[k])
+        for k,mask,field in (("genes","drop_gene","labeled"),("pillars","drop_pillar","pillars")):
+            near(int(r[k])-int(rates[mask,mode,arm][k]), u[field])
+    for r in p["S5g"]:
+        a,b = [rates[r["scope"],r["mode"],k] for k in ("control","recovery")]
+        t,f,x,y,l,g,o = (float(r[k]) for k in
+                         "retained_tp retained_fp added_tp added_fp lost_tp removed_fp neither".split())
+        for v,k in zip((t+l,f+g,o+x,t+x,f+y,o+l), [a[c] for c in ("tp","fp","fn")]+
+                                                  [b[c] for c in ("tp","fp","fn")]):
+            near(v,k)
+        if x+y:
+            near(x/(x+y), r["marginal_precision"])
+        else:
+            check(r["marginal_precision"]=="NA", "undefined precision")
+    for r in p["S5h"]:
+        a,b = [rates[r["scope"],r["mode"],k] for k in (r["reference"],"recovery")]
+        near(r["earlier"],a[r["metric"]])
+        near(r["recovery"],b[r["metric"]])
+        near(r["delta"],float(r["recovery"])-float(r["earlier"]))
+        near(r["pillars"],a["pillars"])
+        check(int(r["replicates"]) == 20000 and -1<=float(r["low"])<=float(r["high"])<=1, "paired draws")
+
+
 def paired_origins(p):
     expected = {"single_copy", "speciation", "conflict", "hmm_complement", "hmm_island"}
     key = ("dataset", "condition", "endpoint", "arm")
@@ -498,6 +563,7 @@ def main(out):
     tables, total = products(out)
     official(tables)
     joint_changes(tables)
+    yeast(tables)
     invariants(tables)
     result = dict(worksheets=len(tables), rows=sum(map(len, tables.values())), cells=total,
                   sha256={suffix: sha256((out / (NAME + suffix)).read_bytes()).hexdigest()

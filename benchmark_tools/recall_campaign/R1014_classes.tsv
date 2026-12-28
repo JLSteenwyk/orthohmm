@@ -1,0 +1,17 @@
+dataset	unit	exact	historical	corrected	pillars	labeled	unlabeled	truth
+ygob	gene	0	0	0	0	11676	0	0
+ygob	gene	0	0	1	0	0	0	0
+ygob	gene	0	1	0	0	0	0	0
+ygob	gene	0	1	1	0	71646	13	0
+ygob	gene	1	0	0	0	14	0	0
+ygob	gene	1	0	1	0	0	0	0
+ygob	gene	1	1	0	0	0	0	0
+ygob	gene	1	1	1	0	55	0	0
+ygob	pillar	0	0	0	3297	6087	0	17959
+ygob	pillar	0	0	1	0	0	0	0
+ygob	pillar	0	1	0	0	0	0	0
+ygob	pillar	0	1	1	6943	77116	0	577430
+ygob	pillar	1	0	0	1	17	0	136
+ygob	pillar	1	0	1	0	0	0	0
+ygob	pillar	1	1	0	0	0	0	0
+ygob	pillar	1	1	1	9	171	0	1565

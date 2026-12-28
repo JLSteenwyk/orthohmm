@@ -283,6 +283,17 @@ def transfer(c):
          -float(y["precision_delta"]), y["precision_low"], y["precision_high"], y["recall_delta"])
     for key in ["precision", "recall", "f1"]:
         cite(80, "S6a S5c", "yeast " + key, y[key + "_recovery"], f[key])
+    exact = one("S5d", panel="union")
+    cite(80, "S5d", "yeast genes identical to development sequences", exact["queries"], style="count")
+    require(int(exact["pillars"]) == 10, "number of pillars with identical matches")
+    for mode in ("phy", "seq"):
+        y0, y1 = [one("S5g", mode=mode, scope=a) for a in ("full", "drop_pillar")]
+        require(all(y0[k] == y1[k] for k in ("added_tp", "added_fp")), "omitting identical matches")
+    ys = one("S5e", unit="gene")
+    missed = sum(int(a["labeled"]) + int(a["unlabeled"])
+                 for a in c.rows("S5i", unit="gene", exact="1", corrected="0"))
+    cite(96, "S5e S5i", "yeast screen: positive genes, total, missed exact",
+         ys["after"], ys["total"], missed, style="count")
 
     sample = dict(scope="shared48", taxa=50)
     for table, name, keys in [("S11a", "vs_control", (("phy", "recall"), ("phy", "precision"))),

@@ -168,6 +168,12 @@ quantities distinct even if scores agree exactly.
 S6f reports hypothetical replacements, not observed errors. The
 workbook reader checks both directions against S6a. Recover the
 counts from R974 and its independent rational check R975.
+S5d-h complement S5a and S5c with counts of exact matches, the effect
+of correcting the QfO input to the yeast similarity screen, and fixed
+predictions rescored against reference subsets. The workbook reader
+checks the scored genes, omitted pillars and complete pair tables,
+including half allocations across similarity strata. R1016 replays the
+paired uncertainty calculations from compact per-pillar records.
 The one metadata correction identifies YGOB Phy as group membership
 rather than native pairs. No plotted score or uncertainty limit changed.
 

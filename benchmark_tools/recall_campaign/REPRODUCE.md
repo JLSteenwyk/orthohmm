@@ -473,6 +473,30 @@ moving each file. The R836 discrepancy, including its own physical
 files, remains separate. Do not use the failed runs as substitutes
 for successful comparisons.
 
+For the completed QfO diagnostic replays, include the following
+files by value from each named working directory. There are 16
+files (4,645,709,266 bytes). All are in out/orthohmm_phylogeny/
+within the indicated attempt. Each attempt has a separate copy
+on the secondary volume, linked from the original location, with
+length, SHA-256 and content checked. The independent originals
+are still in place: the frozen control (verify36, new result) and
+R139. No launch used the external copies. To check a reconstructed
+directory, use the size and SHA-256 in the last two columns.
+
+```
+R661,R819 control orthohmm_hierarchical_orthogroups.tsv 169866994 b1333d0a59c984d1aab34dbf1df9486e524763527606a65f6555518d5586d37a
+R661,R819 control orthohmm_pairwise_orthologs.tsv 495189914 83ff64afcc8ee292ad6bddb7b2e25903d9dfcec7d9475f1d7651dfcf6c4893e7
+R661,R819 control orthohmm_pairwise_orthologs_confidence.tsv 530834841 040175131852c37a5e7990ba3e76f4774af765d76efcaf407d9424f7248a8ff6
+R661,R819 control orthohmm_reconciliation_nodes.tsv 265016398 1ce9446961231c537bc0c0d0a2fe4c172b10a58b27264c5c3740044bf3ebdc80
+R661,R819 control orthohmm_root_hogs.tsv 34482213 a3233ad15bf3ac7acd6ebe9680eae27279a9bccaa3af060df13f542dec8d101f
+R812 recovery orthohmm_hierarchical_orthogroups.tsv 172041725 8474f661c9083b03b5f41d8a47b3e8ce41c6832c0e6f57a952f3be3a5dcaa46b
+R812 recovery orthohmm_pairwise_orthologs.tsv 570391489 2ff90dee93e1f19083812da1fd6519ddc874abb1a109f7547468978d92ececf7
+R812 recovery orthohmm_pairwise_orthologs_confidence.tsv 612964968 a5e4624966a636e7a5419765919470307424e5ffd47784304b8315b92fb4cd22
+R812 recovery orthohmm_reconciliation_nodes.tsv 259062218 3478eeeeaa5cad2a1de7bac9c5772a8a5c9236e15ef1e85ee14e44373d2a5ab8
+R812 recovery orthohmm_recovery.tsv 7144325 06e637e373a09e6a80b0f38284f14ae20da26d068546501f8e84b277f7a51bb2
+R812 recovery orthohmm_root_hogs.tsv 33323821 c010de01c0007492ed726a3c50d7a0fddd737ae3aca600f03a4d946b7bdba109
+```
+
 ## 9. Distinguish fixed-output sensitivity from new methods
 
 - `PAIRED_REQUIREMENTS.md`: with one BLAS thread on the R695

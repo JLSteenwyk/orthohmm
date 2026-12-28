@@ -306,6 +306,30 @@ def representation():
     return md(["Cases","Mode","Change","Control sets","Recovery sets","Same F1","dP","dR","dF1"],data)
 
 
+def overlap_yeast():
+    effects = keyed(records("R1016_effects",reference="control"),"scope","mode","metric")
+    changes = keyed(records("R1015_changes"),"scope","mode")
+    counts = keyed(records("R1015_scores"),"scope","mode","arm")
+    names = {"full":"All","drop_gene":"Omit exact genes","drop_pillar":"Omit entire pillars",
+             "screen_positive":"Screen positive","screen_negative":"Screen negative"}
+    data = []
+    for mode in ("seq","phy"):
+        for s,name in names.items():
+            r = counts[s,mode,"recovery"]
+            c = changes[s,mode]
+            different = []
+            for k in ("precision","recall","f1"):
+                d = effects[s,mode,k]["delta"]
+                check(float(r[k])-float(counts[s,mode,"control"][k]), float(d), k)
+                different.append(pp(d,3))
+            tp,fp = (float(c["added_"+k]) for k in ("tp","fp"))
+            added = pct(c["marginal_precision"]) if tp+fp else "NA"
+            data.append([mode.capitalize(),name,f'{int(r["pillars"]):,}',f'{int(r["positive_pairs"]):,}',
+                         f"{tp:,g} / {fp:,g}",added,*different])
+    return md(["Mode","Mask","Pillars","Reference pairs","New TP / FP",
+               "New P (%)","dP (pp)","dR (pp)","dF1 (pp)"],data)
+
+
 def tie_choices():
     by = keyed(records("R898_effects"), "phase", "kind", "mode", "arm", "switch")
     rows = []
@@ -383,7 +407,7 @@ CARDS = dict(funnel=funnel, secondary=secondary, principal=principal, methods=me
              copy_recovery=copy_recovery,pair_origins=pair_origins,
              disjoint=disjoint,products=products,representation=representation,
              ablation=ablation,guide_counts=guide_counts,family_limits=family_limits,
-             transfer=transfer, broad=broad, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)
+             transfer=transfer, overlap_yeast=overlap_yeast, broad=broad, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)
 
 
 def render(name):

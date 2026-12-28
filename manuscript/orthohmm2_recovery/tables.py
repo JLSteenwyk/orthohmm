@@ -238,6 +238,38 @@ def tables():
         "Archived OrthoFinder v3.1.5 group scores. Full denotes phylogenetic inference. Compare to the four "
         "OrthoHMM2 YGOB rows in S5a. Group memberships rather than native calls were evaluated in both Phy modes.",
         "R158_context", 2, [r for r in read("R158_context") if r["arm"].startswith("orthofinder_")])
+    add("S5d", "Identical proteins in development and yeast inputs",
+        "Targets: records in development sets. Queries: YGOB genes with an exact amino-acid match, "
+        "ignoring case and a terminal stop. Distinct: unique matching sequences. Labeled: genes in scored "
+        "pillars. The union counts each yeast gene or pillar once, regardless of the number of targets.",
+        "R1013_exact", 4, fields="panel targets matching_targets queries distinct labeled unlabeled pillars")
+    add("S5e", "Sensitivity of the yeast similarity screen to the QfO input release",
+        "DIAMOND 2.1.11 matches with the archived September input (before) and with corrected QfO (after). "
+        "A positive pillar contains at least one matching gene. Includes unscored genes in the gene row only. "
+        "This check did not change any prediction.",
+        "R1013_changes", 2, fields="unit total before after both gained lost neither")
+    add("S5f", "Yeast group scores under alternative scoring masks",
+        "Fixed predictions, including within-species pairs. Drop gene or pillar: omit exact matches or their "
+        "entire pillars before scoring. Screen strata: retain all genes in pillars with or without a hit in the "
+        "corrected screen. Each cross-pillar FP contributes half per endpoint. Singletons lack positive pairs.",
+        "R1015_scores", 30, keys=3, fields="scope mode arm pillars genes singletons positive_pairs "
+                                            "tp fp fn precision recall f1")
+    add("S5g", "Changes to individual yeast pairs with recovery",
+        "Control to recovery, as in S5f. Neither: reference pairs absent from both predictions. "
+        "Marginal precision: added TP divided by all added calls (NA without additions). "
+        "Strata are additive in counts, not in rates.",
+        "R1015_changes", 10, fields="scope mode retained_tp retained_fp added_tp added_fp lost_tp removed_fp "
+                                     "neither marginal_precision")
+    add("S5h", "Paired differences among the yeast group scores",
+        "Recovery minus reference (earlier column) in the same mode, in fractions. Low and high: descriptive "
+        "2.5th and 97.5th percentiles from paired pillar resampling. The masks overlap and a negative screen "
+        "cannot exclude homology. No additional validation set or selection step.",
+        "R1016_effects", 60, keys=4, fields="scope mode reference metric pillars earlier recovery delta low high replicates")
+    add("S5i", "Exact identity and similarity screen status",
+        "Binary flags: exact sequence match, hit before and after correcting QfO. Gene rows count YGOB genes. "
+        "Pillar rows classify the whole pillar if any member matched. Truth: reference pair count, "
+        "only applicable to pillar rows. A negative screen does not establish absence of a homolog.",
+        "R1014_classes", 16, keys=4, fields="unit exact historical corrected pillars labeled unlabeled truth")
     add("S6a", "What changed with family recovery",
         "Recovery minus control, both modes. Paired 95% limits use the stated units. Added PPV uses OrthoBench "
         "weights there and raw counts elsewhere. Keep development, transfer, post-lock and stress series separate.",

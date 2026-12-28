@@ -993,6 +993,58 @@ product field in R719 only. The estimates and intervals are identical.
   changes order within proteins, not file order. Neither design
   estimates prevalence in real proteomes.
 
+### Did exact sequence overlap explain the yeast result?
+
+The 16-species YGOB test measured co-membership, not native
+ortholog pairs. Of 83,404 genes, [69 in ten pillars](R1013_exact.tsv)
+had identical full-length matches to development proteins, ignoring
+case and a terminal stop. The 69 genes encoded nine distinct strings.
+Omitting them, or all 188 genes in their pillars, left the number
+of true and false **additions** unchanged. The directions of both
+precision and recall changes persisted. For example, Phy precision
+fell by 0.069 pp [-0.093, -0.047] without those ten pillars.
+This is an exclusion at scoring time, not a removal from inference.
+
+A [second check](YEAST_EXPOSURE.md) used the earlier DIAMOND screen
+to measure sequence similarity, not to call orthologs. The earlier
+development input had 7,633 fewer QfO entries. Substituting the
+corrected set used for scoring [changed no binary assignments](R1013_changes.tsv)
+(71,714 positive genes, 6,952 positive pillars). This does not
+mean identical alignments. Fourteen exact matches were screen
+negative, and one screen-negative pillar contained an exact match
+([cross-tabulation](R1014_classes.tsv)). Lack of a reported hit
+is not evidence that a family lacks homologs.
+
+The changes below are recovery minus same-mode control.
+"New" counts only pairs absent in the control; its precision
+is distinct from dP for all scored calls. A false pair contributes
+half to each endpoint. Only the two screen strata partition the
+original counts. The first three rows of each mode overlap.
+[All six score sets](R1015_scores.tsv), [gains and losses](R1015_changes.tsv)
+and [paired pillar intervals](R1016_effects.tsv) include both
+modes; OrthoFinder comparisons are fixed, not re-selected.
+
+<!-- overlap_yeast -->
+| Mode | Mask | Pillars | Reference pairs | New TP / FP | New P (%) | dP (pp) | dR (pp) | dF1 (pp) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Seq | All | 10,250 | 597,090 | 12,301 / 1,298 | 90.46 | +7.703 | +2.023 | +5.560 |
+| Seq | Omit exact genes | 10,250 | 596,256 | 12,301 / 1,298 | 90.46 | +7.710 | +2.026 | +5.562 |
+| Seq | Omit entire pillars | 10,240 | 595,389 | 12,301 / 1,298 | 90.46 | +7.580 | +2.029 | +5.476 |
+| Seq | Screen positive | 6,952 | 578,995 | 9,516 / 901 | 91.35 | +7.937 | +1.605 | +5.538 |
+| Seq | Screen negative | 3,298 | 18,095 | 2,785 / 397 | 87.52 | +5.926 | +15.391 | +9.674 |
+| Phy | All | 10,250 | 597,090 | 3,998 / 653 | 85.96 | -0.068 | +0.670 | +0.316 |
+| Phy | Omit exact genes | 10,250 | 596,256 | 3,998 / 653 | 85.96 | -0.068 | +0.671 | +0.316 |
+| Phy | Omit entire pillars | 10,240 | 595,389 | 3,998 / 653 | 85.96 | -0.069 | +0.671 | +0.317 |
+| Phy | Screen positive | 6,952 | 578,995 | 2,812 / 207.5 | 93.13 | -0.014 | +0.486 | +0.248 |
+| Phy | Screen negative | 3,298 | 18,095 | 1,186 / 445.5 | 72.69 | +1.298 | +6.554 | +3.642 |
+<!-- /overlap_yeast -->
+
+Screen-negative pillars contained 18,095 of 597,090 reference
+pairs. Of 3,298 such pillars, 2,893 were singletons, compared
+with 2,017 of 6,952 positive pillars. Their different composition
+precludes attributing the contrasts to homology alone. The
+analysis was retrospective and adds no independent test set.
+
 ### A change in refinement at 50 species
 
 The [nested test](BROAD_PROTOCOL.md) kept 48 species, their sequences

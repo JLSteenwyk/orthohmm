@@ -108,6 +108,7 @@ import paired_requirements
 import requirements_readback
 import origin_summary
 import input_summary
+import yeast_summary
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -559,6 +560,7 @@ def run():
         (requirements_readback,("R1005_checks",)),
         (origin_summary,("R1020_shares","R1020_routes",)),
         (input_summary,("R1025_designs","R1025_inventory",)),
+        (yeast_summary,("R1016_effects",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

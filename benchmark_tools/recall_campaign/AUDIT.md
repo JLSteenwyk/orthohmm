@@ -503,3 +503,15 @@ on tree reuse and interpretation.
   historical Three Kingdoms Xenopus file is required. The yeast
   preparation additionally needs Biopython; the arithmetic audit
   does not. No inference or source downloads are bundled.
+
+### Fixed-prediction transfer checks
+
+- R1013, R1014 compare exact and similarity-based overlap on the
+  corrected QfO input. Mask changes in R1015 affect scoring only.
+  R1016 checks all 30 score rows, ten transition records and the
+  full-case contrasts with R158 and R180. It reproduces the
+  60 paired estimates, including the 20,000-draw intervals, from
+  10,250 anonymous unit references to 3,086 count profiles. Profile
+  equality does not imply a shared history. The two screen strata
+  sum to the full counts; the two exact-match exclusions do not.
+  See YEAST_EXPOSURE.md and REPRODUCE.md section 13.

@@ -14531,3 +14531,51 @@ the checked private draft now also separates the two types of
 cross-family join. 5,611 data rows and 81,148 cells across 67
 sheets matched; 230 quantities checked in the local text. No
 updates to the live manuscript.
+
+### 2026-12-28 06:31 UTC. Retention during release checks
+
+Primary free space fell from about 213 GiB to just under 210 GiB
+during two ongoing jobs. Allow for the remaining committed studies
+and their safety floors. Moved 16 duplicate QfO diagnostic tables
+(4,645,709,266 bytes, 4.33 GiB) from R661, R819 and R812, not the
+canonical predictions, to separate private copies on the local
+secondary volume. Kept the working paths as links. First matched
+the independent control and R139 lengths and digests, verified
+separate copies by hash and byte comparison, then replaced paths
+individually. A metadata check returned no text after the seventh
+link. Stopped, inspected every path and stat, and repeated all
+checks for the nine untouched regular files before replacing
+those paths. Final receipt readback: 9/9, 9/9 and 11/11 hashes
+matched, including all 16 links. Primary free then 213.9 GiB.
+See REPRODUCE.md, section 8 for the lengths, hashes and instruction
+to archive by value. Preserve the mounts. No changes to the live
+runs, test inputs, references, failed attempts, or any scores.
+
+### 2026-12-28 06:44 UTC. Yeast exposure and Three Kingdoms
+
+Release01 Three Kingdoms Seq and Phy (109285..6) both passed
+R542 (109287), 8 and 92,365 files. The compact readback using
+deployment_report.one("R542",check="three") verified two runs
+and 20 recorded stages. R541G exited successfully and H began.
+No pooled timing claim from release runs.
+
+R1013 (111640), R1014 (111647), R1015 (111648) and R1016 (111700)
+ran under YEAST_EXPOSURE.md and passed. Reproduce using section
+13 of REPRODUCE.md. Independent input checks confirmed the corrected
+and earlier screens have the same positive sets, not the same hit
+files. They miss 14 of the 69 exact gene matches; the screen
+therefore cannot establish novelty. Removing all pillars with
+an exact match retained all additions in both modes. Phy precision
+still fell by 0.069 pp, recall rose 0.671 pp, and F1 rose 0.317 pp.
+No scores, predictions, thresholds or masks were used for selection.
+A compact replay verified all 60 contrasts and their resampled
+limits using only 3,086 count patterns and 10,250 unit references.
+Files contain no biological names or sequences.
+
+47 targeted tests passed in frozen01 and 11 manuscript tests passed.
+All 24 report tables checked, and all 82,474 data cells in 5,733
+rows of 73 sheets verified against the TSV archive. The additional
+reader rejected one altered field on each of S5d-h. S5i records
+the exact by screen breakdown. The private draft checks 234 quantities
+in 22 blocks. No live manuscript change. R1026 registers an
+explanation check after R1016; it is not an independent result.
