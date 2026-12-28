@@ -1,4 +1,4 @@
-"""Build a private, editable manuscript from an private paragraph inventory and verified plates."""
+"""Build a private, editable manuscript from a paragraph inventory and verified plates."""
 from datetime import datetime
 from hashlib import sha256
 import json
@@ -44,13 +44,20 @@ def manuscript(source):
     for series in re.findall(r"\((\d+(?:[-,]\d+)*)\)",text):
         for item in series.split(","):
             a,b = (int(v) for v in (item.split("-")[0],item.split("-")[-1]))
+            check(1 <= a <= b <= len(refs), "Invalid citation range")
             citations.extend(range(a,b+1))
-    check(set(citations)==set(range(1,len(refs)+1)), "Citation coverage")
+    check(list(dict.fromkeys(citations)) == list(range(1,len(refs)+1)), "Citation order or coverage")
     check(all(row.startswith(str(i)+". ") for i,row in enumerate(refs,1)), "Reference numbering")
     doi = [LINKS.findall(r) for r in refs]
     check(all(len(x)==1 and x[0].startswith("https://doi.org/") for x in doi), "DOI links")
     check(len({x[0].lower() for x in doi})==len(doi), "Repeated DOI")
     return blocks
+
+
+def verify_links(blocks, links):
+    expected = {link for row in blocks for link in LINKS.findall(row["value"])}
+    found = {link for link in links if link and link.startswith(("https://", "http://"))}
+    check(expected == found, "Exported web links differ from the source")
 
 
 def font(f, size, color, bold=False):
@@ -179,6 +186,7 @@ def make_doc(source,out,folder):
     parsed = Document(path)
     check([p.text for p in parsed.paragraphs[:len(blocks)]]==[b["value"].replace("\u207b\u2074\u2070","\u221240") for b in blocks], "Word body")
     check(len(parsed.inline_shapes)==len(MAIN), "Images")
+    verify_links(blocks, (link.url for p in parsed.paragraphs for link in p.hyperlinks))
     with ZipFile(path) as z:
         for key in MAIN:
             name = "word/media/image"+key+".png"
@@ -244,7 +252,10 @@ def review(path,blocks,out):
         index.append([1,title(k),i])
     doc.set_toc(index)
     doc.set_metadata(dict(author=AUTHOR,title=PAPER))
-    doc.save(path.parent.parent/path.name,garbage=4,deflate=True,no_new_id=True)
+    target = path.parent.parent/path.name
+    doc.save(target,garbage=4,deflate=True,no_new_id=True)
+    with pdf.open(target) as final:
+        verify_links(blocks, (link.get("uri") for p in final for link in p.get_links()))
     return dict(pages=len(doc), blocks=len(blocks), figures=placements,
                 references=sum(r["tag"]=="REF" for r in blocks),abstract=len(blocks[5]["value"].split()))
 

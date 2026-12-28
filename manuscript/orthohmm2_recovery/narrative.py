@@ -381,6 +381,25 @@ def speed(c):
     cite(83, "S1", "largest remaining median wall increase",
          max(v for (m, n, k), v in changes.items() if k == "wall_s" and (m, n) != ("Seq", 4)), style="percent")
     cite(83, "S1", "control medians only, later / earlier", min(drift), max(drift), style="ratio")
+
+    def startup(build):
+        q = one("S14f", version=build, reference="original", metric="wall_s")
+        paired = []
+        for block in "ABC":
+            a, b = (one("S14e", version=v, block=block) for v in (build,"original"))
+            paired.append(float(a["wall_s"]) / float(b["wall_s"]))
+        value = median(paired)
+        require(math.isclose(value, float(q["median"]), abs_tol=1e-12), "startup timing")
+        return value-1
+
+    cite(83, "S14f", "Seq 4 paired wall increases over control, frozen and later",
+         startup("frozen"), startup("release"), style="percent")
+    cite(83, "S14e", "Median combined wall seconds in extra stages",
+         *(median(float(r["recovery_wall_s"]) for r in c.rows("S14e",version=v))
+           for v in ("frozen","release")), style="ratio")
+    require(len(c.data["S14a"]) == 8 and all(r["match"] == "True" for r in c.data["S14a"])
+            and [(r["dataset"], r["status"]) for r in c.data["S14b"]] ==
+            [("qfo","signal 11"), ("qfo","exit 1")], "completed and failed deployment runs")
     require(len(c.data["S2a"]) == 6 and all(r["differences"] == "0" for r in c.data["S2a"]), "speed replays")
     cite(84, "S3", "OrthoFinder unique pairs", *(one("S3", proteomes=n)["distinct_pairs"] for n in (8, 12)),
          style="count")

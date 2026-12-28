@@ -564,6 +564,47 @@ def development(p):
                 near(v[t["outcome"]], t["score"])
 
 
+def deployments(p):
+    mode = {(r["dataset"],r["mode"]):r for r in p["S14a"]}
+    check(len(mode)==len(p["S14a"])==8 and
+          all(r["match"]=="True" and int(r["cpus"])==32 and int(r["files"])>0
+              and r["job"]!=r["prior_job"] for r in mode.values()),"fresh runs")
+    for dataset in ("ob", "qfo", "three", "ygob"):
+        s,h = (mode[dataset, m] for m in ("seq", "phy"))
+        check(s["proteins"]==h["proteins"] and int(h["trees"])>0
+              and (int(h["native_pairs"])>0 if dataset!="ygob" else h["native_pairs"]=="NA")
+              and (int(s["group_pairs"])>0 if dataset=="qfo" else s["group_pairs"]=="NA"), dataset)
+    evidence = [(r["dataset"],r["mode"],r["status"]) for r in p["S14b"]]
+    check(evidence==[("qfo","seq","signal 11"),("qfo","seq","exit 1")],"incomplete Seq runs")
+    check({(r["dataset"], r["mode"]) for r in p["S14c"]} ==
+          {(d,m) for d in ("ob4","ob","three","ygob") for m in ("seq","phy")},
+          "eligible downstream replays")
+    check(all(r["eligible_pair"]=="0" for r in p["S14d"]), "excluded QfO")
+    cases = {(r["block"],r["version"]):r for r in p["S14e"]}
+    check(len(cases)==9 and len({r["job"] for r in cases.values()})==9,"startup blocks")
+    for j,name in enumerate(("original","frozen","release")):
+        for i,b in enumerate("ABC"):
+            r = cases[b,name]
+            check(int(r["position"]) == (j-i)%3 + 1,"rotation")
+            for metric in ("cpu_s","wall_s"):
+                t = float(r["recovery_"+metric])
+                check((t==0)==(j==0), "recovery stage time")
+                near(t+float(r["remaining_"+metric]),r[metric])
+    for statistic in p["S14f"]:
+        k = statistic["metric"]
+        key = "task_peak_bytes" if k=="task_memory_peak_bytes" else k
+        values = []
+        for b in "ABC":
+            x,y = (float(cases[b,statistic[c]][key]) for c in ("version","reference"))
+            values.append(x/y)
+            near(x/y, statistic[b])
+        low,middle,high = sorted(values)
+        near(middle,statistic["median"])
+        near(low,statistic["minimum"])
+        near(high,statistic["maximum"])
+        near(min(high-middle,middle-low),statistic["mad"])
+
+
 def matched_graph(p):
     calibration = [r for r in p["S10c"] if r["split"] == "calibration"]
     selected = min(calibration, key=lambda r: (abs(float(r["difference"])), float(r["cutoff"])))
@@ -608,6 +649,7 @@ def matched_graph(p):
 def main(out):
     tables, total = products(out)
     official(tables)
+    deployments(tables)
     joint_changes(tables)
     yeast(tables)
     yeast_mix(tables)

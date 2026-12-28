@@ -1,3 +1,8 @@
+> **Research branch.** Start with the [OrthoHMM2 recall study](benchmark_tools/recall_campaign/README.md)
+> for results, limitations, figures and reproducibility instructions.
+> Use a separate [application checkout](https://github.com/JLSteenwyk/orthohmm/tree/perf/recall-20261225)
+> to run the software. The material below documents the earlier code in this archive.
+
 <p align="center">
   <a href="https://github.com/jlsteenwyk/orthohmm">
     <img src="https://raw.githubusercontent.com/JLSteenwyk/orthohmm/master/docs/_static/img/logo.png" alt="Logo" width="400">

@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 03:45 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 07:45 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -25,143 +25,80 @@ queue notes are in git history and the dated research log.
   200 GiB for stress work and 220 GiB for QfO ablations. Check disk before new jobs. Inspect the
   oh-r Slurm jobs and matching REC/logs; leave unrelated work alone.
 
+## Current status
+
+The scientific decision has not changed. No further tuning of R138
+on these tests. The controls, simulations and implementation builds
+remain separate. Do not equate a failed launch with different
+completed predictions. See REPORT.md and the source readers before
+updating any result.
+
+- R541/R542/R977 complete. The later f9409c9d build reproduced
+  266,009 scientific files across four datasets and two modes.
+  Preserve the failed QfO inference attempts 109282 and 110010
+  and the pre-inference checks 109030/33. R744 stock replays did
+  not qualify on QfO. R892 matched under different conditions.
+  No claim of universal stability. See REPRODUCE.md section 8 for
+  secondary copies of duplicates. Do not remove either copy.
+- R614/R615/R978 complete. Three fresh Seq blocks, separate from
+  R179. R138/control median wall 1.119, later/control 1.090 and
+  later/R138 0.974 (range 0.950 to 1.134). No general speedup claim.
+- R959 to R961, R983 to R987 complete. The broader score check
+  (508da156) applies even when the repeated hit did not win. This
+  changes failure detection, not the selected predictions. Keep
+  the earlier integration test environment failure R960a. See
+  REPRODUCE.md section 10 for MCL and FAMSA.
+- R1012 to R1016, R1026 to R1028: exact yeast overlap did not
+  account for the transfer precision loss. Treat R108 as
+  development; never pool with the independent R138 tests. The four
+  source snapshots (R1021) rebuilt the CPU installation files;
+  R1023 to R1025 recovered 118 input FASTAs using archived files.
+  Retain the historical Three Kingdoms Xeno.fa.gz.
+- The report, overview, REPRODUCE.md and AUDIT.md link the
+  evidence. Use R493 for the primary comparison, R679 for the
+  restricted optimistic calculation, R906 to R908 for the
+  precision trade-off and R1002 for the rejected propagation test.
+  R1018 to R1020 trace Phy pair origins. No new default.
+  R1029/R1030 were a rehearsal on 17 plates. Preserve the private
+  manuscript and its proofs outside git. No live edit yet.
+
 ## Open work
 
-1. Release R540 (f9409c9d, release01). R542 OB and QfO passed
-   both modes. Preserve two excluded R541C Seq launches 109282,
-   110010. Third 110603 and D 109283 verified (109284).
-   Three Kingdoms and YGOB 109285..290 (E exit 0, F active) with R614
-   109302..310 after 109290 and R615 109311. Check single datasets
-   with deployment_report.one("R542",check="three") etc. Run
-   deployment_report.one("R542") without check once all four
-   complete and one("R615") after 109311, not other_reports.
-   Then release_products.run() R977, startup_cost.run() R978 per
-   FINAL_COHORTS.md. Preserve separate comparison windows.
-2. R944..947, R956..958 and R983..987 complete. R986 111531
-   matched all blocks. Use stable integer sort and sparse offset
-   (application 508da156). No inference change. f5425f28,
-   45da20b4 and 508da156 pushed. CI 52218389283 queued.
-   Retain R836 and failed attempts; no attribution of a cause.
-3. Validation build integrity01, stamp in private integrity01.json
-   SHA256 39a59dead3269485a2d0a0521625dd70606b91797e1dc82009a5c35e638a10d6.
-   R959 JIT and fallback and Sphinx -W passed. R960 111545,
-   111557, 111547 verified. R960a 111546 wrong tools preserved.
-   R961 guard01 app 508da156 research c60e186e. R962 111593
-   after R615 109311. R962a 111566 cancelled pre-launch due to
-   extra GNU time process. Call direct_receipts.export_guard(), run R998
-   guard_receipts.run(). Compact verification only.
-4. R979 1855 research tests on dbd2b19b, inventory confirmed.
-   Rerun after research edits. Then R981..2 LATE_HISTORY.md.
-   Before inventory, both application and research histories must
-   be available in this checkout. R981 experiment_history.py
-   R981-all RESEARCH_SHA APPLICATION_SHA; R982 late_receipts.py
-   R982-all LAST_ID_AT_SNAPSHOT (~1 CPU 8 GiB each). Collect
-   registry/scripts/assets and history/drivers respectively.
-5. After all other Slurm entries are collected, close_attempts.run(
-   "R917", LAST_JOB_ID) and allocation_summary.run() (R918).
-   Join snapshots R647 and R655 by job, do not sum them. Then
-   late_receipts.reconcile(). Resolve outstanding decisions in
-   EXPERIMENTS.tsv. BEST_CONFIG.json is an input to R704/R780/R895,
-   now complete; preserve the prior file hash and revision when
-   recording the final deployment status. Do not change the settings.
-6. Update the report, replay scripts, portable archive and isolated
-   reader. R976 tested an earlier packet at 5b22acd3. R911,
-   R912, R916, R947, R951, R954, R955, R958, R967, R972 read back
-   in the later source. Verification against 22 tables passed.
-   Include the deployment, cost and final job accounting separately.
-7. Manuscript/figures after checks only. Iris, Arial and scientific
-   writing guidance. Scripts in manuscript/orthohmm2_recovery;
-   retain original S4 snapshot. Preserve user edits and comments,
-   5 native tables, title, single author and no first person.
-   Check source quantities, captions and all exports. Refresh live
-   manuscript and comment state before writing; no live edits yet.
+1. Run R962 (111593 after R615; 111566 withdrawn pre-launch).
+   Check both product hashes against the reference using
+   direct_receipts.export_guard(), then guard_receipts.run()
+   for R998. The guard01 freeze (508da156, research c60e186e)
+   is not the build in the primary inference panel. Its compact
+   test cannot establish QfO repeatability.
+2. Sequential R1009 direct comparison (111610..111625, after
+   111593), R1010 verification 111628. The design in DIRECT_WINDOW.md
+   is fixed. Keep all observations; no cross-study ratios. Export
+   with direct_review.export(), then direct_contrasts.run()
+   (R1011). Write the efficiency section and include the raw
+   records and independent reader in the arithmetic check.
+3. Supplementary Table S15 and Figure S13 depend on those results.
+   Update the plot list and count in publication_replay and its test,
+   rerun checks, Iris, readback, proofs and package. After the final
+   18 plates, repeat the clean rebuild as R1031. R1017 remains
+   reserved for campaign_tests.py on frozen01 after all edits.
+   R979 passed 1855 tests on the earlier dbd2b19b.
+4. Complete the source inventory (LATE_HISTORY.md). R981 uses
+   explicit research and application SHAs, R982 the last Slurm
+   ID before those two inventory jobs. Export registry, scripts,
+   assets, history and drivers. Both histories must be available.
+   Then close_attempts.run("R917", LAST_JOB_ID) including those
+   two jobs, allocation_summary.run() and late_receipts.reconcile().
+   Join R647 and R655 by job instead of summing. Keep failures.
+5. Check all references in EXPERIMENTS.tsv. Preserve the hash
+   of BEST_CONFIG.json at 793da00f before updating the deployment
+   status. Do not change selection or reserve inputs. Rebuild and
+   check the final portable archive without external files.
+   Verify all pushes and GitHub Actions for both branches.
+6. After independent results and checks, finish the manuscript,
+   keeping the existing Google document, comments, author, style,
+   five native tables and existing user edits. Re-read the current
+   revision before writing. Use Iris, Arial and the scientific
+   writing guides. Only study-specific sources belong in this
+   branch. Do not publish or archive private review material.
 
-## Closed since the R894 snapshot
-
-R742/743 and R744 stock comparison: four paired inputs, no QfO
-confirmation. R836 conflict retained. Separate controlled R892
-matched R139/R144 in downstream execution only. See REPRODUCE.md
-on archival export of moved duplicate checkpoints. No substitutions.
-
-R780..784, R888, R895..898 and R968..972 complete. All 1600 initial
-CLI checks, 1280 tie interventions, 12 targeted row switches. No
-claim of name invariance. R963..967 did not qualify. R909..916,
-R919..955 scientific diagnostics complete; committed readers,
-timings, counts and limitations, no promotion. The official QfO
-recheck agreed on 27 values (R805). No new reserved cases used.
-See RESEARCH_LOG.md and REJECTED_EXPERIMENTS.md. R988..990 verified.
-R991..993 complete. R993 matched marginal counts and identified
-losses after donor offers. R138 still fixed. R994..997 verified;
-tiered failed VGNC and TreeFam-A precision. Keep R541, R614, R962
-and CI monitoring active.
-R999..1002 verified; rejected. Next free R1003. Keep raw logs and scripts with the registered IDs.
-R1003..1005 verified. Preserve the distinction between aggregate
-improvement and precision on each endpoint. Next R1006.
-R1006..1007 checked against all three frozen CPU installations.
-Supplementary Methods and their links verified. Next free R1008.
-R1008 direct comparison locked. After 111593 use R1009, R1010,
-R1011 (DIRECT_WINDOW.md). New timing study, keep separate from
-all earlier numbers. Next available R1012.
-
-R1009 A1..D4 queued 111610..111625 dependent on 111593.
-R1010 direct_review.py after D4, export via direct_review.export().
-R1009_records has direct monitor receipts (no GNU time).
-Do not change the locked launch files while the series is active.
-
-111628 R1010 after 111625. Collect only when the four complete
-blocks and readback are done. For the ledger R917 has direct
-receipt support. Verify no outstanding jobs before final export.
-R1012 frozen, R1013..R1016 reserved for the yeast overlap check.
-Do not tune or rerun predictions. New ledger entry after R1016 is R1017.
-
-After 111640, 111647, 111648 finish collect R1013 exact/changes,
-R1014 checks/classes, R1015 profiles/units/scores/changes (ygob);
-only then run yeast_summary.py R1016-ygob (1 CPU 16 GiB, hour).
-Collect effects and replay the four comparisons per stratum.
-R1017 final test still reserved.
-R1018 frozen. R1019 readback and R1020 summary after registration.
-R1017 still reserved for final tests. Next unassigned R1021.
-
-R1019/R1020 completed. R1018 and the method map included in
-the arithmetic archive. S9h/i in the private draft, 23 verified
-report tables. R1013 analysis running. R1017 reserved. Next
-unused R1021. Do not modify frozen code or timing inputs.
-R1021 source kit validated (111678). No published deposit or DOI.
-R1017 still reserved. Next unused R1022. See REPRODUCE.md section 15.
-R1022..25 done. R1023 111684 regenerated and verified all inputs.
-Keep historical Xeno.fa.gz. See INPUT_REPLAY.md. Next free R1026.
-R1017 still reserved for final research tests.
-
-R542 Three verified (109287). G 109288 done; H 109289 active.
-Yeast overlap R1013..16 and S5d-i complete. See YEAST_MIX.md for
-R1026 post hoc plan triggered by pooled precision loss exceeding
-either stratum loss. Next R1027 raw count, R1028 compact replay.
-R1017 still reserved. See REPRODUCE.md section 8 for R661/819/812
-copies and verified working links. Do not remove either copy.
-
-R1027..1028 complete. Independent composition readback and cross
-tables verified. No new mask for selection. R1017 remains reserved.
-Next unassigned R1029; no new modeling from the exposed tests.
-R541H 109289 active; G 109288 successful. Follow prior R542/R615
-instructions. Next report updates: R542/R977, R615/R978, R962/R998
-and R1009..11. Recheck late registry after the results commits.
-
-R1029/30: preflight evidence export for the current 17 plates. R1031
-reserved for final clean render with S13. Keep the author review
-files private. Allow 1 CPU, 8 GiB and less than 0.2 GiB temporary space.
-Use collect('R1030',['all'],['products']) only after verification.
-
-R1029 and R1030 verified. See section 7 of REPRODUCE.md. After adding
-the timing results and Figure S13, add direct_panel to the plot paths
-and RENDER list; update products and count test. Lock R1031 against
-the actual published plates, not the provisional hashes in R1030.
-Follow with R1017 final validation. Keep all these results separate
-from biological checks.
-
-R541/R542/R977 done for all four panels. Keep 109282/110010 and
-pre-inference launch failures 109030/109033. No substitution for
-R138. See REPORT.md. R614 started with 109302, R615 109311 follows
-the nine launches. Then R962, R1009, R1010 and final checks as above.
-REPRODUCE section 17 covers R542 and R615. For the next report use
-deployment_report.one("R615"), startup_cost.run(), then portable
-readback of R978. No changes to the original implementation outputs.
+Next free identifier R1032. R1017 and R1031 are reserved.

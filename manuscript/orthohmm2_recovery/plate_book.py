@@ -38,6 +38,7 @@ SUMMARIES = [
     "Taxon sampling and refinement",
     "Repeatability and input representation",
     "Precision constraints across development screens",
+    "Deployment, incomplete runs and startup costs",
 ]
 
 

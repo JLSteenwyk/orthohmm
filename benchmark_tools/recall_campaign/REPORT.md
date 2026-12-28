@@ -1544,6 +1544,50 @@ comparisons ([R713](R713_drift.tsv)). Do not divide an earlier
 OrthoFinder time by a later R138 time, normalize away host activity,
 or claim that Phy is generally faster from these data.
 
+### Did the small Seq overhead recur?
+
+A separate check rotated three builds through each of three
+sequential blocks on the same four proteomes (73,266 genes).
+All nine runs reproduced their respective R179 scientific outputs.
+Original: canonical control without recovery (`e5c44d89`).
+Frozen: R138 with recovery (`967f2b39`). Release: the later
+development build with recovery (`f9409c9d`). Each run used
+a new process and output directory. This measures end-to-end
+cost including startup, not time spent compiling.
+
+<!-- startup -->
+| Resource | Build | Reference | Build median | Reference median | Paired ratio [range] | Ratio MAD |
+| --- | --- | --- | --- | --- | --- | --- |
+| Wall (s) | frozen | original | 163.05 | 145.75 | 1.119 [0.901, 1.124] | 0.005 |
+| Wall (s) | release | original | 158.85 | 145.75 | 1.090 [0.855, 1.274] | 0.184 |
+| Wall (s) | release | frozen | 158.85 | 163.05 | 0.974 [0.950, 1.134] | 0.024 |
+| CPU (s) | frozen | original | 919.64 | 881.54 | 1.046 [1.043, 1.050] | 0.003 |
+| CPU (s) | release | original | 923.28 | 881.54 | 1.058 [1.006, 1.092] | 0.034 |
+| CPU (s) | release | frozen | 923.28 | 919.64 | 1.014 [0.962, 1.039] | 0.025 |
+| Peak (GiB) | frozen | original | 1.49 | 1.42 | 1.053 [1.020, 1.065] | 0.013 |
+| Peak (GiB) | release | original | 1.50 | 1.42 | 1.030 [1.008, 1.070] | 0.021 |
+| Peak (GiB) | release | frozen | 1.50 | 1.49 | 1.010 [0.947, 1.016] | 0.007 |
+<!-- /startup -->
+
+The median paired increase over the control exceeded 10% again
+for R138 (11.9%). With the later build it was 9.0%, but the range
+included both a decrease of 14.5% and an increase of 27.4%. Relative
+to R138 the later build used 42.1% less elapsed time for the search
+for missing species (median ratio 0.579, range 0.474 to 0.650).
+Together the two added stages took 8.90 s rather than 15.92 s
+(medians). The paired ratio for the entire command was 0.974.
+The later build took longer in block C despite the reduction in
+search time. Mean host activity outside each task ranged from
+182.3 to 186.3 busy logical CPUs out of 192. These data neither
+isolate a single code change nor establish a consistent total
+speedup.
+
+See the [plan](R614_plan.tsv), [measurements](R615_records.tsv),
+[time in the two added stages](R978_blocks.tsv) and
+[independent ratio checks](R978_ratios.tsv). The median absolute
+deviation (MAD) is unscaled. Memory is for the full task. No
+OrthoFinder comparison uses these observations.
+
 ## Limits and alternatives
 
 [R645](R645_counts.tsv) covers 11,940 method-arm entries in 147

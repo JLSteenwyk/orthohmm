@@ -18,7 +18,8 @@ example. It excludes the private manuscript, raw datasets and fonts.
 
 Look in `benchmark_tools/recall_campaign/`:
 
-- **Where to start?** Read REPORT.md for the results and limitations.
+- **Where to start?** Read the short study overview in README.md,
+  then REPORT.md for the results and limitations.
   The audit regenerates its summary tables in memory and checks
   the rendered cells. REPRODUCE.md covers full-scale analyses; its
   references to the research branch extend beyond this packet.
@@ -45,6 +46,11 @@ Look in `benchmark_tools/recall_campaign/`:
   the eight completed comparisons and the study schedule against R222
   and R696. It checks the compact receipts, not the raw scientific files.
   Include the two QfO Seq failures (R708, R767) when interpreting success.
+- **Did startup costs persist?** R978 checks the nine fresh CLI
+  observations on four proteomes, including their order and scientific
+  outputs against R179. It recomputes all 17 sets of paired ratios,
+  including the two recovery stages, from the R615 records. No
+  OrthoFinder measurement enters this comparison.
 - **What changed?** R649 links overlapping evidence to prediction
   stages; R531 examines all 16 module combinations per mode. R678
   and R679 check conditional upper bounds, not new predictions.

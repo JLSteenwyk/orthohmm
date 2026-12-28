@@ -163,7 +163,7 @@ def tables():
 
     add("S1", "Matched resource measurements",
         "Earlier: four configurations. Later: two modes with recovery off or on. Compare only within block "
-        "and window. Times in seconds; task peak is the memory measure in Figure S7. Load is measured in cores.",
+        "and window. Times in seconds; task peak is the memory measure in Figure S7. Other busy cores: mean busy logical CPUs outside the task, out of 192.",
         "R178b_controls Table_S1 R179_records", 72, timings())
     add("S2a", "Earlier computational optimization",
         "Original versus accelerated OrthoHMM2 before family recovery. Differences count unequal scientific files. "
@@ -520,6 +520,41 @@ def tables():
         "Settings on the development frontiers in S13b. These are not independent validation results. "
         "Screen and rule identify the original research record. Rank replaces one mode in the ten-method panel.",
         "R907_leaders", 186)
+    add("S14a", "Fresh recovery runs with a later build",
+        "f9409c9d vs 967f2b39 at fixed inputs. Each row compares all scientific files, not timings. "
+        "File counts include intermediate products. Native pairs: Phy calls. Group pairs: Seq closure. NA: not tabulated. "
+        "See S14b for failed runs.",
+        "R977_products", 8, keys=3)
+    failure = []
+    for source in ("R708_checks", "R767_checks"):
+        r, = read(source)
+        status = "signal " + r["signal"] if "signal" in r else "exit " + r["status"]
+        failure.append(dict(dataset=r["dataset"], mode="seq", job=r["failed_job"], status=status,
+                            error=r.get("error", "unresolved"),
+                            **select(r, "genes hits edges groups wall_s cpu_s peak_rss_bytes oom_kills affinity_violations")))
+    add("S14b", "Incomplete inference runs from the same series",
+        "Both attempts stopped before final output. Counts describe the earlier search and graph, "
+        "not final predictions. Resource use is incomplete and not a timing comparison.",
+        "R708_checks R767_checks", 2, failure, keys=3)
+    add("S14c", "Replaying only the downstream steps",
+        "Separate from S14a. Reused primary hits and, for Phy, raw gene trees. These counts distinguish "
+        "reused from newly generated files. Each eligible dataset has both modes. ob4: four proteomes.",
+        "R744_inventory", 8, fields="dataset mode job source series source_job genes orthogroups singletons "
+        "files archived_fasta_msa local_files reused_raw_trees new_rooted_and_reconciled")
+    add("S14d", "Excluded QfO downstream replays",
+        "No QfO run qualified for the paired comparison in S14c. Even exact Seq files do not guarantee "
+        "matching intermediate counts or a completed Phy run. NA: no comparison recorded.",
+        "R744_exclusions", 3)
+    add("S14e", "Startup check on four proteomes",
+        "Independent Seq blocks. Original: e5c44d89 without recovery. Frozen: 967f2b39 with recovery. "
+        "Release: f9409c9d with recovery. Recovery columns sum search for missing taxa and family recovery. "
+        "Remaining is a difference, not compilation time. Other busy cores count logical CPUs.",
+        "R978_blocks", 9)
+    add("S14f", "Within-block ratios for the startup check",
+        "Version divided by reference in S14e. A, B, C: paired observations. MAD: median absolute deviation. "
+        "Peak memory is for the full task. Do not pool with S1 or compare to OrthoFinder here.",
+        "R978_ratios", 9, [r for r in read("R978_ratios") if r["metric"] in
+                           {"wall_s", "cpu_s", "task_memory_peak_bytes"}], keys=3)
     require(len(set(p.number for p in panels)) == len(panels), "duplicate worksheet")
     return panels
 

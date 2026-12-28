@@ -14659,3 +14659,46 @@ https://ftp.ebi.ac.uk/pub/databases/reference_proteomes/previous_releases/qfo_re
 for UP000186698. Its canonical protein count (36,352) and previous
 count (36,391) differ from 36,461. This does not identify the
 original release. No replacement made.
+
+## R614, R615 and R978. Does the four-proteome cost recur?
+
+2026-12-28 07:48 UTC. The nine allocations 109302 to 109310
+completed in order with fresh outputs and all matched the R179
+products by arm. 109311 read back nine measurements and 75 stage
+records. Exported via deployment_report.one("R615"). For R978 ran
+startup_cost.run() under /usr/bin/time -v, rechecked with
+portable_audit.replay (startup_cost, R978_blocks, R978_ratios).
+No correction for shared host activity (182.3 to 186.3 other busy
+logical CPUs out of 192). R978 is not part of R179 or R1009.
+
+Wall times relative to control: R138 median paired ratio 1.119
+and f9409c9d 1.090. Relative to R138, f9409c9d used 0.579 times as
+long in missing_taxon_search but 0.974 end to end (range 0.950
+to 1.134). CPU and peak task memory were higher in two of three
+blocks in the comparison of recovery builds. Do not infer a
+reliable reduction in overall cost. R138 remains the reference
+for the biological results. R962 started after R615.
+
+The study overview reproduces all five recall contrasts; evidence
+links and report cards checked. The new table S14 retains both
+incomplete QfO runs. tables.py and verify_tables.py: 83 sheets
+of measurements, 5,836 rows, 83,663 cells. The six new sheets
+rejected 11 deliberate changes to status, coverage, membership
+and timing. Checked all 83 guides in a headless LibreOffice proof
+(titles, interpretation notes and sources). The private review
+text passed the numeric readback on 239 entries; no change to
+the online document. Verified title and identifier correspondence
+for 45 bibliographic records; additional checks cover first-citation
+order and DOCX/PDF link targets. Public scripts do not require
+the private manuscript to assemble the scientific figures.
+
+Focused tests: test_audit_bundle.py,
+test_report_cards.py,
+test_publication_replay.py,
+test_deployment_report.py,
+test_release_products.py,
+test_portable_audit.py,
+test_release_check.py, 62 passed on frozen01.
+The three figure and editorial modules passed 17 tests in the
+plotting environment. Publication rerender and full research
+test inventory still due. No changes to the application.

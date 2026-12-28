@@ -168,7 +168,7 @@ quantities distinct even if scores agree exactly.
 S6f reports hypothetical replacements, not observed errors. The
 workbook reader checks both directions against S6a. Recover the
 counts from R974 and its independent rational check R975.
-S5d-h complement S5a and S5c with counts of exact matches, the effect
+S5d-i complement S5a and S5c with counts of exact matches, the effect
 of correcting the QfO input to the yeast similarity screen, and fixed
 predictions rescored against reference subsets. The workbook reader
 checks the scored genes, omitted pillars and complete pair tables,
@@ -176,6 +176,11 @@ including half allocations across similarity strata. R1016 replays the
 paired uncertainty calculations from compact per-pillar records.
 S5j-m keep the whole-pair counts (R1027) separate from their half
 allocations and the descriptive precision identity (R1028).
+S14a-d separate the completed fresh runs, failed QfO attempts and
+replays that reuse primary hits or raw gene trees. S14e-f cover only
+the four-proteome Seq startup check (R614/R615). Recompute the
+paired ratios from the blocks, not from the marginal medians. These
+observations do not contribute another replicate to S1.
 The one metadata correction identifies YGOB Phy as group membership
 rather than native pairs. No plotted score or uncertainty limit changed.
 
@@ -217,7 +222,7 @@ Keep this private source and the working documents out of git. These
 checks used python-docx 1.2.0, LibreOffice and PyMuPDF as above.
 
 ```sh
-python -B -m pytest -p no:cacheprovider -q test_narrative.py
+python -B -m pytest -p no:cacheprovider -q test_narrative.py test_review_document.py
 python -B narrative.py "$OUT"
 python -B review_plates.py "$OUT"
 python -B review_document.py "$OUT"
@@ -232,8 +237,10 @@ parameter (OrthoFinder 3.1.5), not a measured quantity.
 `review_plates.py` prepares reduced 300 dpi copies for online review;
 retain the original vector PDFs for publication. `review_document.py`
 does not update the online document. It prepares a local Word proof,
-verifies the source text and image order, and substitutes the
-original vector figures into the PDF proof.
+checks citation order, verifies the source text and image order,
+and substitutes the original vector figures into the PDF proof.
+The Word and PDF link destinations must match the source. This checks
+the export, not whether each paper supports the cited claim.
 
 ## Publication package
 

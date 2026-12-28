@@ -10,6 +10,19 @@ def test_report_and_clean_installation_checks():
     portable_audit.simulations()
 
 
+def test_recall_overview():
+    doc = (HERE/"README.md").read_text()
+    rows = report_cards.keyed(report_cards.records("BENCHMARK_SUMMARY"),
+                             "experiment","mode","benchmark")
+    for endpoint in report_cards.ENDPOINTS:
+        cells = [endpoint]
+        for method in ("OrthoHMM2-Seq", "OrthoHMM2-Phy"):
+            cells.append(" to ".join(report_cards.pct(rows[tag, method, endpoint]["recall"])
+                                     for tag in ("R002", "R138")))
+        cells.append(report_cards.pct(rows["R138", "OrthoFinder-Phy", endpoint]["recall"]))
+        assert doc.count("| "+" | ".join(cells)+" |") == 1
+
+
 @pytest.mark.parametrize("change", ["delete", "duplicate", "close", "edit"])
 def test_fails_closed_on_changed_report(change):
     doc = (HERE / "REPORT.md").read_text()
@@ -62,3 +75,18 @@ def test_contradictory_deployment(monkeypatch, column, value):
     monkeypatch.setattr(report_cards, "records", lambda name: data)
     with pytest.raises(ValueError, match="Inconsistent verification"):
         report_cards.deployed()
+
+@pytest.mark.parametrize("field", ["A","B","C","median","mad","minimum","maximum"])
+def test_reject_changed_startup(monkeypatch, field):
+    raw = report_cards.records
+
+    def changed(k, **opts):
+        values = list(raw(k, **opts))
+        if k=="R978_ratios":
+            item = next(r for r in values if r["metric"]=="task_memory_peak_bytes")
+            item[field] = str(float(item[field]) + 0.001)
+        return values
+
+    monkeypatch.setattr(report_cards, "records", changed)
+    with pytest.raises(ValueError, match="startup"):
+        report_cards.startup()

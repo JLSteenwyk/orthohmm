@@ -362,6 +362,32 @@ def deployed():
     return md(["Input","Proteins","Prior Seq CPUs","Prior Phy CPUs","Seq files","Phy files","Gene trees"],rows)
 
 
+def startup():
+    blocks = keyed(records("R978_blocks"), "block", "version")
+    ratios = keyed(records("R978_ratios"), "version", "reference", "metric")
+    rows = []
+    if len(blocks) != 9 or len({r["job"] for r in blocks.values()}) != 9:
+        raise ValueError("Unmatched startup runs")
+    for metric, key, label, unit in (("wall_s","wall_s","Wall (s)",1),
+                                     ("cpu_s","cpu_s","CPU (s)",1),
+                                     ("task_memory_peak_bytes","task_peak_bytes","Peak (GiB)",2**30)):
+        for version, ref in (("frozen","original"), ("release","original"), ("release","frozen")):
+            r = ratios[version, ref, metric]
+            x, y = [], []
+            for b in "ABC":
+                x.append(float(blocks[b,version][key])/unit)
+                y.append(float(blocks[b,ref][key])/unit)
+                check(x[-1]/y[-1], r[b], "startup ratio")
+            low,mid,high = sorted(float(r[b]) for b in "ABC")
+            mad = min(mid-low,high-mid)
+            for k,v in zip(("minimum","median","maximum","mad"), (low,mid,high,mad), strict=True):
+                check(v,r[k],"startup "+k)
+            rows.append([label,version,ref,f"{sorted(x)[1]:.2f}", f"{sorted(y)[1]:.2f}",
+                         f"{mid:.3f} [{low:.3f}, {high:.3f}]",f"{mad:.3f}"])
+    return md(["Resource","Build","Reference","Build median","Reference median","Paired ratio [range]",
+               "Ratio MAD"],rows)
+
+
 def tie_choices():
     by = keyed(records("R898_effects"), "phase", "kind", "mode", "arm", "switch")
     rows = []
@@ -434,7 +460,8 @@ def guide_swap():
     return md(["Medium split","Endpoint","Families","Guide","Combined"],result)
 
 
-CARDS = dict(deployed=deployed,
+CARDS = dict(startup=startup,
+             deployed=deployed,
              composition=composition,
              funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,
              guide_swap=guide_swap,tie_choices=tie_choices,error_margins=error_margins,

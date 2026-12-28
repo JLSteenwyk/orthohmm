@@ -54,7 +54,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     input_replay input_summary
     yeast_summary
     yeast_composition
-    release_products""".split()
+    release_products
+    startup_cost""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -190,7 +191,9 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R1013_jobs R1013_exact R1013_changes R1014_jobs R1014_checks R1014_classes R1015_jobs
     R1015_profiles R1015_units R1015_scores R1015_changes R1016_jobs R1016_effects
     R1027_jobs R1027_pairs R1028_jobs R1028_burden R1028_strata R1028_precision
-    R540_plan R542_jobs R542_records R542_stages R977_jobs R977_products""".split()
+    R540_plan R542_jobs R542_records R542_stages R977_jobs R977_products
+    R614_plan R615_jobs R615_records R615_stages R615_pairs R615_summary R978_jobs R978_blocks
+    R978_ratios""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     prepare_ygob_validation.py audit_ygob_overlap.py orthobench_stage_diagnostics.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
@@ -231,13 +234,14 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "R961_frozen.json",
         "INPUT_REPLAY.md",
         "YEAST_MIX.md",
-        "FINAL_COHORTS.md"]
+        "FINAL_COHORTS.md",
+        "README.md"]
 
 PLOTS = Path("manuscript/orthohmm2_recovery")
 PLOT_MODULES = """aggregate conditions evidence expansion families frontiers legend losses
     narrative overview plate_book plates price_panel publication_package review_document
     review_plates scaling search_panel simulation_panel supplement_methods tables taxon_panel
-    test_narrative test_publication_package transfer verify_book verify_supplement verify_tables
+    test_narrative test_publication_package test_review_document transfer verify_book verify_supplement verify_tables
     workflow""".split()
 PRIOR = Path("manuscript/orthohmm2_nar_20261220")
 STYLE = Path("manuscript/hmm_frontier_20261201_supplemental_timing/figure_style_review_20261201")
