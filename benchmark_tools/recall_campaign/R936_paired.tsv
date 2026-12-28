@@ -1,0 +1,46 @@
+rule	endpoint	metric	n	mean	low	high	replicates	seed
+exchange	OrthoBench	precision	70	0.0	0.0	0.0	20000	61933
+exchange	OrthoBench	recall	70	0.0	0.0	0.0	20000	61933
+exchange	OrthoBench	f1	70	0.0	0.0	0.0	20000	61933
+split	OrthoBench	precision	70	0.00015624749626075296	0.0	0.000517362020487838	20000	61933
+split	OrthoBench	recall	70	-0.0001021363520301577	-0.00030132470068563457	0.0	20000	61933
+split	OrthoBench	f1	70	1.5761174038120274e-06	-2.7385432583032498e-05	1.1357289979549416e-05	20000	61933
+both	OrthoBench	precision	70	0.00015624749626075296	0.0	0.000517362020487838	20000	61933
+both	OrthoBench	recall	70	-0.0001021363520301577	-0.00030132470068563457	0.0	20000	61933
+both	OrthoBench	f1	70	1.5761174038120274e-06	-2.7385432583032498e-05	1.1357289979549416e-05	20000	61933
+one	OrthoBench	precision	70	0.0	0.0	0.0	20000	61933
+one	OrthoBench	recall	70	0.0	0.0	0.0	20000	61933
+one	OrthoBench	f1	70	0.0	0.0	0.0	20000	61933
+connected	OrthoBench	precision	70	0.0	0.0	0.0	20000	61933
+connected	OrthoBench	recall	70	0.0	0.0	0.0	20000	61933
+connected	OrthoBench	f1	70	0.0	0.0	0.0	20000	61933
+exchange	SwissTrees	precision	18	0.0	0.0	0.0	20000	61934
+exchange	SwissTrees	recall	18	0.0	0.0	0.0	20000	61934
+exchange	SwissTrees	f1	18	0.0	0.0	0.0	20000	61934
+split	SwissTrees	precision	18	0.0	0.0	0.0	20000	61934
+split	SwissTrees	recall	18	0.0	0.0	0.0	20000	61934
+split	SwissTrees	f1	18	0.0	0.0	0.0	20000	61934
+both	SwissTrees	precision	18	0.0	0.0	0.0	20000	61934
+both	SwissTrees	recall	18	0.0	0.0	0.0	20000	61934
+both	SwissTrees	f1	18	0.0	0.0	0.0	20000	61934
+one	SwissTrees	precision	18	0.0	0.0	0.0	20000	61934
+one	SwissTrees	recall	18	0.0	0.0	0.0	20000	61934
+one	SwissTrees	f1	18	0.0	0.0	0.0	20000	61934
+connected	SwissTrees	precision	18	0.0	0.0	0.0	20000	61934
+connected	SwissTrees	recall	18	0.0	0.0	0.0	20000	61934
+connected	SwissTrees	f1	18	0.0	0.0	0.0	20000	61934
+exchange	Three Kingdoms	precision	255	0.0	0.0	0.0	20000	61935
+exchange	Three Kingdoms	recall	255	0.0	0.0	0.0	20000	61935
+exchange	Three Kingdoms	f1	255	0.0	0.0	0.0	20000	61935
+split	Three Kingdoms	precision	255	0.0	0.0	0.0	20000	61935
+split	Three Kingdoms	recall	255	0.0	0.0	0.0	20000	61935
+split	Three Kingdoms	f1	255	0.0	0.0	0.0	20000	61935
+both	Three Kingdoms	precision	255	0.0	0.0	0.0	20000	61935
+both	Three Kingdoms	recall	255	0.0	0.0	0.0	20000	61935
+both	Three Kingdoms	f1	255	0.0	0.0	0.0	20000	61935
+one	Three Kingdoms	precision	255	0.0	0.0	0.0	20000	61935
+one	Three Kingdoms	recall	255	0.0	0.0	0.0	20000	61935
+one	Three Kingdoms	f1	255	0.0	0.0	0.0	20000	61935
+connected	Three Kingdoms	precision	255	0.0	0.0	0.0	20000	61935
+connected	Three Kingdoms	recall	255	0.0	0.0	0.0	20000	61935
+connected	Three Kingdoms	f1	255	0.0	0.0	0.0	20000	61935

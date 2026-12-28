@@ -645,3 +645,12 @@ scored Three Kingdoms pairs were correct. Mean F1 rose 0.099 pp.
 Reject on precision and effect size. None of the five prespecified
 controls passed all point requirements. See R931_checks,
 R932_effects, R932_paired and R932_panel.
+
+### R933..936: exchanging two copies
+
+R935 111440..2 and R936. Primary exchange +2 TP, -2 FP on
+VGNC, unchanged on four endpoints, +0.00131 pp mean Seq F1.
+All five measured changes <0.01 pp (need 0.2). The split and
+combined variants also lose 12 OrthoBench positives despite
+removing 22 errors. Neither optimistic bound is a method.
+Reject. No transfer testing, no selection among controls.

@@ -82,11 +82,9 @@ queue notes are in git history and the dated research log.
 
 12. R925..932 completed and in the reader. Negative results in
     REJECTED_EXPERIMENTS and REPORT. No retuning.
-13. R933..936 COPY_PHASE.md. R934 111393..5 completed. R935
-    111440..2 (ob, three, qfo) in
-    frozen01 (1p, 16 GiB, 2 h). Collect coverage, scores and units,
-    then R936 phase_effects.run. Do not change path_quartets,
-    path_trial or phase_graph or phase_tracks before checks.
+13. R933..936 COPY_PHASE.md. R934 111393..5 and R935
+    111440..2 complete. R936 rejected and in portable reader.
+    Leave path_quartets, path_trial and phase_graph unchanged.
 
 R815-qfo fresh destination on second NVMe (local link in REC/results).
 Preserve both directories, archive actual contents, not just link.
@@ -106,7 +104,7 @@ distinction.
 R944..947 HIT_AGREEMENT.md nonleader numerical check. Use release01
 on R769b, never modify that copy or the benchmark prompts. This
 checks repeat agreement, not a remedy for numerical instability.
-R945 111439 pending. Gather census; then R946-all (release01 +
+R945 111439 completed and collected. R946-all 111473 (release01 +
 separate modules; new hashes). Do not change application files
 until R946 completes. Retain both original application freezes.
 R948..951 DUAL_WITNESSES.md. Registered before R938 scores.

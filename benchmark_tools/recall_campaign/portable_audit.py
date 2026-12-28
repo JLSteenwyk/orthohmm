@@ -82,6 +82,7 @@ import omission_check
 import guide_summary
 import path_effects
 import tie_effects
+import phase_effects
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -507,6 +508,7 @@ def run():
         (guide_summary,("R928_panel","R928_stress","R928_effects","R928_work",)),
         (path_effects,("R932_panel","R932_effects","R932_paired",)),
         (tie_effects,("R898_details","R898_effects",)),
+        (phase_effects,("R936_panel","R936_effects","R936_paired",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

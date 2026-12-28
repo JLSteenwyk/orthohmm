@@ -13912,3 +13912,19 @@ Hashes and byte comparisons passed. R892 receipt and both modes
 read back; archive paths and sizes in REPRODUCE. No unique data
 were discarded or moved. Local remaining space 228.5 GiB.
 R541D still inferring trees. No changes to shared host jobs.
+
+### 00:53 UTC. Two-copy exchange and directed hit census
+
+R935 111440..2, R936 reject. All paired results reproduced
+from exported tables, 34 phase and repeat tests passed. No
+precision concession. The only scored changes of the primary
+exchange are two gained VGNC positives and two removed errors.
+Even the best descriptive control gained <0.01 pp mean Seq F1.
+Coverage is limited: 52 of the QfO cross-species calls were new,
+90 were removed; only four VGNC decisions changed.
+
+R945 111439 complete. Exactly 26,000 of 99,044 repeated hits
+were not the first current winner. This is not a discrepancy
+rate. The separate failed replay changed one winner and five
+new significant scores. R946 111473 queued (release01 control
+plus new modules), no changes to either source while pending.

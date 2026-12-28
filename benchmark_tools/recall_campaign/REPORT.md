@@ -979,6 +979,22 @@ direct matches. Thus dropping the indirect calls alone would not
 protect precision. Neither intervention met the acceptance rules.
 See [R931](R931_checks.tsv) and [R932](R932_effects.tsv).
 
+### Could the sequence method exchange misplaced copies?
+
+Swapping genes between groups can separate paralogs without joining
+the entire groups. Using only reciprocal HMM matches to assign two
+copies to separate [tracks](COPY_PHASE.md) changed 142 cross-species
+predictions on QfO. In the scored subset, two VGNC true calls were
+added and two errors removed. There were no other score changes in
+the five benchmarks. The improvement of 0.0013 pp in mean Seq F1
+fell short of the 0.2 pp requirement. No tested variant gained even
+0.01 pp. Selecting changes using the true answers and ignoring
+whether they could coexist in a partition would allow a gain of
+1.96 pp in the same two-group contexts. That difference measures
+how little of the opportunity the rule used, not an estimate of
+recoverable accuracy. See [coverage](R935_coverage.tsv),
+[movements](R936_effects.tsv) and [bounds](R936_panel.tsv).
+
 ## Functional annotations
 
 GO, EC and FAS are not orthology F1 scores. These means apply to
