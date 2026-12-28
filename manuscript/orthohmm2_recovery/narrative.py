@@ -203,6 +203,11 @@ def attribution(c):
             cite(67, "S6a", "TreeFam-A additions and removals",
                  r["added_tp"], r["added_fp"], r["lost_tp"], r["removed_fp"], style="count")
             cite(67, "S6a", "TreeFam-A precision gain", r["precision_delta"])
+    for ep in [VG, TF]:
+        first, last = (one("S6f", endpoint=ep, mode="phy", axis="precision", order=x)
+                       for x in ("most", "least"))
+        require(first["first_loss_n"] == last["first_loss_n"], "unequal pooled error limits")
+        cite(67, "S6f", ep + " error replacements needed to lose precision", first["first_loss_n"], style="count")
     for endpoint in [OB, SW]:
         f = lambda value: one("S9a", endpoint=endpoint, cell=value)["f1"]
         e = one("S9b", endpoint=endpoint, metric="f1")

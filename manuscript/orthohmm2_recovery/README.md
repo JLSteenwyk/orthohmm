@@ -153,6 +153,9 @@ compilations of existing (partly overlapping) evidence. Do not treat
 the number of rows as the number of independent samples.
 
 Use R902, not the archival R719, for S6a and both paired plots.
+S6f reports hypothetical replacements, not observed errors. The
+workbook reader checks both directions against S6a. Recover the
+counts from R974 and its independent rational check R975.
 The one metadata correction identifies YGOB Phy as group membership
 rather than native pairs. No plotted score or uncertainty limit changed.
 

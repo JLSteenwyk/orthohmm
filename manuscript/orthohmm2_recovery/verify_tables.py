@@ -149,7 +149,32 @@ def family_omissions(p):
         check(c <= a <= b <= d, "nested contrasts")
 
 
+def error_margins(p):
+    observed = {(r["mode"], r["setting"]):r for r in p["S6a"] if r["study"]=="principal"}
+    rows = {(r["mode"], r["endpoint"], r["axis"], r["order"]):r for r in p["S6f"]}
+    check(len(rows)==40, "margin inventory")
+    for (mode,ep), source in observed.items():
+        n = int(source["added_tp"])
+        for axis in ("precision","recall"):
+            bad, good = (rows[mode,ep,axis,key] for key in ("most","least"))
+            check(int(bad["last_safe_n"]) <= int(good["last_safe_n"]) and
+                  float(bad["one"]) <= float(good["one"]), "error order")
+            for row in (bad, good):
+                near(row["control"],source[axis+"_control"])
+                near(row["recovery"],source[axis+"_recovery"])
+                check(n==int(row["added_tp"]) and float(row["last_rate"])>=float(row["control"]),
+                      "recovery margin")
+                last = int(row["last_safe_n"])
+                check(0<=last<=n and (last>0)==(float(row["one"])>=float(row["control"])), "first substitution")
+                if last==n:
+                    check({row[k] for k in ("first_loss_n","first_rate","first_f1")}=={"NA"}, "no crossing")
+                else:
+                    check(int(row["first_loss_n"])==last+1 and float(row["first_rate"])<float(row["control"]),
+                          "first strict loss")
+
+
 def invariants(p):
+    error_margins(p)
     family_omissions(p)
     check(len({r["job"] for r in p["S1"]}) == 72, "S1 job repetition")
     for r in p["S1"]:

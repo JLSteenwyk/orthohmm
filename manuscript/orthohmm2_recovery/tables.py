@@ -234,6 +234,11 @@ def tables():
         "Peer denotes OrthoFinder-Phy. Parts gives the number of reference proteins in each intersecting group. "
         "Extra genes count off-reference members, not necessarily paralogs. Scores use group membership.",
         "R732_examples", 6, keys=3)
+    add("S6f", "How many additional errors would reverse each gain?",
+        "Sensitivity only. Replace one newly added true pair with a false pair in the same unit, keeping labels "
+        "and total calls fixed. Most and least damaging first for the named rate, not F1. One gives the rate "
+        "after one such replacement. NA: no strict loss even at the last possible replacement.",
+        "R974_margins", 40, keys=4)
     add("S7a", "Conditional functional scores and common pairs",
         "For each tool and metric, compare with recovery OrthoHMM2-Phy. Fraction refers to the named tool; "
         "phy_fraction to this reference. FAS draws are separate. Unscored pairs are not negative pairs.",

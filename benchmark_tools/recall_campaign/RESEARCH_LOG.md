@@ -13975,3 +13975,12 @@ allowing only true additions, mean F1 would rise 0.290 pp. Do not
 select from this diagnostic. R940 reproduced in portable reader.
 30 focused donor and witness tests passed. R950 111484 submitted
 following both required readbacks.
+
+### 01:11 UTC. Include R974 as Supplementary Table S6f
+
+In the new analysis supplement only. Distinguish hypothetical error
+substitutions from actual scored changes. Workbook and flat export
+readback passed on 48 data sheets, 4,747 rows, 70,481 cells. Private
+draft: the ledger checked 210 numbers in 21 text blocks. Eight source
+and alteration tests passed. Regenerate the workbook and book again
+after R817 and the final records. No live manuscript edit.
