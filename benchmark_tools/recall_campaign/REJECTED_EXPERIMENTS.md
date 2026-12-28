@@ -665,3 +665,19 @@ would need 703 more true calls without a mistake to offset its
 lost precision. SwissTrees F1 change +0.144 pp, paired interval
 0 to +0.476 pp. No observed rule passed. Retain donor_effects
 and all eight R949 arms for independent readback, not selection.
+
+R911: no subset of the fourteen split-policy support classes can
+meet the 0.002 mean gain with all precision and F1 guards. R916:
+whole-candidate substitution with vacant endpoints adds six scored
+positives out of 25295 on QfO despite gains on broad simulations.
+
+R951/R955: before or after pruning, the primary witnesses added
+two TreeFam-A errors and too few true calls. Gains +0.0523 and
++0.0545 pp. The hypothetical component ceiling (+0.268 pp) includes
+outcome-guided choices; never promote it.
+
+R967: including ties changed QfO Phy pairs but not measured rates,
+and lost three net Seq TreeFam-A positives. Including all members
+instead cost precision in both modes. No change to representative
+selection or naming conventions. R972 explains the residual naming
+effects, not a preferred ordering.

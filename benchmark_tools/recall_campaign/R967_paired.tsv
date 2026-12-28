@@ -1,0 +1,91 @@
+endpoint	rule	mode	metric	n	mean	low	high	replicates	seed
+OrthoBench	original	seq	precision	70	0.0	0.0	0.0	20000	61967
+OrthoBench	original	seq	recall	70	0.0	0.0	0.0	20000	61967
+OrthoBench	original	seq	f1	70	0.0	0.0	0.0	20000	61967
+OrthoBench	inclusive	seq	precision	70	0.0	0.0	0.0	20000	61967
+OrthoBench	inclusive	seq	recall	70	0.0	0.0	0.0	20000	61967
+OrthoBench	inclusive	seq	f1	70	0.0	0.0	0.0	20000	61967
+OrthoBench	interior	seq	precision	70	0.0	0.0	0.0	20000	61967
+OrthoBench	interior	seq	recall	70	0.0	0.0	0.0	20000	61967
+OrthoBench	interior	seq	f1	70	0.0	0.0	0.0	20000	61967
+OrthoBench	opposite	seq	precision	70	0.0	0.0	0.0	20000	61967
+OrthoBench	opposite	seq	recall	70	0.0	0.0	0.0	20000	61967
+OrthoBench	opposite	seq	f1	70	0.0	0.0	0.0	20000	61967
+OrthoBench	all	seq	precision	70	4.3148111816715407e-05	-0.00019272762067101546	0.0003190757622588017	20000	61967
+OrthoBench	all	seq	recall	70	0.00024833152258252333	0.0	0.0007834432330089458	20000	61967
+OrthoBench	all	seq	f1	70	0.000167594260738535	-6.5425889437725754e-06	0.0004758093859479364	20000	61967
+SwissTrees	original	seq	precision	18	0.0	0.0	0.0	20000	61967
+SwissTrees	original	seq	recall	18	0.0	0.0	0.0	20000	61967
+SwissTrees	original	seq	f1	18	0.0	0.0	0.0	20000	61967
+SwissTrees	inclusive	seq	precision	18	0.0	0.0	0.0	20000	61967
+SwissTrees	inclusive	seq	recall	18	0.0	0.0	0.0	20000	61967
+SwissTrees	inclusive	seq	f1	18	0.0	0.0	0.0	20000	61967
+SwissTrees	interior	seq	precision	18	-0.0004575100000000498	-0.0013725316567786416	0.0	20000	61967
+SwissTrees	interior	seq	recall	18	-0.0032556200000000146	-0.009766855702583621	0.0	20000	61967
+SwissTrees	interior	seq	f1	18	-0.0016907801588935678	-0.005578335752971325	0.0	20000	61967
+SwissTrees	opposite	seq	precision	18	-0.0004575100000000498	-0.0013725316567786416	0.0	20000	61967
+SwissTrees	opposite	seq	recall	18	-0.0032556200000000146	-0.009766855702583621	0.0	20000	61967
+SwissTrees	opposite	seq	f1	18	-0.0016907801588935678	-0.005578335752971325	0.0	20000	61967
+SwissTrees	all	seq	precision	18	0.0	0.0	0.0	20000	61967
+SwissTrees	all	seq	recall	18	0.0	0.0	0.0	20000	61967
+SwissTrees	all	seq	f1	18	0.0	0.0	0.0	20000	61967
+Three Kingdoms	original	seq	precision	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	original	seq	recall	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	original	seq	f1	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	inclusive	seq	precision	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	inclusive	seq	recall	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	inclusive	seq	f1	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	interior	seq	precision	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	interior	seq	recall	255	-0.0017682263329706904	-0.0045492142266335715	0.0	20000	61967
+Three Kingdoms	interior	seq	f1	255	-0.0010401208192573064	-0.002681574949400187	0.0	20000	61967
+Three Kingdoms	opposite	seq	precision	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	opposite	seq	recall	255	-0.0017682263329706904	-0.0045492142266335715	0.0	20000	61967
+Three Kingdoms	opposite	seq	f1	255	-0.0010401208192573064	-0.002681574949400187	0.0	20000	61967
+Three Kingdoms	all	seq	precision	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	all	seq	recall	255	0.02285092491838947	0.013216471897607107	0.033698555738196835	20000	61967
+Three Kingdoms	all	seq	f1	255	0.013264376693709945	0.0076426230375578105	0.01964198710679396	20000	61967
+OrthoBench	original	phy	precision	70	0.0	0.0	0.0	20000	61967
+OrthoBench	original	phy	recall	70	0.0	0.0	0.0	20000	61967
+OrthoBench	original	phy	f1	70	0.0	0.0	0.0	20000	61967
+OrthoBench	inclusive	phy	precision	70	0.0	0.0	0.0	20000	61967
+OrthoBench	inclusive	phy	recall	70	0.0	0.0	0.0	20000	61967
+OrthoBench	inclusive	phy	f1	70	0.0	0.0	0.0	20000	61967
+OrthoBench	interior	phy	precision	70	0.0	0.0	0.0	20000	61967
+OrthoBench	interior	phy	recall	70	0.0	0.0	0.0	20000	61967
+OrthoBench	interior	phy	f1	70	0.0	0.0	0.0	20000	61967
+OrthoBench	opposite	phy	precision	70	0.0	0.0	0.0	20000	61967
+OrthoBench	opposite	phy	recall	70	0.0	0.0	0.0	20000	61967
+OrthoBench	opposite	phy	f1	70	0.0	0.0	0.0	20000	61967
+OrthoBench	all	phy	precision	70	-0.0022297821674155394	-0.006185851499217856	0.0	20000	61967
+OrthoBench	all	phy	recall	70	0.0013037404935590802	0.0	0.0038704210092003603	20000	61967
+OrthoBench	all	phy	f1	70	-0.00016257497843819024	-0.0016882189344550103	0.0009506416767043946	20000	61967
+SwissTrees	original	phy	precision	18	0.0	0.0	0.0	20000	61967
+SwissTrees	original	phy	recall	18	0.0	0.0	0.0	20000	61967
+SwissTrees	original	phy	f1	18	0.0	0.0	0.0	20000	61967
+SwissTrees	inclusive	phy	precision	18	0.0	0.0	0.0	20000	61967
+SwissTrees	inclusive	phy	recall	18	0.0	0.0	0.0	20000	61967
+SwissTrees	inclusive	phy	f1	18	0.0	0.0	0.0	20000	61967
+SwissTrees	interior	phy	precision	18	0.0	0.0	0.0	20000	61967
+SwissTrees	interior	phy	recall	18	0.0	0.0	0.0	20000	61967
+SwissTrees	interior	phy	f1	18	0.0	0.0	0.0	20000	61967
+SwissTrees	opposite	phy	precision	18	0.0	0.0	0.0	20000	61967
+SwissTrees	opposite	phy	recall	18	0.0	0.0	0.0	20000	61967
+SwissTrees	opposite	phy	f1	18	0.0	0.0	0.0	20000	61967
+SwissTrees	all	phy	precision	18	0.0	0.0	0.0	20000	61967
+SwissTrees	all	phy	recall	18	0.0	0.0	0.0	20000	61967
+SwissTrees	all	phy	f1	18	0.0	0.0	0.0	20000	61967
+Three Kingdoms	original	phy	precision	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	original	phy	recall	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	original	phy	f1	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	inclusive	phy	precision	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	inclusive	phy	recall	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	inclusive	phy	f1	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	interior	phy	precision	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	interior	phy	recall	255	-0.0032644178454842576	-0.009153848097954257	0.0	20000	61967
+Three Kingdoms	interior	phy	f1	255	-0.0018799337132866523	-0.005288016294371478	0.0	20000	61967
+Three Kingdoms	opposite	phy	precision	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	opposite	phy	recall	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	opposite	phy	f1	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	all	phy	precision	255	0.0	0.0	0.0	20000	61967
+Three Kingdoms	all	phy	recall	255	0.01088139281828071	0.0030698264298787193	0.021252752328604057	20000	61967
+Three Kingdoms	all	phy	f1	255	0.0062191963559248276	0.0017513107870679612	0.012225396472686547	20000	61967

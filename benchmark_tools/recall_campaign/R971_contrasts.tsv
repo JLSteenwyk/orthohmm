@@ -1,0 +1,13 @@
+dataset	case	kind	arm	previous_added_tp	previous_added_fp	previous_lost_tp	previous_lost_fp	own_added_tp	own_added_fp	own_lost_tp	own_lost_fp	other_added_tp	other_added_fp	other_lost_tp	other_lost_fp	original	switched	resolved	induced	remaining
+all	divergent_turnover_73261201	genes	control	1	0	1	0	1	0	1	0	0	0	0	0	2	2	2	0	0
+all	divergent_turnover_73261201	genes	recovery	1	0	1	0	11	0	1	0	0	0	0	0	2	2	2	0	0
+all	divergent_turnover_73261201	matched	control	1	0	1	0	1	0	1	0	0	0	0	0	2	2	2	0	0
+all	divergent_turnover_73261201	matched	recovery	1	0	1	0	1	0	11	0	0	0	0	0	2	2	2	0	0
+all	divergent_turnover_73261204	genes	control	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+all	divergent_turnover_73261204	genes	recovery	0	0	0	0	14	0	0	0	0	0	0	0	0	0	0	0	0
+all	divergent_turnover_73261204	matched	control	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+all	divergent_turnover_73261204	matched	recovery	0	0	0	0	0	0	14	0	0	0	0	0	0	0	0	0	0
+all	turnover_73261210	genes	control	1	0	1	1	1	0	1	1	0	0	0	0	3	3	3	0	0
+all	turnover_73261210	genes	recovery	1	0	1	1	1	0	1	1	0	0	0	0	3	3	3	0	0
+all	turnover_73261210	matched	control	1	1	1	0	1	1	1	0	0	0	0	0	3	3	3	0	0
+all	turnover_73261210	matched	recovery	1	1	1	0	1	1	1	0	0	0	0	0	3	3	3	0	0

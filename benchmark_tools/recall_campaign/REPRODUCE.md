@@ -456,6 +456,15 @@ before and after relocation. R892 was read back with all links in
 place. The working directories and the independent R541C files were
 preserved.
 
+The earlier incomplete R743 downstream replays also have separate
+copies on the second volume: jobs 110455 (Seq and Phy) and 110740
+(Seq only). Include the three original hit arrays and network by
+value in each case (9,518,642,502 bytes total). Identical digests
+and lengths to the R541C files above were checked before and after
+moving each file. The R836 discrepancy, including its own physical
+files, remains separate. Do not use the failed runs as substitutes
+for successful comparisons.
+
 ## 9. Distinguish fixed-output sensitivity from new methods
 
 - `FAMILY_PERTURBATIONS.md`: on the R695 inputs run

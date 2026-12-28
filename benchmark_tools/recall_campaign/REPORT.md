@@ -1040,6 +1040,32 @@ See [protocol](COPY_GUIDES.md), [movements](R824_moves.tsv) and
 
 ### Would a second set of families help?
 
+The [agreement analysis](SPLIT_AGREEMENT.md) classified each extra
+pair by the subset of alternative copy policies that predicted it
+and whether an agreeing policy predicted it before recovery. Simply
+adding the union supplied 680 VGNC positives and 73 errors, 95
+SwissTrees positives without scored errors, and 3,414 TreeFam-A
+positives and 706 errors. TreeFam-A precision fell 2.04 pp. Among
+all 16,384 ways to accept or reject the 14 classes, mean F1 reached
+at most 84.02% without the precision and F1 requirements and 82.47%
+with them. Even the latter assumes no cost or side effects outside
+QfO. The protected mean rank could not improve. This is a limit for
+these evidence classes, not for family recovery in general
+([counts](R911_endpoints.tsv), [limits](R911_limits.tsv),
+[independent checks](R912_checks.tsv)).
+
+A [different substitution](FAMILY_EXCHANGE.md) used the second
+partition's own species tree. Keep a block of candidate families
+only if every earlier group and call survives and neither protein
+in any new pair had an earlier partner from the other's species.
+On the same 50- and 51-species stress histories, the mean gains
+in F1 were 4.88 and 4.85 pp ([paired intervals](R916_effects.tsv)).
+Of 25,295 additional pairs on QfO, six were scored, all TreeFam-A
+positives. Mean F1 increased only 0.0025 pp. Here and below, even
+a positive change of this size falls short of the 0.20 pp criterion
+for further tests against R138. See [R914](R914_scores.tsv) and
+[R916](R916_panel.tsv).
+
 Keeping the same inferred species tree, a second partition could
 supply calls for species lacking any partner. Require the new
 partition to retain every old group and pair before accepting a
@@ -1075,6 +1101,29 @@ VGNC positive without a further error could not restore the R138
 precision if all these calls were retained. See [protocol](DONOR_PRUNING.md),
 [checks](R939_checks.tsv), [point estimates](R940_effects.tsv) and
 [paired intervals](R940_paired.tsv).
+
+Two [ways](DUAL_WITNESSES.md) of applying [HMM evidence](COMPONENT_WITNESSES.md)
+illustrate the remaining difficulty. Requiring reciprocal evidence
+and agreement on additional partners before pruning admitted
+107 true VGNC pairs without errors, no scored SwissTrees changes
+and 11 true TreeFam-A pairs with two errors. Requiring support
+that connected earlier fragments **after** pruning instead added
+46 true VGNC, six true SwissTrees and 13 true TreeFam-A pairs, again
+with two TreeFam-A errors. The SwissTrees F1 change was +0.144 pp
+(paired interval 0 to +0.473). Both methods lost TreeFam-A precision
+and neither increased mean F1 by more than 0.055 pp. See
+[R951](R951_effects.tsv), [R955](R955_effects.tsv) and the
+[paired estimates](R955_paired.tsv).
+
+Would an error-free choice among the proposed components have helped?
+Just 12 components contained both correct and incorrect additions
+among those assessed; they accounted for 17 of 18 VGNC and 23
+of 41 TreeFam-A errors. Keeping only the components with scored
+positives and no scored errors would raise mean F1 by 0.255 pp.
+Allowing any whole-component choice that preserved precision and
+F1 would give at most 0.268 pp. Both calculations use the true
+labels. Neither is a prediction rule. See [error concentration](R954_exposure.tsv)
+and [conditional bounds](R954_limits.tsv).
 
 ### Could the sequence method exchange misplaced copies?
 
@@ -1414,6 +1463,31 @@ The Seq control had no such representative or root choice and was
 not part of this intervention. See [design](TIE_EXPOSURE.md),
 [full comparisons](R898_details.tsv) and [effects](R898_effects.tsv).
 
+In both arms the unrooted trees differed in three histories even
+though the aligned sequences agreed after restoring identifiers
+and disregarding row order. In a [factorial check](TREE_ORDER.md)
+of the affected families, all 16 crossed cases followed the order
+of sequences supplied to FastTree, not the anonymous tokens assigned
+to them. These are four families evaluated twice per arm, not 16
+independent examples. Changing row order in addition to the earlier
+switches removed all five residual pair differences in each arm,
+in both directions, with no new differences. The twelve targeted
+runs repeated only those three histories. This explains the observed
+discrepancies, not whether either order is preferable. See
+[R972](R972_scope.tsv) and [case results](R972_residuals.tsv).
+
+In the biological benchmarks, [including all representatives tied
+at the cutoff](MEDIAN_BOUNDARY.md) raised the number of secondary
+requests by 10.6% on QfO. It added 12,098 and removed 4,294 Phy
+calls on that input. None of the five Phy scores changed. Seq lost
+five and added two TreeFam-A positives. Using **every** member of
+the eligible groups instead improved mean F1 by 0.292 pp for Seq
+and 0.139 pp for Phy. It lowered precision on VGNC for Seq and on
+OrthoBench for Phy, with 2.49 times as many QfO requests. Thus
+neither the inclusive rule nor the broader diagnostic justified
+a change. See [R966](R966_coverage.tsv), [R967](R967_panel.tsv)
+and [workload](R967_work.tsv).
+
 ### Does one integer score point matter?
 
 In [R900](SCORE_STRESS.md), the two modes, three input sets and
@@ -1448,7 +1522,10 @@ or the number of timing replicates.
    hit. The search, weighted graph and pre-recovery memberships
    survived both attempts ([R708](R708_checks.tsv), [R767](R767_checks.tsv)).
    These checkpoints are not completed predictions. A third run
-   (110603) matched all eight scientific files from R144.
+   (110603) matched all eight scientific files from R144. The
+   fresh Phy run (109283) matched all 121,544 scientific files
+   from R139, including 6,852,974 ortholog pairs. The separate
+   verification (109284) checked both sets of products.
 2. **Replaying downstream work with the stock installation.**
    Both modes matched on four inputs ([R744](R744_inventory.tsv)):
    OrthoBench with four or 12 proteomes, Three Kingdoms and YGOB.
@@ -1495,6 +1572,28 @@ does not establish general stability. Preserve failed runs, check
 the repeated hits and verify scientific products even when the
 program exits successfully.
 
+### Checking repeated scores
+
+All 99,044 positive, non-self repeated hits in a consistent QfO
+search agreed, including 26,000 that were not the current winners
+(39 tied, 11,028 runners-up, 14,933 lower). These are not error
+counts. The older guard caught the observed conflicting leader but
+could miss a difference involving a runner-up. On twelve deliberately
+inconsistent inputs it flagged five. Both [proposed checks](HIT_AGREEMENT.md)
+flagged all twelve and retained every ranking, margin and score on
+the two unmodified inputs. Neither detects discrepancies in a hit
+that occurs only once.
+
+In four warm paired comparisons of ranking alone, the
+[initial check](R947_effects.tsv) added a median 1.807 s of CPU
+on QfO and 0.340 s on four proteomes. The [prior-offset version](R958_effects.tsv)
+added 1.460 s (range -0.003 to 2.832) and 0.244 s (0.202 to
+0.293), respectively, each measured against the incomplete guard
+in its own blocks. Even the latter represented 14% and 211% more
+CPU in those specific steps. Neither comparison measures total
+pipeline overhead or the difference between the two new checks.
+See the [separate follow-up](COMPACT_ORDER.md).
+
 ## Reproduction
 
 Run the [portable audit](AUDIT.md), then consult
@@ -1528,6 +1627,11 @@ disabled brought the combined total to 6,968 (92.25%), including
 557 of 572 in the five recovery modules. JIT-compiled code is
 not fully visible to Python line tracing. These are cumulative
 line counts, not branch or native instruction coverage.
+
+At research revision dbd2b19b, the [research suite](R979_results.tsv)
+passed 1,855 tests with no skips against the installed R138 build.
+Two Numba warnings concerned caching functions with dynamic globals.
+These are not application tests or an addition to line coverage.
 
 The [log](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/RESEARCH_LOG.md) gives command histories, decisions,
 failure reasons and resource scopes. The [configuration](BEST_CONFIG.json)

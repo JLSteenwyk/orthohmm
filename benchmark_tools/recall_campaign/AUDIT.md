@@ -433,3 +433,20 @@ on tree reuse and interpretation.
   columns are scores at those placements, not F1 thresholds. R975
   verifies every crossing or exhaustion with exact fractions and
   capacity constraints. Neither additions nor labels are rewritten.
+
+### Whole components, tied representatives and receipt checks
+
+- R911 and R912 rerun the support-policy upper limits and a separate
+  enumeration. R916 checks the full-family substitution contrasts.
+  Do not pool the one-guide and two-guide effects.
+- R951, R954 and R955 account for scored and unassessed changes with
+  reciprocal witnesses. The optimistic R954 rows depend on the
+  reference labels. No label-informed rule was implemented.
+- R967 checks the amount of additional work and its effects without
+  reusing any changed scores. R972 joins the orders and unrooted tree
+  comparisons to both sets of sham and intervention results. The
+  repeated arms are not independent histories.
+- R947 and R958 use only blocks one through four of the two cost
+  comparisons. Warmups are retained but do not contribute. The
+  readings refer to the ranking step and separate elapsed and CPU
+  times, not the command as a whole.

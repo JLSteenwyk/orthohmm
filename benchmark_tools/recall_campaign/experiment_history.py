@@ -19,6 +19,8 @@ from report import table
 SNAP = "9d045900b646ddb49826abe981c6e3e219914afc"
 BASE = PIN["research_parent"]
 APP = "f9409c9d112710883f15335dc6853a5f55160ca8"
+# Earlier fixed-graph analysis, not a version of the recovery build.
+MATCHED = "7f3a9e40dd7e79f842cc2c11fb8b548f9a802806"
 PROJECT = HERE.relative_to(HERE.parents[1]).as_posix()
 # Explicit script names from RESEARCH_LOG and GNU-time invocation records.
 OTHER = {
@@ -88,7 +90,7 @@ def revisions(path,trees):
     return out
 
 
-def registry(trees,commits,applications,store):
+def registry(trees,commits,applications,store,*,include_protocols=False):
     timelines = defaultdict(list)
     if not trees or "EXPERIMENTS.tsv" not in trees[-1]:
         raise ValueError("Campaign ledger missing from final tree")
@@ -106,7 +108,8 @@ def registry(trees,commits,applications,store):
         start = timelines[tag][0][0]
         end = timelines[tag][-1][0]
         base = version(row["research"][:8],commits)
-        codes = sorted(set(re.findall(r"[A-Za-z0-9_]+\.py\b",row["research"])))
+        pattern = r"[A-Za-z0-9_]+\.(?:py|md)\b" if include_protocols else r"[A-Za-z0-9_]+\.py\b"
+        codes = sorted(set(re.findall(pattern,row["research"])))
         if not codes and tag in OTHER:
             codes.append(OTHER[tag])
         application = [version(s,applications) for s in re.findall(r"\b[0-9a-f]{8}\b",row["app"])]
@@ -125,20 +128,27 @@ def registry(trees,commits,applications,store):
             i = max(start,versions[0][0])
             if script not in trees[i] or script not in trees[-1]:
                 raise ValueError(("Unavailable code",tag,script))
-            yield dict(**data,script=script,source="ledger" if tag not in OTHER else "research log",
+            source = "research log" if tag in OTHER else ("protocol" if script.endswith(".md") else "ledger")
+            yield dict(**data,script=script,source=source,
                        introduced=commits[versions[0][0]],entry_with_script=commits[i],
                        entry_blob=trees[i][script],snapshot_blob=trees[-1][script],
                        changed_since_entry=trees[i][script]!=trees[-1][script])
 
 
-def run(label,snapshot=SNAP):
+def run(label,snapshot=SNAP,application=APP):
     if task_cpus()!=1:
         raise ValueError("One core inventory")
     commits = history(BASE,snapshot)
-    applications = history(PIN["app"],APP)
+    applications = history(PIN["app"],application)
+    extended = snapshot!=SNAP
+    if extended:
+        if SNAP not in commits or APP not in applications:
+            raise ValueError("Expected descendants of R681b snapshots")
+        git("cat-file","-e",MATCHED+"^{commit}")
+        applications.append(MATCHED)
     trees = [{}]+[files(h) for h in commits[1:]]
     bodies = dict(contents(t["EXPERIMENTS.tsv"] for t in trees if "EXPERIMENTS.tsv" in t))
-    catalog = list(registry(trees,commits,applications,bodies))
+    catalog = list(registry(trees,commits,applications,bodies,include_protocols=extended))
     versions = []
     for k in sorted({k for t in trees for k in t if k.endswith((".py",".c",".h"))}):
         for i,b in revisions(k,trees):
@@ -160,7 +170,7 @@ def run(label,snapshot=SNAP):
         table(dest/(f+".tsv"),items)
         stamps[f+".tsv"] = digest(dest/(f+".tsv"))
     write(dest/"verified.json",dict(dataset="all",job=os.environ["SLURM_JOB_ID"],snapshot=snapshot,
-        ledger=trees[-1]["EXPERIMENTS.tsv"],files=stamps,driver=digest(__file__),application=APP))
+        ledger=trees[-1]["EXPERIMENTS.tsv"],files=stamps,driver=digest(__file__),application=application))
 
 
 if __name__=="__main__":

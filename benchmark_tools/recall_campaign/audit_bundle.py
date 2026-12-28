@@ -39,7 +39,9 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     tie_effects
     phase_effects
     recovery_margin margin_certificate
-    donor_effects""".split()
+    donor_effects
+    split_certificate witness_effects component_limit component_effects median_effects
+    tree_order_summary repeat_summary repeat_alternate_summary""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -146,7 +148,18 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R940_jobs R940_paired R940_panel
     R811_plan R812_response R813_response R814_response R815_response R816_audit R816_scores
     R816_units R816_changes R816_overlap R817_effects R811_jobs R812_jobs R813_jobs R814_jobs
-    R815_jobs R816_jobs R817_jobs""".split()
+    R815_jobs R816_jobs R817_jobs
+    R771_ranking R909_design R910_jobs R910_masks R910_units R911_endpoints R911_jobs R911_levels
+    R911_limits R912_checks R912_jobs R914_audit R914_jobs R914_scores R914_units R915_audit R915_jobs
+    R915_scores R916_effects R916_endpoints R916_jobs R916_panel R945_census R945_jobs R946_challenge
+    R946_jobs R946_runs R947_effects R947_jobs R949_audit R949_jobs R949_rounds R949_scores R949_units
+    R950_checks R950_jobs R950_overlap R951_effects R951_jobs R951_paired R951_panel R953_audit
+    R953_checks R953_jobs R953_labels R953_scores R953_summary R953_units R954_exposure R954_jobs
+    R954_limits R955_effects R955_jobs R955_paired R955_panel R957_challenge R957_jobs R957_runs
+    R958_effects R958_jobs R964_jobs R964_profiles R964_work R965_evidence R965_jobs R966_coverage
+    R966_jobs R966_scores R966_units R967_effects R967_jobs R967_paired R967_panel R967_work
+    R969_cases R969_grid R969_jobs R969_plans R970_attempts R970_jobs R971_artifacts R971_contrasts
+    R971_jobs R971_scores R972_jobs R972_order R972_residuals R972_scope R979_jobs R979_results""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
@@ -172,7 +185,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "COPY_PHASE.md",
         "RECOVERY_MARGIN.md",
         "DONOR_PRUNING.md",
-        "COPY_RECOVERY.md","COPY_RECOVERY_ROOTS.md"]
+        "COPY_RECOVERY.md","COPY_RECOVERY_ROOTS.md",
+        "SPLIT_AGREEMENT.md","FAMILY_EXCHANGE.md","HIT_AGREEMENT.md","GUARD_RELEASE.md","COMPACT_ORDER.md","DUAL_WITNESSES.md","COMPONENT_WITNESSES.md","MEDIAN_BOUNDARY.md","TREE_ORDER.md"]
 
 
 def paths():

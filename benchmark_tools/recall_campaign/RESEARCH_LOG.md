@@ -14026,3 +14026,42 @@ R979 111507. The existing executable freeze and R780, R895 scripts stay pinned.
 R980 extends the earlier R681b/R682 receipt audit as specified in LATE_HISTORY.
 R372 ledger status brought forward to R386 review (2026-12-26 14:31 UTC);
 the R367 replication rejected this approach. No data or decisions changed.
+
+### 2026-12-28 02:11 UTC. QfO verification and diagnostic readback
+
+R541D 109283 completed after 39629.818 s, task peak 16,791,560,192
+bytes, ~180.8 competing cores. R542-qfo 109284 rechecked 20 stages,
+eight Seq files and 121544 Phy files; deployment_report.one check
+only, no fresh timing claim. R541E 109285 now active.
+
+R910-912 measured and certified the bound on support masks. R914,
+R916 rechecked whole-block changes on QfO. R950 and R953 verified
+the unpruned witness sets and either order of filtering. R954,955
+checked the component limits. R965 111491..3 then R966 111515..7
+tested cutoff alternatives. R970 111508 and R971 111521 completed,
+R972 confirmed the alignment-order explanation. All used the same
+predeclared rules. See REPORT, rejection ledger, individual scripts
+and recorded protocols. No new eligible candidate; R138 unchanged.
+
+R946 experiment f5425f28, R957 45da20b4 (original application
+base f9409c9d). Local commits after independent comparisons; awaiting
+joint testing and push. R984 111524 registered after R958, before
+compact remeasurement. See COMPACT_ORDER.md. R979 111507 research
+tests complete, 1855/1855. The two warnings were Numba compilation
+cache limitations in profile_nominate and terminal_model. R981
+history and R982 receipt scripts added subsequently. 34 focused
+tree, receipt and witness tests plus 22 repeat, exchange and median
+tests and 12 ranking tests passed in overlapping groups.
+
+Original volume had fallen to 218 GiB free. Moved 9,518,642,502
+bytes of inactive R743 duplicate files to private storage, checking
+the twelve files against known control digests, matching the bytes,
+replacing only after verification and rechecking all direct links.
+No unique data were deleted. Include the target bytes when exporting.
+R836 and originals kept intact. About 226 GiB free after transfer.
+
+R979 source manifest read back against dbd2b19b: 1505/1505 exact
+Python files in the tested campaign root. No extra or missing files.
+Direct portable replay of ten new modules matched. report_cards.py
+verified all 22 tables. R984 111524 submitted under release01,
+only after tests of boundary and input handling and source pins.

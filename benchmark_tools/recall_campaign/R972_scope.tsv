@@ -1,0 +1,9 @@
+phase	kind	arm	cases	prior	targeted	resolved	induced	remaining	not_retested
+final	matched	control	70	5	3	5	0	0	0
+additional_large	matched	control	10	0	0	0	0	0	0
+final	genes	control	70	5	3	5	0	0	0
+additional_large	genes	control	10	0	0	0	0	0	0
+final	matched	recovery	70	5	3	5	0	0	0
+additional_large	matched	recovery	10	0	0	0	0	0	0
+final	genes	recovery	70	5	3	5	0	0	0
+additional_large	genes	recovery	10	0	0	0	0	0	0

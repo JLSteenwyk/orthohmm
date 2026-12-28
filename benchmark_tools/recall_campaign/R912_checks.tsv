@@ -1,0 +1,12 @@
+check	values	verified
+limit_0	10	True
+limit_1	10	True
+anchor	56	True
+support_1	56	True
+matched_1	56	True
+support_2	56	True
+matched_2	56	True
+support_3	56	True
+matched_3	56	True
+perfect_full	56	True
+perfect_union	56	True

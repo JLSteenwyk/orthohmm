@@ -1,0 +1,23 @@
+"""R957 reuses the registered R946 experiment with separately pinned modules."""
+import sys
+from unittest.mock import patch
+
+from common import digest
+import repeat_cost
+
+
+CANDIDATE = {
+    "recovery_evidence":"127d4fbc40f0d80ec8a33610ab4ff8134a14366cf1598e9bb581e10976a7efcb",
+    "compact_recovery":"3bd6ae3e42186d07b3a5c0d23cf445665c88e2c80745ab20e0293f390c261662",
+}
+
+
+def run(label):
+    if digest(repeat_cost.__file__)!="39653de28c36e27946fb21b9cb88b4d5a5fd90e335e1861e7603ac3d46c50537":
+        raise ValueError("Different comparison template")
+    with patch.object(repeat_cost,"CANDIDATE",CANDIDATE):
+        repeat_cost.run(label)
+
+
+if __name__=="__main__":
+    run(sys.argv[1])

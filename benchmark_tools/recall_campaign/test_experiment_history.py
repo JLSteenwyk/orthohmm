@@ -30,3 +30,20 @@ def test_locate_delayed_script():
     r, = registry(trees,[base,"b"*40,"c"*40],["1"*40],{"early":first,"late":last})
     assert r["first_record"]=="b"*40 and r["entry_with_script"]=="c"*40
     assert r["introduced"]=="c"*40 and r["editions"]==2
+
+
+def test_protocol_is_not_executable():
+    base = "f"*40
+    data = (b"id\tapp\tresearch\tdecision\n"
+            b"R1\t11111111\tffffffff + NOTES.md\tlocked\n"
+            b"R2\t11111111\tffffffff + y.py NOTES.md\tverified\n")
+    trees = [{},{"EXPERIMENTS.tsv":"doc","NOTES.md":"n","y.py":"b"}]
+    params = [trees,[base,"e"*40],["1"*40],{"doc":data}]
+    with pytest.raises(ValueError,match="No script"):
+        list(registry(*params))
+    rows = list(registry(*params,include_protocols=True))
+    assert [(r["id"],r["script"],r["source"]) for r in rows]==[
+        ("R1","NOTES.md","protocol"),("R2","NOTES.md","protocol"),("R2","y.py","ledger")]
+    del trees[1]["NOTES.md"]
+    with pytest.raises(ValueError,match="No code"):
+        list(registry(*params,include_protocols=True))

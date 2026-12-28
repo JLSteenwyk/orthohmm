@@ -87,6 +87,16 @@ import recovery_margin
 import margin_certificate
 import donor_effects
 import copy_joint
+import split_limit
+import split_certificate
+import exchange_summary
+import witness_effects
+import component_limit
+import component_effects
+import median_effects
+import tree_order_summary
+import repeat_summary
+import repeat_alternate_summary
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -517,6 +527,16 @@ def run():
         (margin_certificate,("R975_checks",)),
         (donor_effects,("R940_panel","R940_effects","R940_paired",)),
         (copy_joint,("R817_effects",)),
+        (split_limit,("R911_endpoints","R911_levels","R911_limits",)),
+        (split_certificate,("R912_checks",)),
+        (exchange_summary,("R916_panel","R916_endpoints","R916_effects",)),
+        (witness_effects,("R951_panel","R951_effects","R951_paired",)),
+        (component_limit,("R954_limits","R954_exposure",)),
+        (component_effects,("R955_panel","R955_effects","R955_paired",)),
+        (median_effects,("R967_work","R967_panel","R967_effects","R967_paired",)),
+        (tree_order_summary,("R972_order","R972_residuals","R972_scope",)),
+        (repeat_summary,("R947_effects",)),
+        (repeat_alternate_summary,("R958_effects",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))
