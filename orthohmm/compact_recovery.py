@@ -13,7 +13,7 @@ def _check_scores(n, query, target, score):
     key = query.astype(np.int64)
     key *= n
     key += target
-    order = np.argsort(key)
+    order = np.argsort(key, kind="stable")
     pairs = key[order]
     repeats = np.flatnonzero(pairs[:-1] == pairs[1:])
     if np.any(score[order[repeats]] != score[order[repeats + 1]]):

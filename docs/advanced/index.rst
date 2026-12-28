@@ -96,6 +96,19 @@ pairs, match genes assigned to the same recovery parent but different
 sources. Confidence alone does not distinguish these pairs from other
 medium-confidence calls.
 
+For reproducible comparisons, keep the protein identifiers, FASTA
+record order and species filenames fixed. Canonical search order does
+not make results independent of these choices. Gene names can break
+ties in representative selection and gene-tree rooting. The order of
+aligned sequences supplied to FastTree can also affect the tree.
+
+When ranking recovery hits, the same positive, non-self hit in the
+same direction must have exactly the same score each time, even if
+another target ranks higher. If scores disagree, recovery stops with
+``Inconsistent score for repeated HMM hit``. Keep the run log and
+inputs for diagnosis. This check does not compare opposite directions
+or validate hits seen only once.
+
 .. _`Input Directory`:
 
 |

@@ -148,6 +148,22 @@ def test_compact_pair_keys_can_span_more_than_32_bits():
         leaders(sp, ([q, 0, q], [t, 1, t], [3., 2., 2.]))
 
 
+@pytest.mark.parametrize("n", [2**20 - 1, 2**20, 2**20 + 1])
+def test_compact_check_includes_last_score_at_large_indices(n):
+    from orthohmm.compact_recovery import _check_scores
+
+    query = np.array([n - 1, n - 1, 0, n - 2, n - 1], np.int32)
+    target = np.array([n - 2, 0, 1, n - 1, n - 2], np.int32)
+    scores = np.array([1., 9., 4., 2., 1.])
+    for values in (query, target, scores):
+        values.flags.writeable = False
+    _check_scores(n, query, target, scores)
+    altered = scores.copy()
+    altered[-1] = np.nextafter(1., 0.)
+    with pytest.raises(ValueError, match="Inconsistent"):
+        _check_scores(n, query, target, altered)
+
+
 @pytest.mark.parametrize("dtype", [np.int32, np.int64])
 def test_sparse_repeats_keep_original_offsets_across_ignored_rows(dtype):
     sp = np.array([0, 1, 2, 2], dtype=np.int32)
