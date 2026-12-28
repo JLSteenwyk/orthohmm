@@ -49,3 +49,20 @@ action evaluations. 31 local tests passed, including fixed-fold and
 exclusion checks and no-change scores. Run witness_scope.py J004-scope
 D0 ... D7, witness_learn.py J005-<mode>-<fold> <fold> <mode>.
 Do not count J004-pilot-scope D0 as an independent history.
+
+22:26 UTC. 3f93eea3 pushed. Pilot Slurm 112967, 112990, 113007
+complete. D0 all 16 arms scored, exact independent audit. R138
+Phy on both masks: 450 FP, including 429 from ancestral copies;
+53 of 65 FN inside the same candidate (18 inside a root). D0
+J004: no eligible cross-boundary joins in either mode/any view.
+This is the pilot, not a claim across histories. J004 pilot/overall
+bounds 113036/113037, J005 Seq/Phy arrays 113042/113043 after
+113007 and 113008, one CPU per fit. J006 readback tests passed,
+34 local tests cumulatively. Each of the 57 policies per mode and
+the matched control uses one test fold per entire history. Uncertainty
+is a paired 20,000-resample percentile interval on history means
+(814144), descriptive and not selection-adjusted or a refit CI.
+Run witness_readback.py J006-<mode> <mode> after all fits and scopes.
+Also record condition and size/divergence effects. Pilot suggests
+the need for tree-aware joint edits; consult R625-628 to avoid
+repeating a positive-only closure.

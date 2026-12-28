@@ -1,8 +1,8 @@
 id	hypothesis	application	source	setting	inputs	cost	accuracy	decision	next
 J000	Check reproducible starting point	e5c44d89/967f2b39	3c8514fb	existing controls	R493 and R138_frozen	prior R179/R1009	R493_deltas.tsv	verified	J001
-J001	Matched deletions isolate absence mechanisms	NA	GOAL.md	D only	new histories	pending	NA	planned	J002
-J002	Estimate accuracy on matched views	e5c44d89/967f2b39	GOAL.md	frozen Seq and Phy	J001	pending	pending	planned	J003
-J003	Distinguish early and late errors and occupancy signal	e5c44d89/967f2b39	GOAL.md	within history	J002	pending	pending	planned	new evidence
-J004	Taxon-conditioned witness evidence separates founder identities	967f2b39	J004.md	primary HMM graph only	D, J002	pending	pending	registered	J005
-J005	Transfer learned decisions across complete histories	967f2b39	J004.md	direct, context, observation	four D folds	pending	pending	registered	J006
+J001	Matched deletions isolate absence mechanisms	NA	873bf830	D only	new histories	J002 receipts	NA	pilot complete; running	J002
+J002	Estimate accuracy on matched views	e5c44d89/967f2b39	873bf830	frozen Seq and Phy	J001	112967/112968	D0 complete	in progress	J003
+J003	Distinguish early and late errors and occupancy signal	e5c44d89/967f2b39	8d6f2e29	within history	J002	112990/112991	D0 verified	in progress	new evidence
+J004	Taxon-conditioned witness evidence separates founder identities	967f2b39	482be4a4/3f93eea3	primary HMM graph only	D, J002	113007/8, 113036/7	D0: 0 joins	in progress	J005
+J005	Transfer learned decisions across complete histories	967f2b39	3f93eea3	direct, context, observation	four D folds	113042/113043	pending	queued	J006
 J006	Correct prior joins as well as recover new ones	967f2b39	J004.md	cuts and disjoint joins	J005 predictions	pending	pending	registered	check all gates
