@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-27 23:52 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 00:01 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -93,8 +93,7 @@ R815-qfo fresh destination on second NVMe (local link in REC/results).
 Preserve both directories, archive actual contents, not just link.
 R917 handles the withdrawn 111337. Shared CPUs busy, monitor the
 queue as jobs finish, do not change competing work.
-R937..940 DONOR_PRUNING.md. 111417 R938 frozen01, QfO, collect
-audit rounds scores units. Then donor_check.py R939-qfo frozen01 1p
+R937..940 DONOR_PRUNING.md. 111417 complete and collected. 111453 donor_check.py R939-qfo frozen01 1p
 24 GiB 2h >200 GiB free, collect checks and run donor_effects.run.
 Leave both donor scripts unchanged before R939 readback. For both
 failed Seq attempts the graph and three hit arrays are linked
@@ -116,4 +115,9 @@ Only after R939 and R949 collected, 1 CPU 24 GiB 2h 200 GiB free
 frozen01 witness_check.py R950-qfo; collect checks and overlap;
 witness_effects.run R951. Preserve producer scripts through R950,
 including donor_trial, donor_pruning, donor_check, path_quartets,
-phase_graph and path_trial. R938 now active. Next R952.
+phase_graph and path_trial. Next R952.
+R952..955 COMPONENT_WITNESSES.md. R953 after complete R950,
+frozen01 1 CPU 24 GiB 2h 200 GiB free, component_trial.py R953-qfo.
+Collect audit summary labels scores units, R954 component_limit,
+R955 component_effects after. Never export a label-selected subset.
+Next R956.

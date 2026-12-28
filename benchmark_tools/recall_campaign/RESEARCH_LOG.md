@@ -13797,3 +13797,21 @@ all five-tip graphs and order permutations. R949 submitted 111452,
 R950, the R951 ledger and shared R940 scoring checks passed.
 Preflight confirmed frozen01, panel and transfer digests. R938
 active. No change to the selection or broad-history rules.
+
+## R938 observations, R952 test registered | 2026-12-28 00:01 UTC
+
+R938 succeeded (111417, 279.83 s wall, 275.22 CPU seconds,
+2,485,604 KiB). R939 verification scheduled as 111453. Preliminary
+primary additions 177,788; 337/18, 6/0, 270/41 true/false by
+endpoint. F1 increases but VGNC and TreeFam-A lose precision.
+Nothing promoted. R949 and R945 pending. 224.7 GiB free.
+
+R952 follow-up defined after these counts; R949 still pending.
+Gate on connected support for all new joins of old pair components.
+Do not confuse this with requiring reciprocal evidence on every
+pair, or accepting an entire old group. Bound optimistic reach for
+each granularity separately, the same component choice across the
+three QfO endpoints. R953 preflight comparison of per-edge vs
+per-component indices fixed in tests; six passed, including orders,
+single and empty components, repeated reference keys and an old
+group spanning disconnected components. No real calls run yet.
