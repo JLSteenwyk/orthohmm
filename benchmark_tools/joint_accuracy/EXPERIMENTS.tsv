@@ -6,3 +6,7 @@ J003	Distinguish early and late errors and occupancy signal	e5c44d89/967f2b39	8d
 J004	Taxon-conditioned witness evidence separates founder identities	967f2b39	482be4a4/3f93eea3	primary HMM graph only	D, J002	113007/8, 113036/7	D0: 0 joins	in progress	J005
 J005	Transfer learned decisions across complete histories	967f2b39	3f93eea3	direct, context, observation	four D folds	113042/113043	pending	queued	J006
 J006	Correct prior joins as well as recover new ones	967f2b39	J004.md	cuts and disjoint joins	J005 predictions	pending	pending	registered	check all gates
+J007	Allow tree-internal and species-overlapping evidence	967f2b39	J007.md	base and linked	D, J002	pending	pending	registered	J008
+J008	Triplet and inferred event evidence	967f2b39	J007.md	witness, contrast, tree	four D folds	pending	pending	registered	J009
+J009	Allow weighted edits in both directions	967f2b39	J007.md	linkage and guide split partitioning	J008	pending	pending	registered	J010
+J010	Check inferred histories and all changes	967f2b39	J007.md	paired readback	J009	pending	pending	registered	joint development gates

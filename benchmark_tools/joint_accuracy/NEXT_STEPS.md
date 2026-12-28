@@ -11,3 +11,8 @@ of any eligible interventions before attributing a bottleneck. Check
 J004 jobs 113007/113008. Run J005/J006 per J004.md; no new candidate
 is locked yet. Do not edit in-flight drivers, count the pilot
 twice, or mix the old reserve and new simulations.
+
+J004 bounds 113036/113037, J005 113042/113043, J006 113050/113051.
+Implement J007-J010 (see J007.md). Address within-tree ambiguity and
+allow overlapping species in HMM scopes. Hold V/H while deciding among
+all D proposals. Do not infer efficacy from D0 or D1 alone.

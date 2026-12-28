@@ -66,3 +66,19 @@ Run witness_readback.py J006-<mode> <mode> after all fits and scopes.
 Also record condition and size/divergence effects. Pilot suggests
 the need for tree-aware joint edits; consult R625-628 to avoid
 repeating a positive-only closure.
+
+22:28 UTC. J006 24e8761d pushed. J004 D0 scope 113036 succeeded:
+R138 Phy both masks had 277/450 FP in mutable boundaries, no reachable
+FN. J006 113050/113051 held on complete J003, J004 and mode-specific
+J005. D1 intact control vs R138 P/R Seq .78554/.72735 vs .79795/.85062,
+Phy .98482/.75621 vs .97489/.85280. J007-J010 registered based on D0
+and these arm summaries. D1-D3 running. No V/H or real readback.
+
+22:34 UTC. J007/J008 extraction passes five new tests and a technical
+D0 read: 5,200 event LCAs in the double-mask view; all four guides
+were binary and all observed reconciled sources agreed with their
+declared memberships and overlap. On D0 double-mask, 10,554 Seq and
+10,636 Phy interaction feature rows, including 10,492 and 8,603
+existing calls respectively. These are prediction inputs, not scores.
+Run ancestry_extract.py J008-Dn Dn after J004-Dn; validate receipts
+before associating truth. Keep original job and source files frozen.
