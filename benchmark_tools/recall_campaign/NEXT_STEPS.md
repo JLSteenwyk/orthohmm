@@ -126,3 +126,5 @@ R1019/R1020 completed. R1018 and the method map included in
 the arithmetic archive. S9h/i in the private draft, 23 verified
 report tables. R1013 analysis running. R1017 reserved. Next
 unused R1021. Do not modify frozen code or timing inputs.
+R1021 source kit validated (111678). No published deposit or DOI.
+R1017 still reserved. Next unused R1022. See REPRODUCE.md section 15.

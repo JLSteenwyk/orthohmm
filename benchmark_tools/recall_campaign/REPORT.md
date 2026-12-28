@@ -1806,6 +1806,10 @@ over the lower absolute cost of checking only the winners.
 Run the [portable audit](AUDIT.md), then consult
 [REPRODUCE.md](REPRODUCE.md) for exact revisions, installation,
 inputs, fresh commands and the regenerated simulation example.
+The [source archive check](R1021_builds.tsv) reproduced every
+installed Python file and CPU kernel for the four listed application
+commits (37 files in the control and 45 in each later build).
+This used the same host and dependencies, not a cross-platform test.
 Run `python -B report_cards.py` here to verify these numeric tables.
 An isolated reader independently rescored the 12 arms (ten entries
 in the comparison plus the two controls) on the five endpoints

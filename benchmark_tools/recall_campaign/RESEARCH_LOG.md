@@ -14477,3 +14477,15 @@ existing dependencies and a CPU-only compiler PATH. This is an
 installation check, not a fresh benchmark or a claim about
 another compiler. About 0.2 GiB budget (214 GiB free); one
 physical CPU. 18 focused package and wheel tests passed.
+
+R1021 (111678, 57.84 s wall) passed on all four. The control
+also matched every selected file in head35/application.
+The package provided the proper CLI option in all three later
+builds but not the control. All 37 + 45 + 45 + 45 CPU files
+agreed on the same host with preinstalled dependencies.
+Two independent exports produced SHA-256
+539f23ac43d109967d3ec034ee1671ed0bc7f19a778d770630f1bc3a23aa9bea.
+The local manuscript materials contain the second ZIP. The
+archive builder, inputs and receipts, not the ZIP, accompany
+the portable audit. 40 focused tests passed. No new results or
+official release. No submission or public archive upload.

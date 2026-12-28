@@ -43,6 +43,7 @@ replace a target table with new results to make a check pass.
 | Canonical control, no recovery | `e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb` |
 | Frozen optional method (R138) | `967f2b39a245eccf7f3b0a963c7071162ae4e53a` |
 | Deployment build under equivalence test (R540) | `f9409c9d112710883f15335dc6853a5f55160ca8` |
+| Subsequent consistency check (R961) | `508da156359b215bc2b35bc63097ddb2dacd809b` |
 
 R138 is the source of the selected biological results. Do not infer that
 a deployment or PyPI build reproduces it from the version number. Check
@@ -51,7 +52,8 @@ and `R540_frozen.json`. The integrated method remains **optional** in
 both Seq and Phy. Historical manuscript values are a third panel, not
 the canonical control (see below).
 
-For example, in an empty directory outside the research checkout, get the
+Section 15 describes a source ZIP alternative to a full application
+checkout. For a Git install, outside the research checkout, get the
 frozen application at the exact commit. Use a separate checkout and
 virtual environment per application revision.
 
@@ -797,3 +799,37 @@ column counts their **pairs**. The full arm denominators repeat
 across the QfO references. The condition counts in the two
 simulation panels pool over seeds within that panel. Only the final
 arithmetic step is included in the compact table audit.
+
+## 15. Rebuild the source archive
+
+With Python 3.10, Git, this study directory and a local application
+checkout containing all four commits from section 2, run:
+
+```sh
+APP=/absolute/path/to/application
+ZIP=/absolute/path/to/OrthoHMM2_Source.zip
+python -B source_package.py "$APP" "$ZIP"
+python -B source_package.py "$APP" "$ZIP" --check
+sha256sum "$ZIP"
+```
+
+Omit the first Python command for an existing ZIP. The reference file
+SHA-256 is `539f23ac43d109967d3ec034ee1671ed0bc7f19a778d770630f1bc3a23aa9bea`.
+Extract to a new directory and check `sha256sum -c SHA256SUMS` there.
+Select one subdirectory from REVISIONS.tsv in place of `application`
+in the install example. For the complete tests and documentation,
+use the Git checkout. The source ZIP excludes raw inputs, private
+working files, compiled code and third-party dependencies. This is
+a source snapshot, not a package release or a public deposit.
+
+On the original study layout, `source_install.py R1021-all` under
+Slurm generated the ZIP, checked the control against its archived
+checkout and the other builds against their frozen manifests, then
+built and installed each revision in a separate directory with
+`pip --no-index --no-deps` using existing build tools and dependencies.
+It checked the CLI help, all installed Python sources and all three
+native CPU libraries against each build's reference, including which
+libraries loaded. See [R1021](R1021_builds.tsv). The wheel and probe
+hashes identify that execution only: wheel metadata and absolute
+paths can differ between installations. The CPU files, not byte
+equality of whole wheels, were the test. No inference was rerun.
