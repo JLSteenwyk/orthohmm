@@ -3,8 +3,9 @@
 [Full report](REPORT.md) | [How to reproduce](REPRODUCE.md) | [Check the numbers](AUDIT.md) | [Inference algorithm](METHOD_MAP.md)
 
 **Family recovery is optional.** It increased recall in both modes on
-all five development benchmarks, without lowering measured precision on
-any of them. This did not hold for every new dataset. In yeast and in
+all five development benchmarks without lowering any of the original
+precision estimates. A [gene-level OrthoBench check](R1041_intervals.tsv)
+instead found small precision losses in both modes. In yeast and in
 simulations with duplications before speciation, recovery increased
 OrthoHMM2-Phy recall but lowered precision. The default is unchanged.
 

@@ -2,7 +2,8 @@
 
 **Decision: retain family recovery as an option, not a new default.**
 The frozen method increased recall on all five development endpoints
-without lowering the measured precision of either mode. For OrthoHMM2-Phy,
+without lowering precision under the original scoring rules. A separate
+gene-level measure decreased in both modes on OrthoBench. For OrthoHMM2-Phy,
 mean F1 rose from 79.25% to 82.41% and mean rank improved from 5.4 to 5.0.
 For OrthoHMM2-Seq, mean F1 rose from 69.75% to 75.12% and mean rank
 improved from 8.2 to 7.2. The method did not reach 85% or a mean rank
@@ -640,6 +641,48 @@ numerical match, not unique identification of the authors' code.
 The article's DB run includes trees and the Align_ST run uses a
 supplied species tree. Neither represents the local Seq versus
 Phy comparison. The external numbers are not part of the ranking.
+
+### Why did the sign of the precision change reverse?
+
+Each gene's purity is the proportion of its group drawn from
+its reference family after removing uncertain assignments.
+Gained and lost count genes with higher and lower purity.
+Affected families contain at least one loss. P is the change in
+precision in percentage points, with conditional 95% intervals.
+Draws count the paired family resamples (of 20,000) with a pair
+gain and gene loss. Omissions count the same outcome after dropping
+one family at a time (of 70). This table keeps native singletons.
+
+<!-- gene_precision -->
+| Method | Gained | Lost | Affected families | Pair P | Gene P | Draws | Omissions |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| OrthoHMM2-Seq | 5 | 84 | 9 | +0.544 [-0.360, +1.806] | -0.373 [-0.641, -0.126] | 16518 | 70 |
+| OrthoHMM2-Phy | 0 | 19 | 3 | +0.088 [-0.222, +0.364] | -0.063 [-0.172, 0.000] | 13584 | 70 |
+<!-- /gene_precision -->
+
+For Phy, 134 genes gained reference partners without adding
+outsiders. All 134 already belonged to groups of purity one.
+Only 19 genes gained outside partners, in three families and
+without any offsetting gains for those genes. More correct pairs
+contributed +0.213 pp to pair precision and more incorrect pairs
+contributed -0.125 pp. Only the latter group changed gene precision.
+
+For Seq, 169 genes gained only reference partners, 49 gained
+only outside partners and 35 gained both. Two lost outside
+partners without losing reference partners. Those two alone
+contributed +0.503 pp to pair precision but just +0.013 pp
+to gene precision. A decline for 84 genes outweighed five
+improvements on the gene scale. The [changes](R1040_components.tsv)
+attribute contributions to the overall precision ratio, not
+independent causal effects of model components.
+
+These differences survived omission of any one reference, including
+when excluding singleton records. The resampling intervals for
+pair precision include zero and the magnitudes of the changes
+are small. The [protocol](GENE_PRECISION.md) was set after observing
+the direction of the score changes. It uses a separate random
+sample from the earlier aggregate analysis. See the
+[frequency of disagreement](R1041_signs.tsv) and [intervals](R1041_intervals.tsv).
 
 ### Did higher mean F1 imply that precision was preserved?
 

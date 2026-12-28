@@ -547,3 +547,8 @@ on tree reuse and interpretation.
   three article exclusions describe a failed initial parsing rule.
   Seven split records were joined and verified before analysis.
   See REPRODUCE.md section 18 to repeat the raw readbacks.
+- R1040 checks paired gene transitions against the intersections
+  in both outputs of each mode. R1041 verifies the four score
+  changes from those intersections and resamples whole references.
+  Only the original files can confirm the identities underlying
+  the anonymous transitions.

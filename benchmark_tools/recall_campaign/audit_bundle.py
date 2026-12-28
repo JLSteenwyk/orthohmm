@@ -57,7 +57,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     release_products
     startup_cost
     overlap_units overlap_check
-    guard_receipts""".split()
+    guard_receipts
+    anchor_changes anchor_intervals""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -200,7 +201,9 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R1037_panels R1037_cells R1034_jobs R1034_scores R1034_deltas R1034_article R1035_jobs
     R1035_checks R1035_references
     R960a_jobs R959_contract R959_jobs R960_jobs R960_tests R960_coverage R961_jobs R961_tests
-    R961_sources R962_products R962_launch R998_jobs R998_products R998_suites""".split()
+    R961_sources R962_products R962_launch R998_jobs R998_products R998_suites
+    R1039_jobs R1039_inputs R1039_anchors R1040_changes R1040_components R1040_jobs R1041_jobs
+    R1041_intervals R1041_scope R1041_signs""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     prepare_ygob_validation.py audit_ygob_overlap.py orthobench_stage_diagnostics.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
@@ -243,7 +246,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "YEAST_MIX.md",
         "FINAL_COHORTS.md",
         "README.md",
-        "ORTHOBENCH_UNITS.md","CONTINUED_GROUPS.md"]
+        "ORTHOBENCH_UNITS.md","CONTINUED_GROUPS.md",
+        "GENE_PRECISION.md"]
 
 PLOTS = Path("manuscript/orthohmm2_recovery")
 PLOT_MODULES = """aggregate conditions evidence expansion families frontiers legend losses

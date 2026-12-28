@@ -14795,3 +14795,25 @@ replayed. 150 tests passed in the overlap, journal, raw score, guard,
 receipt, audit and report tests (including negative controls).
 R1009 started after the production lock was released. Keep its
 four treatment blocks separate from R614, R179, R178b and R962.
+
+## R1039..R1041. Precision change by assignment
+
+2026-12-28 08:27 UTC. R1039 (111806) paired each of the 1,895
+labelled genes under control and recovery in both modes. The
+437 anonymous count rows matched the R1033 intersections and
+paired hashes. R1040 calculated contributions exactly. In Phy,
+134 genes gained reference partners with purity unchanged at one.
+Nineteen genes in three families gained only outside partners.
+Correct pairs contributed +0.213 pp and outside pairs -0.125 pp
+to pair precision. In Seq, loss of outside partners for only two
+genes contributed +0.503 pp. More genes lost purity than gained
+it (84 vs 5). See the report and GENE_PRECISION.md for definitions.
+
+R1041 conditional resampling, 20,000 draws, seed 10381228.
+The pair precision change spanned zero in both modes. Gene
+precision decreased in 19,997 (Seq) and 19,056 (Phy) draws with
+singletons. All 70 single deletions kept both signs in both modes
+with or without those records. No new reference or method tuning.
+R1040 and R1041 replayed independently of the raw sources;
+136 focused tests passed. Incorporate as a sensitivity analysis,
+not a replacement for the locked acceptance rule.

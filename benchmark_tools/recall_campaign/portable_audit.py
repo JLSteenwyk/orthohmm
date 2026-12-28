@@ -115,6 +115,8 @@ import startup_cost
 import overlap_units
 import overlap_check
 import guard_receipts
+import anchor_changes
+import anchor_intervals
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -573,6 +575,8 @@ def run():
         (overlap_units,("R1034_scores","R1034_deltas","R1034_article",)),
         (overlap_check,("R1035_checks","R1035_references",)),
         (guard_receipts,("R998_products","R998_suites",)),
+        (anchor_changes,("R1040_changes","R1040_components",)),
+        (anchor_intervals,("R1041_intervals","R1041_signs","R1041_scope",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

@@ -408,6 +408,32 @@ def gene_units():
                "Split families"),rows)
 
 
+def gene_precision():
+    scopes = records("R1041_scope")
+    totals = keyed(records("R1040_changes",singletons="retain"),"configuration")
+    bands = keyed(records("R1041_intervals",singletons="retain"),"configuration","metric")
+    samples = keyed(records("R1041_signs",singletons="retain"),"configuration","analysis")
+    rows = []
+    for row in scopes:
+        mode = row["configuration"]
+        total = totals.pop((mode,))
+        intervals = []
+        for metric in ("pair_precision","precision"):
+            r = bands[mode,metric]
+            check(r["change"],total[metric],metric)
+            intervals.append(pp(r["change"],3)+" ["+pp(r["low"],3)+", "+pp(r["high"],3)+"]")
+        for k in ("bootstrap","omit_one"):
+            data = samples[mode,k]
+            if data["total"]!=("20000" if k=="bootstrap" else "70"):
+                raise ValueError("Incomplete precision samples")
+        rows.append((mode,total["purity_gained"],total["purity_lost"],row["lost"],
+                     *intervals,samples[mode,"bootstrap"]["pair_up_gene_down"],
+                     samples[mode,"omit_one"]["pair_up_gene_down"]))
+    if len(rows)!=2 or totals:
+        raise ValueError("Precision summaries")
+    return md(("Method","Gained","Lost","Affected families","Pair P","Gene P","Draws","Omissions"),rows)
+
+
 def tie_choices():
     by = keyed(records("R898_effects"), "phase", "kind", "mode", "arm", "switch")
     rows = []
@@ -480,7 +506,8 @@ def guide_swap():
     return md(["Medium split","Endpoint","Families","Guide","Combined"],result)
 
 
-CARDS = dict(gene_units=gene_units,
+CARDS = dict(gene_precision=gene_precision,
+             gene_units=gene_units,
              startup=startup,
              deployed=deployed,
              composition=composition,

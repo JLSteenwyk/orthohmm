@@ -1027,3 +1027,12 @@ CONTINUED_GROUPS.md before collecting records.
    The check cannot establish that the published and local inputs
    or inference settings were identical. See also the publisher's
    correction to Figure 2 (doi:10.1038/s41592-026-03238-z).
+4. Follow GENE_PRECISION.md for the paired precision analysis.
+   Run `anchor_units.py R1039-ob` with one physical CPU, 8 GiB and
+   a one-hour limit. Collect inputs and anchors; no gene identifiers
+   enter these tables. Then call anchor_changes.run() (R1040) and
+   anchor_intervals.run() (R1041) on the compact tables. The latter
+   samples 70 references with replacement 20,000 times with seed
+   10381228. It does not resample the 1,895 genes individually.
+   Negative and positive classifications treat changes within
+   1e-12 of zero as ties.

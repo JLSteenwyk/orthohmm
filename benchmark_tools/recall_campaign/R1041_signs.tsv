@@ -1,0 +1,9 @@
+configuration	singletons	analysis	total	pair_positive	pair_negative	pair_tied	gene_positive	gene_negative	gene_tied	pair_up_gene_down	pair_down_gene_up
+OrthoHMM2-Seq	retain	bootstrap	20000	16521	3479	0	3	19997	0	16518	0
+OrthoHMM2-Seq	retain	omit_one	70	70	0	0	0	70	0	70	0
+OrthoHMM2-Seq	omit	bootstrap	20000	16521	3479	0	44	19956	0	16477	0
+OrthoHMM2-Seq	omit	omit_one	70	70	0	0	0	70	0	70	0
+OrthoHMM2-Phy	retain	bootstrap	20000	14524	5472	4	0	19056	944	13584	0
+OrthoHMM2-Phy	retain	omit_one	70	70	0	0	0	70	0	70	0
+OrthoHMM2-Phy	omit	bootstrap	20000	14524	5472	4	1699	17949	352	12481	4
+OrthoHMM2-Phy	omit	omit_one	70	70	0	0	0	70	0	70	0

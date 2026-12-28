@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 08:19 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 08:26 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -72,8 +72,9 @@ updating any result.
 
 ## Open work
 
-1. R1038 is fixed. Use GENE_PRECISION.md to follow up the sign
-   reversal, R1039 to R1041. No new inference or selection.
+1. R1039 to R1041 complete (GENE_PRECISION.md). Add the
+   post-selection sensitivity checks to Table S16 and manuscript
+   without replacing the original scores or inferring significance.
 2. Sequential R1009 direct comparison (111610..111625, after
    111593), R1010 verification 111628. The design in DIRECT_WINDOW.md
    is fixed. Keep all observations; no cross-study ratios. Export
