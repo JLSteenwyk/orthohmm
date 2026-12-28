@@ -96,4 +96,5 @@ and CI monitoring active.
 R999..1002 verified; rejected. Next free R1003. Keep raw logs and scripts with the registered IDs.
 R1003..1005 verified. Preserve the distinction between aggregate
 improvement and precision on each endpoint. Next R1006.
-R1006 locked. R1007 method examples next. Next free R1008.
+R1006..1007 checked against all three frozen CPU installations.
+Supplementary Methods and their links verified. Next free R1008.

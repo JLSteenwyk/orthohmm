@@ -12,6 +12,7 @@ from zipfile import ZipFile
 import pymupdf as pdf
 
 from legend import FIGURES, title
+import supplement_methods as sm
 
 
 PAPER = "OrthoHMM2: HMM-centered orthology inference"
@@ -116,21 +117,61 @@ def plate(page,out,key):
     return bottom
 
 
+def method_page(page,number):
+    line(page,X,74,sm.HEADINGS[number],15,True,BLUE)
+    y = 78
+    for item in sm.METHODS[number]:
+        if item is None:
+            y += 15
+            rule(page,y)
+            for i,row in enumerate(sm.EXAMPLE):
+                y += 17
+                for j,(cell,x) in enumerate(zip(row,[X+3, X+100, X+242, X+383],strict=True)):
+                    hit = i and j==1 and cell=="Yes"
+                    line(page,x,y,cell,10,not i or hit,BLUE if not i else TEAL if hit else DARK)
+                if not i:
+                    rule(page,y+5)
+                    y += 4
+            rule(page,y+7)
+            y += 8
+            continue
+        heading,value = item
+        if heading:
+            line(page,X,y+24,heading,11.5,True,TEAL)
+            y += 42
+        else:
+            y += 22
+        y = wrap(page,y,value,10.75,14.5)
+    check(y<H-60,("Methods overflow",number,y))
+    return y
+
+
 def contents(page,out,keys):
     line(page,X,78,PAPER,18,True,BLUE)
     line(page,X,102,AUTHOR,11,color=MID)
-    line(page,X,151,"Supplementary figures",13,True,TEAL)
-    line(page,W-X,151,"Page",10,True,MID,True)
+    line(page,X,137,"Supplementary figures",13,True,TEAL)
+    line(page,W-X,137,"Page",10,True,MID,True)
     for i,key in enumerate(keys,1):
-        y = 162+18.5*i
+        y = 142+17*i
         line(page,X,y,key,10,True,BLUE)
         line(page,X+38,y,FIGURES[key][0],10.5)
         line(page,W-X,y,"S"+str(i+1),10,True,TEAL,True)
         page.insert_link(dict(kind=pdf.LINK_GOTO, page=i, to=pdf.Point(0,0),
                               **{"from":pdf.Rect(X,y-13,W-X,y+4)}))
-    rule(page,405)
-    line(page,X,437,"Supplementary tables",13,True,TEAL)
-    line(page,W-X,437,"Rows",10,True,MID,True)
+    rule(page,360)
+    line(page,X,384,"Supplementary methods",13,True,TEAL)
+    line(page,W-X,384,"Page",10,True,MID,True)
+    for i,heading in enumerate(sm.HEADINGS):
+        y = 405+17*i
+        line(page,X,y,str(i+1),10,True,BLUE)
+        line(page,X+38,y,heading,10.5)
+        number = len(keys)+i+1
+        line(page,W-X,y,"S"+str(number+1),10,True,TEAL,True)
+        page.insert_link(dict(kind=pdf.LINK_GOTO,page=number,to=pdf.Point(0,0),
+                              **{"from":pdf.Rect(X,y-13,W-X,y+4)}))
+    rule(page,437)
+    line(page,X,461,"Supplementary tables",13,True,TEAL)
+    line(page,W-X,461,"Rows",10,True,MID,True)
     counts = defaultdict(int)
     with ZipFile(out/"Supplementary_Tables.zip") as z:
         for r in DictReader(z.read("Guide.tsv").decode().splitlines(),delimiter="\t"):
@@ -139,7 +180,7 @@ def contents(page,out,keys):
             counts[int(label[1])] += int(r["rows"])
     check(set(counts)==set(range(1,len(SUMMARIES)+1)), "Table coverage")
     for i,label in enumerate(SUMMARIES,1):
-        y = 451+20*i
+        y = 465+17.5*i
         line(page,X,y,"S"+str(i),10,True,BLUE)
         line(page,X+38,y,label,10.5)
         line(page,W-X,y,f"{counts[i]:,}",10,True,MID,True)
@@ -150,8 +191,9 @@ def contents(page,out,keys):
 
 def run(out):
     keys = ["S"+str(i) for i in range(1,13)]
+    sm.confirm()
     document = pdf.open()
-    for _ in range(len(keys)+1):
+    for _ in range(len(keys)+len(sm.METHODS)+1):
         document.new_page(width=W,height=H)
     toc = [[1,"Supplementary data",1]]
     used = {}
@@ -160,9 +202,15 @@ def run(out):
         if not i:
             contents(page,out,keys)
             continue
-        key = keys[i-1]
-        used[key] = round(plate(page,out,key),2)
-        toc.append([2,key+". "+FIGURES[key][0],i+1])
+        if i <= len(keys):
+            key = keys[i-1]
+            used[key] = round(plate(page,out,key),2)
+            toc.append([2,key+". "+FIGURES[key][0],i+1])
+        else:
+            j = i-len(keys)-1
+            label = "Methods "+str(j+1)
+            used[label] = method_page(page,j)
+            toc.append([2,label+". "+sm.HEADINGS[j],i+1])
         page.insert_link(dict(kind=pdf.LINK_GOTO, page=0, to=pdf.Point(0,0),
                               **{"from":pdf.Rect(W-X-140,18,W-X,40)}))
     document.set_toc(toc,collapse=0)

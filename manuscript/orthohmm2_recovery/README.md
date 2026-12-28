@@ -184,7 +184,10 @@ python -B verify_book.py "$OUT"
 
 The separate file `Supplementary_Data.pdf` contains an index of
 figures and tables, a bookmark and a page per figure (S1 to S12),
-captions and plain-language alternative text. The figure numbers
+captions and plain-language alternative text. Two pages of methods
+follow the figures. These document the selected implementation,
+including the exact numerical examples from R1007. The reader checks
+text, cells and placement in the printed copy. The figure numbers
 are not page numbers. Tables are supplied as the workbook and ZIP.
 The program runs only on prints that passed the figure readback.
 It embeds the original vector streams at 500 pt width rather than

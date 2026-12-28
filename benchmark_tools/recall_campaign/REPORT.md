@@ -242,6 +242,20 @@ and +0.675/-0.029 (Seq core separation or Phy root selection).
 These are interaction-aware arithmetic allocations, not standalone
 effects or new user settings. See [R531](R531_attribution.tsv).
 
+### How can one hit give several pairs?
+
+Consider two groups of two genes, all in different species. If the
+only link is reciprocal and the two families survive reconciliation
+intact, it can support **four** new pairs in Phy, of which three
+have no direct HMM match. If the tree divides either group, the same
+link cannot join them. In the [constructed example](METHOD_EXAMPLES.md),
+either a stronger same-species hit or shortening one protein changes
+the decision in only one mode, and in opposite directions. Four
+singletons from one former group illustrate the stricter support
+required in Phy. All [three implementations](R1007_examples.tsv)
+agree. These are numerical examples for the Supplementary Methods,
+not additional biological evidence.
+
 ### Which part of family expansion mattered?
 
 R659-R665 used identical input order, primary search and seed

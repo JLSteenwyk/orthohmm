@@ -672,3 +672,23 @@ then collect checks and origins on qfo. Run
 distinction between origins in SUPPORTED_COMPLETION.md. Do not
 add assessed unique keys across units within a scorer: their
 per-endpoint totals are repeated for the unit breakdown.
+
+## 11. Reproduce the examples without the biological data
+
+Use an installed copy of the selected application (967f2b39) and
+the matching CPU dependencies. From the research directory:
+
+```sh
+python -B recovery_examples.py
+```
+
+The test creates small in-memory inputs. [METHOD_EXAMPLES.md](METHOD_EXAMPLES.md)
+defines expected nominations, joins and pair evidence before execution.
+The alphabet and program decisions come from the installed implementation.
+The support and strength illustrate arithmetic on the stated inputs,
+not logged timing or values extracted from a production trace. See
+[R1007](R1007_examples.tsv). To verify all recorded builds in the
+archive, call `recovery_examples.run()` with the R138, R540 and R961
+build directories present and the recorded single-CPU environment.
+The printed worked examples also require the separate supplementary
+book export in `../../manuscript/orthohmm2_recovery/`.

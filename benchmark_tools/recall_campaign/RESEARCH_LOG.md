@@ -14274,3 +14274,16 @@ VGNC and TreeFam-A and these predictions. No inference change.
 Before checking the examples, fix nominations and joins in
 METHOD_EXAMPLES.md. These tests explain a step in the calculation,
 not an opportunity to select new settings. No reference data used.
+
+### R1007. Check the methods against the program
+
+A preliminary R138 example passed. The serialized run checked 45 CPU
+files per build and obtained the specified results in 967f2b39,
+f9409c9d and 508da156. Four additional Phy pairs at medium confidence,
+none after either the split in B or a length ratio of 0.6. The
+same-species rival prevented a Seq join but left Phy unchanged.
+Seq included the fourth isolated copy; Phy required one more link.
+Five tests passed including the neighboring integer lengths. No
+biological estimates from invented numbers. Checked both printed
+pages against the numerical record. All twelve figure streams
+remain identical to the independently verified PDFs.

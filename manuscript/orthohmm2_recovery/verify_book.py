@@ -11,6 +11,8 @@ from zipfile import ZipFile
 import pymupdf as pdf
 import numpy as np
 
+import supplement_methods as sm
+
 
 def need(flag, label):
     if not flag:
@@ -38,14 +40,47 @@ def comparison(p,source):
     return int(change.max())
 
 
+def methods(f):
+    sm.confirm()
+    for j,parts in enumerate(sm.METHODS):
+        p = f[13+j]
+        link, = p.get_links()
+        need(link["page"]==0, "Methods return")
+        heading = sm.HEADINGS[j]
+        need(heading in simple(f[0].get_text()) and heading in f.get_toc()[13+j][1],"Methods title")
+        need(not p.get_images() and all(font[1]=="ttf" and "Arial" in font[3]
+                                       for font in p.get_fonts()),"Methods type")
+        expected = [heading]
+        for item in parts:
+            if item is None:
+                expected.extend(cell for row in sm.EXAMPLE for cell in row)
+            else:
+                expected.extend(item)
+        printed = []
+        spans = []
+        for block in p.get_text("dict")["blocks"]:
+            for line in block["lines"]:
+                for span in line["spans"]:
+                    x,y,r,b = span["bbox"]
+                    if y<42 or b>795:
+                        continue
+                    need(47.8<=x<r<=548.2 and b<789 and span["size"]>=10,
+                         ("Methods margins",span["text"]))
+                    for x0,y0,r0,b0 in spans:
+                        need(min(b,b0)-max(y,y0)<1 or min(r,r0)-max(x,x0)<1,"Methods overlap")
+                    spans.append((x,y,r,b))
+                    printed.append(span["text"])
+        need(simple(" ".join(printed))==simple(" ".join(expected)),("Methods readback",j+1))
+
+
 def run(out):
     path = out/"Supplementary_Data.pdf"
     f = pdf.open(path)
     keys = ["S"+str(n) for n in range(1,13)]
-    need(f.page_count==13 and f.metadata["author"]=="Jacob L. Steenwyk", "Front matter")
-    need([r[2] for r in f.get_toc()]==list(range(1,14)),"Bookmarks")
+    need(f.page_count==15 and f.metadata["author"]=="Jacob L. Steenwyk", "Front matter")
+    need([r[2] for r in f.get_toc()]==list(range(1,16)),"Bookmarks")
     cover = f[0]
-    need(sorted(k["page"] for k in cover.get_links())==list(range(1,13)),"Internal links")
+    need(sorted(k["page"] for k in cover.get_links())==list(range(1,15)),"Internal links")
     counts = Counter()
     with ZipFile(out/"Supplementary_Tables.zip") as z:
         for name in z.namelist():
@@ -56,6 +91,7 @@ def run(out):
     for label,count in counts.items():
         word, = [w for w in words if w[4]==label and w[0]<60 and 440<w[1]<735]
         need(any(w[4]==str(count) and w[0]>500 and abs(w[1]-word[1])<2 for w in words),label)
+    methods(f)
     diff = []
     for no,key in enumerate(keys,1):
         p = f[no]
@@ -72,7 +108,7 @@ def run(out):
         need(all(font[1]=="ttf" and "Arial" in font[3] for font in p.get_fonts()),("Fonts",key))
         with pdf.open(out/f"Figure_{key}.pdf") as original:
             diff.append(comparison(p,original[0]))
-    print(dict(verified=len(diff),table_rows=sum(counts.values()),max_channel_deltas=diff,
+    print(dict(verified=len(diff),methods=len(sm.METHODS),table_rows=sum(counts.values()),max_channel_deltas=diff,
                sha256=sha256(path.read_bytes()).hexdigest()))
 
 
