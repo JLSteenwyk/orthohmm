@@ -11,7 +11,7 @@ import remote_rescore as rescore
 
 
 def paths(root,keys):
-    return origin.paths(root,keys)+[root/f"{stage}-{key}" for key in keys for stage in ("J012","J013")]
+    return origin.paths(root,keys)+[root/f"{stage}-{key}" for key in keys for stage in ("J012b","J013b")]
 
 
 def check(root,key,mode):

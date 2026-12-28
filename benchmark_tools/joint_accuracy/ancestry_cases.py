@@ -78,7 +78,7 @@ def load_design(folder,key,view,mode):
 
 
 def paths(root,keys):
-    return [root/f"{prefix}-{key}" for key in keys for prefix in ("J002","J004","J008")]
+    return [root/f"{prefix}-{key}" for key in keys for prefix in ("J002","J004","J008b")]
 
 
 def cases(root,key,mode):

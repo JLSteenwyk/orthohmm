@@ -40,3 +40,7 @@ J016 controls (J016.md). J017 only the single qualifying D choice
 per mode after D-only refit. Check both pairwise and membership
 metrics separately. Seed NumPy at panel creation for future H
 gamma rates and verify regeneration before use.
+
+Use corrected J008b-, J012b-, J013b-Dn extractions (RESEARCH_LOG).
+Ignore obsolete pending list above except J002-J006 and J011 per
+history. Verify paired selection as in J017.md and compare parity.

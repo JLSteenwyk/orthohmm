@@ -66,7 +66,7 @@ def run(dest,mode):
     source,initial = sources(inputs),driver()
     clock,rows = {},[]
     for key in folds.DEV:
-        folder = root/("J008-"+key)
+        folder = root/("J008b-"+key)
         for view in VIEWS:
             with timed(clock,f"{key}-{view}"):
                 d = data.load_design(folder,key,view,mode)

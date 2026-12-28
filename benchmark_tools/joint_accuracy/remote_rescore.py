@@ -37,7 +37,7 @@ def run(dest,key):
     cpus = jr.cli.sim.pin_cores(2)
     jr.identities()
     root = base()
-    inputs = ancestry.paths(root,[key])+[root/f"J012-{key}"]
+    inputs = ancestry.paths(root,[key])+[root/f"J012b-{key}"]
     source = sources(inputs)
     before = driver()
     seal = verify(inputs[-1])

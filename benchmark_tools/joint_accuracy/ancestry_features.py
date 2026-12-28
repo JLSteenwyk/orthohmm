@@ -19,6 +19,12 @@ SETS["phy"]["tree"] = len(FIELDS["phy"])
 
 
 @njit(cache=True)
+def contrast(a,b):
+    # Preserve sign-reversal exactly even when the residual will be tiny.
+    return (a-b)/(.02+(a+b))
+
+
+@njit(cache=True)
 def _triplet(h,bg,g,f,x,y,out):
     a,b = h.species[x],h.species[y]
     ab = witness.distance(h,bg,a,b,g,f)
@@ -41,8 +47,8 @@ def _triplet(h,bg,g,f,x,y,out):
             continue
         observed+=1
         # A common local multiplicative rate should approximately cancel.
-        d = (xu-yu)/(.02+xu+yu)
-        expected = (at-bt)/(.02+at+bt)
+        d = contrast(xu,yu)
+        expected = contrast(at,bt)
         diff = abs(d-expected)
         residual+=diff
         peak=max(peak,diff)

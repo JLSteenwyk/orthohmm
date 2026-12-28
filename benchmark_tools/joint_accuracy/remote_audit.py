@@ -52,7 +52,7 @@ def assess(root,key,mode,out):
             or tuple(seal["thresholds"])!=replay.THRESHOLDS):
         raise ValueError("Unverified diagnostic control")
     matrix = np.load(path/"raw.npy",allow_pickle=False,mmap_mode="r")
-    verify(root/f"J012-{key}")
+    verify(root/f"J012b-{key}")
     for obs in data.cases(root,key,mode):
         view = obs.design.view
         stem = f"{view}-{mode}.npz"
@@ -63,9 +63,9 @@ def assess(root,key,mode,out):
             raise ValueError("Missing proteins in exhaustive check")
         with np.load(path/f"{view}.npz",allow_pickle=False) as f:
             args = (f["index"],remap,matrix,f["significance"])
-        with np.load(root/f"J013-{key}"/stem,allow_pickle=False) as f:
+        with np.load(root/f"J013b-{key}"/stem,allow_pickle=False) as f:
             verify_scores(f["additional"],f["raw"],f["significant"],*args)
-        with np.load(root/f"J012-{key}"/stem,allow_pickle=False) as f:
+        with np.load(root/f"J012b-{key}"/stem,allow_pickle=False) as f:
             verify_scores(f["pairs"],f["raw"],f["significant"],*args)
             for recipe in screen.RECIPES:
                 which = screen.name(recipe)

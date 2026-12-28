@@ -173,3 +173,17 @@ tests incl. both substitution models, caller RNG isolation, nested
 duplications and repeated truth hashes. Run stress_runs.py J016-Un
 Un (Slurm four physical cores, 8 GiB/task, U0 then U1..7 %2).
 Alternate in a counterbalanced order (Seq first U0,3,5,6).
+
+23:40 UTC. c1ecd4de pushed, J016 113193 pilot complete,
+113194 pending. J013-D6 stopped in intact Seq at the exact query
+orientation check; see REJECTED_EXPERIMENTS.md. Before any J005+
+fold fits, recorded the precise additional stratum rules in J017.md,
+after checking J016 U0 for technical success only. One proposal
+per mode; never rank by U. J008b/J012b/J013b denote recomputation,
+NOT three new policies. All settings identical except a numeric
+symmetry correction. Preserve all output directories. Repeat
+ancestry_extract.py J008b-Dn Dn, remote_extract.py J012b-Dn Dn,
+remote_rescore.py J013b-Dn Dn. Then stability_audit.py J013-parity.
+Other driver arguments unchanged. Run development_selection.py
+J017-selection with the full J003 directory as --control. Passed
+18 focused tests and a 54,479-row exact D6 symmetry diagnostic.

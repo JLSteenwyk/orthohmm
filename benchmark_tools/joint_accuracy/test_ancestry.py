@@ -7,7 +7,7 @@ import numpy as np
 from test_witness import example
 from witness_features import anchors
 from witness_graph import Observed,graph
-from ancestry_features import FIELDS,gather,triplets
+from ancestry_features import FIELDS,gather,triplets,contrast
 from ancestry_scopes import intact,make
 from ancestry_trees import events_for_tree,read_guide
 
@@ -17,6 +17,14 @@ def tree(text):
 
 
 class ScopeTests(unittest.TestCase):
+    def test_roundoff(self):
+        pairs = np.random.default_rng(668).uniform(.00001,4.,size=(8192,2))
+        def legacy(a,b):
+            return (a-b)/(.02+a+b)
+        self.assertTrue(any(legacy(a,b)!=-legacy(b,a) for a,b in pairs))
+        for a,b in pairs:
+            self.assertEqual(contrast(a,b),-contrast(b,a))
+
     def test_connected(self):
         # A tree crosses two roots; recovery crosses two sources.
         groups = np.array([0,0,1,1,2,2])
