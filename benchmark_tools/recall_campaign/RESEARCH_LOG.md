@@ -13928,3 +13928,13 @@ were not the first current winner. This is not a discrepancy
 rate. The separate failed replay changed one winner and five
 new significant scores. R946 111473 queued (release01 control
 plus new modules), no changes to either source while pending.
+
+### 00:57 UTC. R973, additional error margins
+
+Precision and recall point estimates do not show the tolerance of
+each gain to new mistakes. State a descriptive count check on the
+two existing R138 modes, using actual scored units, not arbitrary
+label edits. Replacing a true addition by an error leaves the
+number of calls fixed. Use original estimators and verify the
+limits independently. No inference, changes or tuning. See
+RECOVERY_MARGIN.md.
