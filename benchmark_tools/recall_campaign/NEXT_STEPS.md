@@ -111,3 +111,5 @@ Do not change the locked launch files while the series is active.
 111628 R1010 after 111625. Collect only when the four complete
 blocks and readback are done. For the ledger R917 has direct
 receipt support. Verify no outstanding jobs before final export.
+R1012 frozen, R1013..R1016 reserved for the yeast overlap check.
+Do not tune or rerun predictions. New ledger entry after R1016 is R1017.

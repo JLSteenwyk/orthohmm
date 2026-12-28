@@ -14368,3 +14368,25 @@ In the first 88-test run, a negative fixture asked the position
 check to reject position 3 at position 3. Changed the input to
 1 and required all negative fixtures to differ. All 88 focused
 tests passed after correction. No new timing estimates yet.
+
+### R1012. Freeze the yeast exposure diagnostics
+
+2026-12-28 04:53 UTC. The older YGOB admission is a screen for
+novel taxon transfer, not independent families. It predates the
+corrected QfO canonical inputs. Historical target count 976,504,
+current 984,137; exactly one file changed, as specified in the
+earlier QFO_CORRECTED_RELEASE_PROTOCOL_20260917.md. The current
+prediction comparisons already use the corrected QfO panel.
+The 102 target proteomes, 16 queries, old summary, executable,
+target mapping, query preparation and historical driver were
+checked before this new diagnostic. SHA-256 YEAST_EXPOSURE.md:
+45bc7f8bcd31c720311cbcf18878ed2130798e1f5d0f9803cd0ab465257f29b0.
+26 focused tests passed. Original screen files used <2 GiB;
+220 GiB free before starting with a 5 GiB budget. R1013 launch
+with two physical Slurm cores and 48 GiB in the e5c environment:
+
+    python -u yeast_screen.py R1013-ygob
+
+No reference labels or predictions are inputs to the overlap
+search. The result cannot be used to change inference or the
+eligibility of any retained YGOB score.
