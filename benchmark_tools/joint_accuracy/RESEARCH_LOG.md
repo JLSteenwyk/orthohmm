@@ -36,3 +36,16 @@ The number of eligible interactions is not the number of new pairs.
 J004 exports label-free evidence, scoped to observed proteomes and
 the indicated R138 arm. Run witness_extract.py J004-Dn J002-Dn. Keep
 the J004 code fixed while waiting for and running these jobs.
+
+22:19 UTC. J004 code 482be4a4. Slurm 113007 (D0) and
+113008_[1-7%3] after matching J002 tasks. J004 bounds compare
+any independently removable FP and addable TP, ignoring consistency
+constraints, i.e. an optimistic diagnostic ceiling never a prediction.
+J005 uses equal history-view totals, with all optimization and
+reporting labels separate from feature extraction. J006 uses connected
+components on protected atoms and reciprocal untied mean support for
+joins. A literal pair-set implementation agrees over 240 constructed
+action evaluations. 31 local tests passed, including fixed-fold and
+exclusion checks and no-change scores. Run witness_scope.py J004-scope
+D0 ... D7, witness_learn.py J005-<mode>-<fold> <fold> <mode>.
+Do not count J004-pilot-scope D0 as an independent history.
