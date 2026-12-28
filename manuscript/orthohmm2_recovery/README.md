@@ -153,6 +153,11 @@ compilations of existing (partly overlapping) evidence. Do not treat
 the number of rows as the number of independent samples.
 
 Use R902, not the archival R719, for S6a and both paired plots.
+S11d-h separate the two QfO copy-splitting steps from recovery.
+R816 supplies native scored counts, gains and losses, and the
+identities of original joins counted against each other set. S11f
+uses R817 contrasts and S11g uses the R825 guide swaps. S12e-f
+report R898 name switches and R920 fixed-prediction taxon omissions.
 S6f reports hypothetical replacements, not observed errors. The
 workbook reader checks both directions against S6a. Recover the
 counts from R974 and its independent rational check R975.

@@ -232,6 +232,19 @@ def attribution(c):
             and not any(int(r["delta_tp"]) for r in split if r["coverage"] in ("unmapped", "four_plus")), split)
     cite(77, "S9g", "true SwissTrees pairs gained with the expanded guide",
          sum(int(r["delta_tp"]) for r in split), style="count")
+    for policy in ["observed", "no_large"]:
+        r = one("S11e", endpoint=VG, policy=policy)
+        cite(77, "S11e", "VGNC recall gain, " + policy, r["delta_recall"])
+    for ep in [VG, SW]:
+        r = one("S11h", policy="no_large", endpoint=ep, label="positive")
+        if ep == SW:
+            require(int(r["original_in_base"]) == 0, "SwissTrees overlap")
+        else:
+            cite(77, "S11h", "VGNC joins already recovered without a split", r["original_in_base"], style="count")
+        cite(77, "S11h", ep + " true joins under original policy", r["original_joins"], style="count")
+    for policy in ["observed", "no_large"]:
+        r = one("S11d", endpoint=VG, policy=policy, stage="full")
+        cite(77, "S11d", "VGNC errors with recovery, " + policy, r["fp"], style="count")
 
 
 def transfer(c):

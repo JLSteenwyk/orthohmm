@@ -340,6 +340,33 @@ def tables():
         "Phy calls added or removed by recovery. Shared48 scores the original 48 species. Primary columns "
         "count the directions with a significant direct hit in the first search. Do not sum totals and parts.",
         "R707_support", 80, keys=3)
+    add("S11d", "Copy splitting in QfO: delivered predictions",
+        "Phy with the original policy (observed), one split disabled (no_medium or no_large) or both "
+        "disabled (neither). Base and full: without or with family recovery. Native pairs, not co-membership. "
+        "Only observed is in the main comparison.",
+        "R816_scores", 24, [r for r in read("R816_scores") if r["stage"] in ("base","full")], keys=3)
+    add("S11e", "Label changes upon recovery within each copy policy",
+        "Full minus base in S11d. Added and lost true and false calls are counted before averaging. "
+        "Marginal precision uses only the added calls. No bootstrap of individual pairs.",
+        "R816_changes", 12, [r for r in read("R816_changes") if (r["prior"],r["stage"])==("base","full")])
+    add("S11f", "Effects of disabling the copy splits",
+        "Context: S11d stages or their difference (recovery). Named policies minus observed. Medium and large: "
+        "average over the other split. Interaction: neither minus both one-split removals plus observed. "
+        "Intervals use 18 paired SwissTrees families.",
+        "R817_effects", 162, [r for r in read("R817_effects") if r["scope"]=="across"
+                              and r["context"] in ("base","full","recovery")], keys=3)
+    add("S11g", "Effects of family and species tree changes in QfO",
+        "Large split off minus on, before recovery. Medium split active or inactive. Change families and "
+        "species tree (guide) in both orders and average. Their sum equals total. Interaction: change in "
+        "the family effect after changing guide.",
+        "R825_effects", 72, [r for r in read("R825_effects") if r["medium"] in ("active","inactive")
+                             and r["contrast"] in ("family","guide","total","interaction")], keys=3)
+    add("S11h", "Which original joins were already present after changing the split rules?",
+        "Original joins: pairs added between families with both split rules in place. New joins: analogous "
+        "pairs under the indicated policy. Original in base: already called without recovery. Full comprises "
+        "root (no joins) and extra (between families). Unrestricted includes unassessed pairs.",
+        "R816_overlap", 28, keys=3, fields="policy endpoint label original_joins new_joins original_in_base "
+                                          "original_in_root original_in_extra original_in_full")
     add("S12a", "Repeatability and input representation",
         "Off and on, original four CPUs (matched), one CPU, reversed records, renamed genes and renamed files "
         "(taxa). The calls column counts changed pair sets after restoring labels. These are not new histories.",
@@ -356,6 +383,17 @@ def tables():
         "Differences from the unchanged score. Joint: both changes. Interaction: joint minus gate-only and "
         "rank-only effects. Unchanged rates need not imply unchanged predictions. Not a precision tolerance.",
         "R901_effects", 120, keys=3)
+    add("S12e", "Gene identifier effects at two decision points",
+        "R: change tied representatives. T: rename tips only for rooting. RT: both. Relative to original "
+        "call differences between names, a switch resolves or induces pair disagreements. Rate deltas: "
+        "switch minus its own input control. Each direction is separate.",
+        "R898_effects", 20, keys=3)
+    add("S12f", "Fixed predictions after taxon omissions",
+        "Delete scored rows touching one or two taxa without rerunning inference. Seq, Phy: recovery minus "
+        "control. Head to head: Phy with recovery minus OrthoFinder-Phy. Lower and higher count negative "
+        "and positive differences. Subsets overlap.",
+        "R920_contrasts", 90, keys=3, fields="endpoint omitted comparison metric subsets positive_min "
+        "positive_max both_p_f1_lower lower ties higher minimum maximum")
     add("S13a", "Precision requirements in development screens",
         "Initial: higher of historical and canonical controls per endpoint. All also includes recovery. "
         "Keep F1: 1 if every endpoint must meet that F1 threshold. Cost: worst precision shortfall. "

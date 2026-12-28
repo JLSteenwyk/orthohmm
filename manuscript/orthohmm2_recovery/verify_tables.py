@@ -212,7 +212,69 @@ def invariants(p):
         check(abs(int(row["gain"])) <= int(row["turnover"]), "signed gain")
     matched_graph(p)
     development(p)
+    perturbations(p)
     check(sum(int(r["complete"]) for r in p["S12a"]) == 1600, "representation cases")
+
+
+def perturbations(p):
+    def grid(rows, keys):
+        index = {tuple(r[k] for k in keys.split()): r for r in rows}
+        check(len(index)==len(rows),"duplicate design cell")
+        return index
+    rates = grid(p["S11d"],"endpoint policy stage")
+    moves = grid(p["S11e"],"endpoint policy")
+    effects = grid(p["S11f"],"endpoint context contrast metric")
+    guide = grid(p["S11g"],"endpoint medium contrast metric")
+    policies = ("observed","no_medium","no_large","neither")
+    for ep in ENDPOINTS[1:4]:
+        for key in policies:
+            a,b = (rates[ep,key,k] for k in ("base","full"))
+            change = moves[ep,key]
+            for code,field in (("tp","lost_tp"),("fp","removed_fp")):
+                check(int(a[code])-int(change[field])==int(change["retained_"+code])==
+                      int(b[code])-int(change["added_"+code]), (ep,key,code))
+            near(int(a["tp"])+int(a["fn"]),int(b["tp"])+int(b["fn"]))
+            for m in METRICS:
+                near(float(b[m])-float(a[m]),change["delta_"+m])
+            for r in (a,b):
+                pr,rc = (float(r[f]) for f in METRICS[:2])
+                near(2*pr*rc/(pr+rc),r["f1"])
+        for m in METRICS:
+            base,full = ([float(rates[ep,k,s][m]) for k in policies] for s in ("base","full"))
+            for c,vals in (("base",base),("full",full),("recovery",[x-y for x,y in zip(full,base)])):
+                a,b,d,e = vals
+                terms = (b-a,d-a,e-a,((b-a)+(e-d))/2,((d-a)+(e-b))/2,e-d-b+a)
+                for k,v in zip((*policies[1:],"medium","large","interaction"),terms,strict=True):
+                    r = effects[ep,c,k,m]
+                    near(r["delta"],v)
+                    check(r["units"]==("18" if ep=="SwissTrees" else "NA"),"interval units")
+            for label,x,y in (("active",0,2),("inactive",1,3)):
+                calls = [float(guide[ep,label,k,m]["delta"]) for k in ("family","guide","total")]
+                near(calls[0]+calls[1],calls[2])
+                near(calls[2],base[y]-base[x])
+    overlap = grid(p["S11h"],"policy endpoint label")
+    for (policy, ep, label), r in overlap.items():
+        base = overlap["observed",ep,label]
+        check(r["original_joins"]==base["new_joins"] and policy in policies, "join count")
+        old, new, b, root, extra, n = (int(r[k]) for k in ("original_joins","new_joins","original_in_base",
+                                      "original_in_root","original_in_extra","original_in_full"))
+        check(min(b,root,extra)>=0 and max(b+extra,n)<=old and root+extra==n and extra<=new,
+              "join overlap")
+        if policy=="observed":
+            check(b==root==0 and n==old==new, "observed joins")
+    totals = Counter()
+    for r in p["S12e"]:
+        old,new,ok,bad,rest = (int(r[k]) for k in ("original","switched","resolved","induced","remaining"))
+        check(new==ok+bad and old-ok+bad==rest,"unbalanced name-switch tally")
+        totals[r["phase"]]+=int(r["contrasts"])
+    check(totals=={"final":700,"additional_large":100},"identifier contrasts")
+    for r in p["S12f"]:
+        n = dict(zip(ENDPOINTS,(12,4,49,15,12)))[r["endpoint"]]
+        k = int(r["omitted"])
+        check(int(r["subsets"])==sum(int(r[v]) for v in ("lower","ties","higher"))==
+              (n if k==1 else n*(n-1)//2), "taxon omissions")
+        check((float(r["minimum"])<0)==(int(r["lower"])>0) and
+              (float(r["maximum"])>0)==(int(r["higher"])>0), "taxon range")
 
 
 def development(p):
