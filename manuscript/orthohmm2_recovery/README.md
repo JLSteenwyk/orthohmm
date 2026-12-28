@@ -239,8 +239,10 @@ retain the original vector PDFs for publication. `review_document.py`
 does not update the online document. It prepares a local Word proof,
 checks citation order, verifies the source text and image order,
 and substitutes the original vector figures into the PDF proof.
-The Word and PDF link destinations must match the source. This checks
-the export, not whether each paper supports the cited claim.
+The Word and PDF web links must match the source. In the review
+PDF, click a main figure reference for the full page, or click the
+figure number in its heading to return to the first mention. These
+checks verify the export, not whether each paper supports its citation.
 
 ## Publication package
 

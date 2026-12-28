@@ -35,3 +35,40 @@ def test_conversion_can_split_a_link_but_not_change_its_target():
     for links in ([], [url+"x"], [url, url+"x"]):
         with pytest.raises(ValueError, match="links"):
             review.verify_links(block, links)
+
+
+@pytest.mark.parametrize("prefix,count",[
+    ("Figure 1A",8),("Figure\n1A",9),("Figure\n1A and Figure 1A",10)])
+def test_round_trip_plate_links(prefix,count):
+    pdf = review.pdf
+    doc = pdf.open()
+    for i in range(5):
+        page = doc.new_page(width=review.W,height=review.H)
+        if i:
+            page.insert_text((46,72),f"Figure {i}. Example")
+        else:
+            value = prefix+" Figure 2C. Figure 3. Figure 4 and Supplementary Figure S2."
+            page.insert_text((46,72),value)
+    blocks = [dict(tag="NORMAL_TEXT",value=value)]
+    positions = {str(n):n+1 for n in range(1,5)}
+    before = [p.get_pixmap().digest for p in doc]
+    links = review.figure_links(doc,blocks,positions)
+    assert len(links)==count
+    with pdf.open(stream=doc.tobytes(),filetype="pdf") as after:
+        review.check_figure_links(after,links)
+        assert [p.get_pixmap().digest for p in after]==before
+        with pytest.raises(ValueError,match="target count"):
+            review.check_figure_links(after,links[1:])
+        wrong = [(i,rect,0,h) for i,rect,n,h in links]
+        with pytest.raises(ValueError,match="PDF target"):
+            review.check_figure_links(after,wrong)
+    doc.close()
+
+
+def test_no_navigation_for_a_missing_figure():
+    with review.pdf.open() as doc:
+        doc.new_page().insert_text((46,72),"Figure 1.")
+        blocks = [dict(tag="NORMAL_TEXT",value="Figure 1. Figure 2.")]
+        with pytest.raises(ValueError,match="citations"):
+            review.figure_links(doc,blocks,{"1":2,"2":3})
+        assert not doc[0].get_links()

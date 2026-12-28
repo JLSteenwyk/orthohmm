@@ -211,6 +211,46 @@ def plain(string):
     return "".join(string.split()).replace("\u207b\u2074\u2070","\u221240").replace("\u00ad","").replace("\ufb01","fi").replace("\ufb02","fl")
 
 
+def figure_links(doc,blocks,placements):
+    """Jump from main citations to the plate and from each title to its first call."""
+    expected = [m.group(1) for r in blocks if r["tag"]=="NORMAL_TEXT"
+                for m in re.finditer(r"\bFigure\s+([1-4])(?:[A-Z])?\b",r["value"])]
+    first,found,layout = {},[],[]
+    body = pdf.Rect(40,44,W-40,H-44)
+    words = [(i,w) for i in range(min(placements.values())-1)
+             for w in doc[i].get_text("words",clip=body)]
+    for (i,left),(j,right) in zip(words,words[1:]):
+        match = re.match(r"([1-4])(?:[A-Z])?\b",right[4])
+        if not re.search(r"\bFigure$",left[4]) or not match:
+            continue
+        key = match[1]
+        found.append(key)
+        first.setdefault(key,(i,max(0,left[1]-50)))
+        target = placements[key]-1
+        if i==j and abs(left[1]-right[1])<2 and left[2]<=right[0]:
+            layout.append((i,pdf.Rect(left[:4])|pdf.Rect(right[:4]),target,0.))
+        else:
+            layout.extend(((i,pdf.Rect(left[:4]),target,0.),(j,pdf.Rect(right[:4]),target,0.)))
+    check(found==expected and tuple(first)==MAIN,("Figure citations",found,expected))
+    for key,(dest,y) in first.items():
+        i = placements[key]-1
+        a,b = doc[i].get_text("words",clip=body)[:2]
+        check((a[4],b[4])==("Figure",key+"."),"Wrong figure heading")
+        layout.append((i,pdf.Rect(a[:4])|pdf.Rect(b[:4]),dest,y))
+    for i,rect,dest,y in layout:
+        doc[i].insert_link({"kind":pdf.LINK_GOTO,"from":rect,"page":dest,"to":pdf.Point(0,y)})
+    return layout
+
+
+def check_figure_links(doc,expected):
+    links = [(p.number,r) for p in doc for r in p.get_links() if r["kind"]==pdf.LINK_GOTO]
+    check(len(links)==len(expected),"PDF target count")
+    for i,rect,dest,y in expected:
+        match = [r for n,r in links if n==i and r["page"]==dest
+                 and max(abs(a-b) for a,b in zip(rect,r["from"]))<.05]
+        check(len(match)==1 and abs(match[0]["to"].y-y)<.05,("PDF target",i,dest))
+
+
 def review(path,blocks,out):
     """Overlay the original vector plates at the exact position of each Word drawing."""
     doc = pdf.open(path)
@@ -251,12 +291,14 @@ def review(path,blocks,out):
     for k,i in placements.items():
         index.append([1,title(k),i])
     doc.set_toc(index)
+    callouts = figure_links(doc,blocks,placements)
     doc.set_metadata(dict(author=AUTHOR,title=PAPER))
     target = path.parent.parent/path.name
     doc.save(target,garbage=4,deflate=True,no_new_id=True)
     with pdf.open(target) as final:
+        check_figure_links(final,callouts)
         verify_links(blocks, (link.get("uri") for p in final for link in p.get_links()))
-    return dict(pages=len(doc), blocks=len(blocks), figures=placements,
+    return dict(pages=len(doc), blocks=len(blocks), figures=placements,internal_links=len(callouts),
                 references=sum(r["tag"]=="REF" for r in blocks),abstract=len(blocks[5]["value"].split()))
 
 
