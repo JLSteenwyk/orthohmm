@@ -18,7 +18,7 @@ import verify_book
 
 
 NAME = "OrthoHMM2_Figures_and_Supplement"
-ORDER = ["GA", *map(str, range(1, 5)), *["S"+str(j) for j in range(1, 13)]]
+ORDER = ["GA", *map(str, range(1, 5)), *["S"+str(j) for j in range(1, 14)]]
 
 
 def vector(path, extent, editable=False):

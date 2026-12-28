@@ -1,4 +1,4 @@
-"""PDF readback independent of the plotting modules, including the two timing studies."""
+"""PDF readback independent of the plotting modules, including all three timing studies."""
 import json
 import math
 from collections import Counter
@@ -69,6 +69,56 @@ def scaling(page,colors):
     if geometry or set(counts.values())!={72}:
         raise ValueError("Number of printed timings")
     return dict(counts)
+
+
+def paired(page,colors):
+    marks = page.get_drawings()
+    points = list(ball(marks,5))
+    ratios = list(ball(marks,3.8))
+    plan = reader("R1009_plan")
+    actual = reader("R1009_records")
+    if len(plan)!=16 or len(actual)!=16 or len(points)!=32 or len(ratios)!=36:
+        raise ValueError("Incomplete paired comparison")
+    values = {(r["block"],r["configuration"]):r for r in actual}
+    if len(values)!=16:
+        raise ValueError("Missing paired data")
+    width = max(4,math.ceil(max(float(r["wall_s"]) for r in actual)/240)*4)
+    for i,p in enumerate(plan):
+        y = 53+13.5*i
+        m,b = p["configuration"],p["block"]
+        r = values[b,m]
+        text_region(page,(2,y-6,27,y+6),b+p["position"])
+        text_region(page,(29,y-6,118,y+6),m)
+        mins = float(r["wall_s"])/60
+        host = float(r["other_busy_cores"])
+        text_region(page,(291,y-6,328,y+6),f"{mins:.2f}")
+        text_region(page,(457,y-6,497,y+6),f"{host:.1f}")
+        at(points,(129+157*mins/width,y,colors[m]))
+        at(points,(352+100*host/192,y,colors[m]))
+    endpoints = ("Elapsed time","CPU time","Peak memory")
+    groups = []
+    for i,(num,den) in enumerate((("Seq","Seq"),("Phy","Phy"),("Phy","Seq"))):
+        a,b = "OrthoFinder-"+num,"OrthoHMM2-"+den
+        start = 316+60*i
+        text_region(page,(2,start+14,99,start+28),a)
+        text_region(page,(2,start+32,99,start+46),b)
+        for j,k in enumerate(("wall_s","cpu_s","task_memory_peak_bytes")):
+            y = start+10+20*j
+            v = [float(values[z,a][k])/float(values[z,b][k]) for z in "ABCD"]
+            groups.append((y,b,v))
+            text_region(page,(100,y-7,176,y+7),endpoints[j])
+            for x,n in zip((413,454,495),(median(v),min(v),max(v))):
+                text_region(page,(x-34,y-7,x+2,y+7),f"{n:.2f}")
+    raw = [q for _,_,sample in groups for q in sample]
+    left = min(-2, math.floor(math.log2(min(raw))))
+    right = max(4, math.ceil(math.log2(max(raw))))
+    for y,b,v in groups:
+        for delta,r in zip((-6.6,-2.2,2.2,6.6),v):
+            at(ratios,(180+186*(math.log2(r)-left)/(right-left),y+delta,colors[b]))
+    for n in range(left,right+1):
+        x = 180+186*(n-left)/(right-left)
+        text_region(page,(x-12,303,x+12,315),f"{2**n:g}")
+    return {"runs":16,"raw_values":32,"paired_ratios":36,"summaries":27}
 
 
 def coverage(pages,data,names):
@@ -332,7 +382,8 @@ def run(out):
     summary = {"graphics":len(pages),"timing":scaling(pages["S7"],colors),
                "coverage":coverage(pages,data,names),"small":historical(pages["S2"]),
                "simulation_levels":simulate(pages["S9"]), "sampling":taxon_panel(pages["S10"],colors),
-               "searches":searches(pages["S11"]), "development":development(pages["S12"])}
+               "searches":searches(pages["S11"]), "development":development(pages["S12"]),
+               "paired":paired(pages["S13"],colors)}
     print(summary)
     (out/"evidence"/"verification.json").write_text(json.dumps(dict(summary=summary,files=checks),indent=2)+"\n")
 

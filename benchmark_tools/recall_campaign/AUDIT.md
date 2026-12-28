@@ -552,3 +552,18 @@ on tree reuse and interpretation.
   changes from those intersections and resamples whole references.
   Only the original files can confirm the identities underlying
   the anonymous transitions.
+
+### Optional: check separately retained outputs
+
+The compact archive does not include the full scientific outputs.
+See REPRODUCE.md section 8 before restoring the linked files.
+Check the 99 copies and the separate R815 directory with
+`python -B storage_check.py --check /restored/benchmarks/work`.
+For the additional 48 diagnostic tables use
+`python -B ablation_archive.py --check /restored/benchmarks/work/recall_20261225/results`.
+Only verification of the alternative compressed representation
+needs the external zstd program. Use the original relative paths
+and regular files. No transfer of private absolute links is needed.
+Use the same commands for the remaining 77 derived files, changing
+the script name to `feature_archive.py` and the compressed root to
+`compressed-features-20261228`.

@@ -16,10 +16,10 @@ from report import table
 
 
 RENDER = """workflow aggregate frontiers transfer conditions families expansion scaling
-    losses simulation_panel taxon_panel search_panel price_panel overview legend tables
+    losses simulation_panel taxon_panel search_panel price_panel direct_panel overview legend tables
     verify_tables""".split()
 FINISH = ("evidence", "verify_supplement", "plate_book", "publication_package")
-KEYS = ("GA", *map(str, range(1, 5)), *("S"+str(i) for i in range(1, 13)))
+KEYS = ("GA", *map(str, range(1, 5)), *("S"+str(i) for i in range(1, 14)))
 BOOK = ("Supplementary_Data.pdf", "OrthoHMM2_Figures_and_Supplement.zip",
         "evidence/verification.json", "evidence/tables.json", "evidence/Graphics_exports.tsv",
         *(f"evidence/Figure_{i}.readback.json" for i in (2, 3, 4)))

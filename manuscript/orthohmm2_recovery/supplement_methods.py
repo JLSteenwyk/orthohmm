@@ -6,6 +6,7 @@ from pathlib import Path
 HEADINGS = (
     "Finding matches and joining complementary families",
     "From a family link to an ortholog pair",
+    "How scoring a gene differs from scoring a pair",
 )
 
 # Blank heading denotes another paragraph. None denotes the example table.
@@ -93,6 +94,51 @@ METHODS = (
          "The examples use constructed scores, not benchmark families. The research script "
          "recovery_examples.py reproduces the decisions with OrthoHMM revision 967f2b39."),
     ),
+    (
+        ("An example with two reference families",
+         "Suppose one reference family contains A, B, C and D and another contains E, F, G and H. "
+         "J and K belong to neither. Initially the predicted groups are AB, CD, EFGJ, H and K. "
+         "Joining AB with CD adds four correct pairs. Joining H with K adds one incorrect pair. "
+         "Both reference families have the same size, so they carry equal weight."),
+        ("",
+         "The first prediction recovers five correct pairs and adds three incorrect ones, each involving J. "
+         "Pair precision therefore increases from 5/8 to 9/13 after the joins. In contrast, all four "
+         "members of ABCD already belonged to groups containing only members of their reference family. "
+         "Their gene precision cannot increase further. Each of E, F and G retains a score of 3/4. "
+         "The score for H falls from 1 to 1/2. Mean gene precision falls from 29/32 to 27/32."),
+        ("What counts as a match?",
+         "The primary OrthoBench comparison used pairs of distinct genes. A reference family of n genes "
+         "contains n(n \u2212 1)/2 pairs. Each recovered pair counts once. Each pairing of a reference gene "
+         "with an outside gene counts against that reference, except for genes marked uncertain for that "
+         "family. The counts for each family are divided by n \u2212 1 before pooling."),
+        ("",
+         "The additional analysis used the same uncertainty masks and required disjoint predictions "
+         "(Supplementary Table S16). For a reference gene, let a be the number of members of its family in "
+         "its predicted group, including itself. Let e count the other eligible proteins in the group. "
+         "Gene precision is a/(a + e) and gene recall is a/n. Both measures are averaged over assigned genes "
+         "within a family and then over families, weighted by n. A family with no assigned genes scores zero."),
+        ("Why do singleton records matter?",
+         "An isolated gene adds no pair. Keeping its record gives it full gene precision and recall of 1/n. "
+         "Removing that record changes which genes enter the family average. Neither reading adds missing genes. "
+         "The comparison uses 20,000 paired draws of 70 reference families and 70 single omissions. "
+         "The supplementary gene analysis followed method selection and did not alter the main scores."),
+        ("",
+         "A fusion places genes from more than one reference family in one group. A fission splits a "
+         "reference family across several groups. For each family, entropy uses the proportions of its n "
+         "genes in each predicted group, with one additional class for missing genes. The sum of \u2212p ln(p) "
+         "over nonempty classes is divided by ln(n). Family size weights the mean."),
+        ("How can the change in pair precision be attributed?",
+         "For each gene let h = (a \u2212 1)/[2(n \u2212 1)] and f = e/(n \u2212 1). The factor of two avoids counting "
+         "each true pair twice. Let P be the original pair precision and D the sum of h + f over genes after "
+         "recovery. The changes in h and f for any set of genes contribute (1 \u2212 P) times the change in h "
+         "divided by D and \u2212P times the change in f divided by D, respectively. Table S16d reports both terms."),
+        ("Comparison with published groups",
+         "A separate calculation used the three OrthoFinder3 sheets in Supplementary Data 1 of Emms et al. "
+         "(2026; doi:10.1038/s41592-026-03126-6). Two readers reconstructed seven groups split across adjacent "
+         "spreadsheet rows. The analysis varied whether group sizes counted all 15 species or only the 12 in "
+         "the local reference and whether uncertain genes were excluded. Neither the input sets nor the "
+         "inference settings match the local study. Table S16f checks published numbers, not relative performance."),
+    ),
 )
 
 EXAMPLE = (
@@ -105,6 +151,20 @@ EXAMPLE = (
 
 
 def confirm():
+    # Weights are equal for the two four-member references in Methods 3.
+    families = ("ABCD","EFGH")
+    for groups,pair,gene in ((("AB","CD","EFGJ","H","K"),(5,3),(29,32)),
+                            (("ABCD","EFGJ","HK"),(9,4),(27,32))):
+        tp = fp = 0
+        total = 0.
+        for ref in families:
+            for group in groups:
+                a = len(set(ref).intersection(group))
+                tp += a*(a-1)//2
+                fp += a*(len(group)-a)
+                total += a*a/len(group)
+        if (tp,fp)!=pair or total/8!=gene[0]/gene[1]:
+            raise ValueError("Scoring example")
     root = Path(__file__).resolve().parents[2]/"benchmark_tools/recall_campaign"
     with (root/"R1007_examples.tsv").open() as f:
         data = list(DictReader(f,delimiter="\t"))

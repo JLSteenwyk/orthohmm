@@ -555,6 +555,97 @@ def tables():
         "Peak memory is for the full task. Do not pool with S1 or compare to OrthoFinder here.",
         "R978_ratios", 9, [r for r in read("R978_ratios") if r["metric"] in
                            {"wall_s", "cpu_s", "task_memory_peak_bytes"}], keys=3)
+    window = read("R1009_records")
+    add("S15a", "Recovery and OrthoFinder on four proteomes",
+        "Separate balanced study, 73,266 proteins, 32 physical cores, 128 GiB. Both OrthoHMM2 modes use recovery. "
+        "Task peak includes more than anonymous memory. RSS sums processes. Utilization: CPU time divided by "
+        "32 times elapsed time. Busy siblings: load on paired hardware threads. Backups overlapped A3, B4, D2 and D3.",
+        "R1009_records", 16, window, keys=3,
+        fields="block position configuration run job wall_s cpu_s task_memory_peak_bytes peak_anon_bytes "
+        "peak_rss_bytes utilization other_busy_cores busy_siblings")
+    add("S15b", "Resource use and concurrent activity",
+        "A to D: measured values per block in S15a. MAD: unscaled median absolute deviation. "
+        "Other busy cores: mean number of busy logical CPUs outside the task, out of 192. Neither time nor resource use is adjusted for load.",
+        "R1011_resources", 32)
+    add("S15c", "Paired ratios, OrthoFinder to OrthoHMM2",
+        "One ratio per block. Above one: the OrthoHMM2 value was lower. "
+        "Median and MAD summarize ratios, not marginal times. Use only for the four-proteome input in S15a.",
+        "R1011_ratios", 15, keys=3)
+    direct = indexed(window, "run job")
+    steps = []
+    for r in read("R1009_stages"):
+        m = direct[r["run"], r["job"]]
+        steps.append(dict(**select(m, "block position configuration job"), **select(r, "definition stage seconds")))
+    add("S15d", "Stage durations and cumulative timestamps",
+        "OrthoHMM2: elapsed seconds per stage. OrthoFinder: cumulative timestamps at whole-second precision "
+        "from its start message, not stage durations. Use S15a for the entire command.",
+        "R1009_records R1009_stages", 132, steps, keys=3)
+    add("S15e", "Output agreement across the four blocks",
+        "A to D: counts or SHA-256 digests. Distinct: number of values across the blocks. Matching: blocks equal "
+        "to the same treatment in S1 (block A or 1). OrthoFinder pairs and tree: raw files. Pair set and rooted topology: "
+        "independent of output order. MCL: initial clustering.",
+        "R1011_outputs", 36, keys=2)
+    add("S15f", "OrthoFinder-Phy family files relative to block A",
+        "Records sorted by identifier within files. Unequal: files with different records; unequal ungapped: "
+        "after deleting gaps. Missing and new count file names. Sequences_ids: family inputs. Alignments_ids: "
+        "aligned families, not restricted to the species tree.",
+        "R1047_families", 8, fields="block stage source_job files missing new unequal unequal_ungapped canonical_sha256")
+    lengths = indexed(read("R1047_branches"), "block branch")
+    species = []
+    for r in read("R1047_species"):
+        item = select(r,"block source_job columns removed added alignment patterns tree")
+        for j in range(1,7):
+            entry = lengths[r["block"],str(j)]
+            require(entry["source_job"]==r["source_job"],"tree job")
+            item["edge_"+str(j)] = entry["length"]
+        species.append(item)
+    add("S15g", "OrthoFinder-Phy species alignments and branch lengths",
+        "Columns in the species alignment. Removed and added count site patterns with multiplicity versus block A, "
+        "ignoring order. Edges in clade order: C. elegans, D. melanogaster, other three taxa excluding C. elegans, "
+        "G. gallus, Gallus plus Rattus, R. norvegicus. Digests are SHA-256.",
+        "R1047_species R1047_branches", 4, species)
+    local = [r for r in read("R1033_panels") if r["source"]=="local"]
+    add("S16a", "Eligibility for gene-level scoring on OrthoBench",
+        "Disjoint predictions from S5a. Overlap counts genes in more than one prediction; reference overlap counts "
+        "such genes among the 1,895 labelled proteins. Broccoli remained in the pair analysis only.",
+        "R1033_panels", 12, local, fields="configuration arm groups assigned singletons overlap reference_overlap reason")
+    add("S16b", "Gene and pair measures on the same groups",
+        "Retain or omit reported singletons. Precision and recall refer to genes unless marked pair. "
+        "Self and assignment credits add to pair recall to give gene recall. Fusion and fission refer to reference families.",
+        "R1034_scores", 22, keys=3, fields="configuration arm singletons precision recall pair_precision "
+        "pair_recall pair_f1 self_credit assignment_credit missing_groups missing_genes fusion fission entropy")
+    add("S16c", "Changes with recovery on OrthoBench",
+        "Recovery minus control. Paired 95% intervals from 20,000 draws of 70 reference families. "
+        "Positive, negative and tied: numbers of draws. Leave min and max: omitting one family at a time.",
+        "R1041_intervals", 16, keys=3)
+    add("S16d", "Contributions to the precision change",
+        "Native singletons retained. Each anchor is one reference gene. Hit and out: direction of change in "
+        "reference and outside members of its group. Via true and via false sum to the change in pair precision.",
+        "R1040_components", 18, [r for r in read("R1040_components") if r["singletons"]=="retain"],
+        keys=3, fields="configuration hit_direction out_direction anchors purity_gained purity_lost "
+        "old_singletons new_singletons via_true via_false pair_precision pair_recall precision recall")
+    families = indexed(read("R1041_scope"), "configuration")
+    tests = []
+    for r in read("R1041_signs"):
+        counts = families[r["configuration"],]
+        tests.append(dict(**r, **{"families_"+k: counts[k] if r["singletons"]=="retain" else "NA"
+                                 for k in ("lost","gained","more_reference","more_outside","fewer_outside")}))
+    add("S16e", "Opposite changes in gene and pair precision",
+        "Numbers of paired samples or omissions by sign. Families lost or gained: number containing at least "
+        "one gene with a loss or gain of purity. Family counts describe the original assignments, not resampled data.",
+        "R1041_signs R1041_scope", 8, tests, keys=3)
+    trials = []
+    publication = indexed(read("R1037_panels"), "configuration")
+    values = indexed(read("R1034_article"), "configuration species_in_size apply_mask metric")
+    for r in read("R1035_references"):
+        name = r["configuration"]
+        row = values[name,r["species_in_size"],r["apply_mask"],"precision"]
+        trials.append(dict(**r, **select(publication[name,],"species groups joins"),
+                           precision_change=str(float(row["difference"])/100)))
+    add("S16f", "Readback of the three published OrthoFinder3 sheets",
+        "Not local runs. Species in size: species counted in each group. Mask 1: omit uncertain members. "
+        "Agree: measures matching Table 1.1 of Emms et al. (2026) after rounding. Precision change: calculated minus published, as a fraction.",
+        "R1037_panels R1034_article R1035_references", 12, trials, keys=3)
     require(len(set(p.number for p in panels)) == len(panels), "duplicate worksheet")
     return panels
 

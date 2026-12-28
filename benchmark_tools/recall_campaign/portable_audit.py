@@ -117,6 +117,7 @@ import overlap_check
 import guard_receipts
 import anchor_changes
 import anchor_intervals
+import direct_contrasts
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -577,6 +578,7 @@ def run():
         (guard_receipts,("R998_products","R998_suites",)),
         (anchor_changes,("R1040_changes","R1040_components",)),
         (anchor_intervals,("R1041_intervals","R1041_signs","R1041_scope",)),
+        (direct_contrasts,("R1011_outputs","R1011_resources","R1011_ratios",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

@@ -390,6 +390,14 @@ the extracted tree. This is a reconstruction using existing Iris
 inspections, not a new invocation of Iris. Reserve 0.3 GiB of
 transient storage with this option.
 
+R1031 is the final rendering check. All 118 files in
+[R1031_products.tsv](R1031_products.tsv) matched their new SHA-256
+digests, including the supplementary PDF, both versions of the
+numerical tables, the reassembled package and six verification files.
+It used the 18-plate set (four main figures, 13 supplementaries and
+the graphical abstract). The earlier R1030 receipt tested a smaller
+set. Do not sum the two.
+
 ### Separate storage for new audit work
 
 The four **untimed** checks (publication replay, research tests,
@@ -571,6 +579,72 @@ and its receipt; sort every non-directory file in that tree by
 relative path and hash the newline-delimited JSON triples
 of name, size and SHA-256 in that order. Empty directories and
 modification times do not contribute.
+
+### Check a restoration by value
+
+Use the checks below on independent copies, not the live working
+directories. Confirm that the archive contains file contents rather
+than a link to the original machine. Supply the path corresponding
+to `benchmarks/work`. The first check includes paths under both
+`recall_20261225` and `speed_20261221`.
+
+```sh
+python -B storage_check.py --check /restored/benchmarks/work
+```
+
+R1044 separately covers 48 derived QfO tables for the copy-number
+and species guide interventions in R660, R663, R664, R797-R799,
+R813, R814 and R820-R823. These are counterfactuals, not the
+selected predictions. Preserve each uncompressed file by value
+at its original results path, including when the working path is
+a link. A second backup under `compressed-ablations-20261228`
+mirrors the relative paths below `results` with `.zst` appended.
+These copies are additional to R1042.
+
+```sh
+root=/restored/benchmarks/work/recall_20261225
+python -B ablation_archive.py --check "$root/results"
+python -B ablation_archive.py --compressed "$root/compressed-ablations-20261228"
+```
+
+Either representation suffices to recover those tables. Use the
+corresponding command, or both when possible. Only the compressed
+check requires the optional Zstandard command (`zstd` on PATH).
+It verifies both the exact archive fingerprint and the decompressed
+bytes. To restore from compressed files, decompress to **new**
+regular files under the corresponding relative paths in a private
+results directory. Check the plain files too. Do not decompress
+over the study. R1044_files.tsv gives both sizes and SHA-256 values.
+The original readback used `ablation_archive.py --collect R1044-all`
+with one physical core, 4 GiB and one hour. It verified independent
+devices and used each job's original verified.json, matched to the
+receipt in the corresponding jobs table. Neither test checks all
+data required for a new inference run.
+
+R1046 uses the same procedure for 57 other ablation tables and
+20 derived arrays used in development. The two lists are disjoint.
+Retain both representations when transferring these files. The
+uncompressed copy must occupy the original results path. Do not
+unzip the NumPy containers or regenerate their internal metadata.
+The compressed copy appends `.zst` to the entire original filename.
+R1046_files.tsv contains the sizes, hashes and source job identifiers.
+The original collector was `feature_archive.py --collect R1046-all`
+with the same allocation as R1044.
+
+```sh
+python -B feature_archive.py --check "$root/results"
+python -B feature_archive.py --compressed "$root/compressed-features-20261228"
+```
+
+On the working machine, the uncompressed secondary copies and the
+lossless archives reside on **different local volumes**. The two
+`compressed-*` paths are directory links to an independent private
+backup store. Preserve each directory by value, including the
+operations log, not just the link. The collection scripts resolve
+the archive root once, not links inside it. The primary timing
+volume does not need to contain either backup after restoration.
+There is no new inference requirement for Zstandard or multiple
+devices.
 
 ## 9. Distinguish fixed-output sensitivity from new methods
 
@@ -834,6 +908,26 @@ directories for reproduction, never overwrite an existing record.
    anonymous memory. For OrthoFinder use milestones since start,
    not stage durations. Compare raw and normalized products
    separately.
+
+### Follow up the species-tree variation
+
+With the four complete OrthoFinder-Phy working directories from
+R1009, run `python -B of_lengths.py R1047-all`, one physical CPU,
+4 GiB, one hour and separate audit storage (section 7). Collect
+`species`, `branches` and `families` for dataset `all`. This
+post hoc check uses Biopython. It does not launch inference.
+Check source receipts and tree bytes against R1010. Compare the
+`OG*.fa` files in Sequences_ids and Alignments_ids by file name,
+sorting FASTA records by identifier and then repeating after removing
+gaps. These records are the whole family inventory, not the subset
+used for the species alignment. Hashing ignores FASTA line breaks.
+For SpeciesTreeAlignment.fa, retain the raw digest and compare
+column patterns in species ID order as multisets. For example, an
+extra copy of a site already present still counts as an addition.
+Removed and added sites use A as the reference throughout; they
+do not localize edits. Compare rooted edges by their sorted
+descendant names. The six numbers enumerate these tuples in
+lexicographic order. See Supplementary Table S15f-g.
 
 ## 13. Yeast transfer and development overlap
 

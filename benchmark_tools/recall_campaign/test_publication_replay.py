@@ -23,7 +23,7 @@ def test_inventory():
 def test_masters(tmp_path):
     expected, new = tmp_path/"original", tmp_path/"rebuild"
     names = list(replay.products())
-    assert len(set(names)) == len(names) == 6*(4+12+1)+2
+    assert len(set(names)) == len(names) == 6*(4+13+1)+2
     for root in expected, new:
         for name in names:
             path = root/name

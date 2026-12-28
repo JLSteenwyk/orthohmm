@@ -14988,3 +14988,77 @@ hashes, archive hashes and decompressed bytes. All 28 focused tests
 passed again. The original manifests and comparison files are
 unchanged. Export the two folders by value. The private working
 paths and operations logs must not be added to git.
+
+## Direct timing results and repeatability, 28 December 2026
+
+R1009 and R1010. The final run finished at 13:49 UTC. Every launch
+qualified. Independent Slurm reader 111628 rechecked the 16 receipts,
+inputs, allocation, order, monitor records and output identities.
+Ran direct_review.export(), then direct_contrasts.run() under GNU
+time (local R1011). portable_audit.replay reproduced R1011_outputs,
+R1011_resources and R1011_ratios. report_cards.py verified 30 tables.
+OrthoFinder divided by OrthoHMM2 with recovery: median paired elapsed
+time 3.436 in Seq and 0.816 in Phy. The sequences took median 4.91
+and 15.69 minutes (OrthoHMM2, OrthoFinder), the phylogenetic workflows
+35.86 and 27.87. Phy peak task memory medians were 3.20 and 6.44 GiB.
+The direction of each contrast held across all four blocks. This
+applies only to the four-proteome case and the present shared host.
+Retain the high activity observations and all backup overlaps. Do not
+extend the claim to larger inputs or pool across timing windows.
+
+R1047, 112179. Post hoc readback after the discovery of three tree
+hashes but one topology. Examined all four fresh OrthoFinder-Phy
+outputs. The first raw inspection had already suggested differing
+alignment widths. of_lengths.py verified the four receipts, source
+job numbers and tree hashes, canonicalized the family FASTAs by ID,
+collected species-alignment site counts ignoring column order and
+matched clades and lengths on the rooted trees. Compared with A,
+7, 6 and 9 of the 12,236 aligned family records differed in B, C
+and D. All 24,052 family sequence files and the ungapped alignments
+matched. Each run inferred the same 88,890 pairs. No assertion
+about why the gap placements changed. 55 focused tests passed.
+
+R1042/R1044/R1046. Jobs 111835, 111942 and 112104 completed the
+independent reads on the final storage layout. All 99 duplicates
+and the R815 tree checked. Both representations of every one of
+the 125 additional archived products agreed with the original
+job receipts. REPRODUCE.md specifies the by-value checks. No
+raw backup or working-directory links are in git.
+
+Publication checks: S13 uses all of R1009. S15 includes R1047;
+S16 measures the sensitivity to gene vs. pair scoring. Iris
+identified 68 visible markers and no fixes at 176.39 mm for S13.
+Shortened its title after the supplement margin check failed.
+Reassembled the book after adding S15f-g to match its index
+to the final workbook. Cross-checked 6,167 rows and 87,018 cells
+across the 96 data sheets and their TSVs. Verified 13 supplementary
+figures and three methods pages in the indexed 17-page PDF.
+21 manuscript tests passed and 264 private numerical checks in
+22 text blocks passed. No primary decision changed. R1031 is
+job 112192 in independent temporary storage.
+
+### R1031 and the research tests
+
+R1031 112192 rebuilt all 118 products byte for byte after exporting
+the compact materials into a fresh directory. No raw archive or
+private manuscript was read. The reviewed Iris receipts were used
+only for matching PDFs. R1017 112193 tests the complete set of
+campaign scripts against the R138 installation. R1045 is reserved
+for the final arithmetic verification without the original data.
+
+### 14:17 UTC. Final source snapshot
+
+R1017 112193 returned zero. The campaign suite passed 2,176 tests
+with no skips. Two warnings concerned Numba caching of rank and
+proposals with dynamic globals. 653 test modules, 1,603 research
+Python files and unchanged frozen application. The figure and
+manuscript tests are separate. The full workbook proof succeeded
+on an immutable snapshot after a concurrent draft export yielded
+an empty print proof. All 96 guide titles, identifiers, sources
+and descriptions appeared in the rendered guide. Narrative readback
+after editing still matched 264 numbers; the local manuscript proof
+had 18 pages, 16 internal links, 45 references and four main figures.
+
+Freeze this research snapshot for R981. Use application 508da156
+and end R982 at job 112193, before the two inventory jobs. Selection
+and production predictions have not changed.

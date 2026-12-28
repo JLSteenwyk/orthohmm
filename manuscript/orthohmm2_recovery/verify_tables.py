@@ -605,6 +605,170 @@ def deployments(p):
         near(min(high-middle,middle-low),statistic["mad"])
 
 
+def head_to_head(p):
+    names = ["OrthoHMM2-Seq", "OrthoFinder-Seq", "OrthoFinder-Phy", "OrthoHMM2-Phy"]
+    plan = ((0,1,3,2), (1,2,0,3), (2,3,1,0), (3,0,2,1))
+    rows = p["S15a"]
+    costs = ("wall_s","cpu_s","task_memory_peak_bytes","peak_anon_bytes","peak_rss_bytes")
+    extra = ("utilization","other_busy_cores","busy_siblings")
+    by = {(r["block"],r["configuration"]):r for r in rows}
+    check(len(by)==len(rows)==len({r["job"] for r in rows})==16,"direct window")
+    for i,b in enumerate("ABCD"):
+        for j,idx in enumerate(plan[i],1):
+            r = by[b,names[idx]]
+            check(int(r["position"])==j and r["run"]=="R1009-"+b.lower()+str(j),"direct order")
+            check(all(float(r[f])>0 for f in costs),"timing")
+            near(float(r["wall_s"])*32*float(r["utilization"]),r["cpu_s"])
+
+    def summary(row,values):
+        for k,v in zip("ABCD",values,strict=True):
+            near(v,row[k])
+        a,b,c,d = sorted(values)
+        middle = (b+c)/2
+        deviations = sorted(abs(t-middle) for t in values)
+        for f,v in zip(("minimum","median","maximum","mad","n"),
+                       (a,middle,d,sum(deviations[1:3])/2,4),strict=True):
+            near(row[f],v)
+
+    estimates = {(r["configuration"],r["metric"]):r for r in p["S15b"]}
+    check(len(estimates)==len(p["S15b"])==32,"estimates")
+    for cfg in names:
+        for field in costs+extra:
+            summary(estimates[cfg,field],[float(by[b,cfg][field]) for b in "ABCD"])
+    ratios = {(r["numerator"],r["denominator"],r["metric"]):r for r in p["S15c"]}
+    check(len(ratios)==len(p["S15c"])==15,"contrasts")
+    for num,den in ((1,0),(2,3),(2,0)):
+        for field in costs:
+            r = ratios[names[num],names[den],field]
+            values = [float(by[b,names[num]][field])/float(by[b,names[den]][field]) for b in "ABCD"]
+            summary(r,values)
+            check(int(r["above_one"])==sum(v>1 for v in values) and
+                  int(r["below_one"])==sum(v<1 for v in values) and
+                  int(r["equal"])==values.count(1),"directions")
+    for (block,method),r in by.items():
+        timing = [s for s in p["S15d"] if s["block"]==block and s["configuration"]==method]
+        i = names.index(method)
+        elapsed = i in (1,2)
+        style = "stages_elapsed_s" if elapsed else "stages_wall_s"
+        check(len(timing)==len({s["stage"] for s in timing})==(9,4,9,11)[i],"stage count")
+        check(all(s["definition"]==style and s["job"]==r["job"] and s["position"]==r["position"]
+                  and 0<=float(s["seconds"])<=float(r["wall_s"])+int(elapsed) for s in timing),"clocks")
+        if elapsed:
+            check(min(float(s["seconds"]) for s in timing)==0,"start timestamp")
+    check(len(p["S15d"])==132,"total clocks")
+    inventory = {(r["configuration"],r["field"]):r for r in p["S15e"]}
+    check(len(inventory)==len(p["S15e"])==36,"direct inventory")
+    first = {r["configuration"]:r["job"] for r in p["S1"] if r["block"] in ("A","1")
+             and r["recovery"] in ("on","NA") and r["proteomes"]=="4"}
+    check(set(first)==set(names),"original references")
+    for (cfg,k),r in inventory.items():
+        check(first[cfg]==r["reference_job"],"reference block")
+        values = [r[b] for b in "ABCD"]
+        check(len(set(values))==int(r["distinct"]) and values.count(r["reference"])==int(r["matching"]),
+              (cfg,k,"matching"))
+        check(r["reference_job"] not in {x["job"] for x in rows},"reused observation")
+        if k=="genes":
+            check(set(values)=={"73266"},"gene count")
+    for k in ("pair_set","rooted_topology","tree","pairs","mcl","partition"):
+        check((names[2],k) in inventory,("OrthoFinder field",k))
+    original = p["S15g"][0]
+    check(len(p["S15g"])==4 and original["block"]=="A" and len(p["S15f"])==8,"species trees")
+    for b,r in zip("ABCD",p["S15g"],strict=True):
+        job = by[b,names[2]]["job"]
+        check(r["block"]==b and r["source_job"]==job and r["tree"]==inventory[names[2],"tree"][b],
+              "species tree file")
+        check(int(original["columns"])-int(r["removed"])+int(r["added"])==int(r["columns"]),
+              "site-pattern counts")
+        check(all(float(r["edge_"+str(i)])>0 for i in range(1,7)),"branch lengths")
+        matches = [s for s in p["S15f"] if s["block"]==b]
+        check({s["stage"] for s in matches}=={"Sequences_ids","Alignments_ids"},"family lists")
+        for s in matches:
+            check(s["source_job"]==job and s["missing"]==s["new"]==s["unequal_ungapped"]=="0",
+                  "family identity")
+            base, = [a for a in p["S15f"] if a["stage"]==s["stage"] and a["block"]=="A"]
+            check(s["files"]==base["files"] and (s["unequal"]=="0")==
+                  (s["canonical_sha256"]==base["canonical_sha256"]),"family file hashes")
+    for key in ("tree","alignment","patterns"):
+        check(len({s[key] for s in p["S15g"]})==3,("species variation",key))
+
+
+def gene_scores(p):
+    prior = {(r["configuration"],r["arm"]):r for r in p["S5a"] if r["endpoint"]=="OrthoBench"}
+    local = {(r["configuration"],r["arm"]):r for r in p["S16a"]}
+    check(set(prior)==set(local) and len(local)==12,"membership scope")
+    rates = {(r["configuration"],r["arm"],r["singletons"]):r for r in p["S16b"]}
+    for k,r in local.items():
+        for column in ("groups","assigned","overlap"):
+            check(prior[k][column]==r[column],column)
+        if k[0]=="Broccoli":
+            check(r["overlap"]=="385" and r["reference_overlap"]=="2"
+                  and r["reason"]=="overlap","multiple assignments")
+            continue
+        check(r["overlap"]=="0" and r["reason"]=="eligible",k)
+        for mode in ("retain","omit"):
+            item = rates[(*k,mode)]
+            for m in METRICS:
+                near(item["pair_"+m],prior[k][m])
+            near(float(item["pair_recall"])+float(item["self_credit"])+float(item["assignment_credit"]),
+                 item["recall"])
+            if not int(r["singletons"]):
+                for column in ("precision","recall","missing_genes","fission"):
+                    near(item[column],rates[(*k,"retain")][column])
+    check(len(rates)==22,"partitions")
+    differences = {}
+    for r in p["S16c"]:
+        name,mode,m = (r[k] for k in ("configuration","singletons","metric"))
+        for arm in ("control","recovery"):
+            near(r[arm],rates[name,arm,mode][m])
+        near(float(r["recovery"])-float(r["control"]),r["change"])
+        check(int(r["samples"])==sum(int(r[k]) for k in ("positive","negative","tied"))==20000
+              and float(r["low"])<=float(r["high"])
+              and float(r["leave_min"])<=float(r["leave_max"]),m)
+        differences[name,mode,m] = r
+    check(len(differences)==16,"paired changes")
+    for name in ("OrthoHMM2-Seq","OrthoHMM2-Phy"):
+        x = [r for r in p["S16d"] if r["configuration"]==name]
+        axes = ("lower","same","higher")
+        check(sum(int(r["anchors"]) for r in x)==1895 and
+              {(r["hit_direction"],r["out_direction"]) for r in x}=={(i,j) for i in axes for j in axes},name)
+        for r in x:
+            near(float(r["via_true"])+float(r["via_false"]),r["pair_precision"])
+            check(int(r["purity_gained"])+int(r["purity_lost"])<=int(r["anchors"]),"excess members")
+        for m in ("precision","recall","pair_precision","pair_recall"):
+            near(sum(float(r[m]) for r in x),differences[name,"retain",m]["change"])
+        for arm,k in (("control","old_singletons"),("recovery","new_singletons")):
+            near(sum(int(r[k]) for r in x),1895*float(rates[name,arm,"omit"]["missing_genes"]))
+    for r in p["S16e"]:
+        total = int(r["total"])
+        which = r["configuration"],r["singletons"]
+        for prefix,m in (("gene","precision"),("pair","pair_precision")):
+            ref = differences[(*which,m)]
+            signs = ("positive","negative","tied")
+            check(total==sum(int(r[prefix+"_"+k]) for k in signs),"incomplete signs")
+            if r["analysis"]=="bootstrap":
+                check(total==20000 and all(ref[k]==r[prefix+"_"+k] for k in signs),which)
+            else:
+                check(total==70 and r["analysis"]=="omit_one","family omissions")
+                if float(ref["leave_min"])>0:
+                    check(r[prefix+"_positive"]=="70","loss on deletion")
+                if float(ref["leave_max"])<0:
+                    check(r[prefix+"_negative"]=="70","gain on deletion")
+        for event,a,b in (("pair_up_gene_down","pair_positive","gene_negative"),
+                          ("pair_down_gene_up","pair_negative","gene_positive")):
+            check(max(0,int(r[a])+int(r[b])-total)<=int(r[event])<=min(int(r[a]),int(r[b])),event)
+    seen = set()
+    for r in p["S16f"]:
+        name = r["configuration"]
+        joins = dict(OF3_Align_ST=4,OF3_DB=2,OF3_Linear=1)
+        check(r["species"]=="15" and int(r["joins"])==joins[name],name)
+        key = (r["species_in_size"],r["apply_mask"])
+        match = abs(float(r["precision_change"]))<=.000005+1e-14
+        check(int(r["measures"])==7 and int(r["agree"])==6+match
+              and r["different"]==("none" if match else "precision"),key)
+        seen.add((name,*key))
+    check(seen=={(x,k,b) for x in joins for k in ("15","12") for b in ("0","1")},"readback scope")
+
+
 def matched_graph(p):
     calibration = [r for r in p["S10c"] if r["split"] == "calibration"]
     selected = min(calibration, key=lambda r: (abs(float(r["difference"])), float(r["cutoff"])))
@@ -650,6 +814,8 @@ def main(out):
     tables, total = products(out)
     official(tables)
     deployments(tables)
+    gene_scores(tables)
+    head_to_head(tables)
     joint_changes(tables)
     yeast(tables)
     yeast_mix(tables)

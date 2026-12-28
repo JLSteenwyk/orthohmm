@@ -43,11 +43,11 @@ def comparison(p,source):
 def methods(f):
     sm.confirm()
     for j,parts in enumerate(sm.METHODS):
-        p = f[13+j]
+        p = f[14+j]
         link, = p.get_links()
         need(link["page"]==0, "Methods return")
         heading = sm.HEADINGS[j]
-        need(heading in simple(f[0].get_text()) and heading in f.get_toc()[13+j][1],"Methods title")
+        need(heading in simple(f[0].get_text()) and heading in f.get_toc()[14+j][1],"Methods title")
         need(not p.get_images() and all(font[1]=="ttf" and "Arial" in font[3]
                                        for font in p.get_fonts()),"Methods type")
         expected = [heading]
@@ -76,11 +76,11 @@ def methods(f):
 def run(out):
     path = out/"Supplementary_Data.pdf"
     f = pdf.open(path)
-    keys = ["S"+str(n) for n in range(1,13)]
-    need(f.page_count==15 and f.metadata["author"]=="Jacob L. Steenwyk", "Front matter")
-    need([r[2] for r in f.get_toc()]==list(range(1,16)),"Bookmarks")
+    keys = ["S"+str(n) for n in range(1,14)]
+    need(f.page_count==17 and f.metadata["author"]=="Jacob L. Steenwyk", "Front matter")
+    need([r[2] for r in f.get_toc()]==list(range(1,18)),"Bookmarks")
     cover = f[0]
-    need(sorted(k["page"] for k in cover.get_links())==list(range(1,15)),"Internal links")
+    need(sorted(k["page"] for k in cover.get_links())==list(range(1,17)),"Internal links")
     counts = Counter()
     with ZipFile(out/"Supplementary_Tables.zip") as z:
         for name in z.namelist():

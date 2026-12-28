@@ -31,6 +31,7 @@ python simulation_panel.py "$OUT"
 python taxon_panel.py "$OUT" --proofs
 python search_panel.py "$OUT" --proofs
 python price_panel.py "$OUT" --proofs
+python direct_panel.py "$OUT"
 python overview.py "$OUT"
 python legend.py "$OUT"
 uv run --isolated --no-project --python 3.12 --with pymupdf==1.27.2.3 python -B evidence.py "$OUT"
@@ -105,8 +106,12 @@ S11 uses the row shading variant after reviewing plain and capped
 intervals. S12 marks only the first and last observed levels so ties
 and dense intermediate points do not obscure the steps.
 
-For the supplemental plates set n to S1..S12 and panels to AB, AB, ABC,
-ABC, ABC, ABC, AB, ABC, AB, ABC, ABC and ABC respectively. Use the original diagram
+S13 compares all four configurations in a third, single-size timing study
+(R1009), with no ratios across windows. It requires all four blocks and
+checks the within-block contrasts against R1011 before rendering.
+
+For the supplemental plates set n to S1..S13 and panels to AB, AB, ABC,
+ABC, ABC, ABC, AB, ABC, AB, ABC, ABC, ABC and AB respectively. Use the original diagram
 `graphical_abstract.pdf` with n=GA, placed width 190.5 and no panels
 argument. Its legend file is for review only, not a submission caption.
 The two score rows are paired changes across the five comparison
@@ -125,7 +130,9 @@ simulation F1 means. S10 adds 24 means, 36 contrasts and 36 intervals
 for the same 48 species. The S11 readback checks all 12 means or
 differences, eight intervals and 30 path-table values. The S12 check
 reconstructs the four step functions from the original input profiles.
-A green proof is not a substitute for a source
+The S13 readback recomputes all 36 ratios from individual runs. It also
+checks the 32 elapsed-time and host activity labels, locations of each
+point, median and range. A green proof is not a substitute for a source
 audit or reading the page at final size.
 
 ## Supplementary tables
@@ -184,9 +191,16 @@ observations do not contribute another replicate to S1.
 The one metadata correction identifies YGOB Phy as group membership
 rather than native pairs. No plotted score or uncertainty limit changed.
 
+S15a-g describe the four-proteome timing panel with recovery and
+OrthoFinder in the same blocks, including alignment and branch-length
+differences. S16a-e report the effect of counting
+genes rather than pairs and retaining or omitting native singletons
+on OrthoBench. S16f is an independent readback of three published
+OrthoFinder3 assignments. It does not supply any of the main scores.
+
 ## Supplementary data for review
 
-After verifying the 17 plates and the table exports, run the following
+After verifying the 18 plates and the table exports, run the following
 with Arial Regular and Bold installed and on the fontconfig path. These
 checks used Python 3.10, PyMuPDF 1.27.2.3 and NumPy 2.2.6.
 
@@ -196,10 +210,11 @@ python -B verify_book.py "$OUT"
 ```
 
 The separate file `Supplementary_Data.pdf` contains an index of
-figures and tables, a bookmark and a page per figure (S1 to S12),
-captions and plain-language alternative text. Two pages of methods
+figures and tables, a bookmark and a page per figure (S1 to S13),
+captions and plain-language alternative text. Three pages of methods
 follow the figures. These document the selected implementation,
-including the exact numerical examples from R1007. The reader checks
+including the exact numerical examples from R1007 and a worked
+example contrasting precision measures (Supplementary Table S16). The reader checks
 text, cells and placement in the printed copy. The figure numbers
 are not page numbers. Tables are supplied as the workbook and ZIP.
 The program runs only on prints that passed the figure readback.

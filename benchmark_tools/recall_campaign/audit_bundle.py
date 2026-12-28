@@ -58,7 +58,10 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     startup_cost
     overlap_units overlap_check
     guard_receipts
-    anchor_changes anchor_intervals""".split()
+    anchor_changes anchor_intervals
+    direct_contrasts
+    storage_check ablation_archive feature_archive
+    of_lengths""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -204,7 +207,12 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R961_sources R962_products R962_launch R998_jobs R998_products R998_suites
     R1039_jobs R1039_inputs R1039_anchors R1040_changes R1040_components R1040_jobs R1041_jobs
     R1041_intervals R1041_scope R1041_signs
-    R1043_jobs R1043_checks""".split()
+    R1043_jobs R1043_checks
+    R1009_plan R1009_records R1009_stages R1010_scientific R1010_jobs R1011_jobs R1011_outputs
+    R1011_resources R1011_ratios
+    R1042_jobs R1042_copies R1042_tree R1044_jobs R1044_files R1046_jobs R1046_files
+    R1047_jobs R1047_branches R1047_species R1047_families
+    R1031_jobs R1031_products""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     prepare_ygob_validation.py audit_ygob_overlap.py orthobench_stage_diagnostics.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
@@ -252,7 +260,7 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
 
 PLOTS = Path("manuscript/orthohmm2_recovery")
 PLOT_MODULES = """aggregate conditions evidence expansion families frontiers legend losses
-    narrative overview plate_book plates price_panel publication_package review_document
+    direct_panel narrative overview plate_book plates price_panel publication_package review_document
     review_plates scaling search_panel simulation_panel supplement_methods tables taxon_panel
     test_narrative test_publication_package test_review_document transfer verify_book verify_supplement verify_tables
     workflow""".split()

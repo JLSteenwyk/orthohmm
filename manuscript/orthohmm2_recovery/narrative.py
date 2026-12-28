@@ -163,6 +163,22 @@ def comparisons(c):
             b["tp"], b["n"], f["added_genes"], f["fp"]]
         cite(i, "S6e", label + " pair and group counts", *numbers, style="count")
 
+    for key in ("pair_precision","precision"):
+        values = [one("S16c",configuration=method,singletons="retain",metric=key)["change"]
+                  for method in (SEQ,OH)]
+        require(all((1 if key=="pair_precision" else -1)*float(x)>0 for x in values),key)
+        cite(76, "S16c", "OrthoBench precision change, absolute, "+key, *map(lambda v:abs(float(v)),values))
+    same = one("S16d",configuration=OH,hit_direction="higher",out_direction="same")
+    outside = one("S16d",configuration=OH,hit_direction="same",out_direction="higher")
+    require(int(same["purity_gained"])==int(same["purity_lost"])==0 and
+            int(outside["purity_lost"])==int(outside["anchors"]),"change in gene purity")
+    cite(76, "S16d", "Phy genes with more reference or only outside partners",
+         same["anchors"],outside["anchors"],style="count")
+    for name in (SEQ,OH):
+        for rule in ("retain","omit"):
+            row = one("S16e",configuration=name,analysis="omit_one",singletons=rule)
+            require(row["total"]==row["pair_up_gene_down"]=="70","paired reversals")
+
 
 def searches(c):
     one, cite = c.one, c.cite
@@ -402,12 +418,44 @@ def speed(c):
     cite(83, "S14e", "Median combined wall seconds in extra stages",
          *(median(float(r["recovery_wall_s"]) for r in c.rows("S14e",version=v))
            for v in ("frozen","release")), style="ratio")
+    times = {}
+    for method in (SEQ, OFSEQ, OH, OF):
+        t = [float(one("S15a", configuration=method, block=block)["wall_s"]) for block in "ABCD"]
+        times[method] = t
+        require(math.isclose(median(t),float(one("S15b", configuration=method, metric="wall_s")["median"])),
+                "four-proteome time")
+        cite(83, "S15a S15b", method + " median minutes with recovery in the comparison",
+             median(t)/60, style="ratio")
+    for num,den in ((OFSEQ,SEQ),(OF,OH)):
+        ratios = [a/b for a,b in zip(times[num],times[den],strict=True)]
+        values = [median(ratios),min(ratios),max(ratios)]
+        reported = one("S15c", numerator=num, denominator=den, metric="wall_s")
+        for v,k in zip(values,("median","minimum","maximum"),strict=True):
+            require(math.isclose(v,float(reported[k]),abs_tol=1e-12), "direct ratio")
+        cite(83, "S15a S15c", num + " divided by " + den + ", block median and limits",
+             *values,style="ratio")
+    loads = [float(r["other_busy_cores"]) for r in c.data["S15a"]]
+    require(len(loads)==16 and 0<=min(loads)<=max(loads)<=192, "busy logical CPUs")
+    cite(83, "S15a", "Mean other busy logical CPUs, minimum and maximum over runs",
+         min(loads), max(loads), style="one")
     require(len(c.data["S14a"]) == 8 and all(r["match"] == "True" for r in c.data["S14a"])
             and [(r["dataset"], r["status"]) for r in c.data["S14b"]] ==
             [("qfo","signal 11"), ("qfo","exit 1")], "completed and failed deployment runs")
     require(len(c.data["S2a"]) == 6 and all(r["differences"] == "0" for r in c.data["S2a"]), "speed replays")
     cite(84, "S3", "OrthoFinder unique pairs", *(one("S3", proteomes=n)["distinct_pairs"] for n in (8, 12)),
          style="count")
+
+    alignments = [one("S15f", block=b, stage="Alignments_ids") for b in "ABCD"]
+    differences = [int(r["unequal"]) for r in alignments[1:]]
+    branches = c.data["S15g"]
+    distinct = {tuple(r["edge_"+str(i)] for i in range(1,7)) for r in branches}
+    require(len(distinct)>1 and all(r["unequal_ungapped"]=="0" for r in alignments),"gap placement")
+    require(len({r["files"] for r in alignments})==1,"file inventory")
+    pairs = one("S15e",configuration=OF,field="distinct_pairs")
+    require(pairs["distinct"]=="1" and one("S15e",configuration=OF,field="rooted_topology")["distinct"]=="1",
+            "OrthoFinder species topology and pairs")
+    cite(84, "S15e S15f S15g", "Differing gap placements, families and native pairs",
+         min(differences), max(differences), alignments[0]["files"], pairs["A"], style="count")
 
     def duration(method, col="elapsed_s"):
         r = c.rows("S2c", method=method, status="validated")

@@ -1617,7 +1617,7 @@ agreement is not proof of the original execution environment.
 
 ## Efficiency
 
-Both timing studies used the shared Threadripper, 32 physical CPU
+The first two timing studies used the shared Threadripper, 32 physical CPU
 cores, 128 GiB per allocation and nested 4/8/12-proteome OrthoBench
 inputs. Three balanced sequential blocks per study, fresh outputs,
 no reuse of predictions. The boundary includes required CLI
@@ -1698,6 +1698,79 @@ See the [plan](R614_plan.tsv), [measurements](R615_records.tsv),
 [independent ratio checks](R978_ratios.tsv). The median absolute
 deviation (MAD) is unscaled. Memory is for the full task. No
 OrthoFinder comparison uses these observations.
+
+### Recovery and OrthoFinder in one timing window
+
+All 16 fresh runs qualified in the [four-block design](DIRECT_WINDOW.md).
+These comparisons concern one selected 4-proteome input (73,266 proteins),
+the size with the highest relative Seq overhead in R179. Recovery
+is on for **both** OrthoHMM2 modes. OrthoFinder 3.1.5 stopped after
+clustering in Seq and ran the full pipeline in Phy. Each treatment
+occupied every position once and followed each other treatment once.
+The first two columns of estimates are separate medians. The next
+columns describe the four ratios within blocks, dividing OrthoFinder
+by OrthoHMM2. MAD is the unscaled median absolute deviation. A ratio
+above 1 favours OrthoHMM2 for the resource indicated.
+
+<!-- direct_cost -->
+| Resource | Mode (OF / OH) | OrthoFinder | OrthoHMM2 | Paired ratio [range] | Ratio MAD | Ratio > 1 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Wall (min) | Seq / Seq | 15.69 | 4.91 | 3.436 [2.917, 4.420] | 0.270 | 4 |
+| Wall (min) | Phy / Phy | 27.87 | 35.86 | 0.816 [0.720, 0.954] | 0.076 | 0 |
+| Wall (min) | Phy / Seq | 27.87 | 4.91 | 6.247 [5.367, 7.208] | 0.694 | 4 |
+| CPU (h) | Seq / Seq | 0.79 | 0.31 | 2.553 [2.368, 2.934] | 0.118 | 4 |
+| CPU (h) | Phy / Phy | 2.04 | 3.49 | 0.597 [0.580, 0.620] | 0.014 | 0 |
+| CPU (h) | Phy / Seq | 2.04 | 0.31 | 6.560 [6.276, 7.387] | 0.175 | 4 |
+| Peak task (GiB) | Seq / Seq | 2.00 | 1.54 | 1.318 [1.265, 1.370] | 0.038 | 4 |
+| Peak task (GiB) | Phy / Phy | 6.44 | 3.20 | 2.070 [1.708, 2.149] | 0.044 | 4 |
+| Peak task (GiB) | Phy / Seq | 6.44 | 1.54 | 4.122 [3.808, 4.390] | 0.150 | 4 |
+<!-- /direct_cost -->
+
+OrthoHMM2-Seq took less time in all four Seq comparisons, and less
+than one fifth of full OrthoFinder time in all four blocks. That
+last comparison spans different inference tasks. For equivalent
+phylogenetic workflows OrthoHMM2 took more time and CPU in every
+block, but used roughly half the peak task memory. Neither a general
+speed advantage nor equality of the Phy pipelines follows.
+
+[Whole commands](R1009_records.tsv) include startup through inference.
+[Stage records](R1009_stages.tsv) are durations for OrthoHMM2, but
+cumulative, whole-second milestones for OrthoFinder. Mean competing
+activity ranged from 183.1 to 188.8 of 192 logical CPUs. Local
+backup work overlapped A3, B4, D2 and D3. File inventories also ran
+during the panel. A comparison on a shared host cannot separate
+their contribution from other contention or scheduling. No timing
+was excluded, rescaled or pooled across studies.
+[Run statistics](R1011_resources.tsv) and [ratios](R1011_ratios.tsv)
+also report anonymous memory and sampled RSS, which are not the
+task peak. The four blocks are technical repeats, not a sample
+of biological datasets.
+
+### Why did the species-tree files differ?
+
+The [product check](R1011_outputs.tsv) found no difference across
+the four runs per mode or the earlier references in the measured
+OrthoHMM2 products. These include candidate, alignment, gene-tree,
+pair and reconciliation fingerprints for Phy. For OrthoFinder-Phy,
+the same 88,890 distinct pairs, partition and rooted topology
+occurred in every block. The raw species tree alone had three
+different hashes among the four blocks. None matched the earlier
+tree file from job 101906.
+
+A [post hoc check](R1047_families.tsv) sorted each family FASTA
+by identifier. The contents of 24,052 OrthoFinder input family
+files agreed. Of 12,236 family alignments, 7, 6 and 9 differed
+from A in B, C and D, respectively. Removing gaps restored
+agreement in every family. The [species alignment](R1047_species.tsv)
+had 1,047,329 to 1,047,334 columns. Its site-pattern counts
+differed, ruling out a change in column order alone.
+B and D had identical species alignments and trees despite
+differences among the wider sets of family alignments.
+The largest range in any of the six corresponding [branch
+lengths](R1047_branches.tsv) was 0.00019. These are differences
+in intermediate and output values, not merely serialization.
+The comparisons locate variation but do not identify a stochastic
+step, establish a cause or exclude additional differences on other data.
 
 ## Limits and alternatives
 
@@ -2137,6 +2210,16 @@ At research revision dbd2b19b, the [research suite](R979_results.tsv)
 passed 1,855 tests with no skips against the installed R138 build.
 Two Numba warnings concerned caching functions with dynamic globals.
 These are not application tests or an addition to line coverage.
+The extended [research tests](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/R1017_results.tsv)
+passed 2,176 tests in 653 modules without skips or failures. The
+two caching warnings recurred. All 1,603 Python files in the
+campaign and the installed R138 build were checked before and
+afterward. Separately, 21 tests of the figure and document
+tools passed. A [fresh export](R1031_products.tsv) reproduced
+118 of 118 hashes, including 18 graphics in multiple formats,
+the workbook and supplementary PDF. This last test reused the
+Iris reports only after confirming the new graphics had the same
+hashes as the inspected ones.
 
 The [log](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/RESEARCH_LOG.md) gives command histories, decisions,
 failure reasons and resource scopes. The [configuration](BEST_CONFIG.json)

@@ -229,6 +229,17 @@ FIGURES = {
         "F1 from 82.98% to 84.69%. For Seq, removing the precision constraint did not raise the best "
         "observed mean F1 of 77.14%."
     ),
+    "S13": (
+        "OrthoHMM2 with recovery versus OrthoFinder",
+        "A, The same 73,266 proteins were analyzed in each run with 32 physical cores and 128 GiB. "
+        "A to D identify blocks and 1 to 4 give the order within a block. Host activity is the mean "
+        "number of busy logical CPUs outside the task, out of 192. OrthoFinder v3.1.5 stopped at clustering (Seq) "
+        "or completed phylogenetic inference (Phy). Both OrthoHMM2 modes used recovery. B, Ratios of "
+        "elapsed time, CPU time and peak task memory within each block. Color identifies the denominator. "
+        "These technical repeats on one selected input were separate from the studies in Supplementary "
+        "Figure S7. Backups overlapped A3, B4, D2 and D3. No adjustment for host load (Supplementary Table S15).",
+        "Four blocks compare elapsed time and host activity. With recovery, OrthoHMM2-Seq finished before OrthoFinder-Seq every time. OrthoHMM2-Phy took longer and used less peak memory than OrthoFinder-Phy in every block."
+    ),
     "GA": (
         "Graphical abstract",
         "A schematic example of recovery and paired changes in mean F1 on the five benchmarks.",

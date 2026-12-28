@@ -434,6 +434,25 @@ def gene_precision():
     return md(("Method","Gained","Lost","Affected families","Pair P","Gene P","Draws","Omissions"),rows)
 
 
+def direct_cost():
+    estimates = keyed(records("R1011_resources"),"configuration","metric")
+    ratios = keyed(records("R1011_ratios"),"numerator","denominator","metric")
+    rows = []
+    for code,label,unit in (("wall_s","Wall (min)",60),("cpu_s","CPU (h)",3600),
+                            ("task_memory_peak_bytes","Peak task (GiB)",2**30)):
+        for of,oh in (("Seq","Seq"),("Phy","Phy"),("Phy","Seq")):
+            a,b = "OrthoFinder-"+of,"OrthoHMM2-"+oh
+            r = ratios[a,b,code]
+            x,y = estimates[a,code],estimates[b,code]
+            for block in "ABCD":
+                check(float(x[block])/float(y[block]),float(r[block]),"paired ratio")
+            rows.append([label,of+" / "+oh, f'{float(x["median"])/unit:.2f}', f'{float(y["median"])/unit:.2f}',
+                         f'{float(r["median"]):.3f} [{float(r["minimum"]):.3f}, {float(r["maximum"]):.3f}]',
+                         f'{float(r["mad"]):.3f}',r["above_one"]])
+    return md(["Resource","Mode (OF / OH)","OrthoFinder","OrthoHMM2","Paired ratio [range]",
+               "Ratio MAD","Ratio > 1"],rows)
+
+
 def tie_choices():
     by = keyed(records("R898_effects"), "phase", "kind", "mode", "arm", "switch")
     rows = []
@@ -506,7 +525,8 @@ def guide_swap():
     return md(["Medium split","Endpoint","Families","Guide","Combined"],result)
 
 
-CARDS = dict(gene_precision=gene_precision,
+CARDS = dict(direct_cost=direct_cost,
+             gene_precision=gene_precision,
              gene_units=gene_units,
              startup=startup,
              deployed=deployed,

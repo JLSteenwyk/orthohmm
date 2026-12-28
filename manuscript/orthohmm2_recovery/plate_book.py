@@ -25,7 +25,7 @@ DARK = (.105, .105, .105)
 MID = (.28, .32, .36)
 RULE = (.72, .76, .78)
 SUMMARIES = [
-    "Resource measurements in both timing studies",
+    "Resource measurements at three sample sizes",
     "Optimization, input files and frozen products",
     "Repeatability of OrthoFinder-Phy",
     "Rank, frontier membership and weighting",
@@ -39,6 +39,8 @@ SUMMARIES = [
     "Repeatability and input representation",
     "Precision constraints across development screens",
     "Deployment, incomplete runs and startup costs",
+    "Paired timings with recovery and OrthoFinder",
+    "OrthoBench scores for pairs and genes",
 ]
 
 
@@ -153,17 +155,17 @@ def contents(page,out,keys):
     line(page,X,137,"Supplementary figures",13,True,TEAL)
     line(page,W-X,137,"Page",10,True,MID,True)
     for i,key in enumerate(keys,1):
-        y = 142+17*i
+        y = 141+15.7*i
         line(page,X,y,key,10,True,BLUE)
         line(page,X+38,y,FIGURES[key][0],10.5)
         line(page,W-X,y,"S"+str(i+1),10,True,TEAL,True)
         page.insert_link(dict(kind=pdf.LINK_GOTO, page=i, to=pdf.Point(0,0),
                               **{"from":pdf.Rect(X,y-13,W-X,y+4)}))
     rule(page,360)
-    line(page,X,384,"Supplementary methods",13,True,TEAL)
-    line(page,W-X,384,"Page",10,True,MID,True)
+    line(page,X,376,"Supplementary methods",13,True,TEAL)
+    line(page,W-X,376,"Page",10,True,MID,True)
     for i,heading in enumerate(sm.HEADINGS):
-        y = 405+17*i
+        y = 395+15.75*i
         line(page,X,y,str(i+1),10,True,BLUE)
         line(page,X+38,y,heading,10.5)
         number = len(keys)+i+1
@@ -181,7 +183,7 @@ def contents(page,out,keys):
             counts[int(label[1])] += int(r["rows"])
     check(set(counts)==set(range(1,len(SUMMARIES)+1)), "Table coverage")
     for i,label in enumerate(SUMMARIES,1):
-        y = 465+17.5*i
+        y = 465+16.0*i
         line(page,X,y,"S"+str(i),10,True,BLUE)
         line(page,X+38,y,label,10.5)
         line(page,W-X,y,f"{counts[i]:,}",10,True,MID,True)
@@ -191,7 +193,7 @@ def contents(page,out,keys):
 
 
 def run(out):
-    keys = ["S"+str(i) for i in range(1,13)]
+    keys = ["S"+str(i) for i in range(1,14)]
     sm.confirm()
     document = pdf.open()
     for _ in range(len(keys)+len(sm.METHODS)+1):
