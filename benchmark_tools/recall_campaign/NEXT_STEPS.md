@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 02:49 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 03:03 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -30,27 +30,24 @@ queue notes are in git history and the dated research log.
 1. Release R540 (f9409c9d, release01). R542 OB and QfO passed
    both modes. Preserve two excluded R541C Seq launches 109282,
    110010. Third 110603 and D 109283 verified (109284).
-   Three Kingdoms and YGOB 109285..290 (E active) with R614
+   Three Kingdoms and YGOB 109285..290 (E exit 0, F active) with R614
    109302..310 after 109290 and R615 109311. Check single datasets
    with deployment_report.one("R542",check="three") etc. Run
    deployment_report.one("R542") without check once all four
    complete and one("R615") after 109311, not other_reports.
    Then release_products.run() R977, startup_cost.run() R978 per
    FINAL_COHORTS.md. Preserve separate comparison windows.
-2. R944..947 and R956..958 numerical check pilot results complete,
-   no biological changes. f5425f28 and 45da20b4 are application
-   commits held locally for joint release tests. R984 111524 and
-   R985 selected stable integer argsort (0.091 s median saving).
-   R986 111531 submitted, release01, do not change application
-   until finished. Collect runs and challenge, then use
-   repeat_final_summary.run() for R987. Compare to R958 per R983. See COMPACT_ORDER.md and GUARD_RELEASE.md. Preserve
-   R836, R743a,b and other failed attempts. No claim of a cause.
-3. R959..962 pending after compact code choice.
-   Build separately from clean commit, keep integrity01 isolated
-   from release01. Run two contracts and guard_suites.py
-   execute in three stages, collect via same script. Review docs
-   and CI. Push and check clean source, rebuild in guard01
-   and verify with guard_freeze.register. R962 after R615 109311
+2. R944..947, R956..958 and R983..987 complete. R986 111531
+   matched all blocks. Use stable integer sort and sparse offset
+   (application 508da156). No inference change. f5425f28,
+   45da20b4 and 508da156 local until R960 verified, then push.
+   Retain R836 and failed attempts; no attribution of a cause.
+3. Validation build integrity01, stamp in private integrity01.json
+   SHA256 39a59dead3269485a2d0a0521625dd70606b91797e1dc82009a5c35e638a10d6.
+   R959 passed JIT and fallback. Sphinx -W passed. R960 111545..7
+   unit (exit 0), int, py pending. Use guard_suites.collect on three jobs
+   then check cumulative coverage and archived fixture. Review CI. Push and check clean source, rebuild in guard01
+   and verify with guard_freeze.register using R986. R962 after R615 109311
    only. Keep R138, release01, guard01 and pilot runs separate.
 4. R979 1855 research tests on dbd2b19b, inventory confirmed.
    Rerun after research edits. Then R981..2 LATE_HISTORY.md.
@@ -92,8 +89,8 @@ R919..955 scientific diagnostics complete; committed readers,
 timings, counts and limitations, no promotion. The official QfO
 recheck agreed on 27 values (R805). No new reserved cases used.
 See RESEARCH_LOG.md and REJECTED_EXPERIMENTS.md. R988..990 verified.
-R991..993: R992 111537 submitted, using the combined R789b
-reader (frozen01). Collect cells on qfo. Then run
-partition_effects.run() R993, attach to the portable audit,
-log the findings and add report lines. Still no changes to
-the selected method or to reference protocols. Next R994.
+R991..993 complete. R993 matched marginal counts and identified
+losses after donor offers. Next R994: distinguish unavoidable
+rejections from conflicts between alternatives. R138 still fixed.
+R994 locked. Build and verify R995/6; R997 per UNAVOIDABLE.md.
+Next free R998. Keep R541, R614, R960 and CI monitoring active.

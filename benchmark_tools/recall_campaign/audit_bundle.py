@@ -43,7 +43,9 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     split_certificate witness_effects component_limit component_effects median_effects
     tree_order_summary repeat_summary repeat_alternate_summary
     joint_targets joint_certificate
-    order_summary""".split()
+    order_summary
+    repeat_final_summary
+    partition_effects""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -163,7 +165,9 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R969_cases R969_grid R969_jobs R969_plans R970_attempts R970_jobs R971_artifacts R971_contrasts
     R971_jobs R971_scores R972_jobs R972_order R972_residuals R972_scope R979_jobs R979_results
     R989_endpoints R989_profiles R989_goals R989_jobs R990_checks R990_jobs
-    R984_runs R984_jobs R985_effects R985_jobs""".split()
+    R984_runs R984_jobs R985_effects R985_jobs
+    R986_runs R986_challenge R986_jobs R987_effects R987_jobs
+    R992_jobs R992_cells R993_paths R993_donors R993_movements R993_jobs""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
@@ -191,7 +195,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "DONOR_PRUNING.md",
         "COPY_RECOVERY.md","COPY_RECOVERY_ROOTS.md",
         "SPLIT_AGREEMENT.md","FAMILY_EXCHANGE.md","HIT_AGREEMENT.md","GUARD_RELEASE.md","COMPACT_ORDER.md","DUAL_WITNESSES.md","COMPONENT_WITNESSES.md","MEDIAN_BOUNDARY.md","TREE_ORDER.md",
-        "JOINT_TARGETS.md"]
+        "JOINT_TARGETS.md",
+        "PARTITION_PATHS.md"]
 
 
 def paths():

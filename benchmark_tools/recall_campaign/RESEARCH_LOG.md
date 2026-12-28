@@ -14128,3 +14128,56 @@ partition and joint-goal checks. An earlier local import-only
 probe under e5c failed before the test (see above). At 02:49 UTC
 Three Kingdoms Seq was 93% through the initial search only. No
 timing estimates from this percentage. Free space about 225 GiB.
+
+## Ledger and document preflight | 2026-12-28 02:58 UTC
+
+In 24 older ledger rows the wording "screen or scores" gave two
+possible tables where only the scores existed. Checked precision,
+recall and F1 changes (d_ or delta_ fields) in each and used the
+existing score table directly. Removed references to nonexistent
+timing files from three protocol-only entries R903/973/980. Verified
+the ledger against 73bc3329: all 1160 ids, all other fields and all
+decisions unchanged. All remaining references to named tables not
+yet present concern running or planned work. A scheduler preview
+accounted for 2358 closed allocations (prior snapshots overlap).
+45 focused status, report, archive and history tests passed.
+
+Preflight of the review document and its nine comments found no
+change to the stored text, structure, comments or tables. No live
+document update. R986 111531 and R992 111537 started at 02:56 UTC.
+
+## Ranking decision and software | 2026-12-28 03:03 UTC
+
+R986 111531 compared the stable variant with release01 in the same
+R946 harness. R987 confirms R946 and R957 inputs and ranks. The
+extra median compact ranking CPU fell from 0.2435715 to 0.1086935 s
+in the two studies, clearing the separate 0.03 s saving threshold;
+the same sparse code on QfO added 1.3055 s (ratio 1.127, over 1.1
+within the step but <0.001% of R144 CPU). The extra check is worth
+this absolute cost to detect inconsistent repeated scores, including
+nonleaders. Not proof of their cause and not timing across releases.
+
+Local application 508da156359b215bc2b35bc63097ddb2dacd809b; 31
+focused tests with and without compilation; seven Sphinx pages
+passed -W. CPU kernels all built. R959 contract 111543/4: 468
+agreement and 432 contradictory checks per compilation setting;
+all 36 summary cells match. Use the integrity01 environment for
+guard_freeze.agreement (an import-only attempt in e5c44d89 lacked
+the recovery package). R960 111545..7. Clean validation candidate
+receipt at REC/integrity01.json, hash listed in NEXT_STEPS.md.
+Ordered suites with JUnit and coverage. Keep release01 alone in
+ongoing production checks. No push of unverified application files.
+
+### R992..993. Which earlier separations actually change?
+
+R992 111537: 419.29 s, 1,896,012 KiB peak task. R993 matched
+all controls. In the TreeFam-A comparator-only earlier class,
+5,085 of 5,446 positives moved within candidates without the
+large split, yet 2,302 remained uncalled there. Of 2,771 in the
+single-guide donor, 2,647 filled vacant slots and just 244
+survived the R938 consistency checks. VGNC 605/581/326 and
+SwissTrees 0/0/0. Endpoint-wide changes have different denominators:
+R993_movements. These are observed paths, not attribution to any
+one factor or an estimate on new samples. Compact replay matched.
+Next test whether rejecting all ambiguous alternatives together
+can remove pairs not themselves in unavoidable conflict.

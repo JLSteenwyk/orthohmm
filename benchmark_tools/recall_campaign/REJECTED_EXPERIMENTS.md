@@ -681,3 +681,13 @@ and lost three net Seq TreeFam-A positives. Including all members
 instead cost precision in both modes. No change to representative
 selection or naming conventions. R972 explains the residual naming
 effects, not a preferred ordering.
+
+### R984 and R986. Check costs, not rankings by accuracy
+
+The packed triple-key prototype did not meet the 0.10 s and 30%
+warm CPU thresholds. It would also require a separate fallback.
+The stable pair sort required no second path. The existing sparse
+check added 12.7% CPU to the QfO ranking step in R987, but the
+absolute cost of checking all repeats there was 1.305 s. See
+R947/R958/R985/R987 for the separate comparisons. Do not claim
+a whole-command speedup or a fix for a source of inconsistent hits.

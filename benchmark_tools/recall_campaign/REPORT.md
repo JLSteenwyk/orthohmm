@@ -9,6 +9,15 @@ improved from 8.2 to 7.2. The method did not reach 85% or a mean rank
 of 3. OrthoFinder-Phy led at 86.90% and 1.8. On independent data,
 some of the new calls were false positives, especially after duplication.
 
+[Losses by stage](#where-positives-disappeared) |
+[Accuracy and errors](#accuracy) |
+[Tool comparison](#comparison-with-other-tools) |
+[Independent tests](#independent-tests-and-stress-tests) |
+[Runtime and memory](#efficiency) |
+[Alternatives](#limits-and-alternatives) |
+[Repeatability](#limits-of-reproducibility-on-the-largest-input) |
+[Reproduction](#reproduction)
+
 This is the research record, not the manuscript. The biological results
 refer to R138. Additional engineering verification and the broad-panel
 stress analysis are tracked separately in [NEXT_STEPS.md](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/benchmark_tools/recall_campaign/NEXT_STEPS.md).
@@ -1074,6 +1083,20 @@ See [protocol](COPY_GUIDES.md), [movements](R824_moves.tsv) and
 
 ### Would a second set of families help?
 
+Consider positives called by OrthoFinder-Phy but missed by R138
+after an earlier separation into groups. Disabling the large-family
+copy split reunited 675 of 691 such VGNC relationships in candidate
+families, none of 48 SwissTrees relationships and 5,085 of 5,446
+TreeFam-A relationships. The resulting pipeline called 605, zero
+and 2,783, respectively. In TreeFam-A, 2,302 relationships were
+still missing **within** the enlarged families. The gains were
+not free. Across all TreeFam-A scores this change added 3,152
+correct calls and 692 errors, removed 332 correct calls and 49
+errors, and reduced precision by 1.96 pp. VGNC precision fell by
+0.31 pp. Counts refer to observations within scoring units.
+See [question](PARTITION_PATHS.md), [paths](R993_paths.tsv) and
+[changes](R993_movements.tsv).
+
 The [agreement analysis](SPLIT_AGREEMENT.md) classified each extra
 pair by the subset of alternative copy policies that predicted it
 and whether an agreeing policy predicted it before recovery. Simply
@@ -1135,6 +1158,14 @@ VGNC positive without a further error could not restore the R138
 precision if all these calls were retained. See [protocol](DONOR_PRUNING.md),
 [checks](R939_checks.tsv), [point estimates](R940_effects.tsv) and
 [paired intervals](R940_paired.tsv).
+
+For the earlier separations above, the alternative trees in this
+experiment supplied 605 VGNC and 2,771 TreeFam-A positives. Of
+these, 581 and 2,647 filled vacant partner slots, but only 326
+and 244 passed the consistency checks. None of the 48 SwissTrees
+relationships was supplied. Unlike the unrestricted comparison,
+this second partition used the original species tree.
+See [donor paths](R993_donors.tsv).
 
 Two [ways](DUAL_WITNESSES.md) of applying [HMM evidence](COMPONENT_WITNESSES.md)
 illustrate the remaining difficulty. Requiring reciprocal evidence
@@ -1626,7 +1657,24 @@ added 1.460 s (range -0.003 to 2.832) and 0.244 s (0.202 to
 in its own blocks. Even the latter represented 14% and 211% more
 CPU in those specific steps. Neither comparison measures total
 pipeline overhead or the difference between the two new checks.
-See the [separate follow-up](COMPACT_ORDER.md).
+In [six balanced comparisons](R985_effects.tsv) on the compact
+case, a stable integer sort reduced the ranking CPU time of the
+prior-offset version by a median 0.091 s (26.6%). Packing a third
+field for the row number saved only 0.049 s (14.4%). The latter
+missed both cost requirements in the [protocol](COMPACT_ORDER.md).
+
+The [repeat comparison](R987_effects.tsv) against the original
+incomplete check gave 0.109 s additional CPU on the compact input
+(range 0.105 to 0.115) with the stable sort. On QfO the sparse check
+did not change. Its median extra cost was 1.305 s (-0.112 to 1.438).
+These differences were 76.7% and 12.7% of the ranking step,
+respectively, using the median paired ratios. The QfO excess was
+less than 0.001% of the CPU time in the earlier full R144 run.
+This comparison indicates scale only. All 20 ranking fingerprints
+matched the earlier inputs and outputs, including the warmups,
+and the check caught all twelve deliberate contradictions.
+The decision to use the new checks in `508da156` favours detection
+over the lower absolute cost of checking only the winners.
 
 ## Reproduction
 

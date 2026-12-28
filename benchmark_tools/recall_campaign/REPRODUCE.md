@@ -604,7 +604,22 @@ not an installed upgrade.
   challenge; `repeat_alternate_summary.run()`.
 - Same `45da20b4`: `order_cost.py R984-all`, collect runs;
   `order_summary.run()`.
+- `508da156`: `repeat_final.py R986-all`, collect runs and challenge;
+  `repeat_final_summary.run()`. The two proposal hashes are bound to
+  the build by R961, not by the revision label alone.
 
 Keep the original ranking arrays read-only. Report the first block
 separately where recorded; only the paired warmed CPU measurements
 enter the choice. They cannot measure the effect on total runtime.
+
+### Joint goals and paths through the alternate partitions
+
+After R729, R730, R739 and R840, run `joint_targets.run()` and
+`joint_certificate.run()` in order (R989, R990). The limits use
+true labels. They do not give operating points for a method.
+After R789b, R910 and R938, use the R789b recovery environment
+(frozen01) with one CPU and 12 GiB for `partition_paths.py R992-qfo`.
+Collect cells on qfo; `partition_effects.run()` checks the original
+marginals, weights and independent changes across all positive
+observations before producing the three R993 tables. Keep the
+two species-tree treatments separate; see PARTITION_PATHS.md.
