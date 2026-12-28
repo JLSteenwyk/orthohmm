@@ -115,3 +115,13 @@ verification at every split; disjoint tied mergers are deterministic,
 unresolved ties abstain. Run ancestry_execute.py J009-{mode} {mode}
 after all corresponding J008 folds. Then ancestry_readback.py
 J010-{mode} {mode}. Estimates will be exploratory; no V or H yet.
+
+23:01 UTC. J009/J010 d1d4fa0b pushed, downstream 113097, 113098,
+113100, 113101. D0-D3 complete. J011 replay design registered.
+Two further tests passed: all nine directed species comparisons
+match the ordinary scorer and reordering cannot change selected
+shared proteins. Verify every retained R138 hit identity and
+normalized value, original candidate total and intact score re-use
+before diagnostics or downstream scientific interpretations. Native
+CPU kernels only, two physical cores. Run search_replay.py J011-Dn
+Dn only after J004-Dn; audit D1 before the remaining histories.

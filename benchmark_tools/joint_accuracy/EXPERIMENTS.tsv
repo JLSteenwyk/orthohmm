@@ -8,5 +8,6 @@ J005	Transfer learned decisions across complete histories	967f2b39	3f93eea3	dire
 J006	Correct prior joins as well as recover new ones	967f2b39	24e8761d	cuts and disjoint joins	J005 predictions	113050/113051	pending	queued	check all gates
 J007	Allow tree-internal and species-overlapping evidence	967f2b39	57c19d3f/c1bec3b6	base and linked	D, J002	113080	pending	queued	J008
 J008	Triplet and inferred event evidence	967f2b39	57c19d3f/c1bec3b6	witness, contrast, tree	four D folds	113070/1,113081/2	pending	queued	J009
-J009	Allow weighted edits in both directions	967f2b39	J007.md	linkage and guide split partitioning	J008	pending	pending	registered	J010
-J010	Check inferred histories and all changes	967f2b39	J007.md	paired readback	J009	pending	pending	registered	joint development gates
+J009	Allow weighted edits in both directions	967f2b39	d1d4fa0b	linkage and guide split partitioning	J008	113097/8	pending	queued	J010
+J010	Check inferred histories and all changes	967f2b39	d1d4fa0b	paired readback	J009	113100/101	pending	queued	joint development gates
+J011	Separate unscored from subthreshold relations	967f2b39	J011.md	all-directed native HMM replay	D, J002, J004	pending	NA	diagnostic	bound additional search

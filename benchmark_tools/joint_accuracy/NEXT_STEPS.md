@@ -18,3 +18,8 @@ J010 (J007.md). Investigate disconnection in high-rate histories,
 quantify the accessible ceiling of additional search and avoid
 repeating R227-231. Hold V/H while deciding among D proposals.
 Do not count J003-interim or J003-D0 again.
+
+J009 and J010 submitted (113097/113098 and 113100/113101).
+See J011.md for the new short-panel direct search audit. Do not
+modify submitted drivers. Verify every status through completion
+and read all registered gates before any candidate selection.
