@@ -1,0 +1,13 @@
+scope	mode	move	tp	fp	two_positive	crossing	two_negative	no_singleton	one_singleton	two_singletons	touching_negative	touching_singleton
+full	seq	retained	564091	141207	127517	5004	8686	89988	33889	17330	13690	51219
+full	seq	added	12301	1298	769	264	265	485	551	262	529	813
+full	seq	removed	221	73114	72470	642	2	71386	1643	85	644	1728
+full	phy	retained	538265	31822	21427	3643	6752	7531	13379	10912	10395	24291
+full	phy	added	3998	653	152	111	390	135	127	391	501	518
+full	phy	removed	0	0	0	0	0	0	0	0	0	0
+drop_pillar	seq	retained	562390	139396	125706	5004	8686	88177	33889	17330	13690	51219
+drop_pillar	seq	added	12301	1298	769	264	265	485	551	262	529	813
+drop_pillar	seq	removed	221	71307	70663	642	2	69579	1643	85	644	1728
+drop_pillar	phy	retained	537540	31773	21378	3643	6752	7482	13379	10912	10395	24291
+drop_pillar	phy	added	3998	653	152	111	390	135	127	391	501	518
+drop_pillar	phy	removed	0	0	0	0	0	0	0	0	0	0

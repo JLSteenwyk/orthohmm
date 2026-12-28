@@ -52,7 +52,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     origin_summary
     source_package
     input_replay input_summary
-    yeast_summary""".split()
+    yeast_summary
+    yeast_composition""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -186,7 +187,8 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R1022_comparator R1022_downloads R1022_files R1022_jobs R1023_inputs R1023_jobs R1024_provider
     R1024_jobs R1025_designs R1025_inventory R1025_jobs
     R1013_jobs R1013_exact R1013_changes R1014_jobs R1014_checks R1014_classes R1015_jobs
-    R1015_profiles R1015_units R1015_scores R1015_changes R1016_jobs R1016_effects""".split()
+    R1015_profiles R1015_units R1015_scores R1015_changes R1016_jobs R1016_effects
+    R1027_jobs R1027_pairs R1028_jobs R1028_burden R1028_strata R1028_precision""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     prepare_ygob_validation.py audit_ygob_overlap.py orthobench_stage_diagnostics.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
@@ -225,7 +227,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "DIRECT_WINDOW.md","YEAST_EXPOSURE.md",
         "PAIR_ORIGINS.md",
         "R961_frozen.json",
-        "INPUT_REPLAY.md"]
+        "INPUT_REPLAY.md",
+        "YEAST_MIX.md"]
 
 
 def paths():

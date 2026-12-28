@@ -138,3 +138,10 @@ R1026 post hoc plan triggered by pooled precision loss exceeding
 either stratum loss. Next R1027 raw count, R1028 compact replay.
 R1017 still reserved. See REPRODUCE.md section 8 for R661/819/812
 copies and verified working links. Do not remove either copy.
+
+R1027..1028 complete. Independent composition readback and cross
+tables verified. No new mask for selection. R1017 remains reserved.
+Next unassigned R1029; no new modeling from the exposed tests.
+R541H 109289 active; G 109288 successful. Follow prior R542/R615
+instructions. Next report updates: R542/R977, R615/R978, R962/R998
+and R1009..11. Recheck late registry after the results commits.

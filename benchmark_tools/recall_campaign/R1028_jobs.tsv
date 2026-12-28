@@ -1,0 +1,2 @@
+run	dataset	job	status	job_wall_s	job_cpu_s	job_max_process_kib	sha256
+R1028	ygob	local	0	0.9	0.72	35328	08679f87c0649e97b7f5d55199e687ee58cc9bf0894628c739d6457e2da54c76

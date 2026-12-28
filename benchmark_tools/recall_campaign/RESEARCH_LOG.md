@@ -14579,3 +14579,29 @@ reader rejected one altered field on each of S5d-h. S5i records
 the exact by screen breakdown. The private draft checks 234 quantities
 in 22 blocks. No live manuscript change. R1026 registers an
 explanation check after R1016; it is not an independent result.
+
+### 2026-12-28 06:51 UTC. Whole errors and stratum composition
+
+R1026 registered at c415b3a0 after R1016. R1027 111717 ran
+yeast_pair_types.py R1027-ygob on a single core (12 GiB, one
+hour), 213 GiB free. The same retained pairs were counted in
+both directions and all aggregate transitions agreed. 390 Phy
+additions joined two negative pillars and 111 spanned strata;
+these account for 445.5 half-allocated FP but 501 distinct pairs.
+518 of the 653 involved one or two singleton reference pillars.
+R1028 yeast_composition.run() reconstructed endpoint counts from
+the R1015 profiles, agreed with R1015 and R1016 and checked the
+precision identity exactly on the whole sample and after excluding
+all exact-match pillars. The Phy weighted within-stratum change was
++0.0320 pp, while the contribution from the shift in prediction
+shares was -0.1005 pp; total -0.0684 pp before rounding terms.
+This is not a causal estimate or a candidate inference rule.
+Use section 13 of REPRODUCE.md for replay.
+
+59 research and 11 manuscript tests passed, including deliberate
+disagreement checks for the R1028 arithmetic. The portable reader
+reconstructed all three tables. 25 checked report tables. S5j-m
+include the whole counts and both terms. The workbook and archive
+agreed on all 83,146 cells and 5,797 rows across 77 data sheets.
+All four deliberate alterations of S5j-m were detected. Private
+manuscript proof checks 235 reported quantities. No live edits.

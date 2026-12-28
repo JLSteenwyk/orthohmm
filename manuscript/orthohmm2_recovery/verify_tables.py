@@ -361,6 +361,52 @@ def yeast(p):
         check(int(r["replicates"]) == 20000 and -1<=float(r["low"])<=float(r["high"])<=1, "paired draws")
 
 
+def yeast_mix(p):
+    def matches(key,**kw):
+        return [r for r in p[key] if all(r[k]==v for k,v in kw.items())]
+    def one(key,**kw):
+        x, = matches(key,**kw)
+        return x
+
+    for effect in p["S5m"]:
+        which = {k:effect[k] for k in ("scope","mode")}
+        changes = one("S5g",**which)
+        pieces = matches("S5j",**which)
+        check(len({(r["first"],r["second"]) for r in pieces})==len(pieces)==10, "pair types")
+        for move,hit,miss in (("added","added_tp","added_fp"),("removed","lost_tp","removed_fp"),
+                              ("retained","retained_tp","retained_fp")):
+            totals = one("S5k",move=move,**which)
+            for k,field in (("tp",hit),("fp",miss)):
+                near(totals[k],sum(int(r[field]) for r in pieces))
+                near(totals[k],changes[field])
+            for text,fields in (("negative",("two_positive","crossing","two_negative")),
+                                ("_one",("no_singleton","one_singleton","two_singletons"))):
+                histogram = Counter()
+                for r in pieces:
+                    n = sum(text in r[side] for side in ("first","second"))
+                    histogram[n] += int(r[miss])
+                for n,field in enumerate(fields):
+                    near(totals[field],histogram[n])
+                near(totals["touching_"+("negative" if text=="negative" else "singleton")],
+                     histogram[1]+histogram[2])
+        parts = matches("S5l",**which)
+        check({r["screen"] for r in parts}=={"negative","positive"} and len(parts)==2,"strata")
+        for arm in ("control","recovery"):
+            fraction = sum(float(r[arm+"_share"])*float(r[arm+"_precision"]) for r in parts)
+            near(sum(float(r[arm+"_share"]) for r in parts),1)
+            near(fraction,effect[arm])
+            near(fraction,one("S5f",**which,arm=arm)["precision"])
+        for row in parts:
+            w,x,p0,p1 = (float(row[k]) for k in
+                         ("control_share","recovery_share","control_precision","recovery_precision"))
+            near(row["within"],(w+x)*(p1-p0)/2)
+            near(row["composition"],(p0+p1)*(x-w)/2)
+        for k in ("within","composition"):
+            near(effect[k],sum(float(a[k]) for a in parts))
+        near(effect["delta"],float(effect["recovery"])-float(effect["control"]))
+        near(effect["delta"],float(effect["within"])+float(effect["composition"]))
+
+
 def paired_origins(p):
     expected = {"single_copy", "speciation", "conflict", "hmm_complement", "hmm_island"}
     key = ("dataset", "condition", "endpoint", "arm")
@@ -564,6 +610,7 @@ def main(out):
     official(tables)
     joint_changes(tables)
     yeast(tables)
+    yeast_mix(tables)
     invariants(tables)
     result = dict(worksheets=len(tables), rows=sum(map(len, tables.values())), cells=total,
                   sha256={suffix: sha256((out / (NAME + suffix)).read_bytes()).hexdigest()

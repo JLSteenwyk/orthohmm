@@ -330,6 +330,22 @@ def overlap_yeast():
                "New P (%)","dP (pp)","dR (pp)","dF1 (pp)"],data)
 
 
+def composition():
+    effects = keyed(records("R1028_precision"),"scope","mode")
+    types = keyed(records("R1028_burden",move="added"),"scope","mode")
+    classes = keyed(records("R1028_strata",screen="negative"),"scope","mode")
+    data = []
+    for mode in ("seq","phy"):
+        for mask,label in (("full","All"),("drop_pillar","Omit matching pillars")):
+            q,r,x = (source[mask,mode] for source in (effects,types,classes))
+            check(float(q["within"])+float(q["composition"]),q["delta"],"precision partition")
+            data.append([mode.capitalize(),label,r["fp"],r["touching_negative"],r["touching_singleton"],
+                         pct(x["control_share"]),pct(x["recovery_share"]),
+                         *(pp(q[k],4) for k in ("within","composition","delta"))])
+    return md(["Mode","Mask","New FP","Negative","Singleton",
+               "Neg. share before (%)","After (%)","Within (pp)","Shares (pp)","dP (pp)"],data)
+
+
 def tie_choices():
     by = keyed(records("R898_effects"), "phase", "kind", "mode", "arm", "switch")
     rows = []
@@ -402,7 +418,8 @@ def guide_swap():
     return md(["Medium split","Endpoint","Families","Guide","Combined"],result)
 
 
-CARDS = dict(funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,
+CARDS = dict(composition=composition,
+             funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,
              guide_swap=guide_swap,tie_choices=tie_choices,error_margins=error_margins,
              copy_recovery=copy_recovery,pair_origins=pair_origins,
              disjoint=disjoint,products=products,representation=representation,

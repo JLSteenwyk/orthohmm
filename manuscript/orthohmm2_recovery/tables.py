@@ -270,6 +270,27 @@ def tables():
         "Pillar rows classify the whole pillar if any member matched. Truth: reference pair count, "
         "only applicable to pillar rows. A negative screen does not establish absence of a homolog.",
         "R1014_classes", 16, keys=4, fields="unit exact historical corrected pillars labeled unlabeled truth")
+    add("S5j", "Whole yeast pairs by type of pillar",
+        "Each pair appears once. Positive: at least one gene in the pillar had a screen hit. "
+        "One and many: single or multiple reference genes, not inferred family size. "
+        "Drop pillar excludes entire pillars with exact matches. Full retains them. Counts are not summed across masks.",
+        "R1027_pairs", 40, keys=3, fields="scope mode first second retained_tp retained_fp added_tp added_fp "
+                                        "lost_tp removed_fp")
+    add("S5k", "Errors involving singletons or pillars without a hit",
+        "Distinct pairs from S5j. TP and FP: whole counts. Remaining columns describe only FP. "
+        "Crossing: one positive and one negative pillar. Touching: at least one endpoint. "
+        "The two touching counts may overlap. Singleton refers to reference membership.",
+        "R1028_burden", 12, keys=3)
+    add("S5l", "Precision within the two yeast screen strata",
+        "Share: fraction of scored predictions, allocating half of an error to each endpoint pillar. "
+        "Truth: reference pairs. Within: midpoint share times precision change. Composition: midpoint "
+        "precision times share change. The two terms sum across strata to the change in S5m.",
+        "R1028_strata", 8, keys=3)
+    add("S5m", "Pooled changes in yeast precision",
+        "Control and recovery: fractions of scored predictions in agreement with the reference. "
+        "Within and composition sum the respective terms in S5l. Delta: recovery minus control. "
+        "This post hoc partition describes the observed change and does not attribute causality.",
+        "R1028_precision", 4)
     add("S6a", "What changed with family recovery",
         "Recovery minus control, both modes. Paired 95% limits use the stated units. Added PPV uses OrthoBench "
         "weights there and raw counts elsewhere. Keep development, transfer, post-lock and stress series separate.",

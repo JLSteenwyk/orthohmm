@@ -174,6 +174,8 @@ predictions rescored against reference subsets. The workbook reader
 checks the scored genes, omitted pillars and complete pair tables,
 including half allocations across similarity strata. R1016 replays the
 paired uncertainty calculations from compact per-pillar records.
+S5j-m keep the whole-pair counts (R1027) separate from their half
+allocations and the descriptive precision identity (R1028).
 The one metadata correction identifies YGOB Phy as group membership
 rather than native pairs. No plotted score or uncertainty limit changed.
 

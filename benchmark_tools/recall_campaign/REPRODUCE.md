@@ -802,6 +802,29 @@ their false positives can involve excluded genes in other pillars.
 Samples are paired within a scope, not between scopes. No
 prediction input or program was changed for a subset.
 
+### Interpreting error allocations (post hoc)
+
+R1026 was specified after inspecting R1016. It is a check of
+unmodified predictions, not part of the original transfer protocol.
+With the same source files and private receipts, run
+
+```sh
+python -u yeast_pair_types.py R1027-ygob
+python other_reports.py R1027 pairs --datasets ygob
+python -B yeast_composition.py
+```
+
+Use the single-CPU launch and working folder conventions of
+section 13 for the first step (12 GiB, one hour). Collect the
+counts from the research directory. The compact arithmetic
+test replays yeast_composition without writing output. The input
+rows do not include sequence labels. Use the full and drop_pillar
+profiles for the two controls, always dropping the **pair** when
+either endpoint is outside the mask. Only split a whole error
+between endpoint strata after determining eligibility. Sum
+whole counts separately when asking how many errors touched
+a given class. See YEAST_MIX.md for definitions.
+
 ## 14. Reconstruct the support for native Phy pairs
 
 Use the stored R699 and R700 data and the same archive layout

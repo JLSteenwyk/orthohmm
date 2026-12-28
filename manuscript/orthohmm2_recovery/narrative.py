@@ -279,6 +279,9 @@ def transfer(c):
     f = one("S5c", arm="orthofinder_full")
     cite(80, "S6a", "yeast pillars, net true and false additions", y["n"],
          int(y["added_tp"]) - int(y["lost_tp"]), int(y["added_fp"]) - int(y["removed_fp"]), style="count")
+    added = one("S5k", scope="full", mode="phy", move="added")
+    require(all(float(y[k]) == 0 for k in ("removed_fp", "lost_tp")), "net vs added")
+    cite(80, "S5k", "cross-pillar additions with a reference singleton", added["touching_singleton"], style="count")
     cite(80, "S6a", "yeast precision loss with limits and recall gain",
          -float(y["precision_delta"]), y["precision_low"], y["precision_high"], y["recall_delta"])
     for key in ["precision", "recall", "f1"]:

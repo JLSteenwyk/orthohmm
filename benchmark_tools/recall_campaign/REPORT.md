@@ -1045,6 +1045,42 @@ with 2,017 of 6,952 positive pillars. Their different composition
 precludes attributing the contrasts to homology alone. The
 analysis was retrospective and adds no independent test set.
 
+### Why did yeast precision decrease more overall than in either stratum?
+
+The [whole-pair count](R1027_pairs.tsv) helps interpret the 445.5
+new Phy errors allocated to the negative stratum. Of 653 added
+pairs joining distinct reference pillars, 390 joined two negative
+pillars and 111 spanned strata, so 501 touched a negative pillar.
+Of the same 653, 391 joined two singletons and 127 involved one
+singleton. "Negative" and "Singleton" below count distinct FP
+with at least one such endpoint. The columns overlap. A singleton
+is a one-gene **reference** pillar; this does not establish whether
+a protein really lacked a homolog.
+
+<!-- composition -->
+| Mode | Mask | New FP | Negative | Singleton | Neg. share before (%) | After (%) | Within (pp) | Shares (pp) | dP (pp) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Seq | All | 1298 | 529 | 813 | 2.77 | 3.40 | +7.8754 | -0.1728 | +7.7026 |
+| Seq | Omit matching pillars | 1298 | 529 | 813 | 2.78 | 3.40 | +7.7549 | -0.1751 | +7.5799 |
+| Phy | All | 653 | 501 | 518 | 3.41 | 3.67 | +0.0320 | -0.1005 | -0.0684 |
+| Phy | Omit matching pillars | 653 | 501 | 518 | 3.42 | 3.67 | +0.0321 | -0.1006 | -0.0685 |
+<!-- /composition -->
+
+On all pillars, Phy precision was 55.92% before recovery and
+57.22% after it in the screen-negative stratum, compared with
+95.78% and 95.76% in the positive stratum. Thus the slight
+shift in the share of predictions toward negative pillars
+outweighed a small positive average within strata. In contrast,
+the Seq within-stratum gains were much larger than the adverse
+change in shares. "Within" weights each stratum's precision change
+by its midpoint prediction share; "Shares" weights each change
+in prediction share by midpoint precision. Their sum equals
+the total precision change before rounding. See [strata](R1028_strata.tsv),
+[whole-pair totals](R1028_burden.tsv) and [precision](R1028_precision.tsv).
+This [retrospective identity](YEAST_MIX.md) does not estimate
+what filtering on either label would achieve. Neither label was
+available to the inference algorithm.
+
 ### A change in refinement at 50 species
 
 The [nested test](BROAD_PROTOCOL.md) kept 48 species, their sequences

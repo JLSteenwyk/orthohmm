@@ -515,3 +515,8 @@ on tree reuse and interpretation.
   equality does not imply a shared history. The two screen strata
   sum to the full counts; the two exact-match exclusions do not.
   See YEAST_EXPOSURE.md and REPRODUCE.md section 13.
+- R1028 compares the whole-pair categories in R1027 with the
+  independently recorded R1015 per-pillar transitions. Recalculate
+  both terms in the precision change with rational arithmetic.
+  Only their decimal representations are rounded for output.
+  These are post hoc counts, not new intervals or classifiers.
