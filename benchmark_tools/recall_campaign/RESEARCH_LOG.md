@@ -13984,3 +13984,32 @@ readback passed on 48 data sheets, 4,747 rows, 70,481 cells. Private
 draft: the ledger checked 210 numbers in 21 text blocks. Eight source
 and alteration tests passed. Regenerate the workbook and book again
 after R817 and the final records. No live manuscript edit.
+
+### 01:14 UTC. R977 and R978 portable verification plan
+
+Preserve both earlier protocols. R542-ob already qualified. Require
+all four R542 jobs, each deployment receipt and all stages before
+R977. R978 must match all three paired orderings per block in
+R615 and all corresponding R179 scientific products. Do not pool
+timing cohorts or compare absolute wall times across them.
+
+### 01:23 UTC. R816 and R817 complete, S11d-h
+
+R816 all four receipts 110846/111321/111392/111463. R817 20,000
+paired SwissTrees draws (61811); no pooled-pair bootstrap. Within
+the large split rule the VGNC recovery dR is +10.203 pp; without
+it +0.192 pp. R816_overlap explains much of this interaction:
+2,366 of the original 2,437 VGNC true joins appear without recovery
+if the large split is disabled. No corresponding overlap on
+SwissTrees (0/76). With both rules off Phy F1 improves from 64.91%
+to 70.09% on TreeFam-A but P drops from 95.96% to 94.08%. No
+recommendation to disable these guards. No extra official submission.
+After this readback R910 (111500) and R914 (111501) submitted, e5c.
+
+R964 111460..2 complete; 111491..3 R965 extra requests. R977 compact
+reader checked the two OB records; additional measured inputs pending.
+42 focused tests passed; R817 plays back from the portable tables;
+22 report tables verified. Subsequent S11d-h and S12e-f export
+passed readback on 55 data sheets, 5,155 rows and 75,569 fields.
+217 numeric claims checked against local tables. The live manuscript
+has not changed.

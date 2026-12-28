@@ -955,6 +955,52 @@ for counts at all stages, [R801](R801_effects.tsv) for paired
 effects, [R805](R805_native.tsv) for independent readback and
 [the protocol](COPY_QFO.md). No change to the primary results.
 
+### How much of the split does recovery undo?
+
+Now add family recovery to each of the four settings. R812..815
+used the same primary graph, chose representatives afresh and
+repeated the second HMM search, rooting and reconciliation. Matched
+unrooted gene trees could be reused. The three scores apply to the
+final set of native pairs under each setting. Recovery dR compares
+to **the same policy without recovery**. The last column instead
+follows the actual true pairs added by family joins in the original
+setting. How many would already be present with the indicated split
+policy and no recovery? It excludes changes due only to rerooting.
+
+<!-- copy_recovery -->
+| Policy | Endpoint | Pairs | P (%) | R (%) | F1 (%) | Recovery dR (pp) | Original joins in base |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| observed | VGNC | 6,852,974 | 99.94 | 92.41 | 96.03 | +10.20 | 0/2437 |
+| observed | SwissTrees | 6,852,974 | 95.80 | 74.17 | 83.61 | +0.55 | 0/76 |
+| observed | TreeFam-A | 6,852,974 | 95.96 | 49.05 | 64.91 | +3.71 | 0/1583 |
+| no_medium | VGNC | 6,943,200 | 99.94 | 92.40 | 96.02 | +10.20 | 0/2437 |
+| no_medium | SwissTrees | 6,943,200 | 95.81 | 74.91 | 84.08 | +0.55 | 0/76 |
+| no_medium | TreeFam-A | 6,943,200 | 96.01 | 49.52 | 65.34 | +3.65 | 12/1583 |
+| no_large | VGNC | 8,152,239 | 99.64 | 94.75 | 97.13 | +0.19 | 2366/2437 |
+| no_large | SwissTrees | 8,152,239 | 95.82 | 74.51 | 83.83 | +0.78 | 0/76 |
+| no_large | TreeFam-A | 8,152,239 | 94.00 | 55.52 | 69.81 | +1.00 | 1200/1583 |
+| neither | VGNC | 8,220,617 | 99.64 | 94.75 | 97.13 | +0.19 | 2364/2437 |
+| neither | SwissTrees | 8,220,617 | 95.82 | 75.25 | 84.29 | +0.78 | 0/76 |
+| neither | TreeFam-A | 8,220,617 | 94.08 | 55.84 | 70.09 | +0.98 | 1213/1583 |
+<!-- /copy_recovery -->
+
+Disabling only the large split reduced the VGNC recall gain from
+10.20 to 0.19 pp. The no-recovery predictions already contained
+2,366 of the 2,437 VGNC positives added by the original joins,
+1,200 of 1,583 TreeFam-A positives but none of the 76 SwissTrees
+positives. Thus recovery and less splitting are not additive or
+interchangeable. With recovery, omitting this split raised the VGNC
+false-positive count from 13 to 83. Disabling only the medium
+split lost three VGNC positives on balance with no decrease in
+errors. Neither observation supports changing the default.
+
+These are [development contrasts](COPY_RECOVERY.md), not new
+official submissions or fresh runtime estimates. See the
+[rooting control](COPY_RECOVERY_ROOTS.md), [pair movements](R816_changes.tsv),
+[overlap](R816_overlap.tsv) and [effects](R817_effects.tsv).
+The SwissTrees F1 gain of 0.68 pp when both splits were disabled
+with recovery had a paired family interval of 0 to 1.72 pp.
+
 ### Was that gain due to the species tree?
 
 The two QfO guides shared 42 of 76 nontrivial rooted clades.

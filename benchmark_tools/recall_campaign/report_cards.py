@@ -323,6 +323,25 @@ def tie_choices():
                "Pairs different", "Resolved", "Introduced", "Remaining"], rows)
 
 
+def copy_recovery():
+    score = keyed(records("R816_scores"),"policy","endpoint","stage")
+    calls = keyed(records("R816_audit"),"policy","stage")
+    overlap = keyed(records("R816_overlap"),"policy","endpoint","label")
+    rows = []
+    for policy in ("observed","no_medium","no_large","neither"):
+        items = []
+        for ep in ENDPOINTS[1:4]:
+            row = score[policy,ep,"full"]
+            diff = float(row["recall"])-float(score[policy,ep,"base"]["recall"])
+            joins = overlap[policy,ep,"positive"]
+            items.append([policy,ep,f'{int(calls[policy,"full"]["pairs"]):,}',
+                          *(pct(row[k]) for k in ("precision","recall","f1")),pp(diff),
+                          joins["original_in_base"]+"/"+joins["original_joins"]])
+        rows.extend(items)
+    return md(["Policy","Endpoint","Pairs","P (%)","R (%)","F1 (%)","Recovery dR (pp)",
+               "Original joins in base"],rows)
+
+
 def error_margins():
     by = keyed(records("R974_margins"),"mode","endpoint","axis","order")
     rows = []
@@ -347,6 +366,7 @@ def guide_swap():
 
 CARDS = dict(funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,
              guide_swap=guide_swap,tie_choices=tie_choices,error_margins=error_margins,
+             copy_recovery=copy_recovery,
              disjoint=disjoint,products=products,representation=representation,
              ablation=ablation,guide_counts=guide_counts,family_limits=family_limits,
              transfer=transfer, broad=broad, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)

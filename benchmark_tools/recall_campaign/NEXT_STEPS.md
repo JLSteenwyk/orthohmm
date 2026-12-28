@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 00:49 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 01:23 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -47,19 +47,16 @@ queue notes are in git history and the dated research log.
    has the latest scientific readout.
 5. R795-805 complete. R805 official QfO matched all 27 values.
    R812..814 complete. R815 neither 111391 complete on second volume
-   (see storage note). R816 observed and no_medium done, no_large
-   111392 also completed; R816-neither in e5c 111463 queued. For
-   all four R816 cells in order observed no_medium no_large
-   neither collect audit scores units changes overlap. R817
-   copy_joint.run (only after complete R816). Preserve driver pins.
-6. R818..825 already integrated in packet. Add R817 separately.
+   (see storage note). R816 all four cells, R817 effects complete.
+6. R817, R824, R825 integrated in packet, S11d-h, S12e-f exported.
+   Workbook verification passed 55 panels. Keep earlier archives.
 7. R895..898 complete; both directions and all 1280 jobs checked.
    480 shams matched. Five residual Phy differences on 70 cases.
    Keep R780/895 source signatures and inputs; R898 in packet.
 8. R909 and R913 locked before relevant outcomes. After R817
-   only: R910 split_support.py R910-qfo (1p 24 GiB 90min e5c
+   only: R910 submitted 111500 split_support.py R910-qfo (1p 24 GiB 90min e5c
    220 GiB free), then masks/units, R911 split_limit and R912
-   split_certificate. R914 exchange_qfo.py R914-qfo (1p 24 GiB
+   split_certificate. R914 submitted 111501 exchange_qfo.py R914-qfo (1p 24 GiB
    2h **e5c, not frozen01**, verified common.verify; 200 GiB free)
    collect audit scores units. R915 111310 collected and tested;
    R916 exchange_summary after R914. Do not select on simulations.
@@ -127,7 +124,7 @@ R960 guard_suites.py execute; collect via same script not generic
 collector. Freeze status frozen only after push and testing. R961
 guard_freeze.register and R962-ob4 fresh CLI follows w/ recovered
 Seq and Phy under one lock. Next R963.
-R963..967 MEDIAN_BOUNDARY.md. R964 111460-62. R964..966 use frozen01 ob three
+R963..967 MEDIAN_BOUNDARY.md. R964 111460-62 done; R965 111491..3. R964..966 use frozen01 ob three
 qfo, R965 only extra inclusive requests. R967 compact. Next R968.
 R968..972 TREE_ORDER.md. Keep R895 and R780 inputs and drivers
 pinned until R971; do not update BEST_CONFIG before then. No
@@ -141,3 +138,6 @@ R973..975 RECOVERY_MARGIN.md completed, exact arithmetic agrees;
 readers and 21 report cards verified. Next R976.
 R976 isolated audit passed with 756 files and 21 report tables at
 5b22acd3. Regenerate after new results. Next R977.
+R977,978 FINAL_COHORTS.md: read from compact tables only after
+R542 and R615 deployed readers, not additional timing runs.
+Next R979.

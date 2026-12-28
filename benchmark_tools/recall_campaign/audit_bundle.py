@@ -143,7 +143,10 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R936_jobs R936_paired R936_panel
     R974_margins R974_jobs R975_checks R975_jobs
     R938_audit R938_jobs R938_rounds R938_scores R938_units R939_checks R939_jobs R940_effects
-    R940_jobs R940_paired R940_panel""".split()
+    R940_jobs R940_paired R940_panel
+    R811_plan R812_response R813_response R814_response R815_response R816_audit R816_scores
+    R816_units R816_changes R816_overlap R817_effects R811_jobs R812_jobs R813_jobs R814_jobs
+    R815_jobs R816_jobs R817_jobs""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
@@ -168,7 +171,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "TIE_EXPOSURE.md",
         "COPY_PHASE.md",
         "RECOVERY_MARGIN.md",
-        "DONOR_PRUNING.md"]
+        "DONOR_PRUNING.md",
+        "COPY_RECOVERY.md","COPY_RECOVERY_ROOTS.md"]
 
 
 def paths():
