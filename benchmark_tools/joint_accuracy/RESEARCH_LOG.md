@@ -125,3 +125,20 @@ normalized value, original candidate total and intact score re-use
 before diagnostics or downstream scientific interpretations. Native
 CPU kernels only, two physical cores. Run search_replay.py J011-Dn
 Dn only after J004-Dn; audit D1 before the remaining histories.
+
+23:08 UTC. 37bb81b1 pushed. J011-D1 pilot 113106 complete with
+exact candidate count, directed retained identities and normalized scores
+matched in each view. Slurm 113111 D0/D2/D3, 113112 D4:D7, interim
+audit 113121 complete on D0:D3, final 113122 waiting. J011.md
+assessment code tested including a directional mismatch, with summed
+miss counts. The initial findings and next predeclared test are in
+J012.md. No cross-fit result inspected, no V/H. Distinguish interim
+observations from independent replicates.
+
+23:12 UTC. J012 passed all seven search/replay tests with runtime and
+resource warnings as errors; repaired a fixture with reverse-oriented
+integer pair and skipped empty labels. Technical D1 intact Phy read:
+primary J012 recipe 1,954 directed vs 86,426 existing candidates,
+126 to 102 connected blocks. Not a speed or accuracy conclusion.
+Run remote_extract.py J012-Dn Dn after corresponding J008 extraction.
+No use of the J011 exhaustive table during prediction.

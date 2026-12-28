@@ -23,3 +23,9 @@ J009 and J010 submitted (113097/113098 and 113100/113101).
 See J011.md for the new short-panel direct search audit. Do not
 modify submitted drivers. Verify every status through completion
 and read all registered gates before any candidate selection.
+
+J011 Slurm 113106, 113111, 113112, 113121 (interim), 113122 (all).
+J012.md adds one fixed bounded representative screen for J013-J015.
+Preserve scientific outputs and seek both increased precision and
+recall, including in the higher-divergence conditions. Expansion alone
+is not a result. Await independent receipt checks before readback.

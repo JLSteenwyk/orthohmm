@@ -10,4 +10,8 @@ J007	Allow tree-internal and species-overlapping evidence	967f2b39	57c19d3f/c1be
 J008	Triplet and inferred event evidence	967f2b39	57c19d3f/c1bec3b6	witness, contrast, tree	four D folds	113070/1,113081/2	pending	queued	J009
 J009	Allow weighted edits in both directions	967f2b39	d1d4fa0b	linkage and guide split partitioning	J008	113097/8	pending	queued	J010
 J010	Check inferred histories and all changes	967f2b39	d1d4fa0b	paired readback	J009	113100/101	pending	queued	joint development gates
-J011	Separate unscored from subthreshold relations	967f2b39	J011.md	all-directed native HMM replay	D, J002, J004	pending	NA	diagnostic	bound additional search
+J011	Separate unscored from subthreshold relations	967f2b39	37bb81b1/J011.md	all-directed native HMM replay	D, J002, J004	113106/111/112/121/122	J011-interim; main pending	diagnostic	bounded additional search
+J012	Bounded HMM screening may find disconnected blocks	967f2b39	J012.md	two representatives, reduced k4, cap8, controls	D, J008 scopes	pending	pending	registered	J013
+J013	Recover complete HMM evidence selectively	967f2b39	J012.md	native local rescore	J012	pending	pending	registered	J014
+J014	Calibrate with the expanded scope	967f2b39	J012.md	sparse, augmented	J013, D folds	pending	pending	registered	J015
+J015	Test genuine alternatives in expanded contexts	967f2b39	J012.md	J009 grid, J010 audit	J014	pending	pending	registered	one decision per mode
