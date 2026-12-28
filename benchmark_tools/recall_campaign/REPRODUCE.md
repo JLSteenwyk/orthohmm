@@ -449,6 +449,13 @@ network (same size and hash as above). The different R768c network
 remains in its original location. R772 passed again with all the
 links in place. No original experiments used these external copies.
 
+For the completed R892 QfO downstream-only challenge, include by
+value the same three arrays and network for each mode (6,345,761,668
+bytes in all). Each was copied separately and verified against R541C
+before and after relocation. R892 was read back with all links in
+place. The working directories and the independent R541C files were
+preserved.
+
 ## 9. Distinguish fixed-output sensitivity from new methods
 
 - `FAMILY_PERTURBATIONS.md`: on the R695 inputs run

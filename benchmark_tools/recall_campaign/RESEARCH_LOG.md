@@ -13898,3 +13898,17 @@ T and RT. Retain all evidence. No selection or new simulations.
 R969..972 per TREE_ORDER.md, earlier signatures unchanged. The
 R966/967 scripts passed their 18 focused tests, pending earlier
 search receipts.
+
+### 00:49 UTC. Targeted crossover and storage
+
+Submitted R969 (111467) with f9698b15. R970..972 preflight passed
+11 focused driver and reader tests; challenge the full production
+CLI only after the crossed tree controls. Match each baseline
+difference, new disagreement and correction, not just net counts.
+
+Completed R892-qfo now uses independent copies on the second
+private volume for eight inputs identical in content to R541C.
+Hashes and byte comparisons passed. R892 receipt and both modes
+read back; archive paths and sizes in REPRODUCE. No unique data
+were discarded or moved. Local remaining space 228.5 GiB.
+R541D still inferring trees. No changes to shared host jobs.

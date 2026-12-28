@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 00:14 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 00:49 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -98,7 +98,8 @@ Leave both donor scripts unchanged before R939 readback. For both
 failed Seq attempts the graph and three hit arrays are linked
 to separate verified copies on a second volume. Export by value
 (REPRODUCE). Same for R768c arrays, R768d arrays and graph.
-225.7 GiB free locally at 23:35.
+Same for R892 QfO both modes after completion. 228.5 GiB free
+locally at 00:48.
 R941..943 complete; R942/R943 in audit packet. Simultaneous
 omissions bound F1 but not precision losses; preserve the
 distinction.
@@ -133,4 +134,9 @@ R963..967 MEDIAN_BOUNDARY.md. R964 111460-62. R964..966 use frozen01 ob three
 qfo, R965 only extra inclusive requests. R967 compact. Next R968.
 R968..972 TREE_ORDER.md. Keep R895 and R780 inputs and drivers
 pinned until R971; do not update BEST_CONFIG before then. No
-application changes to the installed R724 build. Next R973.
+application changes to the installed R724 build. R969-all 111467
+queued, frozen01. Collect cases plans grid, then supply the
+tree_order_runs.signature() to tree_order_runs.py R970-all (4
+CPUs 8 GiB 90 min frozen01), collect attempts. R971-all
+tree_order_scores.py (1 CPU 8 GiB 45 min frozen01), collect scores
+artifacts contrasts. R972 tree_order_summary.run. Next R973.
