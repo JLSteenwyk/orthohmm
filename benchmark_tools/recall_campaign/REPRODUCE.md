@@ -727,3 +727,45 @@ directories for reproduction, never overwrite an existing record.
    anonymous memory. For OrthoFinder use milestones since start,
    not stage durations. Compare raw and normalized products
    separately.
+
+## 13. Yeast transfer and development overlap
+
+This is an exposure analysis, not inference or evidence of
+independent gene families. Keep the historical admission and
+the corrected release in separate locations. See
+[YEAST_EXPOSURE.md](YEAST_EXPOSURE.md). Use the e5c environment,
+the original read-only archive and the recorded DIAMOND 2.1.11
+executable for the diagnostic only. The September overlap
+summary is in the research parent results directory. The
+`benchmark_tools/screen_ygob_homology.py` source, historical
+panel, query preparation and per-file hashes are checked on
+entry. Do not overwrite the earlier screen.
+
+Run each of the four numbered drivers in its own Slurm task
+under GNU time as in Section 2, using the resources in R1012.
+Each output directory is new. After success use the command
+beneath it to collect the results before proceeding to the
+final statistical reader.
+
+```sh
+python -u yeast_screen.py R1013-ygob
+python other_reports.py R1013 exact changes --datasets ygob
+python -u yeast_verify.py R1014-ygob
+python other_reports.py R1014 checks classes --datasets ygob
+python -u yeast_masks.py R1015-ygob
+python other_reports.py R1015 profiles units scores changes --datasets ygob
+python -u yeast_summary.py R1016-ygob
+python other_reports.py R1016 effects --datasets ygob
+```
+
+R1015_profiles records sufficient statistics, not protein
+profiles. Each of the 10,250 rows of R1015_units points to a
+count pattern under each exclusion. Zero indicates that no
+labeled genes remain. The common groupings are the intersections
+of the control and recovery partitions. Columns ending in
+`_fp2` give **twice** the allocated number of false pairs.
+Use half that number to reproduce precision. Profile numbers
+can change across masks even for pillars with the same members:
+their false positives can involve excluded genes in other pillars.
+Samples are paired within a scope, not between scopes. No
+prediction input or program was changed for a subset.

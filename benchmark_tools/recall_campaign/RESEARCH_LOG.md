@@ -14390,3 +14390,20 @@ with two physical Slurm cores and 48 GiB in the e5c environment:
 No reference labels or predictions are inputs to the overlap
 search. The result cannot be used to change inference or the
 eligibility of any retained YGOB score.
+
+### R1013 queue; R1014..R1016 readers
+
+05:03 UTC. R1013 job 111640 awaits scheduling. The R1014
+reader independently parsed the old query FASTA and threshold
+hits and reproduced 83,404 queries and 71,714 matches. R1015
+read all six original full partitions, verified the R827
+per-pillar fingerprints for both modes and settings and
+reproduced the R180 OrthoFinder per-pillar records. No new
+stratified score read before registration. 45 tests passed,
+including a comparison with the historical paired pillar
+bootstrap, whole-pair versus half-error exclusions, ambiguous
+and terminal residues, target identities and repeated links.
+
+Reserve R1017 for the final campaign test instead of R1012.
+The new diagnostic outputs are independent of the release and
+timing dependencies. No change to those launch files.
