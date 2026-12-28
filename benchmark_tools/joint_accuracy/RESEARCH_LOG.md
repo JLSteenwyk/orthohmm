@@ -82,3 +82,15 @@ declared memberships and overlap. On D0 double-mask, 10,554 Seq and
 existing calls respectively. These are prediction inputs, not scores.
 Run ancestry_extract.py J008-Dn Dn after J004-Dn; validate receipts
 before associating truth. Keep original job and source files frozen.
+
+22:39 UTC. 57c19d3f pushed. J008 Slurm 113070 complete, and
+113071_[1-7%3] after each paired 113008. J007/J008 association
+passed two new tests and technical readback on D0. Every original
+called edge reappears with its actual status. In D0 with both masks,
+232 Phy FP were bypassed, 45 crossed sources within recovery, 53
+had a speciation LCA, 120 uncertain. Of 53 reachable Phy FN, 30
+had an uncertain LCA and 23 a duplication LCA (18 multiple overlap).
+No inference about transfer. Run ancestry_audit.py J007-main D0 ...
+D7 and ancestry_learn.py J008-<mode>-<fold> <fold> <mode> after
+the entire extraction series. Cumulative 41 tests on component
+suites. J002 D1-D3 running.
