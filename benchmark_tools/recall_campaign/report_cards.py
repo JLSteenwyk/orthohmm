@@ -353,6 +353,20 @@ def error_margins():
     return md(["Mode","Endpoint","New TP","P earliest","P latest","R earliest","R latest"],rows)
 
 
+def pair_origins():
+    by = keyed(records("R1020_routes", dataset="qfo", arm="recovery"), "route", "endpoint")
+    descriptions = {"speciation": "Speciation in a tree", "conflict": "Conflict in a tree",
+                    "single_copy": "Single-copy candidate", "hmm_complement": "Complementary families",
+                    "hmm_island": "Isolated copies"}
+    panels = ("VGNC", "SwissTrees", "TreeFam-A")
+    data = []
+    for name, title in descriptions.items():
+        comparisons = [by[name, ep] for ep in panels]
+        count, = {int(r["predicted"]) for r in comparisons}
+        data.append([title, f"{count:,}", *(f'{int(r["tp"]):,} / {int(r["fp"]):,}' for r in comparisons)])
+    return md(["Source with recovery", "Calls", *(ep+" TP / FP" for ep in panels)], data)
+
+
 def guide_swap():
     by = keyed(records("R825_effects",metric="f1"),"medium","endpoint","contrast")
     result = []
@@ -366,7 +380,7 @@ def guide_swap():
 
 CARDS = dict(funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,
              guide_swap=guide_swap,tie_choices=tie_choices,error_margins=error_margins,
-             copy_recovery=copy_recovery,
+             copy_recovery=copy_recovery,pair_origins=pair_origins,
              disjoint=disjoint,products=products,representation=representation,
              ablation=ablation,guide_counts=guide_counts,family_limits=family_limits,
              transfer=transfer, broad=broad, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)

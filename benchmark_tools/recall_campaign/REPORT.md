@@ -248,6 +248,44 @@ and +0.675/-0.029 (Seq core separation or Phy root selection).
 These are interaction-aware arithmetic allocations, not standalone
 effects or new user settings. See [R531](R531_attribution.tsv).
 
+### Which pairs shared a gene tree?
+
+High confidence alone does not tell. Of 6,852,974 QfO pairs
+reported by Phy with recovery, 5,578,102 (81.40%) involved two
+genes in the same reconciled tree. Another 289,472 came from
+single-copy candidates without a gene tree, accounting for 10.73%
+of the 2,698,675 high-confidence predictions. The same 289,472
+were present before recovery. The other 985,400 pairs joined
+genes in different candidate families. Among medium-confidence
+predictions, 3,168,899 arose within a tree despite a mapping
+conflict and the rest were these cross-family additions.
+
+<!-- pair_origins -->
+| Source with recovery | Calls | VGNC TP / FP | SwissTrees TP / FP | TreeFam-A TP / FP |
+| --- | --- | --- | --- | --- |
+| Speciation in a tree | 2,409,203 | 11,236 / 3 | 1,489 / 1 | 8,068 / 260 |
+| Conflict in a tree | 3,168,899 | 5,681 / 10 | 1,745 / 0 | 10,861 / 518 |
+| Single-copy candidate | 289,472 | 2,763 / 0 | 19 / 0 | 844 / 31 |
+| Complementary families | 842,743 | 44 / 0 | 76 / 0 | 360 / 17 |
+| Isolated copies | 142,657 | 2,393 / 0 | 0 / 0 | 1,223 / 72 |
+<!-- /pair_origins -->
+
+These are raw counts among reported pairs, not benchmark scores.
+Most calls have no label in any one reference; never sum across
+references. A row with no labelled calls does not have 100%
+precision. The [paired readback](R1019_transitions.tsv) separated
+the two routes to a high-confidence call and reproduced R699/700
+when collapsed. The same split matters in simulations. Among 70
+eight-species histories with recovery, 378 of 447 false positives
+mapped to apparent speciations and only 13 to single-copy
+candidates, despite the latter contributing 94,661 of 136,059
+calls. The remaining errors arose at mapping conflicts (14)
+and complementary joins (42). These are pooled descriptions,
+not seed-averaged scores. Families with and without trees differ
+by design, so the error counts do not estimate the effect of
+inferring a tree. See [R1020 shares](R1020_shares.tsv) and
+[all sources](R1020_routes.tsv) for both arms and all conditions.
+
 ### How can one hit give several pairs?
 
 Consider two groups of two genes, all in different species. If the

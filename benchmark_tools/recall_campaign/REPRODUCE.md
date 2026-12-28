@@ -774,3 +774,26 @@ can change across masks even for pillars with the same members:
 their false positives can involve excluded genes in other pillars.
 Samples are paired within a scope, not between scopes. No
 prediction input or program was changed for a subset.
+
+## 14. Reconstruct the support for native Phy pairs
+
+Use the stored R699 and R700 data and the same archive layout
+with the e5c environment. Run each of the three R1019 tasks
+separately on one core as described in [PAIR_ORIGINS.md](PAIR_ORIGINS.md).
+This replays decisions from recorded nodes, not MAFFT or FastTree.
+It does not change the predictions or classify group scores.
+
+```sh
+python -u pair_origins.py R1019-final
+python -u pair_origins.py R1019-additional_large
+python -u pair_origins.py R1019-qfo
+python other_reports.py R1019 transitions proofs --datasets final additional_large qfo
+python -c 'import origin_summary as s; s.run()'
+```
+
+In the proof table, `single_copy` counts candidates with at least
+two species and no duplicate species. In the summary table, that
+column counts their **pairs**. The full arm denominators repeat
+across the QfO references. The condition counts in the two
+simulation panels pool over seeds within that panel. Only the final
+arithmetic step is included in the compact table audit.

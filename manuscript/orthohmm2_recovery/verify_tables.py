@@ -261,10 +261,56 @@ def invariants(p):
         if int(row["positives"]):
             near(float(row["delta_tp"])/int(row["positives"]), row["raw_d_recall"])
         check(abs(int(row["gain"])) <= int(row["turnover"]), "signed gain")
+    paired_origins(p)
     matched_graph(p)
     development(p)
     perturbations(p)
     check(sum(int(r["complete"]) for r in p["S12a"]) == 1600, "representation cases")
+
+
+def paired_origins(p):
+    expected = {"single_copy", "speciation", "conflict", "hmm_complement", "hmm_island"}
+    key = ("dataset", "condition", "endpoint", "arm")
+    inventory = {tuple(row[k] for k in key): row for row in p["S9h"]}
+    check(len(inventory) == 24, "pair origin inventory")
+    for cell, summary in inventory.items():
+        subset = [r for r in p["S9i"] if tuple(r[k] for k in key) == cell]
+        parts = {r["route"]: r for r in subset}
+        check(len(subset) == 5 and set(parts) == expected, "route coverage")
+        for entry in subset:
+            near(entry["predicted"], sum(int(entry[k]) for k in ("tp", "fp", "unlabelled")))
+            check(entry["cases"] == summary["cases"], "wrong case count")
+        numbers = {k: int(v["predicted"]) for k,v in parts.items()}
+        total = sum(numbers.values())
+        high = numbers["speciation"] + numbers["single_copy"]
+        trees = numbers["speciation"] + numbers["conflict"]
+        added = numbers["hmm_complement"] + numbers["hmm_island"]
+        for name, val in [("predicted", total), ("high", high), ("tree", trees), ("joined", added),
+                          ("single_copy", numbers["single_copy"]), ("without_tree", total-trees),
+                          ("frac_high_no_tree", numbers["single_copy"]/high),
+                          ("frac_without_tree", (total-trees)/total)]:
+            near(summary[name], val)
+        phase, condition, endpoint, arm = cell
+        if phase == "qfo":
+            data = [r for r in p["S5a"] if (r["configuration"], r["arm"], r["endpoint"])
+                    == ("OrthoHMM2-Phy", arm, endpoint)]
+            near(data[0]["pairs"], total)
+            if arm == "recovery":
+                for name in ("hmm_island", "hmm_complement"):
+                    support = [r for r in p["S8c"] if r["endpoint"] == endpoint and r["source"] == name]
+                    for k in ("tp", "fp", "unlabelled"):
+                        near(parts[name][k], sum(int(r[k]) for r in support))
+        else:
+            label = "original" if arm == "control" else arm
+            data = [r for r in p["S10a"] if (r["phase"], r["condition"], r["mode"], r["arm"])
+                    == (phase, condition, "phy", label)]
+            near(sum(int(r["predicted_pairs"]) for r in data), total)
+        near(len(data), summary["cases"])
+        for k in ("tp", "fp"):
+            near(sum(int(r[k]) for r in data), sum(int(r[k]) for r in subset))
+        if arm == "control":
+            check(added == 0, "control joins")
+            near(inventory[phase,condition,endpoint,"recovery"]["single_copy"], numbers["single_copy"])
 
 
 def perturbations(p):

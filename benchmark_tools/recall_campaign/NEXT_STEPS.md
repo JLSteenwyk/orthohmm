@@ -121,3 +121,8 @@ Collect effects and replay the four comparisons per stratum.
 R1017 final test still reserved.
 R1018 frozen. R1019 readback and R1020 summary after registration.
 R1017 still reserved for final tests. Next unassigned R1021.
+
+R1019/R1020 completed. R1018 and the method map included in
+the arithmetic archive. S9h/i in the private draft, 23 verified
+report tables. R1013 analysis running. R1017 reserved. Next
+unused R1021. Do not modify frozen code or timing inputs.

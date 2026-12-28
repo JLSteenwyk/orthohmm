@@ -250,6 +250,10 @@ def attribution(c):
     for policy in ["observed", "no_large"]:
         r = one("S11d", endpoint=VG, policy=policy, stage="full")
         cite(77, "S11d", "VGNC errors with recovery, " + policy, r["fp"], style="count")
+    r = one("S9h", dataset="qfo", endpoint=VG, arm="recovery")
+    cite(77, "S9h", "joint gene tree and total reported QfO pairs", r["tree"], r["predicted"], style="count")
+    cite(77, "S9h", "fraction in a joint gene tree", int(r["tree"])/int(r["predicted"]))
+    cite(77, "S9h", "single copy and joins", r["single_copy"], r["joined"], style="count")
 
 
 def transfer(c):

@@ -308,6 +308,16 @@ def tables():
         "Minimum coverage of the taxa in each pair across both guides. Turnover counts changed predictions and "
         "gain is signed. Positive counts include pairs ineligible for cross-species calls. Raw recall differences "
         "are not official weighted or smoothed rates.", "R763_balance", 80, keys=3)
+    add("S9h", "Which Phy pairs shared a gene tree?",
+        "For high-confidence calls, compare single-copy candidates with tree-based speciations. Without "
+        "tree: single-copy pairs plus joins between candidates. QfO rows repeat predictions for each "
+        "reference. Simulation counts are pooled within condition, not averages of replicate scores.",
+        "R1020_shares", 24, keys=4)
+    add("S9i", "Pair counts by evidence in OrthoHMM2-Phy",
+        "Speciation and conflict: high and medium confidence in one tree. Single copy: one per species, "
+        "no gene tree. Complement and island: joins of intact families and of isolated copies. Do not "
+        "count unlabelled pairs as negatives or combine QfO references.",
+        "R1020_routes", 120, keys=4)
     add("S10a", "Locked simulated histories",
         "Each input has two modes and three arms: original (canonical control), recovery and OrthoFinder. "
         "Final has ten seeds in seven conditions. Additional large has five other seeds in two conditions.",

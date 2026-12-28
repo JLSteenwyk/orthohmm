@@ -243,6 +243,16 @@ realign marker or family sequences. Allow several minutes for the
   checks counts and receipt identities against R711 and both
   denominators against R700/R774. It does not regenerate hits.
 
+- R1020 compares R1019 against R699/R700. Collapsing single-copy
+  and tree-based high-confidence pairs must reproduce **all**
+  TP, FP and unlabelled counts by transition after summing over
+  primary-match directions. The two arms must retain the same
+  single-copy calls. Validate the three QfO denominators separately.
+  Do not sum across overlapping references. The portable check
+  starts from counts; reconstruction from nodes needs the trees'
+  recorded events, reported groups and candidate assignments
+  ([protocol](PAIR_ORIGINS.md)).
+
 ## Optional: regenerate 80 synthetic test cases
 
 This is separate from the compact audit. Start in the extracted

@@ -14427,3 +14427,30 @@ check the fraction not requiring a joint tree, distinguishing
 intact single-copy candidates from post-tree HMM joins. Earlier
 totals and predictions known. No change in predictive method,
 benchmarks, role of held-out data or acceptance criteria.
+
+05:30 UTC. R1019 jobs 111665/111666/111667 verified both Phy
+arms of all 80 simulations and QfO, including species labels,
+reconciled tree inventory, postorder event replay and pair
+confidence. R1020 local table readback passed. Collapsing the
+two high-confidence categories recovers the exact transitions
+in R699/700. Of 6,852,974 recovered QfO calls 5,578,102 share a
+tree, 289,472 are from single-copy candidates and 985,400 are
+from the two types of recovery joins. Of the 89 scored
+TreeFam-A false calls in joins, 17 were between complementary
+groups and 72 between isolated copies. QfO labels are sparse.
+On 70 simulations 378/447 errors arose at apparent speciations;
+different candidate structures preclude causal inference.
+
+A new unit fixture initially supplied integers where the old
+reader requires TSV strings. Corrected the fixture, no change
+to analysis. 68 tests passed and all 23 report tables verified.
+The portable origin_summary reader reproduced both R1020
+tables. S9h/i confirm both arms against S5a, S8c, S10a. The
+64-part workbook has 5,464 rows and 79,669 verified data
+cells. Local narrative check: 228 quantities. Not a live edit.
+
+The allocation preview through 111667 had 2,375 finished entries
+with exclusions retained and three deferred (2 in flight, 1
+awaiting collection). R981 preflight saw 790 earlier and 410
+later records, no unresolved script names. Status only; final
+accounting still requires R541-R542, R614-R615 and later cohorts.
