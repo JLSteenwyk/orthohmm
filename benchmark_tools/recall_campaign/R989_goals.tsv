@@ -1,0 +1,7 @@
+rule	metric	subsets	passing	fewest	at_minimum	necessary
+peer_only	minimum	128	48	2	2	earlier_partition
+peer_only	above_of	128	44	2	1	earlier_partition
+peer_only	stretch	128	16	4	3	earlier_partition|connected
+all_missed	minimum	128	96	1	2	none
+all_missed	above_of	128	92	1	1	none
+all_missed	stretch	128	37	3	2	none

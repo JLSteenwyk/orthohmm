@@ -592,6 +592,40 @@ recall denominators on tree references. The constant smoothing term
 cancels in contrasts. Paired intervals use the same 20,000 draws as
 R669. No family interval is implied for VGNC or pooled TreeFam-A.
 
+### Would gains in one class meet both goals?
+
+The gap in mean F1 and the gap in mean rank need not close together.
+Consider a deliberately favourable case for Phy: add every missed
+positive in a control-history class, keep all earlier calls including
+errors, and ignore conflicts among additions. Use the same classes
+on every benchmark and hold all nine other entries fixed. These
+calculations **use the answers**, including assignments to overlapping
+families. They do not predict the effect of changing a pipeline step.
+
+Restrict the additions first to positives called by OrthoFinder-Phy.
+No single class could give both 85% mean F1 and mean rank at most 3.
+Adding every such positive grouped at an earlier stage but separated
+before the candidate families gave 85.06% and 3.8; adding only those
+connected in the graph but never grouped gave 85.49% and 4.2.
+All 48 of 128 subsets meeting both goals included the earlier-group
+class. Only two pairs of classes sufficed: earlier groups plus
+candidates (86.22%, 2.8) and earlier groups plus connected pairs
+(87.99%, 2.6). In the second calculation, include also the positives
+missed by both tools. Then either earlier groups (86.32%, 2.8)
+or connected pairs (88.49%, 3.0) alone could meet both targets.
+No particular class was necessary in that calculation.
+
+These are **control** histories. In the separate add-only analysis
+of the **recovery** families below, correcting all reachable misses
+gave at most 84.97% and 4.2. Using the scheduled secondary queries
+and unlimited passing partners instead gave at most 83.75% and
+4.4, when there was no previous direct hit. Even for Seq under the
+more liberal direct-hit scenario with both existing and all passing
+new hits, the optimistic limit was 84.90% and 4.6. The other scenarios
+are not additive. See the [definitions](JOINT_TARGETS.md),
+[endpoint counts](R989_endpoints.tsv), [profiles](R989_profiles.tsv),
+[requirements](R989_goals.tsv) and [independent checks](R990_checks.tsv).
+
 ### Which partners could the second search score?
 
 The second search nominates at most one target per representative

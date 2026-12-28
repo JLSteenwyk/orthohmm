@@ -450,3 +450,11 @@ on tree reuse and interpretation.
   comparisons. Warmups are retained but do not contribute. The
   readings refer to the ranking step and separate elapsed and CPU
   times, not the command as a whole.
+
+- R989 enumerates all seven eligible history classes from R729,
+  scored in the original units. R990 compares R739 cells with R729
+  histories and R730 recall masses. Three Kingdoms uses 255 individual
+  checks against R720a/R668 before the pooled comparison. The tests
+  also cover 32 limits from existing studies, not 32 new methods.
+  Both checks use the observed R493 panel, not a fitted predictor.
+  Ranks are recalculated after replacing one entry at a time.

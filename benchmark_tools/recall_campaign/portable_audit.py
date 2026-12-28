@@ -97,6 +97,8 @@ import median_effects
 import tree_order_summary
 import repeat_summary
 import repeat_alternate_summary
+import joint_targets
+import joint_certificate
 
 
 COSTS = ("wall_s","cpu_s","peak_anon_bytes","task_memory_peak_bytes","peak_rss_bytes")
@@ -537,6 +539,8 @@ def run():
         (tree_order_summary,("R972_order","R972_residuals","R972_scope",)),
         (repeat_summary,("R947_effects",)),
         (repeat_alternate_summary,("R958_effects",)),
+        (joint_targets,("R989_endpoints","R989_profiles","R989_goals",)),
+        (joint_certificate,("R990_checks",)),
     ):
         replay(module,targets)
         print("Verified",", ".join(targets))

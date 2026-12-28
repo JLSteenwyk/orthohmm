@@ -14095,3 +14095,17 @@ R730 the recall gaps by history; none identifies whether any one
 of those sources of misses could also meet the mean rank goal.
 Use every combination, including the empty set, without fitting
 a predictor, changing either mode or choosing thresholds.
+
+## Joint limits and next check | 2026-12-28 02:42 UTC
+
+R989 and R990 followed JOINT_TARGETS.md (7497b68b). 8 new tests
+passed before running. 1,440 endpoint rows, 288 joint scores;
+independent recalculation agreed. One scope may suffice only if
+also correcting calls missed by both tools. For OrthoFinder-only
+positives, earlier groups alone 85.06%, 3.8, connected alone
+85.49%, 4.2; together 87.99%, 2.6, all with impossibly perfect
+positive selection. 48/128 combinations meet 85% and rank <=3,
+all contain earlier groups. Both portable replays matched. No
+changes to primary inference. PARTITION_PATHS.md specifies a
+conditional check on actual split policies before constructing
+this crossing. Read the R789 and R910 policy bits by name.
