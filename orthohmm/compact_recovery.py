@@ -8,12 +8,15 @@ import numpy as np
 from .recovery_evidence import Leaders, Links
 
 
-def _check_scores(query, target, score):
+def _check_scores(n, query, target, score):
     # Check in pair order but keep the original order for breaking ties.
-    order = np.lexsort((target, query))
-    a, b = order[:-1], order[1:]
-    same = (query[a] == query[b]) & (target[a] == target[b])
-    if np.any(score[a[same]] != score[b[same]]):
+    key = query.astype(np.int64)
+    key *= n
+    key += target
+    order = np.argsort(key)
+    pairs = key[order]
+    repeats = np.flatnonzero(pairs[:-1] == pairs[1:])
+    if np.any(score[order[repeats]] != score[order[repeats + 1]]):
         raise ValueError("Inconsistent score for repeated HMM hit")
 
 
@@ -31,7 +34,7 @@ def ranked(sp, batches):
     target = t[use].astype(np.int32, copy=False)
     score = s[use].astype(np.float64, copy=False)
     query = q[use].astype(np.int32, copy=False)
-    _check_scores(query, target, score)
+    _check_scores(len(sp), query, target, score)
     key = query * width + sp[target]
     best = np.zeros(len(sp) * width)
     np.maximum.at(best, key, score)

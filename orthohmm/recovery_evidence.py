@@ -87,6 +87,18 @@ def _counts(sp, tables):
 
 
 @njit(cache=True)
+def _earlier_score(tables, q, position):
+    # Recover the first observation only on a repeat. Positions count
+    # every row in query order, including self hits and ignored scores.
+    for start, order, targets, scores in tables:
+        rows = start[q + 1] - start[q]
+        if position < rows:
+            return scores[order[start[q] + position]]
+        position -= rows
+    raise ValueError("Missing earlier HMM hit")
+
+
+@njit(cache=True)
 def _leaders(sp, tables):
     offsets = _counts(sp, tables)
     target = np.empty(offsets[-1], np.int32)
@@ -97,24 +109,26 @@ def _leaders(sp, tables):
     top = np.zeros(width)
     runner = np.zeros(width)
     seen = np.empty(width, np.int32)
-    # Each query's hits are contiguous across batches. A query stamp
-    # checks repeated targets even when they never won their taxon.
-    last_query = np.full(len(sp), -1, np.int32)
-    last_score = np.empty(len(sp), np.float64)
+    # A position before the current query cannot be a repeated hit.
+    last = np.full(len(sp), -1, tables[0][1].dtype)
+    next_row = 0
     for q in range(len(sp)):
         used = 0
+        first_row = next_row
         for start, order, targets, scores in tables:
+            shift = next_row - start[q]
+            next_row += start[q + 1] - start[q]
             for k in range(start[q], start[q + 1]):
                 i = order[k]
                 t, value = targets[i], scores[i]
                 if q == t or value <= 0:
                     continue
-                if last_query[t] == q:
-                    if value != last_score[t]:
+                previous = last[t]
+                if previous >= first_row:
+                    if value != _earlier_score(tables, q, previous - first_row):
                         raise ValueError("Inconsistent score for repeated HMM hit")
                     continue
-                last_query[t] = q
-                last_score[t] = value
+                last[t] = shift + k
                 taxon = sp[t]
                 if winner[taxon] == -1:
                     seen[used] = taxon
@@ -149,8 +163,8 @@ def leaders(species, hits, supplement=None):
     if _compact(sp) and sum(len(batch[0]) for batch in batches) <= 2**23:
         from .compact_recovery import ranked
         return ranked(sp, [tuple(np.asarray(a) for a in batch) for batch in batches])
-    longest = max(len(batch[0]) for batch in batches)
-    dtype = np.int32 if longest <= np.iinfo(np.int32).max else np.int64
+    total = sum(len(batch[0]) for batch in batches)
+    dtype = np.int32 if total <= np.iinfo(np.int32).max else np.int64
     tables = tuple(_index(len(sp), batch, dtype) for batch in batches)
     if not len(sp):
         return Leaders(np.zeros(1, np.int64), np.empty(0, np.int32), np.empty(0), np.empty(0))

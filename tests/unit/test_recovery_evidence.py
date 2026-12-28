@@ -134,6 +134,40 @@ def test_only_positive_nonself_directed_hits_compete(monkeypatch, compact):
         leaders(sp, first, second)
 
 
+def test_compact_pair_keys_can_span_more_than_32_bits():
+    n = 70000
+    # These are different hits even though q * n + t agrees modulo 2**32.
+    q, t = divmod(2**32 + 1, n)
+    sp = np.zeros(n, np.int32)
+    sp[t] = sp[1] = 1
+    assert evidence._compact(sp)
+    result = leaders(sp, ([q, 0], [t, 1], [3., 2.]))
+    assert result.target.tolist() == [1, t]
+    assert result.score.tolist() == [2., 3.]
+    with pytest.raises(ValueError, match="Inconsistent"):
+        leaders(sp, ([q, 0, q], [t, 1, t], [3., 2., 2.]))
+
+
+@pytest.mark.parametrize("dtype", [np.int32, np.int64])
+def test_sparse_repeats_keep_original_offsets_across_ignored_rows(dtype):
+    sp = np.array([0, 1, 2, 2], dtype=np.int32)
+    first = ([1, 0, 1, 1], [1, 2, 0, 2], [8., 9., 0., 2.])
+    # The repeat of 1 -> 3 occurs only in the second batch. The
+    # previously seen 0 -> 2 and the skipped entries are not repeats.
+    second = ([1, 1, 1, 1], [3, 1, 2, 3], [1., 7., 2., 1.])
+
+    def rank():
+        tables = tuple(evidence._index(len(sp), h, dtype) for h in (first, second))
+        return evidence._leaders(sp, tables)
+
+    actual = rank()
+    assert actual.target.tolist() == [2, 2]
+    assert actual.runner_up.tolist() == [0., 1.]
+    second[2][-1] = np.nextafter(1., 0.)
+    with pytest.raises(ValueError, match="Inconsistent"):
+        rank()
+
+
 def test_distinguish_complete_families_and_isolated_copies():
     # 0 and 1 were separated, 2 is their common witness, 3 and 4 disagree.
     # 5 and 6 are singletons with no such prior family. 7 is a rival.
