@@ -35,7 +35,8 @@ MODULES = """boundary_table checkpoints common confirmation_summary endpoint_tab
     copy_joint copy_guide_effects
     scores split_limit exchange_summary taxon_sensitivity bridge_panel bridge_check
     joint_omissions omission_check
-    guide_summary path_effects""".split()
+    guide_summary path_effects
+    tie_effects""".split()
 TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flow TRACE_lost
     R134_scores R135_scores R135_intervals R135_remaining R149_scores R150_scores R150_paired
     R151_scores R152_scores R152_paired R156_history R157_history R158_scores R158_paired R158_context
@@ -132,7 +133,9 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R926_audit R926_jobs R926_scores R926_units R926_work R927_audit R927_jobs R927_scores R927_work
     R928_effects R928_jobs R928_panel R928_stress R928_work R930_audit R930_graph R930_jobs
     R930_scores R930_units R931_checks R931_jobs R931_parts R932_effects R932_jobs R932_paired
-    R932_panel""".split()
+    R932_panel
+    R896_jobs R896_attempts R897_jobs R897_artifacts R897_distances R897_scores R898_jobs R898_details
+    R898_effects""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py
     speed_campaign/confirmation.py speed_campaign/PROTOCOL.md
@@ -153,7 +156,8 @@ DOCS = ["BEST_CONFIG.json","R138_frozen.json","R540_frozen.json","REPORT.md","RE
         "COPY_GUIDES.md",
         "TAXON_INFLUENCE.md","ANCESTRAL_BRIDGES.md",
         "FAMILY_PERTURBATIONS.md",
-        "SINGLE_GUIDE_COST.md","PATH_QUARTETS.md"]
+        "SINGLE_GUIDE_COST.md","PATH_QUARTETS.md",
+        "TIE_EXPOSURE.md"]
 
 
 def paths():

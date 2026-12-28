@@ -1264,6 +1264,43 @@ panel, and [paired interactions](R784_contrasts.tsv) compare changes
 in the recovery effect under identical resampled histories.
 These are sensitivity tests, not extra biological replicates.
 
+### Which ties account for the identifier effect?
+
+Change only the choice of representatives (R) tied at the third
+distance from the median length, the name-dependent tree-root (T)
+choice at equal duplication and loss cost, or both. Within an
+otherwise unchanged run use the other convention for these choices
+only. Compare the resulting calls, after mapping identifiers back,
+to the other convention's original calls. The counts below agree
+in both directions. They are shown once, not pooled as replicates.
+
+<!-- tie_choices -->
+| Cases | Mode | Arm | Switch | Sets different | Sets restored | Pairs different | Resolved | Introduced | Remaining |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 70 | Seq | recovery | R | 19 | 19 | 444 | 444 | 0 | 0 |
+| 70 | Phy | control | T | 16 | 14 | 199 | 194 | 0 | 5 |
+| 70 | Phy | recovery | R | 27 | 16 | 666 | 533 | 0 | 133 |
+| 70 | Phy | recovery | T | 27 | 8 | 666 | 128 | 0 | 538 |
+| 70 | Phy | recovery | RT | 27 | 25 | 666 | 661 | 0 | 5 |
+| 10 | Seq | recovery | R | 1 | 1 | 33 | 33 | 0 | 0 |
+| 10 | Phy | control | T | 5 | 5 | 874 | 874 | 0 | 0 |
+| 10 | Phy | recovery | R | 3 | 0 | 833 | 15 | 0 | 818 |
+| 10 | Phy | recovery | T | 3 | 2 | 833 | 818 | 0 | 15 |
+| 10 | Phy | recovery | RT | 3 | 3 | 833 | 833 | 0 | 0 |
+<!-- /tie_choices -->
+
+All 480 unchanged comparisons matched their original calls.
+On the 70-case panel, switching the two choices together removed
+661 of 666 Phy discrepancies with recovery, but five differences
+in two cases remained. The same two cases had residual discrepancies
+in the Phy control. There is no reason from this experiment to
+prefer either convention. A resolved difference need not be a
+correct call. These are counts of distinct decisions within
+cases, not counts of independent genes or of changed F1 values.
+The Seq control had no such representative or root choice and was
+not part of this intervention. See [design](TIE_EXPOSURE.md),
+[full comparisons](R898_details.tsv) and [effects](R898_effects.tsv).
+
 ### Does one integer score point matter?
 
 In [R900](SCORE_STRESS.md), the two modes, three input sets and

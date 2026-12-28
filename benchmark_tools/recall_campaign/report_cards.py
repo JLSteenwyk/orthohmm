@@ -306,6 +306,23 @@ def representation():
     return md(["Cases","Mode","Change","Control sets","Recovery sets","Same F1","dP","dR","dF1"],data)
 
 
+def tie_choices():
+    by = keyed(records("R898_effects"), "phase", "kind", "mode", "arm", "switch")
+    rows = []
+    for phase, n in (("final", 70), ("additional_large", 10)):
+        for mode, arm, switches in (("seq", "recovery", ["R"]), ("phy", "control", ["T"]),
+                                    ("phy", "recovery", ["R", "T", "RT"])):
+            for key in switches:
+                direct, inverse = (by[phase, k, mode, arm, key] for k in ("matched", "genes"))
+                fields = ("base_changed", "resolved_all", "original", "resolved", "induced", "remaining")
+                if (any(direct[k] != inverse[k] for k in fields)
+                        or any(int(r["contrasts"]) != n for r in (direct, inverse))):
+                    raise ValueError("Cannot report the directions in a single row")
+                rows.append([n, mode.capitalize(), arm, key, *(direct[k] for k in fields)])
+    return md(["Cases", "Mode", "Arm", "Switch", "Sets different", "Sets restored",
+               "Pairs different", "Resolved", "Introduced", "Remaining"], rows)
+
+
 def guide_swap():
     by = keyed(records("R825_effects",metric="f1"),"medium","endpoint","contrast")
     result = []
@@ -318,7 +335,7 @@ def guide_swap():
 
 
 CARDS = dict(funnel=funnel, secondary=secondary, principal=principal, methods=methods, limitations=limitations,
-             guide_swap=guide_swap,
+             guide_swap=guide_swap,tie_choices=tie_choices,
              disjoint=disjoint,products=products,representation=representation,
              ablation=ablation,guide_counts=guide_counts,family_limits=family_limits,
              transfer=transfer, broad=broad, functions=functions, coverage=coverage, lengths=lengths, cost=cost, gaps=gaps)

@@ -13862,3 +13862,25 @@ singletons. Do not confuse invariant request sets with invariant
 predictions. Compare all three real inputs and both modes, including
 extra workload. R964..967 preregistered in MEDIAN_BOUNDARY.md.
 No new selection. R540 validation continues separately.
+
+### 00:28 UTC. Gene naming switches complete
+
+R896 111086..95 and R897 111096..105: 1280 invocations (including
+480 unchanged checks), all verified, 20 summary rows R898 checked
+from original counts and distances. Original four-CPU shams and all
+unchanged up-to-intervention fingerprints matched. The 70-case gene
+rename contrasts had 444 changed pairs for Seq with recovery, all
+accounted for by the finite representative cutoff. For Phy with
+recovery, 533 changes could be matched by switching those ties and
+128 by the final rooting tie. Joint switch: 661/666, 25/27 whole
+sets restored; residuals in divergent_turnover_73261201 (2) and
+turnover_73261210 (3). Both directions. On the extra ten all
+833 differences were removed. This does not adjudicate correctness.
+Do not choose the more accurate convention. Intervention details in
+R898 and TIE_EXPOSURE.md. No changes to locked labels or holdouts.
+
+R815 111391 complete, R816 111463 queued. R964 111460-62 pending;
+15 focused tests passed after correcting one hand count of a
+symmetric length tie (equal short and long distances). Extra
+inclusive query score check: six tests passed including an invalid
+overlap, unexpected score, duplicate and empty-set controls.

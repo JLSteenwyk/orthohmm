@@ -46,17 +46,16 @@ queue notes are in git history and the dated research log.
    tables. Direct score controls R838..844 completed. REPORT.md
    has the latest scientific readout.
 5. R795-805 complete. R805 official QfO matched all 27 values.
-   R812..814 complete. R815 neither 111391 active on second volume
+   R812..814 complete. R815 neither 111391 complete on second volume
    (see storage note). R816 observed and no_medium done, no_large
-   111392 also completed; submit R816-neither in e5c after verifying R815. For
+   111392 also completed; R816-neither in e5c 111463 queued. For
    all four R816 cells in order observed no_medium no_large
    neither collect audit scores units changes overlap. R817
    copy_joint.run (only after complete R816). Preserve driver pins.
 6. R818..825 already integrated in packet. Add R817 separately.
-7. R895 fixed. Keep BEST_CONFIG.json and all original code and
-   signature inputs in TIE_EXPOSURE.md through R897. R896 p0-p9
-   111086..95; R897 111096..105. Collect attempts and then scores
-   artifacts distances in p0..p9 order; R898 tie_effects.run.
+7. R895..898 complete; both directions and all 1280 jobs checked.
+   480 shams matched. Five residual Phy differences on 70 cases.
+   Keep R780/895 source signatures and inputs; R898 in packet.
 8. R909 and R913 locked before relevant outcomes. After R817
    only: R910 split_support.py R910-qfo (1p 24 GiB 90min e5c
    220 GiB free), then masks/units, R911 split_limit and R912
@@ -130,5 +129,5 @@ R960 guard_suites.py execute; collect via same script not generic
 collector. Freeze status frozen only after push and testing. R961
 guard_freeze.register and R962-ob4 fresh CLI follows w/ recovered
 Seq and Phy under one lock. Next R963.
-R963..967 MEDIAN_BOUNDARY.md. R964..966 use frozen01 ob three
+R963..967 MEDIAN_BOUNDARY.md. R964 111460-62. R964..966 use frozen01 ob three
 qfo, R965 only extra inclusive requests. R967 compact. Next R968.

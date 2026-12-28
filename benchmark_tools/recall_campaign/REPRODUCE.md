@@ -337,6 +337,19 @@ running the same control and recovery commands in each mode:
    verification. The first differing fingerprint in the fixed
    reporting order need not identify an independent cause.
 
+R895..898: use the same installation, inputs and gene mapping.
+The [switch definitions](TIE_EXPOSURE.md) are applied in tie_worker.py.
+For each index i=0..9 use `tie_runs.py R896-p<i> SIGNATURE` (4 CPUs)
+then `tie_scores.py R897-p<i> R896-p<i> SIGNATURE` (1 CPU). The
+signature from tie_runs.signature() at execution was
+`9d915d9856154e91f0391662c9f8ab7ef6638032c46ef6b82fcad4edf7da7984`.
+Retain the BEST_CONFIG.json version in the execution snapshot
+(07ac030f) for historical signatures and pinned inputs. Collect
+attempts for R896 and scores, artifacts and distances for R897,
+in shard order using other_reports.collect. tie_effects.run()
+checks the records and generates the comparisons. Do not change
+any gene outside the two specified decisions in a given input.
+
 ## 7. Regenerate the figures
 
 See [the publication build](../../manuscript/orthohmm2_recovery/README.md)

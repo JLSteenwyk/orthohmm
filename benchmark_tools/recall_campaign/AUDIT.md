@@ -389,6 +389,12 @@ different field in fixed reporting order against archived product
 fingerprints. This ordering is descriptive, not a causal model.
 The original 70 and additional ten cases are not pooled.
 
+In [the tie-switch experiment](TIE_EXPOSURE.md), R898 reads
+1,280 attempts, including 480 unchanged calls against the archived
+R783 runs. Check the offsets in both directions. Counts in REPORT
+are not pooled. "Restored" means an exact match of the whole
+pair set, not a match of scores. No optimization of label order.
+
 ### Which QfO pairs depend on copy-number refinement?
 
 The complete e5c44d89 Phy factorial does not use recovery. The
