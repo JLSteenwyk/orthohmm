@@ -131,3 +131,6 @@ guard_freeze.register and R962-ob4 fresh CLI follows w/ recovered
 Seq and Phy under one lock. Next R963.
 R963..967 MEDIAN_BOUNDARY.md. R964 111460-62. R964..966 use frozen01 ob three
 qfo, R965 only extra inclusive requests. R967 compact. Next R968.
+R968..972 TREE_ORDER.md. Keep R895 and R780 inputs and drivers
+pinned until R971; do not update BEST_CONFIG before then. No
+application changes to the installed R724 build. Next R973.

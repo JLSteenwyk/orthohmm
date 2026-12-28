@@ -13884,3 +13884,17 @@ R815 111391 complete, R816 111463 queued. R964 111460-62 pending;
 symmetric length tie (equal short and long distances). Extra
 inclusive query score check: six tests passed including an invalid
 overlap, unexpected score, duplicate and empty-set controls.
+
+### 00:35 UTC. R968 post hoc row-order test
+
+R897 shows that the two residual cases differ in unrooted gene
+tree topology, before rooting. Across the 80 previously assessed
+simulations, three have such a change in each Phy setting, none
+show different aligned residues or gaps after removing labels and
+row order. Register a crossed FastTree check on every discordant
+family, including the case(s) without residual pair differences,
+and actual new CLI repetitions targeting row order in addition to
+T and RT. Retain all evidence. No selection or new simulations.
+R969..972 per TREE_ORDER.md, earlier signatures unchanged. The
+R966/967 scripts passed their 18 focused tests, pending earlier
+search receipts.
