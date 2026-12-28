@@ -13832,3 +13832,22 @@ sort key to reduce the compact checking cost. Test both routes with
 a separate dictionary, software suites and fresh command checks on
 the four-proteome input in R962 only after the original deployment
 and timing chain finishes. Neither alternate scoring nor new inference.
+
+## R959..962 software verification infrastructure | 2026-12-28 00:14 UTC
+
+The numerical checker uses the original Python observation order,
+first target on ties, ignores self and nonpositive values for the
+ranking, covers same-batch, second-batch-only, primary-only and
+cross-batch disagreement by a single float64 step. Preserve layout
+and flags on inputs, compare result dtypes and values independently
+of physical layout. Verify cumulative coverage of distinct statements
+and every tested source in an isolated build. Re-run the archive
+fixture via the unchanged test from the earlier checkout.
+R961 requires the same code as the measured proposal and the same
+release kernels, ignoring the unused CUDA object only.
+
+Dry audit of R179A02 and A03 using the original R138 receipt verified
+both archived commands on 73,266 input genes (33,780 / 34,503 groups).
+Not a new launch or confirmation. 24 tests passed. R945 and R949
+still pending; R815 and R896 final block in progress. R541D passed
+10,000 raw trees. 224 GiB free.

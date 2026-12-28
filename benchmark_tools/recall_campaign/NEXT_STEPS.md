@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 00:01 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 00:14 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -118,10 +118,15 @@ including donor_trial, donor_pruning, donor_check, path_quartets,
 phase_graph and path_trial. Next R952.
 R952..955 COMPONENT_WITNESSES.md. R953 after complete R950,
 frozen01 1 CPU 24 GiB 2h 200 GiB free, component_trial.py R953-qfo.
-Collect audit summary labels scores units, R954 component_limit,
+Collect audit summary labels scores units checks, R954 component_limit,
 R955 component_effects after. Never export a label-selected subset.
 Next R956.
 R956..962 GUARD_RELEASE.md fixed before R945. Consider compact
 packed integer order, sparse prior-offset equivalent if triggered.
 R959-R962 tests and application checks only. Never modify release01.
-R962 after R615 109311. R953 also collect checks! Next R963.
+R962 after R615 109311. R959 candidate build with clean local
+commit and status validation, mode jit/fallback and guard_contract.
+R960 guard_suites.py execute; collect via same script not generic
+collector. Freeze status frozen only after push and testing. R961
+guard_freeze.register and R962-ob4 fresh CLI follows w/ recovered
+Seq and Phy under one lock. Next R963.
