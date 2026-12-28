@@ -130,3 +130,5 @@ R960 guard_suites.py execute; collect via same script not generic
 collector. Freeze status frozen only after push and testing. R961
 guard_freeze.register and R962-ob4 fresh CLI follows w/ recovered
 Seq and Phy under one lock. Next R963.
+R963..967 MEDIAN_BOUNDARY.md. R964..966 use frozen01 ob three
+qfo, R965 only extra inclusive requests. R967 compact. Next R968.

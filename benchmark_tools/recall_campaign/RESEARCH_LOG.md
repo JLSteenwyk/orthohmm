@@ -13851,3 +13851,14 @@ both archived commands on 73,266 input genes (33,780 / 34,503 groups).
 Not a new launch or confirmation. 24 tests passed. R945 and R949
 still pending; R815 and R896 final block in progress. R541D passed
 10,000 raw trees. 224 GiB free.
+
+### 2026-12-28 00:21 UTC. R963 boundary of the representative set
+
+Before R898. A label tie could change which requests reach the
+secondary HMM search. Test an inclusive boundary, keeping family
+membership and every other admission criterion fixed. Contrast with
+the interior, reversed tie order and all eligible queries without
+singletons. Do not confuse invariant request sets with invariant
+predictions. Compare all three real inputs and both modes, including
+extra workload. R964..967 preregistered in MEDIAN_BOUNDARY.md.
+No new selection. R540 validation continues separately.
