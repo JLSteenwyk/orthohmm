@@ -651,3 +651,14 @@ frozen01 environment, one CPU and 24 GiB for each full command.
 3. `unavoidable_effects.run()` gives R997 panel, effects, paired
    and attrition. Only tiered was eligible. An envelope row is a
    diagnostic, never a consistent inference product.
+
+### R999..1002. Consequences of supported edges
+
+After R996 use one CPU and 24 GiB in frozen01 for each command.
+Run `consequence_trial.py R1000-qfo`, then collect audit, rounds,
+scores and units on qfo. Run `consequence_check.py R1001-qfo`,
+then collect checks and origins on qfo. Run
+`consequence_effects.run()` on the compact tables. Use the
+distinction between origins in SUPPORTED_COMPLETION.md. Do not
+add assessed unique keys across units within a scorer: their
+per-endpoint totals are repeated for the unit breakdown.

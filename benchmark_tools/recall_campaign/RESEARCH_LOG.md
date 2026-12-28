@@ -14242,3 +14242,18 @@ tests enumerated necessary additions on all admissible small
 four-vertex graphs, checked hand cases, abstention and versions
 of the replay in opposite order. R1000 111563 QfO. No assessment
 using a new benchmark.
+
+### R961, R999..1002. Clean candidate and separate scientific decision
+
+Rebuilt from 508da156. Receipt from clean research c60e186e.
+All 45 non-CUDA files match validation and previous guard input
+proofs. Frozen guard01 SHA256
+2decb72cf90aa8e58925dfcad72c986d98527b9f792abaf62e13a408f057b97d.
+R962 submitted 111566 afterok 109311, no timing interpretation.
+R1000 111563 and R1001 111565 passed. Opposite traversal reproduces
+all new flags, withdrawals and affected products. Eleven tests
+passed. R1002 every coverage key, TP and FP increment reconciled.
+R1002 supported: +.001004 mean F1, P fell on VGNC and TreeFam-A.
+The optimistic, unachievable-in-general ceiling on the clear-seed
+propagation is +.001614. This cannot pass even with no additional
+errors. Do not reopen the selection. No reserved cases spent.

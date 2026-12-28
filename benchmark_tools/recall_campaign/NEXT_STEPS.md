@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 03:40 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 03:45 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -46,9 +46,9 @@ queue notes are in git history and the dated research log.
    SHA256 39a59dead3269485a2d0a0521625dd70606b91797e1dc82009a5c35e638a10d6.
    R959 JIT and fallback and Sphinx -W passed. R960 111545,
    111557, 111547 verified. R960a 111546 wrong tools preserved.
-   Freeze guard01 from clean pushed source and verify R961
-   with guard_freeze.register and R986. R962 after R615 109311
-   only. Keep R138, release01, guard01 and pilot runs separate.
+   R961 guard01 app 508da156 research c60e186e. R962 111566
+   after R615 109311. Collect products on ob4, run R998
+   guard_receipts.run(). Compact verification only.
 4. R979 1855 research tests on dbd2b19b, inventory confirmed.
    Rerun after research edits. Then R981..2 LATE_HISTORY.md.
    Before inventory, both application and research histories must
@@ -90,10 +90,7 @@ timings, counts and limitations, no promotion. The official QfO
 recheck agreed on 27 values (R805). No new reserved cases used.
 See RESEARCH_LOG.md and REJECTED_EXPERIMENTS.md. R988..990 verified.
 R991..993 complete. R993 matched marginal counts and identified
-losses after donor offers. Next R994: distinguish unavoidable
-rejections from conflicts between alternatives. R138 still fixed.
-R994..997 verified; tiered failed VGNC and TF precision.
-R998 guard_receipts.run() after R962. Keep R541, R614, R960 and CI monitoring active.
-R999 preregistered. R996 passed. R1000 111563, collect audit, rounds, scores, units.
-R1001 after collection: collect checks and origins, then R1002.
-Next free R1003. Keep raw logs and scripts with the registered IDs.
+losses after donor offers. R138 still fixed. R994..997 verified;
+tiered failed VGNC and TreeFam-A precision. Keep R541, R614, R962
+and CI monitoring active.
+R999..1002 verified; rejected. Next free R1003. Keep raw logs and scripts with the registered IDs.

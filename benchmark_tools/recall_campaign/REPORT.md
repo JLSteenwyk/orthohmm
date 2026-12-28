@@ -1214,6 +1214,22 @@ did not preserve precision. See [protocol](UNAVOIDABLE.md),
 [verification](R996_checks.tsv), [added and lost calls](R997_attrition.tsv)
 and [five-score results](R997_panel.tsv).
 
+A [further test](SUPPORTED_COMPLETION.md) started with 10,623 of
+these 278,196 pairs that had uncontradicted reciprocal HMM support.
+Adding links required by local consistency brought the total to
+27,480. Keeping only components without unresolved conflicts left
+12,107 pairs, of which 7,481 were initial matches and 4,626 were
+additional links. On VGNC the two sets added 186 and two true
+calls, respectively, and one and zero errors. On TreeFam-A they
+added 25 and 18 true calls and four and three errors. No retained
+addition was assessed by SwissTrees. Mean F1 increased 0.100 pp but
+both measured precisions fell. Even choosing only true additions
+from all 27,480 links before the final checks would improve mean
+F1 by at most 0.161 pp. See [call origins](R1002_origins.tsv),
+[precision and recall](R1002_effects.tsv) and [scores](R1002_panel.tsv).
+This rules out attaining the 0.20 pp threshold with this narrower
+source of evidence, not other ways of inferring missing relationships.
+
 ### Could the sequence method exchange misplaced copies?
 
 Swapping genes between groups can separate paralogs without joining

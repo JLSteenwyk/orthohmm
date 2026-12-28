@@ -703,3 +703,15 @@ selection on the remaining upper set cannot reach either overall
 target. These are limits for this set of proposals with old calls
 fixed. R999 tests which calls would actually be required by the
 stronger HMM matches.
+
+### R999..1002. Necessary consequences of reciprocal support
+
+Closing the R995 tiered subgraph from clear seeds did not suffice.
+Of 12,107 retained calls, VGNC added 188/1 true/false, SwissTrees
+had no labels and TreeFam-A added 43/7. Four of those seven errors
+were seed matches and three followed from propagation. Mean F1
++0.100 pp, both VGNC and TreeFam-A precision losses. Even choosing
+every true pair from the clear closure with no errors would gain
+at most 0.161 pp. The wider R995 upper set has a higher limit;
+this last one applies only to supported propagation with the
+specified upper graph, guide, seed rule and fixed old pairs.

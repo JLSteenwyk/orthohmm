@@ -469,3 +469,8 @@ on tree reuse and interpretation.
   changes. The envelope is an exclusion bound, not an operating
   point. The SwissTrees family intervals do not represent uncertainty
   over alternative rules. See PARTITION_PATHS.md and UNAVOIDABLE.md.
+- R1002 checks all counts by unit and joins support origins to the
+  earlier R995 tiered graph. A true proposal in closure is an
+  opportunity, not a new validated prediction. The rule for further
+  consideration was supported only. R1001 includes every scoring
+  unit even when a particular category was empty.
