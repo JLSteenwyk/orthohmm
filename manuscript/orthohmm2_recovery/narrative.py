@@ -286,6 +286,19 @@ def transfer(c):
     require(g["hits"] == "0", "renamed hits")
     cite(95, "S12a", "CPU comparisons and gene ID sensitivity", sum(int(r["paired"]) for r in one_cpu),
          g["calls"], g["paired"], style="count")
+    for kind in ("genes", "matched"):
+        rt = one("S12e", phase="final", mode="phy", arm="recovery", kind=kind, switch="RT")
+        require(rt["contrasts"] == g["paired"] and rt["base_changed"] == g["calls"]
+                and rt["induced"] == "0"
+                and int(rt["resolved"]) + int(rt["remaining"]) == int(rt["original"]),
+                "paired identifier interventions")
+        pair = rt["resolved"], rt["original"]
+        if kind == "genes":
+            forward = pair
+            cite(95, "S12e", "resolved and original pair differences", *pair, style="count")
+        else:
+            require(pair == forward, "reverse intervention")
+
 
 
 def speed(c):

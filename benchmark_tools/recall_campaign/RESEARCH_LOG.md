@@ -14015,3 +14015,14 @@ passed readback on 55 data sheets, 5,155 rows and 75,569 fields.
 has not changed.
 
 R979. Run the research suite with R138 and the recorded native library. Store source inventory, tests, warnings and JUnit digest apart from product coverage. A dry run on test_recovery_margin.py passed 19 tests; it is not a full suite result.
+
+R969 111467. All four treatments reproduced the tree expected from the row order
+at each of eight arm-family observations in three simulations. In the 16 crosses
+none followed the temporary token assignment. No new independent histories.
+R970 111508 submitted on four physical CPUs. The draft quantity checks now
+cover both directions of R898 (219 checks overall), still no live changes.
+
+R979 111507. The existing executable freeze and R780, R895 scripts stay pinned.
+R980 extends the earlier R681b/R682 receipt audit as specified in LATE_HISTORY.
+R372 ledger status brought forward to R386 review (2026-12-26 14:31 UTC);
+the R367 replication rejected this approach. No data or decisions changed.

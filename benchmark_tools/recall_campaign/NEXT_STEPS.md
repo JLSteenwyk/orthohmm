@@ -142,3 +142,7 @@ R977,978 FINAL_COHORTS.md: read from compact tables only after
 R542 and R615 deployed readers, not additional timing runs.
 Next R979.
 R979 campaign_tests.py R979-all frozen01 1 CPU 16 GiB. Do not edit existing campaign *.py while running. Collect results. Next R980.
+R969 111467 complete. R970 111508, c931164c6fe8077fecaab8bd2bc0388fbcec6356bd35caeb23d5d15afe4c6b6f. R979 111507.
+R980..982 LATE_HISTORY.md. Only after R979 update experiment_history.py;
+after application checks record the cutoff ID and both commits for R981.
+Include R981/2 in the final R917 ledger; tie R982 to R917. Next R983.
