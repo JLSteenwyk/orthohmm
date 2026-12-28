@@ -103,6 +103,37 @@ def test_sparse_errors(monkeypatch, compact):
         leaders([0, 1], ([1], [0], [3.]), ([1], [0], [4.]))
 
 
+@pytest.mark.parametrize("compact", [True, False])
+@pytest.mark.parametrize("later", [1.125, 2., 3.])
+@pytest.mark.parametrize("together", [False, True])
+def test_repeat_must_agree_even_if_it_did_not_win(monkeypatch, compact, later, together):
+    monkeypatch.setattr(evidence, "_compact", lambda _: compact)
+    # A change in the losing hit can affect the margin or even the winner.
+    first = ([0, 0], [1, 2], [2., 1.])
+    second = ([0], [2], [later])
+    if together:
+        first = tuple(a + b for a, b in zip(first, second))
+        second = None
+    with pytest.raises(ValueError, match="Inconsistent score for repeated HMM hit"):
+        leaders([0, 1, 1], first, second)
+
+
+@pytest.mark.parametrize("compact", [True, False])
+def test_only_positive_nonself_directed_hits_compete(monkeypatch, compact):
+    monkeypatch.setattr(evidence, "_compact", lambda _: compact)
+    sp = [0, 1, 1, 1, 0]
+    first = ([0, 0, 0, 0, 0, 2, 4], [1, 2, 3, 0, 2, 0, 2], [4., 4., 1., 7., 0., 1., 3.])
+    second = ([0, 0, 0, 0, 4], [2, 3, 0, 1, 3], [4., 1., 6., -2., 2.])
+    rank = leaders(sp, first, second)
+    sparse_oracle(sp, rank, first, second)
+    assert rank.target.tolist() == [1, 0, 2]
+    assert rank.runner_up.tolist() == [4., 0., 2.]
+    # Not even a third-place target can receive two different scores.
+    second[2][1] = np.nextafter(1., 2.)
+    with pytest.raises(ValueError, match="Inconsistent"):
+        leaders(sp, first, second)
+
+
 def test_distinguish_complete_families_and_isolated_copies():
     # 0 and 1 were separated, 2 is their common witness, 3 and 4 disagree.
     # 5 and 6 are singletons with no such prior family. 7 is a rival.

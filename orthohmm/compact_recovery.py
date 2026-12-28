@@ -8,6 +8,15 @@ import numpy as np
 from .recovery_evidence import Leaders, Links
 
 
+def _check_scores(query, target, score):
+    # Check in pair order but keep the original order for breaking ties.
+    order = np.lexsort((target, query))
+    a, b = order[:-1], order[1:]
+    same = (query[a] == query[b]) & (target[a] == target[b])
+    if np.any(score[a[same]] != score[b[same]]):
+        raise ValueError("Inconsistent score for repeated HMM hit")
+
+
 def ranked(sp, batches):
     width = int(sp.max()) + 1
     for x, y, weight in batches:
@@ -21,7 +30,9 @@ def ranked(sp, batches):
     use = (q != t) & (s > 0)
     target = t[use].astype(np.int32, copy=False)
     score = s[use].astype(np.float64, copy=False)
-    key = q[use].astype(np.int32, copy=False) * width + sp[target]
+    query = q[use].astype(np.int32, copy=False)
+    _check_scores(query, target, score)
+    key = query * width + sp[target]
     best = np.zeros(len(sp) * width)
     np.maximum.at(best, key, score)
 
@@ -32,8 +43,6 @@ def ranked(sp, batches):
     np.minimum.at(first, key[win], np.flatnonzero(win).astype(np.int32))
     runner = np.zeros_like(best)
     distinct = target != target[first[key]]
-    if np.any(~distinct & ~win):
-        raise ValueError("Inconsistent score for repeated HMM hit")
     np.maximum.at(runner, key[distinct], score[distinct])
     used = best > 0
     counts = used.reshape(len(sp), width).sum(axis=1)

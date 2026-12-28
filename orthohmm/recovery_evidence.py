@@ -97,6 +97,10 @@ def _leaders(sp, tables):
     top = np.zeros(width)
     runner = np.zeros(width)
     seen = np.empty(width, np.int32)
+    # Each query's hits are contiguous across batches. A query stamp
+    # checks repeated targets even when they never won their taxon.
+    last_query = np.full(len(sp), -1, np.int32)
+    last_score = np.empty(len(sp), np.float64)
     for q in range(len(sp)):
         used = 0
         for start, order, targets, scores in tables:
@@ -105,16 +109,16 @@ def _leaders(sp, tables):
                 t, value = targets[i], scores[i]
                 if q == t or value <= 0:
                     continue
+                if last_query[t] == q:
+                    if value != last_score[t]:
+                        raise ValueError("Inconsistent score for repeated HMM hit")
+                    continue
+                last_query[t] = q
+                last_score[t] = value
                 taxon = sp[t]
                 if winner[taxon] == -1:
                     seen[used] = taxon
                     used += 1
-                # Searching a second set of seeds can return an existing hit.
-                # It must not be promoted to a competitor against itself.
-                if t == winner[taxon]:
-                    if value != top[taxon]:
-                        raise ValueError("Inconsistent score for repeated HMM hit")
-                    continue
                 if value > top[taxon]:
                     runner[taxon] = top[taxon]
                     winner[taxon] = t
