@@ -1,19 +1,19 @@
 id	hypothesis	application	source	setting	inputs	cost	accuracy	decision	next
 J000	Check reproducible starting point	e5c44d89/967f2b39	3c8514fb	existing controls	R493 and R138_frozen	prior R179/R1009	R493_deltas.tsv	verified	J001
-J001	Matched deletions isolate absence mechanisms	NA	873bf830	D only	new histories	J002 receipts	NA	pilot complete; running	J002
-J002	Estimate accuracy on matched views	e5c44d89/967f2b39	873bf830	frozen Seq and Phy	J001	112967/112968	D0 complete	in progress	J003
-J003	Distinguish early and late errors and occupancy signal	e5c44d89/967f2b39	8d6f2e29	within history	J002	112990/112991	D0 verified	in progress	new evidence
-J004	Taxon-conditioned witness evidence separates founder identities	967f2b39	482be4a4/3f93eea3	primary HMM graph only	D, J002	113007/8, 113036/7	D0: 0 joins	in progress	J005
+J001	Matched deletions isolate absence mechanisms	NA	873bf830	D only	new histories	J002 receipts	8 histories, 32 cases	complete	J002
+J002	Estimate accuracy on matched views	e5c44d89/967f2b39	873bf830	frozen Seq and Phy	J001	112967/112968	128 of 128 valid	complete	J003
+J003	Distinguish early and late errors and occupancy signal	e5c44d89/967f2b39	8d6f2e29	within history	J002	112990/112991/113092	23816 of 24967 R138 Phy FP ancestral	complete	new evidence
+J004	Taxon-conditioned witness evidence separates founder identities	967f2b39	482be4a4/3f93eea3	primary HMM graph only	D, J002	113007/8, 113036/7	393 possible extra Phy TP	complete	J005
 J005	Transfer learned decisions across complete histories	967f2b39	3f93eea3	direct, context, observation	four D folds	113042/113043	pending	queued	J006
 J006	Correct prior joins as well as recover new ones	967f2b39	24e8761d	cuts and disjoint joins	J005 predictions	113050/113051	pending	queued	check all gates
-J007	Allow tree-internal and species-overlapping evidence	967f2b39	57c19d3f/c1bec3b6	base and linked	D, J002	113080	pending	queued	J008
-J008	Triplet and inferred event evidence	967f2b39	57c19d3f/c1bec3b6	witness, contrast, tree	four D folds	113070/1,113081/2	pending	queued	J009
-J009	Allow weighted edits in both directions	967f2b39	d1d4fa0b	linkage and guide split partitioning	J008	113097/8	pending	queued	J010
-J010	Check inferred histories and all changes	967f2b39	d1d4fa0b	paired readback	J009	113100/101	pending	queued	joint development gates
-J011	Separate unscored from subthreshold relations	967f2b39	37bb81b1/J011.md	all-directed native HMM replay	D, J002, J004	113106/111/112/121/122	J011-interim; main pending	diagnostic	bounded additional search
-J012	Bounded HMM screening may find disconnected blocks	967f2b39	9c518d54	two representatives, reduced k4, cap8, controls	D, J008 scopes	113133/134	pending	in progress	J013
-J013	Recover complete HMM evidence selectively	967f2b39	af0ba639	native local rescore	J012	113166/169/170/174/175	D1 scope verified	in progress	J014
-J014	Calibrate with the expanded scope	967f2b39	42f8e002	sparse, augmented	J013, D folds	113180/181	pending	queued	J015
-J015	Test genuine alternatives in expanded contexts	967f2b39	42f8e002	J009 grid, J010 audit	J014	113182/183/184/185	pending	queued	one decision per mode
-J016	Estimate transfer control on shifted histories	967f2b39	J016.md	indels, duplications, rate shifts	U, R138	pending	pending	registered	J017
-J017	Check transfer of a single selected policy	967f2b39	J016.md	single refit on D	U, R138	pending	pending	conditional	validation gate
+J007	Allow tree-internal and species-overlapping evidence	967f2b39	57c19d3f/c1bec3b6/5ed451cd	base and linked	D, J002	113206	20855 Phy FN inaccessible	complete	J008
+J008	Triplet and inferred event evidence	967f2b39	57c19d3f/c1bec3b6/5ed451cd	witness, contrast, tree	four D folds	113203/231/237	J008b	in progress	J009
+J009	Allow weighted edits in both directions	967f2b39	d1d4fa0b/5ed451cd	linkage and guide split partitioning	J008	113232/238	pending	queued	J010
+J010	Check inferred histories and all changes	967f2b39	d1d4fa0b	paired readback	J009	113233/239	pending	queued	joint development gates
+J011	Separate unscored from subthreshold relations	967f2b39	37bb81b1/5ed451cd	all-directed native HMM replay	D, J002, J004	113106/111/112/121/207	22839 of 33749 high-rate Phy FN	diagnostic	bounded additional search
+J012	Bounded HMM screening may find disconnected blocks	967f2b39	9c518d54/5ed451cd	two representatives, reduced k4, cap8, controls	D, J008b scopes	113204	J012b	complete	J013
+J013	Recover complete HMM evidence selectively	967f2b39	af0ba639/5ed451cd	native local rescore	J012b	113205/208/209	D6 rerun after roundoff check	in progress	J014
+J014	Calibrate with the expanded scope	967f2b39	42f8e002/5ed451cd	sparse, augmented	J013b, D folds	113234/240	pending	queued	J015
+J015	Test genuine alternatives in expanded contexts	967f2b39	42f8e002	J009 grid, J010 audit	J014	113235/236/241/242	pending	queued	one decision per mode
+J016	Estimate transfer control on shifted histories	967f2b39	c1ecd4de	indels, duplications, rate shifts	U, R138	113193/194	pilot complete	in progress	J017
+J017	Check transfer of a single selected policy	967f2b39	5ed451cd	single refit on D	U, R138	113243 selection	pending	conditional	validation gate

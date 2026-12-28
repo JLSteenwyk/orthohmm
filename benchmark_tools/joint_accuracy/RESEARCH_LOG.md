@@ -187,3 +187,21 @@ remote_rescore.py J013b-Dn Dn. Then stability_audit.py J013-parity.
 Other driver arguments unchanged. Run development_selection.py
 J017-selection with the full J003 directory as --control. Passed
 18 focused tests and a 54,479-row exact D6 symmetry diagnostic.
+
+23:45 UTC. 5ed451cd verified. New Slurm IDs 113203/04/05
+J008b/J012b/J013b in order, 113206/07/08/09 J007/J011/parity/J013
+audits. Ordered J008, J009, J010, J014, J015 proposal and readback
+113231..236 Seq, 113237..242 Phy. J017 selection 113243. Reference
+J003-main complete (112991, 128/128, n=8 histories). R138 Phy
+FP=24,967, 23,816 ancestral, 1,151 within-founder, with 6,115
+bypass, 6,001 recovery, 6,380 annotated speciation, 6,471 uncertain.
+J011 high-rate misses: 22,839/33,749 would pass the existing cutoff,
+but yielding 70,155 extra erroneous predictions if the uncalled new
+hits were used directly. Counts include dependent views. Preserve the
+new search only as a hypothesis generator.
+
+J017 numeric tables pass 3 tests: training library, portable reference
+evaluator and compiled evaluator produce identical probabilities,
+including tests of branch equality, missing data and invalid trees.
+Run freeze_development.py J017-lock-{mode} J017-selection {mode}
+only on a mode with a D qualifier. No scores outside D requested.
