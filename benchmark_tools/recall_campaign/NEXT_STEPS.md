@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 10:52 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 13:25 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -122,3 +122,11 @@ B2 and B4 (log) must be disclosed, no effect on eligibility.
 R1044 maintenance complete, keep both independent copies. After
 111942 collect R1044 files/all and document restore checks. No
 additional changes to storage paths are planned.
+R1046 afterok R1044, job 112104. Collect files/all and keep the separate archives. R1045 reserved for evidence.
+
+Through D2, 14/16 timing runs exited successfully. D3 active at
+13:25 UTC. Project backups overlapped A3, B4, D2 and D3. Keep all
+runs. R1044/R1046: the 125 backup archives are on a third private
+local volume. No working output moved with those archives.
+Retain both forms, include directories by value. Wait for R1010
+then R1042, R1044 and R1046 before finalising the inventories.

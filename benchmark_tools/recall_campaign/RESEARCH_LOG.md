@@ -14928,3 +14928,63 @@ receipts. Both OrthoHMM2-Phy tasks A3 and B4 overlapped project
 storage work. Other concurrent work also varied. Preserve all
 measurements and flag the imbalance. Do not interpret observed
 differences as the effect of storage activity or adjust for them.
+
+## R1046. Additional independent receipts for diagnostic working copies
+
+28 December 2026, 12:46 UTC. The shared primary volume fell to
+192.55 GiB, a margin of 2.55 GiB over the launch floor, with the
+last block running and three more launches. Do not lower the
+floor. Apply the R1044 two-device method to an additional 57
+counterfactual tables (guide and copy-splitting experiments) and 20
+development features (arrays, not final predictions). Original
+sizes totaled 8,804,840,590 bytes. Verified the source job receipts
+and compared the 77 relative paths to a second inventory. All
+are separate, regular files and the earlier R1044 set is disjoint.
+Use separate archive filenames: compressed-features-20261228,
+retaining the entire original suffix before adding .zst.
+All contents and source receipts must remain available. Retain
+both representations and the two private operations logs.
+
+A separate readback, feature_archive.py --collect R1046-all,
+uses 1 physical core and 4 GiB for up to an hour, job 112104
+after 111942. Verification only. 28 tests passed across both
+archive readers, the storage, placement and rebuild checks.
+No change to the treatment order or to any scientific settings.
+
+### R1046 storage completed, 13:10 UTC
+
+The two private logs agreed on all 154 events. The original
+8,804,840,590 bytes are available independently as plain files and
+as 3,091,184,630 bytes of Zstandard archives. All 77 passed SHA-256
+comparisons in both forms and after linking. Primary space recovered:
+5.321 GiB. Local maintenance with low I/O priority, 928.92 s elapsed,
+192.75 s CPU, maximum RSS 18,432 KiB. Free space 196.03 GiB at
+13:10 UTC. Independent collection after R1044 remains pending.
+Include all contents by value during export. Do not delete copies.
+
+R1009 C3 and D1 included file metadata inventories. The actual
+backup started after D1, with the first file verified at 12:53:49
+and the last at 13:09:12, during D2 and D3. Together with A3 and
+B4 there were four occasions of overlapping project backup work.
+Shared-host timing cannot identify what fraction of a difference
+was due to the extra work. No exclusions or adjustments.
+
+### Independent backup volume, 13:24 UTC
+
+Free space on the shared timing volume again reached 191.9 GiB.
+During D3, between 13:21:41 and 13:24:30, copied only the two
+new compressed backup folders to a third private, local device.
+No science inputs or outputs changed. Checked the 125 compressed
+file hashes and the two operations logs before and after switching
+archive directories. Originals remain accessible by their working
+paths, the full copies independent of the compressed copies.
+196.62 GiB available on the timing volume after transfer. 169.21 s
+wall and 44.88 s CPU, maximum RSS 18,432 KiB. No timings dropped.
+
+The two collection scripts now resolve the root of each compressed
+archive before opening regular files below it. Both still require
+independent devices on collection and compare original uncompressed
+hashes, archive hashes and decompressed bytes. All 28 focused tests
+passed again. The original manifests and comparison files are
+unchanged. Export the two folders by value. The private working
+paths and operations logs must not be added to git.

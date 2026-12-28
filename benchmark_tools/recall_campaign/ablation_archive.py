@@ -37,6 +37,7 @@ def decoded(path):
 
 
 def collect(root):
+    store = (root/ARCHIVE).resolve(strict=True)
     items = []
     for run, rel in paths():
         key = Path(run+"-qfo")/rel
@@ -48,7 +49,7 @@ def collect(root):
                 str(source["job"])!=job["job"] or job["run"]!=run):
             raise ValueError("Ablation receipt does not match "+run)
         plain = base/rel
-        packed = (root/ARCHIVE/key).with_suffix(".tsv.zst")
+        packed = (store/key).with_suffix(".tsv.zst")
         if (not plain.is_symlink() or packed.resolve()!=packed or
                 plain.stat().st_dev==packed.stat().st_dev):
             raise ValueError("Expected two devices: "+str(key))
