@@ -232,3 +232,15 @@ coherent, rather than tied and incompatible, example. Run
 transfer_predict.py J017-replay-{mode}-Dn J017-selection
 J017-lock-{mode} Dn {mode} on two cores before replacing
 J017-replay-{mode}-Dn with J017-predict-{mode}-Un and Dn with Un.
+
+23:58 UTC. e5e57dd7 pushed. Full-library scores = numeric readback
+for each D training record; numeric model hashes in D_lock.json.
+J017 replay 113278 (Seq) / 113281 (Phy), followed by pilot U0
+113279 / 113282 and remaining U1..7 113280 / 113283. Each U array
+task requires its matching J016 control. All 86 tests passed;
+D1 technical denominator replay also passed from final predictions
+under each refit (do not report in-sample accuracy). Compare frozen
+inputs again by file name and digest. Run stress_readback.py
+J017-stress only after both complete U arrays. Inspect all mean,
+by-rate and by-history measures, no automatic transfer to V.
+Simulation shifts do not substitute for empirical tests.

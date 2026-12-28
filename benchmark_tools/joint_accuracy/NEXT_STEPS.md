@@ -49,3 +49,8 @@ D selection complete: D_choice.json and D_selected.tsv. Both J015
 augmented. D refits 113275/276; U baselines 113193/194. Compare
 replay across all D designs before applying the single treatment per
 mode in U. Do not inspect any V/H now. See J016.md and J017.md.
+
+Apply stress_readback.py J017-stress only on complete verified U.
+Check all histories and D_lock.json. A review flag is necessary but
+not sufficient for V. Use new independently confirmed results only
+for the manuscript. No application changes yet.

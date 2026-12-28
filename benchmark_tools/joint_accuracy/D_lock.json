@@ -1,0 +1,46 @@
+{
+  "seq": {
+    "job": "113275",
+    "files": {
+      "numeric.npz": "0207f47d76f8fd61c2c10f881e1742a67be605753ab0c668469449b1b1d48ee9",
+      "settings.json": "1ac17460f90590e955524aca8d6eb947f6f645b6b44c62932175bd4b7bdd5a9b"
+    },
+    "checks": {
+      "equal": true,
+      "features": 98,
+      "nodes": 2070,
+      "positive": 697135,
+      "rows": 932168,
+      "trees": 90
+    },
+    "dependencies": {
+      "biopython": "1.86",
+      "numba": "0.65.0",
+      "numpy": "2.2.6",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.15.3"
+    }
+  },
+  "phy": {
+    "job": "113276",
+    "files": {
+      "numeric.npz": "50dc0ed54cad64e973825f3daa3c9118d7c6e7c60f9d2cf8d056cb19660117ff",
+      "settings.json": "064b7a36bc15fb8cf5114ca9c4156ffafd2e2f924a2ea97d7e2b4674fc80a256"
+    },
+    "checks": {
+      "equal": true,
+      "features": 113,
+      "nodes": 2070,
+      "positive": 641457,
+      "rows": 931537,
+      "trees": 90
+    },
+    "dependencies": {
+      "biopython": "1.86",
+      "numba": "0.65.0",
+      "numpy": "2.2.6",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.15.3"
+    }
+  }
+}
