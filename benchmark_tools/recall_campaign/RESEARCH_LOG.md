@@ -14065,3 +14065,16 @@ Python files in the tested campaign root. No extra or missing files.
 Direct portable replay of ten new modules matched. report_cards.py
 verified all 22 tables. R984 111524 submitted under release01,
 only after tests of boundary and input handling and source pins.
+
+## Reproduction and release review | 2026-12-28 02:27 UTC
+
+R948..972 and repeated-hit pilot reproduction added to REPRODUCE.md,
+including the R970 signed inputs at 1af20125 and earlier configuration
+hash. The portable audit returned 896 entries with all local Markdown
+links resolving. S12g..k separate tree-order experiments and the
+representative controls; verified 60 data sheets, 5,287 rows and
+77,755 cells in the interim workbook and paired archive. Checked
+220 quantities across 21 text blocks. These counts are for this
+private draft, before the last deployment receipts, not a final
+publication inventory. No edits to the live document. R541E running;
+R984 pending; no changes to the application, data or timing chain.

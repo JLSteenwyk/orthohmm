@@ -298,6 +298,16 @@ def transfer(c):
             cite(95, "S12e", "resolved and original pair differences", *pair, style="count")
         else:
             require(pair == forward, "reverse intervention")
+        totals = one("S12i", phase="final", kind=kind, arm="recovery")
+        require(totals["prior"] == rt["remaining"] == totals["resolved"] == "5"
+                and totals["induced"] == totals["remaining"] == totals["not_retested"] == "0",
+                "gene order residuals")
+    counts = one("S12j", dataset="qfo", mode="phy", rule="inclusive")
+    cite(95, "S12j", "Phy additions and losses on QfO",
+         int(counts["calls_added"])+int(counts["calls_lost"]), style="count")
+    for ep in ("VGNC", "SwissTrees", "TreeFam-A"):
+        t = one("S12k", mode="phy", endpoint=ep, rule="inclusive")
+        require(float(t["R138_precision"]) == float(t["R138_recall"]) == 0, "QfO rates")
 
 
 

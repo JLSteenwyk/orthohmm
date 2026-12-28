@@ -394,6 +394,33 @@ def tables():
         "and positive differences. Subsets overlap.",
         "R920_contrasts", 90, keys=3, fields="endpoint omitted comparison metric subsets positive_min "
         "positive_max both_p_f1_lower lower ties higher minimum maximum")
+    add("S12g", "Gene tree topology at fixed aligned residues",
+        "For every affected family, cross row order with anonymous tip assignments (tokens) from the "
+        "original (matched) and gene-renamed (genes) runs. Topology is the digest of unrooted splits "
+        "after restoring names. Arms and contrasts repeat the same families.",
+        "R969_grid", 32, keys=2, fields="case arm family order tokens topology follows_order follows_tokens")
+    add("S12h", "Intervention on row order after the name switches",
+        "Targeted histories only. Previous: differences after T (control) or RT (recovery) in S12e. "
+        "Resolved and induced refer to distinct pair differences, not to correction of errors. "
+        "Opposite: comparator after restoring gene identities.",
+        "R972_residuals", 12, keys=3)
+    add("S12i", "Scope of the targeted repeats",
+        "Each arm and direction is separate. All histories with an unrooted change were retested. Prior, "
+        "resolved, induced and remaining count differences in call sets by pair. Untargeted outcomes "
+        "refer to S12e, not additional runs.",
+        "R972_scope", 8, keys=3)
+    add("S12j", "Choosing family representatives near the median length",
+        "Original: select up to three. Inclusive: keep cutoff ties. Interior: remove a contested tie. "
+        "Opposite: reverse the choice within a tie. All: use the whole eligible family. New and lost "
+        "calls are relative to the original within mode and dataset.",
+        "R966_coverage", 30, keys=3, fields="dataset mode rule novel groups singletons largest size_p95 "
+        "proteins species predicted_cross_species_pairs pair_covered_genes pair_gene_fraction "
+        "members_added members_lost calls_added calls_lost")
+    add("S12k", "Accuracy by representative choice",
+        "Same treatments as S12j. Original = R138. R138, R002 and historical columns give differences "
+        "from recovery, the canonical control and the historical control respectively, in fractional units. "
+        "Pair counts precede benchmark weighting.",
+        "R967_effects", 50, keys=3)
     add("S13a", "Precision requirements in development screens",
         "Initial: higher of historical and canonical controls per endpoint. All also includes recovery. "
         "Keep F1: 1 if every endpoint must meet that F1 threshold. Cost: worst precision shortfall. "

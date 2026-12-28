@@ -352,7 +352,7 @@ any gene outside the two specified decisions in a given input.
 
 ## 7. Regenerate the figures
 
-See [the publication build](../../manuscript/orthohmm2_recovery/README.md)
+See [the publication build](https://github.com/JLSteenwyk/orthohmm/blob/research/recall-20261225/manuscript/orthohmm2_recovery/README.md)
 in the full research checkout. Figure production also needs the
 historical layouts and timings, the plotting environment and Arial.
 The smaller arithmetic audit does not redistribute fonts or the
@@ -532,3 +532,79 @@ for successful comparisons.
 All scheduled steps in this section are single-core. These are
 development comparisons. Never pool their costs with fresh runs
 or include post-selection predictions in the frozen R138 panel.
+
+## 10. Reproduce the last checks on recall and assignment stability
+
+The following tests have separate inputs and scopes. None replace
+the frozen methods. Preserve the observations at each step and use
+`other_reports.collect` in the specified dataset order. Do not
+combine complementary or alternative arms as independent replicates.
+
+### Copy recovery and the representative cutoff
+
+Use the R138 installation. Run one physical core per driver except
+for R965 (four). The copy rules use QfO only; the other endpoints
+are unchanged by design, not independent demonstrations of benefit.
+
+- `DUAL_WITNESSES.md`: after R938 and R939, run `witness_trial.py
+  R949-qfo` on R812, R822 and the R930/R934 graphs. Collect audit,
+  rounds, scores and units. Keep the intermediate proposals and run
+  `witness_check.py R950-qfo`. Collect checks and overlap before
+  `witness_effects.run()`. A position with missing support is not
+  necessarily a contradictory hit.
+- `COMPONENT_WITNESSES.md`: run `component_trial.py R953-qfo` with
+  the original offers and verified R949/R950 inputs. Collect audit,
+  summary, labels, scores, units and checks. Run
+  `component_limit.run()` before `component_effects.run()`. Only
+  the former may use the true labels to define an optimistic limit.
+- `MEDIAN_BOUNDARY.md`: for each of ob, three and qfo run
+  `median_requests.py R964-DATASET`. Collect profiles and work;
+  save the additional requests. Run `median_search.py R965-DATASET`
+  and collect evidence. Keep the scored candidates for
+  `median_trials.py R966-DATASET`; collect coverage, scores and
+  units. Then run `median_effects.run()`. Count changes relative
+  to original within each mode, not between modes. An unchanged
+  score can conceal turnover among calls.
+
+### Input order to gene tree inference
+
+Use the R724 installation and inputs of section 6 with the
+`TREE_ORDER.md` protocol. Run `tree_order.py R969-all` on one core,
+collect cases, plans and grid, and keep orders.json. Do not
+realign to test the effect of row order. Cross tip tokens and
+order at fixed aligned residues. Test both directions for the
+selected histories with four cores using
+`tree_order_runs.py R970-all SIGNATURE`. Check the inputs before
+computing the signature with `tree_order_runs.signature()`. The
+historical value is
+`c931164c6fe8077fecaab8bd2bc0388fbcec6356bd35caeb23d5d15afe4c6b6f`
+at research revision `1af20125`. It binds the actual R969 job
+record and earlier configuration (BEST_CONFIG.json SHA-256
+`70e22b770ce0519b0ed29df8f61d4c2011c27245ed85dfbcfa584517af0b6f13`).
+A new job record requires a new signature, not replacing its ID.
+Run `tree_order_scores.py R971-all` on one core and collect scores,
+artifacts and contrasts. Finish with `tree_order_summary.run()`.
+Count distinct differences in one direction; the reverse tests
+whether each difference can be recreated, not a second sample.
+
+### Ranking software
+
+Use the R540 environment (release01, `f9409c9d`) and one core.
+See `HIT_AGREEMENT.md`, `GUARD_RELEASE.md` and `COMPACT_ORDER.md`.
+Run `repeat_census.py R945-qfo` on the **agreeing** R769b/R771
+outputs; collect census. Do not substitute any failed QfO attempt.
+Use separate unmodified application trees for the proposed modules,
+setting `OH_REPEAT_SOURCE` to the absolute path of the **orthohmm**
+package directory, not its parent. This is a side-by-side import,
+not an installed upgrade.
+
+- `f5425f28`: `repeat_cost.py R946-all`, collect runs and challenge;
+  `repeat_summary.run()`.
+- `45da20b4`: `repeat_alternate.py R957-all`, collect runs and
+  challenge; `repeat_alternate_summary.run()`.
+- Same `45da20b4`: `order_cost.py R984-all`, collect runs;
+  `order_summary.run()`.
+
+Keep the original ranking arrays read-only. Report the first block
+separately where recorded; only the paired warmed CPU measurements
+enter the choice. They cannot measure the effect on total runtime.

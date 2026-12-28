@@ -268,6 +268,36 @@ def perturbations(p):
         check(new==ok+bad and old-ok+bad==rest,"unbalanced name-switch tally")
         totals[r["phase"]]+=int(r["contrasts"])
     check(totals=={"final":700,"additional_large":100},"identifier contrasts")
+    trees = grid(p["S12g"],"case arm family order tokens")
+    for k,r in trees.items():
+        heads,order,tokens = k[:3],k[3],k[4]
+        check(r["follows_order"]=="1" and r["follows_tokens"]==str(int(order==tokens))
+              and r["topology"]==trees[(*heads,order,order)]["topology"]
+              and (r["topology"]==trees[(*heads,tokens,tokens)]["topology"])==(order==tokens),
+              "aligned row order")
+    check(len(trees)==32 and len({k[2] for k in trees})==4,"unrooted changes")
+    switches = grid(p["S12e"], "phase kind mode arm switch")
+    for r in p["S12i"]:
+        v = switches[r["phase"],r["kind"],"phy",r["arm"],"T" if r["arm"]=="control" else "RT"]
+        check(r["cases"]==v["contrasts"] and r["prior"]==v["remaining"], "ties and row order")
+        focus = [x for x in p["S12h"] if all(x[k]==r[k] for k in ("phase","kind","arm"))]
+        check(len(focus)==int(r["targeted"]) and int(r["not_retested"])==0, "tree scope")
+        for k,h in (("prior","previous"),("resolved","resolved"),("induced","induced"),("remaining","remaining")):
+            check(sum(int(x[h]) for x in focus)==int(r[k]),k+" switch counts")
+        check(int(r["prior"])-int(r["resolved"])+int(r["induced"])==int(r["remaining"]),"switch arithmetic")
+    alternatives = grid(p["S12j"],"dataset mode rule")
+    for (d,m,_), r in alternatives.items():
+        base = alternatives[d,m,"original"]
+        check(int(base["predicted_cross_species_pairs"])+int(r["calls_added"])-int(r["calls_lost"])==
+              int(r["predicted_cross_species_pairs"]),"pair turnover at length cutoff")
+        near(int(r["pair_covered_genes"])/int(r["proteins"]),r["pair_gene_fraction"])
+    tests = grid(p["S12k"],"mode endpoint rule")
+    for (m,e,_), r in tests.items():
+        base = tests[m,e,"original"]
+        for measure in METRICS:
+            near(float(r[measure])-float(base[measure]),r["R138_"+measure])
+        for label,lost in (("tp","lost_tp"),("fp","removed_fp")):
+            check(int(r["retained_"+label])+int(r[lost])==int(base["retained_"+label]),label+" balance")
     for r in p["S12f"]:
         n = dict(zip(ENDPOINTS,(12,4,49,15,12)))[r["endpoint"]]
         k = int(r["omitted"])

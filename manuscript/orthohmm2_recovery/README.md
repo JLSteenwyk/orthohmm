@@ -158,6 +158,12 @@ R816 supplies native scored counts, gains and losses, and the
 identities of original joins counted against each other set. S11f
 uses R817 contrasts and S11g uses the R825 guide swaps. S12e-f
 report R898 name switches and R920 fixed-prediction taxon omissions.
+S12g-i separate an order change on fixed alignments (R969) from
+the targeted full repeats of both label directions (R970..972).
+These tests concern three selected histories. A direction counts
+changes, not independent evidence. S12j-k give the actual call
+turnover and the benchmark scores for R966..967; keep these two
+quantities distinct even if scores agree exactly.
 S6f reports hypothetical replacements, not observed errors. The
 workbook reader checks both directions against S6a. Recover the
 counts from R974 and its independent rational check R975.
