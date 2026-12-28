@@ -123,9 +123,9 @@ def run():
     if guard["run"]!="R962-ob4" or guard["commands"]!="2" or guard["dataset"]!="ob4":
         raise ValueError("One guard allocation, two CLIs")
     launches.append(dict(job=guard["job"], run=guard["run"], exit="0", source=guard["receipt"]))
-    for code, n in (("R542", 8), ("R615", 9)):
+    for code, n in (("R542", 8), ("R615", 9), ("R1009", 16)):
         group = records(code+"_records")
-        if len(group) != n or len({r["run"] for r in group}) != n:
+        if len(group) != n or len({r["run"] for r in group}) != n or len(unique(group))!=n:
             raise ValueError("Need all original launches")
         for r in group:
             launches.append(dict(job=r["job"], run=r["run"], exit="0", source=r["receipt"]))

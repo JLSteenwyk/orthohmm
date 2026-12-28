@@ -37,6 +37,12 @@ def interrupted(path, proof, actual):
 
 
 def production():
+    plan = HERE/"R1009_plan.tsv"
+    sha = digest(plan)
+    for row in rows(plan):
+        folder = REC/"production"/row["run"]
+        if (folder/"direct.json").is_file():
+            yield direct_receipts.small_run(folder,row,sha)
     if (REC/"results/R962-ob4/verified.json").is_file():
         launch,_ = direct_receipts.guard()
         yield dict(run=launch["run"],job=launch["job"],exit=0,source=launch["receipt"])

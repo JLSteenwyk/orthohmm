@@ -107,3 +107,7 @@ R1009 A1..D4 queued 111610..111625 dependent on 111593.
 R1010 direct_review.py after D4, export via direct_review.export().
 R1009_records has direct monitor receipts (no GNU time).
 Do not change the locked launch files while the series is active.
+
+111628 R1010 after 111625. Collect only when the four complete
+blocks and readback are done. For the ledger R917 has direct
+receipt support. Verify no outstanding jobs before final export.

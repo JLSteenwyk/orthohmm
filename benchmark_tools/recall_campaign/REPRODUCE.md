@@ -692,3 +692,38 @@ archive, call `recovery_examples.run()` with the R138, R540 and R961
 build directories present and the recorded single-CPU environment.
 The printed worked examples also require the separate supplementary
 book export in `../../manuscript/orthohmm2_recovery/`.
+
+## 12. Direct recovery versus OrthoFinder on four proteomes
+
+See [DIRECT_WINDOW.md](DIRECT_WINDOW.md). This uses the original
+R138 and OrthoFinder 3.1.5 installations with the same interpreter
+and environment as the earlier timing study. The input sample,
+treatments, eligibility tests and order are frozen. It cannot
+supply estimates at eight or twelve proteomes. Use fresh private
+directories for reproduction, never overwrite an existing record.
+
+1. Verify SHA-256 of R1009_plan.tsv is
+   `7267a6460858b19068a9e208a3c9d16889f4d5de13e29a536a92936f9575d1c4`.
+   The input inventory, protocol, monitor and launcher must match.
+   The original experiment runs only after R962. Do not use
+   `direct_window.lock()` to replace the plan.
+2. For each row in order, invoke
+   `python -u direct_window.py RUN PLAN_SHA256` with the actual
+   run name and digest, as the only process in a fresh Slurm task.
+   No outer GNU time. Give each task 32 physical cores, 128 GiB
+   and a three-hour limit. Use sequential afterok dependencies.
+3. With the same interpreter, one CPU and 12 GiB, use
+   `/usr/bin/time -v python -u direct_review.py R1010-ob4`.
+   Call `direct_review.export()` after the last exit. The review
+   checks every run on disk. Do not select a set of runs based on
+   speed or agreement. One launch per direct receipt in R917.
+4. Run `python -B direct_contrasts.py` on the exported evidence.
+   R1011_outputs compares the four sets of scientific fingerprints
+   with the first corresponding R179 or R178b observation; only
+   R1009 supplies the costs for R1011_resources and R1011_ratios.
+   Each ratio is OrthoFinder divided by OrthoHMM2 in the same
+   block. Activity is recorded, never corrected away. The peak
+   charged to the task is distinct from sampled summed RSS or
+   anonymous memory. For OrthoFinder use milestones since start,
+   not stage durations. Compare raw and normalized products
+   separately.

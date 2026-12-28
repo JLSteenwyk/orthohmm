@@ -1,4 +1,4 @@
-"""Check the two compact guard CLIs sharing one monitored allocation, without GNU time."""
+"""Bind direct CLI launches to their measured receipts without GNU time."""
 from common import HERE, REC, digest, read
 from panel import rows
 from report import table
@@ -49,6 +49,24 @@ def export_guard():
     receipt,data = guard()
     table(HERE/"R962_launch.tsv",[receipt])
     table(HERE/"R962_products.tsv",[dict(dataset="ob4",**r) for r in data])
+
+
+def small_run(folder,planned,plan):
+    path = folder/"direct.json"
+    proof = read(path)
+    manifest = read(folder/"manifest.json")
+    cost = read(folder/"resources.json")
+    files = proof["files"]
+    if (proof["plan"]!=plan or manifest["job"]!=proof["job"] or folder.name!=planned["run"]
+            or manifest["method"]!=planned["method"] or cost["exit"]!=0
+            or any(str(proof[k])!=value for k,value in planned.items())
+            or not {"manifest.json","resources.json","validation.json","samples.jsonl",
+                    "native.log","clocks.json"}<=files.keys()
+            or files["samples.jsonl"]!=cost["samples_sha256"]
+            or files.keys()!={p.name for p in folder.iterdir() if p.is_file() and p!=path}
+            or any(digest(folder/f)!=h for f,h in files.items())):
+        raise ValueError(("Invalid small timing",folder.name))
+    return dict(run=folder.name,job=proof["job"],exit=0,source=digest(path))
 
 
 if __name__=="__main__":

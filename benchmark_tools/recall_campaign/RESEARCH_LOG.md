@@ -14344,3 +14344,27 @@ three earlier blocks. This preflight is not an additional run.
 The direct review suite and related checks passed (38 tests),
 including mismatched samples, changed files, missing measurements,
 invalid order, setting normalization and deterministic tree hashes.
+
+### R1010 allocation and R917 rehearsal
+
+04:34 UTC. R1010 111628 submitted after 111625 with one CPU,
+12 GiB and one hour. The direct receipts bind the new 16 jobs
+individually (not GNU time). 65 focused tests passed. A preflight
+of the R917 audit stopped on the decision field of R960a, 111546.
+Standardized "environment failure" to "failed environment" for
+the failure reader. The log, exit code, cause and exclusion are
+unchanged; the replacement 111557 remains separately recorded.
+
+### R1011 analysis preflight
+
+04:39 UTC. The R917 rehearsal now accounts for 2,372 ended
+allocations plus one uncollected and one active. Pending jobs
+without logs are not in that denominator. R1011 binds the
+predeclared order and three contrasts to the plan, CPU, memory
+and settings. Re-read the R179 and R178b references without
+forming a timing contrast between them. The 33 applicable
+stage fields for the four reference methods verified.
+In the first 88-test run, a negative fixture asked the position
+check to reject position 3 at position 3. Changed the input to
+1 and required all negative fixtures to differ. All 88 focused
+tests passed after correction. No new timing estimates yet.

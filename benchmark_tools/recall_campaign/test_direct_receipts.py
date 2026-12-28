@@ -1,7 +1,7 @@
 import pytest
 
 from common import digest, write
-from direct_receipts import inventory
+from direct_receipts import inventory, small_run
 
 
 def fixtures(root):
@@ -43,3 +43,25 @@ def test_guard_is_one_job(tmp_path):
     (tmp_path/"R962-ob4-phy"/"native.log").write_text("different")
     with pytest.raises(ValueError):
         check(doc,rows)
+
+
+@pytest.mark.parametrize("tamper",["manifest","samples","extra","plan","exit","job","method","name","cores"])
+def test_bind_direct_receipt(tmp_path,tamper):
+    f = tmp_path/"R1009-a2"
+    f.mkdir()
+    for file in ("native.log","samples.jsonl","validation.json","clocks.json"):
+        write(f/file,{})
+    write(f/"manifest.json",dict(job="1",method="of-seq"))
+    write(f/"resources.json",dict(exit=int(tamper=="exit"),samples_sha256=digest(f/"samples.jsonl")))
+    proof = dict(run=f.name,job="2" if tamper=="job" else "1",cores=32,method="of-seq",plan="hash",
+                 files={p.name:digest(p) for p in f.iterdir()})
+    write(f/"direct.json",proof)
+    planned = dict(run=f.name,cores="32",method="of-seq")
+    if tamper not in ("exit","job"):
+        assert small_run(f,planned,"hash")==dict(run=f.name,job="1",exit=0,source=digest(f/"direct.json"))
+    if tamper in ("manifest","samples","extra"):
+        (f/{"manifest":"manifest.json","samples":"samples.jsonl","extra":"unexpected"}[tamper]).write_text("x")
+    if tamper in ("name","method","cores"):
+        planned["run" if tamper=="name" else tamper] = "different"
+    with pytest.raises(ValueError):
+        small_run(f,planned,"not the hash" if tamper=="plan" else "hash")
