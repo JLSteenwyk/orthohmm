@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 03:03 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 03:17 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -92,5 +92,8 @@ See RESEARCH_LOG.md and REJECTED_EXPERIMENTS.md. R988..990 verified.
 R991..993 complete. R993 matched marginal counts and identified
 losses after donor offers. Next R994: distinguish unavoidable
 rejections from conflicts between alternatives. R138 still fixed.
-R994 locked. Build and verify R995/6; R997 per UNAVOIDABLE.md.
+R994 locked in 456edfc3. R995 111552 queued: collect audit,
+rounds, scores, units. Submit R996 unavoidable_check.py (frozen01)
+after collection: collect checks, overlap, cells. R997 run
+unavoidable_effects.run(), then include reader and tables.
 Next free R998. Keep R541, R614, R960 and CI monitoring active.

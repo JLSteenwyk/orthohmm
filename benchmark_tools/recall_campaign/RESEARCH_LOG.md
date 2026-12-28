@@ -14181,3 +14181,18 @@ R993_movements. These are observed paths, not attribution to any
 one factor or an estimate on new samples. Compact replay matched.
 Next test whether rejecting all ambiguous alternatives together
 can remove pairs not themselves in unavoidable conflict.
+
+### R994. Two graphs for consistency
+
+Protocol 456edfc3 before results. The lower graph contains immutable
+calls, the upper graph adds every remaining slot proposal. An induced
+forbidden path whose other edges are fixed and nonedges are absent
+even in the upper graph forces rejection; repeat. Test a different
+order of withdrawal only after this pass. All four-vertex ternary
+graphs and 200 small multicopy cases passed; explicit walk replay
+agrees, including reversals and tied deletions. The bound does not
+exclude any admissible subset in these tests. Twenty-one focused
+tests passed (unavoidable, donor_effects and witness_effects).
+Preflight R939/R949/R950 receipts matched. R995 111552 queued.
+R541E Three Seq exited zero in 01:07:39 Slurm elapsed; verification
+awaits F. F 109286 active. R960 unit 111545 exit zero; int/py queued.
