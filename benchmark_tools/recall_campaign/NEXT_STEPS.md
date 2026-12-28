@@ -1,6 +1,6 @@
 # Resume here
 
-Updated 2026-12-28 08:26 UTC. Read GOAL.md, RESEARCH_LOG.md,
+Updated 2026-12-28 09:17 UTC. Read GOAL.md, RESEARCH_LOG.md,
 EXPERIMENTS.tsv, BENCHMARK_SUMMARY.tsv, BEST_CONFIG.json,
 REJECTED_EXPERIMENTS.md, REPORT.md and this file. Superseded
 queue notes are in git history and the dated research log.
@@ -106,5 +106,10 @@ updating any result.
    writing guides. Only study-specific sources belong in this
    branch. Do not publish or archive private review material.
 
-R1017 and R1031 are reserved. Next free R1042.
-R1042: 111835 after R1010 (storage_check.py --collect R1042-all). Collect copies, tree; add R1042 jobs, compact tables and module to the read-only evidence bundle. Storage unit tests used synthetic duplicates only. Next free R1043.
+R1017 and R1031 are reserved. R1043 verified.
+R1042: 111835 after R1010 (storage_check.py --collect R1042-all). Collect copies, tree; add R1042 jobs, compact tables and module to the read-only evidence bundle. Storage unit tests used synthetic duplicates only. Next free R1044.
+
+Use the new audit store for R1031 (--with-book, 118 matches), R1017,
+R981 and R982. See REPRODUCE.md, section 7. Do not change the paths
+of any original results. Include the new audit receipts by value in
+local backups. The timings and their protocol do not change.

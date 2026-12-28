@@ -381,6 +381,45 @@ captions and tables change during preparation. Byte-identical rendering
 is not expected across environments or font versions. See the separate
 Iris and graphical checks in the publication build instructions.
 
+With `--with-book`, include the supplementary PDF, full figure ZIP
+and six additional verification files. This imports only matching
+`iris/KEY/report.json` records after re-rendering, verifies each PDF
+hash and rejects reports needing corrections. The program repeats
+the figure, workbook, supplementary document and archive checks in
+the extracted tree. This is a reconstruction using existing Iris
+inspections, not a new invocation of Iris. Reserve 0.3 GiB of
+transient storage with this option.
+
+### Separate storage for new audit work
+
+The four **untimed** checks (publication replay, research tests,
+source history, driver receipts) can use an independent local
+volume for their temporary files, caches and evidence. They still
+read the same application and research history. R1043 tested this
+on two volumes with 17 previous Iris reports; see
+[R1043_checks.tsv](R1043_checks.tsv). Choose an empty private
+directory on a different mounted filesystem. Before launching
+those readers set:
+
+```sh
+export OH_AUDIT_STORE=/absolute/path/to/new/audit
+export TMPDIR="$OH_AUDIT_STORE/tmp" NUMBA_CACHE_DIR="$OH_AUDIT_STORE/cache"
+mkdir -m 700 "$OH_AUDIT_STORE"
+mkdir -m 700 "$TMPDIR" "$NUMBA_CACHE_DIR"
+```
+
+Keep at least 200 GiB free at the output location and 190 GiB
+on the input volume for sequential reads and logs. Without
+OH_AUDIT_STORE the original 200 GiB output check applies to the
+primary volume. The guard checks both volumes before starting.
+It refuses an existing output, whether a directory or a link.
+The new directory is visible at `REC/results/RUN-all` through a
+link on the input volume. Archive it by value, including the
+receipt that records both free-space measurements and a hash of
+the policy source. Do not remove or remount the underlying store.
+No existing data are transferred. No scientific job or timing
+uses this option. Keep the original job-specific disk budgets.
+
 ## 8. Trace the post-selection copy experiments
 
 These are staged **research** jobs. The small arithmetic archive

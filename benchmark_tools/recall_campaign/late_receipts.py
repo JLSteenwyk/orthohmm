@@ -1,10 +1,10 @@
 """R982. Link later research receipts to versioned drivers, not imports."""
 from collections import Counter, defaultdict
 import os
-import shutil
 import sys
 
 from allocation_audit import bindings
+from audit_space import reserve
 from common import HERE, REC, digest, read, task_cpus, write
 from nested_receipts import children, labels
 from panel import rows
@@ -86,18 +86,17 @@ def reconcile():
 
 
 def run(label,last):
-    if task_cpus()!=1 or shutil.disk_usage(REC).free<200*2**30:
+    if task_cpus()!=1:
         raise ValueError("Resource budget")
     last = int(last)
     if not CUTOFF<last<int(os.environ["SLURM_JOB_ID"]):
         raise ValueError("Invalid final job")
+    out, _, space = reserve(label)
     tables = dict(history=inventory(),drivers=collect(last))
-    out = REC/"results"/label
-    out.mkdir()
     for k,v in tables.items():
         table(out/(k+".tsv"),v)
     write(out/"verified.json",dict(dataset="all",job=os.environ["SLURM_JOB_ID"],
-          script=digest(__file__),after=CUTOFF,through=last,
+          storage=space,script=digest(__file__),after=CUTOFF,through=last,
           inputs={s+"_"+n:digest(HERE/(s+"_"+n+".tsv")) for s in ("R681b","R981")
                   for n in ("scripts","registry","assets")},
           files={k+".tsv":digest(out/(k+".tsv")) for k in tables}))

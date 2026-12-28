@@ -203,7 +203,8 @@ TABLES = """AGGREGATES BENCHMARK_SUMMARY TRACE_coverage TRACE_evidence TRACE_flo
     R960a_jobs R959_contract R959_jobs R960_jobs R960_tests R960_coverage R961_jobs R961_tests
     R961_sources R962_products R962_launch R998_jobs R998_products R998_suites
     R1039_jobs R1039_inputs R1039_anchors R1040_changes R1040_components R1040_jobs R1041_jobs
-    R1041_intervals R1041_scope R1041_signs""".split()
+    R1041_intervals R1041_scope R1041_signs
+    R1043_jobs R1043_checks""".split()
 SIMULATION = """__init__.py benchmark_production.py prepare_simulation_panel.py run_zombi_seeded.py
     prepare_ygob_validation.py audit_ygob_overlap.py orthobench_stage_diagnostics.py
     run_simulation_generation.py zombi_truth.py derive_simulation_conditions.py simulation_conditions.py

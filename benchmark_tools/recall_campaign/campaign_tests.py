@@ -3,12 +3,12 @@ from collections import Counter
 from hashlib import sha256
 import os
 from pathlib import Path
-import shutil
 import sys
 from xml.etree import ElementTree
 
 import pytest
 
+from audit_space import reserve
 from common import HERE, REC, digest, read, task_cpus, write
 from report import table
 
@@ -45,11 +45,10 @@ def summary(path):
 
 
 def run(label):
-    if task_cpus()!=1 or shutil.disk_usage(REC).free<200*2**30:
+    if task_cpus()!=1:
         raise ValueError("Resource budget")
     app,proof = installed()
-    out = REC/"results"/label
-    out.mkdir()
+    out, _, space = reserve(label)
     sources = {p:digest(p) for p in sorted(HERE.glob("*.py"))}
     tests = [str(p) for p in sources if p.name.startswith("test_") or p.name.endswith("_test.py")]
     if set(tests)!={str(p) for p in HERE.rglob("*.py")
@@ -70,7 +69,7 @@ def run(label):
                   warnings=sum(monitor.counts.values()),junit=digest(junit))
     table(out/"results.tsv",[result])
     write(out/"verified.json",dict(dataset="all",job=os.environ["SLURM_JOB_ID"],script=digest(__file__),
-          categories=dict(monitor.counts),files={p.name:digest(p) for p in out.iterdir()}))
+          storage=space,categories=dict(monitor.counts),files={p.name:digest(p) for p in out.iterdir()}))
 
 
 if __name__=="__main__":

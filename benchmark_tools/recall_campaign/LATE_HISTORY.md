@@ -50,3 +50,9 @@ Run each on the local Slurm host with one CPU, 8 GiB, one hour,
 200 GiB free. Expected new storage <32 MiB. Do not count these
 inventory commands in their own snapshot. Preserve logs and add
 their resource accounting at closeout.
+
+For these untimed checks the output and scratch volume can be
+separate from the volume with the earlier records. Use the R1043
+procedure in REPRODUCE.md section 7. The 200 GiB reserve applies
+to output and scratch; the input and log volume must still have
+190 GiB free. Check both on every launch.

@@ -12,7 +12,8 @@ import re
 import subprocess
 import sys
 
-from common import HERE,PIN,REC,digest,task_cpus,write
+from audit_space import reserve
+from common import HERE,PIN,digest,task_cpus,write
 from report import table
 
 
@@ -138,6 +139,7 @@ def registry(trees,commits,applications,store,*,include_protocols=False):
 def run(label,snapshot=SNAP,application=APP):
     if task_cpus()!=1:
         raise ValueError("One core inventory")
+    dest, _, space = reserve(label)
     commits = history(BASE,snapshot)
     applications = history(PIN["app"],application)
     extended = snapshot!=SNAP
@@ -163,14 +165,12 @@ def run(label,snapshot=SNAP,application=APP):
         versions_ = revisions(key,trees)
         assets.append(dict(asset=key,initial=commits[versions_[0][0]],latest=commits[versions_[-1][0]],
                            versions=len(versions_),blob=blob))
-    dest = REC/"results"/label
-    dest.mkdir()
     stamps = {}
     for f,items in zip(("registry","scripts","assets"),(catalog,versions,assets)):
         table(dest/(f+".tsv"),items)
         stamps[f+".tsv"] = digest(dest/(f+".tsv"))
     write(dest/"verified.json",dict(dataset="all",job=os.environ["SLURM_JOB_ID"],snapshot=snapshot,
-        ledger=trees[-1]["EXPERIMENTS.tsv"],files=stamps,driver=digest(__file__),application=application))
+        storage=space,ledger=trees[-1]["EXPERIMENTS.tsv"],files=stamps,driver=digest(__file__),application=application))
 
 
 if __name__=="__main__":

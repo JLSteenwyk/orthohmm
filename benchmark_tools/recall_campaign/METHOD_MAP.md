@@ -23,7 +23,10 @@ high-sensitivity configurations are study settings, not the default CLI.
    reranking. Do not substitute it in the primary runs.
 2. **Score.** [BLOSUM62 rows and gap costs](https://github.com/JLSteenwyk/orthohmm/blob/967f2b39a245eccf7f3b0a963c7071162ae4e53a/orthohmm/search/profile.py#L109)
    specify a single-query profile. The [Viterbi recurrence](https://github.com/JLSteenwyk/orthohmm/blob/967f2b39a245eccf7f3b0a963c7071162ae4e53a/orthohmm/search/viterbi.py#L302)
-   searches locally in a band (width parameter 64). Opening, extension
+   searches locally in a band. At query position i the center is the
+   integer part of i times target length divided by query length.
+   The [compiled search](https://github.com/JLSteenwyk/orthohmm/blob/967f2b39a245eccf7f3b0a963c7071162ae4e53a/orthohmm/search/csrc/hmm_viterbi.c#L129)
+   includes up to 64 residues on each side. Opening, extension
    and closing cost 12, 3 and 1; insertion emissions cost another 1.
    The [matrix constants](https://github.com/JLSteenwyk/orthohmm/blob/967f2b39a245eccf7f3b0a963c7071162ae4e53a/orthohmm/search/matrices.py#L392) give the filter
    `0.134 m N exp(-0.3176 S) < 0.0001` for positive raw score S, query
@@ -42,6 +45,10 @@ high-sensitivity configurations are study settings, not the default CLI.
    are eligible for [center-star alignment](https://github.com/JLSteenwyk/orthohmm/blob/967f2b39a245eccf7f3b0a963c7071162ae4e53a/orthohmm/search/msa_center_star.py#L80)
    and [position-specific scores](https://github.com/JLSteenwyk/orthohmm/blob/967f2b39a245eccf7f3b0a963c7071162ae4e53a/orthohmm/search/msa_profile.py#L153). This step
    uses the original projection, not the opt-in residue-preserving one.
+   Columns with at least half gaps do not supply match states. In
+   the rest, five substitution-based pseudocounts supplement equally
+   weighted residue counts. The [consensus filter](https://github.com/JLSteenwyk/orthohmm/blob/967f2b39a245eccf7f3b0a963c7071162ae4e53a/orthohmm/search/profile_expansion.py#L359)
+   selects at most 20 group profiles per protein before Viterbi scoring.
    The [profile search](https://github.com/JLSteenwyk/orthohmm/blob/967f2b39a245eccf7f3b0a963c7071162ae4e53a/orthohmm/search/profile_expansion.py#L428) uses the full
    database length. A candidate for an outside profile must score at
    least as well as its [weakest member](https://github.com/JLSteenwyk/orthohmm/blob/967f2b39a245eccf7f3b0a963c7071162ae4e53a/orthohmm/search/profile_expansion.py#L504).

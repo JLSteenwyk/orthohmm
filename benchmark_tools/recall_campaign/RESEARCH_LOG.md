@@ -14844,3 +14844,39 @@ references to each figure page and the figure number back to
 its first mention. 21 publication tests passed. In the previous
 18-page proof, checking the 16 internal links changed no rendered
 page at the tested resolution. Keep all private text out of git.
+
+## R1043. Rebuild checks and untimed audit storage
+
+28 December 2026, 09:17 UTC. The primary filesystem had 204.67 GiB
+free with more than three blocks of R1009 outstanding. Maintain the
+original 190 GiB per timing launch, input names and empty output
+locations. Do not alter these jobs. For the four untimed readers
+only, use new temporary files, pytest output and all-dataset receipts
+on a separate volume with at least 200 GiB free, as specified in
+REPRODUCE.md section 7. Require 190 GiB on the primary volume even
+when reading only. No old results moved or deleted. This is a
+storage decision before any final inventory jobs, not a change to
+selection, accuracy or timing eligibility.
+
+R1043 local check: in temporary folders on the two actual devices
+call audit_space.reserve("R1043-all"), with a fresh results parent,
+temporary directory and cache. Copy the 17 previous PDF masters.
+Call publication_replay.iris_receipts on this set. All 17 reports
+matched, with distinct file hashes. Substitute Figure 3 for Figure 2
+in a second temporary set: a changed plate was rejected. The
+original figures and reports were not touched. See R1043_checks
+and R1043_jobs; 25 focused source history, storage and graphics
+tests passed. On the previous plates, two temporary assemblies of
+the supplement produced the same 666,706 bytes.
+
+The extended --with-book check repeats assembly from exports,
+including the verification tables, supplementary PDF and delivery
+ZIP, using the recorded Iris inspections only after checking each
+render. The target for R1031 is 118 comparisons once the 18 plates,
+including S13, are available (110 masters, text and tables, eight
+additional files). It does not consume the manuscript or raw data.
+The method map clarifies the 64-residue half-band and the separate
+20-profile filter. The private numerical check compared 248
+quantities in 22 manuscript blocks against the current tables and
+the six planned S16 parts; all 220 review table cells were also
+reconstructed from S5a. No publication or remote document edit yet.
