@@ -1,0 +1,5 @@
+id	hypothesis	application	source	setting	inputs	cost	accuracy	decision	next
+J000	Check reproducible starting point	e5c44d89/967f2b39	3c8514fb	existing controls	R493 and R138_frozen	prior R179/R1009	R493_deltas.tsv	verified	J001
+J001	Matched deletions isolate absence mechanisms	NA	GOAL.md	D only	new histories	pending	NA	planned	J002
+J002	Estimate accuracy on matched views	e5c44d89/967f2b39	GOAL.md	frozen Seq and Phy	J001	pending	pending	planned	J003
+J003	Distinguish early and late errors and occupancy signal	e5c44d89/967f2b39	GOAL.md	within history	J002	pending	pending	planned	new evidence

@@ -1,0 +1,8 @@
+{
+  "decision": "retain_frozen_controls",
+  "control": "e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb",
+  "recovery": "967f2b39a245eccf7f3b0a963c7071162ae4e53a",
+  "prior_research": "3c8514fb8452d34308265157553ba57eb9f0a598",
+  "validation_opened": false,
+  "confirmation_opened": false
+}
