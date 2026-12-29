@@ -19,9 +19,9 @@ J016	Estimate transfer control on shifted histories	967f2b39	c1ecd4de	indels, du
 J017	Check transfer of a single selected policy	967f2b39	5ed451cd	single refit on D	U, R138	113243/275/276/278..283/313	U recall -4.52 pp Seq, -9.68 pp Phy	both failed	J020
 J018	Validate one D treatment surviving U	967f2b39	J018.md	LG conditional	V0..3	pending	unopened	closed	J019
 J019	Confirm transfer after validation	967f2b39	J018.md	JTT gamma conditional	H0..7	pending	unopened	closed	empirical readback
-J020	Attribution of U transfer loss	967f2b39	J020.md	fixed D refits only	J016, J017	113381/382/393	pending	queued	new evidence
-J021	Distinguish systematic weakness from copy-specific disagreement	967f2b39	J021.md	observed HMM contrasts	D and U	113403/404/405	pending	queued	J022
-J022	Train jointly across shifted histories	967f2b39	J021.md	separate modes with whole-history validation folds	D and U	pending	pending	registered	J023
-J023	Preserve supported relationships in both directions	967f2b39	J021.md	symmetric and asymmetric costs, veto	out of fold	pending	pending	registered	J024
-J024	Evaluate both panels without offsetting harm	967f2b39	J021.md	joint criteria	D and U	pending	pending	registered	J025
+J020	Attribution of U transfer loss	967f2b39	cef4bb9d/4f9a5eb0	fixed D refits only	J016, J017	113381/382/393	U_TRANSFER.md; 11766 indirect Phy TP losses	complete	J021
+J021	Distinguish systematic weakness from copy-specific disagreement	967f2b39	14fe5327	observed HMM contrasts	D and U	113403/404/405	D 64/64 contexts verified	in progress	J022
+J022	Train jointly across shifted histories	967f2b39	14fe5327	separate modes with whole-history validation folds	D and U	113411/412	pending	queued	J023
+J023	Preserve supported relationships in both directions	967f2b39	J021.md	symmetric and asymmetric costs, veto	out of fold	113425/427	pending	queued	J024
+J024	Evaluate both panels without offsetting harm	967f2b39	J021.md	joint criteria	D and U	113426/428	pending	queued	J025
 J025	Independent stress after one frozen selection	967f2b39	J021.md	new stress	T	pending	unopened	closed	consider V

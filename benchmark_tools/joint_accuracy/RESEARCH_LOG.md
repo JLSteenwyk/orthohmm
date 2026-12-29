@@ -306,3 +306,16 @@ and negative development examples, duplicate, missing and held
 examples, altered data and technical replay. All 108 tests passed
 before J023. J022 mixed_fit.py J022-{mode}-i i {mode}, i=0..3
 requires J020 audit and J021 exact coverage. One CPU per fit.
+
+00:40 UTC. 14fe5327 verified. J020 audit 113393 confirmed the
+preliminary counts exactly. U_TRANSFER.md includes strength,
+context, opportunity and length checks; original judgments stand.
+Mixed method testing in progress. Eight D histories with 64 verified
+mode/contexts, U extraction in progress. New 16 case checks passed
+following a test-only failure on an absent inertia parameter
+for the no-change control; pass 0 as required by the established
+counter, before any decision job. J022 arrays 113411/412; J023
+mixed_project.py J023-{mode} {mode}, 113425/427; J024
+mixed_review.py J024-{mode} {mode}, 113426/428. All afterok.
+Every guarded block compared with its unguarded sibling. Do not
+open T before confirming the single D/U selection per mode.

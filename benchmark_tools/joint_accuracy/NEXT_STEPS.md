@@ -63,3 +63,8 @@ and never-before-used stress cases.
 J020 jobs 113381, 113382, 113393. New mix design registered
 in J021.md, with eight fresh T cases only after J024. Confirm
 the preliminary U transfer attribution before fitting.
+
+U audit done. Review J021-J024 flags and independently reconstruct
+any selection from the full-precision counts, including every failed
+alternative. Locked refits on D+U only after this. Do not reuse
+J017, J018 or J019 permissions to open a new test.
