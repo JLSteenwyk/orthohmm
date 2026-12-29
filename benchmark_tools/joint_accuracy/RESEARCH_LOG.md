@@ -485,3 +485,12 @@ jobs passed. Reject on dropout precision at full precision, despite
 the improvement in aggregate. See V_REVIEW.md. No H, empirical
 candidate scoring or production nomination. Separate J042 onward
 on D and U remains independent of all the above.
+
+03:07 UTC. f3df2f1b verified before 113726; frozen W0 technical
+repeat matched the 15 selected scientific products byte for byte.
+J042/3 complete. J044 arrays 113730/731 run scope_examples.py
+h mode and J045 113748/749 scope_fit.py h mode after success.
+Held scopes compared to the exact frozen J038 J039 selections.
+Only D/U. 11 exclusion, scope, weight, diagnostic and portable
+model tests passed. Empty views do not contribute weight, and
+absent histories would fail fitting.
