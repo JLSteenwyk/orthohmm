@@ -465,3 +465,23 @@ continuing the previous independent validation.
 after-success full readback 113653. Explicitly tested that
 W loads only the two recorded choices and B,C are closed.
 J041 uses only D/U, not W or V. V still in progress.
+
+02:49-03:00 UTC. 9e141410 before J042/3. W0 (113654) frozen
+R138 CLI completed but failed root consistency verification.
+No J039 forecast in this history. Remaining W trial results
+stay unread. The three-species independent application fixture
+produced 13 vs 5 native calls depending solely on the presence
+of an unrelated merge. 62 focused tests passed after a934803a;
+fix pushed to the separate application feature branch, not used
+for experiments. J049 records a technical repeat only. Archived
+J028/J029 control and recovery Phy merge traces both nonempty:
+QfO 40291, YGOB 1042, OrthoBench 8440, Three Kingdoms 21444.
+Each count equals the manifest constraints. J028 verified root
+containment on all these files. This empty-trace issue does not
+affect those scores.
+
+02:58 UTC. V sealed and scored with 113559/560 after all 113558
+jobs passed. Reject on dropout precision at full precision, despite
+the improvement in aggregate. See V_REVIEW.md. No H, empirical
+candidate scoring or production nomination. Separate J042 onward
+on D and U remains independent of all the above.

@@ -111,3 +111,9 @@ after all eight histories have sealed. Additional safeguards in
 J039_RESULTS.md and relation_panels.additional. Do not open B/C
 or use V/H for this distinct treatment. Continue research on the
 development D/U data and monitor J026 independently.
+
+J026 stop, J040 withhold, no H/B/C or empirical/production
+nomination. Diagnose the empty-trace inconsistency on the same
+observed W0 inputs only. Complete the independent J042-J047 work
+with D and U only. Never use missing pairs as negative labels or
+consult partial W outcomes.

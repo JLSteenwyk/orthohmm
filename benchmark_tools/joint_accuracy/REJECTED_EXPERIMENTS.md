@@ -42,3 +42,11 @@ J039: 23 Seq and four Phy numerical exclusions. No single-gene
 relocation advanced. See J039_comparisons.tsv for both control
 comparisons, the trade-offs and every failed gate. Do not select
 a replacement following transfer.
+
+J026: stop Phy; V dropout precision is slightly lower despite
+positive overall changes. No H, J032 or J033. See V_REVIEW.md.
+
+J040: no transfer result. W0 failed frozen control consistency
+before treatment. Do not evaluate a subset, change the history,
+alter the frozen baseline, or attempt B/C for either mode. J049
+is an independent technical diagnosis, not a substitute test.
