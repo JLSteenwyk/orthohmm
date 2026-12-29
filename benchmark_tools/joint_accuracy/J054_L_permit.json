@@ -1,0 +1,10 @@
+{
+  "stage": "L",
+  "training": "D+U-lineage",
+  "readback": "J052-selection",
+  "digest": "38e8719ee061281347fde331381eb71e2c56f1e9d54f46326510302ae8a4693b",
+  "approved": [
+    "phy"
+  ],
+  "review": "P_R Phy meets J051 on D and U, including nonnegative paired limits and the +0.2 pp F1 comparison vs J047 on each. J053 matches all 40 held cases. Test transfer only: limited D split evidence, D7 both errors, small improvements in other families; no Seq candidate."
+}

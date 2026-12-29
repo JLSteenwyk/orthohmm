@@ -524,3 +524,9 @@ reconstruction, interval and threshold checks passed. Phy P_R selected,
 no Seq. See J052_RESULTS.md for adverse cases and paired uncertainty.
 J055 diagnostic separately defined on D/U before opening any X results.
 No modification to J048. J053 replay required before new Phy test.
+
+03:49 UTC. f50cee48 verified on origin. J053 113854 exact Phy replay,
+40 inputs; J054 permits P_R for L only. Use the same J048 additional
+criteria (tested on zero and both sides of each boundary). Do not
+generate another mode or use any independent data for selection.
+J055 113859/860 covers only held D/U proposals.

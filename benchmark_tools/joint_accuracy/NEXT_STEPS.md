@@ -134,3 +134,6 @@ look at individual forecasts or partial metrics.
 J051 and J052 complete. J053 replay Phy only before permitting L.
 Keep independent J048 and J054 decisions separate. Analyze J055 only
 on D/U. No change to original controls or natural-data thresholds.
+
+J053 verified. Run J054 L after locks verify. Require separate
+approvals, no M or N until strict review. Keep J048 and J054 separate.
