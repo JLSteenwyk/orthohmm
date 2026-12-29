@@ -1,0 +1,11 @@
+{
+  "stage": "W",
+  "training": "D+U-nested",
+  "readback": "J039-selection",
+  "digest": "c4d700131dcbdfdb3a133a8368c8e7c5968acbfbb0f768e7f543373617b76457",
+  "approved": [
+    "seq",
+    "phy"
+  ],
+  "review": "Both met the predeclared J039 criteria against both controls, with positive changes in mean P/R and every history F1. See J039_RESULTS.md for fragile contrasts. Test W only and stop on consistent recurrence of non-ancestral Phy precision loss or slow-rate Seq recall loss in addition to all numeric J025 gates. Independent cohorts only. No authorization of B or C."
+}

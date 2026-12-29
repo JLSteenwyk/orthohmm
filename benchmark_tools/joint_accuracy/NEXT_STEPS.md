@@ -105,3 +105,9 @@ J039 reviewed. See J039_RESULTS.md. Freeze second-stage numeric
 tables with relation_lock.py J039-lock-{mode} {mode}. First model
 is J024-lock-{mode}, not any nested development model. W only
 after pins and approval. J026 validation remains separate.
+
+J039 locked. Only W is authorized in J040. Read the W review
+after all eight histories have sealed. Additional safeguards in
+J039_RESULTS.md and relation_panels.additional. Do not open B/C
+or use V/H for this distinct treatment. Continue research on the
+development D/U data and monitor J026 independently.

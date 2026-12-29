@@ -38,5 +38,5 @@ J035	Explain residuals vs target and structural constraints	967f2b39	e80cc2c8 pr
 J036	Test third-taxon relationship support	967f2b39	5bbbb129	nested exclusion of two folds	D and U	113571/572	12/12 numeric readbacks; excluded two whole folds	verified	J037
 J037	Cross-fit a second learner without leakage	967f2b39	0dcf9cc2	relational 22/41; combined 144/178	D and U	113588/589	8/8 nested fits both widths and score checks	complete	J038
 J038	Test local relocation and guide-compatible transfer	967f2b39	cf33977e	25 Seq and 12 Phy	D and U	113602/603	37 treatments plus 2 J024 replays across 40 views	verified	J039
-J039	Require gains over J024 and R138	967f2b39	734cedd7,1968db68	all 37; paired edits vs both controls	D and U	113613/614/619	J039_comparisons.tsv J039_calibration.tsv	two nominated for review	J040
-J040	Independent transfer for an improved method only	967f2b39	J036.md	new stress and conditional validation and confirmation	W then B then C	pending	unopened	closed	separate empirical review
+J039	Require gains over J024 and R138	967f2b39	734cedd7,1968db68,91fffd61	all 37; paired edits vs both controls	D and U	113613/614/619/638/639/644/645	J039_RESULTS.md and J039_comparisons.tsv	audit and refit passed; W stress only	J040
+J040	Independent transfer for an improved method only	967f2b39	J036.md	J039_RESULTS.md, J040.md; extra omitted-history checks	W then B then C	pending	unopened	W only	separate empirical review

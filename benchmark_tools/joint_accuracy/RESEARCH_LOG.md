@@ -453,3 +453,10 @@ diagnostic stopping condition before any transfer. Refit only
 the selected second stages on J022 out-of-fold predictions over
 all D/U and retain the separate J024 primary tables. Do not
 permit B, C or natural readback from these simulations.
+
+02:40 UTC. 271986c0 verified before refits 113644/645 on held
+D/U first-stage probability inputs. J039 second-stage models
+sealed; retain the J024 core. Thirteen series, replay, accounting
+and rule tests passed using only unit seeds. J040_W_permit.json
+and J040_lock.json. No substitution or retuning. V2 and V3
+continuing the previous independent validation.
