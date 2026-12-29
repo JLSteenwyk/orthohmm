@@ -137,3 +137,7 @@ on D/U. No change to original controls or natural-data thresholds.
 
 J053 verified. Run J054 L after locks verify. Require separate
 approvals, no M or N until strict review. Keep J048 and J054 separate.
+
+Two independent series running: J048 X, J054 L. Keep any scoring
+strictly separated. J056 on Seq with D/U only, 24 rules plus
+paired mechanism ablations. Do not pick any ablation or runner-up.

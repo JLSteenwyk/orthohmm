@@ -530,3 +530,10 @@ No modification to J048. J053 replay required before new Phy test.
 criteria (tested on zero and both sides of each boundary). Do not
 generate another mode or use any independent data for selection.
 J055 113859/860 covers only held D/U proposals.
+
+03:52 UTC. J054 6509822f verified remotely and L submitted as
+113867/868. No partial views of X or L. J055 complete, summaries
+and split events verified. J056 registered on D/U results: ask
+whether considering possible co-orthology with an exterior taxon
+reduces recall loss without losing supported precision gains.
+Do not apply this veto to Phy.

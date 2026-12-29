@@ -53,5 +53,9 @@ J050	Is structural sensitivity predictive of error?	967f2b39	eef2bce0 and struct
 J051	Support lineage corrections by species overlap and HMM witnesses	967f2b39	48fba74a and lineage_project.py	held J039; directed alternatives	D U	113814/815	4240 complete held decisions	complete	J052
 J052	Do directional corrections add to whole-scope caution?	967f2b39	lineage_review.py and lineage_choice.py	dual screen; held J047 reference	D U	113821/822/832	J052_RESULTS.md; 8/62 Phy 0/44 Seq	P_R Phy only, pending replay	J053
 J053	Reproduce the selected directional rule	967f2b39	f50cee48 and lineage_replay.py	unchanged J039 fits	D U	113854	1488866 scores, 308 joins and 18 splits identical	Phy approved for L	J054
-J054	Independent transfer of a directional treatment	967f2b39	J054.md and lineage_panels.py	no reevaluation on previous panels	L M N	pending	unopened	L Phy only approved	empirical gates
-J055	Do harmful split witnesses span the root?	967f2b39	J055.md	J039 revised scopes	D U	pending	unobserved	registered	analysis only
+J054	Independent transfer of a directional treatment	967f2b39	6509822f	no reevaluation on previous panels	L M N	113867/868	unopened	L Phy only in progress	empirical gates
+J055	Do harmful split witnesses span the root?	967f2b39	f50cee48 and split_study.py	J039 revised scopes	D U	113859/860	J055_RESULTS.md; U Seq 838 of 891 TP losses with exterior taxa	diagnostic only	analysis only
+J056	Protect against premature separation in Seq	967f2b39	J056.md	24 asymmetric controls and matched ablations	D U	pending	unobserved	registered	J057
+J057	Exterior protection improves P and R over J047	967f2b39	J056.md	independent reconstruction	D U	pending	unobserved	registered	J058
+J058	Reproduce held Seq evidence at deployment	967f2b39	J056.md	unchanged J039 scores	D U	pending	unobserved	conditional	J059
+J059	Independent transfer with exterior veto	967f2b39	J056.md	no prior test reuse	F G I	pending	unopened	closed	empirical gates
