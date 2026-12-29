@@ -55,7 +55,8 @@ J052	Do directional corrections add to whole-scope caution?	967f2b39	lineage_rev
 J053	Reproduce the selected directional rule	967f2b39	f50cee48 and lineage_replay.py	unchanged J039 fits	D U	113854	1488866 scores, 308 joins and 18 splits identical	Phy approved for L	J054
 J054	Independent transfer of a directional treatment	967f2b39	6509822f	no reevaluation on previous panels	L M N	113867/868	unopened	L Phy only in progress	empirical gates
 J055	Do harmful split witnesses span the root?	967f2b39	f50cee48 and split_study.py	J039 revised scopes	D U	113859/860	J055_RESULTS.md; U Seq 838 of 891 TP losses with exterior taxa	diagnostic only	analysis only
-J056	Protect against premature separation in Seq	967f2b39	J056.md	24 asymmetric controls and matched ablations	D U	pending	unobserved	registered	J057
-J057	Exterior protection improves P and R over J047	967f2b39	J056.md	independent reconstruction	D U	pending	unobserved	registered	J058
+J056	Protect against premature separation in Seq	967f2b39	0a995d54 and exterior_project.py	24 asymmetric controls and matched ablations	D U	113895	1920 decisions including paired ablations	complete	J057
+J057	Exterior protection improves P and R over J047	967f2b39	scope_experiment.py and exterior_review/choice	independent reconstruction	D U	113915/918	8/24 qualify; 95_plain_union; J057_RESULTS.md	conditional stress after replay	J058
 J058	Reproduce held Seq evidence at deployment	967f2b39	J056.md	unchanged J039 scores	D U	pending	unobserved	conditional	J059
 J059	Independent transfer with exterior veto	967f2b39	J056.md	no prior test reuse	F G I	pending	unopened	closed	empirical gates
+J060	Do whole-scope decisions transfer to batched inference and product reconstruction?	967f2b39	J060.md	technical checks only, gated per proposal	D U	pending	unobserved	registered	natural gating

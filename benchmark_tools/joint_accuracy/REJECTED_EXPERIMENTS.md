@@ -68,3 +68,8 @@ no support for an incremental accuracy gain from H in this sample.
 J055: positive within-minus-across HMM separation still occurs in
 harmful splits. Exterior status misses some errors and is not a
 warrant for transferring the rule to other modes or using it alone.
+
+J057: 16/24 Seq rules ineligible; no replacement with one of the
+seven nonselected alternatives. All 24 ablations are diagnostics,
+not nominees. Loss of low-rate recall precludes taking the highest
+F1 ablation instead (J057_comparison.tsv).

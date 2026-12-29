@@ -1,0 +1,11 @@
+{
+  "phy": null,
+  "seq": {
+    "ablate": false,
+    "cut": 0.95,
+    "guard": false,
+    "mode": "seq",
+    "policy": "95_plain_union",
+    "residual": "union"
+  }
+}

@@ -141,3 +141,7 @@ approvals, no M or N until strict review. Keep J048 and J054 separate.
 Two independent series running: J048 X, J054 L. Keep any scoring
 strictly separated. J056 on Seq with D/U only, 24 rules plus
 paired mechanism ablations. Do not pick any ablation or runner-up.
+
+Complete J058 and if verified permit only J059 F. Check J048, J054
+and J059 separately and perform J060 on passed stress candidates.
+No empirical test before complete transfer and technical review.

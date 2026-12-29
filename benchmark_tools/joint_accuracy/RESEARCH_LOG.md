@@ -537,3 +537,9 @@ and split events verified. J056 registered on D/U results: ask
 whether considering possible co-orthology with an exterior taxon
 reduces recall loss without losing supported precision gains.
 Do not apply this veto to Phy.
+
+04:01 UTC. 242/242 previous joint tests, J055 committed 0a995d54.
+J056 and J057 complete; see J057_RESULTS.md for independent
+reconstruction, costs of the veto and adverse changes. Seq nominee
+pending J058. J060 technical checks prospective. X and L not reviewed.
+No application or manuscript change.
