@@ -78,3 +78,9 @@ file digests with mixed_panel.authorize("T") and submit mixed_panel.py
 Tn J025-Tn. Run mixed_confirmation.py J025-review T only after
 all eight controls and predictions are verified. Neither V nor H
 opened. No empirical predictions before both pass per mode.
+
+J025 in progress. J028 and J029 verified both controls and
+implementation equivalence only. J030 diagnostic accounting
+does not change any selection or eligibility requirement.
+Do not authorize a natural prediction solely from a positive
+stress test. J025.md and the J028.md criteria still apply.

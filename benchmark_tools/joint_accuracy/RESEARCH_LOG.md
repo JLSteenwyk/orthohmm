@@ -359,3 +359,22 @@ ResourceWarning strict. Slurm 113506 indices 0..7, two modes in
 order seq/phy for each of ob, ygob, three, qfo. Command:
 empirical_archive.py J028-audit-{i} {i}, one CPU. Use no
 J028 score in training, selecting or approving a simulator trial.
+
+01:28 UTC. 89404a0a verified. For scheduler backfill changed
+only still-pending J025 T4..7 wall caps from 60 to 32 minutes,
+J028 audit indices 0..5 from 80 to 25 minutes and 6..7 from
+80 to 39 minutes. Same job IDs, commands, inputs, memory and CPUs.
+First seven J028 data/mode checks verified. J029 (113524/525)
+mixed_stream_check.py J029-{mode} {mode}, one CPU each, held D/U
+folds. A mock lacking the Phy event bank failed key equality;
+reject a missing guide/event source explicitly and correct mock.
+All 8 affected tests passed.
+
+01:33 UTC. J028 8/8 complete and J029 113524/525/531 complete,
+see J029.md. J030 113532/533 exact edit decomposition on D/U,
+113534 conditional on 113495. A handwritten test expectation
+used half the true-positive coefficient, corrected to (1-.80)
+per TP divided by 100. No change to formula. 15 technical tests
+and 4 decomposition tests passed. See J030.md. No application
+change, independent panels still gated. J025 T0..3 complete,
+T4 and T5 running, T6 and T7 pending. No interim decision.
