@@ -39,4 +39,5 @@ J036	Test third-taxon relationship support	967f2b39	5bbbb129	nested exclusion of
 J037	Cross-fit a second learner without leakage	967f2b39	0dcf9cc2	relational 22/41; combined 144/178	D and U	113588/589	8/8 nested fits both widths and score checks	complete	J038
 J038	Test local relocation and guide-compatible transfer	967f2b39	cf33977e	25 Seq and 12 Phy	D and U	113602/603	37 treatments plus 2 J024 replays across 40 views	verified	J039
 J039	Require gains over J024 and R138	967f2b39	734cedd7,1968db68,91fffd61	all 37; paired edits vs both controls	D and U	113613/614/619/638/639/644/645	J039_RESULTS.md and J039_comparisons.tsv	audit and refit passed; W stress only	J040
-J040	Independent transfer for an improved method only	967f2b39	J036.md	J039_RESULTS.md, J040.md; extra omitted-history checks	W then B then C	pending	unopened	W only	separate empirical review
+J040	Independent transfer for an improved method only	967f2b39	1b7c13da	J039_RESULTS.md, J040.md; extra omitted-history checks	W then B then C	113652/653	W pending	W only in progress	separate empirical review
+J041	Are joint changes safe as whole edits or as components?	967f2b39	J041.md	J039 held choices only	D/U	pending	unopened	diagnostic	identify sources of simultaneous gain and harm

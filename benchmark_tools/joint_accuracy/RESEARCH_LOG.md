@@ -460,3 +460,8 @@ sealed; retain the J024 core. Thirteen series, replay, accounting
 and rule tests passed using only unit seeds. J040_W_permit.json
 and J040_lock.json. No substitution or retuning. V2 and V3
 continuing the previous independent validation.
+
+02:43 UTC. 1b7c13da verified; J040 W Slurm 113652 and
+after-success full readback 113653. Explicitly tested that
+W loads only the two recorded choices and B,C are closed.
+J041 uses only D/U, not W or V. V still in progress.
