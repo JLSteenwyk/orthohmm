@@ -40,4 +40,11 @@ J037	Cross-fit a second learner without leakage	967f2b39	0dcf9cc2	relational 22/
 J038	Test local relocation and guide-compatible transfer	967f2b39	cf33977e	25 Seq and 12 Phy	D and U	113602/603	37 treatments plus 2 J024 replays across 40 views	verified	J039
 J039	Require gains over J024 and R138	967f2b39	734cedd7,1968db68,91fffd61	all 37; paired edits vs both controls	D and U	113613/614/619/638/639/644/645	J039_RESULTS.md and J039_comparisons.tsv	audit and refit passed; W stress only	J040
 J040	Independent transfer for an improved method only	967f2b39	1b7c13da	J039_RESULTS.md, J040.md; extra omitted-history checks	W then B then C	113652/653	W pending	W only in progress	separate empirical review
-J041	Are joint changes safe as whole edits or as components?	967f2b39	J041.md	J039 held choices only	D/U	pending	unopened	diagnostic	identify sources of simultaneous gain and harm
+J041	Are joint changes safe as whole edits or as components?	967f2b39	78687a16	J039 held choices only	D/U	113669/670	J041_RESULTS.md; 161/256 U Phy clean scopes	diagnosed	identify sources of simultaneous gain and harm
+J042	Separate third-stage training from primary fit	967f2b39	J042.md	4 single-fold first models per mode	D U	pending	unfitted	registered	J043
+J043	Refit nominated relation learner for each omitted pair	967f2b39	J042.md	6 single-choice second models per mode	D U	pending	unfitted	registered	J044
+J044	Estimate risks per J039 scope	967f2b39	J042.md	nested and held	D U	pending	unobserved	registered	J045
+J045	Identify edits with no adverse links	967f2b39	J042.md	two weighting schemes	D U	pending	unfitted	registered	J046
+J046	Preserve whole alternative or revert	967f2b39	J042.md	24 trials per mode	D U	pending	unobserved	registered	J047
+J047	Reliable gains over R138 in both family classes and rates	967f2b39	J042.md	all held proposals	D U	pending	unscored	registered	J048
+J048	Check clean correction transfer	967f2b39	J042.md	strict review after each	X Y Z	pending	unopened	closed	separate empirical review
