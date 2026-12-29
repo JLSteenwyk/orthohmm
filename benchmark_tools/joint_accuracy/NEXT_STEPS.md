@@ -148,3 +148,6 @@ No empirical test before complete transfer and technical review.
 
 J058 verified. Run J059 F. J060 technical check on D/U permitted
 only after stress success and approved progression for that mode.
+
+Run J048 Y and J060 checks on J048 seq,phy only. No Z without
+complete Y and separate review. J054 L and J059 F still pending.

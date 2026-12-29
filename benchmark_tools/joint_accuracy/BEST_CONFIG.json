@@ -1,5 +1,7 @@
 {
-  "decision": "retain_controls_only_J047_J052_J057_development",
+  "decision": "retain_controls_only_J047_validation_authorized",
+  "J048_X_review": "J048_X_REVIEW.md",
+  "J048_X_readback": "34f45b56c5a8499cd0b70d7698cdb4605e098ac58254c5af35bdbf61bcdf9762",
   "J057": "J057_choice.json",
   "J057_review": "J057_RESULTS.md",
   "J052": "J052_choice.json",

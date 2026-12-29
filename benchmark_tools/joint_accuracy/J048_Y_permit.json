@@ -1,0 +1,11 @@
+{
+  "stage": "Y",
+  "training": "D+U-scope",
+  "readback": "J048-X-review",
+  "digest": "34f45b56c5a8499cd0b70d7698cdb4605e098ac58254c5af35bdbf61bcdf9762",
+  "approved": [
+    "seq",
+    "phy"
+  ],
+  "review": "Both frozen decisions clear X. No history lost overall P or R, both rates and gene means preserved. Check the limited effect on slower/sampled data and non-ancestral risk on all independent LG views. No Z, empirical or promotion approval."
+}

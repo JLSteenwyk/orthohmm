@@ -47,7 +47,7 @@ J044	Estimate risks per J039 scope	967f2b39	a4c84c74	nested and held	D U	113730/
 J045	Identify edits with no adverse links	967f2b39	a4c84c74	two weighting schemes	D U	113748/749	J047_prediction_error.tsv; exact numeric replay	complete	J046
 J046	Preserve whole alternative or revert	967f2b39	daf402d6	24 trials per mode	D U	113759/760	1920 held structured interventions	complete	J047
 J047	Reliable gains over R138 in both family classes and rates	967f2b39	daf402d6 and scope_replay/lock	all held proposals	D U	113764/765/768/775/776/778/779	J047_RESULTS.md; 2977329 comparisons replayed; refits verified	stress eligible only	J048
-J048	Check clean correction transfer	967f2b39	eef2bce0	strict review after each	X Y Z	113781/782	unopened	X only in progress	separate empirical review
+J048	Check clean correction transfer	967f2b39	eef2bce0 and J048_X_REVIEW.md	strict review after each	X Y Z	113781/782	X J047 Seq +6.022/+0.529 pp P/R Phy +0.023/+0.307	X pass both; Y approved	separate empirical review
 J049	Empty satellite trace skips root consistency	967f2b39/508da156/a934803a	f3df2f1b	same input technical replay only	W0 Phy	113726	15 products identical 508da156 vs R138; a934803a removes 36 across-root pairs	verified; no W transfer	verify paired locality
 J050	Is structural sensitivity predictive of error?	967f2b39	eef2bce0 and structure_audit.py	held J039/J047; taxon deletion with fixed fitted scores	D U	113793/794	J050_RESULTS.md	diagnostic only	J051
 J051	Support lineage corrections by species overlap and HMM witnesses	967f2b39	48fba74a and lineage_project.py	held J039; directed alternatives	D U	113814/815	4240 complete held decisions	complete	J052
@@ -58,5 +58,5 @@ J055	Do harmful split witnesses span the root?	967f2b39	f50cee48 and split_study
 J056	Protect against premature separation in Seq	967f2b39	0a995d54 and exterior_project.py	24 asymmetric controls and matched ablations	D U	113895	1920 decisions including paired ablations	complete	J057
 J057	Exterior protection improves P and R over J047	967f2b39	scope_experiment.py and exterior_review/choice	independent reconstruction	D U	113915/918	8/24 qualify; 95_plain_union; J057_RESULTS.md	conditional stress after replay	J058
 J058	Reproduce held Seq evidence at deployment	967f2b39	1cddb986 and exterior_replay.py	unchanged J039 scores	D U	113939	1488463 scores, 602 edits exactly reproduced	F stress only	J059
-J059	Independent transfer with exterior veto	967f2b39	J059.md and exterior_panels.py	no prior test reuse	F G I	pending	unopened	F Seq approved	empirical gates
-J060	Do whole-scope decisions transfer to batched inference and product reconstruction?	967f2b39	1cddb986 and decision_check.py	technical checks only, gated per proposal	D U	pending	unobserved	conditional on each stress review	natural gating
+J059	Independent transfer with exterior veto	967f2b39	375ae8ea	no prior test reuse	F G I	113952/953	unopened	F Seq in progress	empirical gates
+J060	Do whole-scope decisions transfer to batched inference and product reconstruction?	967f2b39	375ae8ea	technical checks only, gated per proposal	D U	pending	unobserved	approved J048 D/U both	natural gating
