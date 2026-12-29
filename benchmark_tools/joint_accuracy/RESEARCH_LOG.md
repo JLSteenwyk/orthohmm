@@ -255,3 +255,10 @@ on a test seed, closed panels, and noncompensatory gates.
 Conditional four-core CLI: held_control.py Vn J018-Vn or Hn
 J019-Hn after per-mode review. Run held_review.py J018-review V
 or held_review.py J019-review H, respectively.
+
+00:06 UTC. fc355d83 verified. J017-changes (113335) recomputed
+all selected edits, including zero and unfavorable individual
+contributions. Every view matched the prior out-of-fold ledger.
+See D_BASELINES.md and D_changes.tsv. Two new tests passed.
+No threshold, choice or assignment change. U0..5 baselines
+complete, U6 running; no scoring before the complete panel.

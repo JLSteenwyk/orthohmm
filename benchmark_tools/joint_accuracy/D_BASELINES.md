@@ -49,3 +49,25 @@ not accepted calls: boundary (J004), linked (J007), exhaustive
 (J011), new reach (primary J012). New reach is incremental over
 linked. The event classes follow ancestry_cases.strata. See J003.md,
 J007.md, J011.md and J012.md for assignment and accounting rules.
+
+## D-only follow-up on the two selected J015 projections
+
+Use `candidate_changes.py J017-changes` after J017-selection.
+D_changes.tsv gives alternative partitions (by) of the *same* totals.
+Never sum across these partitions. Event, locus, opportunity and decoy
+are assigned by observed context, generative history, presence in the
+older J008 scope and ground-truth type, respectively. Indirect changes
+are subsets with non-favorable individual affinity in the direction
+of the edit. These counts use out-of-fold D, not the full refit.
+
+At low divergence the Phy proposal adds 1,345 TP and loses 1,956.
+Of those losses, 1,257 are in pairs with an original speciation
+assignment. However, that same category accounts for 2,374 FP
+removed. Keeping every such pair is not a selective fix. There are
+897 indirect losses at low and 1,280 at high divergence. Of 20,187
+TP added at high divergence, 13,316 require the wider scope; 205
+of 281 new FP also fall there. In Seq, all 1,261 low-rate lost TP
+are at ancient or mixed loci. The chosen policy corrects 47,450
+ancestral FP in that stratum; a full rollback is inappropriate.
+Seq still co-groups post-root duplications by design. These numbers
+are repeated pair observations, not independent samples.
