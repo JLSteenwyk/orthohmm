@@ -244,3 +244,14 @@ inputs again by file name and digest. Run stress_readback.py
 J017-stress only after both complete U arrays. Inspect all mean,
 by-rate and by-history measures, no automatic transfer to V.
 Simulation shifts do not substitute for empirical tests.
+
+2026-12-29 00:02 UTC. 06f26c3a pushed. J017-stress scheduled
+after both U arrays (113313). 64/64 D replay bundles passed both
+exact and structural checks. 932,168 Seq and 931,537 Phy feature
+rows. No U score readback yet. Prospective validation protocol
+J018.md; both panels are closed. No permission check can pass now.
+Passed three tests: label-free LG and JTT simulation reproducibility
+on a test seed, closed panels, and noncompensatory gates.
+Conditional four-core CLI: held_control.py Vn J018-Vn or Hn
+J019-Hn after per-mode review. Run held_review.py J018-review V
+or held_review.py J019-review H, respectively.

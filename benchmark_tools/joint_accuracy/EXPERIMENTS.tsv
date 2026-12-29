@@ -17,3 +17,5 @@ J014	Calibrate with the expanded scope	967f2b39	42f8e002/5ed451cd	sparse, augmen
 J015	Test genuine alternatives in expanded contexts	967f2b39	42f8e002	J009 grid, J010 audit	J014	113235/236/241/242	pending	queued	one decision per mode
 J016	Estimate transfer control on shifted histories	967f2b39	c1ecd4de	indels, duplications, rate shifts	U, R138	113193/194	pilot complete	in progress	J017
 J017	Check transfer of a single selected policy	967f2b39	5ed451cd	single refit on D	U, R138	113243 selection	pending	conditional	validation gate
+J018	Validate one D treatment surviving U	967f2b39	J018.md	LG conditional	V0..3	pending	unopened	closed	J019
+J019	Confirm transfer after validation	967f2b39	J018.md	JTT gamma conditional	H0..7	pending	unopened	closed	empirical readback
