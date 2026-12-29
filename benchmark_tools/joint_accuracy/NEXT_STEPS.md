@@ -94,3 +94,9 @@ J025 done. Only Phy to V. Verify mixed_panel.authorize("V")
 and submit 4 histories, each on 4 physical cores, J026-review
 after all four succeed. Run J030-V after verified scoring.
 No H until separately approved. Continue independent J036.
+
+J026 in progress (113558 to 113560). Independent registered
+J036 fits complete, J037 to J039 running. Use relationship_review
+for both panels. Require separate full verified re-derivation of
+the decision and manual inspection before any J040 follow-up.
+Stop without replacement on failure. Leave W, B and C closed.

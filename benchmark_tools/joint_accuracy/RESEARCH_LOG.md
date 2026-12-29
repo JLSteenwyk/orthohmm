@@ -422,3 +422,15 @@ numeric tables exactly. Ten fit and relationship tests passed.
 Read-only preflight in both modes using J036-0, D0 intact and
 U1 stress: 27,668/27,668 and 38,810/38,570 comparisons assembled
 without order, coverage or feature errors. No change to J026.
+
+02:19 UTC. 0dcf9cc2 and cf33977e verified. J036 finished all
+12 first fits. Second-stage jobs 113588 and 113589 as J037, two
+widths per mode. J038 113602 and 113603 dependent projections;
+see J038.md. Compared each step with exhaustive neighboring
+partitions at sizes 2 to 9 (96 cases), including ties, and
+24 permutation cases, 4 repeats per case. Test fixture corrected
+to use actual pair type. Seventeen checks passed, plus J039
+gate and edit count tests. Independent preflight: compared every
+field of the earlier two controls in both modes for D0 intact
+and U1 stress. Eight exact comparisons. Still running V; no
+candidate review or follow-up authorization on that panel.
