@@ -100,3 +100,8 @@ J036 fits complete, J037 to J039 running. Use relationship_review
 for both panels. Require separate full verified re-derivation of
 the decision and manual inspection before any J040 follow-up.
 Stop without replacement on failure. Leave W, B and C closed.
+
+J039 reviewed. See J039_RESULTS.md. Freeze second-stage numeric
+tables with relation_lock.py J039-lock-{mode} {mode}. First model
+is J024-lock-{mode}, not any nested development model. W only
+after pins and approval. J026 validation remains separate.

@@ -37,3 +37,8 @@ J025: withhold D+U Seq after fresh stress. T automatic status
 review, not a numerical rejection. The negative recall shift on
 slower histories persisted through each omission and recurred
 in D. See T_REVIEW.md. Do not use a replacement on T, V or H.
+
+J039: 23 Seq and four Phy numerical exclusions. No single-gene
+relocation advanced. See J039_comparisons.tsv for both control
+comparisons, the trade-offs and every failed gate. Do not select
+a replacement following transfer.

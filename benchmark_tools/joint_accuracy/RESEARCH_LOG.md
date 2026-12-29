@@ -445,3 +445,11 @@ D5/U5 and post-root paralogs on held D/U. No approval yet.
 06c28475 verified J033 scoring infrastructure only, 15 tests
 passed after correcting mock evidence overwrite. V0,V1 complete,
 V2,V3 running. No readback until 113559/560 succeed.
+
+02:34 UTC. 91fffd61 verified before replay. J039-replay-{mode}
+Slurm 113638/639 succeeded on all selected cases. See
+J039_RESULTS.md for benefits, failures and the stricter W
+diagnostic stopping condition before any transfer. Refit only
+the selected second stages on J022 out-of-fold predictions over
+all D/U and retain the separate J024 primary tables. Do not
+permit B, C or natural readback from these simulations.
