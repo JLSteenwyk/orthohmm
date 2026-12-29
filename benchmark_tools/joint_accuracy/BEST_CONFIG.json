@@ -4,7 +4,7 @@
   "DU_rule": "4f9a5eb0",
   "DU_selection_run": "113458",
   "D_only_decision": "reject_both_J015",
-  "new_stress_opened": false,
+  "new_stress_opened": true,
   "U_comparison": "U_stress.tsv",
   "U_readback": "a2b4ad0b2c27a8a38ea6bc07d0e812a613a15dc76ee5663b5ca574281421edb0",
   "D_selection": "D_choice.json",

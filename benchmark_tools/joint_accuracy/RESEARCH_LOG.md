@@ -346,3 +346,16 @@ J023 for every score, event, group, and change, and verified
 independent counts. J024 technical comparison and calibration
 tests passed. DU_T_permit.json approves fresh stress, no others.
 Do not change a model following T results.
+
+01:14 UTC. 32821fae verified and J025 mixed_panel.py Tn J025-Tn
+submitted under DU_T_permit.json, four CPUs each, Slurm array
+113494 and dependent 113495. V and H closed. J028.md specifies
+a control-only audit; empirical deployments remain prohibited.
+
+01:20 UTC. J028 control-only scripts. Unit test found numeric
+group ID zero is not a valid name for the pillar scorer: use
+g0 etc., no change to membership. All 133 tests passed with
+ResourceWarning strict. Slurm 113506 indices 0..7, two modes in
+order seq/phy for each of ob, ygob, three, qfo. Command:
+empirical_archive.py J028-audit-{i} {i}, one CPU. Use no
+J028 score in training, selecting or approving a simulator trial.
