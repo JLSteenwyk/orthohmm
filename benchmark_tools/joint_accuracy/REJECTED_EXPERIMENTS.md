@@ -50,3 +50,8 @@ J040: no transfer result. W0 failed frozen control consistency
 before treatment. Do not evaluate a subset, change the history,
 alter the frozen baseline, or attempt B/C for either mode. J049
 is an independent technical diagnosis, not a substitute test.
+
+J047: 21 Seq and 22 Phy rules fail checks on D or U. See all
+exclusions and eligible non-selections in J047_comparison.tsv. No
+rank substitution. Pairwise consensus at 0.5 was suitable only
+for Seq; the two-stage predictions are not independent.

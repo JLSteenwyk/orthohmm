@@ -1,0 +1,18 @@
+{
+  "phy": {
+    "consensus": null,
+    "cutoff": 0.95,
+    "mode": "phy",
+    "model": "sqrt",
+    "policy": "sqrt_95_plain",
+    "veto": false
+  },
+  "seq": {
+    "consensus": 0.5,
+    "cutoff": null,
+    "mode": "seq",
+    "model": null,
+    "policy": "agree_50",
+    "veto": false
+  }
+}

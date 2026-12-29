@@ -1,5 +1,7 @@
 {
-  "decision": "retain_controls_only_J024_rejected",
+  "decision": "retain_controls_only_J047_development",
+  "J047": "J047_choice.json",
+  "J047_review": "J047_RESULTS.md",
   "V_readback": "f4fce583490e70f7fae2475f8e513c750c48acf15935752ab359743f2b5449ec",
   "V_review": "V_REVIEW.md",
   "J039": "withheld_incomplete_W_control_J049",

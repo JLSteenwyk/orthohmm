@@ -117,3 +117,8 @@ nomination. Diagnose the empty-trace inconsistency on the same
 observed W0 inputs only. Complete the independent J042-J047 work
 with D and U only. Never use missing pairs as negative labels or
 consult partial W outcomes.
+
+Replay J047_choice.json on all D/U held decisions using deployment
+logic. Refit selected Phy last stage with J039 held proposals only.
+Freeze and permit J048 X only after verification; no other use
+of previous transfer studies. Check the fragile gains in detail.
