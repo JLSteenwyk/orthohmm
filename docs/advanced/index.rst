@@ -69,6 +69,12 @@ For phylogenetic refinement, use:
      --phylogeny_pair_rule positive_paralogy
 
 Keep the default gene-tree support and high-confidence satellite rule.
+With ``satellite_v2``, final pair predictions stay within the reported
+root groups, even when the candidate search finds no satellite merges.
+The reconciliation table retains the original gene-tree events. In the
+provenance manifest, ``membership_reconciliation.ortholog_pairs_removed``
+includes pairs excluded by root splits as well as satellite detachment.
+
 For unrooted gene trees, midpoint rooting can change pair decisions only
 when it preserves all leaves and the reconciled groups after satellite
 filtering. A candidate split by reconciliation cannot be rejoined.

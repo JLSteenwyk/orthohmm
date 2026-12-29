@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main, perf/recall-20261225]
+    branches: [main, perf/recall-20261225, feat/joint-accuracy-20261228]
   pull_request:
     branches: [main]
 permissions:

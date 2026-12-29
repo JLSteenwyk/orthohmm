@@ -177,6 +177,43 @@ def _make_fixture(tmp_path: Path, name: str):
     return inputs, output, cluster_path, candidate_clusters, config
 
 
+def test_empty_satellite_trace_still_respects_root_splits(tmp_path):
+    # A mapping-only conflict at the root, above an A/C duplication.
+    # Positive paralogy alone keeps eight uncertain pairs across root groups.
+    inputs, output, clusters, original, config = _make_fixture(tmp_path, "empty_trace")
+    tree = _write_executable(
+        tmp_path / "tree",
+        "#!/usr/bin/env python3\n"
+        "print('[&R] (((g00000000,g00000004),(g00000001,g00000005)),"
+        "(g00000002,g00000003));')\n",
+    )
+    config = replace(config, tree_builder=tree, root_duplication_rule="species_overlap",
+                     pair_orthology_rule="positive_paralogy")
+    phy = output / "orthohmm_phylogeny"
+
+    def reconcile(constraints):
+        clusters.write_text(original)
+        result = run_phylogeny_stage(
+            str(inputs), str(output), ["A.faa", "B.faa", "C.faa"], config, cpu=1,
+            membership_constraints=constraints,
+        )
+        audit = json.loads((phy / "provenance_manifest.json").read_text())
+        products = [(phy / filename).read_bytes() for filename in (
+            "orthohmm_root_hogs.tsv", "orthohmm_pairwise_orthologs.tsv",
+            "orthohmm_pairwise_orthologs_confidence.tsv",
+        )]
+        return result.ortholog_pairs, audit["membership_reconciliation"], products
+
+    legacy_count, legacy_audit, _ = reconcile(None)
+    assert legacy_count == 13 and legacy_audit is None
+    other = [{"source_genes": ("single_a",), "target_genes": ("single_b",)}]
+    count, audit, products = reconcile(other)
+    assert count == 5 and audit["ortholog_pairs_removed"] == 8
+    empty_count, empty_audit, empty_products = reconcile([])
+    assert empty_count == count and empty_products == products
+    assert empty_audit["constraints"] == 0 and empty_audit["ortholog_pairs_removed"] == 8
+
+
 def test_family_reconciliation_bypass_rules():
     species = {"a": "A", "b": "B", "c": "C", "a2": "A"}
     assert not family_requires_reconciliation(("a",), species)

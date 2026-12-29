@@ -1352,7 +1352,9 @@ def run_phylogeny_stage(
     outcomes = [outcomes_by_id[family_id] for family_id, _ in family_records]
 
     membership_audit = None
-    if membership_constraints:
+    # satellite_v2 also restricts pairs to final roots. An empty merge
+    # trace enables that rule; None means the policy was not requested.
+    if membership_constraints is not None:
         outcomes, membership_audit = apply_satellite_membership_constraints(
             outcomes,
             membership_constraints,
