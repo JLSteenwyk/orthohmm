@@ -1,0 +1,11 @@
+{
+  "stage": "X",
+  "training": "D+U-scope",
+  "readback": "J047-selection",
+  "digest": "e8a8db82a0fbdfcd153c3cd1bf88e4a87b4d48ae2940fba0254aee040b8a8d41",
+  "approved": [
+    "seq",
+    "phy"
+  ],
+  "review": "Development gains within both rate groups, both family classes and gene measures, and exact replay of both held choices. Inspect slow Seq recall and the limited coverage and effect in Phy. Approve X only; all J042 and J048 restrictions apply."
+}

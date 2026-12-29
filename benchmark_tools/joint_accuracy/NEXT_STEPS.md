@@ -122,3 +122,7 @@ Replay J047_choice.json on all D/U held decisions using deployment
 logic. Refit selected Phy last stage with J039 held proposals only.
 Freeze and permit J048 X only after verification; no other use
 of previous transfer studies. Check the fragile gains in detail.
+
+J047 replay exact; J048 authorized for X only. No Y/Z unless
+the preceding complete transfer, numeric gates and review all pass.
+J050 structural diagnostic is D/U only, registered before X.

@@ -501,3 +501,11 @@ cases, 16 models. a4c84c74 pushed. J046 113759/760, J047
 J047_RESULTS.md for selection and limitations. J049 repeat
 completed. 113653 correctly canceled for unmet dependency.
 No further W, V, H, B or C activity.
+
+03:22 UTC. daf402d6 verified. 218 tests passed for that tree.
+Replay 113775/776 all 2,977,329 interactions; 514/812 Seq
+and 153/939 Phy revisions. 113778/779 refit from held data
+(only Phy fits; 726/939 clean unweighted). Eleven independent
+permission, deployment, and paired-series checks passed before
+approval. No changes to the exploratory R138 comparator after
+W0. Reserve X for J048. J050 separate D/U-only diagnostic.

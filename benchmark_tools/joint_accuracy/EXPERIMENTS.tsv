@@ -45,7 +45,8 @@ J042	Separate third-stage training from primary fit	967f2b39	9e141410	4 single-f
 J043	Refit nominated relation learner for each omitted pair	967f2b39	9e141410	6 single-choice second models per mode	D U	113679/681	12/12 doubly excluded fits and numeric checks	complete	J044
 J044	Estimate risks per J039 scope	967f2b39	a4c84c74	nested and held	D U	113730/731	all 80 held projections exact, 240 inner	complete	J045
 J045	Identify edits with no adverse links	967f2b39	a4c84c74	two weighting schemes	D U	113748/749	J047_prediction_error.tsv; exact numeric replay	complete	J046
-J046	Preserve whole alternative or revert	967f2b39	scope_project.py	24 trials per mode	D U	113759/760	1920 held structured interventions	complete	J047
-J047	Reliable gains over R138 in both family classes and rates	967f2b39	scope_review.py scope_choice.py	all held proposals	D U	113764/765/768	J047_RESULTS.md; 3 Seq 2 Phy eligible	one choice per mode for replay	J048
-J048	Check clean correction transfer	967f2b39	J042.md	strict review after each	X Y Z	pending	unopened	closed	separate empirical review
+J046	Preserve whole alternative or revert	967f2b39	daf402d6	24 trials per mode	D U	113759/760	1920 held structured interventions	complete	J047
+J047	Reliable gains over R138 in both family classes and rates	967f2b39	daf402d6 and scope_replay/lock	all held proposals	D U	113764/765/768/775/776/778/779	J047_RESULTS.md; 2977329 comparisons replayed; refits verified	stress eligible only	J048
+J048	Check clean correction transfer	967f2b39	J048.md	strict review after each	X Y Z	pending	unopened	X authorized only	separate empirical review
 J049	Empty satellite trace skips root consistency	967f2b39/508da156/a934803a	f3df2f1b	same input technical replay only	W0 Phy	113726	15 products identical 508da156 vs R138; a934803a removes 36 across-root pairs	verified; no W transfer	verify paired locality
+J050	Is structural sensitivity predictive of error?	967f2b39	J050.md	held J039/J047; taxon deletion with fixed fitted scores	D U	pending	not estimated	registered	resolve reversions and lost gains

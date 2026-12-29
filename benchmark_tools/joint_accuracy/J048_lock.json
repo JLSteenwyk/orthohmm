@@ -1,0 +1,16 @@
+{
+  "seq": {
+    "J047-lock-seq": "145fa9fd8deca148fc170a12c7af555b09b6eea86551433e10d51c6c392e7082",
+    "J047-replay-seq": "0b64ee9e37ec8a9134a0b4140c16e16e76ecdf62f6288afb6a78927e3c5bef18",
+    "J039-lock-seq": "a9654c24d0cd40f0aabd70e6f4905c9a8136f85d0bde27a2dbf5361103bbbd4d",
+    "J024-lock-seq": "089e6f89d5fc49fde3fcec3d64669811214afb107f2dd48ed06b805bb4313304",
+    "J039-replay-seq": "30d4bba80330acf03206768499b7b71e149a7bfb3c0bee9f7eeb4efd0421b493"
+  },
+  "phy": {
+    "J047-lock-phy": "e2858a0262f43f8efb65589b8933a1d778821b7ed460623144017d90ef96082f",
+    "J047-replay-phy": "8f29a126cd79d403be1dca3ae55e7eed459103bc28a2ef14802f3ad70b704b04",
+    "J039-lock-phy": "bbd60ba4f621ff5539357718959ccfd5d2ffb23d659705735231379c6e697d66",
+    "J024-lock-phy": "4bcec3b9b09eb198fa68d1987fb397074d641326c19bfa7d29aef92ceaad14fd",
+    "J039-replay-phy": "12c7d24a8d6b6c181be1a57cb32d7a357c11a0a981ca44510042c87e73b08a70"
+  }
+}
