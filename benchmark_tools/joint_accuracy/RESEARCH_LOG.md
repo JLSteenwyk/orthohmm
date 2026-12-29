@@ -407,3 +407,18 @@ Both numerical checks met. See T_REVIEW.md for by-rate and
 omission checks. Exclude Seq on repeated low-rate recall loss,
 approve Phy validation only. All controls still required. No
 W/B/C eligibility or empirical permission.
+
+02:10 UTC. c2cd4156 reviewed and pushed before J026. Separate
+authorization readback returned only Phy; seven tests passed.
+J026 V 113558 arrays four cases, 113559 readback, 113560
+accounting dependent on successful completion. Ignore all
+intermediate results. 5bbbb129 verified before J036 first
+stage, Slurm 113571 and 113572, six fits per mode excluding
+two folds. J037 nested_fit.folders checks exclusion in training,
+relationship_support uses per-taxon max support, contradiction,
+alternative support and copy disagreement. Two training widths
+per mode. Test both focal orientations for every context, replay
+numeric tables exactly. Ten fit and relationship tests passed.
+Read-only preflight in both modes using J036-0, D0 intact and
+U1 stress: 27,668/27,668 and 38,810/38,570 comparisons assembled
+without order, coverage or feature errors. No change to J026.
