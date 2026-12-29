@@ -291,3 +291,18 @@ tables, predictions, original calls, event records, partitions,
 new and removed pairs and projection counts. Tested only for
 the D-only augmented models. No time or empirical memory claim.
 Keep the batching implementation for later verification.
+
+00:35 UTC. 4f9a5eb0 verified. J021 mixed_cases.py J021-K K
+(K = D0..7 or U0..7; Slurm 113403/404/405). D0 passed.
+The 24 additional features are defined in profile_contrast.py.
+Within each proposed scope use log of J013 self_relative with
+a .02 floor. Compare opposing and parallel assignments on focal
+taxa, compute dispersion across other species and contrast all
+available copies within each species. Include normalized profile
+variation, best common partner shortfall and opposite log ratios;
+no absolute lengths or simulated labels. Require bitwise symmetry.
+No new alignments. Test equalized history and view weights, positive
+and negative development examples, duplicate, missing and held
+examples, altered data and technical replay. All 108 tests passed
+before J023. J022 mixed_fit.py J022-{mode}-i i {mode}, i=0..3
+requires J020 audit and J021 exact coverage. One CPU per fit.
