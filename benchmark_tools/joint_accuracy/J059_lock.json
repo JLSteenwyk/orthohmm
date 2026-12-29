@@ -1,0 +1,8 @@
+{
+  "seq": {
+    "J058-seq": "6c6deddad00f123a2a815288d30ecea180aec4303163dce6f9776cfaa24e229f",
+    "J039-lock-seq": "a9654c24d0cd40f0aabd70e6f4905c9a8136f85d0bde27a2dbf5361103bbbd4d",
+    "J024-lock-seq": "089e6f89d5fc49fde3fcec3d64669811214afb107f2dd48ed06b805bb4313304",
+    "J039-replay-seq": "30d4bba80330acf03206768499b7b71e149a7bfb3c0bee9f7eeb4efd0421b493"
+  }
+}

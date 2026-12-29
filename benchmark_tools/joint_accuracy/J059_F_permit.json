@@ -1,0 +1,10 @@
+{
+  "stage": "F",
+  "training": "D+U-exterior",
+  "readback": "J057-selection",
+  "digest": "37182b47457a5e9fab73409e13f93c9e4d2e2a83b4f86f1b9f9ce218ecf133f6",
+  "approved": [
+    "seq"
+  ],
+  "review": "Selected 95_plain_union meets the prespecified D/U gains for both P and R versus both references. The isolated non-ancestral and gene effects and low-rate gains require scrutiny. J058 reproduced every held decision. New F stress test only, not a release."
+}
