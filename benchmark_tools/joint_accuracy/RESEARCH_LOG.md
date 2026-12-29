@@ -517,3 +517,10 @@ stable under deletion. Separate pure disjoint coarsenings from
 those that overlap and require repeated copies across species for
 candidate splits. J051.md registered before any X review, for D/U
 alone, retaining every J047 development criterion.
+
+03:42 UTC. J051 and J052 under 48fba74a pre-registration. 4,240
+directional decisions and three reference arms per mode; independent
+reconstruction, interval and threshold checks passed. Phy P_R selected,
+no Seq. See J052_RESULTS.md for adverse cases and paired uncertainty.
+J055 diagnostic separately defined on D/U before opening any X results.
+No modification to J048. J053 replay required before new Phy test.

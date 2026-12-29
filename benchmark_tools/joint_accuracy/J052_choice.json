@@ -1,0 +1,11 @@
+{
+  "phy": {
+    "add": "P",
+    "agree_add": false,
+    "agree_drop": false,
+    "drop": "R",
+    "mode": "phy",
+    "policy": "P_R"
+  },
+  "seq": null
+}

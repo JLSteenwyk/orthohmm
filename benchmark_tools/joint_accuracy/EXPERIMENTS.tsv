@@ -50,7 +50,8 @@ J047	Reliable gains over R138 in both family classes and rates	967f2b39	daf402d6
 J048	Check clean correction transfer	967f2b39	eef2bce0	strict review after each	X Y Z	113781/782	unopened	X only in progress	separate empirical review
 J049	Empty satellite trace skips root consistency	967f2b39/508da156/a934803a	f3df2f1b	same input technical replay only	W0 Phy	113726	15 products identical 508da156 vs R138; a934803a removes 36 across-root pairs	verified; no W transfer	verify paired locality
 J050	Is structural sensitivity predictive of error?	967f2b39	eef2bce0 and structure_audit.py	held J039/J047; taxon deletion with fixed fitted scores	D U	113793/794	J050_RESULTS.md	diagnostic only	J051
-J051	Support lineage corrections by species overlap and HMM witnesses	967f2b39	J051.md	held J039; directed alternatives	D U	pending	unobserved	registered	J052
-J052	Do directional corrections add to whole-scope caution?	967f2b39	J051.md	dual screen; held J047 reference	D U	pending	unobserved	registered	J053
+J051	Support lineage corrections by species overlap and HMM witnesses	967f2b39	48fba74a and lineage_project.py	held J039; directed alternatives	D U	113814/815	4240 complete held decisions	complete	J052
+J052	Do directional corrections add to whole-scope caution?	967f2b39	lineage_review.py and lineage_choice.py	dual screen; held J047 reference	D U	113821/822/832	J052_RESULTS.md; 8/62 Phy 0/44 Seq	P_R Phy only, pending replay	J053
 J053	Reproduce the selected directional rule	967f2b39	J051.md	unchanged J039 fits	D U	pending	unobserved	conditional	J054
 J054	Independent transfer of a directional treatment	967f2b39	J051.md	no reevaluation on previous panels	L M N	pending	unopened	closed	empirical gates
+J055	Do harmful split witnesses span the root?	967f2b39	J055.md	J039 revised scopes	D U	pending	unobserved	registered	analysis only

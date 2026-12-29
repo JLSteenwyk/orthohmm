@@ -130,3 +130,7 @@ J050 structural diagnostic is D/U only, registered before X.
 Complete J051 using D/U only. No promotion based on J050 or
 J048. Independent J048 X must finish all eight first; do not
 look at individual forecasts or partial metrics.
+
+J051 and J052 complete. J053 replay Phy only before permitting L.
+Keep independent J048 and J054 decisions separate. Analyze J055 only
+on D/U. No change to original controls or natural-data thresholds.

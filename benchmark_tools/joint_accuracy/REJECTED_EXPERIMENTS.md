@@ -59,3 +59,8 @@ for Seq; the two-stage predictions are not independent.
 J050: do not take conditional stability or two fitted solves
 alone as reliable support. Stable J047-withheld revisions on U
 Phy would include 1,008 false additions and lose 130 true calls.
+
+J052: no eligible Seq rule. 54 Phy decisions ineligible, seven
+eligible but not selected; no substitution. J052_comparison.tsv
+includes all exclusions, arms and controls. Simpler P_R tied P_H;
+no support for an incremental accuracy gain from H in this sample.
