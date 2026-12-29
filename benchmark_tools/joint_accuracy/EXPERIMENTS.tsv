@@ -30,3 +30,8 @@ J027	Conditional confirmation after V	967f2b39	J025.md	four views	H	pending	unop
 J028	Verify empirical controls before transfer	e5c44d89/967f2b39	J028.md	R696, R827, R493, R1034	four datasets	113506	all 24 control scores, 8 gene overlap rows	verified	separate scoring approval
 J029	Preserve whole-family predictions in batches	967f2b39	J028.md	held fold implementation parity	D and U	113524/525/531	2977329 comparisons, 965 batches	verified	no policy selection
 J030	Separate useful gains and sacrificed predictions	967f2b39	gain_balance.py	observed cross-species exact counts	D, U, then approved panels only	113532/533 and pending 534	DU_effects.tsv; DU_totals.tsv	diagnostic	read after complete review
+J031	Verify event and file-level replay	967f2b39	J028.md	whole observed partitions with explicit event changes	D and U	113541/542/544/545	80/80 products and 8/8 four-core readbacks	verified	empirical precondition
+J032	Apply locked choice to entire empirical panel without references	967f2b39	J032.md	only after T V H	all natural inputs	pending	unopened	closed	J033
+J033	Measure locked forecasts with two reference readers	967f2b39	J028.md	all forecasts sealed	all natural inputs	pending	unopened	closed	J034
+J034	Evaluate all empirical criteria by mode	967f2b39	J028.md	post-review only	all natural inputs	pending	unopened	closed	cost gates
+J035	Explain residuals vs target and structural constraints	967f2b39	J035.md	one frozen choice only	D U held predictions	pending	unscored	diagnostic	identify further research

@@ -378,3 +378,17 @@ per TP divided by 100. No change to formula. 15 technical tests
 and 4 decomposition tests passed. See J030.md. No application
 change, independent panels still gated. J025 T0..3 complete,
 T4 and T5 running, T6 and T7 pending. No interim decision.
+
+01:45 UTC. d092dca8 verified. No fresh score readback. J031
+product_replay.py J031-{mode} {mode}, Slurm 113541/542. All 80
+development cases matched. Validate untouched roots and sources,
+all candidate scope cardinalities, signs and direct assignments,
+Phy guide, event products and native call accounting. Byte-checked
+saved and reread membership / Phy pairs. Additional four-physical-
+core preflight on D0 intact, D7 both and U0/U7 stress: 113544/545
+forecast_preflight.py J031b-{mode} {mode}. Exact file digests in
+all 8 comparisons to J031, including altered calls; not a primary
+timing. Ten relevant tests passed. J032.md registered conditional
+readback. Forecast drivers are inactive without a reviewed T/V/H
+chain and DU_E_permit.json. Do not create the latter until eligible.
+J035.md diagnoses remaining held D/U errors without new policies.
