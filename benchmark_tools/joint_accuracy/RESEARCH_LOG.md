@@ -509,3 +509,11 @@ and 153/939 Phy revisions. 113778/779 refit from held data
 permission, deployment, and paired-series checks passed before
 approval. No changes to the exploratory R138 comparator after
 W0. Reserve X for J048. J050 separate D/U-only diagnostic.
+
+03:30 UTC. eef2bce0 verified, X Slurm 113781 x8 (two concurrent)
+and after-success 113782. No outcomes accessed. J050 diagnostic
+113793/794 complete. A high number of erroneous revisions remained
+stable under deletion. Separate pure disjoint coarsenings from
+those that overlap and require repeated copies across species for
+candidate splits. J051.md registered before any X review, for D/U
+alone, retaining every J047 development criterion.

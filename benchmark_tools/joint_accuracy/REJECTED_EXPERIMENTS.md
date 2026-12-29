@@ -55,3 +55,7 @@ J047: 21 Seq and 22 Phy rules fail checks on D or U. See all
 exclusions and eligible non-selections in J047_comparison.tsv. No
 rank substitution. Pairwise consensus at 0.5 was suitable only
 for Seq; the two-stage predictions are not independent.
+
+J050: do not take conditional stability or two fitted solves
+alone as reliable support. Stable J047-withheld revisions on U
+Phy would include 1,008 false additions and lose 130 true calls.

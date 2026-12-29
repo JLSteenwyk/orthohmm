@@ -126,3 +126,7 @@ of previous transfer studies. Check the fragile gains in detail.
 J047 replay exact; J048 authorized for X only. No Y/Z unless
 the preceding complete transfer, numeric gates and review all pass.
 J050 structural diagnostic is D/U only, registered before X.
+
+Complete J051 using D/U only. No promotion based on J050 or
+J048. Independent J048 X must finish all eight first; do not
+look at individual forecasts or partial metrics.
