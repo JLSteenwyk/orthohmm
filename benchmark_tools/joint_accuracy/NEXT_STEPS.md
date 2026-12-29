@@ -59,3 +59,7 @@ J017 complete. Both policies failed the transfer rules. Stop
 J018/J019; no V/H permissions for J015. Start the J020 audit.
 Future development needs an explicit new hypothesis, constraints
 and never-before-used stress cases.
+
+J020 jobs 113381, 113382, 113393. New mix design registered
+in J021.md, with eight fresh T cases only after J024. Confirm
+the preliminary U transfer attribution before fitting.

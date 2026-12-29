@@ -275,3 +275,19 @@ changes (pp; paired 95% percentile intervals with 20,000 samples)
 drops 4.75 and 9.05 pp. Withhold validation and confirmation.
 No empirical extrapolation. J017 bounded projection parity jobs
 113356/357 remain technical checks, not alternative policies.
+
+00:27 UTC. cef4bb9d verified. Fifteen replay and scoring unit
+tests passed; seven audit and bounded tests passed. Slurm 113381,
+113382, 113393: shift_extract.py J020-Un Un (2 physical CPUs)
+and shift_audit.py J020-audit after both extractions complete.
+The preliminary counts from archived probability, event and
+truth sets are recorded prospectively in J021.md; compare to
+the full attribution. U is now explicitly development data.
+
+Technical J017 batch_audit.py J017-batch-Dn Dn passed on 64/64
+mode/views (113356/357) using single-threaded native scoring.
+770 batches, 1,863,705 interaction rows: identical full feature
+tables, predictions, original calls, event records, partitions,
+new and removed pairs and projection counts. Tested only for
+the D-only augmented models. No time or empirical memory claim.
+Keep the batching implementation for later verification.
