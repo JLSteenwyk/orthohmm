@@ -434,3 +434,14 @@ gate and edit count tests. Independent preflight: compared every
 field of the earlier two controls in both modes for D0 intact
 and U1 stress. Eight exact comparisons. Still running V; no
 candidate review or follow-up authorization on that panel.
+
+02:30 UTC. 734cedd7 and 1968db68 verified. Full local joint
+suite 181 tests passed. J037 through J039 complete. J039 selection
+113619 rederived every decision and compared all four axes.
+Two preliminarily eligible Seq and eight Phy policies. Chosen
+mean_combined_20_plain and relational_35_plain per preregistration,
+neither with relocation. Review slow Seq changes, high-rate Phy
+D5/U5 and post-root paralogs on held D/U. No approval yet.
+06c28475 verified J033 scoring infrastructure only, 15 tests
+passed after correcting mock evidence overwrite. V0,V1 complete,
+V2,V3 running. No readback until 113559/560 succeed.

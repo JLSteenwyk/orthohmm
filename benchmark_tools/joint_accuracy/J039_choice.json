@@ -1,0 +1,26 @@
+{
+  "phy": {
+    "a": 0.65,
+    "b": 0.15000000000000002,
+    "method": "relational",
+    "mode": "phy",
+    "move": false,
+    "policy": "relational_35_plain",
+    "r": 0.35,
+    "scope": "linked",
+    "t": 0.5,
+    "terms": 178
+  },
+  "seq": {
+    "a": 0.8,
+    "b": 0.30000000000000004,
+    "method": "mean_combined",
+    "mode": "seq",
+    "move": false,
+    "policy": "mean_combined_20_plain",
+    "r": 0.2,
+    "scope": "linked",
+    "t": 0.5,
+    "terms": 266
+  }
+}
