@@ -1,0 +1,17 @@
+panel	mode	objective	scopes	imperfect	target_errors
+D	seq	compatible_higher	101	101	29651
+D	seq	compatible_lower	285	285	55545
+D	seq	compatible_tied	2651	0	0
+D	seq	incompatible	0	0	0
+U	seq	compatible_higher	27	27	15423
+U	seq	compatible_lower	122	122	38031
+U	seq	compatible_tied	983	0	0
+U	seq	incompatible	0	0	0
+D	phy	compatible_higher	9	9	1285
+D	phy	compatible_lower	522	522	31426
+D	phy	compatible_tied	2500	0	0
+D	phy	incompatible	7	6	226
+U	phy	compatible_higher	3	3	593
+U	phy	compatible_lower	227	227	16566
+U	phy	compatible_tied	899	0	0
+U	phy	incompatible	1	1	34

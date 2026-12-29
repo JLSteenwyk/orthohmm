@@ -84,3 +84,8 @@ implementation equivalence only. J030 diagnostic accounting
 does not change any selection or eligibility requirement.
 Do not authorize a natural prediction solely from a positive
 stress test. J025.md and the J028.md criteria still apply.
+
+J031 technical checks complete. J035 motivated J036.md, registered
+before T readback. Follow J025.md for the existing D+U choice.
+J036-J040 are separate, use only development D/U and are strictly
+excluded from T/V/H.

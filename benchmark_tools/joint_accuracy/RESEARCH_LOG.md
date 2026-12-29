@@ -392,3 +392,10 @@ timing. Ten relevant tests passed. J032.md registered conditional
 readback. Forecast drivers are inactive without a reviewed T/V/H
 chain and DU_E_permit.json. Do not create the latter until eligible.
 J035.md diagnoses remaining held D/U errors without new policies.
+
+01:51 UTC. e80cc2c8 verified. J035 two diagnostic jobs
+113550/551. All 80 held D/U observations reviewed, same targets
+and choices as J024. See DU_RESIDUAL.md for the distinction
+between co-membership and speciation. Four tests passed,
+including brute-force partitions on a small duplicated case.
+No T scores read during this work.
