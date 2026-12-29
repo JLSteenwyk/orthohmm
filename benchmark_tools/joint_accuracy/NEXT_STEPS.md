@@ -68,3 +68,7 @@ U audit done. Review J021-J024 flags and independently reconstruct
 any selection from the full-precision counts, including every failed
 alternative. Locked refits on D+U only after this. Do not reuse
 J017, J018 or J019 permissions to open a new test.
+
+J021 complete. Follow 113411, 113412, 113425..428 and 113458;
+no winner available yet. Before running any reserved comparisons
+read J021.md and J025.md. Independent review is mandatory.

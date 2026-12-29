@@ -319,3 +319,12 @@ mixed_project.py J023-{mode} {mode}, 113425/427; J024
 mixed_review.py J024-{mode} {mode}, 113426/428. All afterok.
 Every guarded block compared with its unguarded sibling. Do not
 open T before confirming the single D/U selection per mode.
+
+00:53 UTC. 842a0146 verified. J021 80/80 mode-views passed;
+1,488,463 Seq and 1,488,866 Phy interactions with reversible
+evidence. J022 in progress. J024-selection Slurm 113458 depends
+on both reviews. See J025.md for the selection audit and locked
+transfer procedure. J025 drivers tested on a separate unit seed;
+no T, V or H generated. Twelve tests passed, including approval
+failures, random input invariance, mode-specific projections and
+independent gate checks. No evidence of natural efficacy yet.
