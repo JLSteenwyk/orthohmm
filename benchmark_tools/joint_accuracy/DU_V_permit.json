@@ -1,0 +1,10 @@
+{
+  "stage": "V",
+  "training": "D+U",
+  "readback": "J025-review",
+  "digest": "39ae23a397a6561d0c8d72370ea80ff5a76f33d3bf6fbb68bebeb4efdfa6d442",
+  "approved": [
+    "phy"
+  ],
+  "review": "Advance Phy only. Both passed numerical T checks. Repeated low-rate Seq recall loss on D and T and negative T low-rate means on all four leave-one-out subsets constitute an adverse pattern; stop Seq here. Phy mean precision and F1 rose at both rates, and recall and F1 rose in all eight histories. High-rate Phy precision fell in T3 and T5, with two gains and two declines. Review this uncertainty and the founder and gene-level outcomes on V before any further decision. No changes to the locked method."
+}

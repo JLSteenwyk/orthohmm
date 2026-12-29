@@ -89,3 +89,8 @@ J031 technical checks complete. J035 motivated J036.md, registered
 before T readback. Follow J025.md for the existing D+U choice.
 J036-J040 are separate, use only development D/U and are strictly
 excluded from T/V/H.
+
+J025 done. Only Phy to V. Verify mixed_panel.authorize("V")
+and submit 4 histories, each on 4 physical cores, J026-review
+after all four succeed. Run J030-V after verified scoring.
+No H until separately approved. Continue independent J036.

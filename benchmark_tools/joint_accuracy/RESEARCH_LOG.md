@@ -399,3 +399,11 @@ and choices as J024. See DU_RESIDUAL.md for the distinction
 between co-membership and speciation. Four tests passed,
 including brute-force partitions on a small duplicated case.
 No T scores read during this work.
+
+01:56 UTC. fd21cf23 verified before T scoring. J025 all 8
+completed, J025-review 113495 and J030-T 113534 passed. Readback
+39ae23a397a6561d0c8d72370ea80ff5a76f33d3bf6fbb68bebeb4efdfa6d442.
+Both numerical checks met. See T_REVIEW.md for by-rate and
+omission checks. Exclude Seq on repeated low-rate recall loss,
+approve Phy validation only. All controls still required. No
+W/B/C eligibility or empirical permission.

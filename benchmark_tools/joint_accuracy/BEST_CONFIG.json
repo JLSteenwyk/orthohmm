@@ -1,5 +1,9 @@
 {
-  "decision": "retain_frozen_controls_pending_new_transfer",
+  "decision": "retain_controls_only_Phy_enters_V",
+  "T_readback": "39ae23a397a6561d0c8d72370ea80ff5a76f33d3bf6fbb68bebeb4efdfa6d442",
+  "T_review": "T_REVIEW.md",
+  "DU_seq": "withhold_repeated_low_rate_recall_loss",
+  "DU_phy": "approved_for_validation_only",
   "DU_selection": "DU_choice.json",
   "DU_rule": "4f9a5eb0",
   "DU_selection_run": "113458",
@@ -13,6 +17,6 @@
   "control": "e5c44d897f46a50435c0d4aadfd3f2d2aee9dfdb",
   "recovery": "967f2b39a245eccf7f3b0a963c7071162ae4e53a",
   "prior_research": "3c8514fb8452d34308265157553ba57eb9f0a598",
-  "validation_opened": false,
+  "validation_opened": true,
   "confirmation_opened": false
 }

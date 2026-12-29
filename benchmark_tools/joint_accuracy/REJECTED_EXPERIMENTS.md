@@ -32,3 +32,8 @@ on all eight. Neither can go to V or H. See U_stress.tsv,
 U_strata.tsv and U_intervals.tsv. Do not substitute a different
 D-only threshold or runner-up. U becomes development data, not
 independent validation for future candidates.
+
+J025: withhold D+U Seq after fresh stress. T automatic status
+review, not a numerical rejection. The negative recall shift on
+slower histories persisted through each omission and recurred
+in D. See T_REVIEW.md. Do not use a replacement on T, V or H.
