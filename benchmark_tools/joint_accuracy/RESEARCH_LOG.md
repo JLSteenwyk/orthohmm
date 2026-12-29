@@ -328,3 +328,21 @@ transfer procedure. J025 drivers tested on a separate unit seed;
 no T, V or H generated. Twelve tests passed, including approval
 failures, random input invariance, mode-specific projections and
 independent gate checks. No evidence of natural efficacy yet.
+
+01:07 UTC. b297dc20 verified. 113411/412 all 8 folds passed;
+mixed_calibration.py J024-calibration 113482 compared with
+J014 and the held J017 scores, separately. See DU_CALIBRATION.md.
+J023 and J024 all complete, including 113458 independently
+recomputing 3,200 decisions. J024-selection receipt
+7e0a0655e373c9d704ca3da752cd2be6b8e610f4830600d79547337093066ef6.
+See DU_RESULTS.md including unfavorable cases. D and U
+out-of-fold only. Both modes meet all requirements for T.
+
+J024 refits (113487/488) used D+U only. Numeric matches on all
+2,977,329 interactions, feature counts 122/137, 90 trees each.
+mixed_replay.py J024-replay-{mode} {mode} (113489/490) deployed
+the out-of-fold numeric models on all 80 cases, compared to
+J023 for every score, event, group, and change, and verified
+independent counts. J024 technical comparison and calibration
+tests passed. DU_T_permit.json approves fresh stress, no others.
+Do not change a model following T results.

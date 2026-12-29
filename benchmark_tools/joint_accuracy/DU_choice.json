@@ -1,0 +1,28 @@
+{
+  "phy": {
+    "a": 0.8,
+    "b": 0.30000000000000004,
+    "eligible": true,
+    "guard": 0.0,
+    "method": "profile",
+    "mode": "phy",
+    "policy": "profile_cautious_g00",
+    "r": 0.2,
+    "regime": "cautious",
+    "scope": "linked",
+    "t": 0.5
+  },
+  "seq": {
+    "a": 0.8,
+    "b": 0.30000000000000004,
+    "eligible": true,
+    "guard": 0.0,
+    "method": "profile",
+    "mode": "seq",
+    "policy": "profile_cautious_g00",
+    "r": 0.2,
+    "regime": "cautious",
+    "scope": "linked",
+    "t": 0.5
+  }
+}

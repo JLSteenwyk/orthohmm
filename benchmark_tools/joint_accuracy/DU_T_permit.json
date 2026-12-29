@@ -1,0 +1,11 @@
+{
+  "stage": "T",
+  "training": "D+U",
+  "readback": "J024-selection",
+  "digest": "7e0a0655e373c9d704ca3da752cd2be6b8e610f4830600d79547337093066ef6",
+  "approved": [
+    "seq",
+    "phy"
+  ],
+  "review": "Both selected profiles passed separate D and U criteria and the exact full held replay. Precision and F1 rose in every D condition and both U rates in each mode. The Seq D low-rate recall deficit (-0.116 pp) and U2 gene loss and the single Phy U5 precision decline (-0.025 pp) warrant fresh stress testing, not generalization claims. No change of method or thresholds on T."
+}

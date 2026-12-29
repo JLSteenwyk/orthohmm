@@ -1,0 +1,16 @@
+{
+  "seq": {
+    "files": {
+      "profile.npz": "31aa3edfadd8e10fce817d6b4e32dc2814b55da0c394bd5f5a0a75b369141b28",
+      "settings.json": "5c4442ab3b13aa599fe16bb7fc5fdea50156edfb42ac79417d7f5174ddf5be7d"
+    },
+    "digest": "089e6f89d5fc49fde3fcec3d64669811214afb107f2dd48ed06b805bb4313304"
+  },
+  "phy": {
+    "files": {
+      "profile.npz": "de3ecbde4fa99083a1a81f0330966eefe385f854bca6fad306c4ccf115405cc4",
+      "settings.json": "e3a8ec5cccca7ba90642131ebcf78e77e254809ef87ac39b344df37e4f3d08a0"
+    },
+    "digest": "4bcec3b9b09eb198fa68d1987fb397074d641326c19bfa7d29aef92ceaad14fd"
+  }
+}

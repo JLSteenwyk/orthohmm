@@ -72,3 +72,9 @@ J017, J018 or J019 permissions to open a new test.
 J021 complete. Follow 113411, 113412, 113425..428 and 113458;
 no winner available yet. Before running any reserved comparisons
 read J021.md and J025.md. Independent review is mandatory.
+
+J024 complete: both selected; see DU_RESULTS.md. Verify locked
+file digests with mixed_panel.authorize("T") and submit mixed_panel.py
+Tn J025-Tn. Run mixed_confirmation.py J025-review T only after
+all eight controls and predictions are verified. Neither V nor H
+opened. No empirical predictions before both pass per mode.
