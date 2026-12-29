@@ -25,3 +25,10 @@ Seq F1 increase cost 0.81 pp of recall. J015 (20 per mode): 10 Seq,
 Exact diagnostics and reasons in J017-selection/all.tsv outside
 git, regenerable from development_selection.py; D_selected.tsv
 records both selected policies. Never substitute the runner-up.
+
+J017 U (113313): reject both D finalists. Seq improves F1 but
+lowers recall on 7/8 histories. Phy sacrifices recall and F1
+on all eight. Neither can go to V or H. See U_stress.tsv,
+U_strata.tsv and U_intervals.tsv. Do not substitute a different
+D-only threshold or runner-up. U becomes development data, not
+independent validation for future candidates.

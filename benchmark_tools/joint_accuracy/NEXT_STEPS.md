@@ -54,3 +54,8 @@ Apply stress_readback.py J017-stress only on complete verified U.
 Check all histories and D_lock.json. A review flag is necessary but
 not sufficient for V. Use new independently confirmed results only
 for the manuscript. No application changes yet.
+
+J017 complete. Both policies failed the transfer rules. Stop
+J018/J019; no V/H permissions for J015. Start the J020 audit.
+Future development needs an explicit new hypothesis, constraints
+and never-before-used stress cases.

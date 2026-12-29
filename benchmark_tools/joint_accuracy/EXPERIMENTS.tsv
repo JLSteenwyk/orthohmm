@@ -4,18 +4,19 @@ J001	Matched deletions isolate absence mechanisms	NA	873bf830	D only	new histori
 J002	Estimate accuracy on matched views	e5c44d89/967f2b39	873bf830	frozen Seq and Phy	J001	112967/112968	128 of 128 valid	complete	J003
 J003	Distinguish early and late errors and occupancy signal	e5c44d89/967f2b39	8d6f2e29	within history	J002	112990/112991/113092	23816 of 24967 R138 Phy FP ancestral	complete	new evidence
 J004	Taxon-conditioned witness evidence separates founder identities	967f2b39	482be4a4/3f93eea3	primary HMM graph only	D, J002	113007/8, 113036/7	393 possible extra Phy TP	complete	J005
-J005	Transfer learned decisions across complete histories	967f2b39	3f93eea3	direct, context, observation	four D folds	113042/113043	pending	queued	J006
-J006	Correct prior joins as well as recover new ones	967f2b39	24e8761d	cuts and disjoint joins	J005 predictions	113050/113051	pending	queued	check all gates
+J005	Transfer learned decisions across complete histories	967f2b39	3f93eea3	direct, context, observation	four D folds	113042/113043	4 folds, each mode	complete	J006
+J006	Correct prior joins as well as recover new ones	967f2b39	24e8761d	cuts and disjoint joins	J005 predictions	113050/113051	4/57 Seq, 0/57 Phy eligible	not selected	J007
 J007	Allow tree-internal and species-overlapping evidence	967f2b39	57c19d3f/c1bec3b6/5ed451cd	base and linked	D, J002	113206	20855 Phy FN inaccessible	complete	J008
-J008	Triplet and inferred event evidence	967f2b39	57c19d3f/c1bec3b6/5ed451cd	witness, contrast, tree	four D folds	113203/231/237	J008b	in progress	J009
-J009	Allow weighted edits in both directions	967f2b39	d1d4fa0b/5ed451cd	linkage and guide split partitioning	J008	113232/238	pending	queued	J010
-J010	Check inferred histories and all changes	967f2b39	d1d4fa0b	paired readback	J009	113233/239	pending	queued	joint development gates
+J008	Triplet and inferred event evidence	967f2b39	57c19d3f/c1bec3b6/5ed451cd	witness, contrast, tree	four D folds	113203/231/237	J008b	complete	J009
+J009	Allow weighted edits in both directions	967f2b39	d1d4fa0b/5ed451cd	linkage and guide split partitioning	J008	113232/238	all decisions saved	complete	J010
+J010	Check inferred histories and all changes	967f2b39	d1d4fa0b	paired readback	J009	113233/239	2 Seq, 6 Phy eligible	not selected	J011
 J011	Separate unscored from subthreshold relations	967f2b39	37bb81b1/5ed451cd	all-directed native HMM replay	D, J002, J004	113106/111/112/121/207	22839 of 33749 high-rate Phy FN	diagnostic	bounded additional search
 J012	Bounded HMM screening may find disconnected blocks	967f2b39	9c518d54/5ed451cd	two representatives, reduced k4, cap8, controls	D, J008b scopes	113204	J012b	complete	J013
-J013	Recover complete HMM evidence selectively	967f2b39	af0ba639/5ed451cd	native local rescore	J012b	113205/208/209	D6 rerun after roundoff check	in progress	J014
-J014	Calibrate with the expanded scope	967f2b39	42f8e002/5ed451cd	sparse, augmented	J013b, D folds	113234/240	pending	queued	J015
-J015	Test genuine alternatives in expanded contexts	967f2b39	42f8e002	J009 grid, J010 audit	J014	113235/236/241/242	pending	queued	one decision per mode
-J016	Estimate transfer control on shifted histories	967f2b39	c1ecd4de	indels, duplications, rate shifts	U, R138	113193/194	pilot complete	in progress	J017
-J017	Check transfer of a single selected policy	967f2b39	5ed451cd	single refit on D	U, R138	113243 selection	pending	conditional	validation gate
+J013	Recover complete HMM evidence selectively	967f2b39	af0ba639/5ed451cd	native local rescore	J012b	113205/208/209	160 replayed inputs identical	complete	J014
+J014	Calibrate with the expanded scope	967f2b39	42f8e002/5ed451cd	sparse, augmented	J013b, D folds	113234/240	4 folds each mode	complete	J015
+J015	Test genuine alternatives in expanded contexts	967f2b39	42f8e002	J009 grid, J010 audit	J014	113235/236/241/242	10 Seq, 9 Phy eligible, D_selected.tsv	one chosen each	J016
+J016	Estimate transfer control on shifted histories	967f2b39	c1ecd4de	indels, duplications, rate shifts	U, R138	113193/194	16/16 complete	complete	J017
+J017	Check transfer of a single selected policy	967f2b39	5ed451cd	single refit on D	U, R138	113243/275/276/278..283/313	U recall -4.52 pp Seq, -9.68 pp Phy	both failed	J020
 J018	Validate one D treatment surviving U	967f2b39	J018.md	LG conditional	V0..3	pending	unopened	closed	J019
 J019	Confirm transfer after validation	967f2b39	J018.md	JTT gamma conditional	H0..7	pending	unopened	closed	empirical readback
+J020	Attribution of U transfer loss	967f2b39	J020.md	fixed D refits only	J016, J017	pending	pending	planned	new evidence

@@ -262,3 +262,16 @@ contributions. Every view matched the prior out-of-fold ledger.
 See D_BASELINES.md and D_changes.tsv. Two new tests passed.
 No threshold, choice or assignment change. U0..5 baselines
 complete, U6 running; no scoring before the complete panel.
+
+00:17 UTC. a0fe538a pushed. U0..7 16/16 R138 CLIs and
+16/16 predictions completed (113193/194, 113279/280/282/283).
+J017-stress Slurm 113313. Both candidates fail. Compact U_ tables
+copied from the verified scoring directory. Across eight stress
+histories (equal weight; mean F1 not F1 of means), P/R/F1 in %:
+Seq 71.41/97.57/82.21 -> 86.45/93.04/89.53; Phy
+97.91/94.42/96.10 -> 99.62/84.74/91.54. Equal-history recall
+changes (pp; paired 95% percentile intervals with 20,000 samples)
+-4.52 [-6.40,-2.27] and -9.68 [-11.64,-7.68]. Gene recall
+drops 4.75 and 9.05 pp. Withhold validation and confirmation.
+No empirical extrapolation. J017 bounded projection parity jobs
+113356/357 remain technical checks, not alternative policies.
